@@ -16,7 +16,12 @@ choix mesurait une géométrie qui changeait ensuite sans que la scène bouge (p
 désormais observées et le choix refait, au plus deux corrections par taille de scène. Lot 1
 responsive 6/6 (3 à 5 rouges sur 6 avant), `parcours-paires-cadrage` 96/96 répété, autres
 parcours paires 56/56, socle 98/98, responsive complet 46/46 — détail au § 6.3 du
-[nettoyage du 30 octobre](nettoyage-socle-2026-10-30.md). Rien n'est commité.
+[nettoyage du 30 octobre](nettoyage-socle-2026-10-30.md). **31 oct. — fusionné sur `main` et
+publié** : source `e8013a2`, site `9f7175a5c385dba3` vérifié en HTTPS
+(https://scorpheus.github.io/LaPierreDesMots/). Quatre passages de préparation ont été
+nécessaires ; les décisions du parent (références visuelles, défilement des écrans de parcours)
+et les trois corrections qu'ils ont fait apparaître sont au § 7 du même document. On travaille
+désormais directement sur `main` (demande du parent).
 
 **30 octobre — bilan et nettoyage du socle.** Détail : [nettoyage du 30 octobre](nettoyage-socle-2026-10-30.md).
 Bilan : `tsc` et lint verts, 3 153 tests de logique verts ; dernière campagne complète (12 oct.)
