@@ -12,6 +12,10 @@
 
 .place-scene [data-zone-cible] { cursor: pointer; }
 
+/* Animations réduites, `transition-duration: 1ms !important` s'applique à tout : la zone à toucher
+   partait de sa taille de repli (40 px) le temps d'une image. Elle prend sa taille d'un coup. */
+.place-scene [data-cible-frappe] { transition: none; }
+
 /* ── La réserve : cible de l'étape, puis les objets ─────────────────────────────────────── */
 
 .place-reserve {

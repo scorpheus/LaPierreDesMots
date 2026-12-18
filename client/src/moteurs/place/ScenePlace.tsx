@@ -20,7 +20,6 @@
 
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as KeyboardEventReact, ReactElement } from 'react';
-import { flushSync } from 'react-dom';
 import { useDroppable } from '@dnd-kit/core';
 // Le client n'emprunte JAMAIS l'alias `@partage` (réservé aux tests, contrat v1 § 11.3) :
 // tout passe par le barillet, et le barillet n'accueille que des TYPES (C1). Ces cinq
@@ -187,10 +186,7 @@ export function ScenePlace(proprietes: ProprietesScenePlace): ReactElement {
     };
     mesurer();
     if (typeof ResizeObserver !== 'function') return undefined;
-    // La réserve change de place juste après la première mesure. Le navigateur prévient ici avant
-    // de peindre : sans `flushSync`, React ne redessinait les prises qu'à l'image suivante, et
-    // elles tombaient à 40 px le temps d'une image (R16).
-    const observateur = new ResizeObserver(() => { flushSync(mesurer); });
+    const observateur = new ResizeObserver(mesurer);
     observateur.observe(svg);
     return () => observateur.disconnect();
   }, [viewBox]);
