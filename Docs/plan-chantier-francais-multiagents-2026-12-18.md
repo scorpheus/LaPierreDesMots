@@ -542,3 +542,5 @@ GitHub. » Réponses aux quatre blocages :
   « une grenouille » / « verte » et « le poisson » / « orange ». Les autres rouges
   (exploration-modele, chaudron raster, place clairiere-04, chemins volcan-01) sont des délais
   dépassés sous charge, verts relancés seuls.
+- Seconde préparation VERTE (15 étapes sur 15), puis publication le 18 déc. :
+  https://scorpheus.github.io/LaPierreDesMots/ , version 8bc02c26c5b022f1, `main` à 658a54e.
