@@ -33,7 +33,8 @@
             "grenouille-1",
             "grenouille-2",
             "grenouille-3",
-            "grenouille-4"
+            "grenouille-4",
+            "grenouille-5"
           ],
           "motsCles": [
             "range",
@@ -53,7 +54,8 @@
             "poisson-2",
             "poisson-3",
             "poisson-4",
-            "poisson-5"
+            "poisson-5",
+            "poisson-6"
           ],
           "motsCles": [
             "range",
@@ -90,16 +92,21 @@
         },
         {
           "id": "grenouille-2",
-          "mot": "une grenouille verte",
+          "mot": "une grenouille",
           "intrus": false
         },
         {
           "id": "grenouille-3",
-          "mot": "écoute",
+          "mot": "verte",
           "intrus": false
         },
         {
           "id": "grenouille-4",
+          "mot": "écoute",
+          "intrus": false
+        },
+        {
+          "id": "grenouille-5",
           "mot": "le gros canard.",
           "intrus": false
         },
@@ -110,21 +117,26 @@
         },
         {
           "id": "poisson-2",
-          "mot": "le poisson orange",
+          "mot": "le poisson",
           "intrus": false
         },
         {
           "id": "poisson-3",
-          "mot": "est sous",
+          "mot": "orange",
           "intrus": false
         },
         {
           "id": "poisson-4",
-          "mot": "le pont",
+          "mot": "est sous",
           "intrus": false
         },
         {
           "id": "poisson-5",
+          "mot": "le pont",
+          "intrus": false
+        },
+        {
+          "id": "poisson-6",
           "mot": "du lac ?",
           "intrus": false
         },

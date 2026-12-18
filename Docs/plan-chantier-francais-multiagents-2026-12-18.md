@@ -537,3 +537,8 @@ GitHub. » Réponses aux quatre blocages :
 - Premier jet des maths mis de côté dans `bac-a-sable/maths-premier-jet/` avant la publication
   (non inscrit au registre, deux gardes refusent un moteur non déclaré). Le contrat
   (`Docs/contrat-maths-v1.md`) est publié ; le code se remet à sa place au moment de l'inscription.
+- Première préparation de publication ROUGE (4 étapes) : marais-jumeau-20 débordait de 17 px au
+  téléphone (« une grenouille verte », 394 px insécables pour 360) → morceaux coupés en
+  « une grenouille » / « verte » et « le poisson » / « orange ». Les autres rouges
+  (exploration-modele, chaudron raster, place clairiere-04, chemins volcan-01) sont des délais
+  dépassés sous charge, verts relancés seuls.
