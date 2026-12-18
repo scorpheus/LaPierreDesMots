@@ -119,9 +119,8 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
   const racine = page.locator(`[data-moteur=${JSON.stringify(moteur)}]`);
   const restantes = etat.etapes?.[etat.indexEtape ?? 0]?.restantes ?? [];
   // Parcourir le tri et les paires à rebours : l'ancien ordre caché ne doit pas revenir.
-  const attendu = (moteur === 'tri' || moteur === 'paires')
-    ? etat.etapes?.slice(etat.indexEtape ?? 0).flatMap((etape) => etape.restantes).at(-1)
-    : restantes[0];
+  // Les deux choisissent eux-mêmes leur prise, parmi ce que la vague en cours montre.
+  const attendu = restantes[0];
   const toucher = async (attribut: string, id: string | undefined): Promise<void> => {
     expect(id, `${moteur} : la réponse attendue existe`).toBeDefined();
     await toucherPrise(racine.locator(selecteur(attribut, id!)));
@@ -151,7 +150,17 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
       return;
     }
     case 'tri': {
-      const element = etat.elements?.find((candidat) => candidat.id === attendu);
+      // Un tri découpé en vagues montre les mots de la vague en cours : ceux de la consigne en
+      // cours TOUJOURS (`Docs/contrat-socle-activite.md`, « Découpage en vagues »), les suivants
+      // quand leur vague arrive. « À rebours » vise donc le dernier mot restant à l'écran.
+      for (const id of restantes) {
+        await expect(racine.locator(selecteur('data-element', id)), 'tri : un mot de la consigne en cours manque à l’écran').toHaveCount(1);
+      }
+      const montres = new Set(await racine.locator('[data-element]').evaluateAll(
+        (mots) => mots.map((mot) => mot.getAttribute('data-element'))));
+      const vise = etat.etapes?.slice(etat.indexEtape ?? 0).flatMap((etape) => etape.restantes)
+        .filter((id) => montres.has(id)).at(-1);
+      const element = etat.elements?.find((candidat) => candidat.id === vise);
       await toucher('data-element', element?.id);
       await toucher('data-receptacle', element?.receptacleAttendu);
       return;

@@ -3,6 +3,7 @@ import { test, expect } from './invariants.js';
 import {
   appliquerReglagesLectureReels, entrerDansLeNoeud, etatDuJeu, moteursDeclares, noeudsBalayes, noeudsLivres,
 } from './qa-outils.js';
+import { attendreGeometrieStable } from '../qualite/aides-composition.js';
 import { jalonDom, jouerProchainGesteDom, lireEtatDom, MOTEURS_GESTES_DOM, toucherPrise } from './gestes-dom.js';
 
 /** Tous les nœuds livrés : la population que le pilote doit couvrir. */
@@ -45,7 +46,12 @@ for (const format of FORMATS) {
         for (let tour = 0; tour < 256; tour += 1) {
           const racine = page.locator(`[data-moteur="${noeud.moteur}"]`);
           if (await racine.count() === 0 || await racine.getAttribute('data-termine') === 'oui') break;
-          if (tour === 1) await page.setViewportSize(format.tourne);
+          if (tour === 1) {
+            await page.setViewportSize(format.tourne);
+            // Une rotation recompose le plateau (disposition, puis vagues) : on choisit la prise
+            // sur le plateau recomposé, pas sur celui que la rotation vient de remplacer.
+            await attendreGeometrieStable(page);
+          }
           const avant = jalonDom(await lireEtatDom(page));
           await jouerProchainGesteDom(page, noeud.moteur, tour);
           gestes += 1;
