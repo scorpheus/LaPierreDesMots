@@ -32,7 +32,7 @@ import { describe, expect, it } from 'vitest';
 // fichier que `node scripts/generer-phonologie.mjs` exécute réellement : le tester ailleurs
 // ne dirait rien de ce qui produit le matériau.
 import {
-  LEXIQUE_CE1, MOTS_OUTILS, SOCLE, construireBrouillons, estAuLexique, normaliser,
+  LEXIQUE_CE1, MOTS_OUTILS, SOCLE, construireBrouillons, estAuLexique, estUnNomDuMonde, normaliser,
   recenserMots, syllabesCV, verifier,
 } from '../../scripts/generer-phonologie.mjs';
 
@@ -272,6 +272,10 @@ describe('LE CHIFFRE DU LOT — 100 % du vocabulaire est au lexique CE1 déclar�
           // DÉCLARE passent. Une chaîne arbitraire de deux lettres ne passe pas — c'est ce qui
           // distingue une exemption d'un trou.
           if (GRAPHEMES_DU_SOCLE.has(libelle)) continue;
+          // Un nom propre du monde du jeu (Gobi, Plume…) n'est pas du vocabulaire : la relecture
+          // des brouillons l'admettait déjà, sur une liste ÉNUMÉRÉE (`NOMS_DU_MONDE`), désormais
+          // partagée avec ce contrôle (18 déc. 2026). Même discipline que les graphèmes.
+          if (estUnNomDuMonde(libelle)) continue;
           audites += 1;
           if (!auLexique(libelle)) hors.push(`${exercice.id} : ${libelle}`);
         }

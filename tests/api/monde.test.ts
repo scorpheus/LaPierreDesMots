@@ -231,11 +231,13 @@ describe('GET /api/profils/:id/monde', () => {
     expect(etat.gobi.formes).toEqual([]);
   });
 
-  it('rend les quatre compagnons, visibles et non ralliés', async () => {
+  it('rend les six compagnons, un par région, visibles et non ralliés (T27)', async () => {
     const etat = await lireMondeHttp(await creerProfil());
     expect(etat.compagnons.map((compagnon) => compagnon.code).sort()).toEqual([
+      'braise',
       'bulle',
       'filou',
+      'nenu',
       'plume',
       'roc'
     ]);
@@ -245,7 +247,9 @@ describe('GET /api/profils/:id/monde', () => {
   it('annote la carte du compagnon que chaque région porte', async () => {
     const etat = await lireMondeHttp(await creerProfil());
     expect(region(etat, 'clairiere').compagnon).toBe('filou');
-    expect(region(etat, 'marais-jumeau').compagnon).toBeNull();
+    // T27 (18 déc. 2026, « Stade 10 + 6 compagnons ») : le Marais et le Volcan ont le leur.
+    expect(region(etat, 'marais-jumeau').compagnon).toBe('nenu');
+    expect(region(etat, 'volcan').compagnon).toBe('braise');
   });
 
   it('répond 404 sur un profil inconnu, jamais un monde vide', async () => {
@@ -319,7 +323,10 @@ describe('un acquis n’est jamais repris — la régression est TENTÉE (R14)',
     for (const forme of referentiel.formes.slice(0, 8)) {
       await enregistrerFormeGobi(baseAsync,profil, forme.grapheme, referentiel, horloge);
     }
-    expect((await lireMondeHttp(profil)).gobi.stade).toBe('crete');
+    // Le stade de huit formes vient de la table (T27 l'a recalibrée), jamais d'ici.
+    const stadeDeHuit = [...referentiel.stades].reverse().find((stade) => stade.formesRequises <= 8)!;
+    expect(stadeDeHuit.rang).toBeGreaterThan(1);
+    expect((await lireMondeHttp(profil)).gobi.stade).toBe(stadeDeHuit.code);
 
     // Régression tentée par les deux bouts : le stade ET la collection.
     base

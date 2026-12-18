@@ -27,9 +27,20 @@ export interface ProprietesTexteColore {
   readonly texte: string;
 }
 
-export function TexteColore({ texte }: ProprietesTexteColore): ReactElement {
+/**
+ * Espaces insécables de la typographie française (18 déc. 2026, même règle que `ZoneDeLecture`) :
+ * après « et avant » ? ! : ;, l'espace devient U+00A0, de même chasse, sans point de coupure.
+ * Mesuré par le lot guillemets : 118 largeurs sur 171 laissaient un guillemet ou un « ? » seul
+ * en bout de ligne. Partout ailleurs, l'espace reste ordinaire et la ligne peut se couper.
+ */
+function lierLaPonctuation(texte: string): string {
+  return texte.replace(/«[^\S\n]+/gu, '«\u00A0').replace(/[^\S\n]+(?=[»?!:;])/gu, '\u00A0');
+}
+
+export function TexteColore({ texte: brut }: ProprietesTexteColore): ReactElement {
   const reglages = useReglagesLecture();
   const lexique = useLexique();
+  const texte = lierLaPonctuation(brut);
   if (!reglages.colorationSyllabique) return <>{texte}</>;
   return (
     <span className="texte-colore" data-syllabes="oui">

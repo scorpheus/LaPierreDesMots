@@ -405,6 +405,20 @@ describe('banc local d’un exercice (tableau des retours du parent)', () => {
     expect(urlActuelle()).toBe('/noeud');
   });
 
+  it('ouvre l’exercice avec le profil nommé par &profil=, pas avec le joueur retenu (banc de revue)', async () => {
+    const paquet = {
+      exercice: lireJson<Exercice>(CHEMIN_EXERCICE_ECOLE),
+      noeud: lireJson<Noeud>(CHEMIN_NOEUD_CLAIRIERE), habillage: habillageEcole(),
+    };
+    vi.spyOn(await import('@client/api/client'), 'lirePaquetNoeud').mockResolvedValue(paquet as never);
+    const autre = { ...profil, id: 'profil-revue-stade' as Profil['id'], prenom: 'Revue 20' };
+    api.listerProfils.mockResolvedValue([profil, autre]);
+    const { magasin } = monter(`/debug/exercice?noeud=${String(paquet.noeud.id)}&profil=${String(autre.id)}`);
+    await screen.findByTestId('noeud');
+    expect(magasin.getState().profil?.id).toBe(autre.id);
+    expect(magasin.getState().journalise).toBe(false);
+  });
+
   it('n’ouvre rien depuis une autre machine (la tablette passe par l’adresse du réseau)', async () => {
     const lirePaquet = vi.spyOn(await import('@client/api/client'), 'lirePaquetNoeud');
     const hote = window.location.host;

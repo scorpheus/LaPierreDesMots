@@ -1,0 +1,161 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Piste 10 de l’audit (chronologie de 5 phrases avec mots de liaison : le matin, puis, à midi, le soir). Vignettes sans image : on range des phrases.",
+  "id": "cite-des-histoires-vitrail-chrono-lecture-01",
+  "version": 1,
+  "titre": "Le livre et la lettre",
+  "competences": [
+    "comp.chronologie",
+    "comp.inference"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "chrono",
+    "habillage": "cite.vitrail",
+    "noeud": "cite-des-histoires-21",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les phrases dans l’ordre de l’histoire.",
+          "forme": "imperative",
+          "audio": null,
+          "recit": "Le matin, Filou entre dans la salle des livres. Puis il trouve un livre de requins. Il lit le livre sur un banc. À midi, Filou range le livre sur la table. Le soir, Filou dessine un requin dans son cahier.",
+          "ordre": [
+            "livre-1",
+            "livre-2",
+            "livre-3",
+            "livre-4",
+            "livre-5"
+          ],
+          "motsCles": [
+            "range",
+            "phrases",
+            "ordre",
+            "histoire"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range aussi ces phrases dans l’ordre.",
+          "forme": "imperative",
+          "audio": null,
+          "recit": "Le matin, Plume a une idée : une lettre pour Gobi. Elle dessine un chat sur la lettre. Puis elle colle un timbre sur la lettre. À midi, la lettre est dans la boîte de Gobi. Le soir, Gobi lit la lettre, et il a un rire.",
+          "ordre": [
+            "lettre-1",
+            "lettre-2",
+            "lettre-3",
+            "lettre-4",
+            "lettre-5"
+          ],
+          "motsCles": [
+            "range",
+            "phrases",
+            "ordre"
+          ]
+        }
+      ],
+      "vignettes": [
+        {
+          "id": "livre-1",
+          "libelle": "Le matin, Filou entre dans la salle des livres.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "livre-2",
+          "libelle": "Puis il trouve un livre de requins.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "livre-3",
+          "libelle": "Il lit le livre sur un banc.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "livre-4",
+          "libelle": "À midi, Filou range le livre sur la table.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "livre-5",
+          "libelle": "Le soir, Filou dessine un requin dans son cahier.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "lettre-1",
+          "libelle": "Le matin, Plume a une idée : une lettre pour Gobi.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "lettre-2",
+          "libelle": "Elle dessine un chat sur la lettre.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "lettre-3",
+          "libelle": "Puis elle colle un timbre sur la lettre.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "lettre-4",
+          "libelle": "À midi, la lettre est dans la boîte de Gobi.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "lettre-5",
+          "libelle": "Le soir, Gobi lit la lettre, et il a un rire.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        }
+      ],
+      "competence": "comp.chronologie"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Accord en genre dans le groupe nominal (piste 5, féminin en -e, attendu CE1). Les deux feuilles portent les deux jumeaux d'un même adjectif : « grand » et « grande ». C'est le déterminant (un, une) qui décide. Tous les noms sont des habitants ou des lieux du marais, au lexique CE1.",
+  "id": "marais-jumeau-grenouilles-genre-tri-01",
+  "version": 1,
+  "titre": "Grand ou grande",
+  "competences": [
+    "gph.finale.muette",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "marais.grenouilles",
+    "noeud": "marais-jumeau-30",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche les mots avec grand.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-un-canard",
+            "mot-un-poisson"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "grand"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite les mots avec grande.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-une-grenouille",
+            "mot-une-tortue"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "grande"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Lis le petit mot : un ou une ? Range.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-un-crapaud",
+            "mot-une-riviere"
+          ],
+          "motsCles": [
+            "lis",
+            "un",
+            "une"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range les derniers mots.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-un-lac",
+            "mot-une-ile"
+          ],
+          "motsCles": [
+            "range",
+            "dernier",
+            "feuille"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "feuille-gauche",
+          "libelle": "la feuille de gauche",
+          "critere": "grand",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "feuille-droite",
+          "libelle": "la feuille de droite",
+          "critere": "grande",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-un-canard",
+          "libelle": "un canard",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-un-poisson",
+          "libelle": "un poisson",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-une-grenouille",
+          "libelle": "une grenouille",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-une-tortue",
+          "libelle": "une tortue",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-un-crapaud",
+          "libelle": "un crapaud",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-une-riviere",
+          "libelle": "une rivière",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-un-lac",
+          "libelle": "un lac",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-une-ile",
+          "libelle": "une île",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "gph.finale.muette"
+    }
+  }
+}

@@ -6797,6 +6797,16 @@ sa consigne et son parcours portent exclusivement sur « gn » : la valeur
 `gph.rare.gn`, qui reçoit donc un vrai canal de journalisation. L'arbitrage reste ouvert pour
 `gph.rare.ph` et `comp.consigne.multiple`.
 
+**Mise à jour du 2026-12-18 — `comp.consigne.multiple` a un canal.** Le chantier CE1-CE2 a ajouté
+deux coloriages à consignes enchaînées (`marais-jumeau-21`, `volcan-21`) qui la travaillent
+réellement et la portent en position 0. Elle quitte l'inventaire des muettes. **Mais** trois autres
+exercices du même chantier la portent aussi en position 0 sans en être le sujet :
+`clairiere/lucioles-verbes-attrape-01`, `clairiere/paniers-noms-tri-01`,
+`volcan/wagons-classes-tri-01` travaillent la grammaire (nom, verbe, classe de mots), et le
+référentiel n'a aucune compétence de grammaire. Les agents se sont rabattus sur ce code faute de
+mieux. Ajouter des compétences de grammaire au référentiel demande la validation du parent ;
+question posée le 18 déc. L'arbitrage reste ouvert pour `gph.rare.ph`.
+
 ## S3-Q2 — verrou de « Partir en sortie » — **résolu le 9 septembre 2026**
 
 **Arbitrage parent appliqué** : les prérequis portent sur la compétence principale de

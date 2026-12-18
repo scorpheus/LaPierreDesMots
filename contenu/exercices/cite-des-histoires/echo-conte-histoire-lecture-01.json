@@ -1,0 +1,185 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Pistes 1 et 2 de l’audit. Texte long CE1 (14 phrases) dans les grottes de cristal. Questions 1 et 4 : anaphore (« elle » peut être la grotte ou Bulle : ambiguïté de niveau CE2) ; 3 et 5 : inférence.",
+  "id": "cite-des-histoires-echo-conte-histoire-lecture-01",
+  "version": 1,
+  "titre": "Le cristal de la grotte",
+  "competences": [
+    "comp.inference",
+    "comp.litteral"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "histoire",
+    "habillage": "cite.bibliotheque",
+    "noeud": "cite-des-histoires-23",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "titre": "Le cristal de la grotte",
+      "recit": "Gobi et Bulle sont dans une grotte. Elle est noire et froide. Dans la grotte, il y a des cailloux et un petit lac. Gobi a une lampe. Bulle a une corde dans son sac. Sur la paroi, il y a un gros cristal. Gobi touche le cristal, et un écho répète : « Gobi ! Gobi ! » Puis la lampe ne marche plus. La grotte est très noire. Alors Bulle touche le cristal : il est plein de lumière bleue. Avec cette lumière, Gobi trouve la sortie. Le soir, la lampe est sur la table, et le cristal est dans le sac de Bulle.",
+      "audioRecit": null,
+      "questions": [
+        {
+          "id": "c1",
+          "texte": "Dans « Elle est noire et froide », « elle », c’est…",
+          "audio": null,
+          "options": [
+            "q1-a",
+            "q1-b",
+            "q1-c"
+          ],
+          "reponse": "q1-a",
+          "motsCles": [
+            "elle",
+            "noire"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Qui a une corde ?",
+          "audio": null,
+          "options": [
+            "q2-a",
+            "q2-b",
+            "q2-c"
+          ],
+          "reponse": "q2-a",
+          "motsCles": [
+            "qui",
+            "corde"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "La grotte est très noire, car…",
+          "audio": null,
+          "options": [
+            "q3-a",
+            "q3-b",
+            "q3-c"
+          ],
+          "reponse": "q3-a",
+          "motsCles": [
+            "grotte",
+            "noire",
+            "car"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Dans « il est plein de lumière bleue », « il », c’est…",
+          "audio": null,
+          "options": [
+            "q4-a",
+            "q4-b",
+            "q4-c"
+          ],
+          "reponse": "q4-a",
+          "motsCles": [
+            "plein",
+            "lumière"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Gobi trouve la sortie avec…",
+          "audio": null,
+          "options": [
+            "q5-a",
+            "q5-b",
+            "q5-c"
+          ],
+          "reponse": "q5-a",
+          "motsCles": [
+            "sortie"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "q1-a",
+          "libelle": "la grotte",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-b",
+          "libelle": "la lampe",
+          "confusionAvec": "la grotte"
+        },
+        {
+          "id": "q1-c",
+          "libelle": "Bulle",
+          "confusionAvec": "la grotte"
+        },
+        {
+          "id": "q2-a",
+          "libelle": "Bulle",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-b",
+          "libelle": "Gobi",
+          "confusionAvec": "Bulle"
+        },
+        {
+          "id": "q2-c",
+          "libelle": "Roc",
+          "confusionAvec": "Bulle"
+        },
+        {
+          "id": "q3-a",
+          "libelle": "la lampe ne marche plus",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-b",
+          "libelle": "le cristal est bleu",
+          "confusionAvec": "la lampe ne marche plus"
+        },
+        {
+          "id": "q3-c",
+          "libelle": "Bulle a une corde",
+          "confusionAvec": "la lampe ne marche plus"
+        },
+        {
+          "id": "q4-a",
+          "libelle": "le cristal",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-b",
+          "libelle": "Gobi",
+          "confusionAvec": "le cristal"
+        },
+        {
+          "id": "q4-c",
+          "libelle": "le sac",
+          "confusionAvec": "le cristal"
+        },
+        {
+          "id": "q5-a",
+          "libelle": "la lumière du cristal",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-b",
+          "libelle": "la lampe",
+          "confusionAvec": "la lumière du cristal"
+        },
+        {
+          "id": "q5-c",
+          "libelle": "la corde",
+          "confusionAvec": "la lumière du cristal"
+        }
+      ],
+      "competence": "comp.inference"
+    }
+  }
+}

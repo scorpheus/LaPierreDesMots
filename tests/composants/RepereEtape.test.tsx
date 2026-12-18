@@ -14,7 +14,11 @@ import type { ReactElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { FournisseurRepereEtape, RepereEtape } from '../../client/src/activite/RepereEtape.js';
-import { RACINE_DEPOT } from '../configuration/preparation.js';
+import { creerMagasin } from '@client/etat/magasin';
+import { FournisseurJeu } from '@client/etat/services';
+import { creerHaptiqueMuette } from '@client/gamefeel/haptique-navigateur';
+import { creerRetourSensoriel } from '@client/gamefeel/retour';
+import { RACINE_DEPOT, servicesDeTest } from '../configuration/preparation.js';
 
 afterEach(cleanup);
 
@@ -148,5 +152,53 @@ describe('etape.css — le texte ne s’anime jamais', () => {
     const horsMedia = css.replace(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}/g, '');
     expect(horsMedia).not.toMatch(/animation\s*:/);
     expect(css).toMatch(/\[data-animations='vives'\]/);
+  });
+});
+
+describe('T12 — un petit son court et neutre quand l’étape change', () => {
+  // Parent, 18 déc. 2026, T12 question 3 : « Oui, un petit son ». Rien n'est synthétisé à
+  // l'exécution hors des recettes livrées : c'est `transition-noeud` (« court, neutre, sans
+  // célébration », client/src/services/audio-tone.ts), joué par le service audio du jeu, donc
+  // muet quand le son du jeu est coupé, comme tous les effets.
+  function monterAvecAudio(): {
+    readonly effets: readonly string[];
+    readonly changer: (rang: number) => void;
+  } {
+    const base = servicesDeTest();
+    const haptique = creerHaptiqueMuette();
+    const jeu = {
+      ...base,
+      haptique,
+      retour: creerRetourSensoriel({
+        audio: base.audio,
+        haptique,
+        animationsDesactivees: true,
+        emettreParticules: () => undefined,
+      }),
+    };
+    const magasin = creerMagasin(jeu);
+    const arbre = (rang: number): ReactElement => (
+      <FournisseurJeu valeur={{ services: jeu, magasin }}>
+        <RepereEtape moteur="phrase" rang={rang} total={3} animationsDesactivees />
+      </FournisseurJeu>
+    );
+    const { rerender } = render(arbre(1));
+    return { effets: base.audio.effets, changer: (rang) => rerender(arbre(rang)) };
+  }
+
+  it('aucun son à l’ouverture, un son à chaque changement d’étape, aucun sans changement', () => {
+    const { effets, changer } = monterAvecAudio();
+    expect(effets).toEqual([]);
+    changer(2);
+    expect(effets).toEqual(['transition-noeud']);
+    changer(2);
+    expect(effets).toEqual(['transition-noeud']);
+    changer(3);
+    expect(effets).toEqual(['transition-noeud', 'transition-noeud']);
+  });
+
+  it('monté seul, sans jeu autour (galerie, tests de moteur) : aucun son, aucune erreur', () => {
+    const { rerender } = render(<RepereEtape moteur="phrase" rang={1} total={3} animationsDesactivees />);
+    expect(() => rerender(<RepereEtape moteur="phrase" rang={2} total={3} animationsDesactivees />)).not.toThrow();
   });
 });

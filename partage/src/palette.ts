@@ -56,7 +56,7 @@ export const PALETTE: Readonly<Record<JetonCouleur, string>> = {
  * | `jaune` | jeton `soleil` (v2 § 9.2) |
  * | `bleu` | jeton `lagon` (v2 § 9.2) |
  * | `rose` | jeton `framboise` (v2 § 9.2) |
- * | `noir` | jeton `trait` (v2 § 9.2) |
+ * | `noir` | vrai noir `#101010` : demande du parent, 18 déc. 2026 (T26, « bleu foncer et pas noir, a mettre en noir ») ; avant, le jeton `trait` |
  * | `blanc` | jeton `parchemin` (v2 § 9.2) |
  * | `gris` | jeton `grisaille` (v2 § 9.2) |
  * | `brun` | cheveux châtains de la v2 § 4.1 |
@@ -71,7 +71,7 @@ export const NUANCIER: Readonly<Record<CouleurColoriage, string>> = {
   violet: '#8B5CF6',
   rose: '#FF5D8F',
   brun: '#7A5230',
-  noir: '#1B2440',
+  noir: '#101010',
   blanc: '#FFF6E3',
   gris: '#8E97A8',
 };

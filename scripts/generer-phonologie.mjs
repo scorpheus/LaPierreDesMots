@@ -244,14 +244,54 @@ export const VERBES_DE_CONSIGNE = Object.freeze([
 ]);
 
 /**
+ * Les noms propres du monde du jeu : personnages et lieux. Ils ne sont pas du vocabulaire et
+ * n'ont pas à entrer au lexique ; ils sont ÉNUMÉRÉS, jamais devinés (« les mots capitalisés
+ * passent » laisserait entrer n'importe quoi). Liste d'abord tenue dans
+ * `scripts/valider-brouillons.mjs`, partagée ici le 18 déc. 2026 pour que le contrôle des
+ * exercices livrés (`tests/unitaires/phonologie-couverture.test.ts`) lise la même.
+ */
+export const NOMS_DU_MONDE = Object.freeze([
+  'gobi', 'filou', 'bulle', 'roc', 'plume', 'clairiere', 'galeries', 'pierre',
+  // Les deux compagnons nommés par le parent le 18 déc. 2026.
+  'nenu', 'braise',
+]);
+
+/** Un nom propre du monde du jeu ? Comparaison normalisée, sans pluriel ni féminin. */
+export function estUnNomDuMonde(mot) {
+  return NOMS_DU_MONDE.map(normaliser).includes(normaliser(mot));
+}
+
+/**
+ * LES MOTS PERMIS PAR LE PARENT, 18 décembre 2026.
+ *
+ * Question posée : « J'ajoute une liste de mots permis : pour le français nom, verbe, adjectif,
+ * ensuite, enfin, après, avant, content, triste, peur, heureux ; pour les maths centaine,
+ * dizaine, unité, cent, mille, somme, différence ? » Réponse : « Oui, les deux listes ».
+ *
+ * Même discipline que M3 : la liste est nommée et datée, pour que le chiffre honnête reste
+ * lisible (« il a fallu inscrire ces mots-là »). Rien d'autre n'y entre sans une nouvelle
+ * réponse du parent.
+ */
+export const MOTS_PERMIS_PAR_LE_PARENT = Object.freeze([
+  // Français — grammaire et liaisons du chantier CE1-CE2
+  'nom', 'verbe', 'adjectif', 'ensuite', 'enfin', 'après', 'avant', 'content', 'triste',
+  'peur', 'heureux',
+  // Maths — numération et calcul
+  'centaine', 'dizaine', 'unité', 'cent', 'mille', 'somme', 'différence',  // Seconde réponse du même jour, avant la publication : « Oui, ajoute-les » (marchons, marcher,
+  // danser, propres, communs, majuscule, contraire).
+  'marcher', 'marchons', 'danser', 'propre', 'commun', 'majuscule', 'contraire',
+]);
+
+/**
  * Le lexique CE1 opposable : mots outils + noms et verbes + verbes de consigne + les entrées
- * inscrites par M3.
+ * inscrites par M3 + les mots permis par le parent le 18 déc. 2026.
  *
  * Aucun mot hors de cette liste — au pluriel et au féminin près, voir `estAuLexique`.
  */
 export const LEXIQUE_CE1 = Object.freeze(
   [...new Set([
     ...MOTS_OUTILS, ...NOMS_ET_VERBES, ...VERBES_DE_CONSIGNE, ...MOTS_INSCRITS_PAR_M3,
+    ...MOTS_PERMIS_PAR_LE_PARENT,
   ])].sort(),
 );
 

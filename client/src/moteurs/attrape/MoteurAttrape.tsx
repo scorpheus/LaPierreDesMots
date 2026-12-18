@@ -142,7 +142,36 @@ interface BoiteCible {
   /** Emprise de la boîte pendant la dérive, employée par la grille. */
   readonly largeur: number;
   readonly hauteur: number;
+  /** Amplitude de la dérive, en px, de part et d'autre (0 sans animation). */
+  readonly deriveX?: number;
+  readonly deriveY?: number;
 }
+
+/**
+ * Amplitude de la dérive d'une cible, tirée de son identifiant (hachage pur), multipliée par
+ * `facteurX` et `facteurY`. La grille réserve EXACTEMENT cette amplitude autour du bouton — plus les 30 px
+ * uniformes d'avant, qui grandissaient chaque cible de 60 px en hauteur et faisaient défiler
+ * E59 (retour du parent, 18 déc. 2026).
+ */
+function amplitudeDerive(id: string, facteurX: number, facteurY: number): { readonly dx: number; readonly dy: number } {
+  const h = hacher(id);
+  return {
+    dx: Math.round((14 + (h % 5) * 4) * facteurX),
+    dy: Math.round((10 + ((h >> 3) % 4) * 3) * facteurY),
+  };
+}
+
+/**
+ * Les essais, du plus confortable au plus serré, pour que la grille tienne dans la zone :
+ * d'abord des dessins plus petits (jamais sous `IMAGE_MIN`), puis une dérive moins ample, puis
+ * une dérive seulement verticale (une rangée de plus tient en largeur), et en dernier des cibles
+ * immobiles. Mesuré le 18 déc. 2026 : E59 (14 cibles, 8 dessins) en 1100×700 ne tient pas même
+ * à demi-dérive (628 px demandés pour 478 px de scène) ; mieux vaut une cible qui bouge à peine
+ * qu'une page qui défile (retour du parent E59).
+ */
+const ESSAIS_AJUSTEMENT: readonly { readonly image: number; readonly deriveX: number; readonly deriveY: number }[] =
+  [[1, 1], [0.5, 0.5], [0, 0.5], [0, 0.25], [0, 0]].flatMap(([deriveX, deriveY]) =>
+    [1, 0.85, 0.7, 0.6, 0.5].map((image) => ({ image, deriveX: deriveX as number, deriveY: deriveY as number })));
 
 /** Côté court minimal d'une image de contenu (`--socle-image-min`, contrat du socle S4). */
 const IMAGE_MIN = 96;
@@ -151,21 +180,13 @@ const IMAGE_MIN = 96;
 const GARNITURE_CIBLE_X = 20 + 4;
 const GARNITURE_CIBLE_Y = 12 + 4;
 
-/**
- * Le repli d'`attrape` est une vraie grille intrinsèque, pas un simple drapeau de collision.
- * La hauteur retournée est celle dont le plateau a besoin : l'appelant l'ajoute donc au flux
- * vertical avant de poser les boutons. Une boîte ne sera jamais ensuite re-clampée sur une autre.
- */
-export function composerGrilleCibles(
-  boites: readonly BoiteCible[],
-  largeurCadre: number,
-): {
-  readonly positions: ReadonlyMap<string, readonly [number, number]>;
-  readonly hauteur: number;
-  readonly chevauchements: number;
-  readonly horsBornes: number;
-} {
-  const largeurUtile = Math.max(CIBLE_MIN, largeurCadre - 2 * MARGE);
+const largeurDeLigne = (ligne: readonly BoiteCible[]): number =>
+  ligne.reduce((somme, boite) => somme + boite.largeur, 0) + MARGE * Math.max(0, ligne.length - 1);
+const hauteurDeLigne = (ligne: readonly BoiteCible[]): number =>
+  Math.max(0, ...ligne.map((boite) => boite.hauteur));
+
+/** Rangées gloutonnes, dans l'ordre d'affichage : le moins de rangées que permet la largeur. */
+function rangerGlouton(boites: readonly BoiteCible[], largeurUtile: number): BoiteCible[][] {
   const lignes: BoiteCible[][] = [];
   let ligne: BoiteCible[] = [];
   let largeurLigne = 0;
@@ -181,27 +202,171 @@ export function composerGrilleCibles(
     }
   }
   if (ligne.length > 0) lignes.push(ligne);
+  return lignes;
+}
+
+/** `rangees` rangées de effectifs égaux à une cible près, dans l'ordre d'affichage. */
+function rangerEquilibre(boites: readonly BoiteCible[], rangees: number): BoiteCible[][] {
+  const base = Math.floor(boites.length / rangees);
+  const enPlus = boites.length % rangees;
+  const lignes: BoiteCible[][] = [];
+  let debut = 0;
+  for (let r = 0; r < rangees; r += 1) {
+    const effectif = base + (r < enPlus ? 1 : 0);
+    lignes.push(boites.slice(debut, debut + effectif));
+    debut += effectif;
+  }
+  return lignes;
+}
+
+/**
+ * `rangees` rangées composées cible par cible, sans exiger qu'une rangée soit un morceau
+ * contigu de l'ordre d'affichage ; `null` si une cible ne trouve aucune place ou si une rangée
+ * reste vide. Deux façons de choisir :
+ * - `reparti` : dans l'ordre d'affichage, chaque cible va dans la rangée la moins remplie qui
+ *   la reçoit encore ;
+ * - `decroissant` : de la plus large à la plus étroite, chaque cible va dans la première rangée
+ *   qui la reçoit (le rangement classique d'une boîte, qui loge ce que l'ordre tiré ne loge pas).
+ * Dans chaque rangée, les cibles reprennent l'ordre d'affichage : le mélange reste un mélange.
+ */
+function rangerParRangees(
+  boites: readonly BoiteCible[],
+  rangees: number,
+  largeurUtile: number,
+  facon: 'reparti' | 'decroissant',
+): BoiteCible[][] | null {
+  const rang = new Map(boites.map((boite, i) => [boite.id, i] as const));
+  const ordre = facon === 'reparti'
+    ? boites
+    : [...boites].sort((a, b) => b.largeur - a.largeur || (rang.get(a.id) as number) - (rang.get(b.id) as number));
+  const lignes: BoiteCible[][] = Array.from({ length: rangees }, () => []);
+  const largeurs = new Array<number>(rangees).fill(0);
+  for (const boite of ordre) {
+    let choisie = -1;
+    for (let r = 0; r < rangees; r += 1) {
+      const suivante = (largeurs[r] as number) === 0 ? boite.largeur : (largeurs[r] as number) + MARGE + boite.largeur;
+      if (suivante > largeurUtile) continue;
+      if (choisie === -1) {
+        choisie = r;
+        if (facon === 'decroissant') break;
+      } else if ((largeurs[r] as number) < (largeurs[choisie] as number)) {
+        choisie = r;
+      }
+    }
+    if (choisie === -1) return null;
+    const ligne = lignes[choisie] as BoiteCible[];
+    largeurs[choisie] = ligne.length === 0 ? boite.largeur : (largeurs[choisie] as number) + MARGE + boite.largeur;
+    ligne.push(boite);
+  }
+  if (lignes.some((ligne) => ligne.length === 0)) return null;
+  return lignes.map((ligne) => ligne.sort((a, b) => (rang.get(a.id) as number) - (rang.get(b.id) as number)));
+}
+
+/**
+ * La grille des cibles. Deux régimes, une seule règle : jamais une cible sur une autre.
+ *
+ * - **La zone a une hauteur connue et la grille y tient** (tablette, PC) : retours du parent
+ *   E59 (« tout devrait rentrer dans la page sans avoir a scroller ») et T24 (« tout mettre dans
+ *   l'image en vertical pour ne pas avoir de trou »). On choisit le nombre de rangées qui laisse
+ *   le moins de vide, en hauteur comme en largeur, puis on RÉPARTIT rangées et cibles sur toute
+ *   la zone : plus de grille tassée en haut et de trou dessous. Des rangées contiguës dans
+ *   l'ordre d'affichage d'abord ; si aucune ne tient, des rangées composées cible par cible
+ *   (`rangerParRangees`), parce que l'ordre est tiré à chaque session (E59, 18 déc.).
+ * - **Sinon** (petit téléphone, ou hauteur inconnue) : le filet d'avant. Rangées tassées depuis
+ *   le haut, et la hauteur retournée est celle dont le plateau a besoin : l'appelant la pose en
+ *   hauteur minimale et la page défile.
+ */
+export function composerGrilleCibles(
+  boites: readonly BoiteCible[],
+  largeurCadre: number,
+  hauteurDisponible = 0,
+): {
+  readonly positions: ReadonlyMap<string, readonly [number, number]>;
+  readonly hauteur: number;
+  readonly tient: boolean;
+  readonly chevauchements: number;
+  readonly horsBornes: number;
+} {
+  const largeurUtile = Math.max(CIBLE_MIN, largeurCadre - 2 * MARGE);
+  const glouton = rangerGlouton(boites, largeurUtile);
+  const hauteurTassee = glouton.reduce((somme, ligne) => somme + hauteurDeLigne(ligne) + MARGE, MARGE);
+
+  let lignes = glouton;
+  let tient = false;
+  // Le plus grand vide relatif, en hauteur ou dans une rangée : plus il est petit, mieux c'est.
+  const scoreDeVide = (essai: readonly (readonly BoiteCible[])[], hauteurs: number): number => {
+    const videVertical = (hauteurDisponible - hauteurs) / (essai.length + 1) / hauteurDisponible;
+    const videHorizontal = Math.max(...essai.map((ligne) =>
+      (largeurCadre - largeurDeLigne(ligne) + MARGE * (ligne.length - 1)) / (ligne.length + 1) / largeurCadre));
+    return Math.max(videVertical, videHorizontal);
+  };
+  if (hauteurDisponible > 0 && boites.length > 0 && hauteurTassee <= hauteurDisponible) {
+    tient = true;
+    let meilleurScore = Number.POSITIVE_INFINITY;
+    for (let rangees = glouton.length; rangees <= boites.length; rangees += 1) {
+      const equilibre = rangerEquilibre(boites, rangees);
+      const trop = (ligne: readonly BoiteCible[]): boolean => largeurDeLigne(ligne) > largeurUtile;
+      const essai = rangees === glouton.length && equilibre.some(trop) ? glouton : equilibre;
+      if (essai.some((ligne) => largeurDeLigne(ligne) > largeurUtile)) continue;
+      const hauteurs = essai.reduce((somme, ligne) => somme + hauteurDeLigne(ligne), 0);
+      // Plus de rangées ne fait que grandir : dès que ça ne tient plus, on s'arrête.
+      if (hauteurs + MARGE * (rangees + 1) > hauteurDisponible) break;
+      const score = scoreDeVide(essai, hauteurs);
+      if (score < meilleurScore) {
+        meilleurScore = score;
+        lignes = essai;
+      }
+    }
+  }
+
+  // E59, 18 déc. 2026 : vert seul, rouge dans la campagne complète. L'ordre d'affichage est
+  // tiré à chaque session ; en rangées contiguës, certains ordres de volcan-09 demandaient
+  // 4 rangées en 1100×700 (582 px pour 478) alors que les mêmes cibles tiennent en 3. Quand
+  // aucune rangée contiguë ne tient, on choisit donc la rangée de chaque cible. Les grilles
+  // qui tenaient déjà ne changent pas.
+  if (!tient && hauteurDisponible > 0 && boites.length > 0) {
+    let meilleurScore = Number.POSITIVE_INFINITY;
+    for (let rangees = 1; rangees <= boites.length; rangees += 1) {
+      for (const facon of ['reparti', 'decroissant'] as const) {
+        const essai = rangerParRangees(boites, rangees, largeurUtile, facon);
+        if (essai === null) continue;
+        const hauteurs = essai.reduce((somme, ligne) => somme + hauteurDeLigne(ligne), 0);
+        if (hauteurs + MARGE * (rangees + 1) > hauteurDisponible) continue;
+        const score = scoreDeVide(essai, hauteurs);
+        if (score < meilleurScore) {
+          meilleurScore = score;
+          lignes = essai;
+          tient = true;
+        }
+      }
+    }
+  }
 
   const positions = new Map<string, readonly [number, number]>();
-  let y = MARGE;
+  const sommeHauteurs = lignes.reduce((somme, ligne) => somme + hauteurDeLigne(ligne), 0);
+  const ecartVertical = tient ? (hauteurDisponible - sommeHauteurs) / (lignes.length + 1) : MARGE;
+  let y = ecartVertical;
   for (const courante of lignes) {
-    const hauteurLigne = Math.max(...courante.map((boite) => boite.hauteur));
-    const largeurDeLaLigne = courante.reduce((somme, boite) => somme + boite.largeur, 0) + MARGE * (courante.length - 1);
-    let x = MARGE + Math.max(0, (largeurUtile - largeurDeLaLigne) / 2);
+    const hauteurLigne = hauteurDeLigne(courante);
+    const largeurBoites = courante.reduce((somme, boite) => somme + boite.largeur, 0);
+    // Répartie : le vide de la rangée se partage également entre les cibles et les bords.
+    const ecart = tient ? (largeurCadre - largeurBoites) / (courante.length + 1) : MARGE;
+    let x = tient ? ecart : MARGE + Math.max(0, (largeurUtile - largeurDeLigne(courante)) / 2);
     for (const boite of courante) {
       positions.set(boite.id, [x + boite.largeur / 2, y + hauteurLigne / 2]);
-      x += boite.largeur + MARGE;
+      x += boite.largeur + ecart;
     }
-    y += hauteurLigne + MARGE;
+    y += hauteurLigne + ecartVertical;
   }
+  const hauteur = tient ? hauteurDisponible : y;
   let chevauchements = 0;
   let horsBornes = 0;
   for (let i = 0; i < boites.length; i += 1) {
     const boite = boites[i] as BoiteCible;
     const position = positions.get(boite.id) as readonly [number, number];
     if (
-      position[0] - boite.largeur / 2 < MARGE || position[0] + boite.largeur / 2 > largeurCadre - MARGE ||
-      position[1] - boite.hauteur / 2 < MARGE || position[1] + boite.hauteur / 2 > y - MARGE
+      position[0] - boite.largeur / 2 < MARGE - 0.5 || position[0] + boite.largeur / 2 > largeurCadre - MARGE + 0.5 ||
+      position[1] - boite.hauteur / 2 < MARGE - 0.5 || position[1] + boite.hauteur / 2 > hauteur - MARGE + 0.5
     ) horsBornes += 1;
     for (let j = i + 1; j < boites.length; j += 1) {
       const autre = boites[j] as BoiteCible;
@@ -212,7 +377,7 @@ export function composerGrilleCibles(
       ) chevauchements += 1;
     }
   }
-  return { positions, hauteur: y, chevauchements, horsBornes };
+  return { positions, hauteur, tient, chevauchements, horsBornes };
 }
 
 export function MoteurAttrape(
@@ -318,10 +483,37 @@ export function MoteurAttrape(
    * téléphone manque de hauteur, le plateau devient plus haut et le parent défile : jamais une
    * prise n'est empilée sous une autre.
    */
-  const boitesCibles = useMemo<readonly BoiteCible[]>(() => {
-    const margeDerive = animationsDesactivees ? 0 : 30;
-    return ciblesAffichees.map((cible) => {
-      const texte = mesurerTexte(cible.libelle, reglages);
+  // La hauteur DISPONIBLE se lit sur la scène du socle, pas sur la zone : la zone peut recevoir
+  // une hauteur minimale (le filet du téléphone), la scène jamais — sa hauteur vient de l'écran.
+  // Mesurer la zone ferait une boucle : la grille grandit la zone, qui annonce plus de place.
+  const [hauteurScene, fixerHauteurScene] = useState(0);
+  useEffect(() => {
+    const scene = racine.current?.parentElement;
+    if (scene === null || scene === undefined) return undefined;
+    const relever = (): void => {
+      const style = getComputedStyle(scene);
+      const interieur = scene.clientHeight -
+        (Number.parseFloat(style.paddingTop) || 0) - (Number.parseFloat(style.paddingBottom) || 0);
+      fixerHauteurScene(Math.max(0, Math.floor(interieur)));
+    };
+    relever();
+    if (typeof ResizeObserver !== 'function') return undefined;
+    const observateur = new ResizeObserver(relever);
+    observateur.observe(scene);
+    return () => {
+      observateur.disconnect();
+    };
+  }, [racine]);
+
+  const calculerBoites = useCallback((echelleImage: number, deriveX: number, deriveY: number): readonly BoiteCible[] =>
+    ciblesAffichees.map((cible) => {
+      const { dx, dy } = animationsDesactivees ? { dx: 0, dy: 0 } : amplitudeDerive(cible.id, deriveX, deriveY);
+      // Une cible dessinée n'affiche pas son mot (`.attrape-libelle-cache`, lu par le lecteur
+      // d'écran seulement) : il ne doit donc pas élargir le bouton. Mesuré le 18 déc. sur E59 :
+      // « cheval » portait un bouton de 165 px pour un dessin de 96 px, une rangée de trop.
+      const texte = cible.asset !== null && cible.asset !== undefined
+        ? { largeur: 0, hauteur: 0 }
+        : mesurerTexte(cible.libelle, reglages);
       // La grille définit sa hauteur : ses images ne peuvent donc pas être dimensionnées
       // depuis cette même hauteur (boucle ResizeObserver après rotation). La largeur seule
       // règle le raster ; les cibles textuelles n'ont pas de boîte d'image fictive.
@@ -329,8 +521,8 @@ export function MoteurAttrape(
         // Le grand écran ajoute de l'espace, pas des dessins plus grands que leur taille prévue.
         1,
         cadre.largeur / vb.largeur,
-        (cadre.largeur - 2 * MARGE - 2 * margeDerive - 2 * GARNITURE_CIBLE_X) / Math.max(1, cible.taille[0]),
-      ));
+        (cadre.largeur - 2 * MARGE - 2 * dx - 2 * GARNITURE_CIBLE_X) / Math.max(1, cible.taille[0]),
+      )) * echelleImage;
       const illustree = cible.asset !== null && cible.asset !== undefined;
       // Une image ne descend jamais sous IMAGE_MIN de côté court : c'est la grille qui s'adapte.
       const brutL = illustree ? cible.taille[0] * echelleRaster : 0;
@@ -346,23 +538,39 @@ export function MoteurAttrape(
         hauteurBouton,
         largeurRaster,
         hauteurRaster,
-        largeur: largeurBouton + 2 * margeDerive,
-        hauteur: hauteurBouton + 2 * margeDerive,
+        largeur: largeurBouton + 2 * dx,
+        hauteur: hauteurBouton + 2 * dy,
+        deriveX: dx,
+        deriveY: dy,
       };
-    });
-  }, [animationsDesactivees, ciblesAffichees, reglages, cadre.largeur, vb.largeur]);
-  const grilleCibles = useMemo(
-    () => composerGrilleCibles(boitesCibles, cadre.largeur),
-    [boitesCibles, cadre.largeur],
-  );
+    }), [animationsDesactivees, ciblesAffichees, reglages, cadre.largeur, vb.largeur]);
+
+  // E59 et T24 : le premier essai qui tient dans la scène l'emporte ; si aucun ne tient (petit
+  // téléphone), le dernier, le plus serré, et la page défile (filet).
+  const { boitesCibles, grilleCibles, ajustement } = useMemo(() => {
+    let dernier: {
+      boitesCibles: readonly BoiteCible[];
+      grilleCibles: ReturnType<typeof composerGrilleCibles>;
+      ajustement: string;
+    } | null = null;
+    for (const essai of ESSAIS_AJUSTEMENT) {
+      const boites = calculerBoites(essai.image, essai.deriveX, essai.deriveY);
+      const grille = composerGrilleCibles(boites, cadre.largeur, hauteurScene);
+      dernier = {
+        boitesCibles: boites,
+        grilleCibles: grille,
+        ajustement: `image ${String(essai.image)} · dérive ${String(essai.deriveX)} × ${String(essai.deriveY)}`,
+      };
+      if (grille.tient) break;
+    }
+    return dernier as NonNullable<typeof dernier>;
+  }, [calculerBoites, cadre.largeur, hauteurScene]);
   const boiteCibleParId = useMemo(
     () => new Map(boitesCibles.map((boite) => [boite.id, boite])),
     [boitesCibles],
   );
-  const hauteurMinimumScene = useMemo(() => {
-    // Le pied est hors de la zone : seule la grille compte.
-    return `${String(grilleCibles.hauteur + hauteurBande)}px`;
-  }, [grilleCibles.hauteur, hauteurBande]);
+  // Le pied est hors de la zone : seule la grille compte, et seulement quand elle ne tient pas.
+  const hauteurMinimumScene = grilleCibles.tient ? undefined : `${String(grilleCibles.hauteur + hauteurBande)}px`;
 
   // --- la recoloration : cascade des cibles BONNES, par étape --------------------
   const listesParEtape = useMemo(
@@ -426,6 +634,9 @@ export function MoteurAttrape(
             data-chevauchements={String(grilleCibles.chevauchements)}
             data-hors-bornes={String(grilleCibles.horsBornes)}
             data-disposition="grille-intrinseque"
+            data-grille-tient={grilleCibles.tient ? 'oui' : 'non'}
+            data-hauteur-scene={String(hauteurScene)}
+            data-ajustement={ajustement}
             className="attrape-calque attrape-cibles"
           >
             {ciblesAffichees.map((cible) => {
@@ -472,8 +683,9 @@ export function MoteurAttrape(
               const derive: CSSProperties = animationsDesactivees
                 ? {}
                 : ({
-                    '--derive-dx': `${String(14 + (h % 5) * 4)}px`,
-                    '--derive-dy': `${String(10 + ((h >> 3) % 4) * 3)}px`,
+                    // L'amplitude que la grille a réservée, pas une autre.
+                    '--derive-dx': `${String(boite?.deriveX ?? 0)}px`,
+                    '--derive-dy': `${String(boite?.deriveY ?? 0)}px`,
                     '--derive-duree': `${String(2600 + (h % 900))}ms`,
                     '--derive-delai': `-${String(h % 2600)}ms`,
                   } as CSSProperties);

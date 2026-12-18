@@ -208,7 +208,8 @@ for (const format of FORMATS) {
         if (format.grand) {
           if (r.horsEcran.length > 0) n('S1 tout à l’écran', `${String(r.horsEcran.length)} commande(s) cachée(s) : ${r.horsEcran.slice(0, 4).join(' | ')}`);
           if (r.defilementPage > 1) n('S2 pas de défilement', `${String(r.defilementPage)} px`);
-        } else if (!r.ecouteVisible) {
+        } else if (!r.clipNul && !r.ecouteVisible) {
+          // Décision du parent, 18 déc. 2026 : « Enlève les voix. » Aucune voix n'est plus exigée ; un clip qui existe doit rester juste. Le bouton n'est jugé que là où un clip existe.
           n('S1 tout à l’écran', 'bouton écouter hors écran');
         }
         if (r.ciblesPetites.length > 0) n('S3 cibles', r.ciblesPetites.slice(0, 4).join(' | '));
@@ -218,7 +219,7 @@ for (const format of FORMATS) {
           if (r.guide.cote < SEUILS.guide) n('S5 Gobi', `dessin ${String(r.guide.cote)} px`);
           if (r.guide.stade !== monde.gobi.stade) n('S5 Gobi', `stade ${String(r.guide.stade)} ≠ ${monde.gobi.stade}`);
         }
-        if (r.clipNul) n('S7 écoute', 'aucun clip de consigne');
+        // S7 (consigne audible) retirée : Décision du parent, 18 déc. 2026 : « Enlève les voix. » Aucune voix n'est plus exigée ; un clip qui existe doit rester juste.
         if (r.chevauchements.length > 0) n('S8 chevauchements', r.chevauchements.slice(0, 3).join(' | '));
         if (r.masquees.length > 0) n('S10 commande recouverte', r.masquees.slice(0, 3).join(' | '));
         if (r.stylesDeTexte.length > SEUILS.stylesDeTexte) n('S9 styles de texte', r.stylesDeTexte.join(', '));

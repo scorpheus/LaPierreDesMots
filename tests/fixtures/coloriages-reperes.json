@@ -568,5 +568,107 @@
         ]
       }
     ]
+  },
+  {
+    "noeud": "marais-jumeau-21",
+    "habillage": "contenu/habillages/marais-jumeau/brume.habillage.json",
+    "image": "contenu/assets/decors/brume-coloriage-v3.png",
+    "empreinteImage": "5b5c2634653aa3fe483efc8cf673fbed634b7af5b15dbfbc07d5cf969c1ff51f",
+    "methode": "Points observés sur le raster, séparément des masques ; revue visuelle du lot avant intégration.",
+    "cibles": [
+      {
+        "region": "caillou",
+        "objet": "le gros caillou",
+        "interieur": [
+          0.1576,
+          0.6475
+        ],
+        "exterieur": [
+          0.2962,
+          0.6445
+        ]
+      },
+      {
+        "region": "nenuphar-perdu",
+        "objet": "le nénuphar",
+        "interieur": [
+          0.5736,
+          0.833
+        ],
+        "exterieur": [
+          0.5781,
+          0.6758
+        ]
+      },
+      {
+        "region": "ciel",
+        "objet": "le ciel du jour",
+        "interieur": [
+          0.7031,
+          0.1416
+        ],
+        "exterieur": [
+          0.7096,
+          0.4014
+        ]
+      }
+    ]
+  },
+  {
+    "noeud": "volcan-21",
+    "habillage": "contenu/habillages/volcan/forge.habillage.json",
+    "image": "contenu/assets/decors/forge-coloriage-v3.png",
+    "empreinteImage": "69530231e593fca3f9be59cee5631952bbbfd26c856fdd019ba2ef97b63a1be9",
+    "methode": "Points observés sur le raster, séparément des masques ; revue visuelle du lot avant intégration.",
+    "cibles": [
+      {
+        "region": "feu",
+        "objet": "le feu",
+        "interieur": [
+          0.63,
+          0.78
+        ],
+        "exterieur": [
+          0.626,
+          0.604
+        ]
+      },
+      {
+        "region": "seau",
+        "objet": "le seau",
+        "interieur": [
+          0.84,
+          0.692
+        ],
+        "exterieur": [
+          0.741,
+          0.664
+        ]
+      },
+      {
+        "region": "drapeau",
+        "objet": "le grand cristal de gauche",
+        "interieur": [
+          0.064,
+          0.471
+        ],
+        "exterieur": [
+          0.139,
+          0.492
+        ]
+      },
+      {
+        "region": "rideau",
+        "objet": "le grand cristal violet",
+        "interieur": [
+          0.924,
+          0.844
+        ],
+        "exterieur": [
+          0.834,
+          0.906
+        ]
+      }
+    ]
   }
 ]

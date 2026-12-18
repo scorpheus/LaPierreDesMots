@@ -35,7 +35,7 @@ let promesseEnregistrement: Promise<unknown> | null = null;
 const { effacementsParticules, mondeRecompense, progressionRecompense, compositionReprise } = vi.hoisted(() => ({
   compositionReprise: vi.fn(),
   effacementsParticules: vi.fn(),
-  mondeRecompense: { valeur: null as EtatMonde | null },
+  mondeRecompense: { valeur: null as EtatMonde | null, enAttente: null as Promise<EtatMonde> | null },
   progressionRecompense: { valeur: [] as Array<{ noeud: string; etoiles: number }> }
 }));
 
@@ -45,7 +45,7 @@ vi.mock('@client/api/client', async (importOriginal) => {
     ...original,
     composerSortie: compositionReprise,
     calculerCleIdempotence: () => Promise.resolve('cle-de-test'),
-    lireMonde: () => Promise.resolve(mondeRecompense.valeur),
+    lireMonde: () => mondeRecompense.enAttente ?? Promise.resolve(mondeRecompense.valeur),
     lireProgression: () => Promise.resolve(progressionRecompense.valeur),
     enregistrerTentative: (charge: unknown) => {
       enregistrements.push(charge);
@@ -232,9 +232,10 @@ describe('la fin de partie est une réussite, quoi qu’il arrive (R14)', () => 
     } as EtatMonde;
     monter({ etoiles: 2, profil: { id: 'prf-1', prenom: 'Alma' } });
     const scene = document.querySelector('[data-scene-recompense="gobi-joie"]');
-    const gobi = scene?.querySelector<HTMLImageElement>('img');
     expect(scene).not.toBeNull();
     await waitFor(() => {
+      // Le portrait n'existe qu'une fois le stade connu (plan § 1.6) : on le relit à chaque tour.
+      const gobi = scene?.querySelector<HTMLImageElement>('img');
       expect(gobi?.getAttribute('data-stade-gobi')).toBe('crete');
       expect(gobi?.getAttribute('src')).toContain('assets/gobi/stades/stade-5.webp');
     });
@@ -399,9 +400,10 @@ describe('le compagnon de la sortie reste présent jusqu’au résultat', () => 
     const scene = document.querySelector('[data-compagnon-recompense="gobi"]');
     expect(scene).not.toBeNull();
     expect(scene?.getAttribute('data-scene-recompense')).toBe('gobi-joie');
-    expect(scene?.querySelector<HTMLImageElement>('img')?.getAttribute('src')).toContain(
-      'assets/gobi/stades/stade-1.webp'
-    );
+    // Sans profil, le monde n'arrive jamais : la place de Gobi reste réservée, et ce n'est
+    // plus l'œuf qui l'occupe (plan du chantier français § 1.6 ; avant : stade-1.webp).
+    expect(scene?.querySelector('[data-gobi-chargement="oui"]')).not.toBeNull();
+    expect(scene?.querySelector('img[src*="stade-1"]')).toBeNull();
   });
 
   it('conserve Roc à la reprise puis à la clôture de la sortie', () => {
@@ -581,6 +583,69 @@ describe('la récompense suit le plan pédagogique actif', () => {
     expect(document.body.textContent).toContain('Filou rejoint ta bande');
     expect(document.body.textContent).toContain('fanion de la Clairière rejoint le campement');
     expect(document.body.textContent).not.toContain('Encore une fois');
+  });
+
+  // T02, décision du parent du 18 déc. 2026 : « Campement ou carte ». En fin de sortie, quand
+  // la région visée est entièrement faite, « On y va ! » relançait une sortie de RÉVISION
+  // (exercices déjà faits). Il ne reste que « Au campement » et « Voir la carte ».
+  it('en fin de région, ne relance aucune sortie de révision : seulement le campement et la carte', async () => {
+    mondeRecompense.valeur = {
+      carte: {
+        ouvertesEnParallele: 2,
+        regions: [{
+          region: 'clairiere', ordre: 1, ouverte: true, pourcentageColorie: 1,
+          eclatObtenuLe: '2026-09-03T00:00:00.000Z', compagnon: null,
+          noeuds: ['clairiere-03', 'clairiere-04', 'clairiere-05', 'clairiere-06']
+        }]
+      },
+      gobi: { stade: 'crete', formes: [], formeActive: null }, compagnons: [], campement: []
+    } as EtatMonde;
+    progressionRecompense.valeur = ['clairiere-03', 'clairiere-04', 'clairiere-05'].map(
+      (noeud) => ({ noeud, etoiles: 3 })
+    );
+    monter({
+      profil: { id: 'prf-1', prenom: 'Alma' },
+      journalise: false,
+      sortie: { ...PLAN_DE_SORTIE, regionObjectif: 'clairiere' },
+      paquet: {
+        noeud: { id: 'clairiere-06', region: 'clairiere' },
+        exercice: { id: 'ex-06', jeu: { moteur: 'colorie' } },
+        habillage: { id: 'ecole', timings: {} }
+      },
+      resume: resume(0, false)
+    });
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-victoire-region="oui"]')).not.toBeNull();
+    });
+    expect(document.querySelector('[data-action="continuer-region"]')).toBeNull();
+    expect(document.querySelector('[data-action="exercice-suivant"]')).toBeNull();
+    expect(document.querySelector('[data-action="fin-sortie"]')).not.toBeNull();
+    expect(document.querySelector('[data-action="voir-carte"]')).not.toBeNull();
+    expect(compositionReprise).not.toHaveBeenCalled();
+  });
+
+  // Plan § 1.6 : Gobi s'affichait en œuf le temps que le monde arrive. Tant que le stade
+  // n'est pas connu, aucun personnage faux n'est montré.
+  it('ne montre jamais Gobi en œuf pendant que le monde se charge', async () => {
+    let livrer: (monde: EtatMonde) => void = () => undefined;
+    mondeRecompense.enAttente = new Promise<EtatMonde>((resoudre) => { livrer = resoudre; });
+    try {
+      monter({ profil: { id: 'prf-1', prenom: 'Alma' }, journalise: false, etoiles: 3,
+        paquet: { noeud: { id: 'clairiere-02', region: 'clairiere' }, habillage: { timings: {} } } });
+      await waitFor(() => expect(document.querySelector('.recompense-gobi')).not.toBeNull());
+      expect(document.querySelector('.recompense-gobi [data-stade-gobi="oeuf"]')).toBeNull();
+      expect(document.querySelector('.recompense-gobi img[src*="stade-1"]')).toBeNull();
+      livrer({
+        carte: { ouvertesEnParallele: 2, regions: [] },
+        gobi: { stade: 'crete', formes: [], formeActive: null }, compagnons: [], campement: []
+      } as unknown as EtatMonde);
+      await waitFor(() => expect(
+        document.querySelector('.recompense-gobi [data-stade-gobi]')?.getAttribute('data-stade-gobi')
+      ).toBe('crete'));
+    } finally {
+      mondeRecompense.enAttente = null;
+    }
   });
 
   it('recompose la destination initiale après une sortie de préparation et garde une issue si le chargement échoue', async () => {

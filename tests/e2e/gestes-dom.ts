@@ -138,7 +138,14 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
     case 'attrape': await toucher('data-cible', attendu); return;
     case 'chemin': await toucher('data-case', attendu); return;
     case 'chrono': await toucher('data-vignette', attendu); return;
-    case 'phrase': await toucher('data-etiquette', attendu); return;
+    case 'phrase': {
+      // T21 (18 déc. 2026) : phrase se joue comme assemble — toucher le mot le PREND, toucher sa case le pose.
+      await toucher('data-etiquette', attendu);
+      const rang = (etat.etapes?.[etat.indexEtape ?? 0] as { solution?: string[] } | undefined)?.solution?.indexOf(attendu!) ?? -1;
+      expect(rang, 'phrase : la case du mot attendu existe').toBeGreaterThanOrEqual(0);
+      await toucher('data-case', String(rang));
+      return;
+    }
     case 'grave': {
       await toucher('data-lettre', etat.trous?.find((trou) => trou.id === attendu)?.attendu);
       return;
@@ -150,7 +157,14 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
       return;
     }
     case 'paires': {
-      const paire = etat.cartes?.filter((carte) => carte.paire === attendu) ?? [];
+      // Un plateau découpé en vagues ne montre que les cartes de la vague en cours : « à rebours »
+      // vise la dernière paire restante dont les deux cartes sont à l'écran (chantier du 18 déc.).
+      const montrees = new Set(await racine.locator('[data-carte]').evaluateAll(
+        (cartes) => cartes.map((carte) => carte.getAttribute('data-carte'))));
+      const visee = etat.etapes?.slice(etat.indexEtape ?? 0).flatMap((etape) => etape.restantes)
+        .filter((id) => (etat.cartes ?? []).filter((carte) => carte.paire === id).every((carte) => montrees.has(carte.id)))
+        .at(-1);
+      const paire = etat.cartes?.filter((carte) => carte.paire === visee) ?? [];
       expect(paire, 'chaque paire comporte deux cartes').toHaveLength(2);
       for (const carte of [...paire].reverse()) await toucher('data-carte', carte.id);
       return;

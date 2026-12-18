@@ -1,0 +1,155 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Piste 3 de l’audit (phrases de 8 à 12 mots, trois ponctuations). Étiquettes en groupes de mots (6 au plus par phrase, borne du schéma). Nasales du Marais présentes (nénuphar, canard, pont, orange).",
+  "id": "marais-jumeau-roseaux-phrase-lecture-01",
+  "version": 1,
+  "titre": "Les longues phrases du lac",
+  "competences": [
+    "comp.phrase.completee",
+    "gph.nasale.an"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "phrase",
+    "habillage": "marais.roseaux",
+    "noeud": "marais-jumeau-20",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Sur un nénuphar, une grenouille verte écoute le gros canard.",
+          "ordre": [
+            "grenouille-1",
+            "grenouille-2",
+            "grenouille-3",
+            "grenouille-4"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Est-ce que le poisson orange est sous le pont du lac ?",
+          "ordre": [
+            "poisson-1",
+            "poisson-2",
+            "poisson-3",
+            "poisson-4",
+            "poisson-5"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Il y a un gros orage sur le lac ce soir !",
+          "ordre": [
+            "orage-1",
+            "orage-2",
+            "orage-3",
+            "orage-4"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        }
+      ],
+      "etiquettes": [
+        {
+          "id": "grenouille-1",
+          "mot": "Sur un nénuphar,",
+          "intrus": false
+        },
+        {
+          "id": "grenouille-2",
+          "mot": "une grenouille verte",
+          "intrus": false
+        },
+        {
+          "id": "grenouille-3",
+          "mot": "écoute",
+          "intrus": false
+        },
+        {
+          "id": "grenouille-4",
+          "mot": "le gros canard.",
+          "intrus": false
+        },
+        {
+          "id": "poisson-1",
+          "mot": "Est-ce que",
+          "intrus": false
+        },
+        {
+          "id": "poisson-2",
+          "mot": "le poisson orange",
+          "intrus": false
+        },
+        {
+          "id": "poisson-3",
+          "mot": "est sous",
+          "intrus": false
+        },
+        {
+          "id": "poisson-4",
+          "mot": "le pont",
+          "intrus": false
+        },
+        {
+          "id": "poisson-5",
+          "mot": "du lac ?",
+          "intrus": false
+        },
+        {
+          "id": "orage-1",
+          "mot": "Il y a",
+          "intrus": false
+        },
+        {
+          "id": "orage-2",
+          "mot": "un gros orage",
+          "intrus": false
+        },
+        {
+          "id": "orage-3",
+          "mot": "sur le lac",
+          "intrus": false
+        },
+        {
+          "id": "orage-4",
+          "mot": "ce soir !",
+          "intrus": false
+        }
+      ],
+      "competence": "comp.phrase.completee"
+    }
+  }
+}

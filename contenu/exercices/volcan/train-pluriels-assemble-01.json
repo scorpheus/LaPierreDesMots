@@ -1,0 +1,121 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Accords en nombre, pluriels en -s, -x et -al/-aux (piste 5, attendus CE1 puis CE2). La consigne dit « les … » sans écrire la forme du pluriel : l'enfant choisit la marque. Le bloc « s » sert à « pommes » mais n'est PAS celui de « bateaux » : le refus à la pose est la leçon. Intrus : « als » (l'erreur classique « chevals ») et « ls ». Le Volcan est la région de « eau » : bateau(x) y est chez lui.",
+  "id": "volcan-train-pluriels-assemble-01",
+  "version": 1,
+  "titre": "Le train des pluriels",
+  "competences": [
+    "enc.pluriel.s",
+    "gph.rare.eau"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "assemble",
+    "habillage": "volcan.train",
+    "noeud": "volcan-31",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Un bateau, deux … Écris le mot.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "bateaux",
+          "solution": [
+            "bloc-bateau",
+            "bloc-x"
+          ],
+          "motsCles": [
+            "bateau",
+            "deux",
+            "écris"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Une pomme, deux … Écris le mot.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "pommes",
+          "solution": [
+            "bloc-pomme",
+            "bloc-s"
+          ],
+          "motsCles": [
+            "pomme",
+            "deux",
+            "écris"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Un cheval, deux … Écris le mot.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "chevaux",
+          "solution": [
+            "bloc-chev",
+            "bloc-aux"
+          ],
+          "motsCles": [
+            "cheval",
+            "deux",
+            "écris"
+          ]
+        }
+      ],
+      "blocs": [
+        {
+          "id": "bloc-bateau",
+          "libelle": "bateau",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-x",
+          "libelle": "x",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-pomme",
+          "libelle": "pomme",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-s",
+          "libelle": "s",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-chev",
+          "libelle": "chev",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-aux",
+          "libelle": "aux",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-als",
+          "libelle": "als",
+          "intrus": true,
+          "confusionAvec": "aux"
+        }
+      ],
+      "competence": "enc.pluriel.s"
+    }
+  }
+}

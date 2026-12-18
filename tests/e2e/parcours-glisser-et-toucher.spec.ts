@@ -56,8 +56,15 @@ function coupDOrdre(attribut: string): (etat: unknown) => Coup {
 }
 
 const CAS: readonly Cas[] = [
-  // E05, le cas du retour : « le chat noir ».
-  { moteur: 'phrase', noeud: 'clairiere-05', zone: '[data-fentes="phrase"]', coup: coupDOrdre('data-etiquette') },
+  {
+    // E05, le cas du retour : « le chat noir ». T21 (18 déc. 2026) : phrase se joue comme
+    // assemble — le mot se pose DANS sa case, touchée ou survolée ; la ligne n'est plus une cible.
+    moteur: 'phrase', noeud: 'clairiere-05', zone: null,
+    coup: new Function('etat', `
+      const e = etat.etapes[etat.indexEtape]; const cle = e.restantes[0];
+      return { piece: '[data-etiquette="' + cle + '"]', place: '[data-moteur="phrase"] [data-case="' + e.solution.indexOf(cle) + '"]', acquis: 'acquis.' + cle };
+    `) as (etat: unknown) => Coup,
+  },
   {
     // Contrat assemble-pose-par-case (12 oct. 2026) : le bloc se pose DANS sa case — la case se
     // touche, ou reçoit le glisser. L'ancienne « ligne du mot » n'est plus une cible.

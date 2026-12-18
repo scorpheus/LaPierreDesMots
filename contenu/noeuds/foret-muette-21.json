@@ -1,0 +1,10 @@
+{
+  "id": "foret-muette-21",
+  "region": "foret-muette",
+  "ordre": 14,
+  "exercice": "foret-muette-message-phrase-lecture-01",
+  "prerequis": [
+    "foret-muette-20"
+  ],
+  "temps": "maitrise"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "galeries-30",
+  "region": "galeries",
+  "ordre": 15,
+  "exercice": "galeries-stalagmites-verbes-assemble-01",
+  "prerequis": [
+    "galeries-14"
+  ],
+  "temps": "maitrise"
+}

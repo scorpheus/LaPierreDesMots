@@ -18,6 +18,7 @@ import type { ReactElement } from 'react';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import Ajv2020 from 'ajv/dist/2020.js';
+import fc from 'fast-check';
 
 import { moteurAttrape } from '@partage/moteurs/attrape/moteur';
 import { MoteurAttrape, composerGrilleCibles } from '@client/moteurs/attrape/MoteurAttrape';
@@ -168,6 +169,75 @@ describe('moteur attrape', () => {
     for (let i = 0; i < positions.length; i += 1) for (let j = i + 1; j < positions.length; j += 1) {
       expect(Math.abs((positions[i] as readonly [number, number])[1] - (positions[j] as readonly [number, number])[1])).toBeGreaterThanOrEqual(124 + 14);
     }
+  });
+
+  // E59 et T24 (18 déc. 2026) : « tout devrait rentrer dans la page sans avoir a scroller »,
+  // « tout mettre dans l'image en vertical pour ne pas avoir de trou ».
+  it('quand la zone a une hauteur connue, la grille y tient et se répartit sans trou', () => {
+    const boites = Array.from({ length: 8 }, (_, i) => ({
+      id: `c${String(i)}`, largeurBouton: 150, hauteurBouton: 90, largeurRaster: 0, hauteurRaster: 0, largeur: 190, hauteur: 120,
+    }));
+    const grille = composerGrilleCibles(boites, 760, 900);
+    expect(grille.tient).toBe(true);
+    expect(grille.hauteur).toBe(900);
+    expect(grille.chevauchements).toBe(0);
+    expect(grille.horsBornes).toBe(0);
+    const bandes = boites.map((b) => (grille.positions.get(b.id) as readonly [number, number])[1])
+      .map((y) => [y - 60, y + 60] as const).sort((a, b) => a[0] - b[0]);
+    let curseur = 0;
+    let trou = 0;
+    for (const [haut, bas] of bandes) { trou = Math.max(trou, haut - curseur); curseur = Math.max(curseur, bas); }
+    trou = Math.max(trou, 900 - curseur);
+    // Tassée en haut (l'ancienne grille), il restait 900 − (2 × 120 + 3 × 14) = 618 px vides dessous.
+    expect(trou / 900).toBeLessThanOrEqual(0.25);
+  });
+
+  it('quand la grille ne tient pas, elle reste tassée et annonce la hauteur du filet', () => {
+    const boites = Array.from({ length: 6 }, (_, i) => ({
+      id: `c${String(i)}`, largeurBouton: 150, hauteurBouton: 90, largeurRaster: 0, hauteurRaster: 0, largeur: 190, hauteur: 120,
+    }));
+    const grille = composerGrilleCibles(boites, 300, 200);
+    expect(grille.tient).toBe(false);
+    expect(grille.hauteur).toBe(6 * 120 + 7 * 14);
+    expect(grille.chevauchements).toBe(0);
+  });
+
+  // E59 (18 déc. 2026) : vert seul, rouge dans la campagne complète. Les boîtes ci-dessous sont
+  // celles de volcan-09 en 1100×700 relevées dans la trace de la campagne (image 0,5, dérive
+  // nulle : 8 dessins de 144 × 128, 6 mots de 86 px de haut), dans l'ORDRE MÉLANGÉ qu'elle a
+  // tiré. En rangées contiguës, cet ordre demande 4 rangées (582 px pour 478) ; la même
+  // somme de largeurs tient en 3 rangées si l'on choisit la rangée de chaque cible. Le mélange
+  // change d'une session à l'autre : la grille doit tenir quel que soit l'ordre tiré.
+  const DESSIN = 144;
+  const boitesE59 = (
+    [
+      ['elephant', 203.52, 86], ['cochon', DESSIN, 128], ['robe', 125.76, 86], ['dauphin', DESSIN, 128],
+      ['quille', DESSIN, 128], ['musique', DESSIN, 128], ['phoque', 164.64, 86], ['queue', DESSIN, 128],
+      ['bouche', 164.64, 86], ['quatre', 164.64, 86], ['vache', DESSIN, 128], ['lune', 125.76, 86],
+      ['cheval', DESSIN, 128], ['phare', DESSIN, 128],
+    ] as const
+  ).map(([id, largeur, hauteur]) => ({
+    id, largeurBouton: largeur, hauteurBouton: hauteur, largeurRaster: 0, hauteurRaster: 0, largeur, hauteur,
+  }));
+
+  it('E59 : la grille de volcan-09 tient en 1100×700 dans l’ordre tiré par la campagne', () => {
+    const grille = composerGrilleCibles(boitesE59, 812, 478);
+    expect(grille.tient).toBe(true);
+    expect(grille.hauteur).toBe(478);
+    expect(grille.chevauchements).toBe(0);
+    expect(grille.horsBornes).toBe(0);
+  });
+
+  it('E59 : la grille de volcan-09 tient en 1100×700 quel que soit l’ordre du mélange', () => {
+    fc.assert(
+      fc.property(fc.shuffledSubarray(boitesE59, { minLength: boitesE59.length }), (ordre) => {
+        const grille = composerGrilleCibles(ordre, 812, 478);
+        expect(grille.tient).toBe(true);
+        expect(grille.chevauchements).toBe(0);
+        expect(grille.horsBornes).toBe(0);
+      }),
+      { seed: 20261218, numRuns: 300 },
+    );
   });
 
   it('borne le raster à la boîte calculée, remplissage et trait compris', () => {

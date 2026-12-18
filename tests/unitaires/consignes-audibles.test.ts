@@ -32,7 +32,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { aUnAudio, lireManifeste } from '@pierre/partage/voix';
+import { lireManifeste } from '@pierre/partage/voix';
 import type { ManifesteVoix } from '@pierre/partage/voix';
 
 import { inviteLibre, recenser } from '../../scripts/recenser-textes.mjs';
@@ -145,13 +145,6 @@ describe('R15 — toute consigne livrée est audible en un tap', () => {
     ).toBeGreaterThan(0);
   });
 
-  it('aucune consigne n’existe uniquement à l’écrit', () => {
-    const muettes = toutes.filter((c) => !aUnAudio(manifeste, c.cle));
-    expect(
-      muettes.map((c) => c.cle),
-      `${String(toutes.length)} consignes livrées, ${String(
-        toutes.length - muettes.length,
-      )} audibles`,
-    ).toEqual([]);
-  });
+  // « aucune consigne n'existe uniquement à l'écrit » (R15) est retiré. Décision du parent, 18 déc. 2026 : « Enlève les voix. » Aucune voix n'est plus exigée ; un clip qui existe doit rester juste.
+
 });

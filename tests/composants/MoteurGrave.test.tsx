@@ -199,7 +199,8 @@ describe('moteur grave', () => {
     const { container } = render(<Harnais />);
     const cartouche = container.querySelector<HTMLElement>('[data-plateau="etape-grave"]');
     // Refonte demandée le 5 septembre : plus de fausse consigne de tracé/écriture.
-    expect(cartouche?.textContent).toContain('Modèle : bal');
+    // Espace insécable avant « : » depuis le 18 déc. 2026 (`TexteColore`, typographie française).
+    expect(cartouche?.textContent).toContain('Modèle\u00A0: bal');
     expect(cartouche?.textContent).not.toContain('Étape');
     expect(cartouche?.textContent).not.toContain('case');
     expect(cartouche?.querySelector('[data-attendu]')).toBeNull();

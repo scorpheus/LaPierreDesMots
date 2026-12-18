@@ -193,14 +193,14 @@
         "$commentaire": { "$ref": "#/$defs/commentaire" },
         "compagnons": {
           "type": "array",
-          "minItems": 4,
-          "maxItems": 4,
+          "minItems": 6,
+          "maxItems": 6,
           "items": {
             "type": "object",
             "additionalProperties": false,
             "required": ["code", "libelle", "valeur", "domaine", "region", "asset", "moteursFavorises", "replique"],
             "properties": {
-              "code": { "enum": ["filou", "bulle", "roc", "plume"] },
+              "code": { "enum": ["filou", "bulle", "roc", "plume", "nenu", "braise"] },
               "libelle": { "type": "string", "minLength": 1, "maxLength": 40 },
               "valeur": { "type": "string", "minLength": 1, "maxLength": 60 },
               "domaine": { "type": "string", "minLength": 1, "maxLength": 120 },

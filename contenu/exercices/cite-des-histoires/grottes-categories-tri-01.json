@@ -1,0 +1,194 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Vocabulaire, catégories génériques (piste 8, attendu CE1 : aliment > fruit > pomme). Deux grottes, deux mots génériques ; les mots spécifiques sont tous au lexique CE1. Pas d'image : le mot se lit.",
+  "id": "cite-des-histoires-grottes-categories-tri-01",
+  "version": 1,
+  "titre": "Les fruits et les animaux",
+  "competences": [
+    "comp.inference",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "cite.rayonnages",
+    "noeud": "cite-des-histoires-25",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les fruits dans la grotte de gauche.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-poire",
+            "mot-prune"
+          ],
+          "motsCles": [
+            "range",
+            "fruit",
+            "gauche"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range un animal à droite, puis un autre.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-taupe",
+            "mot-hibou"
+          ],
+          "motsCles": [
+            "range",
+            "animal",
+            "droite"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range aussi : un fruit à gauche, un animal à droite.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-citron",
+            "mot-renard"
+          ],
+          "motsCles": [
+            "fruit",
+            "animal"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range les derniers mots.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-raisin",
+            "mot-chevre"
+          ],
+          "motsCles": [
+            "range",
+            "dernier",
+            "grotte"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "grotte-un",
+          "libelle": "la grotte de gauche",
+          "critere": "les fruits",
+          "zone": [
+            [
+              60,
+              60
+            ],
+            [
+              440,
+              60
+            ],
+            [
+              440,
+              300
+            ],
+            [
+              60,
+              300
+            ]
+          ]
+        },
+        {
+          "id": "grotte-deux",
+          "libelle": "la grotte de droite",
+          "critere": "les animaux",
+          "zone": [
+            [
+              520,
+              60
+            ],
+            [
+              900,
+              60
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              520,
+              300
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-poire",
+          "libelle": "poire",
+          "asset": null,
+          "receptacleAttendu": "grotte-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-prune",
+          "libelle": "prune",
+          "asset": null,
+          "receptacleAttendu": "grotte-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-taupe",
+          "libelle": "taupe",
+          "asset": null,
+          "receptacleAttendu": "grotte-deux",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-hibou",
+          "libelle": "hibou",
+          "asset": null,
+          "receptacleAttendu": "grotte-deux",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-citron",
+          "libelle": "citron",
+          "asset": null,
+          "receptacleAttendu": "grotte-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-renard",
+          "libelle": "renard",
+          "asset": null,
+          "receptacleAttendu": "grotte-deux",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-raisin",
+          "libelle": "raisin",
+          "asset": null,
+          "receptacleAttendu": "grotte-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-chevre",
+          "libelle": "chèvre",
+          "asset": null,
+          "receptacleAttendu": "grotte-deux",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "comp.inference"
+    }
+  }
+}

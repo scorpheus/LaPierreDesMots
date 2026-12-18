@@ -1,0 +1,155 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Piste 3 de l’audit (phrases de 8 à 12 mots, trois ponctuations). Étiquettes en groupes de mots. Pluriels en -s de la Forêt (renards, grands arbres, feuilles). Phrase 1 ramenée à 4 étiquettes courtes : à 5 étiquettes longues, la page défilait de 13 px en 1100×700 (garde du socle, 18 déc.).",
+  "id": "foret-muette-message-phrase-lecture-01",
+  "version": 1,
+  "titre": "Les longs messages de la forêt",
+  "competences": [
+    "comp.phrase.completee",
+    "enc.pluriel.s"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "phrase",
+    "habillage": "foret.message",
+    "noeud": "foret-muette-21",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Sous le sapin, deux renards ont un nid de feuilles.",
+          "ordre": [
+            "renards-1",
+            "renards-2",
+            "renards-3",
+            "renards-4"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Est-ce que les ours ont froid dans la forêt en hiver ?",
+          "ordre": [
+            "ours-1",
+            "ours-2",
+            "ours-3",
+            "ours-4",
+            "ours-5"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Les grands arbres de la forêt sont rouges et jaunes !",
+          "ordre": [
+            "arbres-1",
+            "arbres-2",
+            "arbres-3",
+            "arbres-4"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        }
+      ],
+      "etiquettes": [
+        {
+          "id": "renards-1",
+          "mot": "Sous le sapin,",
+          "intrus": false
+        },
+        {
+          "id": "renards-2",
+          "mot": "deux renards",
+          "intrus": false
+        },
+        {
+          "id": "renards-3",
+          "mot": "ont un nid",
+          "intrus": false
+        },
+        {
+          "id": "renards-4",
+          "mot": "de feuilles.",
+          "intrus": false
+        },
+        {
+          "id": "ours-1",
+          "mot": "Est-ce que",
+          "intrus": false
+        },
+        {
+          "id": "ours-2",
+          "mot": "les ours",
+          "intrus": false
+        },
+        {
+          "id": "ours-3",
+          "mot": "ont froid",
+          "intrus": false
+        },
+        {
+          "id": "ours-4",
+          "mot": "dans la forêt",
+          "intrus": false
+        },
+        {
+          "id": "ours-5",
+          "mot": "en hiver ?",
+          "intrus": false
+        },
+        {
+          "id": "arbres-1",
+          "mot": "Les grands arbres",
+          "intrus": false
+        },
+        {
+          "id": "arbres-2",
+          "mot": "de la forêt",
+          "intrus": false
+        },
+        {
+          "id": "arbres-3",
+          "mot": "sont",
+          "intrus": false
+        },
+        {
+          "id": "arbres-4",
+          "mot": "rouges et jaunes !",
+          "intrus": false
+        }
+      ],
+      "competence": "comp.phrase.completee"
+    }
+  }
+}

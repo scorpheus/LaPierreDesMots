@@ -40,9 +40,12 @@
   pointer-events: none;
 }
 
-/* Phrases longues : la grille serrée réduit les marges, jamais le corps de lecture. */
+/* Phrases longues : la grille serrée réduit les marges, jamais le corps ni l'interligne de
+   lecture. T13 question 3 (18 déc. 2026) : l'interligne y passait à 1,25 (mesuré en tablette,
+   cite-des-histoires-02 en 800 × 1100, cite-des-histoires-12 en 1100 × 700) ; ce qui ne tient
+   plus à l'interligne du profil se découpe en vagues (`commun/vagues.ts`, décision du 30 oct.). */
 .paires-cartes[data-serree='oui'] { gap: 4px; padding: 4px; }
-.paires-cartes[data-serree='oui'] .paires-carte { padding: 0.1rem 0.25rem; line-height: 1.25; }
+.paires-cartes[data-serree='oui'] .paires-carte { padding: 0.1rem 0.25rem; }
 
 .paires-porteur {
   position: relative;

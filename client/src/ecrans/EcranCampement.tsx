@@ -259,7 +259,8 @@ export function EcranCampement({
     [monde],
   );
 
-  const stade = monde?.gobi.stade ?? "oeuf";
+  // Aucun œuf pendant le chargement (plan du chantier § 1.6) : Gobi et la galerie attendent le vrai stade.
+  const stade = monde?.gobi.stade ?? null;
   const formeActive = monde?.gobi.formes.find((forme) => forme.grapheme === monde.gobi.formeActive);
   const suivant = useMemo(
     () => (monde === null || stades.length === 0 ? null : prochainStade(monde.gobi, stades)),
@@ -436,33 +437,36 @@ export function EcranCampement({
           ))}
         </div>
 
-        <div className="campement-sections">
-          <section className="panneau campement-gobi" aria-label="Gobi">
-            <Gobi
-              aide={null}
-              niveau="aucune"
-              surDemande={null}
-              stade={stade}
-              cristal={formeActive?.cristal ?? null}
-              libelleForme={formeActive?.libelle ?? null}
-              animation="repos"
-              taille={96}
-              surVoirEvolutions={() => {
-                fixerEvolutionsGobiOuvertes(true);
-              }}
-            />
-            {suivant === null ? null : (
-              <p
-                className="zone-lecture campement-gobi-progression"
-                data-prochain-stade={suivant.stade.code}
-                data-formes-restantes={String(suivant.formesRestantes)}
-              >
-                Encore {suivant.formesRestantes} forme(s) et Gobi deviendra « {suivant.stade.libelle}{" "}
-                ».
-              </p>
-            )}
-          </section>
+        {/* T23 (18 déc.) : Gobi sort de la grille des panneaux. En paysage il occupe la bande
+            que la scène laissait vide à sa droite ; en portrait il tient sur une rangée, dessin,
+            bulle et jauge côte à côte. « reorganisation a faire pour ne pas avoir de trou ». */}
+        <section className="panneau campement-gobi" aria-label="Gobi">
+          <Gobi
+            aide={null}
+            niveau="aucune"
+            surDemande={null}
+            stade={stade}
+            cristal={formeActive?.cristal ?? null}
+            libelleForme={formeActive?.libelle ?? null}
+            animation="repos"
+            taille={80}
+            surVoirEvolutions={() => {
+              fixerEvolutionsGobiOuvertes(true);
+            }}
+          />
+          {suivant === null ? null : (
+            <p
+              className="zone-lecture campement-gobi-progression"
+              data-prochain-stade={suivant.stade.code}
+              data-formes-restantes={String(suivant.formesRestantes)}
+            >
+              Encore {suivant.formesRestantes} forme(s) et Gobi deviendra « {suivant.stade.libelle}{" "}
+              ».
+            </p>
+          )}
+        </section>
 
+        <div className="campement-sections">
           <CollectionMaths
             profilId={profil === null ? null : String(profil.id)}
             emplacement="campement"

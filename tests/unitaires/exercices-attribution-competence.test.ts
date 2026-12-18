@@ -93,8 +93,12 @@ const parConfusion = new Set(
  *
  * `gph.rare.gn` a quitté cet inventaire le 2026-09-03 : `volcan-05` travaille réellement
  * le graphème « gn » et le journalise désormais en compétence principale.
+ *
+ * `comp.consigne.multiple` a quitté cet inventaire le 2026-12-18 : les deux coloriages à
+ * consignes enchaînées du chantier CE1-CE2 (`marais-jumeau-21`, `volcan-21`) la travaillent
+ * réellement et la journalisent en compétence principale.
  */
-const MUETTES_CONNUES: readonly string[] = ["comp.consigne.multiple", "gph.rare.ph"];
+const MUETTES_CONNUES: readonly string[] = ["gph.rare.ph"];
 
 describe("attribution des compétences — ce que le journal recevra", () => {
   it("contrôle de la mesure : le recensement porte sur des objets, et il n’est pas vide", () => {
@@ -167,7 +171,17 @@ describe("attribution des compétences — ce que le journal recevra", () => {
 // Accord parent du 9 septembre 2026 : les prérequis portent sur la compétence principale.
 // La mesure passe exactement de 15 à 70 sur 76 ; six nœuds restent hors de ce point fixe.
 // Voir Docs/correction-progression-galeries-2026-09-09.md. Ce témoin ne valide pas un jeu réel.
-const NOEUDS_ATTEIGNABLES_MESURES = 70;
+// Mesure du 2026-12-18 : le chantier CE1-CE2 ajoute 24 nœuds (« Ajouter, garder »). La mesure
+// passe de 70 sur 76 à 92 sur 100. Sur les 76 d'origine seuls, elle reste exactement 70 ; avec les
+// ajouts, l'échantillon de cinq graines atteint 3 anciens nœuds de plus (foret-muette-07,
+// galeries-13, marais-jumeau-03) et 4 de moins (cite-des-histoires-12, foret-muette-02,
+// marais-jumeau-10, volcan-10), et 23 des 24 nouveaux. Contrôle : avec 200 graines au lieu de cinq,
+// les 100 nœuds sont tous atteints. Aucune compétence ne ferme donc de nœud ; la variation vient du
+// départage par `alea.choisir` entre plus de candidats de même difficulté.
+// Même jour, après le déplacement de 4 nœuds de compréhension vers la Cité (décision du parent
+// « met les dans la cité ») : 88 sur 100. Contrôle refait avec 200 graines : les 100 nœuds sont
+// toujours atteints. La baisse vient de l'échantillon de cinq graines, aucun nœud n'est fermé.
+const NOEUDS_ATTEIGNABLES_MESURES = 88;
 
 /**
  * Graines fixes : la mesure ne doit pas dépendre du tirage. `composerSortie` départage les

@@ -143,7 +143,11 @@ export type RoleNoeudSortie =
   | 'nouveaute'
   | 'synthese';             // défi de synthèse, TOUJOURS en clôture, TOUJOURS réussi
 
-export type CodeCompagnon = 'filou' | 'bulle' | 'roc' | 'plume';
+/**
+ * Un compagnon par région. T27 (décision du parent, 18 déc. 2026, « Stade 10 + 6 compagnons ») :
+ * Nénu rallie au bout du Marais Jumeau, Braise au bout du Volcan (`contenu/monde/compagnons.json`).
+ */
+export type CodeCompagnon = 'filou' | 'bulle' | 'roc' | 'plume' | 'nenu' | 'braise';
 
 export interface EtapeSortie {
   /** Rang dans la sortie, à partir de 1. */

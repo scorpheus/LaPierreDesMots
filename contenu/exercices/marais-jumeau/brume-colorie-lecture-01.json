@@ -1,0 +1,75 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Piste 9 de l’audit (consigne en plusieurs étapes, à exécuter dans l’ordre lu). Mêmes régions que brume-colorie-01 ; mots du lexique seulement : « bateau » pour la barque, « l’arbre sur le bord du lac » pour le tronc du saule. Le ponton et l’escargot ne sont pas visés (« ponton », « escargot » hors lexique). Pas de noir (T26).",
+  "id": "marais-jumeau-brume-colorie-lecture-01",
+  "version": 1,
+  "titre": "Trois couleurs pour le lac",
+  "competences": [
+    "comp.consigne.multiple",
+    "lex.couleur"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "colorie",
+    "habillage": "marais.brume",
+    "noeud": "marais-jumeau-21",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-couleur",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Colorie le gros caillou en noir, puis le nénuphar en vert.",
+          "forme": "imperative",
+          "audio": null,
+          "cibles": [
+            {
+              "region": "caillou",
+              "couleur": "noir"
+            },
+            {
+              "region": "nenuphar-perdu",
+              "couleur": "vert"
+            }
+          ],
+          "motsCles": [
+            "colorie",
+            "caillou",
+            "nénuphar"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Colorie le ciel en bleu.",
+          "forme": "imperative",
+          "audio": null,
+          "cibles": [
+            {
+              "region": "ciel",
+              "couleur": "bleu"
+            }
+          ],
+          "motsCles": [
+            "colorie",
+            "ciel",
+            "bleu"
+          ]
+        }
+      ],
+      "nuancierAutorise": [
+        "noir",
+        "vert",
+        "jaune",
+        "bleu",
+        "rouge",
+        "orange"
+      ]
+    }
+  }
+}

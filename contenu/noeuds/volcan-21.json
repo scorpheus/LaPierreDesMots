@@ -1,0 +1,10 @@
+{
+  "id": "volcan-21",
+  "region": "volcan",
+  "ordre": 14,
+  "exercice": "volcan-forge-colorie-lecture-01",
+  "prerequis": [
+    "volcan-20"
+  ],
+  "temps": "maitrise"
+}

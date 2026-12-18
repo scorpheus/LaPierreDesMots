@@ -73,6 +73,7 @@ import type { ReactElement } from 'react';
 import type {
   AideProposee, CheminAsset, CodeCompagnon, CodeStadeGobi, EtatAnimationGobi, NiveauAide,
 } from '@pierre/partage';
+import { estLocuteur } from '@pierre/partage/voix';
 import type { AideResolue } from './aide-de-gobi.js';
 import { BoutonEcouter } from './BoutonEcouter.js';
 import { TexteColore } from '../lecture/TexteColore.js';
@@ -103,8 +104,12 @@ export interface ProprietesGobi {
    * les appelants qui n'ont pas de consigne à offrir (le campement) valides sans rien feindre.
    */
   readonly aideResolue?: AideResolue | null;
-  /** Stade d'évolution (D28). `oeuf` par défaut : c'est le départ, jamais un manque. */
-  readonly stade?: CodeStadeGobi;
+  /**
+   * Stade d'évolution (D28). `oeuf` par défaut : c'est le départ, jamais un manque.
+   * **`null` = pas encore connu** (le monde se charge) : aucun dessin n'est montré, jamais un
+   * œuf de remplacement (plan du chantier français § 1.6). Voir `StadeAffiche`.
+   */
+  readonly stade?: StadeAffiche;
   /** Le CRISTAL de la forme portée. `null` = crête de base. Jamais un corps complet (D20). */
   readonly cristal?: CheminAsset | null;
   /** Libellé de la forme portée, pour le lecteur d'écran. */
@@ -152,18 +157,62 @@ const RANG_PAR_STADE: Readonly<Record<CodeStadeGobi, number>> = {
   gardien: 10,
 };
 
-/** Chemin du raster canonique d'un stade, partagé par tous les écrans qui montrent Gobi. */
+/**
+ * Le stade tel qu'un écran le connaît : un code, ou `null` tant que le monde n'est pas arrivé.
+ *
+ * Plan du chantier français § 1.6 (mesuré le 18 déc. 2026) : cinq écrans écrivaient
+ * `monde?.gobi.stade ?? 'oeuf'`, et l'enfant voyait l'œuf un instant à chaque écran avant son
+ * vrai Gobi. Un stade inconnu n'est pas un œuf : c'est une place vide, de la même taille.
+ */
+export type StadeAffiche = CodeStadeGobi | null;
+
+/**
+ * Chemin du raster canonique d'un stade — LA SEULE correspondance stade → image du client.
+ * Tous les écrans qui montrent Gobi passent par elle, directement ou par `PortraitDeGobi`.
+ */
 export function assetDeStadeGobi(stade: CodeStadeGobi): string {
   return `assets/gobi/stades/stade-${String(RANG_PAR_STADE[stade])}.webp`;
+}
+
+/**
+ * Le portrait de Gobi en `<img>`, pour les écrans qui le montrent hors du composant complet
+ * (récompense, choix du compagnon, maths). Stade inconnu : une place vide marquée
+ * `data-gobi-chargement="oui"`, jamais l'œuf.
+ */
+export function PortraitDeGobi({
+  stade,
+  alt = '',
+  classe
+}: {
+  readonly stade: StadeAffiche;
+  readonly alt?: string;
+  readonly classe?: string;
+}): ReactElement {
+  if (stade === null) {
+    return <span className={classe} data-gobi-chargement="oui" aria-hidden="true" />;
+  }
+  return (
+    <img
+      className={classe}
+      src={urlAsset(assetDeStadeGobi(stade))}
+      data-stade-gobi={stade}
+      alt={alt}
+      draggable={false}
+    />
+  );
 }
 
 export function DessinDeGobi({
   stade,
   animation
 }: {
-  readonly stade: CodeStadeGobi;
+  readonly stade: StadeAffiche;
   readonly animation: EtatAnimationGobi;
 }): ReactElement {
+  if (stade === null) {
+    // Le monde se charge : la place reste réservée (même `<g>`), sans personnage faux.
+    return <g id="gobi-dessin" data-gobi-chargement="oui" />;
+  }
   const asset =
     animation === 'repos'
       ? assetDeStadeGobi(stade)
@@ -227,7 +276,9 @@ export function Gobi({
       viewBox={GOBI_VUE}
       role="img"
       aria-label={
-        libelleForme === null ? `Gobi, stade ${stade}` : `Gobi, stade ${stade}, forme ${libelleForme}`
+        stade === null
+          ? 'Gobi'
+          : libelleForme === null ? `Gobi, stade ${stade}` : `Gobi, stade ${stade}, forme ${libelleForme}`
       }
       focusable="false"
       style={{ overflow: 'visible' }}
@@ -259,7 +310,7 @@ export function Gobi({
       {...(source === null ? {} : { 'data-aide-source': source })}
       {...(aide === null ? {} : { 'data-aide-code': aide.code })}
       {...(aide?.cible === null || aide?.cible === undefined ? {} : { 'data-aide-cible': aide.cible })}
-      data-stade-gobi={stade}
+      {...(stade === null ? { 'data-gobi-chargement': 'oui' } : { 'data-stade-gobi': stade })}
       data-animation-gobi={animation}
       aria-label={compagnon === null ? 'Aide de Gobi' : `Aide de ${compagnon.libelle}`}
       {...(libelleForme === null ? {} : { 'data-forme-gobi': libelleForme })}
@@ -310,7 +361,9 @@ export function Gobi({
         <BoutonEcouter
           texte={texte}
           cle={resolue?.cle ?? null}
-          locuteur={compagnon?.code ?? 'gobi'}
+          // Nénu et Braise (T27) n'ont pas de voix produite : leur aide garde la voix de Gobi
+          // plutôt que de devenir un texte seulement écrit.
+          locuteur={compagnon !== null && estLocuteur(compagnon.code) ? compagnon.code : 'gobi'}
           libelle={`Réécouter ce que dit ${compagnon?.libelle ?? 'Gobi'}`}
         />
       )}

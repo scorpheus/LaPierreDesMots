@@ -6,6 +6,10 @@
  * sortie se termine sur `[data-fin="reussite"]`, et l'aide se déclenche automatiquement au
  * 2ᵉ essai. »
  *
+ * Révisé par le parent le 18 déc. 2026 (T20, « Sur demande seulement ») : plus aucune aide
+ * automatique. Le bot vérifie désormais que les erreurs ne font monter AUCUN palier, et que
+ * seul l'appui sur Gobi en donne un. Mise à jour de l'annexe T § T3 à proposer, non faite.
+ *
  * C'est **le seul principe des specs qu'il serait catastrophique de casser sans s'en
  * apercevoir** (contrat § 10). Ce fichier ne doit jamais être assoupli : si une assertion
  * gêne, c'est la conception qui a bougé, et cela passe par le journal des décisions.
@@ -95,7 +99,7 @@ test.describe('casse-cou — le bot qui répond toujours faux', () => {
   // Les deux scénarios gardent les 40 erreurs et tous les invariants R14 ; celui avec
   // demande explicite conserve la preuve d'une seule étoile pour cette tentative.
   for (const demanderAide of [false, true]) {
-  test(`${REPONSES_FAUSSES} réponses fausses sans échec — aide ${demanderAide ? 'demandée' : 'automatique seulement'}`, async ({
+  test(`${REPONSES_FAUSSES} réponses fausses sans échec — aide ${demanderAide ? 'demandée' : 'jamais demandée'}`, async ({
     page
   }) => {
     const erreursConsole: string[] = [];
@@ -169,9 +173,11 @@ test.describe('casse-cou — le bot qui répond toujours faux', () => {
       }
     }
 
-    // L'aide s'est déclenchée toute seule au 2ᵉ essai — annexe T § T3.
-    expect(aideVueApres2eEssai, 'l’aide doit être proposée dès le 2ᵉ essai raté').toBe('indice');
-    await expect(racineNoeud).toHaveAttribute('data-aide', 'demonstration');
+    // T20, décision du parent du 18 déc. 2026 : « Sur demande seulement ». Avant, l'aide se
+    // déclenchait toute seule au 2ᵉ essai raté (annexe T § T3) et la réponse finissait par
+    // briller ; désormais les erreurs ne font monter aucun palier.
+    expect(aideVueApres2eEssai, 'T20 : aucune aide spontanée après deux essais ratés').toBe('aucune');
+    await expect(racineNoeud).toHaveAttribute('data-aide', 'aucune');
 
     const avantDemande = await etatMoteur(page);
     expect(avantDemande.consignes[avantDemande.indexConsigne]!.aideDemandee).toBe('aucune');
@@ -197,8 +203,8 @@ test.describe('casse-cou — le bot qui répond toujours faux', () => {
         const etat = await etatMoteur(page);
         return etat.consignes[etat.indexConsigne]!.aideDemandee;
       }).toBe('indice');
-      // Demander après le palier automatique ne doit pas faire régresser l'aide affichée.
-      await expect(racineNoeud).toHaveAttribute('data-aide', 'demonstration');
+      // La demande, et elle seule, fait monter l'aide affichée (T20).
+      await expect(racineNoeud).toHaveAttribute('data-aide', 'indice');
     }
 
     // Aucune étoile n'a été retirée pendant la débâcle.

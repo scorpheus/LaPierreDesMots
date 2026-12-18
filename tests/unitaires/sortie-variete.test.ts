@@ -276,7 +276,7 @@ describe('toute sortie s’ouvre sur un échauffement et se ferme sur une synth�
   }
 
   for (const region of REGIONS) {
-    it(`${region} — l'échauffement est parmi les plus faciles, la synthèse parmi les plus durs`, () => {
+    it(`${region} — l'échauffement est parmi les plus faciles, la synthèse est le plus dur des exercices tirés`, () => {
       // La variété ne doit pas retourner le trajet de la v2 § 5.2 : « nœud 1 échauffement,
       // réussite quasi certaine … nœud final un peu plus corsé ». On tire DANS le palier de
       // difficulté, jamais au travers.
@@ -289,7 +289,14 @@ describe('toute sortie s’ouvre sur un échauffement et se ferme sur une synth�
         const ouverture = plan.etapes[0];
         const cloture = plan.etapes[plan.etapes.length - 1];
         expect(parNoeud.get(ouverture?.noeud ?? ''), signature(plan)).toBe(difficulteMin);
-        expect(parNoeud.get(cloture?.noeud ?? ''), signature(plan)).toBe(difficulteMax);
+        // Décision du parent, 18 déc. 2026 : « Finir sur le plus dur tiré ». Les exercices de
+        // difficulté 5 du chantier CE1-CE2 partagent leur décor avec un ancien ; une sortie ne
+        // garde qu'un exercice par décor (R13). La clôture est donc le plus dur des exercices
+        // TIRÉS, et non plus forcément le plus dur de la région. Elle ne descend jamais sous un
+        // exercice de la même sortie.
+        const tirees = plan.etapes.map((etape) => parNoeud.get(etape.noeud) ?? -1);
+        expect(parNoeud.get(cloture?.noeud ?? ''), signature(plan)).toBe(Math.max(...tirees));
+        expect(difficulteMax, 'la région garde un palier au-dessus de son échauffement').toBeGreaterThan(difficulteMin);
       }
     });
   }

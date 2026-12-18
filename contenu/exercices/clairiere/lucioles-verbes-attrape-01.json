@@ -1,0 +1,194 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Classes de mots (piste 4) : attraper les verbes. Les verbes sont à l'infinitif (jouer, manger, lire, rire, regarder, écrire), seule forme qu'un mot isolé ne laisse pas ambiguë (« danse » est aussi un nom) : c'est aussi l'attendu CE1 « retrouver l'infinitif ». Les quatre intrus sont des noms de la Clairière. Mot « verbe » hors lexique CE1 : signalé au rapport.",
+  "id": "clairiere-lucioles-verbes-attrape-01",
+  "version": 1,
+  "titre": "Les lucioles des verbes",
+  "competences": [
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "attrape",
+    "habillage": "clairiere.lucioles",
+    "noeud": "clairiere-31",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Attrape les lucioles des verbes.",
+          "forme": "imperative",
+          "audio": null,
+          "aAttraper": [
+            "cible-jouer",
+            "cible-manger"
+          ],
+          "motsCles": [
+            "attrape",
+            "luciole",
+            "verbe"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Attrape aussi deux verbes.",
+          "forme": "imperative",
+          "audio": null,
+          "aAttraper": [
+            "cible-lire",
+            "cible-rire"
+          ],
+          "motsCles": [
+            "attrape",
+            "verbe"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Attrape les deux derniers verbes.",
+          "forme": "imperative",
+          "audio": null,
+          "aAttraper": [
+            "cible-regarder",
+            "cible-ecrire"
+          ],
+          "motsCles": [
+            "attrape",
+            "dernier",
+            "verbe"
+          ]
+        }
+      ],
+      "cibles": [
+        {
+          "id": "cible-jouer",
+          "libelle": "jouer",
+          "bonne": true,
+          "asset": null,
+          "depart": [
+            120,
+            120
+          ],
+          "taille": [
+            150,
+            150
+          ],
+          "confusionAvec": null
+        },
+        {
+          "id": "cible-manger",
+          "libelle": "manger",
+          "bonne": true,
+          "asset": null,
+          "depart": [
+            320,
+            380
+          ],
+          "taille": [
+            150,
+            150
+          ],
+          "confusionAvec": null
+        },
+        {
+          "id": "cible-lire",
+          "libelle": "lire",
+          "bonne": true,
+          "asset": null,
+          "depart": [
+            520,
+            120
+          ],
+          "taille": [
+            150,
+            150
+          ],
+          "confusionAvec": null
+        },
+        {
+          "id": "cible-rire",
+          "libelle": "rire",
+          "bonne": true,
+          "asset": null,
+          "depart": [
+            720,
+            380
+          ],
+          "taille": [
+            150,
+            150
+          ],
+          "confusionAvec": null
+        },
+        {
+          "id": "cible-regarder",
+          "libelle": "regarder",
+          "bonne": true,
+          "asset": null,
+          "depart": [
+            120,
+            380
+          ],
+          "taille": [
+            150,
+            150
+          ],
+          "confusionAvec": null
+        },
+        {
+          "id": "cible-ecrire",
+          "libelle": "écrire",
+          "bonne": true,
+          "asset": null,
+          "depart": [
+            720,
+            120
+          ],
+          "taille": [
+            150,
+            150
+          ],
+          "confusionAvec": null
+        },
+        {
+          "id": "cible-lapin",
+          "libelle": "lapin",
+          "bonne": false,
+          "asset": null,
+          "depart": [
+            320,
+            120
+          ],
+          "taille": [
+            150,
+            150
+          ],
+          "confusionAvec": null
+        },
+        {
+          "id": "cible-soleil",
+          "libelle": "soleil",
+          "bonne": false,
+          "asset": null,
+          "depart": [
+            520,
+            380
+          ],
+          "taille": [
+            150,
+            150
+          ],
+          "confusionAvec": null
+        }
+      ],
+      "competence": "comp.consigne.multiple"
+    }
+  }
+}

@@ -37,6 +37,12 @@
   box-sizing: border-box;
 }
 
+/* E69 — cases-phrases : une rangée par étape, et assez d'air entre les rangées pour que les
+   traits du chemin et le décor se voient (le serré, plus bas, l'emporte s'il le faut). */
+.chemin[data-cases-phrases='oui'] .chemin__cases[data-disposition='grille'] {
+  row-gap: calc(var(--socle-espace) * 2.5);
+}
+
 .chemin[data-serre='oui'] .chemin__cases[data-disposition='grille'] { gap: 4px; padding: 4px; }
 /* Le filet sur tablette et PC : la scène du socle défile, le plateau garde sa hauteur naturelle. */
 [data-moteur='chemin'][data-filet-defilement='oui'] .disposition-moteur__scene {

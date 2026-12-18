@@ -61,7 +61,7 @@
   --nuancier-violet: #8b5cf6;
   --nuancier-rose: #ff5d8f;
   --nuancier-brun: #7a5230;
-  --nuancier-noir: #1b2440;
+  --nuancier-noir: #101010; /* T26 : un vrai noir, neutre ; le trait garde #1b2440 */
   --nuancier-blanc: #fff6e3;
   --nuancier-gris: #8e97a8;
   --cible-min: 64px;

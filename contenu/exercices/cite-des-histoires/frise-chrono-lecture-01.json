@@ -1,0 +1,161 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Piste 10 de l’audit (chronologie de 5 phrases avec mots de liaison). Le schéma de chrono plafonne à 5 vignettes par histoire. Vignettes sans image (asset null) : on range des PHRASES, la lecture est le jeu. Mots de liaison pris au lexique : le matin, puis, alors, le soir ; « d’abord », « ensuite », « enfin », « après » sont hors lexique (signalé au rapport).",
+  "id": "cite-des-histoires-frise-chrono-lecture-01",
+  "version": 1,
+  "titre": "Deux histoires de grotte",
+  "competences": [
+    "comp.chronologie",
+    "comp.inference"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "chrono",
+    "habillage": "cite.pellicule",
+    "noeud": "cite-des-histoires-24",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les phrases dans l’ordre de l’histoire.",
+          "forme": "imperative",
+          "audio": null,
+          "recit": "Le matin, Bulle entre dans la grande grotte. Puis elle a une idée : un jeu avec l’écho. Elle répète : « Bulle ! » Alors l’écho répète : « Bulle ! Bulle ! » Le soir, dans son lit, Bulle rêve de l’écho.",
+          "ordre": [
+            "echo-1",
+            "echo-2",
+            "echo-3",
+            "echo-4",
+            "echo-5"
+          ],
+          "motsCles": [
+            "range",
+            "phrases",
+            "ordre",
+            "histoire"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range aussi ces phrases dans l’ordre.",
+          "forme": "imperative",
+          "audio": null,
+          "recit": "Le matin, Gobi a une lampe et une corde. Puis il entre dans la grotte avec Roc. Dans la grotte, Roc tombe dans un trou. Alors Gobi tire Roc avec la corde. Le soir, Roc a un cadeau pour Gobi : un cristal.",
+          "ordre": [
+            "corde-1",
+            "corde-2",
+            "corde-3",
+            "corde-4",
+            "corde-5"
+          ],
+          "motsCles": [
+            "range",
+            "phrases",
+            "ordre"
+          ]
+        }
+      ],
+      "vignettes": [
+        {
+          "id": "echo-1",
+          "libelle": "Le matin, Bulle entre dans la grande grotte.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "echo-2",
+          "libelle": "Puis elle a une idée : un jeu avec l’écho.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "echo-3",
+          "libelle": "Elle répète son nom à l’écho.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "echo-4",
+          "libelle": "Alors l’écho répète : « Bulle ! Bulle ! »",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "echo-5",
+          "libelle": "Le soir, dans son lit, Bulle rêve de l’écho.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "corde-1",
+          "libelle": "Le matin, Gobi a une lampe et une corde.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "corde-2",
+          "libelle": "Puis il entre dans la grotte avec Roc.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "corde-3",
+          "libelle": "Dans la grotte, Roc tombe dans un trou.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "corde-4",
+          "libelle": "Alors Gobi tire Roc avec la corde.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "corde-5",
+          "libelle": "Le soir, Roc a un cadeau pour Gobi : un cristal.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        }
+      ],
+      "competence": "comp.chronologie"
+    }
+  }
+}

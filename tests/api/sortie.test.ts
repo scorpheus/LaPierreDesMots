@@ -282,7 +282,7 @@ describe('déterminisme et étanchéité', () => {
 });
 
 describe('remédiation Galeries avec le contenu livré', () => {
-  it('prépare les prérequis puis retrouve les trois exercices manquants sans modifier les dix acquis', async () => {
+  it('prépare les prérequis puis retrouve les quatre exercices manquants sans modifier les dix acquis', async () => {
     await contexte.fermer();
     contexte = await monter(true);
     const profil = await creerProfil();
@@ -318,7 +318,10 @@ describe('remédiation Galeries avec le contenu livré', () => {
     expect(planCvc.etapes.some((etape) => etape.competences[0] === 'gph.confusion.sourde-sonore')).toBe(false);
     fixerMaitrise('syl.cvc', 0.9);
     const planNouveau = (await composer(profil, { region: 'galeries' })).json() as PlanSortie;
-    expect(planNouveau.etapes.map((etape) => etape.noeud).sort()).toEqual(['galeries-10', 'galeries-13', 'galeries-14']);
+    // galeries-30 (finales muettes, prérequis syl.cvc) est ajouté par le chantier CE1-CE2 du 18 déc. 2026
+    // (« Ajouter, garder ») : il est le quatrième exercice manquant. Les nœuds de compréhension du
+    // même chantier sont à la Cité (« met les dans la cité »), le parcours du 9 septembre est intact.
+    expect(planNouveau.etapes.map((etape) => etape.noeud).sort()).toEqual(['galeries-10', 'galeries-13', 'galeries-14', 'galeries-30']);
     expect(planNouveau.regionObjectif).toBeUndefined();
     expect(contexte.base.prepare('SELECT * FROM progression_noeud WHERE profil_id = ? ORDER BY noeud_id').all(profil)).toEqual(avant);
     expect(contexte.base.prepare('SELECT COUNT(*) AS n FROM tentatives WHERE profil_id = ?').get(profil)).toEqual({ n: 0 });

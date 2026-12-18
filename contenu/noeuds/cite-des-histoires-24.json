@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-24",
+  "region": "cite-des-histoires",
+  "ordre": 21,
+  "exercice": "cite-des-histoires-frise-chrono-lecture-01",
+  "prerequis": [
+    "cite-des-histoires-23"
+  ],
+  "temps": "maitrise"
+}

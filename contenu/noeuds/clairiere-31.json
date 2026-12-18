@@ -1,0 +1,10 @@
+{
+  "id": "clairiere-31",
+  "region": "clairiere",
+  "ordre": 15,
+  "exercice": "clairiere-lucioles-verbes-attrape-01",
+  "prerequis": [
+    "clairiere-30"
+  ],
+  "temps": "maitrise"
+}

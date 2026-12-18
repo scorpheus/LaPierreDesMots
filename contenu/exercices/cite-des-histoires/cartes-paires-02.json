@@ -1,5 +1,5 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 6, fiche 10, « Ma salade de couleurs ». CORRIGÉ PRODUIT : la fiche pose « Quels légumes rouges utilise Emma ? » avec une amorce vide ; le texte source répond « tomates rouges, carottes orange et concombres verts ». Les trois couples tomate-rouge, carotte-orange, salade-verte en descendent ; citron, olive et raisin viennent du même texte (« un peu de sel, d’huile et de jus de citron »), leurs couleurs sont celles du nuancier du jeu. CHAQUE CARTE-MOT EST UNE PHRASE INACHEVÉE et chaque carte-image sa fin : apparier, ici, c’est compléter — c’est la troisième façon dont la Cité travaille `comp.phrase.completee`, après `phrase` et `assemble`, et R12 est tenue sans que le mot « grave » ait jamais eu d’habillage ici. Huit paires, seize cartes, deux par paire, quatre consignes à paires disjointes.",
+  "$commentaire": "ORIGINE : NIVEAU 6, fiche 10, « Ma salade de couleurs » (tomates rouges, carottes orange, citron, olive, raisin). TEXTES RÉÉCRITS le 18 déc. 2026 (E74, le parent : « e64 et e74 refaire les textes pour que ça corresponde mieux au images ») : avant, la carte disait « La tomate est » et l'image, une tomate, devait valoir « rouge », que rien ne montrait. Maintenant CHAQUE CARTE-MOT EST UNE PHRASE QUI S'ARRÊTE AVANT LE NOM, et l'image montre ce nom : compléter la phrase, c'est trouver l'image (`comp.phrase.completee`, tenue). Les indices sont ce que l'image montre (couleur, feuilles, panier, bol) ; chaque indice ne désigne qu'une image (la tomate a des feuilles en haut, la pomme est dans le panier, la prune dans le bol). Huit paires, seize cartes, deux par paire, quatre consignes à paires disjointes. À relire par le parent au banc final.",
   "id": "cite-des-histoires-cartes-paires-02",
   "version": 1,
   "titre": "La salade de couleurs",
@@ -29,7 +29,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Trouve le mot et son image.",
+          "texte": "Trouve l'image qui complète la phrase.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -38,13 +38,13 @@
           ],
           "motsCles": [
             "trouve",
-            "mot",
+            "phrase",
             "image"
           ]
         },
         {
           "id": "c2",
-          "texte": "Trouve un autre mot et son image.",
+          "texte": "Trouve l'image qui complète une autre phrase.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -53,13 +53,13 @@
           ],
           "motsCles": [
             "trouve",
-            "mot",
+            "phrase",
             "image"
           ]
         },
         {
           "id": "c3",
-          "texte": "Trouve les mots et les images.",
+          "texte": "Trouve les images des phrases.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -68,13 +68,13 @@
           ],
           "motsCles": [
             "trouve",
-            "mot",
+            "phrase",
             "image"
           ]
         },
         {
           "id": "c4",
-          "texte": "Trouve les derniers mots et les images.",
+          "texte": "Trouve les images des dernières phrases.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -83,7 +83,7 @@
           ],
           "motsCles": [
             "trouve",
-            "mot",
+            "phrase",
             "image"
           ]
         }
@@ -91,112 +91,112 @@
       "cartes": [
         {
           "id": "mot-tomate",
-          "libelle": "La tomate est",
+          "libelle": "Elle est rouge, avec des feuilles en haut. C'est une ___.",
           "face": "mot",
           "asset": null,
           "paire": "paire-tomate"
         },
         {
           "id": "image-tomate",
-          "libelle": "rouge",
+          "libelle": "la tomate",
           "face": "image",
           "asset": "assets/cartes/cite/tomate.png",
           "paire": "paire-tomate"
         },
         {
           "id": "mot-carotte",
-          "libelle": "La carotte est",
+          "libelle": "Elle est orange. C'est une ___.",
           "face": "mot",
           "asset": null,
           "paire": "paire-carotte"
         },
         {
           "id": "image-carotte",
-          "libelle": "orange",
+          "libelle": "la carotte",
           "face": "image",
           "asset": "assets/cartes/cite/carotte.png",
           "paire": "paire-carotte"
         },
         {
           "id": "mot-salade",
-          "libelle": "La salade est",
+          "libelle": "Elle est verte, avec plein de feuilles. C'est une ___.",
           "face": "mot",
           "asset": null,
           "paire": "paire-salade"
         },
         {
           "id": "image-salade",
-          "libelle": "verte",
+          "libelle": "la salade",
           "face": "image",
           "asset": "assets/cartes/cite/salade.png",
           "paire": "paire-salade"
         },
         {
           "id": "mot-citron",
-          "libelle": "Le citron est",
+          "libelle": "Il est jaune. C'est un ___.",
           "face": "mot",
           "asset": null,
           "paire": "paire-citron"
         },
         {
           "id": "image-citron",
-          "libelle": "jaune",
+          "libelle": "le citron",
           "face": "image",
           "asset": "assets/cartes/cite/citron.png",
           "paire": "paire-citron"
         },
         {
           "id": "mot-olive",
-          "libelle": "L'olive est",
+          "libelle": "Elle est petite et noire. C'est une ___.",
           "face": "mot",
           "asset": null,
           "paire": "paire-olive"
         },
         {
           "id": "image-olive",
-          "libelle": "noire",
+          "libelle": "l'olive",
           "face": "image",
           "asset": "assets/cartes/cite/olive.png",
           "paire": "paire-olive"
         },
         {
           "id": "mot-raisin",
-          "libelle": "Le raisin est",
+          "libelle": "Il est violet, en petites boules. C'est du ___.",
           "face": "mot",
           "asset": null,
           "paire": "paire-raisin"
         },
         {
           "id": "image-raisin",
-          "libelle": "violet",
+          "libelle": "le raisin",
           "face": "image",
           "asset": "assets/cartes/cite/raisin.png",
           "paire": "paire-raisin"
         },
         {
           "id": "mot-pomme",
-          "libelle": "La pomme est dans",
+          "libelle": "Dans le panier, il y a une ___.",
           "face": "mot",
           "asset": null,
           "paire": "paire-pomme"
         },
         {
           "id": "image-pomme",
-          "libelle": "le panier",
+          "libelle": "la pomme dans le panier",
           "face": "image",
           "asset": "assets/cartes/cite/pomme-panier.png",
           "paire": "paire-pomme"
         },
         {
           "id": "mot-prune",
-          "libelle": "La prune est dans",
+          "libelle": "Dans le bol bleu, il y a une ___.",
           "face": "mot",
           "asset": null,
           "paire": "paire-prune"
         },
         {
           "id": "image-prune",
-          "libelle": "le bol",
+          "libelle": "la prune dans le bol",
           "face": "image",
           "asset": "assets/cartes/cite/prune-bol.png",
           "paire": "paire-prune"

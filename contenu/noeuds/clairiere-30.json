@@ -1,0 +1,10 @@
+{
+  "id": "clairiere-30",
+  "region": "clairiere",
+  "ordre": 14,
+  "exercice": "clairiere-paniers-noms-tri-01",
+  "prerequis": [
+    "clairiere-21"
+  ],
+  "temps": "maitrise"
+}

@@ -131,10 +131,11 @@ export function Chaudron({
         onClick={toucher}
         disabled={enChargement}
         aria-busy={enChargement ? 'true' : undefined}
+        // T23 (18 déc.) : pictogramme et nom côte à côte, le bouton prend moins de hauteur.
         style={{
-          flexDirection: 'column',
+          flexDirection: 'row',
           gap: '0.5rem',
-          padding: '1.25rem',
+          padding: '0.5rem 0.9rem',
           transition: animationsDesactivees ? 'none' : undefined
         }}
       >
@@ -226,12 +227,12 @@ export function Chaudron({
             style={{ animationDelay: '1.4s', animationDuration: '2s' }}
           />
         </svg>
-        <span className="titre" style={{ fontSize: '1.25rem' }}>
+        <span className="titre" style={{ fontSize: '1.1rem' }}>
           Le chaudron
         </span>
       </button>
 
-      <p className="zone-lecture" style={{ padding: '0.5rem 0.75rem', maxInlineSize: '32rem' }}>
+      <p className="zone-lecture" style={{ padding: '0.45rem 0.7rem', maxInlineSize: '32rem' }}>
         {messageExterne ?? message}
       </p>
     </section>

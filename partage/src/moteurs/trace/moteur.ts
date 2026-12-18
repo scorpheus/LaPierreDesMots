@@ -33,6 +33,7 @@ import type {
 import type { AxeMiroir, ConfusionObservee } from '../../pedagogie/types.js';
 import {
   DELAIS_AIDE_PAR_DEFAUT,
+  aideDemandeeSuivante,
   aideLaPlusHaute,
   construireAide,
   niveauAideSuivant,
@@ -418,8 +419,11 @@ function reduire(etat: EtatTrace, action: ActionTrace, contexte: ContexteMoteur)
       // tout seul (45 s d'inactivite). Taper sur Gobi ne produisait alors RIEN a l'ecran, et
       // le journal retenait quand meme une aide jamais demandee. Deux defauts signales
       // separement par le pere, une seule cause.
-      const niveau = aideLaPlusHaute(etat.niveauAide, 'indice');
-      const demandee = aideLaPlusHaute(etat.aideDemandee, 'indice');
+      // T20 (18 déc. 2026, « Sur demande seulement ») : l'aide ne monte plus toute seule. Chaque
+      // appel de Gobi monte d'un palier (indice, puis démonstration), comme dans les autres moteurs ;
+      // sans cela la démonstration ne serait plus jamais atteinte.
+      const niveau = aideLaPlusHaute(etat.niveauAide, aideDemandeeSuivante(etat.niveauAide));
+      const demandee = aideLaPlusHaute(etat.aideDemandee, niveau);
       if (niveau === etat.niveauAide && demandee === etat.aideDemandee) return etat;
       const trait = traitAttendu(etat);
       return {

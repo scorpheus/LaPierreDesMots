@@ -1,0 +1,161 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Piste 3 de l’audit (phrases de 8 à 12 mots, point, point d’interrogation, point d’exclamation). Le moteur limite une phrase à 6 étiquettes (schéma) : les étiquettes sont donc des GROUPES de mots. La majuscule du premier groupe et la ponctuation du dernier sont les indices CE1 ; une seule mise en ordre a du sens.",
+  "id": "clairiere-guirlande-phrase-lecture-01",
+  "version": 1,
+  "titre": "Les longues phrases de la fête",
+  "competences": [
+    "comp.phrase.completee",
+    "mot.outil.frequent"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "phrase",
+    "habillage": "clairiere.guirlande",
+    "noeud": "clairiere-21",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Le soir, une luciole jaune danse sur la branche de l’arbre.",
+          "ordre": [
+            "luciole-1",
+            "luciole-2",
+            "luciole-3",
+            "luciole-4",
+            "luciole-5"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Est-ce que Plume a un cadeau pour la fête de Gobi ?",
+          "ordre": [
+            "cadeau-1",
+            "cadeau-2",
+            "cadeau-3",
+            "cadeau-4",
+            "cadeau-5"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Ce soir, le ciel est plein de belles étoiles !",
+          "ordre": [
+            "ciel-1",
+            "ciel-2",
+            "ciel-3",
+            "ciel-4"
+          ],
+          "motsCles": [
+            "range",
+            "mots",
+            "ordre",
+            "phrase"
+          ]
+        }
+      ],
+      "etiquettes": [
+        {
+          "id": "luciole-1",
+          "mot": "Le soir,",
+          "intrus": false
+        },
+        {
+          "id": "luciole-2",
+          "mot": "une luciole jaune",
+          "intrus": false
+        },
+        {
+          "id": "luciole-3",
+          "mot": "danse",
+          "intrus": false
+        },
+        {
+          "id": "luciole-4",
+          "mot": "sur la branche",
+          "intrus": false
+        },
+        {
+          "id": "luciole-5",
+          "mot": "de l’arbre.",
+          "intrus": false
+        },
+        {
+          "id": "cadeau-1",
+          "mot": "Est-ce que",
+          "intrus": false
+        },
+        {
+          "id": "cadeau-2",
+          "mot": "Plume a",
+          "intrus": false
+        },
+        {
+          "id": "cadeau-3",
+          "mot": "un cadeau",
+          "intrus": false
+        },
+        {
+          "id": "cadeau-4",
+          "mot": "pour la fête",
+          "intrus": false
+        },
+        {
+          "id": "cadeau-5",
+          "mot": "de Gobi ?",
+          "intrus": false
+        },
+        {
+          "id": "ciel-1",
+          "mot": "Ce soir,",
+          "intrus": false
+        },
+        {
+          "id": "ciel-2",
+          "mot": "le ciel",
+          "intrus": false
+        },
+        {
+          "id": "ciel-3",
+          "mot": "est plein",
+          "intrus": false
+        },
+        {
+          "id": "ciel-4",
+          "mot": "de belles étoiles !",
+          "intrus": false
+        }
+      ],
+      "competence": "comp.phrase.completee"
+    }
+  }
+}

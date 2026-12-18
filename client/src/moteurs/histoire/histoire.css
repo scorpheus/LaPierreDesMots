@@ -14,9 +14,9 @@
  * la question et ses réponses forment un bloc juste dessous ; le décor prend le reste.
  *
  * La question et les réponses ne sont JAMAIS rognées : leur rangée a la hauteur de son contenu.
- * Le récit prend sa hauteur entière quand elle tient ; s'il manque de la place (mesuré : le plus
- * long récit, galeries-10, en 1100 × 700), il défile dans son cadre plutôt que de passer sous la
- * question. Le corps et l'interligne du profil ne sont jamais réduits.
+ * Le récit prend sa hauteur entière quand elle tient. S'il manque de la place (galeries-10 en
+ * 1100 × 700, les récits longs du 18 déc.), il ne défile plus : voir « Le récit long » plus bas.
+ * Le corps et l'interligne du profil ne sont jamais réduits.
  */
 .histoire__grille {
   display: grid;
@@ -94,6 +94,68 @@
   border-radius: var(--rayon-carte);
 }
 
+/* ── Le récit long : le décor s'efface, le récit se lit en pages ──────────────────────────
+ * Lot histoire-longue (18 déc. 2026). Règle 1 du parent : tout tient dans l'écran, un texte
+ * n'est jamais rogné, on découpe avant de défiler. Quand le récit ne tient pas au-dessus de la
+ * question, décor gardé (mesuré : 305 à 454 px cachés pour les récits d'environ 500 caractères),
+ * `MoteurHistoire` pose `data-recit-long` : le décor disparaît tant que le récit est ouvert, le
+ * récit prend toute la hauteur que la question et les réponses laissent, et il se découpe en
+ * pages mesurées (`pages-recit.ts`). Les flèches de page sont à droite du texte, « page
+ * suivante » en bas, là où l'on tourne la page d'un livre.
+ */
+.histoire__grille[data-recit-long='oui'] {
+  grid-template-rows: minmax(0, 1fr) max-content;
+}
+
+.histoire__grille[data-recit-long='oui'] .histoire__decor { display: none; }
+
+.histoire__recit[data-recit-long='oui'] {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--socle-espace);
+}
+
+/* La page est mesurée pour tenir : le défilement n'est qu'un filet, jamais attendu. */
+.histoire__page {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.histoire__pages {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--socle-espace);
+}
+
+/* Panneau trop bas pour deux flèches l'une sur l'autre : côte à côte, en bas. */
+.histoire__pages[data-orientation='ligne'] {
+  flex-direction: row;
+  align-items: end;
+}
+
+/* Une seule page : pas de flèches. Elles restent mesurables, hors du flux et invisibles. */
+.histoire__pages[data-seule='oui'] {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.histoire__tourner {
+  inline-size: var(--cible-min);
+  padding: 0;
+}
+
+/* Pas de page avant la première ni après la dernière : la flèche garde sa place, sans se voir. */
+.histoire__tourner[data-cachee='oui'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* ── Le pied : relire l'histoire et le message ─────────────────────────────────────────── */
 
 .histoire__controles {
@@ -117,4 +179,15 @@
   .histoire__question { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
   .histoire__options { grid-column: 1; grid-row: 3; align-self: start; }
   .histoire__decor { grid-column: 2; grid-row: 3; }
+}
+
+/* Récit long en scène large : le décor parti, les réponses prennent toute la largeur sous la
+   question (sinon un trou resterait à droite). Même spécificité que la règle en portrait, et
+   après elle : c'est celle-ci qui gagne en paysage. */
+@container scene (aspect-ratio > 1.15) {
+  .histoire__grille[data-recit-long='oui'] {
+    grid-template-rows: minmax(0, 1fr) max-content max-content;
+  }
+
+  .histoire__grille[data-recit-long='oui'] .histoire__options { grid-column: 1 / -1; }
 }

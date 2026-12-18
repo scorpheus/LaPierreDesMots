@@ -199,6 +199,10 @@ qui les enfreint n'est pas terminé, il est à refaire.
   rallume dans la zone parent, et la règle vaut alors pleinement. Un seul interrupteur,
   `client/src/services/voix-reglee.ts` — ne pas le contourner, ne pas remettre le défaut à vrai.
   Mise à jour de la v2 § 5.4 proposée, non faite (tableau des retours, T18).
+  **Révisé encore le 18 déc. 2026** : « Enlève les voix. » Aucune voix n'est plus exigée : un
+  exercice peut n'avoir aucun clip, les tests ne réclament plus de couverture audio (S7 de la garde
+  du socle, R15, N2). Un clip qui existe doit encore dire le texte exact de sa source. La fonction
+  « Écouter » reste dans le code, éteinte ; la retirer du jeu se demande au parent.
 - **Le décor s'agite, le texte jamais.** Dès qu'il y a du déchiffrage : fond parchemin, police
   Andika, aucune animation dans le champ de lecture.
 - **Aucun `Math.random`, aucun `Date.now`, aucun `new Date()`** hors de `Alea` et `Horloge` — règle

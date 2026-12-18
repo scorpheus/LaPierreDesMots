@@ -1,0 +1,195 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Le genre du nom (piste 5, déterminant et nom, attendu CE1) : ranger les mots de la bibliothèque selon qu'on dit « un » ou « une ». Les mots sont nus (sans déterminant) : c'est l'enfant qui le cherche. Tous au lexique CE1.",
+  "id": "cite-des-histoires-rayonnages-genre-tri-01",
+  "version": 1,
+  "titre": "Un ou une sur les rayons",
+  "competences": [
+    "mot.outil.frequent",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "cite.rayonnages",
+    "noeud": "cite-des-histoires-31",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche les mots avec un devant.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-livre",
+            "mot-crayon"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "un"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite les mots avec une devant.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-page",
+            "mot-histoire"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "une"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Un ou une devant le mot ? Range.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-dessin",
+            "mot-image"
+          ],
+          "motsCles": [
+            "un",
+            "une",
+            "range"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range les derniers mots sur le bon livre.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-cahier",
+            "mot-lettre"
+          ],
+          "motsCles": [
+            "range",
+            "dernier",
+            "livre"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "rayon-gauche",
+          "libelle": "le livre de gauche",
+          "critere": "un",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "rayon-droite",
+          "libelle": "le livre de droite",
+          "critere": "une",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-livre",
+          "libelle": "livre",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-crayon",
+          "libelle": "crayon",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-page",
+          "libelle": "page",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-histoire",
+          "libelle": "histoire",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-dessin",
+          "libelle": "dessin",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-image",
+          "libelle": "image",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-cahier",
+          "libelle": "cahier",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-lettre",
+          "libelle": "lettre",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "mot.outil.frequent"
+    }
+  }
+}

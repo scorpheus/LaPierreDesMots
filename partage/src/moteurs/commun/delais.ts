@@ -22,6 +22,12 @@
  * `parametres-*.json` peut les surcharger sans toucher une ligne de code.
  */
 
+/**
+ * T20 (18 déc. 2026, parent : « Sur demande seulement ») : `indiceMs`, `demonstrationMs`,
+ * `erreursAvantIndice` et `erreursAvantDemonstration` ne font PLUS monter l'aide —
+ * `niveauAideSuivant` rend toujours le palier courant (`aide.ts`). Ils restent dans le type pour
+ * ne casser aucune signature des moteurs ; seul `relectureMs` agit encore.
+ */
 export interface DelaisAide {
   /** Relecture automatique de la consigne. RÉÉCOUTE, pas aide : sans coût (R15). */
   readonly relectureMs: number;

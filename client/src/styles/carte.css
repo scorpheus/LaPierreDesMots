@@ -49,19 +49,27 @@
 .vue-region__action .cible { flex-direction: column; gap: 0.4rem; inline-size: 100%; }
 .vue-region__action .cible span { font-size: 0.85em; font-weight: 400; }
 
-.choix-compagnon { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; background: rgb(27 36 64 / 62%); }
-.choix-compagnon__carte { position: relative; inline-size: min(62rem, 100%); max-block-size: calc(100dvh - 2rem); overflow: auto; padding: clamp(1.5rem, 4vw, 3rem); border: var(--epaisseur-trait) solid var(--trait); border-radius: calc(var(--rayon-carte) * 1.4); background: var(--parchemin); box-shadow: 0.7rem 0.8rem 0 var(--trait); text-align: center; }
-.choix-compagnon__fermer { position: absolute; inset: 1rem auto auto 1rem; }
+/* « Avec qui pars-tu ? » — Gobi et six compagnons (T27, 18 déc. 2026) tiennent dans l'écran avec
+   « Partir », sans défiler (règle du parent n° 1). Mesuré par tests/e2e/parcours-choix-compagnon.spec.ts :
+   avant, 1100×700 défilait de 181 px et « Partir » finissait à 817 px. Une rangée de sept en
+   paysage, quatre colonnes en portrait, trois au téléphone ; le portrait suit la hauteur de l'écran. */
+.choix-compagnon { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: clamp(.5rem, 2vmin, 1rem); background: rgb(27 36 64 / 62%); }
+.choix-compagnon__carte { position: relative; inline-size: min(62rem, 100%); max-block-size: calc(100dvh - 2 * clamp(.5rem, 2vmin, 1rem)); overflow: auto; padding: clamp(1rem, 3vmin, 2.5rem); border: var(--epaisseur-trait) solid var(--trait); border-radius: calc(var(--rayon-carte) * 1.4); background: var(--parchemin); box-shadow: 0.7rem 0.8rem 0 var(--trait); text-align: center; }
+.choix-compagnon__fermer { position: absolute; inset: clamp(.5rem, 2vmin, 1rem) auto auto clamp(.5rem, 2vmin, 1rem); }
 .choix-compagnon__entete { max-inline-size: 38rem; margin-inline: auto; }
-.choix-compagnon__entete h2 { margin: 0.2rem 0; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.choix-compagnon__entete h2 { margin: 0.2rem 0; font-size: clamp(1.6rem, min(4vw, 5dvh), 2.8rem); }
 .choix-compagnon__entete p { margin: 0; }
 .choix-compagnon__destination { color: var(--texte-secondaire); font-weight: 700; }
-.choix-compagnon__liste { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-block: 1.5rem; }
-.choix-compagnon__tuile { flex: 1 1 9rem; max-inline-size: 12rem; min-block-size: 13rem; flex-direction: column; gap: 0.35rem; padding: 0.75rem; }
+.choix-compagnon__liste { --colonnes: 7; --ecart: clamp(.5rem, 1.5vmin, 1rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ecart); margin-block: clamp(.75rem, 2.5dvh, 1.5rem); }
+.choix-compagnon__tuile { flex: 0 0 calc((100% - (var(--colonnes) - 1) * var(--ecart)) / var(--colonnes)); max-inline-size: 11rem; min-inline-size: 0; flex-direction: column; justify-content: start; gap: 0.25rem; padding: 0.5rem 0.35rem; }
+.choix-compagnon__tuile > strong { font-size: 1.05rem; line-height: 1.15; }
+.choix-compagnon__tuile > span:last-child { font-size: 0.85rem; line-height: 1.2; }
 .choix-compagnon__tuile[data-selectionne='oui'] { background: color-mix(in srgb, var(--soleil) 35%, var(--parchemin)); outline: 0.3rem solid var(--soleil); transform: translateY(-0.25rem); }
-.choix-compagnon__portrait { display: grid; place-items: center; inline-size: 7rem; block-size: 8rem; }
+.choix-compagnon__portrait { display: grid; place-items: center; inline-size: min(7rem, 100%); block-size: auto; aspect-ratio: 7 / 8; max-block-size: 22dvh; }
 .choix-compagnon__portrait > img { inline-size: 100%; block-size: 100%; object-fit: contain; }
 .choix-compagnon__partir { margin-inline: auto; }
+@media (orientation: portrait) { .choix-compagnon__liste { --colonnes: 4; } }
+@media (orientation: portrait) and (max-width: 540px) { .choix-compagnon__liste { --colonnes: 3; margin-block: .6rem; } .choix-compagnon__portrait { max-block-size: 10dvh; } }
 
 @media (max-width: 860px), (orientation: portrait) { .carte-monde { min-block-size: clamp(20rem, 67dvh, 42rem); } .carte-monde__parchemin { min-block-size: clamp(18rem, 59dvh, 38rem); } .carte-monde__parchemin [data-parchemin] { max-block-size: min(55dvh, 38rem); } .carte-monde__legende { inline-size: 100%; border-radius: var(--rayon-carte); } .vue-region { flex-direction: column; } .vue-region__action { flex-basis: auto; align-self: stretch; } }
 @media (max-width: 540px) { .ecran-carte { padding: 0.7rem; } .entete-carte { align-items: start; } .entete-carte__actions { justify-content: start; } .introduction-carte { align-items: start; flex-direction: column; } .vue-region { padding: 5.5rem 1rem 1rem; } .vue-region__scene { margin: .25rem auto; } .vue-region__scene h2 { font-size: 1.5rem; } .vue-region__chemin { margin-block-start: 1.25rem; padding-block: 0.7rem; } .choix-compagnon__entete { padding-block-start: 3rem; } }

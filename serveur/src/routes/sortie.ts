@@ -39,7 +39,9 @@ import { lireMaitrises, lireProgression, lireRevisionsDues, profilExiste } from 
 import { chargerParametresPedagogie } from '../referentiels/pedagogie.js';
 import { chargerReferentielMonde } from '../referentiels/monde.js';
 
-const COMPAGNONS: readonly string[] = ['filou', 'bulle', 'roc', 'plume'];
+// Les compagnons qu'une sortie accepte : ceux du référentiel (T27, 18 déc. 2026 : six, un par région).
+const codesCompagnons = (): readonly string[] =>
+  chargerReferentielMonde().compagnons.map((compagnon) => String(compagnon.code));
 
 interface ParametresProfil {
   readonly id: string;
@@ -115,7 +117,7 @@ export function enregistrerRoutesSortie(app: FastifyInstance, contexte: Contexte
         .code(400)
         .send(erreurApi(CODES_ERREUR.invalide, 'Le champ « region » est obligatoire.'));
     }
-    const compagnonDemande = COMPAGNONS.includes(String(corps.compagnon))
+    const compagnonDemande = codesCompagnons().includes(String(corps.compagnon))
       ? (String(corps.compagnon) as CodeCompagnon)
       : null;
     const compagnonRallie = compagnonDemande === null

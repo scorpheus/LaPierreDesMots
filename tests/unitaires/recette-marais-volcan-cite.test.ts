@@ -18,7 +18,9 @@ interface HabillageRecette {
 }
 const RACINE = process.cwd();
 const REGIONS = ['marais-jumeau', 'volcan', 'cite-des-histoires'] as const;
-const NOMBRE_ATTENDU = { 'marais-jumeau': 12, volcan: 12, 'cite-des-histoires': 14 } as const;
+// Chaque région reçoit 4 exercices CE1-CE2 le 18 déc. 2026 (« Ajouter, garder »).
+// La Cité reçoit en plus les 4 nœuds de compréhension déplacés (« met les dans la cité »).
+const NOMBRE_ATTENDU = { 'marais-jumeau': 16, volcan: 16, 'cite-des-histoires': 22 } as const;
 
 function lire<T>(chemin: string): T {
   return JSON.parse(readFileSync(join(RACINE, chemin), 'utf8')) as T;
@@ -32,9 +34,9 @@ function contenuDe(region: string): Array<{ chemin: string; exercice: ExerciceRe
 }
 
 describe('recette ciblée Marais / Volcan / Cité', () => {
-  it('sert exactement les 38 exercices des trois régions', () => {
+  it('sert exactement les 54 exercices des trois régions', () => {
     const exercices = REGIONS.flatMap((region) => contenuDe(region));
-    expect(exercices).toHaveLength(38);
+    expect(exercices).toHaveLength(54);
     for (const region of REGIONS) expect(contenuDe(region)).toHaveLength(NOMBRE_ATTENDU[region]);
   });
 
@@ -86,7 +88,8 @@ describe('recette ciblée Marais / Volcan / Cité', () => {
         const textes = exercice.jeu.contenu.consignes ?? exercice.jeu.contenu.questions ?? [];
         for (const consigne of textes) {
           const empreinte = createHash('sha256').update(consigne.texte).digest('hex').slice(0, 8);
-          expect(empreintes.get(`${exercice.id}/${consigne.id}`), `${chemin}:${consigne.id}`).toBe(empreinte);
+          // Décision du parent, 18 déc. 2026 : « Enlève les voix. » Aucune voix n'est plus exigée ; un clip qui existe doit rester juste.
+          if (empreintes.has(`${exercice.id}/${consigne.id}`)) expect(empreintes.get(`${exercice.id}/${consigne.id}`), `${chemin}:${consigne.id}`).toBe(empreinte);
         }
       }
     }

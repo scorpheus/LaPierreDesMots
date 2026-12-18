@@ -256,3 +256,63 @@ describe("les règles non négociables", () => {
     expect(document.querySelectorAll("[data-ligne]").length).toBe(3);
   });
 });
+
+describe("espaces insécables de la typographie française — lot guillemets, 18 déc.", () => {
+  // Le découpage par espaces faisait de « et » des mots séparés par une VRAIE espace : un
+  // guillemet pouvait partir seul en fin de ligne (« dans « / montagne » », volcan-10, lot tri).
+  // `white-space: nowrap` sur le span d'espace n'y suffit pas (mesuré dans Chromium) : la coupure
+  // se décide sur le caractère. On lit donc le texte VISIBLE (segments et espaces, sans le texte
+  // accessible) et on exige U+00A0 là où la typographie française l'exige, une espace sécable
+  // partout ailleurs.
+  const INSECABLE = "\u00A0";
+
+  function texteVisible(rang = 0): string {
+    const ligne = document.querySelector<HTMLElement>(`[data-ligne="${String(rang)}"] .ligne-lecture-texte`);
+    if (ligne === null) {
+      throw new Error("Aucune ligne de lecture.");
+    }
+    const morceaux: string[] = [];
+    const parcourir = (noeud: Node): void => {
+      if (noeud instanceof HTMLElement && noeud.classList.contains("lecture-accessible")) {
+        return;
+      }
+      if (noeud.nodeType === Node.TEXT_NODE) {
+        morceaux.push(noeud.textContent ?? "");
+        return;
+      }
+      noeud.childNodes.forEach(parcourir);
+    };
+    parcourir(ligne);
+    return morceaux.join("");
+  }
+
+  it("lie « au mot qui suit et le mot au » qui le ferme", () => {
+    render(<ZoneDeLecture texte="Range « montagne » dans le panier." reglages={reglages()} />);
+    expect(texteVisible()).toBe(`Range «${INSECABLE}montagne${INSECABLE}» dans le panier.`);
+  });
+
+  it("lie le mot à ? ! : ; qui le suivent", () => {
+    render(<ZoneDeLecture texte="Qui dort ? Le chat ! Voici : un mot ; deux mots." reglages={reglages()} />);
+    expect(texteVisible()).toBe(
+      `Qui dort${INSECABLE}? Le chat${INSECABLE}! Voici${INSECABLE}: un mot${INSECABLE}; deux mots.`,
+    );
+  });
+
+  it("garde une espace sécable entre deux mots ordinaires — la ligne doit pouvoir se couper", () => {
+    render(<ZoneDeLecture texte="Le petit chat dort." reglages={reglages()} />);
+    expect(texteVisible()).toBe("Le petit chat dort.");
+    expect(texteVisible()).not.toContain(INSECABLE);
+  });
+
+  it("n’ajoute rien à un guillemet déjà collé, et lit toujours le texte d’origine", () => {
+    render(<ZoneDeLecture texte="Le mot «chat» est court." reglages={reglages()} />);
+    expect(texteVisible()).toBe("Le mot «chat» est court.");
+    expect(racine().getAttribute("aria-label")).toBe("Le mot «chat» est court.");
+  });
+
+  it("garde le mot cible en graisse quand il est entre guillemets", () => {
+    render(<ZoneDeLecture texte="Trouve « lune » vite." motsCles={["lune"]} reglages={reglages()} />);
+    expect(document.querySelector('[data-mot="lune"]')?.getAttribute("data-cible")).toBe("oui");
+    expect(racine().getAttribute("aria-label")).toBe("Trouve « lune » vite.");
+  });
+});

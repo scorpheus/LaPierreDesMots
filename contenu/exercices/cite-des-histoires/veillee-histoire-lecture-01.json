@@ -1,0 +1,185 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Piste 1 et 2 de l’audit de niveau (lire plus long, inférence et anaphore). Texte long CE1 (13 phrases), dans la veillée de la Clairière. Questions 1 et 3 : chaîne anaphorique (« elle », « la ») ; 2 et 4 : inférence (la cause n’est pas écrite avec « car »).",
+  "id": "cite-des-histoires-veillee-histoire-lecture-01",
+  "version": 1,
+  "titre": "La luciole sur le livre",
+  "competences": [
+    "comp.inference",
+    "comp.litteral"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "histoire",
+    "habillage": "cite.theatre-ombres",
+    "noeud": "cite-des-histoires-22",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "titre": "La luciole sur le livre",
+      "recit": "Le soir, Gobi et Plume sont devant la cabane, dans la clairière. La nuit est très noire. Plume a un livre. Elle ne lit pas : la page est trop noire. Alors Gobi trouve une luciole sous une feuille. Il la porte dans sa main. La luciole danse sur le livre. La page est jaune et belle. Plume lit une histoire de lapin et de loup. Gobi écoute l’histoire avec elle. Puis la luciole danse dans le ciel, avec ses amies, sous la lune. Gobi range le livre dans son sac. La nuit, dans son lit, il a un rêve de lucioles.",
+      "audioRecit": null,
+      "questions": [
+        {
+          "id": "c1",
+          "texte": "Dans « Elle ne lit pas », qui est « elle » ?",
+          "audio": null,
+          "options": [
+            "q1-a",
+            "q1-b",
+            "q1-c"
+          ],
+          "reponse": "q1-a",
+          "motsCles": [
+            "elle",
+            "lit"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Plume ne lit pas, car…",
+          "audio": null,
+          "options": [
+            "q2-a",
+            "q2-b",
+            "q2-c"
+          ],
+          "reponse": "q2-a",
+          "motsCles": [
+            "lit",
+            "car"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Dans « Il la porte dans sa main », « la », c’est…",
+          "audio": null,
+          "options": [
+            "q3-a",
+            "q3-b",
+            "q3-c"
+          ],
+          "reponse": "q3-a",
+          "motsCles": [
+            "porte",
+            "main"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "La page est jaune, car…",
+          "audio": null,
+          "options": [
+            "q4-a",
+            "q4-b",
+            "q4-c"
+          ],
+          "reponse": "q4-a",
+          "motsCles": [
+            "page",
+            "jaune"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Qui a un rêve de lucioles ?",
+          "audio": null,
+          "options": [
+            "q5-a",
+            "q5-b",
+            "q5-c"
+          ],
+          "reponse": "q5-a",
+          "motsCles": [
+            "qui",
+            "rêve"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "q1-a",
+          "libelle": "Plume",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-b",
+          "libelle": "la luciole",
+          "confusionAvec": "Plume"
+        },
+        {
+          "id": "q1-c",
+          "libelle": "la lune",
+          "confusionAvec": "Plume"
+        },
+        {
+          "id": "q2-a",
+          "libelle": "la page est trop noire",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-b",
+          "libelle": "le livre est dans le sac",
+          "confusionAvec": "la page est trop noire"
+        },
+        {
+          "id": "q2-c",
+          "libelle": "Gobi a le livre",
+          "confusionAvec": "la page est trop noire"
+        },
+        {
+          "id": "q3-a",
+          "libelle": "la luciole",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-b",
+          "libelle": "la feuille",
+          "confusionAvec": "la luciole"
+        },
+        {
+          "id": "q3-c",
+          "libelle": "la page",
+          "confusionAvec": "la luciole"
+        },
+        {
+          "id": "q4-a",
+          "libelle": "la luciole est sur le livre",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-b",
+          "libelle": "le soleil est dans le ciel",
+          "confusionAvec": "la luciole est sur le livre"
+        },
+        {
+          "id": "q4-c",
+          "libelle": "Plume colorie la page",
+          "confusionAvec": "la luciole est sur le livre"
+        },
+        {
+          "id": "q5-a",
+          "libelle": "Gobi",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-b",
+          "libelle": "Plume",
+          "confusionAvec": "Gobi"
+        },
+        {
+          "id": "q5-c",
+          "libelle": "le loup",
+          "confusionAvec": "Gobi"
+        }
+      ],
+      "competence": "comp.inference"
+    }
+  }
+}

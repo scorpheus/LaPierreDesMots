@@ -87,9 +87,11 @@ describe('la table des stades', () => {
     const formes = formesDuDocument(DOCUMENT);
     expect(formes).toHaveLength(25);
     expect(new Set(formes.map((forme) => forme.grapheme)).size).toBe(25);
-    // Le seuil du dernier stade et le nombre de formes se répondent : le gardien est atteint
-    // quand la collection est complète. Un écart ici rendrait le dernier stade inatteignable.
-    expect(STADES[STADES.length - 1]!.formesRequises).toBe(formes.length);
+    // Un seuil au-delà de la collection rendrait le dernier stade inatteignable. Depuis T27
+    // (« Stade 10 + 6 compagnons », 18 déc. 2026), le gardien vient avec le français fini et
+    // non plus avec la collection complète : `gobi-stades.test.ts` (bloc T27) le prouve sur le
+    // contenu réel.
+    expect(STADES[STADES.length - 1]!.formesRequises).toBeLessThanOrEqual(formes.length);
   });
 
   it('refuse un document dont les rangs ne sont pas 1..n — il refuse plutôt que d’émettre du faux', () => {

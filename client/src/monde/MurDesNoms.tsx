@@ -48,7 +48,7 @@ export function MurDesNoms({ noms, surRejouer }: ProprietesMurDesNoms): ReactEle
 
   return (
     <section data-mur-des-noms="oui" aria-label="Le mur des noms">
-      <h2 className="titre" style={{ fontSize: '1.5rem', margin: '0 0 0.75rem' }}>
+      <h2 className="titre" style={{ fontSize: '1.2rem', margin: '0 0 0.5rem' }}>
         Le mur des noms
       </h2>
 
@@ -56,7 +56,7 @@ export function MurDesNoms({ noms, surRejouer }: ProprietesMurDesNoms): ReactEle
         <p
           className="zone-lecture"
           data-mur-message="instruction"
-          style={{ padding: '0.75rem 1rem', margin: '0 0 0.75rem' }}
+          style={{ padding: '0.45rem 0.7rem', margin: '0 0 0.5rem' }}
         >
           Touche un nom pour l’ouvrir dans ton carnet.
         </p>
@@ -65,7 +65,7 @@ export function MurDesNoms({ noms, surRejouer }: ProprietesMurDesNoms): ReactEle
           className="zone-lecture"
           data-mur-message="nom-choisi"
           aria-live="polite"
-          style={{ padding: '0.75rem 1rem', margin: '0 0 0.75rem' }}
+          style={{ padding: '0.45rem 0.7rem', margin: '0 0 0.5rem' }}
         >
           Tu as rencontré « {nomChoisi.texte} ». Ce nom est gravé sur ton mur.
         </p>
@@ -73,7 +73,7 @@ export function MurDesNoms({ noms, surRejouer }: ProprietesMurDesNoms): ReactEle
 
       {noms.length === 0 ? (
         // Jamais un écran vide, jamais un reproche : le mur ATTEND, il ne manque pas.
-        <p className="zone-lecture" style={{ padding: '0.75rem 1rem', margin: 0 }}>
+        <p className="zone-lecture" style={{ padding: '0.45rem 0.7rem', margin: 0 }}>
           Le mur attend tes premiers noms. Ils s’y graveront tout seuls.
         </p>
       ) : (
@@ -84,7 +84,7 @@ export function MurDesNoms({ noms, surRejouer }: ProprietesMurDesNoms): ReactEle
             padding: 0,
             display: 'flex',
             flexWrap: 'wrap',
-            gap: '0.75rem'
+            gap: '0.5rem'
           }}
         >
           {noms.map((nom) => (

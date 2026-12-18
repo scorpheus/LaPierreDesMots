@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-30",
+  "region": "cite-des-histoires",
+  "ordre": 17,
+  "exercice": "cite-des-histoires-cartes-categories-paires-01",
+  "prerequis": [
+    "cite-des-histoires-21"
+  ],
+  "temps": "maitrise"
+}

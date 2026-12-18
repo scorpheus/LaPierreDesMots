@@ -1,0 +1,10 @@
+{
+  "id": "foret-muette-20",
+  "region": "foret-muette",
+  "ordre": 13,
+  "exercice": "foret-muette-veillee-automne-histoire-lecture-01",
+  "prerequis": [
+    "foret-muette-12"
+  ],
+  "temps": "maitrise"
+}

@@ -1242,6 +1242,62 @@
       },
       "valide_par": "parent dans le chat : Oui, intégrer ce décor",
       "valide_le": "2026-09-26"
+    },
+    {
+      "id": "compagnon.nenu.v1",
+      "fichier": "contenu/assets/compagnons/nenu.png",
+      "empreinte": "sha256:062E1BDD619912E9E0541F62CE37A66700C13A994471FFBA5B05AEFBC1A6F74C",
+      "generation": {
+        "outil": "Gemini (produit par le parent), puis détourage déterministe Python",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "resolution": [
+          401,
+          600
+        ],
+        "prompt": "Docs/besoins-images.md § 1",
+        "source_prompt": "Prompt écrit par Claude le 18 déc. 2026, image produite et choisie par le parent.",
+        "brief_documente": "Nénu, petite rainette musicienne du Marais Jumeau : chapeau de nénuphar, écharpe de roseau, sacoche, flûte et cornet d'écoute.",
+        "source": "contenu/brouillons/images-gemini/nenu.jpeg (JPEG 1664 × 2496, fond blanc)",
+        "transformation": "scripts/images/detourer-compagnons.py : fond clair relié aux bords détouré (même méthode que les stades de Gobi), recadrage, hauteur 600 px"
+      },
+      "qc": {
+        "technique": "ok — PNG RGBA 401 × 600, coin transparent, frange adoucie",
+        "semantique": "image choisie par le parent",
+        "integration": "ok — déclaré dans contenu/monde/compagnons.json (T27), migration 015_compagnons-six.sql",
+        "tentatives": 1
+      },
+      "valide_par": "parent",
+      "valide_le": "2026-12-18"
+    },
+    {
+      "id": "compagnon.braise.v1",
+      "fichier": "contenu/assets/compagnons/braise.png",
+      "empreinte": "sha256:4AF116D43539C6D0D680A33EDA3DE1986E890973ACC0A3526B34EE7089EBFEEE",
+      "generation": {
+        "outil": "Gemini (produit par le parent), puis détourage déterministe Python",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "resolution": [
+          503,
+          600
+        ],
+        "prompt": "Docs/besoins-images.md § 1",
+        "source_prompt": "Prompt écrit par Claude le 18 déc. 2026, image produite et choisie par le parent.",
+        "brief_documente": "Braise, petite salamandre forgeronne du Volcan : tablier de cuir, lunettes, sacoche, marteau et cristal.",
+        "source": "contenu/brouillons/images-gemini/braise.jpeg (JPEG 1664 × 2496, fond blanc)",
+        "transformation": "scripts/images/detourer-compagnons.py : fond clair relié aux bords détouré (même méthode que les stades de Gobi), recadrage, hauteur 600 px"
+      },
+      "qc": {
+        "technique": "ok — PNG RGBA 503 × 600, coin transparent, frange adoucie",
+        "semantique": "image choisie par le parent",
+        "integration": "ok — déclaré dans contenu/monde/compagnons.json (T27), migration 015_compagnons-six.sql",
+        "tentatives": 1
+      },
+      "valide_par": "parent",
+      "valide_le": "2026-12-18"
     }
   ]
 }

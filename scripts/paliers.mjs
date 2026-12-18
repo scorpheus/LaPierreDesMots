@@ -43,6 +43,10 @@ export const COMPLET_SEULEMENT = [
     reste: 'les nœuds attrape (2 ici)'
   },
   {
+    suite: 'tests/e2e/parcours-attrape-tient.spec.ts',
+    reste: 'les nœuds attrape au-delà de l’échantillon du palier (chantier du 18 déc. 2026, E59 et T24)'
+  },
+  {
     suite: 'tests/e2e/parcours-mots-incomplets.spec.ts',
     reste: 'les nœuds grave (2 ici)'
   },

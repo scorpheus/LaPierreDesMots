@@ -1,0 +1,10 @@
+{
+  "id": "marais-jumeau-30",
+  "region": "marais-jumeau",
+  "ordre": 15,
+  "exercice": "marais-jumeau-grenouilles-genre-tri-01",
+  "prerequis": [
+    "marais-jumeau-21"
+  ],
+  "temps": "maitrise"
+}

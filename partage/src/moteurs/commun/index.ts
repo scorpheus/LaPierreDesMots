@@ -20,6 +20,7 @@ export {
   RANG_AIDE,
   aideLaPlusHaute,
   niveauAideSuivant,
+  aideDemandeeSuivante,
   doitRelire,
   relecturesDues,
   construireAide,

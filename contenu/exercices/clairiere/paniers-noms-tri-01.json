@@ -1,0 +1,223 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Classes de mots (piste 4) : nom propre contre nom commun. Les noms propres sont ceux des amis de Gobi (noms admis hors lexique par valider-brouillons) ; Bulle et Plume sont gardés exprès : avec leur majuscule ce sont des noms propres, c'est la marque à lire. Mots « nom », « propre », « commun », « majuscule » hors lexique CE1 : signalés au rapport du lot.",
+  "id": "clairiere-paniers-noms-tri-01",
+  "version": 1,
+  "titre": "Les paniers des noms",
+  "competences": [
+    "comp.consigne.multiple",
+    "mot.outil.frequent"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "clairiere.paniers",
+    "noeud": "clairiere-30",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche les noms propres, avec une majuscule.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-gobi",
+            "mot-filou"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "nom",
+            "majuscule"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite les noms communs.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-lapin",
+            "mot-cabane"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "nom"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range aussi à gauche les noms propres.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-bulle",
+            "mot-plume"
+          ],
+          "motsCles": [
+            "gauche",
+            "nom"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range aussi à droite les noms communs.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-luciole",
+            "mot-chemin"
+          ],
+          "motsCles": [
+            "droite",
+            "nom"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Range les deux derniers mots dans le bon panier.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-roc",
+            "mot-ecole"
+          ],
+          "motsCles": [
+            "range",
+            "dernier",
+            "panier"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "panier-propres",
+          "libelle": "le panier de gauche",
+          "critere": "les noms propres",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "panier-communs",
+          "libelle": "le panier de droite",
+          "critere": "les noms communs",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-gobi",
+          "libelle": "Gobi",
+          "asset": null,
+          "receptacleAttendu": "panier-propres",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-filou",
+          "libelle": "Filou",
+          "asset": null,
+          "receptacleAttendu": "panier-propres",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-lapin",
+          "libelle": "lapin",
+          "asset": null,
+          "receptacleAttendu": "panier-communs",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-cabane",
+          "libelle": "cabane",
+          "asset": null,
+          "receptacleAttendu": "panier-communs",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-bulle",
+          "libelle": "Bulle",
+          "asset": null,
+          "receptacleAttendu": "panier-propres",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-plume",
+          "libelle": "Plume",
+          "asset": null,
+          "receptacleAttendu": "panier-propres",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-luciole",
+          "libelle": "luciole",
+          "asset": null,
+          "receptacleAttendu": "panier-communs",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-chemin",
+          "libelle": "chemin",
+          "asset": null,
+          "receptacleAttendu": "panier-communs",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-roc",
+          "libelle": "Roc",
+          "asset": null,
+          "receptacleAttendu": "panier-propres",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-ecole",
+          "libelle": "école",
+          "asset": null,
+          "receptacleAttendu": "panier-communs",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "comp.consigne.multiple"
+    }
+  }
+}

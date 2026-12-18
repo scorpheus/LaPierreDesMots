@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-21",
+  "region": "cite-des-histoires",
+  "ordre": 16,
+  "exercice": "cite-des-histoires-vitrail-chrono-lecture-01",
+  "prerequis": [
+    "cite-des-histoires-20"
+  ],
+  "temps": "maitrise"
+}

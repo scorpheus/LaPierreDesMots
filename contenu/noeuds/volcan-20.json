@@ -1,0 +1,10 @@
+{
+  "id": "volcan-20",
+  "region": "volcan",
+  "ordre": 13,
+  "exercice": "volcan-fresque-chrono-lecture-01",
+  "prerequis": [
+    "volcan-12"
+  ],
+  "temps": "maitrise"
+}

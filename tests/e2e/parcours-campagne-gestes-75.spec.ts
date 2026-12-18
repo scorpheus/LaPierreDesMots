@@ -522,7 +522,8 @@ test.describe('campagne complète — 75 nœuds pédagogiques', () => {
       );
     }
 
-    expect(NOEUDS.length, 'le dénominateur doit rester les 75 nœuds de progression').toBe(75);
+    // 75 jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 24 (décision du parent « Ajouter, garder »).
+    expect(NOEUDS.length, 'le dénominateur doit rester les 99 nœuds de progression').toBe(99);
     const echecs = releves.filter((releve) => releve.erreurs.length > 0);
     expect(echecs, 'détail complet dans bac-a-sable/audit-75-noeuds/campagne-gestes.json').toEqual([]);
   });

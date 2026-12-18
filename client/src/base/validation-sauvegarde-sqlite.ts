@@ -15,7 +15,7 @@ export class ErreurWorkerSqlite extends Error {
 
 // À relever avec toute nouvelle migration. Une sauvegarde d'une version antérieure connue sera
 // migrée au rechargement ; une version future est refusée pour ne jamais ouvrir un schéma inconnu.
-export const VERSION_SCHEMA_MAXIMA = 14;
+export const VERSION_SCHEMA_MAXIMA = 15; // 015 : six compagnons (T27, 18 déc. 2026)
 export const TABLES_REQUISES = [
   { nom: 'preferences_niveaux_maths', depuis: 14 },
   { nom: 'sessions_projets_maths', depuis: 13 },

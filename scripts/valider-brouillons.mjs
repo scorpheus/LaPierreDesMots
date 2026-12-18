@@ -31,7 +31,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep, posix } from 'node:path';
 
-import { LEXIQUE_CE1, RACINE, estAuLexique, normaliser } from './generer-phonologie.mjs';
+import { LEXIQUE_CE1, NOMS_DU_MONDE, RACINE, estAuLexique, normaliser } from './generer-phonologie.mjs';
 
 const DOSSIER_PHONOLOGIE = join(RACINE, 'contenu', 'brouillons', 'phonologie');
 const DOSSIER_EXERCICES = join(RACINE, 'contenu', 'exercices');
@@ -41,9 +41,7 @@ const DOSSIER_EXERCICES = join(RACINE, 'contenu', 'exercices');
  * de l'interface. Ils sont ÉNUMÉRÉS ici plutôt que devinés par une heuristique — une règle du
  * genre « les mots capitalisés passent » laisserait entrer n'importe quoi.
  */
-const HORS_LEXIQUE_ADMIS = new Set(
-  ['gobi', 'filou', 'bulle', 'roc', 'plume', 'clairiere', 'galeries', 'pierre'].map(normaliser),
-);
+const HORS_LEXIQUE_ADMIS = new Set(NOMS_DU_MONDE.map(normaliser));
 
 const problemes = [];
 let objetsAudites = 0;
@@ -271,9 +269,22 @@ if (brouillons.length === 0) {
   );
 }
 
+// `--fichiers a.json,b.json` : ne juger que ces fichiers (chantier du 18 déc. 2026). Le dépôt porte
+// déjà 207 mots hors lexique dans des exercices validés ; un agent qui ajoute un exercice doit
+// voir SES refus, pas ceux des autres. Sans l'option, la porte juge tout, comme avant.
+const iFichiers = process.argv.indexOf('--fichiers');
+if (iFichiers >= 0) {
+  const voulus = (process.argv[iFichiers + 1] ?? '').split(',').map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
+  if (voulus.length === 0) { console.error('--fichiers : liste vide.'); process.exit(2); }
+  const garde = problemes.filter((p) => voulus.some((f) => p.ou.replace(/\\/g, '/').startsWith(f)));
+  problemes.length = 0;
+  problemes.push(...garde);
+  console.log(`  filtre --fichiers : ${String(voulus.length)} fichier(s) jugé(s).`);
+}
+
 if (problemes.length > 0) {
   console.error(`REFUS — ${String(problemes.length)} problème(s) :`);
-  for (const p of problemes.slice(0, 40)) console.error(`  ✗ ${p.ou} : ${p.message}`);
+  for (const p of problemes.slice(0, iFichiers >= 0 ? problemes.length : 40)) console.error(`  ✗ ${p.ou} : ${p.message}`);
   if (problemes.length > 40) console.error(`  … ${String(problemes.length - 40)} autre(s)`);
   console.error(
     'Un mot hors lexique n’est pas corrigé ici : il est refusé. L’adulte qui relit décide, ' +

@@ -1,5 +1,5 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 3, fiche 1, « Le cartable oublié ». C’est le niveau dont la matière est « une question, trois images » — le moteur `paires` en est la transposition exacte : une phrase, son image. CORRIGÉ PRODUIT : la fiche pose « Qu’est-ce que Léo oublie ? » et « Qui aide Léo dans la classe ? » sans donner de réponse (motif d’ingestion : « les trois images-réponses ne sont pas toutes des blocs image du PDF »). Le texte source dit « Son cartable n’est pas là ! » et « la maîtresse lui sourit — Tu peux partager les affaires de Camille » : le cartable et la maîtresse sont donc les deux appariements justes, et ils sont ici. Huit paires, seize cartes, DEUX cartes par paire exactement ; quatre consignes à paires disjointes (`acquis` indexé par `IdPaire`, jamais remis à zéro).",
+  "$commentaire": "ORIGINE : NIVEAU 3, fiche 1, « Le cartable oublié ». Une phrase, son image (compréhension). TEXTES RÉÉCRITS le 18 déc. 2026 (E64, le parent : « e64 et e74 refaire les textes pour que ça corresponde mieux au images ») : chaque phrase dit ce que l'image MONTRE, rien de plus (la cour est vide, donc plus d'« enfants dans la cour » ; la maîtresse tient un livre rouge, le garçon un livre vert, le livre rouge est posé sur une table). Trois phrases parlent d'un livre et deux d'un objet bleu : il faut lire toute la phrase, pas un seul mot (option A du 9 oct., faite avec les images existantes). La consigne dit « phrase », plus « mot ». Huit paires, seize cartes, deux par paire ; quatre consignes à paires disjointes. À relire par le parent au banc final.",
   "id": "cite-des-histoires-cartes-paires-01",
   "version": 1,
   "titre": "Le cartable oublié",
@@ -30,7 +30,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Trouve le mot et son image.",
+          "texte": "Trouve la phrase et son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -39,13 +39,13 @@
           ],
           "motsCles": [
             "trouve",
-            "mot",
+            "phrase",
             "image"
           ]
         },
         {
           "id": "c2",
-          "texte": "Trouve un autre mot et son image.",
+          "texte": "Trouve une autre phrase et son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -54,13 +54,13 @@
           ],
           "motsCles": [
             "trouve",
-            "mot",
+            "phrase",
             "image"
           ]
         },
         {
           "id": "c3",
-          "texte": "Trouve les mots et les images.",
+          "texte": "Trouve les phrases et les images.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -69,13 +69,13 @@
           ],
           "motsCles": [
             "trouve",
-            "mot",
+            "phrase",
             "image"
           ]
         },
         {
           "id": "c4",
-          "texte": "Trouve les derniers mots et les images.",
+          "texte": "Trouve les dernières phrases et les images.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -84,7 +84,7 @@
           ],
           "motsCles": [
             "trouve",
-            "mot",
+            "phrase",
             "image"
           ]
         }
@@ -92,112 +92,112 @@
       "cartes": [
         {
           "id": "mot-cartable",
-          "libelle": "Il a un cartable.",
+          "libelle": "Le cartable est bleu.",
           "face": "mot",
           "asset": null,
           "paire": "paire-cartable"
         },
         {
           "id": "image-cartable",
-          "libelle": "le cartable",
+          "libelle": "le cartable bleu",
           "face": "image",
           "asset": "assets/cartes/cite/cartable.png",
           "paire": "paire-cartable"
         },
         {
           "id": "mot-ecole",
-          "libelle": "Il entre dans l'école.",
+          "libelle": "Il y a des fleurs devant l'école.",
           "face": "mot",
           "asset": null,
           "paire": "paire-ecole"
         },
         {
           "id": "image-ecole",
-          "libelle": "l'école",
+          "libelle": "l'école et ses fleurs",
           "face": "image",
           "asset": "assets/cartes/cite/ecole.png",
           "paire": "paire-ecole"
         },
         {
           "id": "mot-maitresse",
-          "libelle": "La maîtresse est dans la salle.",
+          "libelle": "La maîtresse a un livre rouge dans la main.",
           "face": "mot",
           "asset": null,
           "paire": "paire-maitresse"
         },
         {
           "id": "image-maitresse",
-          "libelle": "la maîtresse",
+          "libelle": "la maîtresse et son livre rouge",
           "face": "image",
           "asset": "assets/cartes/cite/maitresse.png",
           "paire": "paire-maitresse"
         },
         {
           "id": "mot-cahier",
-          "libelle": "Il range le cahier.",
+          "libelle": "Le cahier bleu est fermé.",
           "face": "mot",
           "asset": null,
           "paire": "paire-cahier"
         },
         {
           "id": "image-cahier",
-          "libelle": "le cahier",
+          "libelle": "le cahier bleu fermé",
           "face": "image",
           "asset": "assets/cartes/cite/cahier.png",
           "paire": "paire-cahier"
         },
         {
           "id": "mot-ami",
-          "libelle": "Un ami montre son livre.",
+          "libelle": "Le garçon a un livre vert dans les mains.",
           "face": "mot",
           "asset": null,
           "paire": "paire-ami"
         },
         {
           "id": "image-ami",
-          "libelle": "l'ami et son livre",
+          "libelle": "le garçon et son livre vert",
           "face": "image",
           "asset": "assets/cartes/cite/ami.png",
           "paire": "paire-ami"
         },
         {
           "id": "mot-matin",
-          "libelle": "Le matin est très gris.",
+          "libelle": "Il y a des nuages dans le ciel sur le chemin.",
           "face": "mot",
           "asset": null,
           "paire": "paire-matin"
         },
         {
           "id": "image-matin",
-          "libelle": "le matin gris",
+          "libelle": "des nuages dans le ciel sur le chemin",
           "face": "image",
           "asset": "assets/cartes/cite/matin-gris.png",
           "paire": "paire-matin"
         },
         {
           "id": "mot-cour",
-          "libelle": "Les enfants sont dans la cour.",
+          "libelle": "Dans la cour, il y a un arbre et un banc.",
           "face": "mot",
           "asset": null,
           "paire": "paire-cour"
         },
         {
           "id": "image-cour",
-          "libelle": "la cour",
+          "libelle": "la cour, un arbre et un banc",
           "face": "image",
           "asset": "assets/cartes/cite/cour.png",
           "paire": "paire-cour"
         },
         {
           "id": "mot-livre",
-          "libelle": "Le livre est sur la table.",
+          "libelle": "Le livre rouge est sur la table.",
           "face": "mot",
           "asset": null,
           "paire": "paire-livre"
         },
         {
           "id": "image-livre",
-          "libelle": "le livre et la table",
+          "libelle": "le livre rouge sur la table",
           "face": "image",
           "asset": "assets/cartes/cite/livre.png",
           "paire": "paire-livre"

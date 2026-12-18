@@ -35,6 +35,7 @@ import type {
 } from '../types.js';
 import {
   DELAIS_AIDE_PAR_DEFAUT,
+  aideDemandeeSuivante,
   aideLaPlusHaute,
   construireAide,
   niveauAideSuivant,
@@ -382,8 +383,11 @@ function reduire(etat: EtatPlace, action: ActionPlace, contexte: ContexteMoteur)
       // tout seul (45 s d'inactivite). Taper sur Gobi ne produisait alors RIEN a l'ecran, et
       // le journal retenait quand meme une aide jamais demandee. Deux defauts signales
       // separement par le pere, une seule cause.
-      const niveau = aideLaPlusHaute(consigne.niveauAide, 'indice');
-      const demandee = aideLaPlusHaute(consigne.aideDemandee, 'indice');
+      // T20 (18 déc. 2026, « Sur demande seulement ») : l'aide ne monte plus toute seule. Chaque
+      // appel de Gobi monte d'un palier (indice, puis démonstration), comme dans les autres moteurs ;
+      // sans cela la démonstration ne serait plus jamais atteinte.
+      const niveau = aideLaPlusHaute(consigne.niveauAide, aideDemandeeSuivante(consigne.niveauAide));
+      const demandee = aideLaPlusHaute(consigne.aideDemandee, niveau);
       if (niveau === consigne.niveauAide && demandee === consigne.aideDemandee) return etat;
       const majConsigne: EtatConsignePlace = {
         ...consigne,

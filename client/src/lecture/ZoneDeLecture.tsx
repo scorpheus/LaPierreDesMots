@@ -115,6 +115,32 @@ function formeComparable(mot: string): string {
   return mot.replace(PONCTUATION, '').toLocaleLowerCase('fr-FR');
 }
 
+/** Espace insécable (U+00A0) : même chasse qu'une espace, `word-spacing` compris, sans coupure. */
+const ESPACE_INSECABLE = '\u00A0';
+/** Un morceau qui ouvre une citation : l'espace qui le suit ne se coupe pas. */
+const OUVRE = /«$/u;
+/** Un morceau qui ferme ou ponctue en typographie française : l'espace qui le précède ne se coupe pas. */
+const FERME = /^[»?!:;]/u;
+
+/**
+ * Le texte VISIBLE d'une espace entre deux morceaux.
+ *
+ * Le découpage par espaces fait de « et » des mots à part : avec une vraie espace, Chromium
+ * pouvait laisser un guillemet seul en bout de ligne (« dans « / montagne » », volcan-10, lot
+ * tri). `white-space: nowrap` sur le span d'espace n'y suffit pas (mesuré) : l'occasion de
+ * coupure se décide sur le caractère, à la frontière avec le mot suivant. L'espace insécable de
+ * la typographie française la supprime (UAX 14, classe GL), sans changer la chasse.
+ */
+function espaceVisible(espace: string, avant: string | undefined, apres: string | undefined): string {
+  if (espace === '') {
+    return espace;
+  }
+  if ((avant !== undefined && OUVRE.test(avant)) || (apres !== undefined && FERME.test(apres))) {
+    return ESPACE_INSECABLE;
+  }
+  return espace;
+}
+
 export function ZoneDeLecture({
   texte,
   reglages: reglagesExplicites,
@@ -171,11 +197,11 @@ export function ZoneDeLecture({
           const courante = guidageActif && rang === ligneCourante;
           const contenu = (
             <span className="ligne-lecture-texte">
-              {ligne.split(/(\s+)/u).map((morceau, position) => {
+              {ligne.split(/(\s+)/u).map((morceau, position, morceaux) => {
                 if (morceau.trim() === '') {
                   return (
                     <span key={`e${String(position)}`} aria-hidden="true">
-                      {morceau}
+                      {espaceVisible(morceau, morceaux[position - 1], morceaux[position + 1])}
                     </span>
                   );
                 }

@@ -72,6 +72,9 @@ import { TexteColore } from '../../lecture/TexteColore.js';
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
 const PERIODE_BATTEMENT_MS = 1000;
 
+/** Identifiant dnd-kit d'une case de la phrase : le préfixe, puis son rang (base 0). */
+const PREFIXE_CASE = 'case:';
+
 /**
  * Le cadre servi tant que rien n'est mesuré — premier rendu, `happy-dom`, `ResizeObserver`
  * absent. Il n'est PAS une supposition sur la tablette du père : il ne sert qu'à ce que les
@@ -133,6 +136,7 @@ const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
   'etiquette-hors-ordre': 'On cherche le mot qui vient à cette place-là.',
   'etiquette-intruse': 'Ce mot-là n’est pas dans cette phrase.',
   'etiquette-deja-placee': 'Ce mot est déjà rangé dans la phrase.',
+  'case-occupee': 'Cette place est déjà prise.',
   'etiquette-inconnue': 'On cherche le mot qui vient à cette place-là.',
 };
 
@@ -217,6 +221,7 @@ function EtiquetteSaisissable({
   classes,
   region,
   placee,
+  pris,
   surTap,
 }: {
   readonly cle: string;
@@ -224,6 +229,8 @@ function EtiquetteSaisissable({
   readonly classes: readonly string[];
   readonly region: string;
   readonly placee: boolean;
+  /** Le mot que l'enfant tient (toucher le prend, sans rien juger — T21). */
+  readonly pris: boolean;
   readonly surTap: (evenement: { clientX: number; clientY: number }) => void;
 }): ReactElement {
   const prise = useJetonGlissable(cle, placee);
@@ -237,6 +244,8 @@ function EtiquetteSaisissable({
       className={classes.join(' ')}
       data-etiquette={cle}
       data-placee={placee ? 'oui' : 'non'}
+      data-pris={pris ? 'oui' : 'non'}
+      aria-pressed={pris}
       data-glisse={prise.enVol ? 'oui' : 'non'}
       data-region-visee={region}
       hidden={placee}
@@ -246,6 +255,41 @@ function EtiquetteSaisissable({
     >
       <TexteColore texte={mot} />
     </button>
+  );
+}
+
+/**
+ * UNE CASE DE LA PHRASE — là où l'on POSE un mot (T21, décision du parent du 18 déc. 2026 :
+ * « phrase » se joue comme « assemble », `Docs/assemble-pose-par-case-2026-10-12.md`).
+ *
+ * Elle enveloppe la `Fente` commune d'un élément qui reçoit le toucher et le dépôt. Le verdict
+ * n'est pas ici : le composant émet `placer` avec le rang de la case, et le réducteur juge.
+ */
+function CasePhrase({
+  rang,
+  surToucher,
+  children,
+}: {
+  readonly rang: number;
+  readonly surToucher: (rang: number) => void;
+  readonly children: ReactElement;
+}): ReactElement {
+  return (
+    <CibleDeDepot id={`${PREFIXE_CASE}${String(rang)}`}>
+      {(accueil) => (
+        <span
+          ref={accueil.brancher}
+          data-case={String(rang)}
+          data-survolee={accueil.survolee ? 'oui' : 'non'}
+          className="phrase-case"
+          onClick={() => {
+            surToucher(rang);
+          }}
+        >
+          {children}
+        </span>
+      )}
+    </CibleDeDepot>
   );
 }
 
@@ -288,6 +332,17 @@ export function MoteurPhrase(
   const volVise = useRef<Omit<VolDuJeton, 'marque'> | null>(null);
   const [vol, fixerVol] = useState<VolDuJeton | null>(null);
   const marqueVol = useRef(0);
+
+  /**
+   * LE MOT PRIS — une sélection d'interface, pas un acte pédagogique : il vit ici et jamais
+   * dans le réducteur ni au journal (T21, même contrat qu'`assemble`). Toucher un mot le prend,
+   * sans verdict ni son ; la case touchée (ou le dépôt sur elle) émet `placer` avec son rang.
+   */
+  const [prisId, fixerPris] = useState<string | null>(null);
+  useEffect(() => {
+    // Nouvelle étape, ou mot rangé : plus rien n'est tenu.
+    fixerPris(null);
+  }, [etat.indexEtape, nbAcquis]);
 
   useEffect(() => {
     if (nbAcquis > precedents.current) {
@@ -564,30 +619,28 @@ export function MoteurPhrase(
 
   const consigne = contenu.consignes[etat.indexEtape] ?? null;
   const ordre = consigne === null ? [] : consigne.ordre;
+  // Le mot attendu dans chaque case. L'état le porte (`solution`) : deux mots identiques
+  // (« la … la ») peuvent y avoir échangé leur case — le contenu ne le sait pas.
+  const solution = etape?.solution ?? ordre;
 
   // `phraseEnCours` — la concaténation des mots déjà placés — a été RETIRÉE ici, et il faut
   // dire pourquoi : c'était elle qui rendait le mot « au-dessus des cases » (R59). La phrase
   // qui se construit n'est plus un texte à part, elle EST la ligne de fentes.
-  const restants = ordre.filter((id) => etat.acquis[id] === undefined);
+  const restants = solution.filter((id) => etat.acquis[id] === undefined);
 
   const messageDeRefus =
     etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
 
   /**
-   * Vise la case où ce mot ira, AVANT d'émettre l'action.
-   *
-   * La case est celle du premier mot restant : c'est la seule que le moteur puisse accepter,
-   * puisque `capacites.ordreEtapesImpose` vaut `true`. Si le tap est refusé, la visée est
-   * simplement jetée — l'effet ne la consomme que si `acquis` a grandi.
+   * Vise la case où ce mot ira, AVANT d'émettre l'action : la case touchée (T21). Si la pose
+   * est refusée, la visée est simplement jetée — l'effet ne la consomme que si `acquis` a grandi.
    *
    * Le vol se joue dans le repère de `racine()` (la disposition entière) ; les emplacements
    * dérivés sont dans celui du décor, d'où le décalage mesuré ci-dessous.
    */
-  const viser = (emplacement: Emplacement, mot: string): void => {
+  const viser = (emplacement: Emplacement, mot: string, rang: number): void => {
     volVise.current = null;
-    const cible = restants[0];
-    if (cible === undefined) return;
-    const arrivee = centreDuReceptacle(racine(), refFentes.current.get(cible) ?? null);
+    const arrivee = centreDuReceptacle(racine(), refFentes.current.get(String(rang)) ?? null);
     if (arrivee === null) return;
     // Le départ de repli vient de la DÉRIVATION (repère du décor), l'arrivée d'une MESURE (repère
     // de la disposition) : on mesure le décalage au lieu de l'écrire en dur (défaut R40).
@@ -603,33 +656,52 @@ export function MoteurPhrase(
   };
 
   /**
-   * LE GLISSER, EN PLUS DU TAP — specs § 5 « remettre les mots dans l'ordre », sans trahir R16.
-   *
-   * Le dépôt émet EXACTEMENT la même action que le tap : `placer`, avec le même vol vers la
-   * case. Deux gestes, une seule règle — sinon le jeu se comporterait autrement selon la façon
-   * dont l'enfant touche l'écran.
-   *
-   * Une seule zone d'accueil, la ligne de la phrase : le moteur n'offre aucun choix de
-   * destination — c'est l'ORDRE qui fait la règle — donc plusieurs cibles inventeraient une
-   * décision qu'il ne prend pas. C'est `moteurPhrase` qui dira si le mot lâché était le bon.
+   * POSER UN MOT DANS UNE CASE — le seul geste qui juge (T21). Le toucher (mot puis case) et le
+   * glisser (mot lâché sur une case) aboutissent ici : deux gestes, une seule règle (T11).
    */
-
-  const deposerLEtiquette = useCallback(
-    (cle: string) => {
+  const poserDansLaCase = useCallback(
+    (cle: string, rang: number) => {
       const emplacement = planCourant?.resultat.emplacements.find((e: { cle: string }) => e.cle === cle);
       if (emplacement === undefined) return;
       const mot = etiquetteParId.get(cle)?.mot ?? '';
       fixerVol(null);
-      viser(emplacement, mot);
-      jouer({ type: 'placer', etiquette: cle }, { clientX: emplacement.x, clientY: emplacement.y });
+      viser(emplacement, mot, rang);
+      // Rien ne se perd (R14) : refusé ou accepté, le mot n'est plus tenu.
+      fixerPris(null);
+      jouer({ type: 'placer', etiquette: cle, case: rang }, { clientX: emplacement.x, clientY: emplacement.y });
     },
     // `viser` est une fonction de rendu, pas un `useCallback` : la lister ici la rendrait
     // instable à chaque image. Ce qu'elle lit sont des `ref`, jamais du state.
     [etiquetteParId, planCourant, jouer],
   );
 
+  /** Toucher une case : pose le mot tenu, s'il y en a un. Sans mot pris, rien ne se passe. */
+  const toucherUneCase = useCallback(
+    (rang: number) => {
+      if (prisId === null) return;
+      poserDansLaCase(prisId, rang);
+    },
+    [prisId, poserDansLaCase],
+  );
+
+  /** Toucher un mot le prend (ou le repose s'il l'était) — aucun verdict, aucune action. */
+  const toucherUneEtiquette = useCallback((cle: string) => {
+    fixerPris((courant) => (courant === cle ? null : cle));
+  }, []);
+
+  /** Le dépôt d'un glissé : la même pose que le toucher, sur la case survolée. */
+  const deposerLEtiquette = useCallback(
+    (cle: string, cible: string) => {
+      if (!cible.startsWith(PREFIXE_CASE)) return;
+      const rang = Number(cible.slice(PREFIXE_CASE.length));
+      if (!Number.isInteger(rang)) return;
+      poserDansLaCase(cle, rang);
+    },
+    [poserDansLaCase],
+  );
+
   return (
-    <ZoneDeGlisser surDepot={(jeton) => { deposerLEtiquette(jeton); }}>
+    <ZoneDeGlisser surDepot={(jeton, cible) => { deposerLEtiquette(jeton, cible); }}>
       <DispositionMoteur
         moteur="phrase"
         disposition="empilee"
@@ -709,6 +781,7 @@ export function MoteurPhrase(
                     if (!animationsDesactivees && etiquetteRefusee === emplacement.cle) {
                       classes.push('oscillation');
                     }
+                    if (prisId === emplacement.cle) classes.push('phrase-etiquette-prise');
 
                     // R54 — DEUX ÉLÉMENTS : un porteur et un bouton. `.oscillation` anime
                     // `transform` ; si le porteur centrait par `transform` lui aussi, l'image-clé
@@ -731,12 +804,11 @@ export function MoteurPhrase(
                           classes={classes}
                           region={emplacement.region ?? ''}
                           placee={placee}
+                          pris={prisId === emplacement.cle}
                           surTap={(evenement) => {
-                            // Viser AVANT d'émettre : après, la case est remplie et n'existe plus.
-                            // Un tap interrompt aussi le vol en cours (v2 § 8).
-                            fixerVol(null);
-                            viser(emplacement, etiquette.mot);
-                            jouer({ type: 'placer', etiquette: emplacement.cle }, evenement);
+                            // T21 : toucher PREND le mot, sans verdict. La pose viendra de la case.
+                            noter(evenement);
+                            toucherUneEtiquette(emplacement.cle);
                           }}
                         />
                       </span>
@@ -747,32 +819,32 @@ export function MoteurPhrase(
             {/* ── R59 — LA LIGNE DE FENTES *EST* LA PHRASE QU'ON RECONSTRUIT ─────────────────
                 Une case vide est une promesse de place : chaque fente garde sa place du début à
                 la fin, réserve la boîte de son futur mot, et le porte au même endroit. */}
-            <CibleDeDepot id="fentes-de-la-phrase">{(accueilPhrase) => (
+            {/* T21 : chaque case est une cible — on la touche (mot pris) ou on y lâche le
+                mot. L'ordre de remplissage est libre : aucune case n'est « la prochaine », sauf
+                quand l'enfant a RÉCLAMÉ l'aide (elle désigne alors la première case vide). */}
             <div
-              ref={accueilPhrase.brancher}
               className="phrase-fentes"
-              data-survolee={accueilPhrase.survolee ? 'oui' : 'non'}
               data-fentes="phrase"
               data-restantes={String(restants.length)}
             >
-              {ordre.map((id) => {
+              {solution.map((id, rang) => {
                 const placee = etat.acquis[id] !== undefined;
                 return (
-                  <Fente
-                    key={id}
-                    cle={id}
-                    texte={placee ? (etiquetteParId.get(id)?.mot ?? '') : null}
-                    boite={mesurer(id)}
-                    prochaine={!placee && restants[0] === id}
-                    // C'est ce nœud que `viser` mesure au moment du tap.
-                    brancher={(noeud) => {
-                      refFentes.current.set(id, noeud);
-                    }}
-                  />
+                  <CasePhrase key={rang} rang={rang} surToucher={toucherUneCase}>
+                    <Fente
+                      cle={id}
+                      texte={placee ? (etiquetteParId.get(id)?.mot ?? '') : null}
+                      boite={mesurer(id)}
+                      prochaine={!placee && cibleDeLAide === id}
+                      // C'est ce nœud que `viser` mesure au moment de la pose.
+                      brancher={(noeud) => {
+                        refFentes.current.set(String(rang), noeud);
+                      }}
+                    />
+                  </CasePhrase>
                 );
               })}
             </div>
-            )}</CibleDeDepot>
           </div>
         }
         pied={

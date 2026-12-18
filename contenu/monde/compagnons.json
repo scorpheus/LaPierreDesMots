@@ -1,5 +1,5 @@
 {
-  "$commentaire": "Les quatre compagnons de la v2 § 4.3. La v2 dit « chacun est rencontré au bout d'une région » mais n'assigne aucune région nommément — il y a six régions et quatre compagnons. L'assignation ci-dessous suit le DOMAINE de chacun, seul critère écrit dans la v2 ; le Marais Jumeau et le Volcan n'ont donc pas de compagnon. Question consignée dans Docs/questions-en-attente.md. Changer une région ne touche aucune ligne de code. Les portraits raster ont été rectifiés le 5 septembre 2026 depuis la planche explicitement validée : Bulle féminine et Roc couvert de mousse.",
+  "$commentaire": "Les quatre compagnons de la v2 § 4.3. La v2 dit « chacun est rencontré au bout d'une région » mais n'assigne aucune région nommément — il y a six régions et quatre compagnons. L'assignation ci-dessous suit le DOMAINE de chacun, seul critère écrit dans la v2. T27 (décision du parent, 18 déc. 2026 : « Stade 10 + 6 compagnons ») : un compagnon par région ; Nénu (Marais Jumeau) et Braise (Volcan) rejoignent la bande, portraits produits et choisis par le parent (production/assets.lock.json, compagnon.nenu.v1 et compagnon.braise.v1 ; fiches dans Docs/besoins-images.md § 1). Leurs noms, valeurs, domaines et moteurs favoris sont une proposition de Claude, à valider par le parent. Aucune voix : la parole est éteinte par défaut. Changer une région ne touche aucune ligne de code. Les portraits raster ont été rectifiés le 5 septembre 2026 depuis la planche explicitement validée : Bulle féminine et Roc couvert de mousse.",
   "compagnons": [
     {
       "code": "filou",
@@ -39,6 +39,26 @@
       "region": "cite-des-histoires",
       "asset": "assets/compagnons/bulle.png",
       "moteursFavorises": ["histoire", "chrono"],
+      "replique": null
+    },
+    {
+      "code": "nenu",
+      "libelle": "Nénu",
+      "valeur": "L’écoute",
+      "domaine": "Sons jumeaux : an, on, in, ou, oi",
+      "region": "marais-jumeau",
+      "asset": "assets/compagnons/nenu.png",
+      "moteursFavorises": ["paires", "tri"],
+      "replique": null
+    },
+    {
+      "code": "braise",
+      "libelle": "Braise",
+      "valeur": "La persévérance",
+      "domaine": "Lettres rares : eau, ill, gn, ph, ch, qu",
+      "region": "volcan",
+      "asset": "assets/compagnons/braise.png",
+      "moteursFavorises": ["assemble", "colorie"],
       "replique": null
     }
   ]

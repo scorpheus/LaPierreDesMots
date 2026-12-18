@@ -41,45 +41,40 @@ export function aideLaPlusHaute(a: NiveauAide, b: NiveauAide): NiveauAide {
 }
 
 /**
- * Le niveau d'aide qui s'impose à cet instant.
+ * Le niveau d'aide qui s'impose à cet instant : **toujours le niveau courant**.
  *
- * Deux voies vers chaque palier, exactement comme en v1 § 5.6 : le nombre d'erreurs OU
- * l'inactivité. La voie « erreurs » est immédiate — une 2ᵉ erreur donne l'indice tout de
- * suite, sans attendre le battement suivant.
+ * ══════════════════════════════════════════════════════════════════════════════════════════
+ * T20, DÉCISION DU PARENT DU 18 DÉC. 2026 : « Sur demande seulement ».
  *
- * Le compte des 30 s de la démonstration part de l'INSTANT DE L'INDICE
- * (`instantIndiceMs`), pas de la dernière action : sans cela, un enfant qui reçoit son
- * indice puis pose un doigt au hasard repousserait indéfiniment la démonstration que la
- * v2 § 5.4 lui promet.
+ * Question posée : « si l'enfant ne touche rien pendant 45 secondes, la bonne réponse se met à
+ * briller en bleu (c'était le « chat » bleu qui donnait la réponse dans E08). Que veux-tu ? »
+ *
+ * Avant, deux voies faisaient monter le palier SANS que l'enfant demande rien : l'inactivité
+ * (45 s → `indice`, puis 30 s → `demonstration`) et les erreurs (2 → `indice`, 3 →
+ * `demonstration`). Elles sont retirées : seul `demanderAide` monte le palier, par
+ * `aideDemandeeSuivante`. La relecture de la consigne (`relectureMs`) n'est pas une aide et
+ * reste (`relecturesDues`).
+ *
+ * La fonction garde sa signature (les treize moteurs l'appellent à chaque battement) et
+ * l'invariant de monotonie : elle rend le palier courant, jamais un palier inférieur.
+ * Garde : `tests/unitaires/aide-sur-demande.test.ts`.
+ * ══════════════════════════════════════════════════════════════════════════════════════════
  */
 export function niveauAideSuivant(
   etat: EtatAidable,
-  maintenantMs: number,
-  delais: DelaisAide,
+  _maintenantMs: number,
+  _delais: DelaisAide,
 ): NiveauAide {
-  const inactiviteMs = maintenantMs - etat.derniereActionMs;
-  const courant = etat.niveauAide;
+  return etat.niveauAide;
+}
 
-  const depuisIndiceMs =
-    etat.instantIndiceMs === null ? Number.NEGATIVE_INFINITY : maintenantMs - etat.instantIndiceMs;
-
-  if (
-    RANG_AIDE[courant] < RANG_AIDE.demonstration &&
-    (etat.nbErreurs >= delais.erreursAvantDemonstration ||
-      (RANG_AIDE[courant] >= RANG_AIDE.indice && depuisIndiceMs >= delais.demonstrationMs))
-  ) {
-    return 'demonstration';
-  }
-
-  if (
-    RANG_AIDE[courant] < RANG_AIDE.indice &&
-    (etat.nbErreurs >= delais.erreursAvantIndice || inactiviteMs >= delais.indiceMs)
-  ) {
-    return 'indice';
-  }
-
-  // Le repli est le niveau COURANT, jamais `aucune` : c'est ici que se joue la monotonie.
-  return courant;
+/**
+ * Le palier que donne un appui sur Gobi, depuis le palier courant (T20) : `aucune` → `indice`,
+ * `indice` → `demonstration`, plafonné à `demonstration`. Un moteur dont la démonstration
+ * montrait la cible (colorie, place, trace) ne la montre donc qu'au DEUXIÈME appui, jamais seul.
+ */
+export function aideDemandeeSuivante(courant: NiveauAide): NiveauAide {
+  return courant === 'aucune' ? 'indice' : 'demonstration';
 }
 
 /**

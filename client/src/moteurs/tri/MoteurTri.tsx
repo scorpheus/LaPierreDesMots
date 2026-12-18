@@ -141,7 +141,11 @@ const FENTE_HAUTEUR_GRILLE_MAX = 30;
 const HAUTEUR_CRITERE_RECEPTACLE = CIBLE_MIN + 8;
 /** Respiration entre la zone des mots et le haut des panneaux de réceptacles. */
 const ESPACE_AVANT_RECEPTACLES = 16;
-const PART_LARGEUR_RECEPTACLE = 0.34;
+/* 0,34 jusqu'au 18 déc. Le critère centré respire désormais (T25, `tri.css`) : à 0,34, « les mots
+ * de couleur » passait sur deux lignes en 1100×700, le panneau grandissait et clairiere-03 quittait
+ * le décor pour la grille (mesuré : texte 252 px, place 241,6 px ; garde parcours-tri-eparpille).
+ * À 0,36 la place est de 257,6 px. */
+const PART_LARGEUR_RECEPTACLE = 0.36;
 const PART_HAUTEUR_RECEPTACLE = 0.22;
 const ZOOM_DECOR_TRI = 1.2;
 
@@ -278,6 +282,35 @@ function bandeDesMots(limites: Bornes, panneaux: readonly PanneauReceptacleGeome
   return { xMin, yMin, xMax, yMax: Math.max(basDuDecor, yMin + CIBLE_MIN) };
 }
 
+/** Ponctuation retirée avant de comparer deux mots — la même que `ZoneDeLecture`. */
+const PONCTUATION_CRITERE = /[.,;:!?«»"()…]/gu;
+/** Au-delà, la graisse ne désignerait plus rien : la moitié du critère serait en gras. */
+const MOTS_DISTINCTIFS_MAX = 2;
+
+/**
+ * T25 / E25 (18 déc. 2026) — « les textes dans les cases comme "les mots avec la lettre f", il
+ * faut revoir leur positionnement, c'est pas simple a lire ». Deux critères qui ne diffèrent que
+ * d'une lettre se lisaient à l'identique : ce qui DISTINGUE un panier des autres passe en graisse
+ * (le rendu des mots cibles d'une consigne), jamais en couleur ni en taille (T19).
+ *
+ * Un mot distingue son panier s'il manque à au moins un AUTRE critère. Plus de
+ * `MOTS_DISTINCTIFS_MAX` mots distinctifs : rien en graisse. Rend, par panier, les formes
+ * comparables (minuscules, sans ponctuation), que `ZoneDeLecture` reçoit en `motsCles`.
+ */
+export function motsQuiDistinguent(criteres: readonly string[]): readonly (readonly string[])[] {
+  const formes = criteres.map((critere) =>
+    critere
+      .split(/\s+/u)
+      .map((mot) => mot.replace(PONCTUATION_CRITERE, '').toLocaleLowerCase('fr-FR'))
+      .filter((mot) => mot !== ''),
+  );
+  return formes.map((mots, rang) => {
+    const autres = formes.filter((_, j) => j !== rang).map((liste) => new Set(liste));
+    const distinctifs = [...new Set(mots.filter((mot) => autres.some((liste) => !liste.has(mot))))];
+    return distinctifs.length > MOTS_DISTINCTIFS_MAX ? [] : distinctifs;
+  });
+}
+
 // ------------------------------------------------------------------ le mot, dans le plateau
 
 interface ProprietesElementFlottant {
@@ -370,6 +403,8 @@ function ElementFlottant({
 
 interface ProprietesPanneauReceptacle {
   readonly receptacle: ReceptacleTri;
+  /** Ce qui distingue ce panier des autres, en graisse dans son critère (T25). */
+  readonly motsDistinctifs: readonly string[];
   /** Boîte dérivée du décor ; `null` dans le repli en grille. */
   readonly geometrie: PanneauReceptacleGeometrie | null;
   readonly elements: readonly ElementTri[];
@@ -383,6 +418,7 @@ interface ProprietesPanneauReceptacle {
 
 function PanneauReceptacle({
   receptacle,
+  motsDistinctifs,
   geometrie,
   elements,
   acquis,
@@ -416,7 +452,7 @@ function PanneauReceptacle({
           infraction `nested-interactive` (la même que `ScenePlace` a réparée) — les deux
           restent donc des FRÈRES, jamais l'un dans l'autre. */}
       {/* T19 : le critère d'un panier dit ce qu'on DEMANDE d'y ranger. */}
-      <ZoneDeLecture question texte={receptacle.critere} motsCles={[]} />
+      <ZoneDeLecture question texte={receptacle.critere} motsCles={motsDistinctifs} />
       {/* MESURÉ, sortie citée (`node scripts/playwright.mjs test
           tests/qualite/a11y-tout-le-site.spec.ts --project=qualite`) : les onze exercices `tri`
           rendaient « button-name (critical) × 2 » (× 3 pour `volcan.wagons`, à trois
@@ -932,6 +968,11 @@ export function MoteurTri(
     return carte;
   }, [contenu.receptacles, contenu.elements, idsMontres]);
 
+  const motsDistinctifs = useMemo(
+    () => motsQuiDistinguent(contenu.receptacles.map((receptacle) => receptacle.critere)),
+    [contenu.receptacles],
+  );
+
   const elementRefuse = etat.dernierRefus === null ? null : etat.dernierRefus.element;
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
   const messageDeRefus =
@@ -1059,6 +1100,7 @@ export function MoteurTri(
                   <PanneauReceptacle
                     key={receptacle.id}
                     receptacle={receptacle}
+                    motsDistinctifs={motsDistinctifs[rang] ?? []}
                     geometrie={modeGrille ? null : (panneaux.find((p) => p.receptacle.id === receptacle.id) ?? null)}
                     elements={elementsParReceptacle.get(receptacle.id) ?? []}
                     acquis={etat.acquis}

@@ -218,3 +218,93 @@ test.describe('parcours campement — R11', () => {
     expect(sortants, 'liste blanche vide : aucune requête hors du serveur local').toEqual([]);
   });
 });
+
+/**
+ * ── T23 — LE CAMPEMENT RÉORGANISÉ AU FORMAT TABLETTE (18 déc. 2026) ──────────────────────────
+ *
+ * Le parent, au banc de revue, tablette 800×1100 et 1100×700 : « organisation a revoir, il y a
+ * des choses qui pourrait sans doute prendre moins de place » ; « reorganisation a faire pour ne
+ * pas avoir de trou » ; « c'est peut-être écrit un poil trop gros » ; « la vallée des nombres,
+ * ça rentre pas dans son cadre ».
+ *
+ * Mesuré avant (sonde `bac-a-sable/chantier-fr/campement/sonde.mjs`) : un trou de 348 × 378 px
+ * sous l'étagère de maths en portrait, la scène centrée entre deux marges vides en paysage, le
+ * nom « La Vallée des Nombres » sur trois lignes dans un bouton de 72 px, 1 069 px de défilement
+ * en portrait et 1 350 px en paysage.
+ *
+ * Un TROU : un point du bloc scène + panneaux qui n'est couvert par aucun panneau, ni par
+ * l'écart normal qui les sépare. Échantillonné tous les 8 px.
+ */
+const FORMATS_T23 = [
+  { nom: 'tablette portrait', width: 800, height: 1100, defilementMax: 600 },
+  { nom: 'tablette paysage', width: 1100, height: 700, defilementMax: 800 },
+] as const;
+
+test.describe('campement — T23, réorganisé au format tablette', () => {
+  for (const format of FORMATS_T23) {
+    test(`${format.nom} ${String(format.width)}×${String(format.height)} : sans trou, noms dans leur cadre, texte un cran plus petit`, async ({ page }) => {
+      await page.setViewportSize({ width: format.width, height: format.height });
+      await preparer(page);
+      await allerAuCampement(page);
+      await expect(page.locator('[data-compagnon]').first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+
+      const mesure = await page.evaluate(() => {
+        const main = document.querySelector<HTMLElement>('[data-ecran="campement"]')!;
+        const grille = main.querySelector<HTMLElement>('[data-campement-grille="oui"]')!;
+        const panneaux = [
+          main.querySelector<HTMLElement>('[data-scene="campement"]')!,
+          ...main.querySelectorAll<HTMLElement>('.campement-gobi, .campement-sections > *'),
+        ].map((el) => el.getBoundingClientRect());
+        const ecart = Number.parseFloat(getComputedStyle(grille).rowGap) || 0;
+        const bloc = {
+          gauche: Math.min(...panneaux.map((b) => b.left)),
+          droite: Math.max(...panneaux.map((b) => b.right)),
+          haut: Math.min(...panneaux.map((b) => b.top)),
+          bas: Math.max(...panneaux.map((b) => b.bottom)),
+        };
+        const marge = ecart / 2 + 3;
+        let trous = 0;
+        let points = 0;
+        for (let y = bloc.haut + 4; y < bloc.bas; y += 8) {
+          for (let x = bloc.gauche + 4; x < bloc.droite; x += 8) {
+            points += 1;
+            const couvert = panneaux.some((b) => x >= b.left - marge && x <= b.right + marge
+              && y >= b.top - marge && y <= b.bottom + marge);
+            if (!couvert) trous += 1;
+          }
+        }
+        // Les noms des sorties : dans leur bouton, sur deux lignes au plus.
+        const noms = [...main.querySelectorAll<HTMLElement>('[data-campement-sorties="oui"] .cible')].map((bouton) => {
+          const nom = bouton.querySelector<HTMLElement>('[data-action-campement-texte="nom"], .pastille-sortie__titre')!;
+          const b = bouton.getBoundingClientRect();
+          const plage = document.createRange();
+          plage.selectNodeContents(nom);
+          const lignes = new Set([...plage.getClientRects()].map((r) => Math.round(r.top))).size;
+          const t = plage.getBoundingClientRect();
+          const depasse = Math.max(b.left - t.left, t.right - b.right, b.top - t.top, t.bottom - b.bottom);
+          return { nom: nom.textContent ?? '', lignes, depasse: Math.round(depasse) };
+        });
+        const corps = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lecture-corps')) || 24;
+        const textes = [...main.querySelectorAll<HTMLElement>('.campement-gobi-progression, [data-mur-message], [data-chaudron] > p')]
+          .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) / corps);
+        return {
+          partTrou: points === 0 ? 1 : trous / points,
+          noms,
+          plusGrandTexte: Math.max(0, ...textes),
+          defilement: Math.max(0, document.documentElement.scrollHeight - innerHeight)
+            + Math.max(0, grille.scrollHeight - grille.clientHeight),
+        };
+      });
+
+      console.log(`[T23] ${format.nom} : trous ${(mesure.partTrou * 100).toFixed(1)} %, défilement ${String(mesure.defilement)} px, noms ${JSON.stringify(mesure.noms)}`);
+      expect(mesure.partTrou, 'le bloc scène + panneaux ne laisse pas de trou').toBeLessThanOrEqual(0.02);
+      for (const nom of mesure.noms) {
+        expect(nom.depasse, `« ${nom.nom} » tient dans son bouton`).toBeLessThanOrEqual(0);
+        expect(nom.lignes, `« ${nom.nom} » tient sur deux lignes au plus`).toBeLessThanOrEqual(2);
+      }
+      expect(mesure.plusGrandTexte, 'les textes des panneaux sont un cran sous le corps de lecture').toBeLessThanOrEqual(0.85);
+      expect(mesure.defilement, 'le campement demande moins de défilement qu’avant (T23)').toBeLessThanOrEqual(format.defilementMax);
+    });
+  }
+});

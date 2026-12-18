@@ -182,9 +182,18 @@ describe('moteur phrase', () => {
     expect(habillage.moteurs).toContain('phrase');
   });
 
+  // T21 (décision du parent, 18 déc. 2026) : « phrase » se joue comme « assemble ». Toucher un
+  // mot le PREND sans rien juger ; toucher une case l'y pose ; l'ordre de remplissage est libre.
+  const mot = (id: string): string => `[data-etiquette="${id}"]`;
+  const caseDeRang = (rang: number): string => `[data-moteur="phrase"] [data-case="${String(rang)}"]`;
+
   it('bonne réponse : l’étape avance, aucune erreur, aucun écran d’échec', () => {
     const { container } = render(<Harnais />);
-    taper(container, ['[data-etiquette="etiq-le"]', '[data-etiquette="etiq-loup"]', '[data-etiquette="etiq-dort"]']);
+    taper(container, [
+      mot('etiq-le'), caseDeRang(0),
+      mot('etiq-loup'), caseDeRang(1),
+      mot('etiq-dort'), caseDeRang(2),
+    ]);
     const h = harnais(container);
     expect(h.getAttribute('data-erreurs')).toBe('0');
     expect(h.getAttribute('data-etapes-finies')).toBe('1');
@@ -192,9 +201,34 @@ describe('moteur phrase', () => {
     expect(container.querySelector('[data-etat="echec"]')).toBeNull();
   });
 
+  it('toucher un mot le prend, sans verdict : ni erreur, ni refus, ni pose', () => {
+    const { container } = render(<Harnais />);
+    taper(container, [mot('etiq-loup')]);
+    const h = harnais(container);
+    expect(h.getAttribute('data-erreurs')).toBe('0');
+    expect(container.querySelector('[data-refus-texte="oui"]')).toBeNull();
+    expect(container.querySelector(mot('etiq-loup'))?.getAttribute('data-pris')).toBe('oui');
+    expect(container.querySelector(mot('etiq-loup'))?.getAttribute('data-placee')).toBe('non');
+    // Retoucher le même mot le repose dans la réserve.
+    taper(container, [mot('etiq-loup')]);
+    expect(container.querySelector(mot('etiq-loup'))?.getAttribute('data-pris')).toBe('non');
+  });
+
+  it('ordre libre : « dort. » en dernière case d’abord, puis le reste → 0 erreur', () => {
+    const { container } = render(<Harnais />);
+    taper(container, [
+      mot('etiq-dort'), caseDeRang(2),
+      mot('etiq-loup'), caseDeRang(1),
+      mot('etiq-le'), caseDeRang(0),
+    ]);
+    const h = harnais(container);
+    expect(h.getAttribute('data-erreurs')).toBe('0');
+    expect(h.getAttribute('data-etapes-finies')).toBe('1');
+  });
+
   it('mauvaise réponse : une erreur comptée, rien de rouge, la tentative reste réussie', () => {
     const { container } = render(<Harnais />);
-    taper(container, ['[data-etiquette="etiq-loup"]']);
+    taper(container, [mot('etiq-loup'), caseDeRang(0)]);
     const h = harnais(container);
     expect(h.getAttribute('data-erreurs')).toBe('1');
     expect(h.getAttribute('data-reussi')).toBe('true');
@@ -202,6 +236,22 @@ describe('moteur phrase', () => {
     // D23 : un refus de lecture journalise l'étiquette attendue et celle qui a été lue.
     // Sans ce champ, le top 10 du dashboard serait vide et personne ne s'en apercevrait.
     expect(h.getAttribute('data-confusion')).toBe('Le>loup');
+    // Rien ne se perd (R14) : le mot refusé revient dans la réserve, plus tenu.
+    expect(container.querySelector(mot('etiq-loup'))?.getAttribute('data-placee')).toBe('non');
+    expect(container.querySelector(mot('etiq-loup'))?.getAttribute('data-pris')).toBe('non');
+  });
+
+  it('toucher une case sans mot pris ne fait rien', () => {
+    const { container } = render(<Harnais />);
+    taper(container, [caseDeRang(0)]);
+    const h = harnais(container);
+    expect(h.getAttribute('data-erreurs')).toBe('0');
+    expect(container.querySelector('[data-refus-texte="oui"]')).toBeNull();
+  });
+
+  it('la case n’est désignée qu’à l’aide demandée, jamais d’elle-même', () => {
+    const { container } = render(<Harnais />);
+    expect(container.querySelector('[data-prochaine="oui"]')).toBeNull();
   });
 
   it('aide de Gobi : exactement le palier `indice`, jamais davantage', () => {
@@ -219,13 +269,18 @@ describe('moteur phrase', () => {
 
   it('double-tap : le second appui ne compte aucune erreur', () => {
     const { container } = render(<Harnais />);
+    // Double-tap sur un mot : pris puis reposé — aucun coût. Puis une pose sur une case déjà
+    // remplie : refus sans erreur (`case-occupee`).
     taper(container, [
-      '[data-etiquette="etiq-le"]',
-      '[data-etiquette="etiq-le"]',
-      '[data-etiquette="etiq-loup"]',
-      '[data-etiquette="etiq-dort"]',
+      mot('etiq-le'),
+      mot('etiq-le'),
+      mot('etiq-le'), caseDeRang(0),
+      mot('etiq-loup'), caseDeRang(0),
+      mot('etiq-loup'), caseDeRang(1),
+      mot('etiq-dort'), caseDeRang(2),
     ]);
     expect(harnais(container).getAttribute('data-erreurs')).toBe('0');
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
   });
 
   it('réécouter est gratuit : aucune erreur, aucun palier d’aide', () => {

@@ -16,6 +16,9 @@ import type { ReactElement } from 'react';
 
 import { FicheObjet } from '../monde/FicheObjet.js';
 import { SpriteCompagnon } from './SpriteCompagnon.js';
+// Les tailles de la tuile sont des CLASSES (`compagnon.css`), plus un style en ligne : un style
+// en ligne bat toute feuille, et la bande du campement devait le forcer par `!important`.
+import './compagnon.css';
 import type { Compagnon as CompagnonDuMonde } from '@pierre/partage';
 
 export interface ProprietesCompagnon {
@@ -52,24 +55,16 @@ export function Compagnon({
       <span className="compagnon-portrait compagnon-portrait--tuile" aria-hidden="true">
         {portrait}
       </span>
-      <span className="titre" style={{ fontSize: '1.125rem' }}>
+      <span className="titre compagnon-tuile__nom">
         {compagnon.libelle}
       </span>
-      <span style={{ fontSize: '0.95rem' }}>
+      <span className="compagnon-tuile__valeur">
         {rallie
           ? compagnon.valeur
           : `On le rencontre ${lieuDeRencontre(libelleRegion)}.`}
       </span>
     </>
   );
-
-  const style = {
-    flexDirection: 'column' as const,
-    gap: '0.5rem',
-    padding: '1rem',
-    inlineSize: 'min(14rem, 100%)',
-    textAlign: 'center' as const
-  };
 
   // ── R26 — LA BANDE SE TAPE, RALLIÉE OU NON ────────────────────────────────────────────────
   //
@@ -96,7 +91,7 @@ export function Compagnon({
     <>
       <button
         type="button"
-        className="cible"
+        className="cible compagnon-tuile"
         data-compagnon={compagnon.code}
         data-rallie={rallie ? 'oui' : 'non'}
         // Le libellé dit ce qui va se passer, et il n'est pas le même dans les deux cas : un
@@ -107,7 +102,6 @@ export function Compagnon({
             : `Regarder ${compagnon.libelle}`
         }
         onClick={ouvrir}
-        style={style}
       >
         {contenu}
       </button>

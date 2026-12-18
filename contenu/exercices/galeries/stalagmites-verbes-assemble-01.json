@@ -1,0 +1,127 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Radical et terminaison d'un verbe du 1er groupe au présent (piste 7, attendu CE1). La consigne donne l'infinitif et le pronom, jamais la forme à écrire : l'enfant choisit la terminaison (es, e, ons) parmi des terminaisons voisines (ent, ez, er) qui sont les intrus. Les blocs ne servent qu'une fois (moteur assemble) : trois radicaux distincts, trois terminaisons distinctes. Hors lexique, signalés au rapport : « verbe », « danser », « marcher », « marchons ».",
+  "id": "galeries-stalagmites-verbes-assemble-01",
+  "version": 1,
+  "titre": "Le radical et la terminaison",
+  "competences": [
+    "gph.finale.muette",
+    "comp.consigne.simple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "assemble",
+    "habillage": "galeries.stalagmites",
+    "noeud": "galeries-30",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Écris le verbe jouer avec tu : tu …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "joues",
+          "solution": [
+            "bloc-jou",
+            "bloc-es"
+          ],
+          "motsCles": [
+            "écris",
+            "jouer",
+            "tu"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Écris le verbe danser avec il : il …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "danse",
+          "solution": [
+            "bloc-dans",
+            "bloc-e"
+          ],
+          "motsCles": [
+            "écris",
+            "danser",
+            "il"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Écris le verbe marcher avec nous : nous …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "marchons",
+          "solution": [
+            "bloc-march",
+            "bloc-ons"
+          ],
+          "motsCles": [
+            "écris",
+            "marcher",
+            "nous"
+          ]
+        }
+      ],
+      "blocs": [
+        {
+          "id": "bloc-jou",
+          "libelle": "jou",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-es",
+          "libelle": "es",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-dans",
+          "libelle": "dans",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-e",
+          "libelle": "e",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-march",
+          "libelle": "march",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ons",
+          "libelle": "ons",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ent",
+          "libelle": "ent",
+          "intrus": true,
+          "confusionAvec": "e"
+        },
+        {
+          "id": "bloc-ez",
+          "libelle": "ez",
+          "intrus": true,
+          "confusionAvec": "ons"
+        }
+      ],
+      "competence": "gph.finale.muette"
+    }
+  }
+}

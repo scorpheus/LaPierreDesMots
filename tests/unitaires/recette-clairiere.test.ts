@@ -52,8 +52,10 @@ describe('recette rapide de la Clairière', () => {
   const exercices = lireExercices();
   const audio = lireManifesteAudio();
 
-  it('couvre exactement les douze nœuds et conserve une voix pour chaque étape', () => {
-    expect(exercices).toHaveLength(12);
+  // 12 nœuds jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 4 (« Ajouter, garder »).
+  // clairiere-20 est parti à la Cité le même jour (« met les dans la cité ») : 15.
+  it('couvre exactement les quinze nœuds, et une voix qui existe dit le bon texte', () => {
+    expect(exercices).toHaveLength(15);
     const identifiants = new Set<string>();
     for (const exercice of exercices) {
       expect(identifiants.has(exercice.id), `${exercice.id} est dupliqué`).toBe(false);
@@ -70,7 +72,8 @@ describe('recette rapide de la Clairière', () => {
         const id = String(ligne.id ?? '');
         const texte = String(ligne.texte ?? '');
         expect(texte, `${exercice.id}/${id} consigne vide`).not.toBe('');
-        expect(audio.get(`${exercice.id}/${id}`), `${exercice.id}/${id} sans clip`).toBe(texte);
+        // Décision du parent, 18 déc. 2026 : « Enlève les voix. » Aucune voix n'est plus exigée ; un clip qui existe doit rester juste.
+        if (audio.has(`${exercice.id}/${id}`)) expect(audio.get(`${exercice.id}/${id}`), `${exercice.id}/${id} clip périmé`).toBe(texte);
       }
     }
   });
@@ -96,9 +99,9 @@ describe('recette rapide de la Clairière', () => {
     }
   });
 
-  it('mélange les mots des deux exercices de tri, sans toucher à leur ordre pédagogique', () => {
+  it('mélange les mots des trois exercices de tri (un ajouté le 18 déc. 2026), sans toucher à leur ordre pédagogique', () => {
     const tris = exercices.filter((exercice) => exercice.jeu.moteur === 'tri');
-    expect(tris).toHaveLength(2);
+    expect(tris).toHaveLength(3);
     for (const exercice of tris) {
       const contenu = exercice.jeu.contenu as never;
       const etat = moteurTri.creerEtat({ contenu, habillage: lireHabillage(exercice.jeu.habillage), alea: aleaDeTest(), horloge: horlogeDeTest() });

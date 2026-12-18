@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-23",
+  "region": "cite-des-histoires",
+  "ordre": 20,
+  "exercice": "cite-des-histoires-echo-conte-histoire-lecture-01",
+  "prerequis": [
+    "cite-des-histoires-22"
+  ],
+  "temps": "maitrise"
+}

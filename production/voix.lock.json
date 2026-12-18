@@ -62,8 +62,8 @@
     "occurrencesDuMotAudio": 316,
     "clesACouvrir": 368,
     "clipsRendus": 25,
-    "clipsReutilises": 648,
-    "clipsAuManifeste": 673,
+    "clipsReutilises": 640,
+    "clipsAuManifeste": 665,
     "clipsRefuses": 0,
     "clipsQcMemorises": 349,
     "clipsRepris": 0,
@@ -722,17 +722,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-cartes-paires-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c1.normal.0f5e3ea8.opus",
-      "empreinteTexte": "0f5e3ea8df84ee407dc4a645fcfd2104725e3226193b24fe4d5cf1dd4b86356e",
-      "dureeMs": 2320,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/trouve",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -774,83 +763,6 @@
       "dureeMs": 1967,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-cartes-paires-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c2.normal.8f9a6a2d.opus",
-      "empreinteTexte": "8f9a6a2da91064c4cf0ad1efd1f7b31d6008f50888110eca34dc7dc45502dd6a",
-      "dureeMs": 2796,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-cartes-paires-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c3.normal.1f8ac11b.opus",
-      "empreinteTexte": "1f8ac11b8f598a6953558525f901cb07079a1e0cd7a85e40d0f395b6424747f8",
-      "dureeMs": 2111,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-cartes-paires-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c4.normal.54a73265.opus",
-      "empreinteTexte": "54a73265dd83b05f7591ad577712315ec2df82c50d796a30ce367fecccb8f6cb",
-      "dureeMs": 2563,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-cartes-paires-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c1.normal.0f5e3ea8.opus",
-      "empreinteTexte": "0f5e3ea8df84ee407dc4a645fcfd2104725e3226193b24fe4d5cf1dd4b86356e",
-      "dureeMs": 2343,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-cartes-paires-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c2.normal.8f9a6a2d.opus",
-      "empreinteTexte": "8f9a6a2da91064c4cf0ad1efd1f7b31d6008f50888110eca34dc7dc45502dd6a",
-      "dureeMs": 2378,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-cartes-paires-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c3.normal.1f8ac11b.opus",
-      "empreinteTexte": "1f8ac11b8f598a6953558525f901cb07079a1e0cd7a85e40d0f395b6424747f8",
-      "dureeMs": 2122,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-cartes-paires-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c4.normal.54a73265.opus",
-      "empreinteTexte": "54a73265dd83b05f7591ad577712315ec2df82c50d796a30ce367fecccb8f6cb",
-      "dureeMs": 2645,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {

@@ -130,9 +130,18 @@ function appliquerDecision(
   }
 
   const cle = decision.acquis === null ? null : decision.acquis[0];
+  // Pose par case (T21) : la solution peut avoir échangé deux mots identiques ; `restantes`
+  // se relit alors depuis elle, pour rester « les mots des cases vides, dans l'ordre ».
+  const solution = decision.solution ?? etape.solution;
   let etapes = remplacer(etat.etapes, etat.indexEtape, {
     ...etape,
-    restantes: cle === null ? etape.restantes : etape.restantes.filter((r) => r !== cle),
+    solution,
+    restantes:
+      cle === null
+        ? etape.restantes
+        : decision.solution === null
+          ? etape.restantes.filter((r) => r !== cle)
+          : solution.filter((r) => r !== cle && etat.acquis[r] === undefined),
     premiereActionMs: etape.premiereActionMs ?? instant,
     derniereActionMs: instant,
     finMs: decision.etapeSatisfaite ? instant : etape.finMs,
@@ -216,6 +225,8 @@ export const moteurPhrase: Moteur<ContenuPhrase, EtatPhrase, ActionPhrase> = {
         // impose `minItems: 2`, donc jamais de valeur dégénérée.
         nbElements: etape.ordre.length,
         confusion: null,
+        // T21 — déclarée en dernier (garde Q4) ; voir `types.ts`.
+        solution: [...etape.ordre],
       }),
     );
 
@@ -242,7 +253,7 @@ export const moteurPhrase: Moteur<ContenuPhrase, EtatPhrase, ActionPhrase> = {
 
     switch (action.type) {
       case 'placer': {
-        const decision = evaluerPhrase(etat, action.etiquette);
+        const decision = evaluerPhrase(etat, action.etiquette, action.case);
         return appliquerDecision(
           etat,
           decision,

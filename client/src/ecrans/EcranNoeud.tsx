@@ -593,7 +593,7 @@ export function EcranNoeud(): ReactElement {
         surDemande={() => emettre(ACTION_AIDE)}
         aideResolue={aideDeGobi}
         compagnon={compagnonAide}
-        stade={requeteMonde.data?.gobi.stade ?? 'oeuf'}
+        stade={requeteMonde.data?.gobi.stade ?? null}
       />
     </main>
   );

@@ -147,7 +147,8 @@ test.describe('audit visuel rapide — 75 nœuds', () => {
     writeFileSync(resolve(DOSSIER, 'mesures.json'), JSON.stringify({ total: mesures.length, erreurs, mesures }, null, 2));
     const cartes = mesures.map((m) => `<figure><img src="${m.vue}__${m.id}.png"><figcaption>${m.vue} · ${m.id} · ${m.moteur}</figcaption></figure>`).join('\n');
     writeFileSync(resolve(DOSSIER, 'planches-contact.html'), `<!doctype html><meta charset="utf-8"><title>Audit 75 nœuds</title><style>body{font-family:system-ui;background:#eee}main{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0;background:white;padding:6px}img{display:block;width:100%;height:180px;object-fit:cover}figcaption{font-size:12px;margin-top:5px}</style><h1>Audit visuel — ${mesures.length} écrans</h1><main>${cartes}</main>`);
-    expect(NOEUDS.length, 'le catalogue doit contenir 75 nœuds pédagogiques').toBe(75);
+    // 75 jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 24 (décision du parent « Ajouter, garder »).
+    expect(NOEUDS.length, 'le catalogue doit contenir 99 nœuds pédagogiques').toBe(99);
     expect(erreurs, 'règle, cible et débordements sont contrôlés dans mesures.json').toEqual([]);
   });
 });

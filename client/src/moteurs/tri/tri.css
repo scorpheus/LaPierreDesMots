@@ -183,6 +183,25 @@
 /* Le critère se lit sur le fond de la grotte, sans second cadre. */
 /* T19 : le critère porte le thème question du socle (ZoneDeLecture question). */
 
+/* T25 / E25 (18 déc.) — « les textes dans les cases comme "les mots avec la lettre f", il faut
+   revoir leur positionnement, c'est pas simple a lire ». Mesuré avant (sonde, 11 tri, 800×1100 et
+   1100×700, Andika 27 px) : critère calé à gauche, collé à la bordure (0 px de vide, jusqu'à 124 px
+   à droite), la lettre utile seule sur sa ligne (« les mots avec la lettre / v »). Le critère est
+   centré, il respire, et ses lignes s'équilibrent — corps et interligne de lecture inchangés.
+   Garde : tests/e2e/parcours-tri-etiquettes.spec.ts. */
+[data-moteur='tri'] .tri-panneau > .zone-lecture {
+  padding-block: 0;
+  padding-inline: 0.45rem;
+}
+
+[data-moteur='tri'] .tri-panneau .ligne-lecture {
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Le mot d'exemple reste dans ses guillemets : `ZoneDeLecture` pose une espace insécable après «
+   et avant » (18 déc. 2026), le contournement propre au tri n'a plus lieu d'être. */
+
 [data-moteur='tri'] [data-receptacle] {
   display: flex;
   flex: 1 1 auto;

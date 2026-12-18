@@ -1,0 +1,228 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Classes de mots (piste 4, attendu CE1 : nom commun, verbe, adjectif). Trois wagons, trois classes ; les verbes à l'infinitif pour qu'un mot isolé ne soit jamais ambigu. Hors lexique, signalés au rapport : « verbe », « adjectif » ; « nom » aussi.",
+  "id": "volcan-wagons-classes-tri-01",
+  "version": 1,
+  "titre": "Le train des noms, des verbes et des adjectifs",
+  "competences": [
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "volcan.wagons",
+    "noeud": "volcan-30",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les noms dans le premier wagon.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-volcan",
+            "mot-sable"
+          ],
+          "motsCles": [
+            "range",
+            "nom",
+            "premier",
+            "wagon"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les verbes dans le deuxième wagon.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-passer",
+            "mot-voir"
+          ],
+          "motsCles": [
+            "range",
+            "verbe",
+            "deuxième",
+            "wagon"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les adjectifs dans le troisième wagon.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-chaud",
+            "mot-gros"
+          ],
+          "motsCles": [
+            "range",
+            "adjectif",
+            "troisième",
+            "wagon"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range aussi un nom, un verbe et un adjectif.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-feu",
+            "mot-dire",
+            "mot-petit"
+          ],
+          "motsCles": [
+            "nom",
+            "verbe",
+            "adjectif"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "wagon-gauche",
+          "libelle": "le premier wagon",
+          "critere": "un nom",
+          "zone": [
+            [
+              40,
+              300
+            ],
+            [
+              300,
+              300
+            ],
+            [
+              300,
+              560
+            ],
+            [
+              40,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "wagon-milieu",
+          "libelle": "le deuxième wagon",
+          "critere": "un verbe",
+          "zone": [
+            [
+              350,
+              300
+            ],
+            [
+              610,
+              300
+            ],
+            [
+              610,
+              560
+            ],
+            [
+              350,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "wagon-droite",
+          "libelle": "le troisième wagon",
+          "critere": "un adjectif",
+          "zone": [
+            [
+              660,
+              300
+            ],
+            [
+              920,
+              300
+            ],
+            [
+              920,
+              560
+            ],
+            [
+              660,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-volcan",
+          "libelle": "volcan",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-sable",
+          "libelle": "sable",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-passer",
+          "libelle": "passer",
+          "asset": null,
+          "receptacleAttendu": "wagon-milieu",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-voir",
+          "libelle": "voir",
+          "asset": null,
+          "receptacleAttendu": "wagon-milieu",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-chaud",
+          "libelle": "chaud",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-gros",
+          "libelle": "gros",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-feu",
+          "libelle": "feu",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-dire",
+          "libelle": "dire",
+          "asset": null,
+          "receptacleAttendu": "wagon-milieu",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-petit",
+          "libelle": "petit",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "comp.consigne.multiple"
+    }
+  }
+}

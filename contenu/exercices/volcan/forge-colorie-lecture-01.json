@@ -1,0 +1,80 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-lecture du chantier « finir le français » (18 déc. 2026). Piste 9 de l’audit (consigne en plusieurs étapes). Mêmes régions que forge-colorie-01 ; « lampe » pour la lanterne (« lanterne » hors lexique). Pas de noir (T26).",
+  "id": "volcan-forge-colorie-lecture-01",
+  "version": 1,
+  "titre": "Trois couleurs pour la grotte du feu",
+  "competences": [
+    "comp.consigne.multiple",
+    "lex.couleur"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "colorie",
+    "habillage": "volcan.forge",
+    "noeud": "volcan-21",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-couleur",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Colorie le feu en orange, puis le seau en bleu.",
+          "forme": "imperative",
+          "audio": null,
+          "cibles": [
+            {
+              "region": "feu",
+              "couleur": "orange"
+            },
+            {
+              "region": "seau",
+              "couleur": "bleu"
+            }
+          ],
+          "motsCles": [
+            "colorie",
+            "feu",
+            "seau"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Colorie le grand cristal de gauche en rose, puis l’autre grand cristal en violet.",
+          "forme": "imperative",
+          "audio": null,
+          "cibles": [
+            {
+              "region": "drapeau",
+              "couleur": "rose"
+            },
+            {
+              "region": "rideau",
+              "couleur": "violet"
+            }
+          ],
+          "motsCles": [
+            "colorie",
+            "cristal",
+            "rose",
+            "violet"
+          ]
+        }
+      ],
+      "nuancierAutorise": [
+        "orange",
+        "bleu",
+        "jaune",
+        "rose",
+        "rouge",
+        "violet"
+      ]
+    }
+  }
+}

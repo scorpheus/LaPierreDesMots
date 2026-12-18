@@ -76,6 +76,26 @@ const PERIODE_BATTEMENT_MS = 1000;
 /** Petit écran : largeur visée d'une colonne de cases, assez pour une phrase sur deux ou trois lignes. */
 const LARGEUR_COLONNE_PETIT_ECRAN = 176;
 
+/**
+ * E69 — LES CASES-PHRASES (retour du parent, 18 déc. 2026, banc de revue au format tablette) :
+ * « le e69 a des textes trop gros, et on ne voit plus l'exercice, meme si c'est bien d'avoir des
+ * grandes phrases, mais a revoir pour cette partie ».
+ *
+ * Mesuré avant (`tests/e2e/parcours-chemin-e69-plateau-visible.spec.ts`, corps de lecture 27 px) :
+ * en 1100 × 700, huit ponts de 393 × 129 px empilés en grille de deux colonnes couvraient 79 % du
+ * moteur, deux sortaient de l'écran et le filet de défilement s'ouvrait ; en 800 × 1100, 56 %. Le
+ * décor et les traits du chemin n'étaient plus visibles.
+ *
+ * Remède : quand les cases portent des PHRASES (une étiquette plus longue que `SEUIL_PHRASE`
+ * caractères), leur texte prend un corps réduit, proportionnel à celui du profil (le réglage du
+ * parent reste la référence), jamais sous `CORPS_CASE_MIN`. Le panneau de la règle garde le corps
+ * de lecture (T19 : une seule taille dans la question). Les cases de mots (« lapin », « roi »)
+ * ne changent pas : aucun autre chemin n'a d'étiquette de plus de 9 caractères (mesuré le 18 déc.).
+ */
+const SEUIL_PHRASE = 12;
+const FACTEUR_CORPS_PHRASE = 0.72;
+const CORPS_CASE_MIN = 18;
+
 /** Le repère désigne le groupe étudié, pas n'importe quel son du mot « fille ». */
 function RegleCourte({ texte, repere }: { texte: string; repere?: { mot: string; groupe: string } }): ReactElement {
   const lettre = /^(?:Avec|Sans) la lettre ([a-z])$/u.exec(texte)?.[1];
@@ -187,12 +207,26 @@ export function MoteurChemin(
   const plateau = useMemo(() => preparerPlateauChemin(contenu, etat.indexEtape), [contenu, etat.indexEtape]);
 
   // --- la typographie de lecture ---------------------------------------------
-  const reglages = useReglagesLecture();
+  const reglagesProfil = useReglagesLecture();
+  const casesEnPhrases = useMemo(
+    () => contenu.cases.some((c) => c.libelle.length > SEUIL_PHRASE),
+    [contenu.cases],
+  );
+  // `reglages` : ce que les CASES emploient (mesure, cascade, corps affiché) ; le panneau garde
+  // `reglagesProfil` par `variablesLecture`.
+  const reglages = useMemo(() => {
+    if (!casesEnPhrases) return reglagesProfil;
+    const corps = Math.min(
+      reglagesProfil.corpsPx,
+      Math.max(CORPS_CASE_MIN, Math.round(reglagesProfil.corpsPx * FACTEUR_CORPS_PHRASE)),
+    );
+    return { ...reglagesProfil, corpsPx: corps };
+  }, [casesEnPhrases, reglagesProfil]);
   // Seules les variables de lecture descendent : la scène garde son décor, les mots prennent
   // police, corps et interligne du profil par la feuille de style.
   const variablesLecture = useMemo(
-    () => Object.fromEntries(Object.entries(styleDeLecture(reglages)).filter(([cle]) => cle.startsWith('--'))),
-    [reglages],
+    () => Object.fromEntries(Object.entries(styleDeLecture(reglagesProfil)).filter(([cle]) => cle.startsWith('--'))),
+    [reglagesProfil],
   );
 
   // --- la mesure du cadre -----------------------------------------------------
@@ -294,6 +328,13 @@ export function MoteurChemin(
   // décor, 1 à 4 colonnes, 5 quatre colonnes serrées. Le corps et l'interligne de lecture ne
   // bougent jamais : ce sont les réglages de l'enfant.
   const ETAGE_MAX = 5;
+  // E69 : des cases-phrases ne se posent jamais librement (la dérivation les mesure sur une
+  // ligne). La grille de repli part alors du nombre de COLONNES du contenu (ses positions x
+  // distinctes, au plus 4) : le chemin garde sa forme — une étape par rangée, comme l'auteur l'a
+  // dessinée — au lieu de se replier en deux ou trois colonnes qui le cassent et couvrent le décor.
+  const plancherGrille = casesEnPhrases
+    ? Math.max(1, Math.min(4, new Set(contenu.cases.map((c) => c.position[0])).size))
+    : 1;
   const zoneCases = useRef<HTMLDivElement | null>(null);
   const cleSituation = [
     habillage.id, idsCases.join('|'), reglages.corpsPx, reglages.interlettrageEm, reglages.interligne,
@@ -327,7 +368,7 @@ export function MoteurChemin(
     ? colonnesFilet
     : petitEcran
     ? colonnesPetitEcran
-    : Math.min(ETAGE_MAX, Math.max(progres.cle === cleSituation ? progres.etage : 0, repliDerivation ? 1 : 0));
+    : Math.min(ETAGE_MAX, Math.max(progres.cle === cleSituation ? progres.etage : 0, repliDerivation ? plancherGrille : 0));
   const colonnes = Math.min(4, etage);
   const repliCompact = colonnes >= 1;
   const serre = etage >= ETAGE_MAX;
@@ -516,7 +557,8 @@ export function MoteurChemin(
   } as CSSProperties;
 
   const scene = (
-    <div ref={racine} className="chemin" style={styleScene} data-serre={serre ? "oui" : "non"} data-petit-ecran={hauteurLibre ? 'oui' : 'non'}>
+    <div ref={racine} className="chemin" style={styleScene} data-serre={serre ? "oui" : "non"} data-petit-ecran={hauteurLibre ? 'oui' : 'non'}
+      data-cases-phrases={casesEnPhrases ? 'oui' : 'non'}>
       {/* ------------------------------------------------------------- le décor, en fond */}
       <div className="chemin__zone">
         <SceneDecor
@@ -573,6 +615,9 @@ export function MoteurChemin(
       {/* ------------------------------------------------------------- les cases, posées */}
       <div
         ref={zoneCases}
+        // E69 : le corps des cases-phrases (réduit) ; les cases de mots gardent celui du profil.
+        style={{ '--lecture-corps': `${String(reglages.corpsPx)}px` } as CSSProperties}
+        data-corps-cases={String(reglages.corpsPx)}
         data-plateau="cases"
         data-disposition={repliCompact ? "grille" : "libre"}
         className="chemin__zone chemin__cases"

@@ -1,0 +1,10 @@
+{
+  "id": "clairiere-21",
+  "region": "clairiere",
+  "ordre": 13,
+  "exercice": "clairiere-guirlande-phrase-lecture-01",
+  "prerequis": [
+    "clairiere-12"
+  ],
+  "temps": "maitrise"
+}

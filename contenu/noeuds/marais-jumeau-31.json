@@ -1,0 +1,10 @@
+{
+  "id": "marais-jumeau-31",
+  "region": "marais-jumeau",
+  "ordre": 16,
+  "exercice": "marais-jumeau-coquillages-contraires-paires-01",
+  "prerequis": [
+    "marais-jumeau-30"
+  ],
+  "temps": "maitrise"
+}

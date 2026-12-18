@@ -114,14 +114,17 @@ test('E05 — finir l’étape 1 allume le cadre du repère, jusqu’au toucher 
   const repere = page.locator('[data-repere-etape="phrase"]');
   await expect(repere).toContainText('Étape 1 sur 2');
   await expect(repere).toHaveAttribute('data-nouvelle-etape', 'non');
-  // Les mots de l'étape 1, dans l'ordre attendu, touchés au doigt.
+  // Les mots de l'étape 1, touchés au doigt : le mot (pris), puis sa case (T21, 18 déc. 2026).
   const ordre = await page.evaluate(() => {
     const etat = (window as unknown as Fenetre).__test.etat().etatMoteur as {
       etapes: { restantes: string[] }[]; indexEtape: number;
     };
     return [...etat.etapes[etat.indexEtape]!.restantes];
   });
-  for (const cle of ordre) await page.locator(`[data-etiquette="${cle}"]`).tap();
+  for (const [rang, cle] of ordre.entries()) {
+    await page.locator(`[data-etiquette="${cle}"]`).tap();
+    await page.locator(`[data-moteur="phrase"] [data-case="${String(rang)}"]`).tap();
+  }
   await expect(repere).toContainText('Étape 2 sur 2');
   await expect(repere).toHaveAttribute('data-nouvelle-etape', 'oui');
   // Le texte ne bouge pas : seule la boîte s'allume (fond soleil plein et liseré).

@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-31",
+  "region": "cite-des-histoires",
+  "ordre": 18,
+  "exercice": "cite-des-histoires-rayonnages-genre-tri-01",
+  "prerequis": [
+    "cite-des-histoires-30"
+  ],
+  "temps": "maitrise"
+}

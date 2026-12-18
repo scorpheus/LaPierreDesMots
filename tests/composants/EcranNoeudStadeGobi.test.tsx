@@ -48,4 +48,15 @@ describe('pendant un exercice, Gobi montre le stade atteint par le profil', () =
     expect(document.querySelector('[data-dessin-gobi-raster]')
       ?.getAttribute('data-dessin-gobi-raster')).toBe('assets/gobi/stades/stade-5.webp');
   });
+
+  // Plan du chantier français § 1.6 : cinq écrans montraient l'œuf le temps que le monde
+  // arrive — le mauvais personnage, un instant, à chaque écran, sur une tablette plus lente.
+  it('tant que le monde n’est pas arrivé, aucun œuf n’est montré', async () => {
+    api.lireMonde.mockReturnValue(new Promise(() => undefined));
+    monter();
+    await waitFor(() => expect(document.querySelector('aside.gobi')).not.toBeNull());
+    expect(document.querySelector('[data-stade-gobi="oeuf"]')).toBeNull();
+    expect(document.querySelector('[data-dessin-gobi-raster*="stade-1"]')).toBeNull();
+    expect(document.querySelector('aside.gobi')?.getAttribute('data-gobi-chargement')).toBe('oui');
+  });
 });

@@ -1,0 +1,224 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Accord en nombre dans le groupe nominal (piste 5, chaîne d'accords CE1) : le pluriel se lit au déterminant ET au s muet du nom et de l'adjectif. « le gros ours » / « les gros ours » et « une souris grise » / « des souris grises » sont des pièges voulus : seul le déterminant (et l'adjectif) dit le nombre. Mots « seul » et « plusieurs » (critères affichés sur les trous) hors lexique : signalés au rapport.",
+  "id": "foret-muette-souche-nombre-tri-01",
+  "version": 1,
+  "titre": "Un seul ou plusieurs",
+  "competences": [
+    "enc.pluriel.s",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "foret.souche",
+    "noeud": "foret-muette-31",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche quand il y en a un.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-la-feuille-verte",
+            "mot-le-petit-loup"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "un"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite quand il y en a deux ou plus.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-les-feuilles-vertes",
+            "mot-les-petits-loups"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "deux"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Lis le petit mot devant. Range à gauche.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-le-gros-ours",
+            "mot-une-souris-grise"
+          ],
+          "motsCles": [
+            "lis",
+            "mot",
+            "gauche"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Lis le petit mot devant. Range à droite.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-les-gros-ours",
+            "mot-des-souris-grises"
+          ],
+          "motsCles": [
+            "lis",
+            "mot",
+            "droite"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Range les deux derniers dans le bon trou.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-un-nid-rond",
+            "mot-des-nids-ronds"
+          ],
+          "motsCles": [
+            "range",
+            "dernier",
+            "trou"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "souche-un",
+          "libelle": "le trou de gauche",
+          "critere": "un",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "souche-plusieurs",
+          "libelle": "le trou de droite",
+          "critere": "deux ou plus",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-la-feuille-verte",
+          "libelle": "la feuille verte",
+          "asset": null,
+          "receptacleAttendu": "souche-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-le-petit-loup",
+          "libelle": "le petit loup",
+          "asset": null,
+          "receptacleAttendu": "souche-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-les-feuilles-vertes",
+          "libelle": "les feuilles vertes",
+          "asset": null,
+          "receptacleAttendu": "souche-plusieurs",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-les-petits-loups",
+          "libelle": "les petits loups",
+          "asset": null,
+          "receptacleAttendu": "souche-plusieurs",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-le-gros-ours",
+          "libelle": "le gros ours",
+          "asset": null,
+          "receptacleAttendu": "souche-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-une-souris-grise",
+          "libelle": "une souris grise",
+          "asset": null,
+          "receptacleAttendu": "souche-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-les-gros-ours",
+          "libelle": "les gros ours",
+          "asset": null,
+          "receptacleAttendu": "souche-plusieurs",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-des-souris-grises",
+          "libelle": "des souris grises",
+          "asset": null,
+          "receptacleAttendu": "souche-plusieurs",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-un-nid-rond",
+          "libelle": "un nid rond",
+          "asset": null,
+          "receptacleAttendu": "souche-un",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-des-nids-ronds",
+          "libelle": "des nids ronds",
+          "asset": null,
+          "receptacleAttendu": "souche-plusieurs",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "enc.pluriel.s"
+    }
+  }
+}

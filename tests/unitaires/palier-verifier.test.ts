@@ -58,6 +58,7 @@ const SUITES_ECHANTILLONNEES = [
   'tests/e2e/parcours-paires-defilement.spec.ts',
   'tests/e2e/parcours-chemins-regles.spec.ts',
   'tests/e2e/parcours-attrape-accessibilite.spec.ts',
+  'tests/e2e/parcours-attrape-tient.spec.ts',
   'tests/e2e/parcours-mots-incomplets.spec.ts',
   'tests/e2e/parcours-coloriages-reperes.spec.ts',
 ];

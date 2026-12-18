@@ -334,14 +334,17 @@ verifier(
 verifier(
   'décisions transversales : mélange, particules, chaudron libre et récompense raster',
   () => {
-    exiger(/services\.alea\.melanger\s*\(contenu\.reserve\)/u.test(sourcePlace), 'place ne mélange pas la réserve via l’Alea injecté');
+    // Le moteur reçoit l'Alea des services et mélange sa réserve (`MoteurPlace.tsx`, `alea.melanger(reserve)`).
+    exiger(/\balea\.melanger\s*\(\s*reserve\s*\)/u.test(sourcePlace), 'place ne mélange pas la réserve via l’Alea injecté');
     exiger(/alea\.melanger\s*\(/u.test(sourceTri), 'tri ne mélange pas les éléments via Alea');
     exiger(!codeRetour.includes('options.emettreParticules'), 'particules génériques encore émises sur une réussite');
     const chaudron = JSON.parse(readFileSync(chemin('contenu/habillages/campement/chaudron.habillage.json'), 'utf8'));
     exiger(chaudron.moteurs?.includes('libre'), 'habillage chaudron sans moteur libre');
     exiger(sourceRouteur.includes('EcranChaudron'), 'routeur sans écran chaudron');
     exiger(sourceChaudron.includes('data-activite="libre"'), 'écran chaudron sans activité libre');
-    exiger(sourceRecompense.includes("assets/gobi/animation/joie.webp"), 'récompense Gobi sans asset WebP');
+    // Depuis 990bcc6 (« EcranRecompense: afficher le stade courant de Gobi »), la récompense montre
+    // le raster du stade, plus l'animation « joie » : le contrôle suit la décision.
+    exiger(/assetDeStadeGobi\s*\(/u.test(sourceRecompense), 'récompense Gobi sans raster de stade');
     jsonCheminAsset('assets/gobi/animation/joie.webp');
     jsonCheminAsset('assets/gobi/stades/stade-1.webp');
     return true;

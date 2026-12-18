@@ -105,28 +105,28 @@ describe('R15 — le journal retient ce que l’enfant a DEMANDÉ, pas ce que Go
     );
   });
 
-  for (const palier of ['indice', 'demonstration'] as const) {
-    test.each(CAS_AVEC_AIDE)(`R15/R17 — $code : demande après ${palier} automatique`, (cas) => {
-      const { moteur, etatInitial, contexte } = monter(cas);
-      contexte.horloge.avancer({ secondes: (DELAIS_AIDE_PAR_DEFAUT.indiceMs + 1) / 1_000 });
-      let automatique = reduire(moteur, etatInitial, { type: 'battementHorloge' }, contexte);
-      if (palier === 'demonstration') {
-        contexte.horloge.avancer({ secondes: (DELAIS_AIDE_PAR_DEFAUT.demonstrationMs + 1) / 1_000 });
-        automatique = reduire(moteur, automatique, { type: 'battementHorloge' }, contexte);
-      }
-      expect(moteur.aideProposee(automatique)?.niveau, 'le scénario atteint réellement le palier automatique').toBe(palier);
-      expect(resumeDe(moteur, automatique).aideUtilisee, 'attendre ne compte pas comme demander de l’aide').toBe('aucune');
-      expect(resumeDe(moteur, automatique).etapes.every((etape) => etape.aideUtilisee === 'aucune')).toBe(true);
+  // T20, décision du parent du 18 déc. 2026 : « Sur demande seulement ». Ces scénarios
+  // partaient d'un palier monté TOUT SEUL (45 s, puis 30 s) ; ce palier n'existe plus. Le
+  // scénario garde les deux moitiés de R15/R17 sur l'état d'après l'attente : attendre ne
+  // propose rien et ne coûte rien, et la demande change bien l'état et entre au journal.
+  test.each(CAS_AVEC_AIDE)('R15/R17/T20 — $code : attendre ne donne rien, demander est retenu', (cas) => {
+    const { moteur, etatInitial, contexte } = monter(cas);
+    contexte.horloge.avancer({ secondes: (DELAIS_AIDE_PAR_DEFAUT.indiceMs + 1) / 1_000 });
+    let attente = reduire(moteur, etatInitial, { type: 'battementHorloge' }, contexte);
+    contexte.horloge.avancer({ secondes: (DELAIS_AIDE_PAR_DEFAUT.demonstrationMs + 1) / 1_000 });
+    attente = reduire(moteur, attente, { type: 'battementHorloge' }, contexte);
+    expect(moteur.aideProposee(attente), 'T20 : aucune aide ne vient sans demande').toBeNull();
+    expect(resumeDe(moteur, attente).aideUtilisee, 'attendre ne compte pas comme demander de l’aide').toBe('aucune');
+    expect(resumeDe(moteur, attente).etapes.every((etape) => etape.aideUtilisee === 'aucune')).toBe(true);
 
-      const demandee = reduire(moteur, automatique, { type: 'demanderAide' }, contexte);
-      verifierDemandeExplicite(moteur, automatique, demandee);
-      expect(moteur.aideProposee(demandee)?.niveau, 'le palier déjà proposé n’est pas retiré').toBe(palier);
+    const demandee = reduire(moteur, attente, { type: 'demanderAide' }, contexte);
+    verifierDemandeExplicite(moteur, attente, demandee);
+    expect(moteur.aideProposee(demandee)?.niveau, 'le premier appui donne l’indice').toBe('indice');
 
-      // Témoin négatif : simule l'ancienne garde qui rendait l'état automatique inchangé.
-      // Le même oracle doit la refuser pour sa demande absente, pas pour sa syntaxe.
-      expect(() => verifierDemandeExplicite(moteur, automatique, automatique)).toThrow(/demande explicite/u);
-    });
-  }
+    // Témoin négatif : simule l'ancienne garde qui rendait l'état inchangé.
+    // Le même oracle doit la refuser pour sa demande absente, pas pour sa syntaxe.
+    expect(() => verifierDemandeExplicite(moteur, attente, attente)).toThrow(/demande explicite/u);
+  });
 
   test('et la demande est bien REPORTÉE dans l’étape mise à jour', () => {
     const sansReport: string[] = [];

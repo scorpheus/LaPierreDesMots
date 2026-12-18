@@ -216,7 +216,9 @@ const MOTIF_CODE = /^\d{4}$/u;
 
 // ────────────────────────────────────────────────────────────────────────── sortie (L2-D)
 
-const COMPAGNONS: readonly string[] = ['filou', 'bulle', 'roc', 'plume'];
+// Les compagnons qu'une sortie peut accepter : ceux du référentiel, et lui seul (T27 en a ajouté
+// deux ; une liste recopiée ici les aurait refusés en silence).
+const COMPAGNONS: readonly string[] = referentielMonde.compagnons.map((compagnon) => String(compagnon.code));
 
 function construireCandidats(
   noeuds: readonly Noeud[],

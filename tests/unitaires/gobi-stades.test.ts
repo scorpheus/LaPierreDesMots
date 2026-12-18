@@ -22,8 +22,11 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { formesDuDocument, stadeApresFormes, stadesDuDocument } from '@partage/monde/gobi.js';
+import { ajouterForme, formesDuDocument, gobiInitial, stadeApresFormes, stadesDuDocument } from '@partage/monde/gobi.js';
 import type { CodeStadeGobi, EtatGobi, FormeGobi, StadeGobi } from '@partage/monde/types.js';
+import { ETAT_CASCADE_VIDE, appliquerEtoiles } from '@partage/recompenses/cascade.js';
+import { lireSeuilsCascade } from '@partage/recompenses/parametres.js';
+import type { Horodatage } from '@partage/identifiants.js';
 
 import { GRAINE_DE_TEST, aleaDeTest, lireJson } from '../configuration/preparation.js';
 
@@ -80,8 +83,12 @@ describe('la table des stades applique D43', () => {
     expect(Math.max(...pas)).toBeLessThanOrEqual(plafond);
   });
 
-  it('atteint le dernier stade quand la collection est complète, jamais avant ni après', () => {
-    expect(STADES[STADES.length - 1]!.formesRequises).toBe(FORMES.length);
+  // T27, décision du parent du 18 déc. 2026 : « Stade 10 + 6 compagnons ». L'ancienne règle
+  // « le dernier stade s'atteint quand la collection est complète » menait le français fini au
+  // stade 7 sur 10 (15 formes sur 25). Le dernier stade doit rester ATTEIGNABLE (jamais au-delà
+  // de la collection) ; que le français fini y mène est prouvé plus bas, sur le contenu réel.
+  it('ne demande jamais plus de formes que la collection n’en déclare', () => {
+    expect(STADES[STADES.length - 1]!.formesRequises).toBeLessThanOrEqual(FORMES.length);
   });
 
   it('conserve les cinq codes de la v1 aux rangs 1, 3, 5, 7 et 10 (§ 4.3)', () => {
@@ -143,5 +150,58 @@ describe('l’irréversibilité vaut sur les DIX rangs (D28, D43, R14)', () => {
     expect(decroissances).toBe(0);
     // Un test où le sommet ne serait jamais atteint serait creux.
     expect(rangMaximalObserve).toBe(rangMaximal);
+  });
+});
+
+/**
+ * T27 — « Stade 10 + 6 compagnons » (décision du parent, 18 déc. 2026, `Docs/tableau-retours.md`).
+ *
+ * Finir TOUS les nœuds de progression du français mène Gobi au dernier stade. Le calcul part du
+ * contenu RÉEL et rejoue les vraies fonctions : un crédit par première réussite d'un nœud
+ * (`depots/tentatives.ts`, `credit`), la cascade de `parametres-recompenses.json` qui convertit
+ * ces crédits en formes, puis `ajouterForme`. Rien n'est recopié : si un agent AJOUTE des nœuds
+ * aux régions, le compte grandit et la règle reste vraie ; si quelqu'un relève un seuil, ou
+ * change la cascade, ce test le voit. Le nombre d'étoiles ne change rien : un nœud réussi à une
+ * étoile crédite autant qu'à trois.
+ */
+describe('T27 — finir le français mène Gobi au dernier stade', () => {
+  interface Region { readonly region: string; readonly noeuds: readonly string[] }
+  interface Noeud { readonly id: string; readonly exercice: string; readonly progression?: boolean }
+
+  const regions = lireJson<{ regions: readonly Region[] }>('contenu/monde/regions.json').regions;
+  const noeudsDeProgression = regions.flatMap((region) => region.noeuds).filter((id) => {
+    const noeud = lireJson<Noeud>(`contenu/noeuds/${id}.json`);
+    // L'activité libre n'est pas journalisée : elle ne crédite rien (scripts/revue/semer.mjs).
+    return noeud.progression !== false;
+  });
+  const seuils = lireSeuilsCascade(lireJson('contenu/referentiel/parametres-recompenses.json'));
+
+  it('tous les nœuds des six régions, réussis une fois, donnent le stade le plus haut', () => {
+    let cascade = ETAT_CASCADE_VIDE;
+    let gobi = gobiInitial(STADES);
+    let noeudDuGardien: number | null = null;
+    noeudsDeProgression.forEach((_, index) => {
+      const heure = String(8 + Math.floor(index / 60)).padStart(2, '0');
+      const quand = `2026-12-18T${heure}:${String(index % 60).padStart(2, '0')}:00.000Z` as Horodatage;
+      const gain = appliquerEtoiles(cascade, 1, seuils, quand);
+      cascade = gain.etat;
+      const nouvelles = gain.paliersFranchis.filter((palier) => palier === 'intermediaire').length;
+      for (let n = 0; n < nouvelles; n += 1) {
+        const forme = FORMES.find((declaree) => !gobi.formes.some((f) => f.grapheme === declaree.grapheme));
+        if (forme !== undefined) gobi = ajouterForme(gobi, forme, quand, STADES);
+      }
+      if (noeudDuGardien === null && gobi.stade === STADES[STADES.length - 1]!.code) {
+        noeudDuGardien = index + 1;
+      }
+    });
+
+    console.log(
+      `[T27] noeuds=${String(noeudsDeProgression.length)} formes=${String(gobi.formes.length)}/` +
+        `${String(FORMES.length)} stade=${gobi.stade} gardienAuNoeud=${String(noeudDuGardien)}`
+    );
+    // Les chiffres imprimés engagent : la collection gagnée ne dépasse jamais la collection déclarée.
+    expect(gobi.formes.length).toBeLessThanOrEqual(FORMES.length);
+    expect(noeudsDeProgression.length).toBeGreaterThanOrEqual(95);
+    expect(gobi.stade).toBe(STADES[STADES.length - 1]!.code);
   });
 });

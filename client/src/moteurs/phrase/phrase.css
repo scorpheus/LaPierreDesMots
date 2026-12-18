@@ -96,6 +96,24 @@
   gap: 0.5rem;
 }
 
+/* T21 — chaque case reçoit le toucher et le dépôt ; le liseré n'apparaît que pendant le survol. */
+.phrase-case {
+  display: inline-flex;
+  border-radius: var(--rayon-carte);
+  cursor: pointer;
+}
+
+.phrase-case[data-survolee='oui'] {
+  outline: 3px dashed var(--soleil);
+  outline-offset: 4px;
+}
+
+/* Le mot tenu : liseré, pas d'animation, pas de rouge — ce n'est pas un verdict. */
+.phrase-mots .cible.phrase-etiquette-prise {
+  outline: 4px solid var(--soleil);
+  outline-offset: 3px;
+}
+
 /* ── Le pied : le refus dit ce qu'on attend ─────────────────────────────────────────────── */
 
 .phrase-message {

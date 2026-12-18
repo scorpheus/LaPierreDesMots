@@ -75,18 +75,25 @@ function installerFetchLocal(): void {
 
 /** Harnais : le vrai réducteur derrière le vrai rendu. */
 function Harnais({
-  surEtat
+  surEtat,
+  actionsDeDepart = []
 }: {
   readonly surEtat?: (etat: EtatColorie) => void;
+  /** Actions jouées avant le rendu — l'appui sur Gobi vit dans `EcranNoeud`, pas ici. */
+  readonly actionsDeDepart?: readonly ActionColorie[];
 }): React.ReactElement {
   const services = servicesDeTest();
   const [etat, setEtat] = useState<EtatColorie>(() =>
-    moteurColorie.creerEtat({
-      contenu,
-      habillage,
-      alea: services.alea,
-      horloge: services.horloge
-    })
+    actionsDeDepart.reduce(
+      (courant, action) =>
+        moteurColorie.reduire(courant, action, { alea: services.alea, horloge: services.horloge }),
+      moteurColorie.creerEtat({
+        contenu,
+        habillage,
+        alea: services.alea,
+        horloge: services.horloge
+      })
+    )
   );
 
   const emettre = useCallback(
@@ -319,7 +326,9 @@ describe('MoteurColorie — mauvaise réponse', () => {
 });
 
 describe('MoteurColorie — aide de Gobi', () => {
-  it('la 2ᵉ erreur fait passer le niveau d’aide à « indice »', async () => {
+  // T20, décision du parent du 18 déc. 2026 : « Sur demande seulement ». Avant, la 2ᵉ erreur
+  // faisait passer l'aide à « indice » toute seule ; plus rien ne monte sans appui sur Gobi.
+  it('deux erreurs ne font plus monter l’aide (T20)', async () => {
     const utilisateur = userEvent.setup();
     let dernier: EtatColorie | null = null;
     render(<Harnais surEtat={(etat) => (dernier = etat)} />);
@@ -329,24 +338,41 @@ describe('MoteurColorie — aide de Gobi', () => {
     await utilisateur.click(regionTactile(premiereCible.region));
     await utilisateur.click(regionTactile(premiereCible.region));
 
-    expect((dernier as unknown as EtatColorie).niveauAide).toBe('indice');
+    const etat = dernier as unknown as EtatColorie;
+    expect(etat.consignes[etat.indexConsigne]!.nbErreurs).toBe(2);
+    expect(etat.niveauAide).toBe('aucune');
+    expect(document.querySelector('.pierre-region--demonstration')).toBeNull();
     expect(document.querySelector('[data-etat="echec"]')).toBeNull();
   });
 
-  it('l’aide n’est jamais retirée une fois acquise', async () => {
+  it('l’aide demandée n’est jamais retirée une fois acquise', async () => {
     const utilisateur = userEvent.setup();
     let dernier: EtatColorie | null = null;
-    render(<Harnais surEtat={(etat) => (dernier = etat)} />);
+    render(
+      <Harnais surEtat={(etat) => (dernier = etat)} actionsDeDepart={[{ type: 'demanderAide' }]} />
+    );
     await attendreLaScene();
 
     await utilisateur.click(godet(couleurFausse));
-    await utilisateur.click(regionTactile(premiereCible.region));
     await utilisateur.click(regionTactile(premiereCible.region));
     // Puis on répond juste : le niveau ne redescend pas.
     await utilisateur.click(godet(premiereCible.couleur));
     await utilisateur.click(regionTactile(premiereCible.region));
 
-    expect((dernier as unknown as EtatColorie).niveauAide).not.toBe('aucune');
+    expect((dernier as unknown as EtatColorie).niveauAide).toBe('indice');
+  });
+
+  it('la région attendue ne brille qu’au deuxième appui sur Gobi (T20)', async () => {
+    const { unmount } = render(<Harnais actionsDeDepart={[{ type: 'demanderAide' }]} />);
+    await attendreLaScene();
+    expect(document.querySelector('.pierre-region--demonstration')).toBeNull();
+    unmount();
+
+    render(<Harnais actionsDeDepart={[{ type: 'demanderAide' }, { type: 'demanderAide' }]} />);
+    await attendreLaScene();
+    await waitFor(() =>
+      expect(document.querySelector('.pierre-region--demonstration')).not.toBeNull()
+    );
   });
 });
 

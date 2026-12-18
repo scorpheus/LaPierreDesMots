@@ -21,12 +21,22 @@
  * (fond soleil plein, liseré) et le garde allumé jusqu'au toucher suivant de l'enfant ; si les
  * animations sont permises, une onde part du CADRE, trois fois. Le texte ne bouge jamais.
  * La voix n'est pas relancée d'office : voir Docs/socle-etape-et-gestes-2026-10-09.md § 1.
+ *
+ * ── LE SON ─────────────────────────────────────────────────────────────────────────────────
+ * T12, parent, 18 déc. 2026 : « Oui, un petit son ». Au changement de rang (jamais à
+ * l'ouverture), le service audio du jeu joue `transition-noeud` — la recette livrée la plus
+ * neutre (« court, neutre, sans célébration », `services/audio-tone.ts`). Rien n'est synthétisé
+ * hors des recettes déjà livrées. Comme tous les effets, il passe par `FournisseurAudio` : muet
+ * quand le son du jeu est coupé. Un moteur monté sans jeu autour (galerie, tests) reste silencieux.
  */
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useEffect, useRef } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import type { FournisseurAudio } from '@pierre/partage';
 
+import { useServices } from '../etat/services.js';
 import { TexteColore } from '../lecture/TexteColore.js';
+import { jouerEffet } from '../services/audio-tone.js';
 import { ROLE_QUESTION, useSignalChangement } from './Question.js';
 import './etape.css';
 
@@ -42,6 +52,30 @@ export interface ProprietesFournisseurRepereEtape {
 /** Posé par l'écran autour du moteur : le repère du moteur ira dans `fente`. */
 export function FournisseurRepereEtape({ fente, children }: ProprietesFournisseurRepereEtape): ReactElement {
   return <ContexteFente.Provider value={{ fente }}>{children}</ContexteFente.Provider>;
+}
+
+/**
+ * Le service audio du jeu, ou `null` quand le repère est monté hors de `FournisseurJeu`
+ * (galerie, tests de moteur). `useServices` appelle toujours `useContext` avant de lever :
+ * l'ordre des hooks ne dépend donc pas du résultat.
+ */
+function useAudioDuJeu(): FournisseurAudio | null {
+  try {
+    return useServices().audio;
+  } catch {
+    return null;
+  }
+}
+
+/** T12 : un son court et neutre à chaque changement de rang, jamais à l'ouverture. */
+function useSonDeChangement(rang: number): void {
+  const audio = useAudioDuJeu();
+  const rangPrecedent = useRef(rang);
+  useEffect(() => {
+    if (rangPrecedent.current === rang) return;
+    rangPrecedent.current = rang;
+    if (audio !== null) jouerEffet(audio, 'transition-noeud');
+  }, [rang, audio]);
 }
 
 export interface ProprietesRepereEtape {
@@ -84,6 +118,7 @@ export function RepereEtape({
   const contexte = useContext(ContexteFente);
   // Le signal de changement est celui de tout le thème « question » (T19, Question.tsx).
   const { attributs: signal } = useSignalChangement(rang, animationsDesactivees);
+  useSonDeChangement(rang);
 
   const rangVisible = afficherRang && total > 1;
   const detailVisible = detail !== undefined && detail !== null && detail !== '';

@@ -10,6 +10,7 @@ export const REFUS_PHRASE_COMPTE_ERREUR: Readonly<Record<MotifRefusPhrase, boole
   'etiquette-hors-ordre': true,
   'etiquette-intruse': true,
   'etiquette-deja-placee': false,
+  'case-occupee': false,
   'etiquette-inconnue': false,
 };
 
@@ -26,6 +27,12 @@ export interface DecisionPhrase {
   readonly exerciceTermine: boolean;
   readonly confusion: ConfusionObservee | null;
   readonly acquis: readonly [string, string] | null;
+  /**
+   * Pose par case seulement : la solution de l'étape après la pose. Elle ne diffère de
+   * `etape.solution` que si l'enfant a posé un mot identique à celui de la case (« la » pour
+   * « la ») : les deux identifiants échangent leur case. `null` sans case.
+   */
+  readonly solution: readonly IdEtiquette[] | null;
 }
 
 const REFUS = (
@@ -39,9 +46,14 @@ const REFUS = (
   exerciceTermine: false,
   confusion,
   acquis: null,
+  solution: null,
 });
 
-export function evaluerPhrase(etat: EtatPhrase, etiquette: IdEtiquette): DecisionPhrase {
+export function evaluerPhrase(
+  etat: EtatPhrase,
+  etiquette: IdEtiquette,
+  rangCase?: number,
+): DecisionPhrase {
   const etape = etat.etapes[etat.indexEtape];
   if (etape === undefined || etat.termineMs !== null) return REFUS('etiquette-hors-ordre');
 
@@ -49,11 +61,28 @@ export function evaluerPhrase(etat: EtatPhrase, etiquette: IdEtiquette): Decisio
   if (declaree === undefined) return REFUS('etiquette-inconnue');
   if (etat.acquis[etiquette] !== undefined) return REFUS('etiquette-deja-placee');
 
-  const attendue = etape.restantes[0];
+  // Sans case : la case suivante (comportement d'avant). Avec case : le mot de la solution à
+  // CE rang, et la case doit être libre — l'ordre de remplissage est libre (T21).
+  let attendue: IdEtiquette | undefined;
+  if (rangCase === undefined) {
+    attendue = etape.restantes[0];
+  } else {
+    attendue = etape.solution[rangCase];
+    if (attendue === undefined) return REFUS('etiquette-inconnue');
+    if (etat.acquis[attendue] !== undefined) return REFUS('case-occupee');
+  }
   if (attendue === undefined) return REFUS('etiquette-hors-ordre');
 
-  if (attendue !== etiquette) {
-    const cible = etat.etiquettes.find((e) => e.id === attendue);
+  const cible = etat.etiquettes.find((e) => e.id === attendue);
+  // Deux étiquettes au même mot se valent : poser l'une dans la case de l'autre est juste.
+  const memeMot =
+    rangCase !== undefined &&
+    !declaree.intrus &&
+    cible !== undefined &&
+    cible.mot === declaree.mot &&
+    etape.solution.includes(etiquette);
+
+  if (attendue !== etiquette && !memeMot) {
     const confusion: ConfusionObservee | null =
       cible === undefined
         ? null
@@ -67,6 +96,14 @@ export function evaluerPhrase(etat: EtatPhrase, etiquette: IdEtiquette): Decisio
   }
 
   const etapeSatisfaite = etape.restantes.length === 1;
+  let solution: readonly IdEtiquette[] | null = null;
+  if (rangCase !== undefined) {
+    const ailleurs = etape.solution.indexOf(etiquette);
+    const deplacee: IdEtiquette = attendue;
+    solution = etape.solution.map((id, i) =>
+      i === rangCase ? etiquette : i === ailleurs ? deplacee : id,
+    );
+  }
   return {
     acceptee: true,
     motif: null,
@@ -74,6 +111,7 @@ export function evaluerPhrase(etat: EtatPhrase, etiquette: IdEtiquette): Decisio
     etapeSatisfaite,
     exerciceTermine: etapeSatisfaite && etat.indexEtape === etat.etapes.length - 1,
     confusion: null,
-    acquis: [etiquette, String(etape.restantes.length)],
+    acquis: [etiquette, rangCase === undefined ? String(etape.restantes.length) : String(rangCase + 1)],
+    solution,
   };
 }

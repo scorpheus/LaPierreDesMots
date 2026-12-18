@@ -128,17 +128,23 @@ function HoteBancExercice(): ReactElement {
   const magasin = useMagasin();
   const profils = useQuery({ queryKey: ['profils'], queryFn: listerProfils, staleTime: 0 });
   const lance = useRef(false);
-  const noeud = new URLSearchParams(window.location.search).get('noeud');
+  const parametres = new URLSearchParams(window.location.search);
+  const noeud = parametres.get('noeud');
+  // `&profil=<id>` : le banc de revue (`revue.bat`) ouvre l'exercice au stade de progression voulu,
+  // sans dépendre du joueur retenu, que tous ses cadres partagent.
+  const profilVoulu = parametres.get('profil');
   useEffect(() => {
     if (lance.current || noeud === null) return;
-    const profil = magasin.getState().profil ?? profils.data?.[0] ?? null;
+    if (profilVoulu !== null && profils.data === undefined) return;
+    const nomme = profilVoulu === null ? undefined : profils.data?.find((p) => String(p.id) === profilVoulu);
+    const profil = nomme ?? magasin.getState().profil ?? profils.data?.[0] ?? null;
     if (profil === null) return;
     lance.current = true;
     void lirePaquetNoeud(noeud as IdNoeud).then((paquet) => {
       if (magasin.getState().profil?.id !== profil.id) magasin.getState().choisirProfil(profil);
       magasin.getState().demarrerNoeud(paquet, LANCEMENT_PARENT);
     });
-  }, [magasin, noeud, profils.data]);
+  }, [magasin, noeud, profilVoulu, profils.data]);
   if (noeud === null || profils.data?.length === 0) {
     return (
       <main data-banc="exercice" style={{ padding: '2rem' }}>

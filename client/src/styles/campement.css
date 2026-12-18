@@ -1,59 +1,128 @@
-/* Le raster V6 demeure la scène; les boutons HTML suivent ses coordonnées JSON. */
+/* Le raster V6 demeure la scène; les boutons HTML suivent ses coordonnées JSON.
+ *
+ * T23 (18 déc. 2026), le parent au banc, tablette 800×1100 et 1100×700 : « organisation a
+ * revoir, il y a des choses qui pourrait sans doute prendre moins de place » ; « reorganisation a
+ * faire pour ne pas avoir de trou » ; « c'est peut-être écrit un poil trop gros » ; « la vallée
+ * des nombres, ça rentre pas dans son cadre ». Mesures avant/après :
+ * `bac-a-sable/chantier-fr/campement/` (sonde.mjs), garde : `parcours-campement.spec.ts`, T23.
+ *
+ * Disposition :
+ *   - en-tête sur une rangée : le titre, puis les sorties en boutons bas (pictogramme à gauche,
+ *     nom sur deux lignes au plus) ;
+ *   - paysage : la scène prend toute la hauteur, Gobi occupe la bande qu'elle laissait vide à
+ *     sa droite, les panneaux suivent dans la grille qui défile ;
+ *   - portrait : la scène, Gobi sur une rangée, puis les panneaux en deux colonnes qui se
+ *     répondent (mur des noms | chaudron + étagère), la bande en dernier ;
+ *   - les textes des panneaux un cran sous le corps de lecture choisi par le parent.
+ */
 .campement-page {
+  --campement-ecart: clamp(.5rem, 1.2vw, .85rem);
+  --campement-texte: calc(var(--lecture-corps, 24px) * .8);
+  --campement-gobi-min: 12rem;
   box-sizing: border-box;
   min-block-size: 100dvh;
-  padding: clamp(.75rem, 2vw, 1.5rem);
+  padding: clamp(.5rem, 1.5vw, 1rem);
   display: grid;
-  gap: clamp(.75rem, 1.5vw, 1.25rem);
+  align-content: start;
+  gap: var(--campement-ecart);
   background:
     radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--soleil) 20%, transparent), transparent 30rem),
     var(--parchemin);
 }
 
+/* ── L'en-tête : une rangée ─────────────────────────────────────────────────────────────── */
 .campement-entete {
   display: grid;
-  grid-template-columns: minmax(15rem, 1fr);
+  grid-template-columns: minmax(10rem, 1fr);
   grid-auto-flow: column;
-  grid-auto-columns: minmax(4.5rem, 6.5rem);
+  grid-auto-columns: minmax(6.5rem, 9.5rem);
   align-items: stretch;
-  gap: .75rem;
+  gap: .5rem;
 }
 
-.campement-introduction {
-  align-self: center;
-  padding-inline: clamp(.25rem, 1vw, .75rem);
-}
+.campement-introduction { align-self: center; min-inline-size: 0; }
 
 .campement-surtitre {
-  margin: 0 0 .2rem;
+  display: none;
+  margin: 0 0 .15rem;
   color: color-mix(in srgb, var(--trait) 72%, var(--menthe));
   font-weight: 800;
   letter-spacing: .04em;
   text-transform: uppercase;
-  font-size: .8rem;
+  font-size: .75rem;
 }
 
-.campement-titre { margin: 0; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; }
-.campement-accroche { max-inline-size: 34rem; margin: .25rem 0 0; font-size: 1rem; }
+.campement-titre { margin: 0; font-size: clamp(1.35rem, 2.6vw, 2.1rem); line-height: 1.2; }
+.campement-accroche { display: none; max-inline-size: 34rem; margin: .15rem 0 0; font-size: .9rem; line-height: 1.25; }
 
-.campement-entete [data-pastille-sortie],
-.action-campement { inline-size: 100%; min-inline-size: 0; }
-.campement-entete [data-pastille-sortie] { min-block-size: var(--cible-min); padding: .45rem; gap: .15rem; }
-.campement-entete [data-pastille-sortie] > :first-child { font-size: 1.55rem; }
-.action-campement { min-block-size: var(--cible-min); padding: .35rem; gap: .2rem; border-radius: var(--rayon-carte); }
-.action-campement-vignette { inline-size: 2rem; block-size: 2rem; min-inline-size: 2rem; min-block-size: 2rem; border-radius: .5rem; background-size: 16rem auto; }
-.action-campement [data-action-campement-texte="nom"] { font-size: .84rem; line-height: 1.05; }
-.action-campement [data-action-campement-texte="detail"] { display: none; }
+@media (min-width: 1000px) and (min-height: 640px) {
+  .campement-accroche { display: block; }
+}
 
+@media (min-width: 1400px) and (min-height: 900px) {
+  .campement-surtitre { display: block; }
+}
+
+/* Une sortie : pictogramme à gauche, nom à droite (et l'étape sous « On y va ! »). */
+.campement-entete .action-campement,
+.campement-entete [data-pastille-sortie] {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  place-items: center start;
+  align-content: center;
+  column-gap: .45rem;
+  row-gap: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--cible-min);
+  padding: .3rem .55rem;
+  border-radius: 1rem;
+  text-align: start;
+  line-height: 1.1;
+}
+
+.campement-entete .action-campement-vignette,
+.campement-entete .pastille-sortie__icone { grid-column: 1; grid-row: 1 / span 2; }
+
+.campement-entete .action-campement-vignette {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border-width: .1rem;
+  border-radius: .45rem;
+  background-size: 14rem auto;
+  font-size: 1.1rem;
+  line-height: 1.75rem;
+  text-align: center;
+}
+
+.campement-entete .pastille-sortie__icone { font-size: 1.5rem; line-height: 1; }
+
+.campement-entete [data-action-campement-texte="nom"],
+.campement-entete .pastille-sortie__titre {
+  grid-column: 2;
+  font-size: .82rem;
+  line-height: 1.1;
+  overflow-wrap: normal;
+}
+
+.campement-entete .pastille-sortie__titre { font-size: 1rem; }
+.campement-entete .pastille-sortie__etape { grid-column: 2; font-size: .72rem; font-weight: 700; line-height: 1.1; }
+.campement-entete [data-action-campement-texte="detail"] { display: none; }
+
+/* ── La grille : scène, Gobi, panneaux ──────────────────────────────────────────────────── */
 .campement-grille {
   display: grid;
-  gap: clamp(.75rem, 1.5vw, 1.25rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--campement-ecart);
 }
 
 .campement-scene {
   box-sizing: border-box;
   position: relative;
-  grid-column: 1 / -1;
   inline-size: min(100%, 1200px);
   justify-self: center;
   overflow: hidden;
@@ -66,83 +135,161 @@
 .campement-gobi,
 .campement-sections > [data-mur-des-noms],
 .campement-sections > [data-chaudron] {
-  min-block-size: 100%;
-  padding: clamp(.8rem, 1.5vw, 1.15rem);
+  box-sizing: border-box;
+  padding: clamp(.5rem, 1.2vw, .85rem);
   border: var(--epaisseur-trait) solid color-mix(in srgb, var(--trait) 42%, transparent);
   border-radius: var(--rayon-carte);
   background: color-mix(in srgb, var(--parchemin) 92%, var(--menthe));
+  box-shadow: none;
 }
 
-.campement-gobi-progression { max-inline-size: 32rem; margin: .75rem auto 0; padding: .5rem .75rem; }
-.campement-gobi .gobi { flex-wrap: wrap; justify-content: center; }
-.campement-gobi .gobi-bulle { flex: 1 1 12rem; min-inline-size: min(12rem, 100%); }
-.campement-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: clamp(.75rem, 1.5vw, 1.25rem); }
-.campement-compagnons { grid-column: 1 / -1; padding: clamp(.8rem, 1.5vw, 1.15rem); }
-.campement-compagnons-titre { margin-block: 0 .75rem; font-size: 1.5rem; }
-.campement-compagnons-liste { display: flex; flex-wrap: wrap; gap: 1rem; }
-.campement-acces-parent { display: flex; justify-content: end; margin-block: clamp(.75rem, 1.5vw, 1.25rem) 0; }
+/* Gobi : dessin et bulle côte à côte, la jauge à côté ou dessous selon la place. */
+.campement-gobi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: center;
+  gap: .5rem .75rem;
+}
+
+.campement-gobi .gobi { flex-wrap: nowrap; gap: .6rem; padding: 0; }
+.campement-gobi .gobi-bulle { flex: 1 1 auto; min-inline-size: 0; padding: .45rem .7rem; font-size: var(--campement-texte); }
+.campement-gobi-progression { margin: 0; padding: .45rem .7rem; font-size: var(--campement-texte); }
+
+/* Les panneaux : deux colonnes qui se répondent, la bande en dessous. Les panneaux d'une même
+   rangée s'étirent à la même hauteur : pas de trou entre eux. */
+.campement-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "mur chaudron"
+    "mur maths"
+    "bande bande";
+  align-items: stretch;
+  gap: var(--campement-ecart);
+}
+
+.campement-sections > [data-mur-des-noms] { grid-area: mur; }
+.campement-sections > [data-chaudron] { grid-area: chaudron; }
+.campement-sections > .collection-maths { grid-area: maths; }
+.campement-sections > .campement-compagnons { grid-area: bande; }
+
+.campement-sections > [data-mur-des-noms] > p.zone-lecture { font-size: var(--campement-texte); }
+
+.campement-sections > [data-chaudron] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: .5rem .75rem;
+}
+
+.campement-sections > [data-chaudron] > .cible { flex: 0 0 auto; }
+.campement-sections > [data-chaudron] > p { flex: 1 1 11rem; margin: 0; font-size: var(--campement-texte); }
+.campement-sections [data-chaudron-entree] > svg { inline-size: 3rem; block-size: 3rem; }
+
+/* La bande : les compagnons sur une rangée en tablette (six tiennent dans 740 px). */
+.campement-compagnons { padding: clamp(.5rem, 1.2vw, .85rem); }
+.campement-compagnons-titre { margin-block: 0 .5rem; font-size: 1.2rem; }
+.campement-compagnons-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: .5rem;
+}
+
+/* La bande du campement resserre la tuile (`compagnon.css`) par un sélecteur plus précis. */
+.campement-compagnons-liste > [data-compagnon] {
+  inline-size: auto;
+  padding: .45rem .35rem;
+  gap: .25rem;
+  justify-content: start;
+}
+
+.campement-compagnons-liste .compagnon-portrait--tuile { inline-size: 4.75rem; block-size: 5.5rem; }
+.campement-compagnons-liste > [data-compagnon] > .titre { font-size: 1rem; }
+.campement-compagnons-liste > [data-compagnon] > span:last-child { font-size: .8rem; line-height: 1.15; }
+
+.campement-acces-parent { display: flex; justify-content: end; }
 .campement-acces-parent .cible { min-block-size: var(--cible-min); padding-inline: .85rem; opacity: .82; }
 
-@media (orientation: portrait) {
-  .campement-entete { grid-template-columns: repeat(auto-fit, minmax(var(--cible-min), 1fr)); grid-auto-flow: row; }
-  .campement-introduction { grid-column: 1 / -1; }
-}
-
-/* En paysage, la scène reçoit la place réellement laissée par l'en-tête. Les panneaux suivent
-   dans le conteneur qui défile, après cette première vue complète. */
+/* ── Paysage : la scène sur toute la hauteur, Gobi dans la bande à sa droite ─────────────── */
 @media (orientation: landscape) {
   .campement-page {
     block-size: 100dvh;
     grid-template-rows: auto minmax(0, 1fr);
-    overflow: visible;
   }
 
   .campement-grille {
-    display: block;
     min-block-size: 0;
     container-type: size;
     overflow-y: auto;
     overscroll-behavior: contain;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "scene gobi"
+      "sections sections"
+      "pied pied";
+    align-items: start;
   }
 
+  /* Hauteur écrite, pas déduite du rapport : sans elle, la rangée de la grille se calait sur
+     Gobi et les panneaux remontaient sous la scène (mesuré : 173 px de recouvrement en 1366×768). */
   .campement-scene {
-    inline-size: min(100cqw, calc(100cqh * var(--campement-ratio)));
-    block-size: min(100cqh, calc(100cqw / var(--campement-ratio)));
-    margin-inline: auto;
-    align-self: start;
+    grid-area: scene;
+    inline-size: min(
+      1200px,
+      calc(100cqh * var(--campement-ratio)),
+      calc(100cqw - var(--campement-gobi-min) - var(--campement-ecart))
+    );
+    block-size: min(
+      calc(1200px / var(--campement-ratio)),
+      100cqh,
+      calc((100cqw - var(--campement-gobi-min) - var(--campement-ecart)) / var(--campement-ratio))
+    );
   }
 
-  .campement-sections {
-    margin-block-start: clamp(.75rem, 1.5vw, 1.25rem);
+  .campement-gobi {
+    grid-area: gobi;
+    align-self: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
   }
+
+  /* Colonne étroite : un cran de plus, pour que Gobi ne dépasse pas la hauteur de la scène. */
+  .campement-gobi { --campement-texte: calc(var(--lecture-corps, 24px) * .72); padding: .5rem; }
+  .campement-gobi .gobi { flex-direction: column; gap: .45rem; }
+  .campement-gobi .gobi-bulle,
+  .campement-gobi-progression { inline-size: 100%; box-sizing: border-box; padding: .35rem .5rem; }
+  .campement-sections { grid-area: sections; }
+  .campement-acces-parent { grid-area: pied; }
 }
 
-@media (max-width: 620px) {
-  .campement-page { padding: .65rem; }
-  .campement-entete {
-    grid-template-columns: repeat(auto-fit, minmax(var(--cible-min), 1fr));
-    grid-auto-flow: row;
+/* ── Fenêtres étroites : sorties en colonnes (pictogramme dessus, nom dessous) ───────────── */
+@media (max-width: 700px) {
+  .campement-entete { grid-template-columns: minmax(6rem, 1fr); grid-auto-columns: minmax(4.25rem, 6rem); gap: .35rem; }
+  .campement-entete .action-campement,
+  .campement-entete [data-pastille-sortie] {
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    row-gap: .15rem;
+    padding: .3rem .2rem;
+    text-align: center;
   }
-  .campement-introduction { grid-column: 1 / -1; }
-  .campement-titre { font-size: clamp(1.75rem, 8vw, 2rem); }
-  .campement-entete [data-pastille-sortie], .action-campement { min-inline-size: var(--cible-min); min-block-size: var(--cible-min); }
-  .action-campement [data-action-campement-texte="detail"] { display: none; }
-}
-
-@media (max-width: 900px), (max-height: 520px) {
-  .campement-entete { grid-template-columns: minmax(4rem, 1fr); grid-auto-flow: column; grid-auto-columns: minmax(var(--cible-min), 4.5rem); gap: .35rem; }
-  .campement-introduction { grid-column: auto; min-inline-size: 0; padding-inline: 0; }
-  .campement-surtitre, .campement-accroche { display: none; }
-  .campement-titre { font-size: clamp(1.35rem, 3vw, 1.8rem); }
-  .campement-entete [data-pastille-sortie], .action-campement { min-block-size: var(--cible-min); padding: .2rem; }
-  .campement-entete [data-pastille-sortie] > :first-child, .action-campement-vignette { display: none; }
-  .campement-entete .pastille-sortie__titre { font-size: 1.1rem; line-height: 1.1; }
+  .campement-entete .action-campement-vignette,
+  .campement-entete .pastille-sortie__icone { grid-row: auto; }
+  .campement-entete [data-action-campement-texte="nom"],
+  .campement-entete .pastille-sortie__titre { grid-column: 1; font-size: .72rem; }
   .campement-entete .pastille-sortie__etape { display: none; }
-  .action-campement [data-action-campement-texte="detail"] { display: none; }
 }
 
+/* Téléphone portrait : le titre au-dessus, les sorties sur une rangée, une colonne de panneaux. */
 @media (max-width: 620px) and (orientation: portrait) {
-  .campement-entete { grid-template-columns: repeat(auto-fit, minmax(var(--cible-min), 1fr)); grid-auto-flow: row; }
-  .campement-introduction { grid-column: 1 / -1; }
-  .campement-titre { font-size: clamp(1.75rem, 8vw, 2rem); }
+  /* Flex et non grille : trois à cinq sorties selon le profil, toujours toute la rangée. */
+  .campement-entete { display: flex; flex-wrap: wrap; }
+  .campement-introduction { flex: 1 0 100%; }
+  .campement-entete > .cible { flex: 1 1 0; }
+  .campement-sections {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "mur" "chaudron" "maths" "bande";
+  }
 }

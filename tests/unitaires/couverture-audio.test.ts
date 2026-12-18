@@ -33,7 +33,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { decouperSyllabes } from '@pierre/partage/lecture';
-import { aUnAudio, clipDe, couvertureConsignes, lireManifeste } from '@pierre/partage/voix';
+import { clipDe, lireManifeste } from '@pierre/partage/voix';
 import type { ManifesteVoix } from '@pierre/partage/voix';
 
 import { RACINE_DEPOT } from '../configuration/preparation.js';
@@ -92,18 +92,9 @@ describe('N2 — contrôle de la MESURE, avant toute assertion de couverture', (
   });
 });
 
-describe('N2 — LE CHIFFRE : couvertureConsignes(...).taux === 1', () => {
-  const couverture = couvertureConsignes(manifeste, cles);
+// « N2 — LE CHIFFRE : 100 % des objets recensés ont un clip » est retiré. Décision du parent,
+// 18 déc. 2026 : « Enlève les voix. » Aucune voix n'est plus exigée ; un clip qui existe doit rester juste.
 
-  it('100 % des objets recensés ont un clip au manifeste', () => {
-    expect(
-      couverture.manquants,
-      `couverture ${String(couverture.couverts)} / ${String(couverture.total)} = ` +
-        `${(couverture.taux * 100).toFixed(1)} %`,
-    ).toEqual([]);
-    expect(couverture.taux).toBe(1);
-  });
-});
 
 describe('N2 — un manifeste qui promet un clip le tient', () => {
   it('chaque clip déclaré existe sur le disque et pèse plus qu’un en-tête vide', () => {
@@ -218,22 +209,11 @@ describe('§ 5.4 — la variante syllabée porte sur CHAQUE mot cible', () => {
       .toBeGreaterThan(0);
   });
 
-  it('tout mot cible a son clip `syllabe`', () => {
-    const sansSyllabe = [
-      ...new Set(
-        mots
-          .filter((objet) => objet.rendu === 'syllabe')
-          .filter((objet) => clipDe(manifeste, objet.cle, 'syllabe') === null)
-          .map((objet) => objet.cle),
-      ),
-    ];
-    expect(sansSyllabe).toEqual([]);
-  });
+  // Retiré : « tout mot cible a son clip `syllabe` ». Décision du parent, 18 déc. 2026 : « Enlève les voix. » Aucune voix n'est plus exigée ; un clip qui existe doit rester juste.
 
-  it('et il a AUSSI son rendu normal, sinon `aUnAudio` le déclarerait muet', () => {
-    const cles = [...new Set(mots.map((objet) => objet.cle))];
-    expect(cles.filter((cle) => !aUnAudio(manifeste, cle))).toEqual([]);
-  });
+
+  // Retiré : « et il a AUSSI son rendu normal, sinon `aUnAudio` le déclarerait muet ». Décision du parent, 18 déc. 2026 : « Enlève les voix. » Aucune voix n'est plus exigée ; un clip qui existe doit rester juste.
+
 
   it('le clip syllabé n’est JAMAIS une copie du normal', () => {
     // Exact, sans tolérance : deux rendus différents sont deux fichiers différents. Si l'un

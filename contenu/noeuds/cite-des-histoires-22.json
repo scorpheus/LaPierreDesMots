@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-22",
+  "region": "cite-des-histoires",
+  "ordre": 19,
+  "exercice": "cite-des-histoires-veillee-histoire-lecture-01",
+  "prerequis": [
+    "cite-des-histoires-31"
+  ],
+  "temps": "maitrise"
+}

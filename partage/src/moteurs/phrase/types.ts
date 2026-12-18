@@ -44,6 +44,7 @@ export type MotifRefusPhrase =
   | 'etiquette-hors-ordre' // la bonne étiquette, mais pas à son rang
   | 'etiquette-intruse'
   | 'etiquette-deja-placee'
+  | 'case-occupee' // la case visée tient déjà son mot — refus sans erreur (T21)
   | 'etiquette-inconnue';
 
 export interface RefusPhrase {
@@ -101,6 +102,20 @@ export interface EtatEtapePhrase {
    */
   readonly nbElements: number | null;
   readonly confusion: ConfusionObservee | null;
+  /**
+   * Le mot attendu dans chaque case, dans l'ordre : le mot de la case de rang `i` est
+   * `solution[i]`. `restantes` perd ses mots à mesure ; celui-ci, jamais — c'est lui que la pose
+   * par case consulte (T21, décision du parent du 18 déc. 2026, même contrat qu'`assemble`).
+   *
+   * Il part de `ordre` et ne change que dans un cas : deux étiquettes au MÊME mot (« la … la »).
+   * Poser l'une dans la case de l'autre est juste — on ne demande pas à l'enfant de deviner
+   * quel « la » est lequel — et les deux identifiants échangent alors leur case ici, pour que
+   * `restantes` reste « les mots des cases vides, dans l'ordre ».
+   *
+   * Déclaré EN DERNIER, après `ordreAffichage` et `restantes` : le garde Q4 retient le premier
+   * tableau d'identifiants qui contient les éléments présentés (voir `ordreAffichage`).
+   */
+  readonly solution: readonly IdEtiquette[];
 }
 
 export interface EtatPhrase {
@@ -118,7 +133,16 @@ export interface EtatPhrase {
 }
 
 export type ActionPhrase =
-  | { readonly type: 'placer'; readonly etiquette: IdEtiquette }
+  | {
+      readonly type: 'placer';
+      readonly etiquette: IdEtiquette;
+      /**
+       * Rang de la case visée, base 0. Absent : comportement d'avant (le mot doit être
+       * `restantes[0]`, la case suivante) — les journaux de référence du rejeu en portent.
+       * Présent : le verdict porte sur CETTE case, l'ordre de remplissage est libre (T21).
+       */
+      readonly case?: number;
+    }
   | { readonly type: 'ecouterConsigne' }
   | { readonly type: 'demanderAide' }
   | { readonly type: 'battementHorloge' };

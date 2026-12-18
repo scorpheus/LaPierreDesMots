@@ -30,10 +30,18 @@ async function preparerRefus(page: Page, moteur: string): Promise<() => Promise<
   const etat: EtatGestesDom = await lireEtatDom(page);
   const restantes = etat.etapes?.[etat.indexEtape ?? 0]?.restantes ?? [];
   switch (moteur) {
-    case 'attrape': case 'chrono': case 'phrase': {
-      const attribut = { attrape: 'data-cible', chrono: 'data-vignette', phrase: 'data-etiquette' }[moteur]!;
+    case 'attrape': case 'chrono': {
+      const attribut = { attrape: 'data-cible', chrono: 'data-vignette' }[moteur]!;
       const mauvaise = await prendreAutre(racine, attribut, moteur === 'attrape' ? restantes : restantes.slice(0, 1));
       return async () => toucherPrise(mauvaise);
+    }
+    case 'phrase': {
+      // T21 (18 déc. 2026) : toucher un mot le prend sans juger ; le refus vient à la pose.
+      const solution = (etat.etapes?.[etat.indexEtape ?? 0] as { solution?: string[] } | undefined)?.solution ?? [];
+      const mauvaise = await prendreAutre(racine, 'data-etiquette', solution.slice(0, 1));
+      await toucherPrise(mauvaise);
+      await expect(mauvaise).toHaveAttribute('data-pris', 'oui');
+      return async () => toucherPrise(prise(racine, 'data-case', '0'));
     }
     case 'chemin': {
       const possibles = await racine.locator('[data-case][data-atteignable="oui"]').evaluateAll(
@@ -72,8 +80,12 @@ async function preparerRefus(page: Page, moteur: string): Promise<() => Promise<
       return async () => toucherPrise(mauvaise);
     }
     case 'paires': {
-      const premiere = etat.cartes?.[0];
-      const autre = etat.cartes?.find((carte) => carte.paire !== premiere?.paire);
+      // Un plateau découpé en vagues ne montre que les cartes de la vague en cours (18 déc. 2026).
+      const montrees = new Set(await racine.locator('[data-carte]').evaluateAll(
+        (cartes) => cartes.map((carte) => carte.getAttribute('data-carte'))));
+      const visibles = etat.cartes?.filter((carte) => montrees.has(carte.id)) ?? [];
+      const premiere = visibles[0];
+      const autre = visibles.find((carte) => carte.paire !== premiere?.paire);
       expect(autre, 'deux cartes de paires différentes sont présentes').toBeDefined();
       await toucherPrise(prise(racine, 'data-carte', premiere!.id));
       return async () => toucherPrise(prise(racine, 'data-carte', autre!.id));

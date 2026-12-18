@@ -8,15 +8,16 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 
-import type { CodeStadeGobi } from '@pierre/partage';
 import type { StadeGobi } from '@pierre/partage/monde';
 
 import { urlAsset } from '../api/client.js';
 import { assetDeStadeGobi } from './Gobi.js';
+import type { StadeAffiche } from './Gobi.js';
 
 export interface ProprietesGalerieEvolutionsGobi {
   readonly stades: readonly StadeGobi[];
-  readonly stadeActuel: CodeStadeGobi;
+  /** `null` tant que le monde n'est pas arrivé : aucun stade n'est montré comme atteint. */
+  readonly stadeActuel: StadeAffiche;
   readonly surFermer: () => void;
 }
 
@@ -38,7 +39,7 @@ export function GalerieEvolutionsGobi({
   surFermerRef.current = surFermer;
 
   const ordonnes = [...stades].sort((gauche, droite) => gauche.rang - droite.rang);
-  const rangActuel = ordonnes.find((stade) => stade.code === stadeActuel)?.rang ?? 1;
+  const rangActuel = stadeActuel === null ? 0 : ordonnes.find((stade) => stade.code === stadeActuel)?.rang ?? 1;
 
   useEffect(() => {
     fermer.current?.focus({ preventScroll: true });

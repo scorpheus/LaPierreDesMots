@@ -32,6 +32,7 @@ import type {
   ResumeTentative
 } from '../types.js';
 import { DELAIS_AIDE, evaluerPeintureDepuisEtat } from './validation.js';
+import { aideDemandeeSuivante } from '../commun/aide.js';
 import { SCHEMA_CONTENU_COLORIE } from './schema-contenu.js';
 import type {
   ActionColorie,
@@ -80,15 +81,14 @@ function construireAide(niveau: NiveauAide, consigne: EtatConsigne): AidePropose
 }
 
 /**
- * Fait mûrir les trois seuils d'inactivité de § 5.6 :
+ * Fait mûrir le seul seuil d'inactivité qui reste :
  *   - 20 s sans action : **relecture** automatique de la consigne. C'est une réécoute, PAS
  *     une aide (R15) : `niveauAide` ne bouge pas, `ResumeTentative.aideUtilisee` non plus,
  *     et aucune étoile n'est retirée. Seul `nbEcoutes` avance.
- *   - rang 1 : 2ᵉ erreur ou 45 s d'inactivité → `indice`.
- *   - rang 2 : 3ᵉ erreur ou 30 s après l'indice → `demonstration`.
  *
- * Appelée après CHAQUE action, pas seulement sur `battementHorloge` : une 2ᵉ erreur doit
- * déclencher l'indice immédiatement, sans attendre le battement suivant.
+ * T20, décision du parent du 18 déc. 2026 : « Sur demande seulement ». Les deux paliers
+ * automatiques (2ᵉ erreur ou 45 s → `indice` ; 3ᵉ erreur ou 30 s de plus → `demonstration`,
+ * où la région attendue brillait) sont retirés : seul `demanderAide` monte le palier.
  *
  * CADENCE DE LA RELECTURE. L'hôte bat toutes les secondes
  * (`PERIODE_BATTEMENT_MS`, `client/src/moteurs/colorie/MoteurColorie.tsx`) : relire dès que
@@ -109,50 +109,16 @@ function appliquerPaliers(etat: EtatColorie, instant: number): EtatColorie {
   const inactiviteMs = instant - consigne.derniereActionMs;
 
   // Palier de relecture. Il ne remet PAS `derniereActionMs` : la même convention qu'à
-  // `ecouterConsigne` — réécouter ne coûte rien, donc ne repousse pas non plus l'indice.
-  // Sans cela, un enfant bloqué serait relu toutes les 20 s et n'atteindrait jamais 45 s.
+  // `ecouterConsigne` — réécouter n'est pas une action, le quota se compte depuis le
+  // dernier vrai geste (une relecture par tranche de 20 s).
   const relit = Math.floor(inactiviteMs / DELAIS_AIDE.relectureMs) > consigne.nbEcoutes;
   const nbEcoutes = relit ? consigne.nbEcoutes + 1 : consigne.nbEcoutes;
 
-  let niveau = consigne.niveauAide;
-
-  if (
-    RANG_AIDE[niveau] < RANG_AIDE.demonstration &&
-    (consigne.nbErreurs >= DELAIS_AIDE.erreursAvantDemonstration ||
-      (niveau === 'indice' && inactiviteMs >= DELAIS_AIDE.demonstrationMs))
-  ) {
-    niveau = 'demonstration';
-  } else if (
-    RANG_AIDE[niveau] < RANG_AIDE.indice &&
-    (consigne.nbErreurs >= DELAIS_AIDE.erreursAvantIndice ||
-      inactiviteMs >= DELAIS_AIDE.indiceMs)
-  ) {
-    niveau = 'indice';
-  }
-
-  if (niveau === consigne.niveauAide) {
-    // Une relecture seule ne touche ni `niveauAide`, ni `aide`, ni le résumé : R15, sans coût.
-    if (!relit) return etat;
-    return {
-      ...etat,
-      consignes: remplacerConsigne(etat.consignes, etat.indexConsigne, { ...consigne, nbEcoutes })
-    };
-  }
-
-  const majConsigne: EtatConsigne = {
-    ...consigne,
-    nbEcoutes,
-    niveauAide: niveau,
-    // Le palier accordé fait repartir le compteur : les 30 s de la démonstration se
-    // comptent depuis l'indice, pas depuis la dernière peinture.
-    derniereActionMs: instant
-  };
-
+  // Une relecture seule ne touche ni `niveauAide`, ni `aide`, ni le résumé : R15, sans coût.
+  if (!relit) return etat;
   return {
     ...etat,
-    consignes: remplacerConsigne(etat.consignes, etat.indexConsigne, majConsigne),
-    niveauAide: aideLaPlusHaute(etat.niveauAide, niveau),
-    aide: construireAide(niveau, majConsigne)
+    consignes: remplacerConsigne(etat.consignes, etat.indexConsigne, { ...consigne, nbEcoutes })
   };
 }
 
@@ -303,8 +269,12 @@ function reduire(
       // tout seul (45 s d'inactivité). Taper sur Gobi ne produisait alors RIEN à l'écran, et
       // le journal retenait quand même une aide jamais demandée. Deux défauts signalés
       // séparément par le père, une seule cause.
-      const niveau = aideLaPlusHaute(consigne.niveauAide, 'indice');
-      const demandee = aideLaPlusHaute(consigne.aideDemandee, 'indice');
+      //
+      // T20 (18 déc. 2026, « Sur demande seulement ») : chaque appui monte d'un palier. Le
+      // premier donne l'indice (les mots-clés), le deuxième la démonstration (la région
+      // attendue brille). Plus rien ne monte tout seul.
+      const niveau = aideLaPlusHaute(consigne.niveauAide, aideDemandeeSuivante(consigne.niveauAide));
+      const demandee = aideLaPlusHaute(consigne.aideDemandee, niveau);
       if (niveau === consigne.niveauAide && demandee === consigne.aideDemandee) return etat;
       const majConsigne: EtatConsigne = {
         ...consigne,

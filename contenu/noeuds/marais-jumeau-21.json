@@ -1,0 +1,10 @@
+{
+  "id": "marais-jumeau-21",
+  "region": "marais-jumeau",
+  "ordre": 14,
+  "exercice": "marais-jumeau-brume-colorie-lecture-01",
+  "prerequis": [
+    "marais-jumeau-20"
+  ],
+  "temps": "maitrise"
+}

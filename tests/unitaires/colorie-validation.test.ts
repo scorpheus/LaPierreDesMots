@@ -214,48 +214,51 @@ describe('les trois paliers d’aide — contrat § 5.6', () => {
     expect(DELAIS_AIDE.erreursAvantDemonstration).toBe(3);
   });
 
-  it('la 2ᵉ erreur sur la consigne active déclenche l’indice', () => {
+  // T20, décision du parent du 18 déc. 2026 : « Sur demande seulement ». Les quatre cas
+  // ci-dessous gardaient les paliers AUTOMATIQUES (2ᵉ erreur, 3ᵉ erreur, 45 s, 30 s) ; ils
+  // gardent désormais leur absence, et l'escalade par appuis successifs sur Gobi.
+  it('la 2ᵉ erreur ne déclenche plus l’indice (T20)', () => {
     let etat = etatInitial();
     const cible = consigneActive(etat).ciblesRestantes[0]!;
     const fausse = couleurFausse(cible.couleur);
 
     etat = jouer(etat, { type: 'choisirCouleur', couleur: fausse });
     etat = jouer(etat, { type: 'peindre', region: cible.region });
-    expect(etat.niveauAide).toBe('aucune');
-
     etat = jouer(etat, { type: 'peindre', region: cible.region });
-    expect(etat.niveauAide).toBe('indice');
-    expect(etat.aide?.niveau).toBe('indice');
+    expect(consigneActive(etat).nbErreurs).toBe(2);
+    expect(etat.niveauAide).toBe('aucune');
+    expect(etat.aide).toBeNull();
   });
 
-  it('la 3ᵉ erreur déclenche la démonstration, qui désigne la région attendue', () => {
+  it('le deuxième appui sur Gobi montre la région attendue — jamais la 3ᵉ erreur (T20)', () => {
     let etat = etatInitial();
     const cible = consigneActive(etat).ciblesRestantes[0]!;
     etat = jouer(etat, { type: 'choisirCouleur', couleur: couleurFausse(cible.couleur) });
     for (let i = 0; i < DELAIS_AIDE.erreursAvantDemonstration; i += 1) {
       etat = jouer(etat, { type: 'peindre', region: cible.region });
     }
+    expect(etat.niveauAide).toBe('aucune');
+
+    etat = jouer(etat, { type: 'demanderAide' }, { type: 'demanderAide' });
     expect(etat.niveauAide).toBe('demonstration');
     expect(etat.aide?.cible).toBe(cible.region);
   });
 
-  it('45 s d’inactivité déclenchent l’indice sans qu’aucune erreur soit commise', () => {
+  it('45 s d’inactivité ne déclenchent plus l’indice (T20)', () => {
     let etat = etatInitial();
     horloge.avancer({ secondes: DELAIS_AIDE.indiceMs / 1_000 + 1 });
     etat = jouer(etat, { type: 'battementHorloge' });
 
-    expect(etat.niveauAide).toBe('indice');
+    expect(etat.niveauAide).toBe('aucune');
     expect(consigneActive(etat).nbErreurs).toBe(0);
   });
 
-  it('30 s après l’indice, la démonstration arrive — toujours sans erreur', () => {
-    let etat = etatInitial();
-    horloge.avancer({ secondes: DELAIS_AIDE.indiceMs / 1_000 + 1 });
-    etat = jouer(etat, { type: 'battementHorloge' });
+  it('30 s après un indice demandé, la démonstration ne vient pas seule (T20)', () => {
+    let etat = jouer(etatInitial(), { type: 'demanderAide' });
     horloge.avancer({ secondes: DELAIS_AIDE.demonstrationMs / 1_000 + 1 });
     etat = jouer(etat, { type: 'battementHorloge' });
 
-    expect(etat.niveauAide).toBe('demonstration');
+    expect(etat.niveauAide).toBe('indice');
     expect(consigneActive(etat).nbErreurs).toBe(0);
   });
 

@@ -27,7 +27,7 @@ import { DetailEtoiles } from '../composants/activite/DetailEtoiles.js';
 import { Etoiles } from '../composants/Etoiles.js';
 import { EvolutionGobi } from '../composants/EvolutionGobi.js';
 import { FenetreRecompense } from '../composants/FenetreRecompense.js';
-import { assetDeStadeGobi } from '../composants/Gobi.js';
+import { PortraitDeGobi } from '../composants/Gobi.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
 import { DessinButin } from '../monde/Butin.js';
 import { useEtatJeu, useMagasin, useServices } from '../etat/services.js';
@@ -400,6 +400,22 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
       ? repriseRegionale?.noeud ?? null
       : null;
   const regionTerminee = regionEstTerminee(progressionRegionale);
+  // T02, décision du parent du 18 déc. 2026 : « Campement ou carte ». Une sortie qui visait une
+  // région ENTIÈREMENT faite ne se recompose plus : ce serait une sortie de révision. La région
+  // visée peut être une autre que celle du nœud (sortie de préparation) : on regarde la sienne.
+  const regionVisee = sortie?.regionObjectif === undefined ? null : String(sortie.regionObjectif);
+  const regionViseeTerminee = useMemo(() => {
+    if (regionVisee === null || requeteMonde.data === undefined || requeteMonde.data === null) return false;
+    const laRegion = requeteMonde.data.carte.regions.find((une) => String(une.region) === regionVisee);
+    if (laRegion === undefined) return false;
+    const faits = new Set((requeteProgression.data ?? []).filter((ligne) => ligne.etoiles > 0).map((ligne) => String(ligne.noeud)));
+    faits.add(String(paquet?.noeud.id ?? ''));
+    return regionEstTerminee({
+      termines: laRegion.noeuds.filter((noeud) => faits.has(String(noeud))).length,
+      total: laRegion.noeuds.length,
+    });
+  }, [regionVisee, paquet, requeteMonde.data, requeteProgression.data]);
+  const recomposerLaSortie = finDeSortie && regionVisee !== null && !regionViseeTerminee;
   const compagnonRallie = regionTerminee
     ? requeteMonde.data?.compagnons.find(
         (compagnon) => compagnon.region === region && compagnon.rallieLe !== null
@@ -466,10 +482,10 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
   }, [suivant, magasin, estToujoursLaTentative]);
 
   const continuerLaRegion = useCallback((): void => {
-    if (sortie?.regionObjectif !== undefined && profil !== null) {
+    if (recomposerLaSortie && regionVisee !== null && profil !== null) {
       effacerParticules();
       fixerChargementSuivant(true);
-      void composerSortie(profil.id, { region: String(sortie.regionObjectif), compagnon: sortie.compagnon ?? null })
+      void composerSortie(profil.id, { region: regionVisee, compagnon: sortie?.compagnon ?? null })
         .then(async (plan) => {
           const premiere = plan.etapes[0];
           if (premiere === undefined) throw new Error('Sortie sans exercice.');
@@ -499,7 +515,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
         fixerChargementSuivant(false);
         magasin.getState().naviguer('carte');
       });
-  }, [continuerRegion, magasin, estToujoursLaTentative, sortie, profil]);
+  }, [continuerRegion, magasin, estToujoursLaTentative, sortie, profil, recomposerLaSortie, regionVisee]);
 
   const terminerSortie = useCallback((): void => {
     effacerParticules();
@@ -556,12 +572,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
           <span className="recompense-eclat recompense-eclat--deux">✦</span>
           <span className="recompense-eclat recompense-eclat--trois">✦</span>
           {compagnonDeSortie === null ? (
-            <img
-              src={urlAsset(assetDeStadeGobi(stadeCourant ?? 'oeuf'))}
-              data-stade-gobi={stadeCourant ?? 'oeuf'}
-              alt=""
-              draggable={false}
-            />
+            <PortraitDeGobi stade={stadeCourant} />
           ) : (
             <SpriteCompagnon
               code={compagnonDeSortie.code}
@@ -621,7 +632,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
             {chargementSuivant ? 'On y va…' : 'On y va !'}
           </button>
         )}
-        {continuerRegion === null && !(finDeSortie && sortie?.regionObjectif !== undefined) ? null : (
+        {continuerRegion === null && !recomposerLaSortie ? null : (
           <button
             type="button"
             className="cible action-recompense action-recompense--principale"
@@ -630,10 +641,10 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
             disabled={chargementSuivant || sauvegardeEnCours}
             onClick={() => agirApresSauvegarde(continuerLaRegion)}
           >
-            {chargementSuivant ? 'On y va…' : sortie?.regionObjectif !== undefined ? 'On y va !' : `Continuer ${nomRegion}`}
+            {chargementSuivant ? 'On y va…' : recomposerLaSortie ? 'On y va !' : `Continuer ${nomRegion}`}
           </button>
         )}
-        {finDeSortie ? (
+        {finDeSortie || regionTerminee ? (
           <button
             type="button"
             className={`cible action-recompense${continuerRegion === null && !regionTerminee ? ' action-recompense--principale' : ''}`}

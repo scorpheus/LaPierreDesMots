@@ -1,0 +1,158 @@
+{
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Vocabulaire, catégories génériques et spécifiques (piste 8, attendu CE1). L'exemple de la consigne (le lion est un animal) n'est sur aucune carte : il montre la règle sans donner une paire. Les six génériques sont disjoints (aucun hibou parmi les poissons). Mot « groupe » hors lexique : signalé au rapport.",
+  "id": "cite-des-histoires-cartes-categories-paires-01",
+  "version": 1,
+  "titre": "Chaque mot dans son groupe",
+  "competences": [
+    "comp.inference"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "paires",
+    "habillage": "cite.cartes",
+    "noeud": "cite-des-histoires-30",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Le lion est un animal. Relie de même deux mots.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-fleur",
+            "paire-habit"
+          ],
+          "motsCles": [
+            "lion",
+            "animal",
+            "relie"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Relie aussi deux mots de même.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-arbre",
+            "paire-oiseau"
+          ],
+          "motsCles": [
+            "relie",
+            "mot"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Relie les derniers mots de même.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-poisson",
+            "paire-fruit"
+          ],
+          "motsCles": [
+            "relie",
+            "dernier",
+            "mot"
+          ]
+        }
+      ],
+      "cartes": [
+        {
+          "id": "mot-fleur",
+          "libelle": "fleur",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-fleur"
+        },
+        {
+          "id": "mot-rose",
+          "libelle": "rose",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-fleur"
+        },
+        {
+          "id": "mot-habit",
+          "libelle": "habit",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-habit"
+        },
+        {
+          "id": "mot-robe",
+          "libelle": "robe",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-habit"
+        },
+        {
+          "id": "mot-arbre",
+          "libelle": "arbre",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-arbre"
+        },
+        {
+          "id": "mot-sapin",
+          "libelle": "sapin",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-arbre"
+        },
+        {
+          "id": "mot-oiseau",
+          "libelle": "oiseau",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-oiseau"
+        },
+        {
+          "id": "mot-hibou",
+          "libelle": "hibou",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-oiseau"
+        },
+        {
+          "id": "mot-poisson",
+          "libelle": "poisson",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-poisson"
+        },
+        {
+          "id": "mot-requin",
+          "libelle": "requin",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-poisson"
+        },
+        {
+          "id": "mot-fruit",
+          "libelle": "fruit",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-fruit"
+        },
+        {
+          "id": "mot-poire",
+          "libelle": "poire",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-fruit"
+        }
+      ],
+      "competence": "comp.inference"
+    }
+  }
+}

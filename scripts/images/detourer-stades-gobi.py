@@ -23,8 +23,11 @@ def est_fond(pixel: tuple[int, int, int, int]) -> bool:
     return min(rouge, vert, bleu) >= 205 and max(rouge, vert, bleu) - min(rouge, vert, bleu) <= 55
 
 
-def detourer(source: Path) -> tuple[Image.Image, dict[str, int | str]]:
-    image = Image.open(source).convert("RGBA")
+def detourer(
+    source: Path, taille: tuple[int, int] | None = (512, 512), image: Image.Image | None = None
+) -> tuple[Image.Image, dict[str, int | str]]:
+    """`taille` None : garder la taille d'origine (compagnons, `detourer-compagnons.py`)."""
+    image = (image if image is not None else Image.open(source)).convert("RGBA")
     largeur, hauteur = image.size
     pixels = image.load()
     visites = bytearray(largeur * hauteur)
@@ -101,7 +104,8 @@ def detourer(source: Path) -> tuple[Image.Image, dict[str, int | str]]:
             sortie[x, y] = (*canaux, alpha)
             transitions += 1
 
-    resultat = resultat.resize((512, 512), Image.Resampling.LANCZOS)
+    if taille is not None:
+        resultat = resultat.resize(taille, Image.Resampling.LANCZOS)
     alpha = resultat.getchannel("A")
     minimum, maximum = alpha.getextrema()
     if minimum != 0 or maximum != 255 or alpha.getpixel((0, 0)) != 0:

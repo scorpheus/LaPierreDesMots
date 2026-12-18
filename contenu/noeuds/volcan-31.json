@@ -1,0 +1,10 @@
+{
+  "id": "volcan-31",
+  "region": "volcan",
+  "ordre": 16,
+  "exercice": "volcan-train-pluriels-assemble-01",
+  "prerequis": [
+    "volcan-30"
+  ],
+  "temps": "maitrise"
+}
