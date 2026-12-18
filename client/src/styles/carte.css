@@ -20,10 +20,12 @@
 .carte-monde__parchemin { inline-size: 100%; min-inline-size: 0; min-block-size: clamp(19rem, 62dvh, 46rem); display: grid; place-items: center; }
 .carte-monde__parchemin [data-scene-adaptative='carte'] { display: grid; inline-size: 100%; min-block-size: inherit; place-items: center; }
 .carte-monde__parchemin [data-parchemin] { max-inline-size: 1200px; max-block-size: 100%; }
-.carte-monde__legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; inline-size: min(100%, 50rem); padding: 0.5rem; border: 0.18rem solid var(--trait); border-radius: 999px; background: rgb(255 246 227 / 92%); box-shadow: 0 0.25rem 0 rgb(27 36 64 / 55%); }
+.carte-monde__legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; inline-size: min(100%, 64rem); padding: 0.5rem; border: 0.18rem solid var(--trait); border-radius: 999px; background: rgb(255 246 227 / 92%); box-shadow: 0 0.25rem 0 rgb(27 36 64 / 55%); }
 .carte-monde__legende h2 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 .carte-monde__destination { min-block-size: var(--cible-min); padding: 0.45rem 0.8rem; border-radius: 999px; }
 .carte-monde__destination > span { font-size: 0.76em; }
+/* T28 — l'avancement de la région, en gras, à côté de son nom (lisible même sur téléphone). */
+.carte-monde__destination > span[data-avancement-bouton] { margin-inline-start: 0.5em; font-size: 0.9em; font-weight: 700; }
 
 .vue-region { position: relative; min-block-size: min(68dvh, 45rem); align-items: stretch; gap: clamp(1rem, 3vw, 3rem); padding: clamp(1.25rem, 4vw, 3rem); border: var(--epaisseur-trait) solid var(--trait); border-radius: calc(var(--rayon-carte) * 1.4); background: var(--parchemin); box-shadow: var(--ombre-bd); overflow: hidden; isolation: isolate; }
 .vue-region__decor { position: absolute; z-index: 0; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0.8; }

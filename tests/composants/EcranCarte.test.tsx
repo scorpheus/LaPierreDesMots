@@ -492,6 +492,10 @@ describe('la carte montre le VIDE restant (D25, point 3)', () => {
     ).toBe('1/3');
     expect(document.querySelector('[data-depart="galeries"] [data-restant]')
       ?.getAttribute('data-restant')).toBe('60');
+    // T28 (18 déc. 2026) : sur téléphone la carte est trop petite pour lire son avancement,
+    // le bouton le redit en clair — même compte que le cartouche de la carte.
+    expect(document.querySelector('[data-depart="galeries"] [data-avancement-bouton]')
+      ?.textContent).toBe('1\u00A0/\u00A03');
   });
 
   /**

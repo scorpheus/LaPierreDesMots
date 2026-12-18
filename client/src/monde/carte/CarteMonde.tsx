@@ -15,6 +15,77 @@ import {
 const RAYON_PRISE = 50;
 const RAYON_SCEAU = 34;
 
+/*
+ * Le cartouche d'une région — refait le 18 déc. 2026 à la demande du parent : « le texte n'est
+ * pas à la bonne taille, par exemple "le marais jumeau", et on ne voit pas la progression, on voit
+ * à peine les chiffres ». Un seul gabarit pour toutes les régions : même corps de texte, les noms
+ * longs sur deux lignes, et la progression DANS le cartouche (barre + « 8 / 14 » en gras) au lieu
+ * d'un chiffre gris flottant au-dessus du sceau. Le cartouche se pose sous le sceau, ou ailleurs
+ * quand le dessous est pris (voir PLACEMENT_CARTOUCHE).
+ */
+const CORPS_NOM = 30;
+const CORPS_AVANCEMENT = 27;
+const LARGEUR_CARTOUCHE = 236;
+const ECART_SCEAU = 48;
+const LIGNES_NOM: Readonly<Record<string, readonly string[]>> = {
+  'La Cité des Histoires': ['La Cité', 'des Histoires'],
+  'Le Marais Jumeau': ['Le Marais', 'Jumeau'],
+  'La Forêt Muette': ['La Forêt', 'Muette']
+};
+/*
+ * Placement mesuré (test « sans chevauchement » de parcours-carte-cartouches) : sous le sceau par
+ * défaut ; la Cité au-dessus (dessous, elle couvrait le Volcan) ; la Clairière à gauche (à droite,
+ * elle touchait les Galeries) ; le Marais à gauche, abaissé, entre la Forêt et les Galeries.
+ */
+const PLACEMENT_CARTOUCHE: Readonly<Partial<Record<string, { readonly cote: 'dessus' | 'gauche'; readonly decalage?: number }>>> = {
+  'cite-des-histoires': { cote: 'dessus' },
+  clairiere: { cote: 'gauche' },
+  'marais-jumeau': { cote: 'gauche', decalage: 32 }
+};
+
+interface ProprietesCartouche {
+  readonly code: string;
+  readonly x: number;
+  readonly y: number;
+  readonly libelle: string;
+  readonly franchis: number;
+  readonly total: number;
+  readonly terminee: boolean;
+}
+
+function CartoucheRegion({ code, x, y, libelle, franchis, total, terminee }: ProprietesCartouche): ReactElement {
+  const lignes = LIGNES_NOM[libelle] ?? [libelle];
+  const hauteurNom = lignes.length * (CORPS_NOM + 4);
+  const hauteur = 14 + hauteurNom + (total > 0 ? CORPS_AVANCEMENT + 18 : 0) + 4;
+  const placement = PLACEMENT_CARTOUCHE[code];
+  const gauche = placement?.cote === 'gauche' ? x - ECART_SCEAU - LARGEUR_CARTOUCHE : x - LARGEUR_CARTOUCHE / 2;
+  const haut = placement === undefined ? y + ECART_SCEAU
+    : placement.cote === 'dessus' ? y - ECART_SCEAU - hauteur
+    : y - hauteur / 2 + (placement.decalage ?? 0);
+  const centre = gauche + LARGEUR_CARTOUCHE / 2;
+  const part = total > 0 ? Math.min(1, franchis / total) : 0;
+  const yBarre = haut + 14 + hauteurNom + 8;
+  const largeurBarre = 96;
+  return (
+    <g data-cartouche-region={code}>
+      <rect data-cadre-cartouche x={gauche} y={haut} width={LARGEUR_CARTOUCHE} height={hauteur} rx={14} fill="var(--parchemin)"
+        stroke={terminee ? 'var(--soleil)' : 'var(--trait)'} strokeWidth={terminee ? 5 : 3} />
+      <text x={centre} y={haut + 14 + CORPS_NOM - 4} textAnchor="middle" fontSize={CORPS_NOM} fill="var(--trait)" data-nom-region={libelle}>
+        {lignes.map((ligne, index) => <tspan key={ligne} x={centre} dy={index === 0 ? 0 : CORPS_NOM + 4}>{ligne}</tspan>)}
+      </text>
+      {total > 0 ? (
+        <g data-avancement-region={`${String(franchis)}/${String(total)}`}>
+          <rect x={centre - 104} y={yBarre + 6} width={largeurBarre} height={16} rx={8} fill="var(--grisaille)" fillOpacity={0.35} stroke="var(--trait)" strokeWidth={2} />
+          {part > 0 ? <rect x={centre - 104} y={yBarre + 6} width={Math.max(16, largeurBarre * part)} height={16} rx={8} fill="var(--soleil)" stroke="var(--trait)" strokeWidth={2} /> : null}
+          <text x={centre + 52} y={yBarre + CORPS_AVANCEMENT - 4} textAnchor="middle" fontSize={CORPS_AVANCEMENT} fontWeight={700} fill="var(--trait)">
+            {franchis} / {total}
+          </text>
+        </g>
+      ) : null}
+    </g>
+  );
+}
+
 export interface ProprietesCarteMonde {
   readonly regions: readonly EtatRegion[];
   readonly decorSvg?: string;
@@ -85,18 +156,13 @@ export function CarteMonde({
           const colorie = region?.pourcentageColorie ?? 0;
           const total = region?.noeuds.length ?? 0;
           const franchis = Math.round(colorie * total);
-          const lignesLibelle = libelle === 'La Cité des Histoires' ? ['La Cité', 'des Histoires'] : [libelle];
           return (
             <g key={String(code)} data-region={String(code)} data-region-etat={etat} data-ancre-raster={`${String(x)},${String(y)}`}>
               <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
                 <circle cx={x} cy={y} r={RAYON_SCEAU + (etat === 'terminee' ? 9 : 0)} fill="var(--parchemin)" fillOpacity={etat === 'voilee' ? 0 : 0.78} stroke={etat === 'terminee' ? 'var(--soleil)' : 'var(--trait)'} strokeWidth={etat === 'ouverte' ? 8 : 4} strokeDasharray={etat === 'voilee' ? '10 9' : undefined} />
                 {etat === 'terminee' ? <path d="M0,-20 L6,-6 L20,-5 L9,4 L13,18 L0,10 L-13,18 L-9,4 L-20,-5 L-6,-6 Z" transform={`translate(${String(x)} ${String(y)})`} fill="var(--soleil)" stroke="var(--trait)" strokeWidth={4} /> : null}
                 {etat === 'ouverte' ? <circle data-jauge-restant={(1 - colorie).toFixed(2)} cx={x} cy={y} r={RAYON_SCEAU + 6} pathLength={1} fill="none" stroke="var(--grisaille)" strokeWidth={7} strokeLinecap="round" strokeDasharray={`${String(Math.max(0, 1 - colorie))} 1`} transform={`rotate(-90 ${String(x)} ${String(y)})`} /> : null}
-                {total > 0 ? <text x={x} y={y - 50} textAnchor="middle" fontSize={20} fill="var(--trait)" data-avancement-region={`${String(franchis)}/${String(total)}`}>{franchis}/{total}</text> : null}
-                <rect x={x - 98} y={y + 50} width={196} height={lignesLibelle.length === 1 ? 43 : 70} rx={10} fill="var(--parchemin)" stroke="var(--trait)" strokeWidth={3} />
-                <text x={x} y={y + 79} textAnchor="middle" fontSize={25} fill="var(--trait)">
-                  {lignesLibelle.map((ligne, index) => <tspan key={ligne} x={x} dy={index === 0 ? 0 : 27}>{index > 0 ? ' ' : ''}{ligne}</tspan>)}
-                </text>
+                <CartoucheRegion code={String(code)} x={x} y={y} libelle={libelle} franchis={franchis} total={total} terminee={etat === 'terminee'} />
               </g>
               <circle
                 cx={Math.max(rayonPrise, Math.min(x, 1200 - rayonPrise))}
@@ -122,9 +188,10 @@ export function CarteMonde({
         ) : null}
         {surAllerMaths === undefined ? null : <g data-destination="mathematiques">
           <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
-            <rect x={438} y={132} width={324} height={112} rx={22} fill="var(--parchemin)" stroke="var(--trait)" strokeWidth={5} />
-            <text x={600} y={177} textAnchor="middle" fontSize={30} fill="var(--trait)">La Vallée</text>
-            <text x={600} y={215} textAnchor="middle" fontSize={30} fill="var(--trait)">des Nombres</text>
+            {/* Même gabarit que les cartouches des régions (18 déc. 2026) : même corps, même trait. */}
+            <rect x={482} y={140} width={LARGEUR_CARTOUCHE} height={96} rx={14} fill="var(--parchemin)" stroke="var(--trait)" strokeWidth={3} />
+            <text x={600} y={180} textAnchor="middle" fontSize={CORPS_NOM} fill="var(--trait)">La Vallée</text>
+            <text x={600} y={214} textAnchor="middle" fontSize={CORPS_NOM} fill="var(--trait)">des Nombres</text>
           </g>
           <rect x={438} y={Math.max(0, 188 - rayonPrise)} width={324} height={Math.max(112, rayonPrise * 2)} rx={22}
             fill="transparent" role="button" tabIndex={0} aria-label="Entrer dans la Vallée des Nombres" style={{ cursor: 'pointer' }}

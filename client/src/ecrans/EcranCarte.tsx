@@ -266,7 +266,7 @@ export function EcranCarte({
                 !destinationListe.jouable ||
                 (!destinationListe.conseillee && destinationListe.noeudsAcquis.size === 0)
               ) return null;
-              return <button key={String(code)} type="button" className="cible carte-monde__destination" data-depart={String(code)} data-etape={`${String(destinationListe.rang)}/${String(destinationListe.region.noeuds.length)}`} onClick={() => fixerRegionChoisie(code)}>{libelle}<span data-restant={String(Math.round((1 - destinationListe.region.pourcentageColorie) * 100))} /></button>;
+              return <button key={String(code)} type="button" className="cible carte-monde__destination" data-depart={String(code)} data-etape={`${String(destinationListe.rang)}/${String(destinationListe.region.noeuds.length)}`} onClick={() => fixerRegionChoisie(code)}>{libelle}<span data-restant={String(Math.round((1 - destinationListe.region.pourcentageColorie) * 100))} data-avancement-bouton="oui">{/* T28 : sur téléphone, la carte est trop petite pour lire son avancement ; le bouton le redit. */}{`${String(Math.round(destinationListe.region.pourcentageColorie * destinationListe.region.noeuds.length))}\u00A0/\u00A0${String(destinationListe.region.noeuds.length)}`}</span></button>;
             })}
           </div>
         </section>
