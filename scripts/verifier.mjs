@@ -90,7 +90,9 @@ const CHAINE = [
     script: 'test:e2e',
     natif: 'playwright',
     brut: 'tests/rapports/brut/test-e2e.playwright.json',
-    apres: ['typescript', 'construire:test'],
+    // `test` d'abord : les deux ensemble lançaient 4 + 4 travailleurs sur les 8 fils alloués. Mesuré
+    // le 18 déc. : 200 s au lieu de 75 s pour `test`, un montage de 0,5 s au-delà de ses 10 s.
+    apres: ['typescript', 'construire:test', 'test'],
     travailleurs: 'e2e'
   },
   // Les suites navigateur passent L'UNE APRÈS L'AUTRE (e2e, visuel, qualité) : la machine est

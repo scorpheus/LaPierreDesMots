@@ -168,3 +168,11 @@ chacune. Sous `PIERRE_FILS=6`, machine occupée, la garde a pris 4,6 min (57 s l
 `PIERRE_CLIENT_TEST=tests/rapports/client-fige-rapide`), tous verts. Commande :
 `node scripts/playwright.mjs test <spec> --project=parcours --no-deps --workers=2 --reporter=line`.
 Détail : [nettoyage du 30 octobre](nettoyage-socle-2026-10-30.md) § 3.
+
+## 18 décembre 2026 : `test` et `test:e2e` ne tournent plus ensemble
+
+Le vérificateur lançait les tests sans navigateur et les parcours navigateur en même temps, 4 travailleurs
+chacun sur 8 fils. Mesuré sur machine au repos : `test` prenait 200 s au lieu de 75 s, et le montage de
+`galerie-non-journalisee.test.ts` (0,5 s seul) dépassait son délai de 10 s. `test:e2e` attend désormais `test`.
+Aucun délai ni aucune assertion n'a changé. Les blocages de 5 s du test de l'éclair sont attribués à la même
+surcharge sans que ce soit prouvé : s'ils reviennent, chercher leur cause propre.
