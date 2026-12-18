@@ -367,6 +367,10 @@
     "file": "assets/roc-8-ZxXTrrfi.png",
     "src": "../contenu/assets/compagnons/animations/roc-8.png"
   },
+  "../contenu/assets/compagnons/braise.png": {
+    "file": "assets/braise-B4Qzu4dy.png",
+    "src": "../contenu/assets/compagnons/braise.png"
+  },
   "../contenu/assets/compagnons/bulle.png": {
     "file": "assets/bulle-BpL1ZfXg.png",
     "src": "../contenu/assets/compagnons/bulle.png"
@@ -374,6 +378,10 @@
   "../contenu/assets/compagnons/filou.png": {
     "file": "assets/filou-BFHZKPPQ.png",
     "src": "../contenu/assets/compagnons/filou.png"
+  },
+  "../contenu/assets/compagnons/nenu.png": {
+    "file": "assets/nenu-BH_g3IIM.png",
+    "src": "../contenu/assets/compagnons/nenu.png"
   },
   "../contenu/assets/compagnons/plume.png": {
     "file": "assets/plume-IAQJL75E.png",
@@ -1082,38 +1090,6 @@
   "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-recit.normal.390119a0.opus": {
     "file": "assets/cite-des-histoires-bibliotheque-histoire-02-recit.normal.390119a0-By1wOKHl.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-recit.normal.390119a0.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c1.normal.0f5e3ea8.opus": {
-    "file": "assets/cite-des-histoires-cartes-paires-01-c1.normal.0f5e3ea8-B9PCtnjt.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c1.normal.0f5e3ea8.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c2.normal.8f9a6a2d.opus": {
-    "file": "assets/cite-des-histoires-cartes-paires-01-c2.normal.8f9a6a2d-D1gjOzhX.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c2.normal.8f9a6a2d.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c3.normal.1f8ac11b.opus": {
-    "file": "assets/cite-des-histoires-cartes-paires-01-c3.normal.1f8ac11b-qspMfHq5.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c3.normal.1f8ac11b.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c4.normal.54a73265.opus": {
-    "file": "assets/cite-des-histoires-cartes-paires-01-c4.normal.54a73265-CYOZUhWu.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-01-c4.normal.54a73265.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c1.normal.0f5e3ea8.opus": {
-    "file": "assets/cite-des-histoires-cartes-paires-02-c1.normal.0f5e3ea8-IdhrWuTf.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c1.normal.0f5e3ea8.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c2.normal.8f9a6a2d.opus": {
-    "file": "assets/cite-des-histoires-cartes-paires-02-c2.normal.8f9a6a2d-FFzbs1FA.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c2.normal.8f9a6a2d.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c3.normal.1f8ac11b.opus": {
-    "file": "assets/cite-des-histoires-cartes-paires-02-c3.normal.1f8ac11b-Cj-t5qz9.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c3.normal.1f8ac11b.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c4.normal.54a73265.opus": {
-    "file": "assets/cite-des-histoires-cartes-paires-02-c4.normal.54a73265-CRN3hkTi.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-cartes-paires-02-c4.normal.54a73265.opus"
   },
   "../contenu/audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c1.normal.ab9c4dc4.opus": {
     "file": "assets/cite-des-histoires-enseigne-assemble-01-c1.normal.ab9c4dc4-DaFmX7T2.opus",
@@ -1952,7 +1928,7 @@
     "src": "../contenu/audio/locuteurs/locuteur-roc.normal.8dad8c39.opus"
   },
   "../contenu/audio/manifeste.json": {
-    "file": "assets/manifeste-DI0ixzSE.json",
+    "file": "assets/manifeste-BTUc-ley.json",
     "src": "../contenu/audio/manifeste.json"
   },
   "../contenu/audio/marais-jumeau/marais-jumeau-brume-colorie-01-c1.normal.6aae9a1b.opus": {
@@ -2936,11 +2912,11 @@
     "src": "../contenu/monde/campement.json"
   },
   "../contenu/monde/gobi-stades.json": {
-    "file": "assets/gobi-stades-CNVGYk5O.json",
+    "file": "assets/gobi-stades-Bocc4r_k.json",
     "src": "../contenu/monde/gobi-stades.json"
   },
   "../contenu/monde/regions.json": {
-    "file": "assets/regions-KaGt3j0-.json",
+    "file": "assets/regions-CoXZD1_Q.json",
     "src": "../contenu/monde/regions.json"
   },
   "../contenu/referentiel/competences.json": {
@@ -2951,32 +2927,32 @@
     "file": "assets/ductus-minuscules-B8XBqC8V.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_CadreSceneActivite-BSs2oYFW.js": {
-    "file": "assets/CadreSceneActivite-BSs2oYFW.js",
+  "_CadreSceneActivite-D1v5nJ0c.js": {
+    "file": "assets/CadreSceneActivite-D1v5nJ0c.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html"
     ]
   },
-  "_EnteteActivite-Ckegp0FI.js": {
-    "file": "assets/EnteteActivite-Ckegp0FI.js",
+  "_EnteteActivite-CX2ohK7i.js": {
+    "file": "assets/EnteteActivite-CX2ohK7i.js",
     "name": "EnteteActivite",
     "imports": [
       "index.html",
-      "_partage-yg0o0Uo8.js",
-      "_activites-DaDSIhik.js"
+      "_partage-C0lyJqg6.js",
+      "_activites-D24buB9n.js"
     ]
   },
-  "_GalerieExercices-C0GT-Vt_.js": {
-    "file": "assets/GalerieExercices-C0GT-Vt_.js",
+  "_GalerieExercices-rta9xUlx.js": {
+    "file": "assets/GalerieExercices-rta9xUlx.js",
     "name": "GalerieExercices",
     "imports": [
       "index.html",
-      "_partage-yg0o0Uo8.js"
+      "_partage-C0lyJqg6.js"
     ]
   },
-  "_activites-DaDSIhik.js": {
-    "file": "assets/activites-DaDSIhik.js",
+  "_activites-D24buB9n.js": {
+    "file": "assets/activites-D24buB9n.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -2986,37 +2962,37 @@
     "file": "assets/commun-BGaluCk_.js",
     "name": "commun"
   },
-  "_conseil-parent-CPKM-6if.js": {
-    "file": "assets/conseil-parent-CPKM-6if.js",
+  "_conseil-parent-Bes_R8fM.js": {
+    "file": "assets/conseil-parent-Bes_R8fM.js",
     "name": "conseil-parent",
     "imports": [
-      "_partage-yg0o0Uo8.js"
+      "_partage-C0lyJqg6.js"
     ]
   },
-  "_partage-yg0o0Uo8.js": {
-    "file": "assets/partage-yg0o0Uo8.js",
+  "_partage-C0lyJqg6.js": {
+    "file": "assets/partage-C0lyJqg6.js",
     "name": "partage"
   },
-  "_referentiels-CZqLb5_W.js": {
-    "file": "assets/referentiels-CZqLb5_W.js",
+  "_referentiels-CaKrWQ6t.js": {
+    "file": "assets/referentiels-CaKrWQ6t.js",
     "name": "referentiels",
     "assets": [
       "assets/campement-DXQia1bV.json",
-      "assets/gobi-stades-CNVGYk5O.json",
-      "assets/regions-KaGt3j0-.json",
+      "assets/gobi-stades-Bocc4r_k.json",
+      "assets/regions-CoXZD1_Q.json",
       "assets/competences-OMAh9bxl.json",
       "assets/ductus-minuscules-B8XBqC8V.json"
     ]
   },
   "index.html": {
-    "file": "assets/index-BhQF9H3y.js",
+    "file": "assets/index-DulpMJeG.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-yg0o0Uo8.js",
-      "_referentiels-CZqLb5_W.js"
+      "_partage-C0lyJqg6.js",
+      "_referentiels-CaKrWQ6t.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts",
@@ -3031,14 +3007,14 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-BKfzlVNV.js",
+    "file": "assets/port-local-DftjjBnB.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-yg0o0Uo8.js",
-      "_referentiels-CZqLb5_W.js"
+      "_partage-C0lyJqg6.js",
+      "_referentiels-CaKrWQ6t.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
@@ -3213,8 +3189,10 @@
       "assets/filou-8-C34TIxBy.png",
       "assets/plume-8-v2-C4Hz39jJ.png",
       "assets/roc-8-ZxXTrrfi.png",
+      "assets/braise-B4Qzu4dy.png",
       "assets/bulle-BpL1ZfXg.png",
       "assets/filou-BFHZKPPQ.png",
+      "assets/nenu-BH_g3IIM.png",
       "assets/plume-IAQJL75E.png",
       "assets/roc-Dq9kgLSf.png",
       "assets/brume-DuB9hMM3.png",
@@ -3373,14 +3351,6 @@
       "assets/cite-des-histoires-bibliotheque-histoire-02-c4.normal.52223e64-D0pmd0FT.opus",
       "assets/cite-des-histoires-bibliotheque-histoire-02-c5.normal.7770712b-CYS6uVah.opus",
       "assets/cite-des-histoires-bibliotheque-histoire-02-recit.normal.390119a0-By1wOKHl.opus",
-      "assets/cite-des-histoires-cartes-paires-01-c1.normal.0f5e3ea8-B9PCtnjt.opus",
-      "assets/cite-des-histoires-cartes-paires-01-c2.normal.8f9a6a2d-D1gjOzhX.opus",
-      "assets/cite-des-histoires-cartes-paires-01-c3.normal.1f8ac11b-qspMfHq5.opus",
-      "assets/cite-des-histoires-cartes-paires-01-c4.normal.54a73265-CYOZUhWu.opus",
-      "assets/cite-des-histoires-cartes-paires-02-c1.normal.0f5e3ea8-IdhrWuTf.opus",
-      "assets/cite-des-histoires-cartes-paires-02-c2.normal.8f9a6a2d-FFzbs1FA.opus",
-      "assets/cite-des-histoires-cartes-paires-02-c3.normal.1f8ac11b-Cj-t5qz9.opus",
-      "assets/cite-des-histoires-cartes-paires-02-c4.normal.54a73265-CRN3hkTi.opus",
       "assets/cite-des-histoires-enseigne-assemble-01-c1.normal.ab9c4dc4-DaFmX7T2.opus",
       "assets/cite-des-histoires-enseigne-assemble-01-c2.normal.dd57fc44-C80179iB.opus",
       "assets/cite-des-histoires-enseigne-assemble-01-c3.normal.2e9713fb-B8cHcgGQ.opus",
@@ -3775,116 +3745,116 @@
       "assets/volcan-wagons-tri-02-wagon-droite.normal.e4211f53-CW9MfP93.opus",
       "assets/volcan-wagons-tri-02-wagon-gauche.normal.b1ff73c7-DzorLug9.opus",
       "assets/volcan-wagons-tri-02-wagon-milieu.normal.1576ca5f-vSg04-dQ.opus",
-      "assets/manifeste-DI0ixzSE.json",
+      "assets/manifeste-BTUc-ley.json",
       "assets/minuscules-BZoXV0wx.json"
     ]
   },
   "src/base/adaptateur-sqlite-wasm.ts": {
-    "file": "assets/adaptateur-sqlite-wasm-CoDvLMrm.js",
+    "file": "assets/adaptateur-sqlite-wasm-k3gAMLy1.js",
     "name": "adaptateur-sqlite-wasm",
     "src": "src/base/adaptateur-sqlite-wasm.ts",
     "isDynamicEntry": true
   },
   "src/ecrans/EcranChaudron.tsx": {
-    "file": "assets/EcranChaudron-Czp2TjL3.js",
+    "file": "assets/EcranChaudron-B4KX5lAr.js",
     "name": "EcranChaudron",
     "src": "src/ecrans/EcranChaudron.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-yg0o0Uo8.js",
-      "_EnteteActivite-Ckegp0FI.js",
-      "_activites-DaDSIhik.js",
+      "_partage-C0lyJqg6.js",
+      "_EnteteActivite-CX2ohK7i.js",
+      "_activites-D24buB9n.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-CZqLb5_W.js"
+      "_referentiels-CaKrWQ6t.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard-C--9kVZp.js",
+    "file": "assets/EcranDashboard-CX6k8Emi.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-C0GT-Vt_.js",
-      "_partage-yg0o0Uo8.js",
-      "_conseil-parent-CPKM-6if.js",
+      "_GalerieExercices-rta9xUlx.js",
+      "_partage-C0lyJqg6.js",
+      "_conseil-parent-Bes_R8fM.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-CZqLb5_W.js"
+      "_referentiels-CaKrWQ6t.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-TWu5I1fa.js",
+    "file": "assets/EcranDebugRecompenses-wyfJr48j.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-yg0o0Uo8.js",
-      "_referentiels-CZqLb5_W.js",
+      "_partage-C0lyJqg6.js",
+      "_referentiels-CaKrWQ6t.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-Dloe2VSc.js",
+    "file": "assets/EcranGalerieParent-O3Cw1Ccf.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-C0GT-Vt_.js",
+      "_GalerieExercices-rta9xUlx.js",
       "_commun-BGaluCk_.js",
-      "_partage-yg0o0Uo8.js",
-      "_referentiels-CZqLb5_W.js"
+      "_partage-C0lyJqg6.js",
+      "_referentiels-CaKrWQ6t.js"
     ]
   },
   "src/ecrans/EcranNoeud.tsx": {
-    "file": "assets/EcranNoeud-YG_Vmcku.js",
+    "file": "assets/EcranNoeud-BI6aulz0.js",
     "name": "EcranNoeud",
     "src": "src/ecrans/EcranNoeud.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-yg0o0Uo8.js",
-      "_referentiels-CZqLb5_W.js",
-      "_EnteteActivite-Ckegp0FI.js",
-      "_activites-DaDSIhik.js",
-      "_CadreSceneActivite-BSs2oYFW.js",
+      "_partage-C0lyJqg6.js",
+      "_referentiels-CaKrWQ6t.js",
+      "_EnteteActivite-CX2ohK7i.js",
+      "_activites-D24buB9n.js",
+      "_CadreSceneActivite-D1v5nJ0c.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/mathematiques/EcranMathematiques.tsx": {
-    "file": "assets/EcranMathematiques-DVDVyVf3.js",
+    "file": "assets/EcranMathematiques-BgRKjin8.js",
     "name": "EcranMathematiques",
     "src": "src/mathematiques/EcranMathematiques.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-yg0o0Uo8.js",
-      "_conseil-parent-CPKM-6if.js",
-      "_activites-DaDSIhik.js",
-      "_CadreSceneActivite-BSs2oYFW.js",
+      "_partage-C0lyJqg6.js",
+      "_conseil-parent-Bes_R8fM.js",
+      "_activites-D24buB9n.js",
+      "_CadreSceneActivite-D1v5nJ0c.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-CZqLb5_W.js"
+      "_referentiels-CaKrWQ6t.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-CM5mUzpY.js",
+    "file": "assets/VisiteDesEcrans-DxxGM2ua.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-yg0o0Uo8.js",
+      "_partage-C0lyJqg6.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-CZqLb5_W.js"
+      "_referentiels-CaKrWQ6t.js"
     ]
   },
   "style.css": {
-    "file": "assets/style-BCcDm0A9.css",
+    "file": "assets/style-DW4BeCeE.css",
     "src": "style.css"
   }
 }

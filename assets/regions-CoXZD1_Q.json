@@ -33,7 +33,10 @@
         "clairiere-09",
         "clairiere-10",
         "clairiere-11",
-        "clairiere-12"
+        "clairiere-12",
+        "clairiere-21",
+        "clairiere-30",
+        "clairiere-31"
       ]
     },
     {
@@ -63,7 +66,8 @@
         "galeries-10",
         "galeries-11",
         "galeries-13",
-        "galeries-14"
+        "galeries-14",
+        "galeries-30"
       ]
     },
     {
@@ -94,7 +98,11 @@
         "marais-jumeau-09",
         "marais-jumeau-10",
         "marais-jumeau-11",
-        "marais-jumeau-12"
+        "marais-jumeau-12",
+        "marais-jumeau-20",
+        "marais-jumeau-21",
+        "marais-jumeau-30",
+        "marais-jumeau-31"
       ]
     },
     {
@@ -123,7 +131,11 @@
         "foret-muette-09",
         "foret-muette-10",
         "foret-muette-11",
-        "foret-muette-12"
+        "foret-muette-12",
+        "foret-muette-20",
+        "foret-muette-21",
+        "foret-muette-30",
+        "foret-muette-31"
       ]
     },
     {
@@ -154,7 +166,11 @@
         "volcan-09",
         "volcan-10",
         "volcan-11",
-        "volcan-12"
+        "volcan-12",
+        "volcan-20",
+        "volcan-21",
+        "volcan-30",
+        "volcan-31"
       ]
     },
     {
@@ -187,7 +203,15 @@
         "cite-des-histoires-11",
         "cite-des-histoires-12",
         "cite-des-histoires-13",
-        "cite-des-histoires-14"
+        "cite-des-histoires-14",
+        "cite-des-histoires-20",
+        "cite-des-histoires-21",
+        "cite-des-histoires-30",
+        "cite-des-histoires-31",
+        "cite-des-histoires-22",
+        "cite-des-histoires-23",
+        "cite-des-histoires-24",
+        "cite-des-histoires-25"
       ]
     }
   ]
