@@ -354,3 +354,34 @@ describe('MoteurPlace — R16, les cibles ne sont jamais minuscules', () => {
    */
 
 });
+
+it('une scène qui rétrécit garde ses prises à 64 px dès la même image, sans attendre la suivante', () => {
+  const observateurs: { rappel: () => void; cibles: Element[] }[] = [];
+  vi.stubGlobal('ResizeObserver', class {
+    private readonly suivi: { rappel: () => void; cibles: Element[] };
+    constructor(rappel: ResizeObserverCallback) {
+      this.suivi = { rappel: () => { rappel([], this as unknown as ResizeObserver); }, cibles: [] };
+      observateurs.push(this.suivi);
+    }
+    observe(cible: Element): void { this.suivi.cibles.push(cible); }
+    unobserve(): void { /* rien à relâcher dans ce double */ }
+    disconnect(): void { this.suivi.cibles.length = 0; }
+  });
+  const [, , largeurVue = 0, hauteurVue = 0] = habillage.scene.viewBox.split(/[\s,]+/u).map(Number);
+  let echelle = 1;
+  const mesure = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+    () => new DOMRect(0, 0, largeurVue * echelle, hauteurVue * echelle),
+  );
+  const { container } = render(<Harnais />);
+  const cotesEnPixels = (): number[] => [...container.querySelectorAll('[data-cible-frappe="oui"]')]
+    .map((prise) => Number(prise.getAttribute('height')) * echelle);
+  expect(cotesEnPixels().length).toBeGreaterThan(0);
+
+  // Le navigateur prévient APRÈS la mise en page et AVANT la peinture : la prise doit être
+  // dessinée au retour du rappel, sinon l'enfant voit une image avec des prises trop petites.
+  echelle = 0.5;
+  const scene = container.querySelector('[data-scene="place"]')!;
+  for (const observateur of observateurs.filter(({ cibles }) => cibles.includes(scene))) observateur.rappel();
+  expect(Math.min(...cotesEnPixels())).toBeGreaterThanOrEqual(64);
+  mesure.mockRestore();
+});
