@@ -19,13 +19,14 @@
 //   • sortie connue mais paquet pas encore là → le nœud dès qu'il arrive, la carte en attendant ;
 //   • aucune sortie ouverte → la carte, qui est un écran vivant, jamais un message d'erreur.
 // ─────────────────────────────────────────────────────────────────────────────────────────
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactElement, ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { CodeRegion, EtatMonde, IdNoeud, Profil } from '@pierre/partage';
 import type { PlanSortie } from '@pierre/partage/pedagogie';
 import { regionsOuvertes } from '@pierre/partage/monde';
 import { composerSortie, lireMonde, lirePaquetNoeud, lireProgression } from '../api/client.js';
+import { prechargerEcranNoeud } from '../ecrans/EcranNoeudDiffere.js';
 import { useMagasin } from '../etat/services.js';
 
 /** Là où le prochain tap emmène : une région ouverte, et le nœud où l'on reprend. */
@@ -105,6 +106,11 @@ export function PastilleSortie({
 }: ProprietesPastilleSortie): ReactElement {
   const magasin = useMagasin();
   const departVerrouille = useRef(false);
+  const affichee = useRef(false);
+  useEffect(() => {
+    affichee.current = true;
+    return () => { affichee.current = false; };
+  }, []);
   const [departEnCours, fixerDepartEnCours] = useState(false);
   const [erreurDepart, fixerErreurDepart] = useState<string | null>(null);
   const resolutionDemandee = sortieInjectee === undefined;
@@ -195,6 +201,11 @@ export function PastilleSortie({
     fixerErreurDepart(null);
     void (async () => {
       try {
+        // L'exercice est un module à part. Partir avant son arrivée déposait l'enfant au
+        // campement, sans rien qui dise d'attendre : on l'attend ici, pastille occupée.
+        await prechargerEcranNoeud();
+        // Entre-temps, l'enfant a pu ouvrir autre chose : ce départ n'a plus lieu d'être.
+        if (!affichee.current) return;
         await magasin.getState().chargerProfilEtReprise(profil);
         const reprise = magasin.getState();
         if (reprise.profil?.id !== profil.id) return;

@@ -9,7 +9,6 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
-  lazyRouteComponent,
   useNavigate,
   useRouterState
 } from '@tanstack/react-router';
@@ -22,6 +21,7 @@ import { EcranCampement } from './ecrans/EcranCampement.js';
 import { EcranCarte } from './ecrans/EcranCarte.js';
 import { EcranCodeParent } from './ecrans/EcranCodeParent.js';
 import { EcranCoffre } from './ecrans/EcranCoffre.js';
+import { EcranNoeud, prechargerEcranNoeud } from './ecrans/EcranNoeudDiffere.js';
 import { EcranOuverture } from './ecrans/EcranOuverture.js';
 import { EcranProfils } from './ecrans/EcranProfils.js';
 import { EcranRecompense } from './ecrans/EcranRecompense.js';
@@ -29,13 +29,7 @@ import { EcranReglagesLecture } from './ecrans/EcranReglagesLecture.js';
 import { useEtatJeu, useMagasin } from './etat/services.js';
 import { memoriserProfil } from './etat/profil-memorise.js';
 
-// L'exercice et ses 14 moteurs (avec le glisser) forment le plus gros morceau du jeu. Chargés à
-// part, ils sortent du premier chargement (budget de 250 Ko gzip, v2 § 13.5 : 292 Ko mesurés le
-// 30 oct. avant ce découpage), puis sont préchargés dès le premier écran (`RacineRouteur`).
-// `lazyRouteComponent` fait attendre le module par le routeur avant d'afficher la route : aucun
-// écran d'attente ne s'intercale entre la carte et l'exercice.
 const chargerEcranChaudron = async () => import('./ecrans/EcranChaudron.js');
-const EcranNoeud = lazyRouteComponent(async () => import('./ecrans/EcranNoeud.js'), 'EcranNoeud');
 const EcranChaudron = lazy(async () => ({ default: (await chargerEcranChaudron()).EcranChaudron }));
 
 // Les outils parent se chargent à leur ouverture, après le premier écran de jeu.
@@ -242,7 +236,7 @@ function RacineRouteur(): ReactElement {
   // Préchargement des morceaux différés de l'exercice, une fois le premier écran rendu. Un échec
   // (hors ligne sans cache) n'empêche rien : le module sera redemandé à l'entrée du nœud.
   useEffect(() => {
-    void EcranNoeud.preload?.().catch(() => undefined);
+    void prechargerEcranNoeud();
     void chargerEcranChaudron().catch(() => undefined);
   }, []);
   const bancLocal = estHoteLocal() && chemin === CHEMINS.debugRecompenses;
@@ -263,12 +257,17 @@ function RouteParent({ children }: { readonly children: ReactNode }): ReactEleme
       surAbandon={() => { void naviguer({ to: CHEMIN_PAR_ECRAN.profils }); }}
     />;
   }
-  return <>{children}</>;
+  // Frontière propre à la route : celle de `RacineRouteur`, déjà affichée, garde l'ancien écran
+  // pendant le chargement du module, et le tap paraît alors sans effet.
+  return <Suspense fallback={<EcranChargement />}>{children}</Suspense>;
 }
 
 function HoteChaudron(): ReactElement {
   const naviguer = useNavigate();
-  return <EcranChaudron surRetour={() => { void naviguer({ to: CHEMINS.campement }); }} />;
+  // Même frontière que `RouteParent` : sans elle, la page est vide pendant le chargement.
+  return <Suspense fallback={<EcranChargement />}>
+    <EcranChaudron surRetour={() => { void naviguer({ to: CHEMINS.campement }); }} />
+  </Suspense>;
 }
 
 function HoteRecompense(): ReactElement {

@@ -46,6 +46,7 @@ import { QueryClient } from '@tanstack/react-query';
 
 import { Application } from '@client/Application';
 import { fermerZoneParent } from '@client/api/client';
+import { prechargerEcranNoeud } from '@client/ecrans/EcranNoeudDiffere';
 import { creerMagasin } from '@client/etat/magasin';
 import { creerHaptiqueMuette } from '@client/gamefeel/haptique-navigateur';
 import { creerRetourSensoriel } from '@client/gamefeel/retour';
@@ -406,6 +407,25 @@ export async function explorer(options: OptionsExploration): Promise<RapportExpl
   let nbActions = 0;
   let profondeurMax = 0;
 
+  // Ces écrans sont chargés à part, et Vite les compile à la demande : sur une machine chargée,
+  // l'exercice arrivait APRÈS les passages depuis « profils », et l'exploration relevait l'écran
+  // précédent. La durée de compilation n'est pas ce qu'on mesure ici. Ce que voit l'enfant
+  // pendant ce chargement est vérifié par `DepartPendantChargement.test.tsx`. Un module oublié
+  // dans cette liste ne ment pas : l'écran d'attente s'affiche, et un plafond atteint est signalé.
+  await Promise.all([
+    prechargerEcranNoeud(),
+    import('@client/ecrans/EcranChaudron'),
+    import('@client/ecrans/EcranDashboard'),
+    import('@client/ecrans/EcranGalerieParent'),
+    import('@client/mathematiques/EcranMathematiques'),
+    import('@client/parent/VisiteDesEcrans')
+  ]);
+
+  /** Un plafond atteint se SIGNALE : sans cela, un écran relevé trop tôt passe pour une arrivée. */
+  const stabiliserOuSignaler = async (session: Session, ou: string): Promise<void> => {
+    if (!(await stabiliser(session))) nonStabilises.push(ou);
+  };
+
   const recolter = (session: Session): void => {
     for (const appel of session.double.journal().appelsSansGestionnaire) {
       appelsSansGestionnaire.push(appel);
@@ -420,7 +440,7 @@ export async function explorer(options: OptionsExploration): Promise<RapportExpl
       const description = decrire(cible);
       taper(cible);
       nbActions += 1;
-      await stabiliser(session);
+      await stabiliserOuSignaler(session, description);
       return description;
     }
     for (const geste of pas.gestes) {
@@ -428,7 +448,7 @@ export async function explorer(options: OptionsExploration): Promise<RapportExpl
       if (cible === undefined) return `(prise absente : ${geste.selecteur})`;
       taper(cible);
       nbActions += 1;
-      await stabiliser(session);
+      await stabiliserOuSignaler(session, geste.selecteur);
     }
     return `recette « ${pas.nom} »`;
   };
@@ -556,7 +576,7 @@ export async function explorer(options: OptionsExploration): Promise<RapportExpl
       } else {
         taper(cible);
         nbActions += 1;
-        await stabiliser(session);
+        await stabiliserOuSignaler(session, `${ecran} ${declaree.prise.selecteur}`);
         const apres = ecranCourant();
         declareesVerifiees.push({
           depuis: ecran,
