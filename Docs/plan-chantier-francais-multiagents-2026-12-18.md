@@ -544,3 +544,5 @@ GitHub. » Réponses aux quatre blocages :
   dépassés sous charge, verts relancés seuls.
 - Seconde préparation VERTE (15 étapes sur 15), puis publication le 18 déc. :
   https://scorpheus.github.io/LaPierreDesMots/ , version 8bc02c26c5b022f1, `main` à 658a54e.
+- Publication suivante le même jour (carte T28, départ en sortie T29), vérification 15 sur 15 :
+  version 5afe16dc74c32aae, `main` à ee157b5.
