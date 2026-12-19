@@ -7,6 +7,7 @@
 //
 // C'est aussi le seul endroit du client qui ÉCRIT dans le journal : un `POST /api/tentatives`
 // idempotent (§ 6.3). Le journal fait foi ; l'écran, lui, ne calcule rien.
+import { composerDansLaRegion } from '../monde/sortie-de-region.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -20,7 +21,6 @@ import {
   lireProgression,
   urlAsset
 } from '../api/client.js';
-import type { PlanSortie } from '@pierre/partage/pedagogie';
 import { compagnonsDuDocument, regionsDuDocument, stadesDuDocument } from '@pierre/partage/monde';
 import compagnonsDocument from '../../../contenu/monde/compagnons.json' with { type: 'json' };
 import { CascadeRecompense } from '../composants/CascadeRecompense.js';
@@ -109,32 +109,6 @@ export function regionEstTerminee(
   progression: { readonly termines: number; readonly total: number } | null
 ): boolean {
   return progression !== null && progression.total > 0 && progression.termines >= progression.total;
-}
-
-/**
- * La sortie qui suit une sortie finie, dans une région inachevée : même compagnon, exercices
- * composés par le sélecteur. S'il n'a plus de quoi composer sans resservir un exercice déjà réussi,
- * la suite prend simplement ceux qui restent.
- */
-async function composerLaSuite(
-  profil: IdProfil,
-  precedente: PlanSortie,
-  region: PlanSortie['region'],
-  resteAFaire: readonly IdNoeud[]
-): Promise<PlanSortie> {
-  const plan = await composerSortie(profil, { region: String(region), compagnon: precedente.compagnon })
-    .catch(() => null);
-  if (plan !== null && plan.etapes.length > 0 && plan.etapes.every((etape) => resteAFaire.includes(etape.noeud))) {
-    return plan;
-  }
-  const paquets = await Promise.all(resteAFaire.slice(0, 5).map((noeud) => lirePaquetNoeud(noeud)));
-  return {
-    profil, region, compagnon: precedente.compagnon, composeeLe: precedente.composeeLe,
-    etapes: paquets.map((unPaquet, rang) => ({
-      rang: rang + 1, role: 'synthese', noeud: unPaquet.noeud.id, habillage: unPaquet.habillage.id,
-      competences: unPaquet.exercice.competences, revisions: []
-    }))
-  };
 }
 
 export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}): ReactElement {
@@ -542,7 +516,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
     fixerChargementSuivant(true);
     // T37 et T38 (19 déc. 2026) : ce bouton FERMAIT la sortie. Le compagnon choisi disparaissait, et
     // les exercices suivaient l'ordre brut de la région, deux voisins presque pareils d'affilée.
-    void composerLaSuite(profil.id, sortie, region, resteAFaire)
+    void composerDansLaRegion(profil.id, region, sortie.compagnon, resteAFaire, sortie.composeeLe)
       .then(async (plan) => {
         const premiere = plan.etapes[0];
         if (premiere === undefined) throw new Error('Sortie sans exercice.');

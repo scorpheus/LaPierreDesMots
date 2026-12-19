@@ -4,9 +4,10 @@ import { useQuery } from '@tanstack/react-query';
 import type { CodeCompagnon, CodeRegion, Compagnon, EtatMonde, IdNoeud } from '@pierre/partage';
 import type { PlanSortie } from '@pierre/partage/pedagogie';
 import { conclusionCentraleAccessible, regionsOuvertes } from '@pierre/partage/monde';
-import { composerSortie, lireMonde, lirePaquetNoeud, lireProgression, urlAsset } from '../api/client.js';
+import { lireMonde, lirePaquetNoeud, lireProgression, urlAsset } from '../api/client.js';
 import { useEtatJeu, useMagasin, useServices } from '../etat/services.js';
 import { repriseDeRegion } from '../monde/reprise.js';
+import { composerDansLaRegion } from '../monde/sortie-de-region.js';
 import { CarteMonde } from '../monde/carte/CarteMonde.js';
 import { ChoixCompagnon } from '../monde/carte/ChoixCompagnon.js';
 import { VueRegion } from '../monde/carte/VueRegion.js';
@@ -176,7 +177,9 @@ export function EcranCarte({
     fixerRegionEnChargement(depart.region);
     void (async () => {
       try {
-        const plan = await composerSortie(profil.id, { region: String(depart.region), compagnon });
+        // T45 : rester dans la région choisie tant qu'il y reste un exercice neuf.
+        const resteAFaire = (parCode.get(String(depart.region))?.noeuds ?? []).filter((noeud) => !noeudsAcquis.has(String(noeud)));
+        const plan = await composerDansLaRegion(profil.id, depart.region, compagnon, resteAFaire, services.horloge.maintenant());
         const premiere = plan.etapes[0];
         if (premiere === undefined) throw new Error('La sortie composée ne porte aucune étape.');
         const paquet = await lirePaquetNoeud(premiere.noeud);
