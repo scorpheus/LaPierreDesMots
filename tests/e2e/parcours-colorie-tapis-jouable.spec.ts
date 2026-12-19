@@ -53,7 +53,7 @@ test('foret-muette-08 — les sept objets visibles du tapis se colorient sur tab
     }
     const forme = scene.locator(`[data-region-source="${etape.region}"]`);
     await expect(forme).toHaveAttribute('data-couleur', etape.couleur);
-    await expect(forme).toHaveCSS('opacity', '0.92');
+    await expect(forme).toHaveCSS('opacity', etape.couleur === 'noir' ? '0.72' : '0.92');
     if (index === ETAPES.length - 2 && process.env['PIERRE_CAPTURE_TAPIS'] === '1') {
       await page.screenshot({
         path: resolve('bac-a-sable', 'tapis-colorie-tablette-six-couleurs.png'),

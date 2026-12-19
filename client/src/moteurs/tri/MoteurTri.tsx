@@ -321,6 +321,7 @@ interface ProprietesElementFlottant {
   readonly range: boolean;
   readonly enRefus: boolean;
   readonly marqueRefus: number;
+  readonly aidee: boolean;
   onTaper(element: ElementTri, evenement: { clientX: number; clientY: number }): void;
 }
 
@@ -343,12 +344,14 @@ function ElementFlottant({
   range,
   enRefus,
   marqueRefus,
+  aidee,
   onTaper,
 }: ProprietesElementFlottant): ReactElement {
   // Le glisser, chemin SECOND : `tri` a de vraies destinations, contrairement à `phrase`.
   const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: element.id });
 
   const classes = ['cible'];
+  if (aidee) classes.push('aide-cible');
   if (enRefus) classes.push('oscillation');
 
   const glisse =
@@ -409,6 +412,7 @@ interface ProprietesPanneauReceptacle {
   readonly geometrie: PanneauReceptacleGeometrie | null;
   readonly elements: readonly ElementTri[];
   readonly acquis: Readonly<Record<string, string>>;
+  readonly aidee: boolean;
   readonly attend: boolean;
   readonly couleur: string;
   readonly mesurerFente: (id: string) => Boite;
@@ -423,6 +427,7 @@ function PanneauReceptacle({
   elements,
   acquis,
   attend,
+  aidee,
   couleur,
   mesurerFente,
   onDeposer,
@@ -435,7 +440,7 @@ function PanneauReceptacle({
     // destination est le panneau ; au toucher, la prise du bouton le recouvre (tri.css).
     <div
       ref={setNodeRef}
-      className="tri-panneau"
+      className={aidee ? 'tri-panneau aide-cible' : 'tri-panneau'}
       style={
         {
           '--couleur-receptacle': couleur,
@@ -976,6 +981,10 @@ export function MoteurTri(
   );
 
   const elementRefuse = etat.dernierRefus === null ? null : etat.dernierRefus.element;
+  // T42 : l'aide montre le mot ET son panier.
+  const cibleAide = etat.aide?.cible ?? null;
+  const panierAide = cibleAide === null ? null
+    : (contenu.elements.find((e) => e.id === cibleAide)?.receptacleAttendu ?? null);
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
   const messageDeRefus =
     etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
@@ -1091,6 +1100,7 @@ export function MoteurTri(
                     range={etat.acquis[element.id] !== undefined}
                     enRefus={!animationsDesactivees && elementRefuse === element.id}
                     marqueRefus={marqueRefusCourante}
+                    aidee={etat.aide?.cible === element.id}
                     onTaper={taperElement}
                   />
                 ))}
@@ -1107,6 +1117,7 @@ export function MoteurTri(
                     elements={elementsParReceptacle.get(receptacle.id) ?? []}
                     acquis={etat.acquis}
                     attend={etat.elementSaisi !== null}
+                    aidee={panierAide === receptacle.id}
                     // `couleurDeRegion`, jamais un index brut dans `palette.nuancier` : elle écarte
                     // les deux teintes neutres (`gris`, `blanc`) qui se confondraient avec le fond.
                     couleur={couleurDeRegion(habillage, rang)}

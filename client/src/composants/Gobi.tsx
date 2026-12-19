@@ -132,7 +132,7 @@ export interface ProprietesGobi {
 }
 
 /** Ce que Gobi dit quand personne ne lui a rien demandé. Aucun de ces textes n'est un reproche. */
-const INVITE_PAR_DEFAUT = 'Si tu veux, je peux t’aider. Ça ne coûte rien.';
+const INVITE_PAR_DEFAUT = 'Je peux t’aider !';
 
 /**
  * Le dessin monté vient des rendus raster validés de production, servis en WebP 512 px.
@@ -272,7 +272,7 @@ export function Gobi({
   // L'invitation ne sert QUE quand Gobi n'a rien proposé. Elle ne remplace jamais une aide :
   // c'est exactement le repli qui a permis au défaut de survivre trois campagnes.
   const texte = texteDeLAide ??
-    (personnages.length === 0 ? INVITE_PAR_DEFAUT : `Voici ${personnages.map((p) => p.libelle).join(' et ')}.`);
+    (personnages.length === 0 ? INVITE_PAR_DEFAUT : `Voici ${new Intl.ListFormat('fr').format(personnages.map((p) => p.libelle))}.`);
 
   const dessinDeGobi = (
     <svg
@@ -405,10 +405,10 @@ export function Gobi({
         // le test mais de donner au bouton la prise que les autres avaient déjà.
         data-action="aide"
         onClick={surDemande}
-        aria-label={`Demander de l’aide à ${compagnon?.libelle ?? 'Gobi'}`}
+        aria-label={`Aide-moi ! Demander de l’aide à ${compagnon?.libelle ?? 'Gobi'}`}
       >
-        <span aria-hidden="true">?</span>
-        <span>{compagnon?.libelle ?? 'Gobi'}</span>
+        {/* T43 (parent, 19 déc. 2026) : « ? Roc » ne voulait rien dire. */}
+        <span>Aide-moi !</span>
       </button>
       )}
     </aside>

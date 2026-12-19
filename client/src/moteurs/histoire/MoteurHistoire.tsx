@@ -391,6 +391,7 @@ export function MoteurHistoire(
             const refusee = etiquetteRefusee === cle;
             const classes = ['cible', 'histoire__option'];
             if (!animationsDesactivees && refusee) classes.push('oscillation');
+            if (etat.aide?.cible === cle) classes.push('aide-cible');
             return (
               <button
                 key={refusee ? `${cle}-${String(marqueRefusCourante)}` : cle}

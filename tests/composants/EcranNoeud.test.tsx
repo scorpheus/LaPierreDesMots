@@ -233,7 +233,7 @@ describe('l’écran du nœud a une sortie, et elle mène ailleurs (M2)', () => 
     expect(aideur?.querySelector('img')?.getAttribute('src')).toContain(asset);
     expect(document.querySelector('.gobi-bulle')?.textContent).not.toContain('Gobi');
     expect(document.querySelector('[data-action="aide"]')?.getAttribute('aria-label'))
-      .toBe(`Demander de l’aide à ${libelle}`);
+      .toBe(`Aide-moi ! Demander de l’aide à ${libelle}`);
   });
 
   it('conserve Gobi comme repli quand aucune bande n’est sélectionnée', () => {
@@ -244,7 +244,7 @@ describe('l’écran du nœud a une sortie, et elle mène ailleurs (M2)', () => 
     expect(document.querySelector('[data-gobi-dit="aide"] svg')?.getAttribute('aria-label'))
       .toContain('Gobi');
     expect(document.querySelector('[data-action="aide"]')?.getAttribute('aria-label'))
-      .toBe('Demander de l’aide à Gobi');
+      .toBe('Aide-moi ! Demander de l’aide à Gobi');
   });
 
   it('rend le nœud, et non l’écran d’attente, dès que le paquet est posé', () => {

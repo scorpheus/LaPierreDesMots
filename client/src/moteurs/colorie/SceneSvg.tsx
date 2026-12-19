@@ -190,6 +190,13 @@ function toucheDeValidation(touche: string): boolean {
   return touche === 'Enter' || touche === ' ';
 }
 
+/**
+ * T44 (parent, 19 déc. 2026 : « quand c'est du noir, ça fait du noir pur ») — le noir, le blanc et le
+ * gris ne gardent pas la lumière du dessin comme les teintes : presque opaques, ils l'effaçaient. À
+ * cette opacité, le trait et les ombres restent lisibles dessous.
+ */
+const OPACITE_NEUTRE = '0.72';
+
 export function SceneSvg(proprietes: ProprietesSceneSvg): ReactElement {
   const {
     habillage,
@@ -523,7 +530,8 @@ export function SceneSvg(proprietes: ProprietesSceneSvg): ReactElement {
       // blockout et la cible encore vierge restent ainsi invisibles.
       // Avant la réussite, seul le contour de la prise guide le doigt. Afficher ici le gris
       // bleuté de `REMPLISSAGE_VIDE` donnait l'impression que la réponse était déjà coloriée.
-      (noeud as SVGGraphicsElement).style.opacity = couleur !== undefined ? '0.92' : '0';
+      (noeud as SVGGraphicsElement).style.opacity = couleur === undefined ? '0'
+        : couleur === 'noir' || couleur === 'blanc' || couleur === 'gris' ? OPACITE_NEUTRE : '0.92';
       // « color » conserve la luminosité du raster : sur le gris, peindre en noir/blanc
       // pouvait donc ne rien changer. Les couleurs neutres modifient aussi la valeur.
       (noeud as SVGGraphicsElement).style.mixBlendMode = couleur === 'noir' ? 'multiply'

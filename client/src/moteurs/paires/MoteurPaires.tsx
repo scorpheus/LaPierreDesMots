@@ -299,6 +299,7 @@ interface ProprietesCarteFlottante {
   readonly appariee: boolean;
   readonly enRefus: boolean;
   readonly marqueRefus: number;
+  readonly aidee: boolean;
   onTaper(carte: CartePaires, evenement: { clientX: number; clientY: number }): void;
 }
 
@@ -308,6 +309,7 @@ function CarteFlottante({
   appariee,
   enRefus,
   marqueRefus,
+  aidee,
   onTaper,
 }: ProprietesCarteFlottante): ReactElement {
   // Le glisser, chemin SECOND : amener une carte SUR une autre simule les deux taps.
@@ -326,6 +328,7 @@ function CarteFlottante({
   );
 
   const classes = ['cible', 'paires-carte'];
+  if (aidee) classes.push('aide-cible');
   if (enRefus) classes.push('oscillation');
 
   const glisse =
@@ -803,6 +806,7 @@ export function MoteurPaires(
                   appariee={etat.acquis[carte.paire] !== undefined}
                   enRefus={!animationsDesactivees && carteRefusee === carte.id}
                   marqueRefus={marqueRefusCourante}
+                  aidee={etat.aide !== null && etat.aide.cible === carte.paire}
                   onTaper={taperCarte}
                 />
               ))}

@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 4, fiche 2, « La dispute de la récré ». CORRIGÉ PRODUIT : la fiche donne ses trois options par question sans dire laquelle est juste (motif d’ingestion : « rien ne distingue par position l’option juste des deux autres »). Le texte source tranche : « le ballon tombe dans une flaque d’eau » → le ballon, et non le cartable ; « Julie, une amie, arrive et propose qu’ils trouvent une solution » → c’est un TIERS qui débloque, ici Filou. Les trois options de chaque question de la fiche sont conservées comme distracteurs. La question 3 fait choisir entre trois OMBRES, ce que le théâtre d’ombres de l’habillage montre littéralement : c’est là que `comp.image` se travaille. Bonnes réponses toutes distinctes.",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 4, fiche 2, « La dispute de la récré ». CORRIGÉ PRODUIT : la fiche donne ses trois options par question sans dire laquelle est juste (motif d’ingestion : « rien ne distingue par position l’option juste des deux autres »). Le texte source tranche : « le ballon tombe dans une flaque d’eau » → le ballon, et non le cartable ; « Julie, une amie, arrive et propose qu’ils trouvent une solution » → c’est un TIERS qui débloque, ici Filou. Les trois options de chaque question de la fiche sont conservées comme distracteurs. La question 3 fait choisir entre trois OMBRES, ce que le théâtre d’ombres de l’habillage montre littéralement : c’est là que `comp.image` se travaille. Bonnes réponses toutes distinctes. — VERSION 2, 19 déc. 2026, retour du parent : « Trouve l'ombre qui a le ballon […] ça veut rien dire vu que ça n'a rien à voir avec le texte, l'ombre ». Aucune ombre n'était montrée à l'écran, seulement trois étiquettes de texte : la question 3 porte désormais sur l'histoire, `comp.image` n'est plus travaillée ici, et la fin réunit les trois amis.",
   "id": "cite-des-histoires-theatre-ombres-histoire-01",
-  "version": 1,
+  "version": 2,
   "titre": "Le ballon dans le trou",
   "origine": {
     "source": "fiches-origine/NIVEAU 4.pdf",
@@ -9,8 +9,7 @@
     "fiche": 2
   },
   "competences": [
-    "comp.litteral",
-    "comp.image"
+    "comp.litteral"
   ],
   "difficulte": 3,
   "jeu": {
@@ -28,7 +27,7 @@
     ],
     "contenu": {
       "titre": "Le ballon dans le trou",
-      "recit": "Gobi joue avec Plume dans la cour. Ils ont un ballon. Le ballon tombe dans un trou. Gobi montre le trou à Plume. Puis Filou entre dans la cour. Filou trouve le ballon. Gobi joue avec Filou.",
+      "recit": "Gobi joue avec Plume dans la cour. Ils ont un ballon. Le ballon tombe dans un trou. Gobi montre le trou à Plume. Puis Filou entre dans la cour. Filou trouve le ballon. Alors les trois amis jouent avec le ballon.",
       "audioRecit": null,
       "questions": [
         {
@@ -61,18 +60,18 @@
           ]
         },
         {
-          "id": "c3",
-          "texte": "Trouve l'ombre qui a le ballon.",
+          "id": "c13",
+          "texte": "Que montre Gobi à Plume ?",
           "audio": null,
           "options": [
-            "q3-filou",
-            "q3-plume",
-            "q3-gobi"
+            "q3-le-trou",
+            "q3-un-sac",
+            "q3-un-chat"
           ],
-          "reponse": "q3-filou",
+          "reponse": "q3-le-trou",
           "motsCles": [
-            "ombre",
-            "ballon"
+            "montre",
+            "Plume"
           ]
         },
         {
@@ -132,19 +131,19 @@
           "confusionAvec": "dans un trou"
         },
         {
-          "id": "q3-filou",
-          "libelle": "l'ombre de Filou",
+          "id": "q3-le-trou",
+          "libelle": "le trou",
           "confusionAvec": null
         },
         {
-          "id": "q3-plume",
-          "libelle": "l'ombre de Plume",
-          "confusionAvec": "l'ombre de Filou"
+          "id": "q3-un-sac",
+          "libelle": "un sac",
+          "confusionAvec": "le trou"
         },
         {
-          "id": "q3-gobi",
-          "libelle": "l'ombre de Gobi",
-          "confusionAvec": "l'ombre de Filou"
+          "id": "q3-un-chat",
+          "libelle": "un chat",
+          "confusionAvec": "le trou"
         },
         {
           "id": "q4-filou",

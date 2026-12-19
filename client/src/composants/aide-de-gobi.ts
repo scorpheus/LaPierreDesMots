@@ -3,7 +3,7 @@
 // Une consigne et un conseil sont deux messages différents. La consigne est audible grâce à
 // son clip narrateur ; l'aide donne une stratégie par `CodeAideGobi` et ne détourne jamais ce
 // clip. Les cinq stratégies génériques possèdent leur propre clip Gobi.
-import type { AideProposee, CleAudio, CodeAideGobi } from '@pierre/partage';
+import type { AideProposee, CleAudio, CodeAideGobi, CodeMoteur } from '@pierre/partage';
 import aidesGobi from './aides-gobi.json' with { type: 'json' };
 
 /** L'étape telle que `EcranNoeud` la présente : un identifiant et un texte lisible. */
@@ -73,13 +73,43 @@ function strategieParticuliere(aide: AideProposee): string {
  * `etape` et `idExercice` restent dans la signature afin que la coquille transporte toujours
  * le contexte nécessaire le jour où le lot voix ajoutera des clés d'aide validées.
  */
+/**
+ * Ce que l'aide MONTRE dans chaque jeu (T42, parent, 19 déc. 2026 : « c'est plus une répétition de
+ * ce qu'il y a, ça apporte absolument aucune aide »). La phrase nomme le repère bleu posé à l'écran.
+ * `trace` et `libre` n'y sont pas : ils disent déjà leur propre repère.
+ */
+const AIDE_PAR_MOTEUR: Readonly<Partial<Record<CodeMoteur, { readonly indice: string; readonly demonstration: string }>>> = {
+  assemble: memeAide('Prends l’étiquette bleue.'),
+  attrape: memeAide('Attrape le mot entouré de bleu.'),
+  chemin: memeAide('Va sur la case entourée de bleu.'),
+  chrono: memeAide('Prends l’image entourée de bleu.'),
+  colorie: { indice: 'Relis la couleur. Touche encore, je te montre où.', demonstration: 'Colorie la partie qui brille.' },
+  eclair: memeAide('Le bon mot est entouré de bleu.'),
+  grave: memeAide('La bonne lettre est entourée de bleu.'),
+  histoire: memeAide('La bonne réponse est entourée de bleu.'),
+  paires: memeAide('Les deux cartes bleues vont ensemble.'),
+  phrase: memeAide('Prends le mot entouré de bleu.'),
+  place: { indice: 'Lis la phrase jaune. Touche encore, je te montre où.', demonstration: 'Pose le dessin là où ça brille.' },
+  tri: memeAide('Mets le mot bleu dans le panier bleu.'),
+};
+
+function memeAide(texte: string): { readonly indice: string; readonly demonstration: string } {
+  return { indice: texte, demonstration: texte };
+}
+
 export function resoudreAideDeGobi(
   aide: AideProposee | null,
   _etape: EtapeLisible | null,
   _idExercice: string | null,
+  moteur: CodeMoteur | null = null,
 ): AideResolue {
   if (aide === null) {
     return AUCUNE;
+  }
+  const duJeu = moteur === null || (aide.texte !== null && aide.texte !== '') ? undefined : AIDE_PAR_MOTEUR[moteur];
+  if (duJeu !== undefined) {
+    // Aucun clip ne dit cette phrase : en associer un autre ferait mentir la voix.
+    return { texte: aide.niveau === 'demonstration' ? duJeu.demonstration : duJeu.indice, cle: null, source: 'strategie' };
   }
   return {
     texte: strategieParticuliere(aide),

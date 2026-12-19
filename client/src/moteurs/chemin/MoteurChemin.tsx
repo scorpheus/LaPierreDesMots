@@ -97,18 +97,20 @@ const FACTEUR_CORPS_PHRASE = 0.72;
 const CORPS_CASE_MIN = 18;
 
 /** Le repère désigne le groupe étudié, pas n'importe quel son du mot « fille ». */
-function RegleCourte({ texte, repere }: { texte: string; repere?: { mot: string; groupe: string } }): ReactElement {
+function RegleCourte({ texte, repere }: { texte: string; repere?: { mot: string; groupe: string; son: string } }): ReactElement {
+  // Ce qu'on cherche est dans une vignette : la lettre (T30), ou le SON (T41, parent, 19 déc. 2026 :
+  // « il n'a pas réussi à avoir même son que dans trou, que c'était ça la règle »).
   const lettre = /^(?:Avec|Sans) la lettre ([a-z])$/u.exec(texte)?.[1];
-  const debutMot = repere === undefined ? -1 : texte.indexOf(repere.mot);
-  const debutGroupe = repere === undefined ? -1 : repere.mot.indexOf(repere.groupe);
-  const debut = lettre !== undefined ? texte.length - 1
-    : debutMot < 0 || debutGroupe < 0 ? -1 : debutMot + debutGroupe;
-  const longueur = lettre?.length ?? repere?.groupe.length ?? 0;
-  // T19 : lue en couleurs comme tout texte de lecture ; la lettre cible est marquée par un
-  // soulignement de TRAIT, jamais par le bleu de l'indice de Gobi (E08, point 4).
-  return <strong data-regle-courte="oui">{debut < 0 ? <TexteColore texte={texte} /> : <>
-    <TexteColore texte={texte.slice(0, debut)} /><span data-grapheme-repere="oui" data-lettre-seule={lettre === undefined ? 'non' : 'oui'}><TexteColore texte={texte.slice(debut, debut + longueur)} /></span><TexteColore texte={texte.slice(debut + longueur)} />
-  </>}</strong>;
+  const cherche = lettre ?? repere?.son;
+  const debut = cherche === undefined ? -1
+    : lettre !== undefined ? texte.length - 1 : texte.indexOf(` son ${cherche} `) + ' son '.length;
+  if (cherche === undefined || debut < 0) return <strong data-regle-courte="oui"><TexteColore texte={texte} /></strong>;
+  // T19 : lue en couleurs comme tout texte de lecture, sans le bleu de l'aide (E08, point 4).
+  return <strong data-regle-courte="oui">
+    <TexteColore texte={texte.slice(0, debut)} />
+    <span data-grapheme-repere="oui" data-lettre-seule="oui"><TexteColore texte={cherche} /></span>
+    <TexteColore texte={texte.slice(debut + cherche.length)} />
+  </strong>;
 }
 
 export interface DiagnosticDerivationChemin {

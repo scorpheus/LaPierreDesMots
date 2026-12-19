@@ -108,8 +108,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   {
     nom: 'son de trou',
     texte: 'Marche sur les mots où tu entends le même son que dans « trou ».',
-    regleCourte: 'Même son que dans « trou »',
-    repere: { mot: 'trou', groupe: 'ou' },
+    regleCourte: 'Cherche le son ou comme dans « trou »',
+    repere: { mot: 'trou', groupe: 'ou', son: 'ou' },
     mots: [
       { id: 'depart', libelle: 'boule', classe: 'depart' },
       { id: 'cible-1', libelle: 'jour', classe: 'cible' },
@@ -121,8 +121,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   {
     nom: 'son de noir',
     texte: 'Marche sur les mots où tu entends le même son que dans « noir ».',
-    regleCourte: 'Même son que dans « noir »',
-    repere: { mot: 'noir', groupe: 'oi' },
+    regleCourte: 'Cherche le son oi comme dans « noir »',
+    repere: { mot: 'noir', groupe: 'oi', son: 'oi' },
     mots: [
       { id: 'depart', libelle: 'roi', classe: 'depart' },
       { id: 'cible-1', libelle: 'soir', classe: 'cible' },
@@ -134,8 +134,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   {
     nom: 'son de main',
     texte: 'Marche sur les mots où tu entends le même son que dans « main ».',
-    regleCourte: 'Même son que dans « main »',
-    repere: { mot: 'main', groupe: 'ain' },
+    regleCourte: 'Cherche le son in comme dans « main »',
+    repere: { mot: 'main', groupe: 'ain', son: 'in' },
     mots: [
       { id: 'depart', libelle: 'lapin', classe: 'depart' },
       { id: 'cible-1', libelle: 'matin', classe: 'cible' },
@@ -147,8 +147,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   {
     nom: 'son de pont',
     texte: 'Marche sur les mots où tu entends le même son que dans « pont ».',
-    regleCourte: 'Même son que dans « pont »',
-    repere: { mot: 'pont', groupe: 'on' },
+    regleCourte: 'Cherche le son on comme dans « pont »',
+    repere: { mot: 'pont', groupe: 'on', son: 'on' },
     mots: [
       { id: 'depart', libelle: 'ballon', classe: 'depart' },
       { id: 'cible-1', libelle: 'citron', classe: 'cible' },
@@ -160,8 +160,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   {
     nom: 'son de fille, avec exception ville',
     texte: 'Marche sur les mots où tu entends le même son que dans « fille ».',
-    regleCourte: 'Même son que dans « fille »',
-    repere: { mot: 'fille', groupe: 'ill' },
+    regleCourte: 'Cherche le son ill comme dans « fille »',
+    repere: { mot: 'fille', groupe: 'ill', son: 'ill' },
     mots: [
       { id: 'depart', libelle: 'fille', classe: 'depart' },
       { id: 'cible-1', libelle: 'bille', classe: 'cible' },
@@ -173,8 +173,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   {
     nom: 'absence du son de fille',
     texte: "Marche sur les mots où tu n'entends pas le même son que dans « fille ».",
-    regleCourte: 'Pas le son de « fille »',
-    repere: { mot: 'fille', groupe: 'ill' },
+    regleCourte: 'Évite le son ill comme dans « fille »',
+    repere: { mot: 'fille', groupe: 'ill', son: 'ill' },
     mots: [
       { id: 'depart', libelle: 'balle', classe: 'depart' },
       { id: 'cible-1', libelle: 'salle', classe: 'cible' },
@@ -186,8 +186,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   {
     nom: 'son de montagne',
     texte: 'Marche sur les mots où tu entends le même son que dans « montagne ».',
-    regleCourte: 'Même son que dans « montagne »',
-    repere: { mot: 'montagne', groupe: 'gn' },
+    regleCourte: 'Cherche le son gn comme dans « montagne »',
+    repere: { mot: 'montagne', groupe: 'gn', son: 'gn' },
     mots: [
       { id: 'depart', libelle: 'montagne', classe: 'depart' },
       { id: 'cible-1', libelle: 'ligne', classe: 'cible' },
@@ -287,7 +287,7 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
     const contenu = contenuDe({
       nom: 'ville sans le son de fille',
       texte: "Marche sur les mots où tu n'entends pas le même son que dans « fille ».",
-      regleCourte: 'Pas le son de « fille »',
+      regleCourte: 'Évite le son ill comme dans « fille »',
       mots: [
         { id: 'depart', libelle: 'balle', classe: 'depart' },
         { id: 'cible-1', libelle: 'salle', classe: 'cible' },

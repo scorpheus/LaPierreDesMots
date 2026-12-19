@@ -689,6 +689,7 @@ export function MoteurAttrape(
               const classes = ['cible', 'attrape-cible'];
               if (cible.id.startsWith('luciole-')) classes.push('cible-luciole');
               if (!animationsDesactivees && refusee) classes.push('oscillation');
+              if (etat.aide?.cible === cible.id) classes.push('aide-cible');
 
               const h = hacher(cible.id);
               const derive: CSSProperties = animationsDesactivees

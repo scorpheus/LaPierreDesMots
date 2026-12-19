@@ -113,3 +113,10 @@
   background-color: var(--reponse-fond);
   color: var(--reponse-encre);
 }
+
+/* T42 (parent, 19 déc. 2026) : l'aide « apporte absolument aucune aide ». Quand l'enfant la DEMANDE,
+   la bonne réponse se montre, du même bleu dans tous les jeux : c'est ce que dit la bulle. */
+.aide-cible {
+  outline: 6px solid var(--lagon);
+  outline-offset: 2px;
+}

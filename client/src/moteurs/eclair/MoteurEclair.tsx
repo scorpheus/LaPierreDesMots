@@ -424,6 +424,7 @@ export function MoteurEclair(
               const refusee = etiquetteRefusee === emplacement.cle;
               const classes = ['cible', 'eclair-option'];
               if (!animationsDesactivees && refusee) classes.push('oscillation');
+              if (etat.aide?.cible === emplacement.cle) classes.push('aide-cible');
               const h = hacher(emplacement.cle);
               const derive: CSSProperties = animationsDesactivees
                 ? {}

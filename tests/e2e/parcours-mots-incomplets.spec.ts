@@ -85,7 +85,7 @@ test('Roc choisi sur la carte accompagne les gestes réels puis la récompense',
   await expect(page.locator('[data-choisir-compagnon="roc"]')).toHaveAttribute('aria-pressed', 'true');
   await toucherPrise(page.locator('[data-confirmer-depart]'));
   await expect(page.locator('[data-ecran="noeud"]')).toBeVisible();
-  await expect(page.locator('[data-action="aide"]')).toContainText('Roc');
+  await expect(page.locator('[data-action="aide"]')).toHaveAttribute('aria-label', /Roc/u);
   await page.evaluate(() => {
     (window as unknown as { __test: { repondre: () => never } }).__test.repondre = () => {
       throw new Error('Seuls les touchers réels sont autorisés dans ce parcours.');

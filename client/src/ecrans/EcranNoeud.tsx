@@ -500,7 +500,7 @@ export function EcranNoeud(): ReactElement {
   // L'aide est résolue ici : la coquille connaît l'étape, mais ne détourne plus son clip de
   // consigne. Voir `composants/aide-de-gobi.ts` : une stratégie visible sans clip vaut mieux
   // qu'une phrase affichée différente de celle qui serait entendue.
-  const aideDeGobi = resoudreAideDeGobi(aide, etapeCourante, paquet.exercice.id);
+  const aideDeGobi = resoudreAideDeGobi(aide, etapeCourante, paquet.exercice.id, paquet.exercice.jeu.moteur);
 
   // La jauge du palier intermédiaire — « trois étoiles sur cinq » (D25, point 3). C'est celle
   // qui a du sens PENDANT une partie : elle dit ce que ce nœud-ci rapproche.

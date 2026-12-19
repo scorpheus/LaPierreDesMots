@@ -15,14 +15,14 @@ export interface PlateauCheminPrepare {
   readonly regleCourte: string;
   readonly critereReconnu: boolean;
   /** Mot de comparaison et graphème sonore à souligner dans l'interface. */
-  readonly repere?: { readonly mot: string; readonly groupe: string };
+  readonly repere?: { readonly mot: string; readonly groupe: string; readonly son: string };
 }
 
 type VerdictCritere = boolean | null;
 
 interface CriterePlateau {
   readonly regleCourte: string;
-  readonly repere?: { readonly mot: string; readonly groupe: string };
+  readonly repere?: { readonly mot: string; readonly groupe: string; readonly son: string };
   classer(libelle: string): VerdictCritere;
 }
 
@@ -46,7 +46,7 @@ function critereLettre(lettre: string, inverse: boolean, regleCourte: string): C
  */
 function critereSon(
   regleCourte: string,
-  repere: { readonly mot: string; readonly groupe: string },
+  repere: { readonly mot: string; readonly groupe: string; readonly son: string },
   conformes: readonly string[],
   contraires: readonly string[],
 ): CriterePlateau {
@@ -87,33 +87,33 @@ const CRITERES_PAR_TEXTE: ReadonlyMap<string, CriterePlateau> = new Map([
   ['Marche sur les derniers mots où tu lis un d.', critereLettre('d', false, 'Avec la lettre d')],
   [
     'Marche sur les mots où tu entends le même son que dans « trou ».',
-    critereSon('Même son que dans « trou »', { mot: 'trou', groupe: 'ou' }, MARAIS_OU, MARAIS_OI),
+    critereSon('Cherche le son ou comme dans « trou »', { mot: 'trou', groupe: 'ou', son: 'ou' }, MARAIS_OU, MARAIS_OI),
   ],
   [
     'Marche sur les autres mots où tu entends le même son que dans « trou ».',
-    critereSon('Même son que dans « trou »', { mot: 'trou', groupe: 'ou' }, MARAIS_OU, MARAIS_OI),
+    critereSon('Cherche le son ou comme dans « trou »', { mot: 'trou', groupe: 'ou', son: 'ou' }, MARAIS_OU, MARAIS_OI),
   ],
   [
     'Marche sur les mots où tu entends le même son que dans « noir ».',
-    critereSon('Même son que dans « noir »', { mot: 'noir', groupe: 'oi' }, MARAIS_OI, MARAIS_OU),
+    critereSon('Cherche le son oi comme dans « noir »', { mot: 'noir', groupe: 'oi', son: 'oi' }, MARAIS_OI, MARAIS_OU),
   ],
   [
     'Marche sur les mots où tu entends le même son que dans « main ».',
-    critereSon('Même son que dans « main »', { mot: 'main', groupe: 'ain' }, MARAIS_IN, MARAIS_ON),
+    critereSon('Cherche le son in comme dans « main »', { mot: 'main', groupe: 'ain', son: 'in' }, MARAIS_IN, MARAIS_ON),
   ],
   [
     'Marche sur les autres mots où tu entends le même son que dans « main ».',
-    critereSon('Même son que dans « main »', { mot: 'main', groupe: 'ain' }, MARAIS_IN, MARAIS_ON),
+    critereSon('Cherche le son in comme dans « main »', { mot: 'main', groupe: 'ain', son: 'in' }, MARAIS_IN, MARAIS_ON),
   ],
   [
     'Marche sur les mots où tu entends le même son que dans « pont ».',
-    critereSon('Même son que dans « pont »', { mot: 'pont', groupe: 'on' }, MARAIS_ON, MARAIS_IN),
+    critereSon('Cherche le son on comme dans « pont »', { mot: 'pont', groupe: 'on', son: 'on' }, MARAIS_ON, MARAIS_IN),
   ],
   [
     'Marche sur les mots où tu entends le même son que dans « fille ».',
     critereSon(
-      'Même son que dans « fille »',
-      { mot: 'fille', groupe: 'ill' },
+      'Cherche le son ill comme dans « fille »',
+      { mot: 'fille', groupe: 'ill', son: 'ill' },
       VOLCAN_ILL,
       [...VOLCAN_SANS_ILL, 'ville'],
     ),
@@ -121,8 +121,8 @@ const CRITERES_PAR_TEXTE: ReadonlyMap<string, CriterePlateau> = new Map([
   [
     "Marche sur les mots où tu n'entends pas le même son que dans « fille ».",
     critereSon(
-      'Pas le son de « fille »',
-      { mot: 'fille', groupe: 'ill' },
+      'Évite le son ill comme dans « fille »',
+      { mot: 'fille', groupe: 'ill', son: 'ill' },
       [...VOLCAN_SANS_ILL, 'ville'],
       VOLCAN_ILL,
     ),
@@ -130,8 +130,8 @@ const CRITERES_PAR_TEXTE: ReadonlyMap<string, CriterePlateau> = new Map([
   [
     'Marche sur les mots où tu entends le même son que dans « montagne ».',
     critereSon(
-      'Même son que dans « montagne »',
-      { mot: 'montagne', groupe: 'gn' },
+      'Cherche le son gn comme dans « montagne »',
+      { mot: 'montagne', groupe: 'gn', son: 'gn' },
       VOLCAN_GN,
       [...VOLCAN_ILL, ...VOLCAN_L, 'ville'],
     ),

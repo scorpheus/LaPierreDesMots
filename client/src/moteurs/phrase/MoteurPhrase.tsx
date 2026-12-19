@@ -775,6 +775,7 @@ export function MoteurPhrase(
                     // pour rejoindre la phrase ; il reste dans le DOM, `hidden` : le réducteur
                     // seul décide qu'un second appui ne coûte rien (`etiquette-deja-placee`).
                     const classes = ['cible'];
+                    if (cibleDeLAide === emplacement.cle) classes.push('aide-cible');
                     if (!animationsDesactivees && cibleDeLAide === emplacement.cle) {
                       classes.push('halo-demonstration');
                     }

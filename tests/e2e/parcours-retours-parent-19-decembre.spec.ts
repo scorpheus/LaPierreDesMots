@@ -152,3 +152,36 @@ for (const [largeur, hauteur] of FORMATS) {
     expect(m.horsEcran).toBe(0);
   });
 }
+
+/** T42 — l'aide demandée montre la bonne réponse, et la bulle nomme ce repère. */
+const JEUX_AIDES = [
+  ['clairiere-06', 'attrape'], ['galeries-03', 'eclair'], ['galeries-05', 'grave'], ['galeries-10', 'histoire'],
+  ['galeries-11', 'paires'], ['clairiere-12', 'tri'], ['clairiere-07', 'assemble'], ['galeries-09', 'chrono'],
+  ['clairiere-05', 'phrase'], ['marais-jumeau-04', 'chemin'],
+] as const;
+
+for (const [noeud, moteur] of JEUX_AIDES) {
+  test(`T42 — ${moteur} : « Aide-moi ! » entoure la bonne réponse`, async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 1100 });
+    await appliquerReglagesLectureReels(page, 'Aide');
+    await entrerDansLeNoeud(page, noeud, 'Aide');
+    await expect(page.locator(`[data-moteur="${moteur}"]`).first()).toBeVisible();
+    const repere = page.locator('.aide-cible, [data-aide-cible="oui"]');
+    await expect(repere, 'rien n’est montré avant la demande').toHaveCount(0);
+    await expect(page.locator('[data-action="aide"]')).toHaveText('Aide-moi !');
+    await page.locator('[data-action="aide"]').click();
+    await expect(repere).toHaveCount(moteur === 'paires' || moteur === 'tri' ? 2 : 1);
+    for (const r of await repere.all()) await expect(r).toBeInViewport({ ratio: 0.9 });
+    await expect(page.locator('[data-gobi-dit="aide"]')).toContainText(/bleu/u);
+  });
+}
+
+test('T41 — chemin des sons : le son cherché est dans sa vignette', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 1100 });
+  await appliquerReglagesLectureReels(page, 'Son');
+  await entrerDansLeNoeud(page, 'marais-jumeau-04', 'Son');
+  await expect(page.locator('[data-regle-courte]')).toHaveText(/Cherche le son ou comme dans «\s*trou\s*»/u);
+  const vignette = page.locator('[data-grapheme-repere]');
+  await expect(vignette).toHaveText('ou');
+  await expect(vignette).toHaveCSS('border-top-width', '3px');
+});

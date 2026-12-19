@@ -9,7 +9,8 @@
     "fiche": 10
   },
   "competences": [
-    "comp.chronologie"
+    "comp.chronologie",
+    "comp.image"
   ],
   "difficulte": 3,
   "jeu": {

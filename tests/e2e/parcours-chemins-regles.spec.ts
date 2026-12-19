@@ -45,7 +45,7 @@ for (const format of [{ width: 720, height: 1017 }, { width: 1080, height: 670 }
           for (const mot of ['montagne', 'ligne', 'signe', 'agneau']) {
             await expect(moteur.locator(`[data-case="case-${mot}"]`)).toHaveCount(0);
           }
-          await expect(moteur.locator('[data-regle-courte]')).toHaveText('Pas le son de « fille »');
+          await expect(moteur.locator('[data-regle-courte]')).toHaveText('Évite le son ill comme dans « fille »');
           await expect(moteur.locator('[data-grapheme-repere]')).toHaveText('ill');
         }
         await deuxImages(page);

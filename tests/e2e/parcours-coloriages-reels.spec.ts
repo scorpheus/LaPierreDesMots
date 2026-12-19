@@ -81,7 +81,7 @@ test('les six coloriages montrent leur prise et appliquent la couleur par un vra
     await expect(
       regionVisible,
     ).toHaveAttribute('data-couleur', cible!.couleur);
-    await expect(regionVisible).toHaveCSS('opacity', '0.92');
+    await expect(regionVisible).toHaveCSS('opacity', cible!.couleur === 'noir' ? '0.72' : '0.92');
     if (noeud === 'marais-jumeau-08' && process.env['PIERRE_CAPTURE_COLORIAGES'] === '1') {
       await page.screenshot({
         path: resolve(process.cwd(), 'bac-a-sable', 'coloriage-marais-jumeau-08-colore.png'),

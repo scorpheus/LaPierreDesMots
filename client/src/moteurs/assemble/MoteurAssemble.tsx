@@ -704,6 +704,7 @@ export function MoteurAssemble(
               const placee = etat.acquis[emplacement.cle] !== undefined;
 
               const classes = ['cible'];
+              if (cibleDeLAide === emplacement.cle) classes.push('aide-cible');
               if (!animationsDesactivees && cibleDeLAide === emplacement.cle) {
                 classes.push('halo-demonstration');
               }

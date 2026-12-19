@@ -286,6 +286,7 @@ export function MoteurGrave(
         const refusee = lettreRefusee === cle;
         const classes = ['cible', 'grave-touche'];
         if (!animationsDesactivees && refusee) classes.push('oscillation');
+        if (etat.aide !== null && trouCourant?.attendu === cle) classes.push('aide-cible');
         return (
           <ToucheSaisissable
             key={refusee ? `${cle}-${String(marqueRefusCourante)}` : cle}
