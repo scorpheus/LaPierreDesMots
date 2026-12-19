@@ -63,7 +63,7 @@
     "clesACouvrir": 368,
     "clipsRendus": 25,
     "clipsReutilises": 640,
-    "clipsAuManifeste": 665,
+    "clipsAuManifeste": 657,
     "clipsRefuses": 0,
     "clipsQcMemorises": 349,
     "clipsRepris": 0,
@@ -337,17 +337,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-bibliotheque-histoire-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c1.normal.b7d81104.opus",
-      "empreinteTexte": "b7d8110429a776502bf470b0254862047ef0f5b7ac07161a18d55a392f627b1f",
-      "dureeMs": 2250,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/farine",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -392,17 +381,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-bibliotheque-histoire-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c2.normal.fd37072b.opus",
-      "empreinteTexte": "fd37072b1f8684e0e489c8efbb2b96bf28853a97728c2274a4abd015753526be",
-      "dureeMs": 1298,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/où",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -444,17 +422,6 @@
       "dureeMs": 392,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c3.normal.d8c202b6.opus",
-      "empreinteTexte": "d8c202b66c071417ab8c8fef6a39c887d4907514aa8d5d508c59555f188c0acd",
-      "dureeMs": 1368,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -513,17 +480,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-bibliotheque-histoire-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c5.normal.049f8e23.opus",
-      "empreinteTexte": "049f8e23b293a319f30e61da3fd3a05877f843db768359bd70e755299e0c1cbe",
-      "dureeMs": 2587,
-      "qcScore": 0.963,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/sel",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -546,17 +502,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-bibliotheque-histoire-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c6.normal.ea0ab7af.opus",
-      "empreinteTexte": "ea0ab7af4efe40ca52ebd0483ff703af2d5e499cc6953ec7664808fedb1d2d0e",
-      "dureeMs": 1286,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/bon",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -576,17 +521,6 @@
       "dureeMs": 578,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-01/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-recit.normal.18748914.opus",
-      "empreinteTexte": "187489144d109c52274c39de0c107aa7a5d220855a20ed6356a07a98f5772ff2",
-      "dureeMs": 11507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -1789,17 +1723,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-theatre-ombres-histoire-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c3.normal.c0b2c5ff.opus",
-      "empreinteTexte": "c0b2c5ff7a5510f84644c7deeedd4257e2803b89576f23b8ce224e9f467b6980",
-      "dureeMs": 1960,
-      "qcScore": 0.9355,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/ombre",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -1839,17 +1762,6 @@
       "fichier": "audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c5.normal.c0696cc7.opus",
       "empreinteTexte": "c0696cc705baf6368682fbf8afdb1af355770dc5463bae81d5dea9c0cb16d9e1",
       "dureeMs": 1971,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-theatre-ombres-histoire-01/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-recit.normal.473b5cab.opus",
-      "empreinteTexte": "473b5cab0425e0ad5c0539f650f89de79f5fbd612e88ce2324fcd33aa099de3f",
-      "dureeMs": 14207,
       "qcScore": 1,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
