@@ -2824,7 +2824,7 @@
     "src": "../contenu/monde/gobi-stades.json"
   },
   "../contenu/monde/regions.json": {
-    "file": "assets/regions-CoXZD1_Q.json",
+    "file": "assets/regions-BAWlbzVh.json",
     "src": "../contenu/monde/regions.json"
   },
   "../contenu/referentiel/competences.json": {
@@ -2835,32 +2835,32 @@
     "file": "assets/ductus-minuscules-B8XBqC8V.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_CadreSceneActivite-IQRpm8Ez.js": {
-    "file": "assets/CadreSceneActivite-IQRpm8Ez.js",
+  "_CadreSceneActivite-DdPpHDAH.js": {
+    "file": "assets/CadreSceneActivite-DdPpHDAH.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html"
     ]
   },
-  "_EnteteActivite-DA0FfUca.js": {
-    "file": "assets/EnteteActivite-DA0FfUca.js",
+  "_EnteteActivite-CSaxYGlX.js": {
+    "file": "assets/EnteteActivite-CSaxYGlX.js",
     "name": "EnteteActivite",
     "imports": [
       "index.html",
-      "_partage-CGXBaFRW.js",
-      "_activites-Dk9wxxs2.js"
+      "_partage-CS8IpUhl.js",
+      "_activites-BuGlrGrJ.js"
     ]
   },
-  "_GalerieExercices-C11sERXN.js": {
-    "file": "assets/GalerieExercices-C11sERXN.js",
+  "_GalerieExercices-DZsbbk3n.js": {
+    "file": "assets/GalerieExercices-DZsbbk3n.js",
     "name": "GalerieExercices",
     "imports": [
       "index.html",
-      "_partage-CGXBaFRW.js"
+      "_partage-CS8IpUhl.js"
     ]
   },
-  "_activites-Dk9wxxs2.js": {
-    "file": "assets/activites-Dk9wxxs2.js",
+  "_activites-BuGlrGrJ.js": {
+    "file": "assets/activites-BuGlrGrJ.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -2870,37 +2870,37 @@
     "file": "assets/commun-BGaluCk_.js",
     "name": "commun"
   },
-  "_conseil-parent-f7ooTY64.js": {
-    "file": "assets/conseil-parent-f7ooTY64.js",
+  "_conseil-parent-CB3EKIbm.js": {
+    "file": "assets/conseil-parent-CB3EKIbm.js",
     "name": "conseil-parent",
     "imports": [
-      "_partage-CGXBaFRW.js"
+      "_partage-CS8IpUhl.js"
     ]
   },
-  "_partage-CGXBaFRW.js": {
-    "file": "assets/partage-CGXBaFRW.js",
+  "_partage-CS8IpUhl.js": {
+    "file": "assets/partage-CS8IpUhl.js",
     "name": "partage"
   },
-  "_referentiels-CaKrWQ6t.js": {
-    "file": "assets/referentiels-CaKrWQ6t.js",
+  "_referentiels-CwhGLmwf.js": {
+    "file": "assets/referentiels-CwhGLmwf.js",
     "name": "referentiels",
     "assets": [
       "assets/campement-DXQia1bV.json",
       "assets/gobi-stades-Bocc4r_k.json",
-      "assets/regions-CoXZD1_Q.json",
+      "assets/regions-BAWlbzVh.json",
       "assets/competences-OMAh9bxl.json",
       "assets/ductus-minuscules-B8XBqC8V.json"
     ]
   },
   "index.html": {
-    "file": "assets/index-D95YguMU.js",
+    "file": "assets/index-C8i56Usk.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-CGXBaFRW.js",
-      "_referentiels-CaKrWQ6t.js"
+      "_partage-CS8IpUhl.js",
+      "_referentiels-CwhGLmwf.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts",
@@ -2915,14 +2915,14 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-DnGdHTim.js",
+    "file": "assets/port-local-BqH63qUC.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-CGXBaFRW.js",
-      "_referentiels-CaKrWQ6t.js"
+      "_partage-CS8IpUhl.js",
+      "_referentiels-CwhGLmwf.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
@@ -3641,101 +3641,101 @@
     "isDynamicEntry": true
   },
   "src/ecrans/EcranChaudron.tsx": {
-    "file": "assets/EcranChaudron-BU6YnJx0.js",
+    "file": "assets/EcranChaudron-CTdIKcb3.js",
     "name": "EcranChaudron",
     "src": "src/ecrans/EcranChaudron.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CGXBaFRW.js",
-      "_EnteteActivite-DA0FfUca.js",
-      "_activites-Dk9wxxs2.js",
+      "_partage-CS8IpUhl.js",
+      "_EnteteActivite-CSaxYGlX.js",
+      "_activites-BuGlrGrJ.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-CaKrWQ6t.js"
+      "_referentiels-CwhGLmwf.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard-c9Q3EOXk.js",
+    "file": "assets/EcranDashboard-DZcv-Bix.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-C11sERXN.js",
-      "_partage-CGXBaFRW.js",
-      "_conseil-parent-f7ooTY64.js",
+      "_GalerieExercices-DZsbbk3n.js",
+      "_partage-CS8IpUhl.js",
+      "_conseil-parent-CB3EKIbm.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-CaKrWQ6t.js"
+      "_referentiels-CwhGLmwf.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-DWSNLTNU.js",
+    "file": "assets/EcranDebugRecompenses-BkSPkMtW.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CGXBaFRW.js",
-      "_referentiels-CaKrWQ6t.js",
+      "_partage-CS8IpUhl.js",
+      "_referentiels-CwhGLmwf.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-DHAEZsQt.js",
+    "file": "assets/EcranGalerieParent-BgTRcNW4.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-C11sERXN.js",
+      "_GalerieExercices-DZsbbk3n.js",
       "_commun-BGaluCk_.js",
-      "_partage-CGXBaFRW.js",
-      "_referentiels-CaKrWQ6t.js"
+      "_partage-CS8IpUhl.js",
+      "_referentiels-CwhGLmwf.js"
     ]
   },
   "src/ecrans/EcranNoeud.tsx": {
-    "file": "assets/EcranNoeud-4_EnQ9r_.js",
+    "file": "assets/EcranNoeud-DX8_TbSY.js",
     "name": "EcranNoeud",
     "src": "src/ecrans/EcranNoeud.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CGXBaFRW.js",
-      "_referentiels-CaKrWQ6t.js",
-      "_EnteteActivite-DA0FfUca.js",
-      "_activites-Dk9wxxs2.js",
-      "_CadreSceneActivite-IQRpm8Ez.js",
+      "_partage-CS8IpUhl.js",
+      "_referentiels-CwhGLmwf.js",
+      "_EnteteActivite-CSaxYGlX.js",
+      "_activites-BuGlrGrJ.js",
+      "_CadreSceneActivite-DdPpHDAH.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/mathematiques/EcranMathematiques.tsx": {
-    "file": "assets/EcranMathematiques-C6qi2bd7.js",
+    "file": "assets/EcranMathematiques-B032RV_I.js",
     "name": "EcranMathematiques",
     "src": "src/mathematiques/EcranMathematiques.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CGXBaFRW.js",
-      "_conseil-parent-f7ooTY64.js",
-      "_activites-Dk9wxxs2.js",
-      "_CadreSceneActivite-IQRpm8Ez.js",
+      "_partage-CS8IpUhl.js",
+      "_conseil-parent-CB3EKIbm.js",
+      "_activites-BuGlrGrJ.js",
+      "_CadreSceneActivite-DdPpHDAH.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-CaKrWQ6t.js"
+      "_referentiels-CwhGLmwf.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-x2y42Eht.js",
+    "file": "assets/VisiteDesEcrans-BjCbHjBD.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CGXBaFRW.js",
+      "_partage-CS8IpUhl.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-CaKrWQ6t.js"
+      "_referentiels-CwhGLmwf.js"
     ]
   },
   "style.css": {

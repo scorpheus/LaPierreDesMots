@@ -15,6 +15,7 @@
       "competences": [
         "comp.consigne.multiple",
         "comp.consigne.simple",
+        "comp.phrase.completee",
         "flu.mot.court",
         "gph.voyelle.orale",
         "lex.couleur",
@@ -36,7 +37,12 @@
         "clairiere-12",
         "clairiere-21",
         "clairiere-30",
-        "clairiere-31"
+        "clairiere-31",
+        "clairiere-40",
+        "clairiere-41",
+        "clairiere-42",
+        "clairiere-43",
+        "clairiere-44"
       ]
     },
     {
@@ -67,7 +73,13 @@
         "galeries-11",
         "galeries-13",
         "galeries-14",
-        "galeries-30"
+        "galeries-30",
+        "galeries-40",
+        "galeries-41",
+        "galeries-42",
+        "galeries-43",
+        "galeries-44",
+        "galeries-45"
       ]
     },
     {
@@ -79,6 +91,7 @@
       "competences": [
         "comp.consigne.multiple",
         "comp.consigne.simple",
+        "comp.phrase.completee",
         "gph.digramme.oi",
         "gph.digramme.ou",
         "gph.nasale.an",
@@ -102,7 +115,11 @@
         "marais-jumeau-20",
         "marais-jumeau-21",
         "marais-jumeau-30",
-        "marais-jumeau-31"
+        "marais-jumeau-31",
+        "marais-jumeau-40",
+        "marais-jumeau-41",
+        "marais-jumeau-42",
+        "marais-jumeau-43"
       ]
     },
     {
@@ -114,6 +131,9 @@
       "competences": [
         "comp.consigne.multiple",
         "comp.consigne.simple",
+        "comp.inference",
+        "comp.litteral",
+        "comp.phrase.completee",
         "enc.pluriel.s",
         "flu.liaison",
         "gph.finale.muette",
@@ -135,7 +155,11 @@
         "foret-muette-20",
         "foret-muette-21",
         "foret-muette-30",
-        "foret-muette-31"
+        "foret-muette-31",
+        "foret-muette-40",
+        "foret-muette-41",
+        "foret-muette-42",
+        "foret-muette-43"
       ]
     },
     {
@@ -145,8 +169,10 @@
       "domaine": "Graphèmes rares : eau, ill, gn, ph, ch/qu",
       "ambiance": "Des forges de lave où l’on reforge les graphèmes les plus rares, un par un",
       "competences": [
+        "comp.chronologie",
         "comp.consigne.multiple",
         "comp.consigne.simple",
+        "comp.inference",
         "gph.rare.ch-qu",
         "gph.rare.eau",
         "gph.rare.gn",
@@ -170,7 +196,11 @@
         "volcan-20",
         "volcan-21",
         "volcan-30",
-        "volcan-31"
+        "volcan-31",
+        "volcan-40",
+        "volcan-41",
+        "volcan-42",
+        "volcan-43"
       ]
     },
     {
@@ -211,7 +241,10 @@
         "cite-des-histoires-22",
         "cite-des-histoires-23",
         "cite-des-histoires-24",
-        "cite-des-histoires-25"
+        "cite-des-histoires-25",
+        "cite-des-histoires-40",
+        "cite-des-histoires-41",
+        "cite-des-histoires-42"
       ]
     }
   ]
