@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-41",
+  "region": "cite-des-histoires",
+  "ordre": 24,
+  "exercice": "cite-des-histoires-banniere-ville-phrase-01",
+  "prerequis": [
+    "cite-des-histoires-40"
+  ],
+  "temps": "maitrise"
+}

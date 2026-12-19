@@ -1,0 +1,10 @@
+{
+  "id": "foret-muette-41",
+  "region": "foret-muette",
+  "ordre": 18,
+  "exercice": "foret-muette-message-nuit-phrase-01",
+  "prerequis": [
+    "foret-muette-40"
+  ],
+  "temps": "maitrise"
+}

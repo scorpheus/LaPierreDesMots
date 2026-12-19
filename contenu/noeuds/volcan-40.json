@@ -1,0 +1,10 @@
+{
+  "id": "volcan-40",
+  "region": "volcan",
+  "ordre": 17,
+  "exercice": "volcan-fresque-velo-chrono-lecture-01",
+  "prerequis": [
+    "volcan-31"
+  ],
+  "temps": "maitrise"
+}

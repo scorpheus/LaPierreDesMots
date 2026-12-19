@@ -1,0 +1,10 @@
+{
+  "id": "galeries-43",
+  "region": "galeries",
+  "ordre": 19,
+  "exercice": "galeries-cristal-bp-eclair-01",
+  "prerequis": [
+    "galeries-42"
+  ],
+  "temps": "maitrise"
+}

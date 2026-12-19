@@ -1,0 +1,10 @@
+{
+  "id": "foret-muette-43",
+  "region": "foret-muette",
+  "ordre": 20,
+  "exercice": "foret-muette-souche-td-tri-01",
+  "prerequis": [
+    "foret-muette-42"
+  ],
+  "temps": "maitrise"
+}

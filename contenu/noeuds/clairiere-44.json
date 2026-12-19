@@ -1,0 +1,10 @@
+{
+  "id": "clairiere-44",
+  "region": "clairiere",
+  "ordre": 20,
+  "exercice": "clairiere-collier-longs-mots-01",
+  "prerequis": [
+    "clairiere-43"
+  ],
+  "temps": "maitrise"
+}

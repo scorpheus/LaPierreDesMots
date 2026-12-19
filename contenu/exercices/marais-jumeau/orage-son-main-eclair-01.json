@@ -1,0 +1,181 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Le mot et son voisin se ressemblent, seul le son de « main » les sépare.",
+  "id": "marais-jumeau-orage-son-main-eclair-01",
+  "version": 1,
+  "titre": "Les mots qui font le son de main",
+  "competences": [
+    "gph.nasale.in"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "eclair",
+    "habillage": "marais.orage",
+    "noeud": "marais-jumeau-42",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "surligne-graphene"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "main",
+          "expositionMs": 1800,
+          "options": [
+            "mot-main",
+            "mot-mon"
+          ],
+          "reponse": "mot-main",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "pain",
+          "expositionMs": 1800,
+          "options": [
+            "mot-pont",
+            "mot-pain"
+          ],
+          "reponse": "mot-pain",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "lapin",
+          "expositionMs": 1800,
+          "options": [
+            "mot-lapin",
+            "mot-lampe"
+          ],
+          "reponse": "mot-lapin",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "raisin",
+          "expositionMs": 1800,
+          "options": [
+            "mot-maison",
+            "mot-raisin"
+          ],
+          "reponse": "mot-raisin",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "sapin",
+          "expositionMs": 1800,
+          "options": [
+            "mot-sapin",
+            "mot-savon"
+          ],
+          "reponse": "mot-sapin",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "mot-main",
+          "libelle": "main",
+          "bonne": true,
+          "confusionAvec": "mon"
+        },
+        {
+          "id": "mot-mon",
+          "libelle": "mon",
+          "bonne": false,
+          "confusionAvec": "main"
+        },
+        {
+          "id": "mot-pain",
+          "libelle": "pain",
+          "bonne": true,
+          "confusionAvec": "pont"
+        },
+        {
+          "id": "mot-pont",
+          "libelle": "pont",
+          "bonne": false,
+          "confusionAvec": "pain"
+        },
+        {
+          "id": "mot-lapin",
+          "libelle": "lapin",
+          "bonne": true,
+          "confusionAvec": "lampe"
+        },
+        {
+          "id": "mot-lampe",
+          "libelle": "lampe",
+          "bonne": false,
+          "confusionAvec": "lapin"
+        },
+        {
+          "id": "mot-raisin",
+          "libelle": "raisin",
+          "bonne": true,
+          "confusionAvec": "maison"
+        },
+        {
+          "id": "mot-maison",
+          "libelle": "maison",
+          "bonne": false,
+          "confusionAvec": "raisin"
+        },
+        {
+          "id": "mot-sapin",
+          "libelle": "sapin",
+          "bonne": true,
+          "confusionAvec": "savon"
+        },
+        {
+          "id": "mot-savon",
+          "libelle": "savon",
+          "bonne": false,
+          "confusionAvec": "sapin"
+        }
+      ],
+      "competence": "gph.nasale.in"
+    }
+  }
+}

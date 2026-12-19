@@ -20,7 +20,7 @@ const RACINE = process.cwd();
 const REGIONS = ['marais-jumeau', 'volcan', 'cite-des-histoires'] as const;
 // Chaque région reçoit 4 exercices CE1-CE2 le 18 déc. 2026 (« Ajouter, garder »).
 // La Cité reçoit en plus les 4 nœuds de compréhension déplacés (« met les dans la cité »).
-const NOMBRE_ATTENDU = { 'marais-jumeau': 16, volcan: 16, 'cite-des-histoires': 22 } as const;
+const NOMBRE_ATTENDU = { 'marais-jumeau': 20, volcan: 20, 'cite-des-histoires': 25 } as const;
 
 function lire<T>(chemin: string): T {
   return JSON.parse(readFileSync(join(RACINE, chemin), 'utf8')) as T;
@@ -34,9 +34,9 @@ function contenuDe(region: string): Array<{ chemin: string; exercice: ExerciceRe
 }
 
 describe('recette ciblée Marais / Volcan / Cité', () => {
-  it('sert exactement les 54 exercices des trois régions', () => {
+  it('sert exactement les 65 exercices des trois régions', () => {
     const exercices = REGIONS.flatMap((region) => contenuDe(region));
-    expect(exercices).toHaveLength(54);
+    expect(exercices).toHaveLength(65);
     for (const region of REGIONS) expect(contenuDe(region)).toHaveLength(NOMBRE_ATTENDU[region]);
   });
 

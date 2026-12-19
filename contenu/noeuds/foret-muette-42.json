@@ -1,0 +1,10 @@
+{
+  "id": "foret-muette-42",
+  "region": "foret-muette",
+  "ordre": 19,
+  "exercice": "foret-muette-bestiaire-petit-mot-paires-01",
+  "prerequis": [
+    "foret-muette-41"
+  ],
+  "temps": "maitrise"
+}

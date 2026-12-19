@@ -1,0 +1,164 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Deux récits de cinq phrases, sans image.",
+  "id": "galeries-frise-soupe-chrono-lecture-01",
+  "version": 1,
+  "titre": "La soupe et la boîte",
+  "competences": [
+    "gph.confusion.sourde-sonore",
+    "comp.consigne.simple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "chrono",
+    "habillage": "galeries.frise",
+    "noeud": "galeries-41",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les phrases dans l’ordre de l’histoire.",
+          "forme": "imperative",
+          "audio": null,
+          "recit": "Le matin, Roc coupe des carottes. Puis il place les carottes dans un pot. Il porte le pot sur le feu. Alors la soupe est très chaude. Le soir, Roc a un bol de soupe pour Gobi.",
+          "ordre": [
+            "soupe-1",
+            "soupe-2",
+            "soupe-3",
+            "soupe-4",
+            "soupe-5"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "phrases",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range aussi ces phrases dans l’ordre.",
+          "forme": "imperative",
+          "audio": null,
+          "recit": "Le matin, Filou trouve un dessin de la grotte. Puis il entre dans la grotte avec le dessin. Dans la grotte, il trouve une boîte sous le sable. Dans la boîte, il y a un cristal bleu. Le soir, le cristal est sur la table de Filou.",
+          "ordre": [
+            "carte-1",
+            "carte-2",
+            "carte-3",
+            "carte-4",
+            "carte-5"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "ces",
+            "phrases",
+            "dans"
+          ]
+        }
+      ],
+      "vignettes": [
+        {
+          "id": "soupe-1",
+          "libelle": "Le matin, Roc coupe des carottes.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "soupe-2",
+          "libelle": "Puis il place les carottes dans un pot.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "soupe-3",
+          "libelle": "Il porte le pot sur le feu.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "soupe-4",
+          "libelle": "Alors la soupe est très chaude.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "soupe-5",
+          "libelle": "Le soir, Roc a un bol de soupe pour Gobi.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "carte-1",
+          "libelle": "Le matin, Filou trouve un dessin de la grotte.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "carte-2",
+          "libelle": "Puis il entre dans la grotte avec le dessin.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "carte-3",
+          "libelle": "Dans la grotte, il trouve une boîte sous le sable.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "carte-4",
+          "libelle": "Dans la boîte, il y a un cristal bleu.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "carte-5",
+          "libelle": "Le soir, le cristal est sur la table de Filou.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        }
+      ],
+      "competence": "gph.confusion.sourde-sonore"
+    }
+  }
+}

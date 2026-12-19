@@ -1,0 +1,232 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Aucun mot qui existe avec « le » ET « la » (livre, tour, page).",
+  "id": "clairiere-paniers-le-la-tri-01",
+  "version": 1,
+  "titre": "Le ou la dans les paniers",
+  "competences": [
+    "mot.outil.frequent",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "clairiere.paniers",
+    "noeud": "clairiere-40",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche les mots avec « le » devant.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-sapin",
+            "mot-sac"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "les",
+            "mots",
+            "avec"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite les mots avec « la » devant.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-lune",
+            "mot-robe"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "les",
+            "mots",
+            "avec"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range aussi à gauche les mots avec « le » devant.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-lit",
+            "mot-velo"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "gauche",
+            "les",
+            "mots"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range aussi à droite les mots avec « la » devant.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-fleur",
+            "mot-table"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "droite",
+            "les",
+            "mots"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Le ou la devant le mot ? Range.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-jardin",
+            "mot-chaise"
+          ],
+          "motsCles": [
+            "devant",
+            "mot",
+            "range"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "panier-gauche",
+          "libelle": "le panier de gauche",
+          "critere": "le",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "panier-droite",
+          "libelle": "le panier de droite",
+          "critere": "la",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-sapin",
+          "libelle": "sapin",
+          "asset": null,
+          "receptacleAttendu": "panier-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-sac",
+          "libelle": "sac",
+          "asset": null,
+          "receptacleAttendu": "panier-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-lit",
+          "libelle": "lit",
+          "asset": null,
+          "receptacleAttendu": "panier-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-velo",
+          "libelle": "vélo",
+          "asset": null,
+          "receptacleAttendu": "panier-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-jardin",
+          "libelle": "jardin",
+          "asset": null,
+          "receptacleAttendu": "panier-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-lune",
+          "libelle": "lune",
+          "asset": null,
+          "receptacleAttendu": "panier-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-robe",
+          "libelle": "robe",
+          "asset": null,
+          "receptacleAttendu": "panier-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-fleur",
+          "libelle": "fleur",
+          "asset": null,
+          "receptacleAttendu": "panier-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-table",
+          "libelle": "table",
+          "asset": null,
+          "receptacleAttendu": "panier-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-chaise",
+          "libelle": "chaise",
+          "asset": null,
+          "receptacleAttendu": "panier-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "mot.outil.frequent"
+    }
+  }
+}

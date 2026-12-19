@@ -1,0 +1,233 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. La lettre finale ne s'entend pas : il faut la voir.",
+  "id": "foret-muette-souche-td-tri-01",
+  "version": 1,
+  "titre": "La dernière lettre : t ou d",
+  "competences": [
+    "gph.finale.muette",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "foret.souche",
+    "noeud": "foret-muette-43",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche quand la dernière lettre est un t.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-chat",
+            "mot-petit"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "quand",
+            "dernière",
+            "lettre"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite quand la dernière lettre est un d.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-grand",
+            "mot-froid"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "quand",
+            "dernière",
+            "lettre"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range aussi à gauche quand la dernière lettre est un t.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-lit",
+            "mot-rat"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "gauche",
+            "quand",
+            "dernière"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range aussi à droite quand la dernière lettre est un d.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-rond",
+            "mot-renard"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "droite",
+            "quand",
+            "dernière"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "La dernière lettre est un t ou un d ? Range.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-toit",
+            "mot-nid"
+          ],
+          "motsCles": [
+            "dernière",
+            "lettre",
+            "est",
+            "range"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "souche-gauche",
+          "libelle": "le trou de gauche",
+          "critere": "la dernière lettre est un t",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "souche-droite",
+          "libelle": "le trou de droite",
+          "critere": "la dernière lettre est un d",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-chat",
+          "libelle": "chat",
+          "asset": null,
+          "receptacleAttendu": "souche-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-petit",
+          "libelle": "petit",
+          "asset": null,
+          "receptacleAttendu": "souche-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-lit",
+          "libelle": "lit",
+          "asset": null,
+          "receptacleAttendu": "souche-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-rat",
+          "libelle": "rat",
+          "asset": null,
+          "receptacleAttendu": "souche-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-toit",
+          "libelle": "toit",
+          "asset": null,
+          "receptacleAttendu": "souche-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-grand",
+          "libelle": "grand",
+          "asset": null,
+          "receptacleAttendu": "souche-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-froid",
+          "libelle": "froid",
+          "asset": null,
+          "receptacleAttendu": "souche-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-rond",
+          "libelle": "rond",
+          "asset": null,
+          "receptacleAttendu": "souche-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-renard",
+          "libelle": "renard",
+          "asset": null,
+          "receptacleAttendu": "souche-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-nid",
+          "libelle": "nid",
+          "asset": null,
+          "receptacleAttendu": "souche-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "gph.finale.muette"
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Un problème, une idée, une fin.",
+  "id": "clairiere-veillee-chat-histoire-01",
+  "version": 1,
+  "titre": "Le chat sur le toit",
+  "competences": [
+    "mot.outil.frequent",
+    "comp.consigne.simple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "histoire",
+    "habillage": "clairiere.veillee",
+    "noeud": "clairiere-41",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-couleur"
+    ],
+    "contenu": {
+      "titre": "Le chat sur le toit",
+      "recit": "Un petit chat noir est sur le toit de la cabane. Il a peur : le toit est trop haut ! Gobi a une idée. Dans le jardin, il trouve une grande branche. Il place la branche entre le toit et l’arbre. Le chat marche sur la branche. Enfin, il est dans l’arbre, puis dans les bras de Gobi. Le soir, le chat est sur le lit de Gobi.",
+      "audioRecit": null,
+      "questions": [
+        {
+          "id": "c1",
+          "texte": "Où est le chat noir ?",
+          "audio": null,
+          "options": [
+            "q1-sur-le-toit",
+            "q1-sous-le-lit",
+            "q1-dans-un-sac"
+          ],
+          "reponse": "q1-sur-le-toit",
+          "motsCles": [
+            "est",
+            "chat",
+            "noir"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Le chat a peur, car…",
+          "audio": null,
+          "options": [
+            "q2-il-est-malade",
+            "q2-le-toit-est-trop-haut",
+            "q2-il-a-froid"
+          ],
+          "reponse": "q2-le-toit-est-trop-haut",
+          "motsCles": [
+            "chat",
+            "peur",
+            "car"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Que trouve Gobi dans le jardin ?",
+          "audio": null,
+          "options": [
+            "q3-une-corde",
+            "q3-une-table",
+            "q3-une-branche"
+          ],
+          "reponse": "q3-une-branche",
+          "motsCles": [
+            "que",
+            "trouve",
+            "gobi",
+            "dans",
+            "jardin"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Où marche le chat ?",
+          "audio": null,
+          "options": [
+            "q4-sur-la-branche",
+            "q4-sur-la-route",
+            "q4-sur-le-mur"
+          ],
+          "reponse": "q4-sur-la-branche",
+          "motsCles": [
+            "marche",
+            "chat"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Le soir, où est le chat ?",
+          "audio": null,
+          "options": [
+            "q5-dans-la-rue",
+            "q5-sur-le-lit-de-gobi",
+            "q5-dans-larbre"
+          ],
+          "reponse": "q5-sur-le-lit-de-gobi",
+          "motsCles": [
+            "soir",
+            "est",
+            "chat"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "q1-sur-le-toit",
+          "libelle": "sur le toit",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-sous-le-lit",
+          "libelle": "sous le lit",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-dans-un-sac",
+          "libelle": "dans un sac",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-il-est-malade",
+          "libelle": "il est malade",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-le-toit-est-trop-haut",
+          "libelle": "le toit est trop haut",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-il-a-froid",
+          "libelle": "il a froid",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-une-corde",
+          "libelle": "une corde",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-une-table",
+          "libelle": "une table",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-une-branche",
+          "libelle": "une branche",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-sur-la-branche",
+          "libelle": "sur la branche",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-sur-la-route",
+          "libelle": "sur la route",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-sur-le-mur",
+          "libelle": "sur le mur",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-dans-la-rue",
+          "libelle": "dans la rue",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-sur-le-lit-de-gobi",
+          "libelle": "sur le lit de Gobi",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-dans-larbre",
+          "libelle": "dans l’arbre",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "mot.outil.frequent"
+    }
+  }
+}

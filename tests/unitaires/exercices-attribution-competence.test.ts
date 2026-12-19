@@ -181,7 +181,9 @@ describe("attribution des compétences — ce que le journal recevra", () => {
 // Même jour, après le déplacement de 4 nœuds de compréhension vers la Cité (décision du parent
 // « met les dans la cité ») : 88 sur 100. Contrôle refait avec 200 graines : les 100 nœuds sont
 // toujours atteints. La baisse vient de l'échantillon de cinq graines, aucun nœud n'est fermé.
-const NOEUDS_ATTEIGNABLES_MESURES = 88;
+// Mesure du 2026-12-19 : 26 exercices sans dessin ajoutés à la demande du parent (T59). La mesure
+// passe de 88 sur 100 à 99 sur 126. Contrôle refait avec 200 graines : les 126 nœuds sont atteints.
+const NOEUDS_ATTEIGNABLES_MESURES = 99;
 
 /**
  * Graines fixes : la mesure ne doit pas dépendre du tirage. `composerSortie` départage les

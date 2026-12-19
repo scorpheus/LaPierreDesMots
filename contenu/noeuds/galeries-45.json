@@ -1,0 +1,10 @@
+{
+  "id": "galeries-45",
+  "region": "galeries",
+  "ordre": 21,
+  "exercice": "galeries-echos-rimes-paires-01",
+  "prerequis": [
+    "galeries-44"
+  ],
+  "temps": "maitrise"
+}

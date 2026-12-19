@@ -1,0 +1,10 @@
+{
+  "id": "volcan-43",
+  "region": "volcan",
+  "ordre": 20,
+  "exercice": "volcan-geodes-chacun-sa-place-paires-01",
+  "prerequis": [
+    "volcan-42"
+  ],
+  "temps": "maitrise"
+}

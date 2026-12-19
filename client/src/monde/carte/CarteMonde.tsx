@@ -10,7 +10,8 @@ import { CORPS_NOM, CartoucheRegion, LARGEUR_CARTOUCHE } from './CartoucheRegion
 import {
   ANCRES_CARTE,
   ANCRE_CONCLUSION,
-  RASTER_CARTE
+  RASTER_CARTE,
+  nombreReussis
 } from './modele.js';
 
 const RAYON_PRISE = 50;
@@ -18,6 +19,8 @@ const RAYON_SCEAU = 34;
 
 export interface ProprietesCarteMonde {
   readonly regions: readonly EtatRegion[];
+  /** Les exercices réussis par ce profil : c'est eux que le cartouche compte (T59). */
+  readonly noeudsAcquis: ReadonlySet<string>;
   readonly decorSvg?: string;
   readonly animationsDesactivees: boolean;
   readonly conclusionAccessible: boolean;
@@ -28,6 +31,7 @@ export interface ProprietesCarteMonde {
 
 export function CarteMonde({
   regions,
+  noeudsAcquis,
   decorSvg,
   animationsDesactivees,
   conclusionAccessible,
@@ -85,7 +89,7 @@ export function CarteMonde({
           const etat = region === undefined ? 'voilee' : etatAfficheRegion(region);
           const colorie = region?.pourcentageColorie ?? 0;
           const total = region?.noeuds.length ?? 0;
-          const franchis = Math.round(colorie * total);
+          const franchis = region === undefined ? 0 : nombreReussis(region, noeudsAcquis);
           return (
             <g key={String(code)} data-region={String(code)} data-region-etat={etat} data-ancre-raster={`${String(x)},${String(y)}`}>
               <g aria-hidden="true" style={{ pointerEvents: 'none' }}>

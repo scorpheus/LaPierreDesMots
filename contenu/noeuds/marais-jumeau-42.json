@@ -1,0 +1,10 @@
+{
+  "id": "marais-jumeau-42",
+  "region": "marais-jumeau",
+  "ordre": 19,
+  "exercice": "marais-jumeau-orage-son-main-eclair-01",
+  "prerequis": [
+    "marais-jumeau-41"
+  ],
+  "temps": "maitrise"
+}

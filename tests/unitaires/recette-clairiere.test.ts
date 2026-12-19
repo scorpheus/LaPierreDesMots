@@ -54,8 +54,8 @@ describe('recette rapide de la Clairière', () => {
 
   // 12 nœuds jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 4 (« Ajouter, garder »).
   // clairiere-20 est parti à la Cité le même jour (« met les dans la cité ») : 15.
-  it('couvre exactement les quinze nœuds, et une voix qui existe dit le bon texte', () => {
-    expect(exercices).toHaveLength(15);
+  it('couvre exactement les vingt nœuds, et une voix qui existe dit le bon texte', () => {
+    expect(exercices).toHaveLength(20);
     const identifiants = new Set<string>();
     for (const exercice of exercices) {
       expect(identifiants.has(exercice.id), `${exercice.id} est dupliqué`).toBe(false);
@@ -99,9 +99,9 @@ describe('recette rapide de la Clairière', () => {
     }
   });
 
-  it('mélange les mots des trois exercices de tri (un ajouté le 18 déc. 2026), sans toucher à leur ordre pédagogique', () => {
+  it('mélange les mots des quatre exercices de tri (un ajouté le 18 déc. 2026, un le 19), sans toucher à leur ordre pédagogique', () => {
     const tris = exercices.filter((exercice) => exercice.jeu.moteur === 'tri');
-    expect(tris).toHaveLength(3);
+    expect(tris).toHaveLength(4);
     for (const exercice of tris) {
       const contenu = exercice.jeu.contenu as never;
       const etat = moteurTri.creerEtat({ contenu, habillage: lireHabillage(exercice.jeu.habillage), alea: aleaDeTest(), horloge: horlogeDeTest() });

@@ -1,0 +1,10 @@
+{
+  "id": "marais-jumeau-41",
+  "region": "marais-jumeau",
+  "ordre": 18,
+  "exercice": "marais-jumeau-ponton-son-pont-assemble-01",
+  "prerequis": [
+    "marais-jumeau-40"
+  ],
+  "temps": "maitrise"
+}

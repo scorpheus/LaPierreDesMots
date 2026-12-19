@@ -1,0 +1,212 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Les petits mots se lisent d'un coup. Chaque paire se ressemble à l'œil.",
+  "id": "clairiere-luciole-petits-mots-01",
+  "version": 1,
+  "titre": "Les lucioles des petits mots",
+  "competences": [
+    "mot.outil.frequent",
+    "flu.mot.court"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "eclair",
+    "habillage": "clairiere.luciole",
+    "noeud": "clairiere-43",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "surligne-graphene"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "dans",
+          "expositionMs": 1800,
+          "options": [
+            "mot-dans",
+            "mot-dent"
+          ],
+          "reponse": "mot-dans",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "avec",
+          "expositionMs": 1800,
+          "options": [
+            "mot-avant",
+            "mot-avec"
+          ],
+          "reponse": "mot-avec",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "sous",
+          "expositionMs": 1800,
+          "options": [
+            "mot-sous",
+            "mot-sur"
+          ],
+          "reponse": "mot-sous",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "pour",
+          "expositionMs": 1800,
+          "options": [
+            "mot-par",
+            "mot-pour"
+          ],
+          "reponse": "mot-pour",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "très",
+          "expositionMs": 1800,
+          "options": [
+            "mot-tres",
+            "mot-trois"
+          ],
+          "reponse": "mot-tres",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c6",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "après",
+          "expositionMs": 1800,
+          "options": [
+            "mot-autre",
+            "mot-apres"
+          ],
+          "reponse": "mot-apres",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "mot-dans",
+          "libelle": "dans",
+          "bonne": true,
+          "confusionAvec": "dent"
+        },
+        {
+          "id": "mot-dent",
+          "libelle": "dent",
+          "bonne": false,
+          "confusionAvec": "dans"
+        },
+        {
+          "id": "mot-avec",
+          "libelle": "avec",
+          "bonne": true,
+          "confusionAvec": "avant"
+        },
+        {
+          "id": "mot-avant",
+          "libelle": "avant",
+          "bonne": false,
+          "confusionAvec": "avec"
+        },
+        {
+          "id": "mot-sous",
+          "libelle": "sous",
+          "bonne": true,
+          "confusionAvec": "sur"
+        },
+        {
+          "id": "mot-sur",
+          "libelle": "sur",
+          "bonne": false,
+          "confusionAvec": "sous"
+        },
+        {
+          "id": "mot-pour",
+          "libelle": "pour",
+          "bonne": true,
+          "confusionAvec": "par"
+        },
+        {
+          "id": "mot-par",
+          "libelle": "par",
+          "bonne": false,
+          "confusionAvec": "pour"
+        },
+        {
+          "id": "mot-tres",
+          "libelle": "très",
+          "bonne": true,
+          "confusionAvec": "trois"
+        },
+        {
+          "id": "mot-trois",
+          "libelle": "trois",
+          "bonne": false,
+          "confusionAvec": "très"
+        },
+        {
+          "id": "mot-apres",
+          "libelle": "après",
+          "bonne": true,
+          "confusionAvec": "autre"
+        },
+        {
+          "id": "mot-autre",
+          "libelle": "autre",
+          "bonne": false,
+          "confusionAvec": "après"
+        }
+      ],
+      "competence": "mot.outil.frequent"
+    }
+  }
+}

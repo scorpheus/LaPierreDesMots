@@ -1,0 +1,10 @@
+{
+  "id": "clairiere-43",
+  "region": "clairiere",
+  "ordre": 19,
+  "exercice": "clairiere-luciole-petits-mots-01",
+  "prerequis": [
+    "clairiere-42"
+  ],
+  "temps": "maitrise"
+}

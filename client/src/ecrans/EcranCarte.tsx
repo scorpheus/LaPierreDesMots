@@ -11,7 +11,7 @@ import { composerDansLaRegion } from '../monde/sortie-de-region.js';
 import { CarteMonde } from '../monde/carte/CarteMonde.js';
 import { ChoixCompagnon } from '../monde/carte/ChoixCompagnon.js';
 import { VueRegion } from '../monde/carte/VueRegion.js';
-import { ANCRES_CARTE, interieurDuSvg, libelleDeRegion, SVG_CARTE } from '../monde/carte/modele.js';
+import { ANCRES_CARTE, interieurDuSvg, libelleDeRegion, nombreReussis, SVG_CARTE } from '../monde/carte/modele.js';
 import type { DestinationRegion } from '../monde/carte/modele.js';
 import '../styles/carte.css';
 
@@ -262,7 +262,7 @@ export function EcranCarte({
           {surVoirOuverture === undefined ? null : <button type="button" className="cible cible-secondaire" data-vers="ouverture" aria-label="Écouter l’histoire de la Pierre" onClick={surVoirOuverture}>L’histoire de la Pierre</button>}
         </section>
         <section className="carte-monde" aria-label="Carte du monde">
-          <CarteMonde regions={regions} decorSvg={requeteDecor.data} animationsDesactivees={animationsDesactivees} conclusionAccessible={monde !== null && conclusionCentraleAccessible(monde.carte)} surChoisirRegion={fixerRegionChoisie} surChoisirConclusion={() => fixerConclusionOuverte(true)} surAllerMaths={surAllerMaths} />
+          <CarteMonde regions={regions} noeudsAcquis={noeudsAcquis} decorSvg={requeteDecor.data} animationsDesactivees={animationsDesactivees} conclusionAccessible={monde !== null && conclusionCentraleAccessible(monde.carte)} surChoisirRegion={fixerRegionChoisie} surChoisirConclusion={() => fixerConclusionOuverte(true)} surAllerMaths={surAllerMaths} />
           <div className="carte-monde__legende">
             <h2 className="titre">Où veux-tu aller ?</h2>
             {surAllerMaths === undefined ? null : <button type="button" className="cible carte-monde__destination" data-depart="mathematiques" onClick={surAllerMaths}>La Vallée des Nombres<span>Jouer avec les nombres</span></button>}
@@ -274,7 +274,7 @@ export function EcranCarte({
                 !destinationListe.jouable ||
                 (!destinationListe.conseillee && destinationListe.noeudsAcquis.size === 0)
               ) return null;
-              return <button key={String(code)} type="button" className="cible carte-monde__destination" data-depart={String(code)} data-etape={`${String(destinationListe.rang)}/${String(destinationListe.region.noeuds.length)}`} onClick={() => fixerRegionChoisie(code)}>{libelle}<span data-restant={String(Math.round((1 - destinationListe.region.pourcentageColorie) * 100))} data-avancement-bouton="oui">{/* T28 : sur téléphone, la carte est trop petite pour lire son avancement ; le bouton le redit. */}{`${String(Math.round(destinationListe.region.pourcentageColorie * destinationListe.region.noeuds.length))}\u00A0/\u00A0${String(destinationListe.region.noeuds.length)}`}</span></button>;
+              return <button key={String(code)} type="button" className="cible carte-monde__destination" data-depart={String(code)} data-etape={`${String(destinationListe.rang)}/${String(destinationListe.region.noeuds.length)}`} onClick={() => fixerRegionChoisie(code)}>{libelle}<span data-restant={String(Math.round((1 - destinationListe.region.pourcentageColorie) * 100))} data-avancement-bouton="oui">{/* T28 : sur téléphone, la carte est trop petite pour lire son avancement ; le bouton le redit. */}{`${String(nombreReussis(destinationListe.region, destinationListe.noeudsAcquis))}\u00A0/\u00A0${String(destinationListe.region.noeuds.length)}`}</span></button>;
             })}
           </div>
         </section>

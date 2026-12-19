@@ -1,0 +1,158 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Trois ponctuations.",
+  "id": "foret-muette-message-nuit-phrase-01",
+  "version": 1,
+  "titre": "Les phrases de la nuit",
+  "competences": [
+    "enc.pluriel.s",
+    "comp.phrase.completee"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "phrase",
+    "habillage": "foret.message",
+    "noeud": "foret-muette-41",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "La nuit, le hibou gris écoute les bruits de la forêt.",
+          "ordre": [
+            "hibou-1",
+            "hibou-2",
+            "hibou-3",
+            "hibou-4",
+            "hibou-5"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Est-ce que les petits renards ont peur de l’orage ?",
+          "ordre": [
+            "renards-1",
+            "renards-2",
+            "renards-3",
+            "renards-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Il y a des noix et des champignons sous les feuilles !",
+          "ordre": [
+            "noix-1",
+            "noix-2",
+            "noix-3",
+            "noix-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        }
+      ],
+      "etiquettes": [
+        {
+          "id": "hibou-1",
+          "mot": "La nuit,",
+          "intrus": false
+        },
+        {
+          "id": "hibou-2",
+          "mot": "le hibou gris",
+          "intrus": false
+        },
+        {
+          "id": "hibou-3",
+          "mot": "écoute",
+          "intrus": false
+        },
+        {
+          "id": "hibou-4",
+          "mot": "les bruits",
+          "intrus": false
+        },
+        {
+          "id": "hibou-5",
+          "mot": "de la forêt.",
+          "intrus": false
+        },
+        {
+          "id": "renards-1",
+          "mot": "Est-ce que",
+          "intrus": false
+        },
+        {
+          "id": "renards-2",
+          "mot": "les petits renards",
+          "intrus": false
+        },
+        {
+          "id": "renards-3",
+          "mot": "ont peur",
+          "intrus": false
+        },
+        {
+          "id": "renards-4",
+          "mot": "de l’orage ?",
+          "intrus": false
+        },
+        {
+          "id": "noix-1",
+          "mot": "Il y a",
+          "intrus": false
+        },
+        {
+          "id": "noix-2",
+          "mot": "des noix",
+          "intrus": false
+        },
+        {
+          "id": "noix-3",
+          "mot": "et des champignons",
+          "intrus": false
+        },
+        {
+          "id": "noix-4",
+          "mot": "sous les feuilles !",
+          "intrus": false
+        }
+      ],
+      "competence": "enc.pluriel.s"
+    }
+  }
+}

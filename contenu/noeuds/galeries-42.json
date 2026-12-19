@@ -1,0 +1,10 @@
+{
+  "id": "galeries-42",
+  "region": "galeries",
+  "ordre": 18,
+  "exercice": "galeries-stalagmites-mots-longs-assemble-01",
+  "prerequis": [
+    "galeries-41"
+  ],
+  "temps": "maitrise"
+}

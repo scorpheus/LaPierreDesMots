@@ -287,7 +287,10 @@ describe('remédiation Galeries avec le contenu livré', () => {
     contexte = await monter(true);
     const profil = await creerProfil();
     const acquis = ['galeries-01', 'galeries-02', 'galeries-03', 'galeries-04', 'galeries-05',
-      'galeries-06', 'galeries-07', 'galeries-08', 'galeries-09', 'galeries-11'];
+      'galeries-06', 'galeries-07', 'galeries-08', 'galeries-09', 'galeries-11',
+      // Les six exercices ajoutés le 19 déc. 2026 (T59) sont donnés acquis : le parcours vérifié ici
+      // reste celui du 9 septembre, avec les mêmes quatre exercices manquants.
+      'galeries-40', 'galeries-41', 'galeries-42', 'galeries-43', 'galeries-44', 'galeries-45'];
     for (const noeud of acquis) contexte.base.prepare(
       'INSERT INTO progression_noeud VALUES (?, ?, 3, 1, ?)'
     ).run(profil, noeud, '2026-09-01T08:00:00.000Z');
@@ -314,7 +317,9 @@ describe('remédiation Galeries avec le contenu livré', () => {
     fixerMaitrise('syl.cv', 0.9);
     const planCvc = (await composer(profil, { region: 'galeries' })).json() as PlanSortie;
     expect(planCvc.region).toBe('galeries');
-    expect(planCvc.etapes.map((etape) => etape.noeud)).toContain('galeries-07');
+    // Deux exercices travaillent syl.cvc depuis T59, au même habillage : la sortie en prend exactement un.
+    expect(planCvc.etapes.map((etape) => etape.noeud)
+      .filter((noeud) => ['galeries-07', 'galeries-42'].includes(String(noeud)))).toHaveLength(1);
     expect(planCvc.etapes.some((etape) => etape.competences[0] === 'gph.confusion.sourde-sonore')).toBe(false);
     fixerMaitrise('syl.cvc', 0.9);
     const planNouveau = (await composer(profil, { region: 'galeries' })).json() as PlanSortie;

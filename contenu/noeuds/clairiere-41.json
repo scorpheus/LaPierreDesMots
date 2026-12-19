@@ -1,0 +1,10 @@
+{
+  "id": "clairiere-41",
+  "region": "clairiere",
+  "ordre": 17,
+  "exercice": "clairiere-veillee-chat-histoire-01",
+  "prerequis": [
+    "clairiere-40"
+  ],
+  "temps": "maitrise"
+}

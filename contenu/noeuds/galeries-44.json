@@ -1,0 +1,10 @@
+{
+  "id": "galeries-44",
+  "region": "galeries",
+  "ordre": 20,
+  "exercice": "galeries-grottes-td-tri-01",
+  "prerequis": [
+    "galeries-43"
+  ],
+  "temps": "maitrise"
+}

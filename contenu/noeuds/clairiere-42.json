@@ -1,0 +1,10 @@
+{
+  "id": "clairiere-42",
+  "region": "clairiere",
+  "ordre": 18,
+  "exercice": "clairiere-guirlande-jardin-phrase-01",
+  "prerequis": [
+    "clairiere-41"
+  ],
+  "temps": "maitrise"
+}

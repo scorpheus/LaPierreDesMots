@@ -1,0 +1,189 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Un problème, une rencontre, une fin.",
+  "id": "galeries-echo-conte-lampe-histoire-01",
+  "version": 1,
+  "titre": "La lampe dans le trou",
+  "competences": [
+    "gph.confusion.sourde-sonore",
+    "comp.consigne.simple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "histoire",
+    "habillage": "galeries.echo-conte",
+    "noeud": "galeries-40",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-couleur"
+    ],
+    "contenu": {
+      "titre": "La lampe dans le trou",
+      "recit": "Roc marche dans la grotte avec sa lampe. Le chemin est long. Puis la lampe tombe dans un trou ! La grotte est noire, et Roc a peur. Il écoute. Il y a un petit bruit derrière un cristal. C’est une luciole ! Avec sa lumière, Roc trouve le chemin du jardin. Enfin, il est sous le soleil. Il a une fleur pour son amie la luciole.",
+      "audioRecit": null,
+      "questions": [
+        {
+          "id": "c1",
+          "texte": "Où marche Roc ?",
+          "audio": null,
+          "options": [
+            "q1-sur-la-plage",
+            "q1-dans-la-grotte",
+            "q1-dans-la-rue"
+          ],
+          "reponse": "q1-dans-la-grotte",
+          "motsCles": [
+            "marche",
+            "roc"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Où tombe la lampe ?",
+          "audio": null,
+          "options": [
+            "q2-dans-un-lac",
+            "q2-sur-un-lit",
+            "q2-dans-un-trou"
+          ],
+          "reponse": "q2-dans-un-trou",
+          "motsCles": [
+            "tombe",
+            "lampe"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Roc a peur, car…",
+          "audio": null,
+          "options": [
+            "q3-la-grotte-est-noire",
+            "q3-il-y-a-un-loup",
+            "q3-il-est-malade"
+          ],
+          "reponse": "q3-la-grotte-est-noire",
+          "motsCles": [
+            "roc",
+            "peur",
+            "car"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Qui est derrière le cristal ?",
+          "audio": null,
+          "options": [
+            "q4-un-ours",
+            "q4-une-luciole",
+            "q4-un-hibou"
+          ],
+          "reponse": "q4-une-luciole",
+          "motsCles": [
+            "qui",
+            "est",
+            "derrière",
+            "cristal"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Le cadeau de la luciole, c’est…",
+          "audio": null,
+          "options": [
+            "q5-une-lampe",
+            "q5-un-cristal",
+            "q5-une-fleur"
+          ],
+          "reponse": "q5-une-fleur",
+          "motsCles": [
+            "cadeau",
+            "luciole",
+            "est"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "q1-sur-la-plage",
+          "libelle": "sur la plage",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-dans-la-grotte",
+          "libelle": "dans la grotte",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-dans-la-rue",
+          "libelle": "dans la rue",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-dans-un-lac",
+          "libelle": "dans un lac",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-sur-un-lit",
+          "libelle": "sur un lit",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-dans-un-trou",
+          "libelle": "dans un trou",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-la-grotte-est-noire",
+          "libelle": "la grotte est noire",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-il-y-a-un-loup",
+          "libelle": "il y a un loup",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-il-est-malade",
+          "libelle": "il est malade",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-un-ours",
+          "libelle": "un ours",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-une-luciole",
+          "libelle": "une luciole",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-un-hibou",
+          "libelle": "un hibou",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-une-lampe",
+          "libelle": "une lampe",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-un-cristal",
+          "libelle": "un cristal",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-une-fleur",
+          "libelle": "une fleur",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "gph.confusion.sourde-sonore"
+    }
+  }
+}

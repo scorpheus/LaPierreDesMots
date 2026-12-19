@@ -303,3 +303,12 @@ for (const noeud of ['volcan-20', 'cite-des-histoires-24', 'cite-des-histoires-2
     for (const phrase of await page.locator('.chrono-vignette').all()) await expect(phrase).toBeInViewport({ ratio: 1 });
   });
 }
+
+/** T59 — un panier de phrases ne se présente pas comme un panier de mots. */
+test('T59 — cite-des-histoires-42 : la consigne parle de phrases', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 1100 });
+  await appliquerReglagesLectureReels(page, 'Questions');
+  await entrerDansLeNoeud(page, 'cite-des-histoires-42', 'Questions');
+  await expect(page.locator('.activite-consigne-texte')).toHaveText('Range chaque phrase dans le bon panier.');
+  if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-questions.png` });
+});

@@ -1,0 +1,187 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Aucune syllabe en double.",
+  "id": "marais-jumeau-ponton-son-pont-assemble-01",
+  "version": 1,
+  "titre": "Les planches du son de pont",
+  "competences": [
+    "gph.nasale.on"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "assemble",
+    "habillage": "marais.ponton",
+    "noeud": "marais-jumeau-41",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les syllabes pour écrire : mouton.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "mouton",
+          "solution": [
+            "bloc-mou",
+            "bloc-ton"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les syllabes pour écrire : savon.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "savon",
+          "solution": [
+            "bloc-sa",
+            "bloc-von"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les syllabes pour écrire : ballon.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "ballon",
+          "solution": [
+            "bloc-bal",
+            "bloc-lon"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range les syllabes pour écrire : maison.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "maison",
+          "solution": [
+            "bloc-mai",
+            "bloc-son"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Range les syllabes pour écrire : cochon.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "cochon",
+          "solution": [
+            "bloc-co",
+            "bloc-chon"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        }
+      ],
+      "blocs": [
+        {
+          "id": "bloc-mou",
+          "libelle": "mou",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ton",
+          "libelle": "ton",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-sa",
+          "libelle": "sa",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-von",
+          "libelle": "von",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-bal",
+          "libelle": "bal",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-lon",
+          "libelle": "lon",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-mai",
+          "libelle": "mai",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-son",
+          "libelle": "son",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-co",
+          "libelle": "co",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-chon",
+          "libelle": "chon",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-tan",
+          "libelle": "tan",
+          "intrus": true,
+          "confusionAvec": null
+        }
+      ],
+      "competence": "gph.nasale.on"
+    }
+  }
+}

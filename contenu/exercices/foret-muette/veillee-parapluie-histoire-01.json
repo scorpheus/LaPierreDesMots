@@ -1,0 +1,193 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Un problème, une idée, une fin.",
+  "id": "foret-muette-veillee-parapluie-histoire-01",
+  "version": 1,
+  "titre": "Le parapluie rouge",
+  "competences": [
+    "comp.litteral",
+    "comp.inference"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "histoire",
+    "habillage": "foret.veillee-automne",
+    "noeud": "foret-muette-40",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-couleur"
+    ],
+    "contenu": {
+      "titre": "Le parapluie rouge",
+      "recit": "Ce matin, la pluie tombe sur la forêt. Plume marche sur le chemin avec un grand parapluie rouge. Sous un champignon, elle trouve une souris. Le champignon est trop petit, et la souris a froid. Plume a une idée. Elle place le parapluie entre deux branches. Le parapluie est un toit ! Enfin, la souris a un grand abri. Elle a un cadeau pour Plume : une noix.",
+      "audioRecit": null,
+      "questions": [
+        {
+          "id": "c1",
+          "texte": "Où est la souris ?",
+          "audio": null,
+          "options": [
+            "q1-sur-une-branche",
+            "q1-sous-un-champignon",
+            "q1-dans-un-nid"
+          ],
+          "reponse": "q1-sous-un-champignon",
+          "motsCles": [
+            "est",
+            "souris"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "La souris a froid, car…",
+          "audio": null,
+          "options": [
+            "q2-elle-est-dans-la-neige",
+            "q2-elle-est-malade",
+            "q2-le-champignon-est-trop-petit"
+          ],
+          "reponse": "q2-le-champignon-est-trop-petit",
+          "motsCles": [
+            "souris",
+            "froid",
+            "car"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Que place Plume entre deux branches ?",
+          "audio": null,
+          "options": [
+            "q3-le-parapluie",
+            "q3-le-champignon",
+            "q3-une-corde"
+          ],
+          "reponse": "q3-le-parapluie",
+          "motsCles": [
+            "que",
+            "place",
+            "plume",
+            "entre",
+            "deux"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Le grand abri de la souris, c’est…",
+          "audio": null,
+          "options": [
+            "q4-le-nid",
+            "q4-le-parapluie",
+            "q4-la-cabane"
+          ],
+          "reponse": "q4-le-parapluie",
+          "motsCles": [
+            "grand",
+            "abri",
+            "souris",
+            "est"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Le cadeau pour Plume, c’est…",
+          "audio": null,
+          "options": [
+            "q5-une-pomme",
+            "q5-une-fleur",
+            "q5-une-noix"
+          ],
+          "reponse": "q5-une-noix",
+          "motsCles": [
+            "cadeau",
+            "pour",
+            "plume",
+            "est"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "q1-sur-une-branche",
+          "libelle": "sur une branche",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-sous-un-champignon",
+          "libelle": "sous un champignon",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-dans-un-nid",
+          "libelle": "dans un nid",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-elle-est-dans-la-neige",
+          "libelle": "elle est dans la neige",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-elle-est-malade",
+          "libelle": "elle est malade",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-le-champignon-est-trop-petit",
+          "libelle": "le champignon est trop petit",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-le-parapluie",
+          "libelle": "le parapluie",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-le-champignon",
+          "libelle": "le champignon",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-une-corde",
+          "libelle": "une corde",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-le-nid",
+          "libelle": "le nid",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-le-parapluie",
+          "libelle": "le parapluie",
+          "confusionAvec": null
+        },
+        {
+          "id": "q4-la-cabane",
+          "libelle": "la cabane",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-une-pomme",
+          "libelle": "une pomme",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-une-fleur",
+          "libelle": "une fleur",
+          "confusionAvec": null
+        },
+        {
+          "id": "q5-une-noix",
+          "libelle": "une noix",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "comp.litteral"
+    }
+  }
+}

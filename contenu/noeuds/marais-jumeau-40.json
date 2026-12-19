@@ -1,0 +1,10 @@
+{
+  "id": "marais-jumeau-40",
+  "region": "marais-jumeau",
+  "ordre": 17,
+  "exercice": "marais-jumeau-roseaux-pluie-phrase-01",
+  "prerequis": [
+    "marais-jumeau-31"
+  ],
+  "temps": "maitrise"
+}

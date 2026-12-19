@@ -1,0 +1,178 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Syllabes fermées (sar, ser, car, mous), aucune syllabe en double.",
+  "id": "galeries-stalagmites-mots-longs-assemble-01",
+  "version": 1,
+  "titre": "Les longs mots de la grotte",
+  "competences": [
+    "syl.cvc"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "assemble",
+    "habillage": "galeries.stalagmites",
+    "noeud": "galeries-42",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les syllabes pour écrire : sardine.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "sardine",
+          "solution": [
+            "bloc-sar",
+            "bloc-di",
+            "bloc-ne"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les syllabes pour écrire : serpent.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "serpent",
+          "solution": [
+            "bloc-ser",
+            "bloc-pent"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les syllabes pour écrire : cartable.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "cartable",
+          "solution": [
+            "bloc-car",
+            "bloc-ta",
+            "bloc-ble"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range les syllabes pour écrire : moustique.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "moustique",
+          "solution": [
+            "bloc-mous",
+            "bloc-ti",
+            "bloc-que"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        }
+      ],
+      "blocs": [
+        {
+          "id": "bloc-sar",
+          "libelle": "sar",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-di",
+          "libelle": "di",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ne",
+          "libelle": "ne",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ser",
+          "libelle": "ser",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-pent",
+          "libelle": "pent",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-car",
+          "libelle": "car",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ta",
+          "libelle": "ta",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ble",
+          "libelle": "ble",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-mous",
+          "libelle": "mous",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ti",
+          "libelle": "ti",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-que",
+          "libelle": "que",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-sor",
+          "libelle": "sor",
+          "intrus": true,
+          "confusionAvec": null
+        }
+      ],
+      "competence": "syl.cvc"
+    }
+  }
+}

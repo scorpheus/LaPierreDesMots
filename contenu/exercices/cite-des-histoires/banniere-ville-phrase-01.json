@@ -1,0 +1,151 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Trois ponctuations.",
+  "id": "cite-des-histoires-banniere-ville-phrase-01",
+  "version": 1,
+  "titre": "Les phrases de la grande ville",
+  "competences": [
+    "comp.phrase.completee"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "phrase",
+    "habillage": "cite.banniere",
+    "noeud": "cite-des-histoires-41",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Dans la ville, une voiture jaune est devant la gare.",
+          "ordre": [
+            "voiture-1",
+            "voiture-2",
+            "voiture-3",
+            "voiture-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Qui a la clé rouge de la grande porte du château ?",
+          "ordre": [
+            "cle-1",
+            "cle-2",
+            "cle-3",
+            "cle-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Pour lire, mon ami Filou a des lunettes rondes et noires !",
+          "ordre": [
+            "lunettes-1",
+            "lunettes-2",
+            "lunettes-3",
+            "lunettes-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        }
+      ],
+      "etiquettes": [
+        {
+          "id": "voiture-1",
+          "mot": "Dans la ville,",
+          "intrus": false
+        },
+        {
+          "id": "voiture-2",
+          "mot": "une voiture jaune",
+          "intrus": false
+        },
+        {
+          "id": "voiture-3",
+          "mot": "est",
+          "intrus": false
+        },
+        {
+          "id": "voiture-4",
+          "mot": "devant la gare.",
+          "intrus": false
+        },
+        {
+          "id": "cle-1",
+          "mot": "Qui a",
+          "intrus": false
+        },
+        {
+          "id": "cle-2",
+          "mot": "la clé rouge",
+          "intrus": false
+        },
+        {
+          "id": "cle-3",
+          "mot": "de la grande porte",
+          "intrus": false
+        },
+        {
+          "id": "cle-4",
+          "mot": "du château ?",
+          "intrus": false
+        },
+        {
+          "id": "lunettes-1",
+          "mot": "Pour lire,",
+          "intrus": false
+        },
+        {
+          "id": "lunettes-2",
+          "mot": "mon ami Filou",
+          "intrus": false
+        },
+        {
+          "id": "lunettes-3",
+          "mot": "a des lunettes",
+          "intrus": false
+        },
+        {
+          "id": "lunettes-4",
+          "mot": "rondes et noires !",
+          "intrus": false
+        }
+      ],
+      "competence": "comp.phrase.completee"
+    }
+  }
+}

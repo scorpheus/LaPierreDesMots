@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-42",
+  "region": "cite-des-histoires",
+  "ordre": 25,
+  "exercice": "cite-des-histoires-rayonnages-point-tri-01",
+  "prerequis": [
+    "cite-des-histoires-41"
+  ],
+  "temps": "maitrise"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "galeries-40",
+  "region": "galeries",
+  "ordre": 16,
+  "exercice": "galeries-echo-conte-lampe-histoire-01",
+  "prerequis": [
+    "galeries-30"
+  ],
+  "temps": "maitrise"
+}

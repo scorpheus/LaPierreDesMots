@@ -265,14 +265,19 @@ export function composerSortie(
     }
   }
   const dejaVus = eligibles.filter((candidat) => termines.has(String(candidat.noeud)));
-  const renforts = inedits.length === 1
+  // 19 déc. 2026 : deux inédits au MÊME habillage n'en font qu'un dans la sortie (P9). Compter les
+  // nœuds laissait alors un vivier d'un seul exercice, et la composition était refusée.
+  const comptesInedits = contraintes.habillageUniqueParSortie
+    ? new Set(inedits.map((candidat) => candidat.habillage)).size
+    : inedits.length;
+  const renforts = comptesInedits === 1
     ? dejaVus
         .filter((candidat) => candidat.habillage !== inedits[0]?.habillage)
         .slice(0, NB_NOEUDS_PLANCHER - 1)
     : [];
-  const eligiblesPourLaSortie = inedits.length >= NB_NOEUDS_PLANCHER
+  const eligiblesPourLaSortie = comptesInedits >= NB_NOEUDS_PLANCHER
     ? inedits
-    : inedits.length === 1 && renforts.length >= NB_NOEUDS_PLANCHER - 1
+    : comptesInedits === 1 && renforts.length >= NB_NOEUDS_PLANCHER - 1
       ? [...inedits, ...renforts]
       : eligibles;
   const ordonnes = [...eligiblesPourLaSortie].sort(ordreCanonique);

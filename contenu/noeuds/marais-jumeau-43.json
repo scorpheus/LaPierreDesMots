@@ -1,0 +1,10 @@
+{
+  "id": "marais-jumeau-43",
+  "region": "marais-jumeau",
+  "ordre": 20,
+  "exercice": "marais-jumeau-grenouilles-main-pont-tri-01",
+  "prerequis": [
+    "marais-jumeau-42"
+  ],
+  "temps": "maitrise"
+}

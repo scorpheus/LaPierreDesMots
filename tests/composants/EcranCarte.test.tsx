@@ -518,6 +518,19 @@ describe('la carte montre le VIDE restant (D25, point 3)', () => {
       ?.textContent).toBe('1\u00A0/\u00A03');
   });
 
+  it('T59 — une région finie avant l’ajout d’exercices montre ceux qui restent', async () => {
+    const monde = mondeDeTest();
+    const galeries = monde.carte.regions.find((region) => String(region.region) === 'galeries')!;
+    mondeServi = { ...monde, carte: { ...monde.carte, regions: monde.carte.regions.map((region) =>
+      region === galeries ? { ...region, pourcentageColorie: 1 } : region) } };
+    progressionServie = [{ noeud: String(galeries.noeuds[0]), etoiles: 3 }];
+    await monterEtAttendre();
+    await waitFor(() => {
+      expect(document.querySelector('[data-depart="galeries"] [data-avancement-bouton]')
+        ?.textContent).toBe('1\u00A0/\u00A03');
+    });
+  });
+
   /**
    * LE FILET DE R14 : quand TOUT est fini, la carte reste vivante.
    *

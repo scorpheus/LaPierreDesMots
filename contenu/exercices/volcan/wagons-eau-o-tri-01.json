@@ -1,0 +1,232 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Le même son, deux écritures. Les paniers montrent la fin d'un mot connu.",
+  "id": "volcan-wagons-eau-o-tri-01",
+  "version": 1,
+  "titre": "La fin de bateau, la fin de moto",
+  "competences": [
+    "gph.rare.eau",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "volcan.wagons",
+    "noeud": "volcan-42",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche les mots avec « eau ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-gateau",
+            "mot-chapeau"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "les",
+            "mots",
+            "avec"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite les mots avec « o ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-velo",
+            "mot-lavabo"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "les",
+            "mots",
+            "avec"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range aussi à gauche les mots avec « eau ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-rideau",
+            "mot-chateau"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "gauche",
+            "les",
+            "mots"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range aussi à droite les mots avec « o ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-domino",
+            "mot-piano"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "droite",
+            "les",
+            "mots"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Avec « eau » ou avec « o » ? Range.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-cadeau",
+            "mot-numero"
+          ],
+          "motsCles": [
+            "avec",
+            "eau",
+            "range"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "wagon-gauche",
+          "libelle": "le wagon de gauche",
+          "critere": "les mots avec « eau »",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "wagon-droite",
+          "libelle": "le wagon de droite",
+          "critere": "les mots avec « o »",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-gateau",
+          "libelle": "gâteau",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-chapeau",
+          "libelle": "chapeau",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-rideau",
+          "libelle": "rideau",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-chateau",
+          "libelle": "château",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-cadeau",
+          "libelle": "cadeau",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-velo",
+          "libelle": "vélo",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-lavabo",
+          "libelle": "lavabo",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-domino",
+          "libelle": "domino",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-piano",
+          "libelle": "piano",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-numero",
+          "libelle": "numéro",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "gph.rare.eau"
+    }
+  }
+}

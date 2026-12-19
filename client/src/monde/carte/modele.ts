@@ -38,6 +38,17 @@ export interface DestinationRegion {
   readonly jouable: boolean;
 }
 
+/**
+ * Combien d'exercices de la région sont réussis. Le pourcentage colorié ne redescend jamais (R14) :
+ * après l'ajout d'exercices (T59, 19 déc. 2026), une région finie à 15 sur 15 se serait affichée
+ * « 20 / 20 » avec cinq exercices neufs. On compte donc les réussites ; le pourcentage ne sert que
+ * tant que la progression n'est pas chargée.
+ */
+export function nombreReussis(region: EtatRegion, noeudsAcquis: ReadonlySet<string>): number {
+  const faits = region.noeuds.filter((noeud) => noeudsAcquis.has(String(noeud))).length;
+  return faits > 0 ? faits : Math.round(region.pourcentageColorie * region.noeuds.length);
+}
+
 export function libelleDeRegion(code: CodeRegion): string {
   return ANCRES_CARTE.find(([ancre]) => ancre === code)?.[3] ?? String(code);
 }

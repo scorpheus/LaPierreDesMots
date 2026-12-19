@@ -1,0 +1,10 @@
+{
+  "id": "galeries-41",
+  "region": "galeries",
+  "ordre": 17,
+  "exercice": "galeries-frise-soupe-chrono-lecture-01",
+  "prerequis": [
+    "galeries-40"
+  ],
+  "temps": "maitrise"
+}

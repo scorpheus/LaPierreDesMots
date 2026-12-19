@@ -1,0 +1,181 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Seuls b et p s'opposent : D23 interdit de mêler l'axe b/d.",
+  "id": "galeries-cristal-bp-eclair-01",
+  "version": 1,
+  "titre": "Les cristaux b et p",
+  "competences": [
+    "gph.miroir.haut-bas"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "eclair",
+    "habillage": "galeries.cristal",
+    "noeud": "galeries-43",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "surligne-graphene"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "pain",
+          "expositionMs": 1800,
+          "options": [
+            "mot-pain",
+            "mot-bain"
+          ],
+          "reponse": "mot-pain",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "boule",
+          "expositionMs": 1800,
+          "options": [
+            "mot-poule",
+            "mot-boule"
+          ],
+          "reponse": "mot-boule",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "pas",
+          "expositionMs": 1800,
+          "options": [
+            "mot-pas",
+            "mot-bas"
+          ],
+          "reponse": "mot-pas",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "bol",
+          "expositionMs": 1800,
+          "options": [
+            "mot-pot",
+            "mot-bol"
+          ],
+          "reponse": "mot-bol",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Touche le mot que tu as lu.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "pull",
+          "expositionMs": 1800,
+          "options": [
+            "mot-pull",
+            "mot-bulle"
+          ],
+          "reponse": "mot-pull",
+          "motsCles": [
+            "touche",
+            "mot",
+            "que"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "mot-pain",
+          "libelle": "pain",
+          "bonne": true,
+          "confusionAvec": "bain"
+        },
+        {
+          "id": "mot-bain",
+          "libelle": "bain",
+          "bonne": false,
+          "confusionAvec": "pain"
+        },
+        {
+          "id": "mot-boule",
+          "libelle": "boule",
+          "bonne": true,
+          "confusionAvec": "poule"
+        },
+        {
+          "id": "mot-poule",
+          "libelle": "poule",
+          "bonne": false,
+          "confusionAvec": "boule"
+        },
+        {
+          "id": "mot-pas",
+          "libelle": "pas",
+          "bonne": true,
+          "confusionAvec": "bas"
+        },
+        {
+          "id": "mot-bas",
+          "libelle": "bas",
+          "bonne": false,
+          "confusionAvec": "pas"
+        },
+        {
+          "id": "mot-bol",
+          "libelle": "bol",
+          "bonne": true,
+          "confusionAvec": "pot"
+        },
+        {
+          "id": "mot-pot",
+          "libelle": "pot",
+          "bonne": false,
+          "confusionAvec": "bol"
+        },
+        {
+          "id": "mot-pull",
+          "libelle": "pull",
+          "bonne": true,
+          "confusionAvec": "bulle"
+        },
+        {
+          "id": "mot-bulle",
+          "libelle": "bulle",
+          "bonne": false,
+          "confusionAvec": "pull"
+        }
+      ],
+      "competence": "gph.miroir.haut-bas"
+    }
+  }
+}

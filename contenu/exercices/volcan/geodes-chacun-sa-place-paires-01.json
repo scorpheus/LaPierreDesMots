@@ -1,0 +1,164 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Aucune réponse croisée : un seul lieu pour chaque mot.",
+  "id": "volcan-geodes-chacun-sa-place-paires-01",
+  "version": 1,
+  "titre": "Chacun à sa place",
+  "competences": [
+    "comp.inference"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "paires",
+    "habillage": "volcan.geodes",
+    "noeud": "volcan-43",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Relie comme « abeille » et « ruche ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-oiseau",
+            "paire-train"
+          ],
+          "motsCles": [
+            "relie",
+            "comme",
+            "abeille",
+            "ruche"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Relie aussi comme « abeille » et « ruche ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-roi",
+            "paire-poisson"
+          ],
+          "motsCles": [
+            "relie",
+            "aussi",
+            "comme",
+            "abeille",
+            "ruche"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Relie les autres comme « abeille » et « ruche ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-enfant",
+            "paire-voiture"
+          ],
+          "motsCles": [
+            "relie",
+            "les",
+            "autres",
+            "comme",
+            "abeille"
+          ]
+        }
+      ],
+      "cartes": [
+        {
+          "id": "mot-oiseau",
+          "libelle": "oiseau",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-oiseau"
+        },
+        {
+          "id": "mot-nid",
+          "libelle": "nid",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-oiseau"
+        },
+        {
+          "id": "mot-train",
+          "libelle": "train",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-train"
+        },
+        {
+          "id": "mot-gare",
+          "libelle": "gare",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-train"
+        },
+        {
+          "id": "mot-roi",
+          "libelle": "roi",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-roi"
+        },
+        {
+          "id": "mot-chateau",
+          "libelle": "château",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-roi"
+        },
+        {
+          "id": "mot-poisson",
+          "libelle": "poisson",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-poisson"
+        },
+        {
+          "id": "mot-mer",
+          "libelle": "mer",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-poisson"
+        },
+        {
+          "id": "mot-enfant",
+          "libelle": "enfant",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-enfant"
+        },
+        {
+          "id": "mot-ecole",
+          "libelle": "école",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-enfant"
+        },
+        {
+          "id": "mot-voiture",
+          "libelle": "voiture",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-voiture"
+        },
+        {
+          "id": "mot-route",
+          "libelle": "route",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-voiture"
+        }
+      ],
+      "competence": "comp.inference"
+    }
+  }
+}

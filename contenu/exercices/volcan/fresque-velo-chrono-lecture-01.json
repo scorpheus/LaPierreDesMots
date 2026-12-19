@@ -1,0 +1,164 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Deux récits de cinq phrases, sans image.",
+  "id": "volcan-fresque-velo-chrono-lecture-01",
+  "version": 1,
+  "titre": "La roue et l’avion de papier",
+  "competences": [
+    "comp.chronologie",
+    "comp.inference"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "chrono",
+    "habillage": "volcan.fresque",
+    "noeud": "volcan-40",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les phrases dans l’ordre de l’histoire.",
+          "forme": "imperative",
+          "audio": null,
+          "recit": "Le matin, Filou est sur son vélo. Puis une roue du vélo tombe sur la route. Alors Filou porte le vélo et la roue chez Roc. Avec un outil, Roc place la roue sur le vélo. Le soir, Filou est content : il a son vélo.",
+          "ordre": [
+            "velo-1",
+            "velo-2",
+            "velo-3",
+            "velo-4",
+            "velo-5"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "phrases",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range aussi ces phrases dans l’ordre.",
+          "forme": "imperative",
+          "audio": null,
+          "recit": "Le matin, Plume dessine un avion sur du papier. Puis elle coupe le papier. Ensuite, elle colle les bords du papier. À midi, l’avion de papier est dans le ciel. Le soir, l’avion est tombé dans un nid.",
+          "ordre": [
+            "avion-1",
+            "avion-2",
+            "avion-3",
+            "avion-4",
+            "avion-5"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "ces",
+            "phrases",
+            "dans"
+          ]
+        }
+      ],
+      "vignettes": [
+        {
+          "id": "velo-1",
+          "libelle": "Le matin, Filou est sur son vélo.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "velo-2",
+          "libelle": "Puis une roue du vélo tombe sur la route.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "velo-3",
+          "libelle": "Alors Filou porte le vélo et la roue chez Roc.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "velo-4",
+          "libelle": "Avec un outil, Roc place la roue sur le vélo.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "velo-5",
+          "libelle": "Le soir, Filou est content : il a son vélo.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "avion-1",
+          "libelle": "Le matin, Plume dessine un avion sur du papier.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "avion-2",
+          "libelle": "Puis elle coupe le papier.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "avion-3",
+          "libelle": "Ensuite, elle colle les bords du papier.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "avion-4",
+          "libelle": "À midi, l’avion de papier est dans le ciel.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        },
+        {
+          "id": "avion-5",
+          "libelle": "Le soir, l’avion est tombé dans un nid.",
+          "asset": null,
+          "taille": [
+            512,
+            384
+          ]
+        }
+      ],
+      "competence": "comp.chronologie"
+    }
+  }
+}

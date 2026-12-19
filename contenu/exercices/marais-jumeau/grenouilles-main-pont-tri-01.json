@@ -1,0 +1,234 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Deux paniers qui s'excluent : aucun mot ne porte les deux sons.",
+  "id": "marais-jumeau-grenouilles-main-pont-tri-01",
+  "version": 1,
+  "titre": "Les feuilles de main et de pont",
+  "competences": [
+    "gph.nasale.in",
+    "gph.nasale.on",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "marais.grenouilles",
+    "noeud": "marais-jumeau-43",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les mots où tu entends le même son que dans « main ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-lapin",
+            "mot-sapin"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "entends",
+            "même"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les mots où tu entends le même son que dans « pont ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-mouton",
+            "mot-melon"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "entends",
+            "même"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range aussi les mots où tu entends le même son que dans « main ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-matin",
+            "mot-raisin"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "les",
+            "mots",
+            "entends"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range aussi les mots où tu entends le même son que dans « pont ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-bouton",
+            "mot-savon"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "les",
+            "mots",
+            "entends"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Le son de « main » ou le son de « pont » ? Range.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-bain",
+            "mot-rond"
+          ],
+          "motsCles": [
+            "son",
+            "main",
+            "pont",
+            "range"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "feuille-gauche",
+          "libelle": "la feuille de gauche",
+          "critere": "le même son que dans « main »",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "feuille-droite",
+          "libelle": "la feuille de droite",
+          "critere": "le même son que dans « pont »",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-lapin",
+          "libelle": "lapin",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-sapin",
+          "libelle": "sapin",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-matin",
+          "libelle": "matin",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-raisin",
+          "libelle": "raisin",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-bain",
+          "libelle": "bain",
+          "asset": null,
+          "receptacleAttendu": "feuille-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-mouton",
+          "libelle": "mouton",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-melon",
+          "libelle": "melon",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-bouton",
+          "libelle": "bouton",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-savon",
+          "libelle": "savon",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-rond",
+          "libelle": "rond",
+          "asset": null,
+          "receptacleAttendu": "feuille-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "gph.nasale.in"
+    }
+  }
+}

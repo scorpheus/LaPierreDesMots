@@ -1,0 +1,189 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. L'intrus « fin » s'entend comme « phin » : c'est l'écriture qui compte.",
+  "id": "volcan-train-gn-ch-ph-assemble-01",
+  "version": 1,
+  "titre": "Le train de l’agneau",
+  "competences": [
+    "gph.rare.gn",
+    "gph.rare.ch-qu",
+    "gph.rare.ph"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "assemble",
+    "habillage": "volcan.train",
+    "noeud": "volcan-41",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les syllabes pour écrire : agneau.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "agneau",
+          "solution": [
+            "bloc-a",
+            "bloc-gneau"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les syllabes pour écrire : chemin.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "chemin",
+          "solution": [
+            "bloc-che",
+            "bloc-min"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les syllabes pour écrire : signe.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "signe",
+          "solution": [
+            "bloc-si",
+            "bloc-gne"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range les syllabes pour écrire : cochon.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "cochon",
+          "solution": [
+            "bloc-co",
+            "bloc-chon"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Range les syllabes pour écrire : dauphin.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "dauphin",
+          "solution": [
+            "bloc-dau",
+            "bloc-phin"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        }
+      ],
+      "blocs": [
+        {
+          "id": "bloc-a",
+          "libelle": "a",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-gneau",
+          "libelle": "gneau",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-che",
+          "libelle": "che",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-min",
+          "libelle": "min",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-si",
+          "libelle": "si",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-gne",
+          "libelle": "gne",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-co",
+          "libelle": "co",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-chon",
+          "libelle": "chon",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-dau",
+          "libelle": "dau",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-phin",
+          "libelle": "phin",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-fin",
+          "libelle": "fin",
+          "intrus": true,
+          "confusionAvec": null
+        }
+      ],
+      "competence": "gph.rare.gn"
+    }
+  }
+}

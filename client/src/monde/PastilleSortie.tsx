@@ -65,9 +65,13 @@ export function prochaineSortie(
 
   // La première région ouverte qui a encore quelque chose de neuf. À défaut, la première
   // ouverte tout court : on repart au début, et c'est gratuit.
-  const inachevee = candidates.find((region) =>
-    region.noeuds.some((noeud) => !noeudsFaits.has(String(noeud)))
-  );
+  const aDuNeuf = (region: (typeof candidates)[number]): boolean =>
+    region.noeuds.some((noeud) => !noeudsFaits.has(String(noeud)));
+  // T59 : une région déjà coloriée en entier n'est plus « en cours », mais elle peut avoir reçu des
+  // exercices neufs depuis. On y va quand les régions en cours n'ont plus rien de neuf.
+  const inachevee = candidates.find(aDuNeuf)
+    ?? [...monde.carte.regions].filter((region) => region.ouverte && aDuNeuf(region))
+      .sort((gauche, droite) => gauche.ordre - droite.ordre)[0];
   const region = inachevee ?? candidates[0];
   if (region === undefined) {
     return null;

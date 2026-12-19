@@ -1,0 +1,231 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Aucun mot ne porte les deux lettres.",
+  "id": "galeries-grottes-td-tri-01",
+  "version": 1,
+  "titre": "Les grottes du t et du d",
+  "competences": [
+    "gph.confusion.sourde-sonore",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "galeries.grottes",
+    "noeud": "galeries-44",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche les mots avec la lettre t.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-table",
+            "mot-tigre"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "les",
+            "mots",
+            "avec"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite les mots avec la lettre d.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-dame",
+            "mot-domino"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "les",
+            "mots",
+            "avec"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range aussi à gauche les mots avec la lettre t.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-tomate",
+            "mot-tapis"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "gauche",
+            "les",
+            "mots"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range aussi à droite les mots avec la lettre d.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-dauphin",
+            "mot-drapeau"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "droite",
+            "les",
+            "mots"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "La lettre t ou la lettre d ? Range.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-tasse",
+            "mot-dos"
+          ],
+          "motsCles": [
+            "lettre",
+            "range"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "grotte-gauche",
+          "libelle": "la grotte de gauche",
+          "critere": "les mots avec la lettre t",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "grotte-droite",
+          "libelle": "la grotte de droite",
+          "critere": "les mots avec la lettre d",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-table",
+          "libelle": "table",
+          "asset": null,
+          "receptacleAttendu": "grotte-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tigre",
+          "libelle": "tigre",
+          "asset": null,
+          "receptacleAttendu": "grotte-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tomate",
+          "libelle": "tomate",
+          "asset": null,
+          "receptacleAttendu": "grotte-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tapis",
+          "libelle": "tapis",
+          "asset": null,
+          "receptacleAttendu": "grotte-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tasse",
+          "libelle": "tasse",
+          "asset": null,
+          "receptacleAttendu": "grotte-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-dame",
+          "libelle": "dame",
+          "asset": null,
+          "receptacleAttendu": "grotte-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-domino",
+          "libelle": "domino",
+          "asset": null,
+          "receptacleAttendu": "grotte-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-dauphin",
+          "libelle": "dauphin",
+          "asset": null,
+          "receptacleAttendu": "grotte-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-drapeau",
+          "libelle": "drapeau",
+          "asset": null,
+          "receptacleAttendu": "grotte-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-dos",
+          "libelle": "dos",
+          "asset": null,
+          "receptacleAttendu": "grotte-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "gph.confusion.sourde-sonore"
+    }
+  }
+}

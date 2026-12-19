@@ -1,0 +1,186 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Mots de trois syllabes, aucune syllabe en double.",
+  "id": "clairiere-collier-longs-mots-01",
+  "version": 1,
+  "titre": "Le collier des longs mots",
+  "competences": [
+    "syl.cv",
+    "flu.mot.court"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "assemble",
+    "habillage": "clairiere.collier",
+    "noeud": "clairiere-44",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les syllabes pour écrire : tomate.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "tomate",
+          "solution": [
+            "bloc-to",
+            "bloc-ma",
+            "bloc-te"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les syllabes pour écrire : lavabo.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "lavabo",
+          "solution": [
+            "bloc-la",
+            "bloc-va",
+            "bloc-bo"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les syllabes pour écrire : domino.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "domino",
+          "solution": [
+            "bloc-do",
+            "bloc-mi",
+            "bloc-no"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range les syllabes pour écrire : sirène.",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "sirène",
+          "solution": [
+            "bloc-si",
+            "bloc-re",
+            "bloc-ne"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "syllabes",
+            "pour",
+            "écrire"
+          ]
+        }
+      ],
+      "blocs": [
+        {
+          "id": "bloc-to",
+          "libelle": "to",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ma",
+          "libelle": "ma",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-te",
+          "libelle": "te",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-la",
+          "libelle": "la",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-va",
+          "libelle": "va",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-bo",
+          "libelle": "bo",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-do",
+          "libelle": "do",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-mi",
+          "libelle": "mi",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-no",
+          "libelle": "no",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-si",
+          "libelle": "si",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-re",
+          "libelle": "rè",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ne",
+          "libelle": "ne",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-pi",
+          "libelle": "pi",
+          "intrus": true,
+          "confusionAvec": null
+        }
+      ],
+      "competence": "syl.cv"
+    }
+  }
+}

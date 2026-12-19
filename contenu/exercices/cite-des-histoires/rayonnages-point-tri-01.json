@@ -1,0 +1,232 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Le signe final manque : il faut comprendre si la phrase demande ou non. Chaque question porte son mot (où, qui, quand, est-ce que).",
+  "id": "cite-des-histoires-rayonnages-point-tri-01",
+  "version": 1,
+  "titre": "Une question, ou pas ?",
+  "competences": [
+    "comp.phrase.completee",
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "cite.rayonnages",
+    "noeud": "cite-des-histoires-42",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range à gauche les phrases avec « ? ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-ou-est-mon-sac",
+            "mot-qui-a-la-cle"
+          ],
+          "motsCles": [
+            "range",
+            "gauche",
+            "les",
+            "phrases",
+            "avec"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range à droite les phrases avec « . ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-mon-sac-est-bleu",
+            "mot-gobi-a-la-cle"
+          ],
+          "motsCles": [
+            "range",
+            "droite",
+            "les",
+            "phrases",
+            "avec"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range aussi à gauche les phrases avec « ? ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-qui-est-ton-ami",
+            "mot-quand-joue-gobi"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "gauche",
+            "les",
+            "phrases"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Range aussi à droite les phrases avec « . ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-mon-ami-est-filou",
+            "mot-le-soir-gobi-joue"
+          ],
+          "motsCles": [
+            "range",
+            "aussi",
+            "droite",
+            "les",
+            "phrases"
+          ]
+        },
+        {
+          "id": "c5",
+          "texte": "Range les phrases : « ? » ou « . ».",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-est-ce-que-tu-lis",
+            "mot-tu-lis-un-livre"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "phrases"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "rayon-gauche",
+          "libelle": "le rayon de gauche",
+          "critere": "une question « ? »",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "rayon-droite",
+          "libelle": "le rayon de droite",
+          "critere": "pas une question « . »",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-ou-est-mon-sac",
+          "libelle": "Où est mon sac",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-qui-a-la-cle",
+          "libelle": "Qui a la clé",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-qui-est-ton-ami",
+          "libelle": "Qui est ton ami",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-quand-joue-gobi",
+          "libelle": "Quand joue Gobi",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-est-ce-que-tu-lis",
+          "libelle": "Est-ce que tu lis",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-mon-sac-est-bleu",
+          "libelle": "Mon sac est bleu",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-gobi-a-la-cle",
+          "libelle": "Gobi a la clé",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-mon-ami-est-filou",
+          "libelle": "Mon ami est Filou",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-le-soir-gobi-joue",
+          "libelle": "Le soir, Gobi joue",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tu-lis-un-livre",
+          "libelle": "Tu lis un livre",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "comp.phrase.completee"
+    }
+  }
+}

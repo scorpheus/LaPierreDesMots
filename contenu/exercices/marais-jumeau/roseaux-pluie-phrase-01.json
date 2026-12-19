@@ -1,0 +1,152 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Trois ponctuations.",
+  "id": "marais-jumeau-roseaux-pluie-phrase-01",
+  "version": 1,
+  "titre": "Les phrases de la pluie",
+  "competences": [
+    "gph.nasale.an",
+    "comp.phrase.completee"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "phrase",
+    "habillage": "marais.roseaux",
+    "noeud": "marais-jumeau-40",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Sous la pluie, un canard blanc danse sur le lac.",
+          "ordre": [
+            "canard-1",
+            "canard-2",
+            "canard-3",
+            "canard-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Est-ce que l’enfant a un ballon rond et rouge ?",
+          "ordre": [
+            "enfant-1",
+            "enfant-2",
+            "enfant-3",
+            "enfant-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "En hiver, mon oncle a un grand manteau et des gants !",
+          "ordre": [
+            "oncle-1",
+            "oncle-2",
+            "oncle-3",
+            "oncle-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        }
+      ],
+      "etiquettes": [
+        {
+          "id": "canard-1",
+          "mot": "Sous la pluie,",
+          "intrus": false
+        },
+        {
+          "id": "canard-2",
+          "mot": "un canard blanc",
+          "intrus": false
+        },
+        {
+          "id": "canard-3",
+          "mot": "danse",
+          "intrus": false
+        },
+        {
+          "id": "canard-4",
+          "mot": "sur le lac.",
+          "intrus": false
+        },
+        {
+          "id": "enfant-1",
+          "mot": "Est-ce que",
+          "intrus": false
+        },
+        {
+          "id": "enfant-2",
+          "mot": "l’enfant",
+          "intrus": false
+        },
+        {
+          "id": "enfant-3",
+          "mot": "a un ballon",
+          "intrus": false
+        },
+        {
+          "id": "enfant-4",
+          "mot": "rond et rouge ?",
+          "intrus": false
+        },
+        {
+          "id": "oncle-1",
+          "mot": "En hiver,",
+          "intrus": false
+        },
+        {
+          "id": "oncle-2",
+          "mot": "mon oncle",
+          "intrus": false
+        },
+        {
+          "id": "oncle-3",
+          "mot": "a un grand manteau",
+          "intrus": false
+        },
+        {
+          "id": "oncle-4",
+          "mot": "et des gants !",
+          "intrus": false
+        }
+      ],
+      "competence": "gph.nasale.an"
+    }
+  }
+}

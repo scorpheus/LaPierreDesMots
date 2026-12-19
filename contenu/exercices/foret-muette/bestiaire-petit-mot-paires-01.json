@@ -1,0 +1,165 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Un seul, plusieurs : le petit mot devant change toujours, le nom pas toujours (noix, souris).",
+  "id": "foret-muette-bestiaire-petit-mot-paires-01",
+  "version": 1,
+  "titre": "Le petit mot change",
+  "competences": [
+    "enc.pluriel.s"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "paires",
+    "habillage": "foret.bestiaire",
+    "noeud": "foret-muette-42",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Relie comme « le loup » et « les loups ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-mon-chat",
+            "paire-une-souris"
+          ],
+          "motsCles": [
+            "relie",
+            "comme",
+            "loup",
+            "les",
+            "loups"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Relie aussi comme « le loup » et « les loups ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-ta-robe",
+            "paire-un-cheval"
+          ],
+          "motsCles": [
+            "relie",
+            "aussi",
+            "comme",
+            "loup",
+            "les"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Relie les autres comme « le loup » et « les loups ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-la-noix",
+            "paire-son-livre"
+          ],
+          "motsCles": [
+            "relie",
+            "les",
+            "autres",
+            "comme",
+            "loup"
+          ]
+        }
+      ],
+      "cartes": [
+        {
+          "id": "mot-mon-chat",
+          "libelle": "mon chat",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-mon-chat"
+        },
+        {
+          "id": "mot-mes-chats",
+          "libelle": "mes chats",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-mon-chat"
+        },
+        {
+          "id": "mot-une-souris",
+          "libelle": "une souris",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-une-souris"
+        },
+        {
+          "id": "mot-des-souris",
+          "libelle": "des souris",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-une-souris"
+        },
+        {
+          "id": "mot-ta-robe",
+          "libelle": "ta robe",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-ta-robe"
+        },
+        {
+          "id": "mot-tes-robes",
+          "libelle": "tes robes",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-ta-robe"
+        },
+        {
+          "id": "mot-un-cheval",
+          "libelle": "un cheval",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-un-cheval"
+        },
+        {
+          "id": "mot-des-chevaux",
+          "libelle": "des chevaux",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-un-cheval"
+        },
+        {
+          "id": "mot-la-noix",
+          "libelle": "la noix",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-la-noix"
+        },
+        {
+          "id": "mot-les-noix",
+          "libelle": "les noix",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-la-noix"
+        },
+        {
+          "id": "mot-son-livre",
+          "libelle": "son livre",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-son-livre"
+        },
+        {
+          "id": "mot-ses-livres",
+          "libelle": "ses livres",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-son-livre"
+        }
+      ],
+      "competence": "enc.pluriel.s"
+    }
+  }
+}

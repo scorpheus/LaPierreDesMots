@@ -1,0 +1,158 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Trois ponctuations : point, question, exclamation.",
+  "id": "clairiere-guirlande-jardin-phrase-01",
+  "version": 1,
+  "titre": "Les phrases du jardin",
+  "competences": [
+    "mot.outil.frequent",
+    "comp.phrase.completee"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "phrase",
+    "habillage": "clairiere.guirlande",
+    "noeud": "clairiere-42",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Dans le jardin, une abeille danse sur la fleur rouge.",
+          "ordre": [
+            "abeille-1",
+            "abeille-2",
+            "abeille-3",
+            "abeille-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Est-ce que le chat gris est sous la table de Gobi ?",
+          "ordre": [
+            "chat-1",
+            "chat-2",
+            "chat-3",
+            "chat-4",
+            "chat-5"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Range les mots dans l’ordre de la phrase.",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Il y a un gros gâteau pour la fête de Filou !",
+          "ordre": [
+            "gateau-1",
+            "gateau-2",
+            "gateau-3",
+            "gateau-4"
+          ],
+          "motsCles": [
+            "range",
+            "les",
+            "mots",
+            "dans",
+            "ordre"
+          ]
+        }
+      ],
+      "etiquettes": [
+        {
+          "id": "abeille-1",
+          "mot": "Dans le jardin,",
+          "intrus": false
+        },
+        {
+          "id": "abeille-2",
+          "mot": "une abeille",
+          "intrus": false
+        },
+        {
+          "id": "abeille-3",
+          "mot": "danse",
+          "intrus": false
+        },
+        {
+          "id": "abeille-4",
+          "mot": "sur la fleur rouge.",
+          "intrus": false
+        },
+        {
+          "id": "chat-1",
+          "mot": "Est-ce que",
+          "intrus": false
+        },
+        {
+          "id": "chat-2",
+          "mot": "le chat gris",
+          "intrus": false
+        },
+        {
+          "id": "chat-3",
+          "mot": "est",
+          "intrus": false
+        },
+        {
+          "id": "chat-4",
+          "mot": "sous la table",
+          "intrus": false
+        },
+        {
+          "id": "chat-5",
+          "mot": "de Gobi ?",
+          "intrus": false
+        },
+        {
+          "id": "gateau-1",
+          "mot": "Il y a",
+          "intrus": false
+        },
+        {
+          "id": "gateau-2",
+          "mot": "un gros gâteau",
+          "intrus": false
+        },
+        {
+          "id": "gateau-3",
+          "mot": "pour la fête",
+          "intrus": false
+        },
+        {
+          "id": "gateau-4",
+          "mot": "de Filou !",
+          "intrus": false
+        }
+      ],
+      "competence": "mot.outil.frequent"
+    }
+  }
+}

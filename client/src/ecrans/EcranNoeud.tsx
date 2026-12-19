@@ -97,6 +97,8 @@ function texteCadreDeConsigne(moteur: string, exercice: string, texteDetaille: s
   if (exercice === 'galeries-echos-paires-01') return 'Relie les mots qui se ressemblent, comme « bain » et « pain ».';
   // T63 (parent, 19 déc. 2026) : « il n'y a que du texte […] il faut changer l'intitulé ».
   if (moteur === 'chrono' && /phrases/u.test(texteDetaille)) return 'Range les phrases dans l’ordre de l’histoire.';
+  // T59 : on range des phrases entières dans certains paniers, pas des mots.
+  if (moteur === 'tri' && /phrases/u.test(texteDetaille)) return 'Range chaque phrase dans le bon panier.';
   const cadre = cadres[moteur];
   if (cadre !== undefined) return cadre;
   if (moteur !== 'eclair') return texteDetaille;

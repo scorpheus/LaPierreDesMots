@@ -1,0 +1,164 @@
+{
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Aucune rime croisée entre les six paires.",
+  "id": "galeries-echos-rimes-paires-01",
+  "version": 1,
+  "titre": "Les mots qui riment",
+  "competences": [
+    "gph.confusion.sourde-sonore"
+  ],
+  "difficulte": 4,
+  "jeu": {
+    "moteur": "paires",
+    "habillage": "galeries.echos",
+    "noeud": "galeries-45",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Relie comme « boule » et « poule ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-lapin",
+            "paire-mouton"
+          ],
+          "motsCles": [
+            "relie",
+            "comme",
+            "boule",
+            "poule"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Relie aussi comme « boule » et « poule ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-bateau",
+            "paire-lune"
+          ],
+          "motsCles": [
+            "relie",
+            "aussi",
+            "comme",
+            "boule",
+            "poule"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Relie les autres comme « boule » et « poule ».",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-vache",
+            "paire-souris"
+          ],
+          "motsCles": [
+            "relie",
+            "les",
+            "autres",
+            "comme",
+            "boule"
+          ]
+        }
+      ],
+      "cartes": [
+        {
+          "id": "mot-lapin",
+          "libelle": "lapin",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-lapin"
+        },
+        {
+          "id": "mot-sapin",
+          "libelle": "sapin",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-lapin"
+        },
+        {
+          "id": "mot-mouton",
+          "libelle": "mouton",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-mouton"
+        },
+        {
+          "id": "mot-bouton",
+          "libelle": "bouton",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-mouton"
+        },
+        {
+          "id": "mot-bateau",
+          "libelle": "bateau",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-bateau"
+        },
+        {
+          "id": "mot-gateau",
+          "libelle": "gâteau",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-bateau"
+        },
+        {
+          "id": "mot-lune",
+          "libelle": "lune",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-lune"
+        },
+        {
+          "id": "mot-prune",
+          "libelle": "prune",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-lune"
+        },
+        {
+          "id": "mot-vache",
+          "libelle": "vache",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-vache"
+        },
+        {
+          "id": "mot-tache",
+          "libelle": "tache",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-vache"
+        },
+        {
+          "id": "mot-souris",
+          "libelle": "souris",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-souris"
+        },
+        {
+          "id": "mot-tapis",
+          "libelle": "tapis",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-souris"
+        }
+      ],
+      "competence": "gph.confusion.sourde-sonore"
+    }
+  }
+}
