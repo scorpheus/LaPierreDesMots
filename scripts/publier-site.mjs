@@ -72,8 +72,15 @@ function npm(script, options = {}) {
   });
 }
 
+let modeDirect = false;
+
 function depotPropre(cwd = RACINE) {
-  const statut = sortie('git', ['status', '--porcelain=v1', '--untracked-files=all'], cwd);
+  // En mode direct, un outil NOUVEAU posé dans `scripts/` n'arrête pas l'envoi : aucun fichier
+  // commité ne l'importe, il ne peut pas entrer dans le livrable. Tout le reste arrête toujours.
+  const statut = sortie('git', ['status', '--porcelain=v1', '--untracked-files=all'], cwd)
+    .split('\n')
+    .filter((ligne) => !(modeDirect && /^\?\? scripts\//u.test(ligne)))
+    .join('\n');
   exiger(statut === '', `Le depot doit correspondre a un commit propre avant publication :\n${statut}`);
 }
 
@@ -447,6 +454,7 @@ if (estAppeleDirectement) {
   try {
     if (mode === '--preparer') await preparerPublication();
     else if (mode === '--direct') {
+      modeDirect = true;
       await preparerPublication({ direct: true });
       await publier();
     }
