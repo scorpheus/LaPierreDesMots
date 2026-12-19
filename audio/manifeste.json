@@ -225,28 +225,6 @@
       "qcScore": 1
     },
     {
-      "cle": "cite-des-histoires-bibliotheque-histoire-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Le four est chaud ou froid ?",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c4.normal.9d4f9d04.opus",
-      "dureeMs": 2215,
-      "octets": 8364,
-      "empreinteTexte": "9d4f9d04f03d1a820e0561f24c9b2f4223cb89334d5713cb3a422ae74f844a6f",
-      "qcScore": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Le dessin est de Plume.",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c1.normal.697b15b5.opus",
-      "dureeMs": 1658,
-      "octets": 6614,
-      "empreinteTexte": "697b15b50d1e6c1e448f4861f602944bee185aca1ac27555ee21fcab25e9ea3c",
-      "qcScore": 0.9778
-    },
-    {
       "cle": "cite-des-histoires-bibliotheque-histoire-02/c2",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -267,39 +245,6 @@
       "octets": 3846,
       "empreinteTexte": "c2e31c0d127d8b19efb895793567275be29777a1439443fc5b91ff5eb2eb6e0e",
       "qcScore": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Qui est l'ami de Gobi ?",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c4.normal.52223e64.opus",
-      "dureeMs": 1600,
-      "octets": 5893,
-      "empreinteTexte": "52223e64b6c6bf73f4cb3a792d17f82c342e286de1443ed1891792644ff16759",
-      "qcScore": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-02/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Qui montre le dessin ?",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c5.normal.7770712b.opus",
-      "dureeMs": 1472,
-      "octets": 5696,
-      "empreinteTexte": "7770712b2742d3f674d01ae17b85a1449019b8678eee93fa8e75d537c81bb966",
-      "qcScore": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-02/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Le matin, Gobi trouve un mot sur la table. Sur le mot, il y a un petit dessin. Gobi montre le mot à Filou. Filou montre le dessin. Le dessin est de Plume. Puis Gobi joue avec Plume.",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-recit.normal.390119a0.opus",
-      "dureeMs": 13807,
-      "octets": 53118,
-      "empreinteTexte": "390119a078f0cee53b2a617d490465c5f6bf251d016d9a608e3d60ef231a87aa",
-      "qcScore": 0.9771
     },
     {
       "cle": "cite-des-histoires-enseigne-assemble-01/c1",
@@ -1226,50 +1171,6 @@
       "qcScore": 1
     },
     {
-      "cle": "clairiere-veillee-histoire-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Qui joue avec la pomme ?",
-      "fichier": "audio/clairiere/clairiere-veillee-histoire-01-c3.normal.d956d3fd.opus",
-      "dureeMs": 1762,
-      "octets": 7003,
-      "empreinteTexte": "d956d3fddc0c4749013064637ed5722d08236dba99b7c54ce5851f8a55e6debf",
-      "qcScore": 1
-    },
-    {
-      "cle": "clairiere-veillee-histoire-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "La lune est ronde ou petite ?",
-      "fichier": "audio/clairiere/clairiere-veillee-histoire-01-c4.normal.e3f2774c.opus",
-      "dureeMs": 2076,
-      "octets": 7741,
-      "empreinteTexte": "e3f2774cae8787e52809ae4664730dc4132b4c5b53fef7b5a1aeecc174de552d",
-      "qcScore": 1
-    },
-    {
-      "cle": "clairiere-veillee-histoire-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Gobi a chaud ou froid ?",
-      "fichier": "audio/clairiere/clairiere-veillee-histoire-01-c5.normal.91c48779.opus",
-      "dureeMs": 1971,
-      "octets": 7501,
-      "empreinteTexte": "91c48779a72aa0eb2e644ce692ec00a0326eeb7dcc88288eb10fece08c921860",
-      "qcScore": 0.8889
-    },
-    {
-      "cle": "clairiere-veillee-histoire-01/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Le soir, la nuit est noire. Gobi est dans la cabane. Il a froid. Le feu est rouge et chaud. Gobi écoute une histoire. Un lapin est sur le tapis. Il joue avec une pomme. La lune est petite et belle.",
-      "fichier": "audio/clairiere/clairiere-veillee-histoire-01-recit.normal.de1aa334.opus",
-      "dureeMs": 14907,
-      "octets": 55631,
-      "empreinteTexte": "de1aa33462c3eec9f4ecddd0c807dce620111365e6c55e2c79dc10a3e265b083",
-      "qcScore": 1
-    },
-    {
       "cle": "foret-muette-bestiaire-paires-01/c1",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -1809,50 +1710,6 @@
       "qcScore": 0.96
     },
     {
-      "cle": "foret-muette-veillee-automne-histoire-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Un hibou est sur un arbre.",
-      "fichier": "audio/foret-muette/foret-muette-veillee-automne-histoire-01-c1.normal.c0bdbf64.opus",
-      "dureeMs": 2401,
-      "octets": 9085,
-      "empreinteTexte": "c0bdbf645691bb490e8e30e8e21dc26fa0d7415f124ff232a83b69421bbae7c6",
-      "qcScore": 1
-    },
-    {
-      "cle": "foret-muette-veillee-automne-histoire-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Où sont les enfants ?",
-      "fichier": "audio/foret-muette/foret-muette-veillee-automne-histoire-01-c2.normal.9dc9845d.opus",
-      "dureeMs": 1507,
-      "octets": 5533,
-      "empreinteTexte": "9dc9845d94949c6e6d67c9852da9608d587d76ab39f011d3d9fa483ff0f0f1f3",
-      "qcScore": 1
-    },
-    {
-      "cle": "foret-muette-veillee-automne-histoire-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Qui est très grand ?",
-      "fichier": "audio/foret-muette/foret-muette-veillee-automne-histoire-01-c3.normal.41841c2d.opus",
-      "dureeMs": 1251,
-      "octets": 4858,
-      "empreinteTexte": "41841c2d7f18a1fc572d97eb69172e90453d0bd96cfffa82b5cf11effc973c00",
-      "qcScore": 1
-    },
-    {
-      "cle": "foret-muette-veillee-automne-histoire-01/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Le soir, Plume est dans la forêt. Un hibou est sur un arbre. Les enfants sont devant le feu. Un ours est très grand. Les amis ont un livre. La nuit est très noire.",
-      "fichier": "audio/foret-muette/foret-muette-veillee-automne-histoire-01-recit.normal.ed13464f.opus",
-      "dureeMs": 12707,
-      "octets": 47254,
-      "empreinteTexte": "ed13464f2aca0fe8bfffdf4d8e0ca7eb8dce3ad08acaa67922aa85bc6445499a",
-      "qcScore": 1
-    },
-    {
       "cle": "galeries-cristal-bd-01/c1",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -2018,28 +1875,6 @@
       "qcScore": 1
     },
     {
-      "cle": "galeries-echo-conte-histoire-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Le four est chaud ou froid ?",
-      "fichier": "audio/galeries/galeries-echo-conte-histoire-01-c4.normal.9d4f9d04.opus",
-      "dureeMs": 2122,
-      "octets": 7940,
-      "empreinteTexte": "9d4f9d04f03d1a820e0561f24c9b2f4223cb89334d5713cb3a422ae74f844a6f",
-      "qcScore": 1
-    },
-    {
-      "cle": "galeries-echo-conte-histoire-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Le verre est chaud ou froid ?",
-      "fichier": "audio/galeries/galeries-echo-conte-histoire-01-c5.normal.a7140e09.opus",
-      "dureeMs": 1925,
-      "octets": 7246,
-      "empreinteTexte": "a7140e092e622514485f91073d996cc7702d678cf8f8b023602b0b6dafd56a5d",
-      "qcScore": 1
-    },
-    {
       "cle": "galeries-echo-conte-histoire-01/c6",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -2051,17 +1886,6 @@
       "qcScore": 1
     },
     {
-      "cle": "galeries-echo-conte-histoire-01/c7",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Où range Gobi le pot ?",
-      "fichier": "audio/galeries/galeries-echo-conte-histoire-01-c7.normal.9349cabb.opus",
-      "dureeMs": 1716,
-      "octets": 6350,
-      "empreinteTexte": "9349cabb0a2ffd3bbe9fa52d3b427efa1c005980fd1a9f6b6171d4e9eefdfb2e",
-      "qcScore": 0.9474
-    },
-    {
       "cle": "galeries-echo-conte-histoire-01/c8",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -2070,17 +1894,6 @@
       "dureeMs": 2819,
       "octets": 10840,
       "empreinteTexte": "bfc183c8763bc1a055c3f163f049079aedc165ca3b603742ad71e62ef3e5ce7c",
-      "qcScore": 1
-    },
-    {
-      "cle": "galeries-echo-conte-histoire-01/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Gobi marche dans la grotte. Il trouve un pot et un bol. Le pot est brun. Le bol est bleu. Puis il trouve un four et un verre. Le four est chaud. Le verre est froid. Alors Gobi range le pot, le bol, le four et le verre dans son sac.",
-      "fichier": "audio/galeries/galeries-echo-conte-histoire-01-recit.normal.b6ab415e.opus",
-      "dureeMs": 18207,
-      "octets": 68819,
-      "empreinteTexte": "b6ab415e7f834796988dc149c02c9b9fc905534b801332c817d2b18999cd4c33",
       "qcScore": 1
     },
     {
@@ -6704,17 +6517,6 @@
       "qcScore": 0.96
     },
     {
-      "cle": "volcan-forge-colorie-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Colorie le grand cristal en violet.",
-      "fichier": "audio/volcan/volcan-forge-colorie-01-c5.normal.2f0b2981.opus",
-      "dureeMs": 2308,
-      "octets": 9212,
-      "empreinteTexte": "2f0b2981e1cd18fd6a547ca4a32a7b24bb49e85b1c01b45051274c082548de07",
-      "qcScore": 0.9706
-    },
-    {
       "cle": "volcan-forge-colorie-01/c6",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -7144,28 +6946,6 @@
       "qcScore": 1
     },
     {
-      "cle": "volcan-wagons-tri-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Range les mots où tu n'entends pas le même son que dans « fille ».",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c3.normal.d0caff57.opus",
-      "dureeMs": 3407,
-      "octets": 13829,
-      "empreinteTexte": "d0caff57716d034c1266bcbb8dee46ba46cb34a6617ee4bc4e58fd92f6dd5cca",
-      "qcScore": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Range les autres mots où tu n'entends pas le même son que dans « fille ».",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c4.normal.acc3aa26.opus",
-      "dureeMs": 3907,
-      "octets": 15522,
-      "empreinteTexte": "acc3aa2632ff65a67394955d485093df8161d4ab37665fbb8921b970b87c13d3",
-      "qcScore": 1
-    },
-    {
       "cle": "volcan-wagons-tri-02/c5",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -7197,17 +6977,6 @@
       "octets": 6189,
       "empreinteTexte": "7e4a06f08a02f8986a9f0698d1f0d8bc7d8da97f8e16ca1e9a9fc2192192e2de",
       "qcScore": 0.9787
-    },
-    {
-      "cle": "volcan-wagons-tri-02/wagon-droite",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "pas le même son que dans « fille »",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-wagon-droite.normal.e4211f53.opus",
-      "dureeMs": 1820,
-      "octets": 7144,
-      "empreinteTexte": "e4211f5394616980cfc802fc47b636f4db1834e199a9646acf6fdf69b2a84896",
-      "qcScore": 1
     },
     {
       "cle": "volcan-wagons-tri-02/wagon-gauche",
