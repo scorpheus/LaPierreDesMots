@@ -40,6 +40,7 @@ import { hexDeCouleur } from '@pierre/partage';
 import type { ActionEclair, ContenuEclair, EtatEclair } from '@pierre/partage';
 import { ZoneDeLecture, useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
 import type { ProprietesMoteur } from '../types.js';
@@ -341,6 +342,18 @@ export function MoteurEclair(
       data-aide={etat.niveauAide}
       data-etape={etape === undefined ? '' : etape.identifiant}
       data-regions-allumees={String(allumees.length)}
+      regle={consigne === null ? null : (
+        <RegleDuMoment
+          moteur="eclair"
+          cle={etat.indexEtape}
+          texte={tours === 0
+            ? 'Un nouveau mot t’attend.'
+            : chercheVoyelle
+              ? 'Quelle voyelle lis-tu dans ce mot ?'
+              : 'Retrouve le mot que tu viens de lire.'}
+          animationsDesactivees={animationsDesactivees}
+        />
+      )}
       scene={
         <div ref={racine} className="eclair-zone">
           {/* T10 — le repère commun, affiché sous la consigne de l'écran ; la bande haute ne
@@ -351,11 +364,6 @@ export function MoteurEclair(
               moteur="eclair"
               rang={etat.indexEtape + 1}
               total={etat.etapes.length}
-              detail={tours === 0
-                ? 'Un nouveau mot t’attend.'
-                : chercheVoyelle
-                  ? 'Quelle voyelle lis-tu dans ce mot ?'
-                  : 'Retrouve le mot que tu viens de lire.'}
               animationsDesactivees={animationsDesactivees}
             />
           )}

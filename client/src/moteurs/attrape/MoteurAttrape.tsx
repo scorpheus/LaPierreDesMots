@@ -56,6 +56,7 @@ import type { CSSProperties, ReactElement } from 'react';
 import type { ActionAttrape, ContenuAttrape, EtatAttrape } from '@pierre/partage';
 import { useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
 import type { ProprietesMoteur } from '../types.js';
@@ -609,6 +610,16 @@ export function MoteurAttrape(
       data-aide={etat.niveauAide}
       data-etape={etape === undefined ? '' : etape.identifiant}
       data-regions-allumees={String(allumees.length)}
+      regle={
+        <RegleDuMoment
+          moteur="attrape"
+          cle={etat.indexEtape}
+          texte={ciblesDeLEtape.length === 0
+            ? 'Cible suivante'
+            : `Attrape : ${ciblesDeLEtape.map((cible) => cible.libelle).join(' · ')}`}
+          animationsDesactivees={animationsDesactivees}
+        />
+      }
       scene={
         // La zone mesurée porte le décor et les cibles ; sa hauteur minimale est celle de la grille.
         <div
@@ -740,16 +751,11 @@ export function MoteurAttrape(
       }
       pied={
         <>
-          {/* T10 — le repère d'étape commun : rendu ici, affiché sous la consigne de l'écran.
-              La cible concrète est un mot à lire : style de lecture, immobile. */}
+          {/* T10 — le repère d'étape commun : rendu ici, affiché sous la consigne de l'écran. */}
           <RepereEtape
             moteur="attrape"
             rang={etat.indexEtape + 1}
             total={etat.etapes.length}
-            detail={ciblesDeLEtape.length === 0
-              ? 'Cible suivante'
-              : `À attraper : ${ciblesDeLEtape.map((cible) => cible.libelle).join(' · ')}`}
-            detailALire
             animationsDesactivees={animationsDesactivees}
           />
 

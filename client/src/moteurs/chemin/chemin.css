@@ -78,6 +78,11 @@
   line-height: var(--lecture-interligne);
 }
 
+/* Posée près du bord droit, une case n'avait que la place restante et coupait son mot en deux
+   (« mo / to » en 800×1100, 19 déc. 2026). Elle prend la largeur de son texte, celle que le moteur
+   a mesurée pour la placer. */
+.chemin__case:not([data-en-grille='oui']) { inline-size: max-content; }
+
 /* En grille d'ajustement, la taille est calculée : plus de plafond de largeur. */
 .chemin__case[data-en-grille='oui'] { max-inline-size: none; min-inline-size: 0; }
 
@@ -185,12 +190,37 @@
   text-underline-offset: 0.18em;
 }
 
-.chemin__position { font-weight: 700; }
+/* T30 (19 déc. 2026) — la lettre à chercher se voit avant d'être lue : une vignette claire bordée. */
+.chemin [data-grapheme-repere][data-lettre-seule='oui'] {
+  display: inline-block;
+  padding-inline: 0.4em;
+  border: 3px solid var(--trait);
+  border-radius: 0.35em;
+  background: var(--parchemin);
+  line-height: 1.3;
+  text-decoration-line: none;
+}
+
+/* La règle d'abord : la position du pion, déjà montrée sur la case, ne lui dispute plus l'œil. */
+.chemin__position { font-weight: 400; }
+
+/* Toute la notice grandit d'un cran (une seule taille, E08) dès que la scène a la hauteur, et
+   seulement pour une règle courte : une règle-phrase (E69) mangerait le plateau. */
+@container scene (min-height: 700px) {
+  .chemin .chemin__panneau[data-theme-role='question'][data-critere-reconnu='oui'] {
+    --question-corps: calc(var(--lecture-corps) * 1.3);
+    --question-epaisseur: 4px;
+  }
+}
+
+/* Le jaune vif de la règle du moment (questions.css). */
+.chemin .chemin__panneau[data-theme-role='question'] { --question-fond: var(--regle-fond); }
 
 /* Position et retour partagent une seule cellule : la hauteur réservée est celle du plus long. */
 .chemin__ligne-etat {
   display: grid;
   flex: 1 1 100%;
+  align-items: center;
   /* Une ligne d'état, pas un paragraphe : interligne serré comme le repère d'étape (T10). */
   line-height: 1.35;
 }

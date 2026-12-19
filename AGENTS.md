@@ -92,6 +92,13 @@ Les décisions, paramètres et mesures qui font foi sont dans `Docs/` ; ne pas i
 pédagogique. Une tranche complète et convaincante précède la généralisation.
 La publication GitHub Pages nécessite le livrable préparé puis l'accord explicite du parent.
 
+**Mode « retours en direct »** (parent, 19 déc. 2026 : « je te fais des retours avec un publish sans
+vérification […] quand tu as un gros bloc de faits, tu publies directement et nous, on rafraîchit »).
+Seulement pendant une séance où le parent dicte ses retours : un bloc commité et ses tests ciblés verts
+se publient par `node scripts/publier-site.mjs --direct`, sans redemander ni attendre la vérification
+complète. Celle-ci suit, une fois, à la fin de la séance ; un rouge trouvé après coup se corrige et se
+republie aussitôt. Hors de ces séances, la règle du paragraphe précédent s'applique.
+
 Les anciennes consignes complètes sont conservées à l'identique dans
 [leur archive](Docs/archives/consignes-avant-rehabilitation-2026-09-14.md) ; ne les charger
 que pour une question historique, pas comme seconde procédure de démarrage.

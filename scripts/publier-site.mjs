@@ -337,12 +337,8 @@ async function attendreAction(pagesCommit) {
   return { id: execution.databaseId, url: finale.url };
 }
 
-export async function preparerPublication() {
-  console.log('\n[publication] Controle local avant la campagne longue...');
-  depotPropre();
+function verificationComplete() {
   exigerAucuneCampagneConcurrente();
-  verifierEntreesLocales();
-
   console.log('\n[publication] Verification complete : reutilisation si les entrees et preuves sont inchangees...');
   const verification = npm('verifier', { codesAcceptes: [1], argumentsSupplementaires: ['--si-necessaire'] });
   if (verification.status !== 0) {
@@ -351,7 +347,26 @@ export async function preparerPublication() {
     else verifierRapportVert(etapesApresEchec);
   }
   exigerAucuneCampagneConcurrente();
-  const bilan = verifierRapportVert(lireEtapes());
+  return verifierRapportVert(lireEtapes());
+}
+
+/**
+ * MODE DIRECT — règle du parent du 19 déc. 2026, pour les séances où il dicte ses retours pendant
+ * que l'enfant joue : « un publish sans vérification, pour que nous on l'ait directement et après
+ * toi tu lanceras le truc complet ». Restent les contrôles courts (types, lint, contenu) ; la
+ * vérification complète est DIFFÉRÉE, jamais supprimée, et l'état de publication le dit.
+ */
+function controlesCourts() {
+  console.log('\n[publication] MODE DIRECT : types, lint et contenu ; verification complete DIFFEREE.');
+  for (const script of ['typescript', 'lint', 'test:contenu']) npm(script);
+  return { etapes: 3, cas: 0, verificationComplete: 'differee' };
+}
+
+export async function preparerPublication({ direct = false } = {}) {
+  console.log('\n[publication] Controle local avant la campagne longue...');
+  depotPropre();
+  verifierEntreesLocales();
+  const bilan = direct ? controlesCourts() : verificationComplete();
 
   console.log('\n[publication] Construction du livrable PWA...');
   npm('construire:pwa');
@@ -431,8 +446,12 @@ if (estAppeleDirectement) {
   const mode = modes.length === 0 ? '--preparer' : modes[0];
   try {
     if (mode === '--preparer') await preparerPublication();
+    else if (mode === '--direct') {
+      await preparerPublication({ direct: true });
+      await publier();
+    }
     else if (mode === '--publier') await publier();
-    else throw new Error('Usage : publier-site.bat [--preparer|--publier]');
+    else throw new Error('Usage : publier-site.bat [--preparer|--publier|--direct]');
   } catch (cause) {
     console.error(`\n[publication] ECHEC : ${cause instanceof Error ? cause.message : String(cause)}`);
     process.exitCode = 1;

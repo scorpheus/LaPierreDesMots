@@ -287,15 +287,16 @@ describe('moteur attrape', () => {
   it('repère d’étape : la cible concrète et l’étape courante restent visibles et évoluent', () => {
     const { container } = render(<Harnais />);
     const cartouche = () => container.querySelector<HTMLElement>('[data-repere-etape="attrape"]');
-    expect(cartouche()?.textContent).toContain('Étape 1 sur 2');
-    expect(cartouche()?.textContent).toContain('b');
+    // T30 (19 déc. 2026) : la cible a quitté la pastille pour la règle du moment, plus visible.
+    const regle = () => container.querySelector<HTMLElement>('[data-regle-du-moment="attrape"]');
+    expect(cartouche()?.textContent).toBe('Étape 1 sur 2');
+    expect(regle()?.textContent).toMatch(/^Attrape\s: b$/u);
     expect(cartouche()?.getAttribute('data-nouvelle-etape')).toBe('non');
     taper(container, ['[data-cible="lettre-b"]']);
     expect(cartouche()?.textContent).toContain('Étape 2 sur 2');
     expect(cartouche()?.getAttribute('data-nouvelle-etape')).toBe('oui');
-    expect(cartouche()?.textContent).toContain('p');
-    expect(cartouche()?.textContent).not.toContain('aussi');
-    expect(cartouche()?.textContent).not.toContain('derniers');
+    expect(regle()?.getAttribute('data-nouvelle-etape')).toBe('oui');
+    expect(regle()?.textContent).toMatch(/^Attrape\s: p$/u);
   });
 
   it('composition : le repère reste hors du décor et les prises publiées ne se recouvrent pas', () => {

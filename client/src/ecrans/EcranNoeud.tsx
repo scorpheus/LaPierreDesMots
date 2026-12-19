@@ -37,6 +37,7 @@ import { EnteteActivite } from '../composants/activite/EnteteActivite.js';
 import { CadreSceneActivite } from '../composants/activite/CadreSceneActivite.js';
 import '../styles/activites.css';
 import '../activite/socle.css';
+import { personnagesCites } from '../monde/personnages-cites.js';
 import { FenteRepereEtape, FournisseurRepereEtape } from '../activite/RepereEtape.js';
 import { ROLE_QUESTION } from '../activite/Question.js';
 import { TexteColore } from '../lecture/TexteColore.js';
@@ -462,6 +463,10 @@ export function EcranNoeud(): ReactElement {
       ? null
       : { code: definition.code, libelle: definition.libelle, asset: definition.asset };
   }, [sortie?.compagnon]);
+  const personnages = useMemo(
+    () => personnagesCites(paquet?.exercice.jeu.contenu, compagnonsDuDocument(compagnonsDocument)),
+    [paquet],
+  );
 
   if (paquet === null || codeMoteur === null) {
     // L'URL /noeud peut être rafraîchie sans paquet en mémoire. Elle reste alors un écran de
@@ -593,6 +598,7 @@ export function EcranNoeud(): ReactElement {
         surDemande={() => emettre(ACTION_AIDE)}
         aideResolue={aideDeGobi}
         compagnon={compagnonAide}
+        personnages={personnages}
         stade={requeteMonde.data?.gobi.stade ?? null}
       />
     </main>

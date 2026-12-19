@@ -14,12 +14,12 @@ it('ouvre chaque gain, agrandit sa vraie illustration et referme sans modifier l
   ] };
   const avant = structuredClone(gain);
   const { rerender } = render(<CascadeRecompense gain={gain} />);
-  for (const nom of ['Une étoile de plus !', 'Tu as franchi un palier !', 'Tu as atteint un grand palier !', /Gobi reçoit la forme/u]) {
+  for (const nom of ['Une étoile de plus !', 'Tu as franchi un palier !', /Déjà \d+ exercices réussis !/u, /Gobi reçoit la forme/u]) {
     const bouton = screen.getByRole('button', { name: nom });
     fireEvent.click(bouton);
     const fenetre = screen.getByRole('dialog');
     expect(within(fenetre).getByRole('heading').textContent).toMatch(nom);
-    if (nom instanceof RegExp) expect(within(fenetre).getByRole('img').getAttribute('src')).toContain('er.png');
+    if (nom instanceof RegExp && nom.test('Gobi reçoit la forme')) expect(within(fenetre).getByRole('img').getAttribute('src')).toContain('er.png');
     fireEvent.click(within(fenetre).getByRole('button', { name: 'Fermer' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(gain).toEqual(avant);

@@ -431,7 +431,10 @@ function PanneauReceptacle({
   const { setNodeRef, isOver } = useDroppable({ id: receptacle.id });
 
   return (
+    // Le panier ENTIER reçoit, critère compris (retour du parent, 19 déc. 2026) : au glisser, la
+    // destination est le panneau ; au toucher, la prise du bouton le recouvre (tri.css).
     <div
+      ref={setNodeRef}
       className="tri-panneau"
       style={
         {
@@ -463,7 +466,6 @@ function PanneauReceptacle({
           inventée ici, sur le modèle de `Etagere.tsx` (`aria-label` construit depuis l'objet et
           son état, jamais en dur). */}
       <button
-        ref={setNodeRef}
         type="button"
         data-receptacle={receptacle.id}
         data-attend={attend ? 'oui' : 'non'}

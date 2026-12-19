@@ -57,12 +57,12 @@ function estCadeauConcret(recompense: RecompenseObtenue): boolean {
  * disparaître l'étoile fréquente et le grand palier de l'écran, donc de la recette E2E. On le
  * célèbre sans annoncer une forme ou une région que le serveur n'a pas effectivement attribuée.
  */
-function texteDuPalier(recompense: RecompenseObtenue): string {
+function texteDuPalier(recompense: RecompenseObtenue, exercices: number): string {
   if (recompense.palier === 'etoile') {
     return 'Une étoile de plus !';
   }
   if (recompense.palier === 'rare') {
-    return 'Tu as atteint un grand palier !';
+    return `Déjà ${String(exercices)} exercices réussis !`;
   }
   return 'Tu as franchi un palier !';
 }
@@ -70,22 +70,20 @@ function texteDuPalier(recompense: RecompenseObtenue): string {
 export interface ProprietesCascadeRecompense {
   /** `null` tant que la cascade n'a pas été appliquée — l'écran reste alors sans jauge. */
   readonly gain: GainCascade | null;
+  /** Éteint en fin de région : on y fête, on n'y compte pas ce qui reste (T33). */
+  readonly avecJauges?: boolean;
 }
 
-export function CascadeRecompense({ gain }: ProprietesCascadeRecompense): ReactElement | null {
+export function CascadeRecompense({ gain, avecJauges = true }: ProprietesCascadeRecompense): ReactElement | null {
   const [selection, choisir] = useState<{ gain: GainCascade; recompense: RecompenseObtenue } | null>(null);
   if (gain === null) {
     return null;
   }
   const recompenseOuverte = selection?.gain === gain ? selection.recompense : null;
 
-  const intermediaire = gain.jauges.find((jauge) => jauge.palier === 'intermediaire');
-  const jauges = gain.jauges.map((jauge) => {
-    if (jauge.palier !== 'rare' || intermediaire === undefined) return jauge;
-    const requis = jauge.requis * intermediaire.requis;
-    const acquis = jauge.acquis * intermediaire.requis + intermediaire.acquis;
-    return { ...jauge, acquis, requis, restant: requis - acquis };
-  });
+  // Une seule jauge : la prochaine forme de Gobi, la seule qui promette un cadeau (T33, T40). Le
+  // « grand palier » comptait à rebours vers rien, et la jauge « étoile » n'avait qu'une case.
+  const jauge = gain.jauges.find((une) => une.palier === 'intermediaire');
 
   return (
     <section
@@ -120,7 +118,7 @@ export function CascadeRecompense({ gain }: ProprietesCascadeRecompense): ReactE
                   <span>Gobi reçoit la forme «&nbsp;{recompense.reference}&nbsp;».</span>
                 </>
               ) : (
-                <span>{texteDuPalier(recompense)}</span>
+                <span>{texteDuPalier(recompense, gain.etat.etoilesTotal)}</span>
               )}
               </button>
             </li>
@@ -131,7 +129,7 @@ export function CascadeRecompense({ gain }: ProprietesCascadeRecompense): ReactE
         <FenetreRecompense
           titre={estCadeauConcret(recompenseOuverte)
             ? `Gobi reçoit la forme « ${recompenseOuverte.reference} ».`
-            : texteDuPalier(recompenseOuverte)}
+            : texteDuPalier(recompenseOuverte, gain.etat.etoilesTotal)}
           surFermer={() => choisir(null)}>
           {estCadeauConcret(recompenseOuverte)
             ? <img src={urlAsset(recompenseOuverte.asset!)} alt={`Forme de Gobi : ${recompenseOuverte.reference}`} draggable={false} />
@@ -140,11 +138,9 @@ export function CascadeRecompense({ gain }: ProprietesCascadeRecompense): ReactE
       )}
 
       {/* ── et le vide qui reste : c'est lui qui donne envie de revenir (D25, point 3) */}
-      <div className="cascade-recompense-jauges">
-        {jauges.map((jauge) => (
-          <JaugePalier key={jauge.palier} jauge={jauge} enExercices={intermediaire !== undefined} />
-        ))}
-      </div>
+      {!avecJauges || jauge === undefined ? null : <div className="cascade-recompense-jauges">
+        <JaugePalier jauge={jauge} />
+      </div>}
     </section>
   );
 }

@@ -34,7 +34,7 @@ describe('Prévisualisation locale des récompenses', () => {
     expect(screen.getByText('49 nouveaux exercices réussis simulés.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Une étoile de plus !' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Tu as franchi un palier !' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Tu as atteint un grand palier !' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Déjà 49 exercices réussis !' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Gobi reçoit la forme.*er/u }));
     const fenetre = screen.getByRole('dialog');
     expect(within(fenetre).getByRole('img').getAttribute('src')).toContain('assets/coffre/formes/er.png');
@@ -43,11 +43,11 @@ describe('Prévisualisation locale des récompenses', () => {
 
   it('avance chaque réussite et garde les compteurs lors du rejeu', () => {
     render(<EcranDebugRecompenses exercicesInitiaux={23} />);
-    expect(screen.getByText(/Encore 27 nouveaux exercices réussis avant le grand palier/u)).toBeTruthy();
+    expect(screen.getByText(/Encore 2 nouveaux exercices réussis avant la prochaine forme/u)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '+1 nouvel exercice réussi' }));
-    expect(screen.getByText(/Encore 26 nouveaux exercices réussis avant le grand palier/u)).toBeTruthy();
+    expect(screen.getByText(/Encore 1 nouvel exercice réussi avant la prochaine forme/u)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Rejouer un exercice déjà acquis' }));
-    expect(screen.getByText(/Encore 26 nouveaux exercices réussis avant le grand palier/u)).toBeTruthy();
+    expect(screen.getByText(/Encore 1 nouvel exercice réussi avant la prochaine forme/u)).toBeTruthy();
     expect(screen.getByText(/24 nouveaux exercices réussis simulés/u)).toBeTruthy();
   });
 });

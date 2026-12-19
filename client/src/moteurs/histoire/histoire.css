@@ -50,12 +50,28 @@
   min-inline-size: 0;
 }
 
+/* T39 (parent, 19 déc.) : bien placée, mais « il a pas trop bien vu ». Elle prend la règle du
+   moment (grande, grasse, jaune vif), et un « ? » dit que c'est elle qu'on demande. */
 .histoire__question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
   max-inline-size: 100%;
-  padding: 0.1rem 0.85rem;
-  /* L'interligne du profil n'est jamais réduit. */
-  line-height: var(--lecture-interligne);
-  text-align: center;
+}
+
+.histoire__question::before {
+  content: '?' / '';
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: 50%;
+  background: var(--trait);
+  color: var(--parchemin);
+  font-size: 1.15em;
+  line-height: 1;
 }
 
 .histoire__lecture { font-weight: 700; }

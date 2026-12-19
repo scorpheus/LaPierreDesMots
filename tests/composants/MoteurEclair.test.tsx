@@ -323,12 +323,12 @@ describe('moteur eclair', () => {
       const { container } = render(<Harnais />);
       const plateau = container.querySelector('[data-plateau="eclair"]');
       const commande = container.querySelector('[data-plateau="commande-eclair"]');
-      const etape = container.querySelector('[data-repere-etape="eclair"]');
+      const etape = container.querySelector('[data-regle-du-moment="eclair"]');
       const controles = container.querySelector('[data-plateau="controles"]');
 
       expect(commande?.querySelector('[data-action="pret"]')).not.toBeNull();
-      // T10 — refait : le repère d'étape a quitté la bande de la commande pour la barre de
-      // consigne de l'écran ; la commande reste seule dans sa bande, hors des réponses.
+      // T30 — la phrase de l'étape est la règle du moment, sur sa rangée au-dessus de la scène ;
+      // la commande reste seule dans sa bande, hors des réponses.
       expect(etape).not.toBeNull();
       expect(commande?.parentElement?.contains(etape)).toBe(false);
       expect(commande?.parentElement?.classList.contains('eclair-barre-superieure')).toBe(true);
@@ -352,13 +352,18 @@ describe('moteur eclair', () => {
   it('rend le changement de mot explicite dans un repère stable', () => {
     const { container } = render(<HarnaisDeuxEtapes />);
     const etape = (): HTMLElement | null => container.querySelector('[data-repere-etape="eclair"]');
-    expect(etape()?.textContent).toContain('Un nouveau mot t’attend');
+    // T30 (19 déc. 2026) : la phrase a quitté la pastille pour la règle du moment, plus visible.
+    const regle = (): HTMLElement | null => container.querySelector('[data-regle-du-moment="eclair"]');
+    expect(regle()?.textContent).toContain('Un nouveau mot t’attend');
     expect(etape()?.textContent).toContain('Étape 1 sur 2');
     expect(etape()?.textContent).not.toContain('roue');
+    expect(regle()?.textContent).not.toContain('roue');
 
     taper(container, ['[data-action="pret"]']);
     taper(container, ['[data-option="opt-roue"]']);
-    expect(etape()?.textContent).toContain('Un nouveau mot t’attend');
+    expect(regle()?.textContent).toContain('Un nouveau mot t’attend');
+    expect(regle()?.getAttribute('data-nouvelle-etape')).toBe('oui');
+    expect(regle()?.textContent).not.toContain('boule');
     expect(etape()?.textContent).toContain('Étape 2 sur 2');
     // T10 — le changement d'étape est signalé par le cadre du repère.
     expect(etape()?.getAttribute('data-nouvelle-etape')).toBe('oui');
@@ -405,7 +410,7 @@ describe('moteur eclair', () => {
       act(() => {
         vi.advanceTimersByTime(5000);
       });
-      expect(container.querySelector('[data-repere-etape="eclair"]')?.textContent).toContain(
+      expect(container.querySelector('[data-regle-du-moment="eclair"]')?.textContent).toContain(
         'Quelle voyelle lis-tu',
       );
     } finally {

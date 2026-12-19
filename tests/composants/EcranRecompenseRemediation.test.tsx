@@ -114,3 +114,49 @@ describe('la sortie de préparation reprend sa destination pédagogique', () => 
     expect(api.enregistrer).not.toHaveBeenCalled();
   });
 });
+
+/** T37 et T38 (19 déc. 2026) : « normalement c'était Filou, et là c'est Gobi qui apparaît » ;
+ *  « ça a relancé le même exercice ». Continuer la région fermait la sortie. */
+describe('continuer la région garde le compagnon et compose la suite', () => {
+  const NOEUDS = ['galeries-01', 'galeries-02', 'galeries-05', 'galeries-06'];
+  const finie = { ...destination, compagnon: 'filou',
+    etapes: [{ ...destination.etapes[0]!, noeud: 'galeries-01' }] } as PlanSortie;
+
+  async function terminerEtContinuer(): Promise<ReturnType<typeof monter>['magasin']> {
+    const { magasin, client } = monter();
+    act(() => {
+      client.setQueryData(['monde', String(profil.id)], {
+        carte: { regions: [{ region: 'galeries', ordre: 2, ouverte: true, noeuds: NOEUDS }] },
+        gobi: { stade: 'oeuf', formes: [], formeActive: null }, compagnons: [], campement: [],
+      });
+      magasin.setState({ sortie: finie, paquet: paquetGaleries });
+    });
+    await waitFor(() => expect(document.querySelector('[data-action="continuer-region"]')?.textContent).toContain('Continuer'));
+    fireEvent.click(document.querySelector('[data-action="continuer-region"]')!);
+    await waitFor(() => expect(magasin.getState().ecran).toBe('noeud'));
+    return magasin;
+  }
+
+  it('reprend la sortie composée, avec Filou', async () => {
+    const suite = { ...finie, etapes: ['galeries-06', 'galeries-02', 'galeries-05'].map((noeud, i) =>
+      ({ ...destination.etapes[0]!, rang: i + 1, noeud })) } as PlanSortie;
+    api.composer.mockResolvedValue(suite);
+    api.paquet.mockResolvedValue(paquetGaleries);
+    const magasin = await terminerEtContinuer();
+    expect(api.composer).toHaveBeenCalledExactlyOnceWith(profil.id, { region: 'galeries', compagnon: 'filou' });
+    expect(api.paquet).toHaveBeenCalledExactlyOnceWith('galeries-06');
+    expect(magasin.getState().sortie).toBe(suite);
+  });
+
+  it.each([
+    ['une sortie qui resservirait un exercice réussi', () => api.composer.mockResolvedValue(finie)],
+    ['une composition impossible', () => api.composer.mockRejectedValue(new Error('409'))],
+  ])('%s : prend ceux qui restent, toujours avec Filou', async (_cas, preparer) => {
+    preparer();
+    api.paquet.mockImplementation((noeud: string) =>
+      Promise.resolve({ ...paquetGaleries, noeud: { ...paquetGaleries.noeud, id: noeud } }));
+    const sortie = (await terminerEtContinuer()).getState().sortie;
+    expect(sortie?.compagnon).toBe('filou');
+    expect(sortie?.etapes.map((etape) => etape.noeud)).toEqual(['galeries-02', 'galeries-05', 'galeries-06']);
+  });
+});

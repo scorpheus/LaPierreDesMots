@@ -95,11 +95,19 @@
   object-fit: contain;
 }
 
+/* Le cadre suit le dessin : resté à 64 px, il coupait le compagnon aux épaules (T35). */
+.ecran-activite > .gobi .compagnon-portrait--aide {
+  inline-size: var(--socle-guide);
+  block-size: var(--socle-guide);
+}
+
+/* La bulle a la hauteur de sa phrase, jamais celle de la bande : pas de ligne vide (T35). */
 .ecran-activite > .gobi > .gobi-bulle {
   grid-column: 1 / -1;
   grid-row: 3;
   justify-self: stretch;
-  align-self: stretch;
+  align-self: center;
+  max-block-size: 100%;
   min-inline-size: 0;
   min-block-size: 0;
   overflow-y: auto;
@@ -113,6 +121,21 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
+}
+
+/* Les personnages dont l'exercice parle, à côté de « Voici Plume. » (T32). */
+.ecran-activite > .gobi > .gobi-bulle:has(> .gobi-personnage) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: safe center;
+  gap: 0.25rem 0.75rem;
+}
+
+.gobi-personnage {
+  inline-size: 88px;
+  block-size: 88px;
+  object-fit: contain;
 }
 
 /*
@@ -134,6 +157,8 @@
   .ecran-activite > .gobi > :first-child { grid-column: 1; grid-row: 1 / span 2; }
   .ecran-activite > .gobi > .gobi-bulle { grid-column: 2; grid-row: 1 / span 2; }
   .ecran-activite > .gobi > :not(:first-child, .gobi-bulle) { grid-column: 3; grid-row: auto; }
+  /* Deux personnages : leurs dessins et la phrase côte à côte, la phrase se replie (T32). */
+  .ecran-activite > .gobi > .gobi-bulle:has(> .gobi-personnage) { flex-wrap: nowrap; }
   .ecran-activite > .gobi > :nth-child(3):last-child { grid-column: 3; grid-row: 1 / span 2; }
 }
 
@@ -199,6 +224,19 @@
   justify-content: center;
   min-inline-size: 0;
   min-block-size: 0;
+}
+
+/* La règle du moment sur sa rangée, HORS de la scène : les moteurs mesurent la scène (T30). */
+.disposition-moteur:has(> .disposition-moteur__regle) {
+  grid-template-areas: 'regle' 'scene' 'reserve' 'pied';
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+.disposition-moteur__regle {
+  grid-area: regle;
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
 }
 
 .disposition-moteur__reserve {

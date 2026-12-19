@@ -371,14 +371,12 @@ export function MoteurHistoire(
           cle={etat.indexEtape}
           animationsDesactivees={animationsDesactivees}
           data-plateau="etape-histoire"
-          className="histoire__question"
+          className="regle-du-moment histoire__question"
+          data-regle-du-moment="histoire"
           data-etape-courante={String(Math.min(etat.indexEtape + 1, etat.etapes.length))}
           data-etapes-total={String(etat.etapes.length)}
           aria-label={`Question actuelle : ${questionCourante?.texte ?? 'Réponds à la question.'}`}
         >
-          <span data-regle-histoire="oui" className="histoire__regle">
-            <TexteColore texte="À toi de choisir :" />
-          </span>{' '}
           <span data-cible-histoire="oui" className="histoire__lecture">
             <TexteColore texte={questionCourante?.texte ?? 'Réponds à la question.'} />
           </span>

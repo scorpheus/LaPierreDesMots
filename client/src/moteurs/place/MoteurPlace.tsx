@@ -27,6 +27,7 @@ import { ScenePlace } from './ScenePlace.js';
 import { Reserve } from './Reserve.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
+import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import './place.css';
 import { urlAsset } from '../../api/client.js';
 import { reecrireLiensAssetsDuSvg } from '../../habillages/chargeur.js';
@@ -83,6 +84,28 @@ function extraireCorpsSvg(texte: string): string | null {
     .replace(/javascript:/gi, '');
 }
 
+const RELATIONS: Readonly<Record<string, string>> = {
+  dans: 'dans',
+  sur: 'sur',
+  sous: 'sous',
+  'a-cote-de': 'à côté de',
+  devant: 'devant',
+  derriere: 'derrière',
+  entre: 'entre',
+  'au-dessus': 'au-dessus de',
+  'en-dessous': 'en dessous de',
+};
+
+/**
+ * La règle du moment, en une phrase. Le libellé d'une zone porte parfois déjà sa relation
+ * (« à côté du banc ») : elle ne se répète pas.
+ */
+function phraseDeCible(objet: string, relation: string, zone: string): string {
+  const mots = RELATIONS[relation] ?? relation;
+  const lieu = zone.startsWith(mots.replace(/ de$/u, ' d')) ? zone : `${mots} ${zone}`;
+  return `Place ${objet} ${lieu}.`;
+}
+
 export function MoteurPlace(
   proprietes: ProprietesMoteur<ContenuPlace, EtatPlace, ActionPlace>,
 ): ReactElement {
@@ -123,8 +146,8 @@ export function MoteurPlace(
 
   const etatConsigne = etat.consignes[etat.indexConsigne];
 
-  // Le cartouche local ne répète pas la règle générale de l'écran : il montre la cible
-  // concrète de l'étape, avec le dessin et sa relation spatiale. La dérivation vient de l'état
+  // La règle du moment ne répète pas la règle générale de l'écran : elle dit la cible
+  // concrète de l'étape, l'objet et sa relation spatiale. La dérivation vient de l'état
   // (dépôts restants), donc elle suit l'avancée sans changer silencieusement de cible.
   const depotCourant = etatConsigne?.depotsRestants[0];
   const elementCible = depotCourant === undefined
@@ -133,20 +156,9 @@ export function MoteurPlace(
   const zoneCible = depotCourant === undefined
     ? undefined
     : contenu.zones.find((zone) => zone.id === depotCourant.zone);
-  const relationCourte: Record<string, string> = {
-    dans: 'dans',
-    sur: 'sur',
-    sous: 'sous',
-    'a-cote-de': 'à côté de',
-    devant: 'devant',
-    derriere: 'derrière',
-    entre: 'entre',
-    'au-dessus': 'au-dessus de',
-    'en-dessous': 'en dessous de',
-  };
   const cibleCourante = elementCible === undefined || zoneCible === undefined
     ? 'Étape terminée'
-    : `À placer : ${elementCible.libelle} · ${relationCourte[zoneCible.relation] ?? zoneCible.relation} ${zoneCible.libelle}`;
+    : phraseDeCible(elementCible.libelle, zoneCible.relation, zoneCible.libelle);
 
   // La réserve peut contenir des dessins supplémentaires pour inviter à lire chaque carte,
   // mais seuls les éléments cités par une consigne sont attendus. Cette distinction doit être
@@ -300,13 +312,20 @@ export function MoteurPlace(
         }
         reserve={
           <div className="place-reserve" ref={reservePlace}>
-            {/* T10 — la cible concrète de l'étape, dans le repère commun affiché sous la consigne
-                de l'écran ; la consigne parlée reste celle d'`EcranNoeud` (R49). */}
+            {/* T10 — le rang de l'étape, dans le repère commun sous la consigne de l'écran ; la
+                consigne parlée reste celle d'`EcranNoeud` (R49). */}
             <RepereEtape
               moteur="place"
               rang={etat.indexConsigne + 1}
               total={etat.consignes.length}
-              detail={cibleCourante}
+              animationsDesactivees={animationsDesactivees}
+            />
+            {/* T30 — la règle du moment est collée à ce que l'enfant va toucher, comme au
+                coloriage (« il l'a trouvé tout de suite »). En haut, en petit, il ne la voyait pas. */}
+            <RegleDuMoment
+              moteur="place"
+              cle={etat.indexConsigne}
+              texte={cibleCourante}
               animationsDesactivees={animationsDesactivees}
             />
             <Reserve

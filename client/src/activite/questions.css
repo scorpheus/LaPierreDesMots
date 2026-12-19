@@ -20,6 +20,8 @@
   --question-fond: color-mix(in srgb, var(--soleil, #ffc93c) 28%, var(--parchemin) 72%);
   /* L'état « ça vient de changer » (nouvelle étape, nouvelle manche) : le cadre s'allume. */
   --question-fond-signal: var(--soleil, #ffc93c);
+  /* La règle du moment, plus vive : « dès que c'est jaune, c'est plus lisible » (T30). */
+  --regle-fond: color-mix(in srgb, var(--soleil, #ffc93c) 65%, var(--parchemin) 35%);
   --question-bord: var(--trait);
   --question-epaisseur: 2px;
   --question-encre: var(--trait);
@@ -62,6 +64,22 @@
 [data-theme-role='question']:not(.repere-etape) * {
   font-family: inherit;
   font-size: inherit;
+}
+
+/*
+ * La règle du moment (T30, parent, 19 déc. 2026) : « la règle est trop petite […] en haut, ils
+ * arrivent bien à voir, mais au milieu ils n'arrivent pas ». Plus grande que le texte autour,
+ * en gras, bord épais, collée à ce que l'enfant va toucher. Le corps du profil est un plancher.
+ */
+[data-theme-role='question'].regle-du-moment:not(.repere-etape) {
+  --question-corps: calc(var(--lecture-corps) * 1.2);
+  --question-epaisseur: 4px;
+  --question-fond: var(--regle-fond);
+  padding: 0.2rem 0.9rem;
+  line-height: 1.35;
+  font-weight: 800;
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* Ce qui vient de changer : le CADRE s'allume, jusqu'au toucher suivant. Le texte ne bouge pas. */

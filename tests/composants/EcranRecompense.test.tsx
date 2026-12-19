@@ -485,7 +485,7 @@ describe('les annonces correspondent à ce qui est réellement remis', () => {
     );
     const annonce = document.querySelector('.cascade-recompense')?.textContent ?? '';
     expect(annonce).toContain('Tu as franchi un palier !');
-    expect(annonce).toContain('Tu as atteint un grand palier !');
+    expect(annonce).toContain('Déjà 50 exercices réussis !');
     expect(annonce).not.toMatch(/nouvelle forme|nouvelle région|cadeau/iu);
     expect(document.querySelector('[data-recompense="intermediaire"]')).not.toBeNull();
     expect(document.querySelector('[data-recompense="rare"]')).not.toBeNull();

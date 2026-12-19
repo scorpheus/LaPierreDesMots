@@ -105,13 +105,16 @@ async function jouerLeNoeudEntier(page: Page): Promise<ReponseTentative> {
   const reponse = await accuseReception;
   expect(reponse.ok(), 'la réussite a reçu son ACK serveur').toBe(true);
   const resultat = await reponse.json() as ReponseTentative;
-  for (const jauge of resultat.gainCascade.jauges) {
-    const intermediaire = resultat.gainCascade.jauges.find((une) => une.palier === 'intermediaire')!;
-    const restant = jauge.palier === 'rare'
-      ? jauge.restant * intermediaire.requis - intermediaire.acquis
-      : jauge.restant;
-    await expect(page.locator('[data-ecran="recompense"] [data-palier="' + jauge.palier + '"]'))
-      .toHaveAttribute('data-restant', String(restant));
+  // T40 (parent, 19 déc. 2026) : une seule jauge, celle qui promet un cadeau. « On ne sait pas ce
+  // que c'est le grand palier » : il ne remettait rien, son compte à rebours a disparu.
+  const intermediaire = resultat.gainCascade.jauges.find((une) => une.palier === 'intermediaire')!;
+  // En fin de région, on fête : aucune jauge (T33).
+  const finDeRegion = resultat.gainCascade.etat.etoilesTotal === CREDITS_POUR_IMAGE;
+  await expect(page.locator('[data-ecran="recompense"]')).toHaveAttribute('data-fin-region', finDeRegion ? 'oui' : 'non');
+  await expect(page.locator('[data-ecran="recompense"] [data-palier]')).toHaveCount(finDeRegion ? 0 : 1);
+  if (!finDeRegion) {
+    await expect(page.locator('[data-ecran="recompense"] [data-palier="intermediaire"]'))
+      .toHaveAttribute('data-restant', String(intermediaire.restant));
   }
   await expect(page.locator('[data-action="voir-carte"]')).toBeEnabled();
   return resultat;
@@ -138,9 +141,6 @@ test.describe('la cascade de D25', () => {
     await expect.poll(async () => (await page.locator('[data-recompense]').evaluateAll((marques) =>
       marques.map((marque) => marque.getAttribute('data-recompense')))).sort())
       .toEqual(['etoile', 'intermediaire', 'rare']);
-    const jauges = page.locator('[data-ecran="recompense"] [data-palier]');
-    await expect(jauges).toHaveCount(3);
-    for (const jauge of await jauges.all()) expect(Number(await jauge.getAttribute('data-restant'))).toBeGreaterThanOrEqual(0);
 
     await page.evaluate(async ({ noeud, instant }) => {
       const crochets = (window as FenetreTest).__test;

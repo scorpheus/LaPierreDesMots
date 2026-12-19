@@ -42,8 +42,10 @@
   grid-template-columns: repeat(3, minmax(calc(var(--socle-image-min) + 0.5rem), 1fr));
 }
 
+/* Sous les dessins : la règle du moment doit les toucher, sans un second cadre entre les deux (T30). */
 .place-jetons__compteur {
   grid-column: 1 / -1;
+  order: 1;
   margin: 0;
   padding: 0.1rem 0.6rem;
   line-height: 1.35;
@@ -56,6 +58,12 @@
 [data-moteur='place'][data-disposition-socle='empilee'] .place-jetons {
   grid-template-columns:
     repeat(auto-fit, minmax(calc(var(--socle-image-min) + 1.25rem), 1fr));
+}
+
+/* Tablette couchée dans le navigateur (700 px de haut) : réserve à côté, la règle sur deux lignes
+   poussait la page de 9 px. On resserre les espaces, jamais les dessins ni le texte. */
+@media (orientation: landscape) and (max-height: 760px) {
+  .place-reserve, .place-jetons { gap: 0.35rem; }
 }
 
 /* Cibles ≥ 64 px (R16) ; le dessin garde 96 px au moins. */

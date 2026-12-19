@@ -317,3 +317,11 @@ Détail et mesures : [nettoyage du 30 octobre](nettoyage-socle-2026-10-30.md) §
   plus grand). Dessous, les jetons s'étalent sur une rangée.
 - **Éclair, petit écran** : quand les options passent à la ligne, la zone prend leur hauteur
   et la page défile, au lieu de les faire défiler sous un bord qui les rognait.
+
+## 11. La règle du moment (T30) — 19 décembre
+
+La pastille de la barre ne porte plus que le rang (« Étape 1 sur 3 »). Ce que l'étape DEMANDE va dans
+`RegleDuMoment`, collé à ce que l'enfant touche : au-dessus de la réserve (`place`), ou par la fente
+`regle` de `DispositionMoteur`, sur sa rangée au-dessus de la scène (`attrape`, `eclair`). Elle est
+HORS de la scène parce que les moteurs mesurent la scène pour y ranger leurs cibles. Fond
+`--regle-fond`, plus vif que `--question-fond` ; corps 1,2 fois celui du profil.

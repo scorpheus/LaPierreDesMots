@@ -27,7 +27,9 @@ const FORMATS = [
 ] as const;
 
 /** Ce qu'on DEMANDE. Communs : la consigne de la barre et le repère d'étape. */
-const QUESTIONS_COMMUNES = ['.barre-consigne [data-consigne]:not([hidden])', '[data-repere-etape]'];
+const QUESTIONS_COMMUNES = ['.barre-consigne [data-consigne]:not([hidden])', '[data-repere-etape]', '[data-regle-du-moment]'];
+/** T30 : la règle du moment porte le jaune VIF du même thème, et lui seul (`--regle-fond`). */
+const REGLES_DU_MOMENT = '[data-regle-du-moment], [data-message-chemin]';
 
 /**
  * ÉCART NOMMÉ, en attente de l'arbitrage du parent : le repère d'étape garde la police
@@ -88,7 +90,7 @@ interface Bilan {
   readonly trouves: readonly string[];
 }
 
-function relever(arg: { questions: readonly string[]; reponses: readonly string[]; exemption: string }): Bilan {
+function relever(arg: { questions: readonly string[]; reponses: readonly string[]; exemption: string; regles: string }): Bilan {
   const racine = document.querySelector('[data-ecran="noeud"]')!;
   const visible = (e: Element): boolean => {
     const r = e.getBoundingClientRect();
@@ -101,6 +103,12 @@ function relever(arg: { questions: readonly string[]; reponses: readonly string[
   document.body.appendChild(sonde);
   const fondQuestion = getComputedStyle(sonde).backgroundColor;
   sonde.remove();
+  // Une sonde NEUVE : changer le fond de la première lancerait une transition, et on lirait son départ.
+  const sondeRegle = document.createElement('span');
+  sondeRegle.style.backgroundColor = 'var(--regle-fond)';
+  document.body.appendChild(sondeRegle);
+  const fondRegle = getComputedStyle(sondeRegle).backgroundColor;
+  sondeRegle.remove();
   const fondQuestionDefini = fondQuestion !== 'rgba(0, 0, 0, 0)' && fondQuestion !== '';
   const nom = (e: Element): string => `${e.tagName.toLowerCase()}${[...e.attributes].filter((a) => a.name.startsWith('data-')).slice(0, 1).map((a) => `[${a.name}]`).join('')} « ${(e.textContent ?? '').trim().slice(0, 30)} »`;
   const textuels = (e: Element): Element[] => [e, ...e.querySelectorAll('*')]
@@ -119,7 +127,8 @@ function relever(arg: { questions: readonly string[]; reponses: readonly string[
       const tailles = [...new Set(textuels(q).map((t) => getComputedStyle(t).fontSize))];
       const fautes: string[] = [];
       if (q.getAttribute('data-theme-role') !== 'question') fautes.push('sans data-theme-role="question"');
-      if (!fondQuestionDefini || s.backgroundColor !== fondQuestion) fautes.push(`fond ${s.backgroundColor} ≠ question ${fondQuestion}`);
+      const fondAttendu = q.matches(arg.regles) ? fondRegle : fondQuestion;
+      if (!fondQuestionDefini || s.backgroundColor !== fondAttendu) fautes.push(`fond ${s.backgroundColor} ≠ question ${fondAttendu}`);
       const exemptee = tailles.length === 2 && q.matches(arg.exemption);
       if (exemptee) questionsExemptees += 1;
       else if (tailles.length > 1) fautes.push(`${String(tailles.length)} tailles de police (${tailles.join(', ')})`);
@@ -134,7 +143,7 @@ function relever(arg: { questions: readonly string[]; reponses: readonly string[
       trouves.add(selecteur);
       reponses += 1;
       const s = getComputedStyle(r);
-      const commeQuestion = r.getAttribute('data-theme-role') === 'question' || s.backgroundColor === fondQuestion
+      const commeQuestion = r.getAttribute('data-theme-role') === 'question' || s.backgroundColor === fondQuestion || s.backgroundColor === fondRegle
         || r.closest('[data-theme-role="question"]') !== null;
       if (commeQuestion) { reponsesAuThemeQuestion += 1; ecarts.push(`Q2 ${nom(r)} : porte le thème question`); }
       if (r.getAttribute('data-theme-role') === 'reponse') reponsesAuThemeReponse += 1;
@@ -176,7 +185,7 @@ for (const format of FORMATS) {
         await expect(page.locator(`[data-ecran="noeud"][data-noeud="${noeud.id}"]`)).toHaveAttribute('data-test-pret', 'oui');
         await page.evaluate(async () => document.fonts.ready);
         await deuxImages(page);
-        const b = await page.evaluate(relever, { questions, reponses, exemption: EXEMPTION_REPERE_A_LIRE });
+        const b = await page.evaluate(relever, { questions, reponses, exemption: EXEMPTION_REPERE_A_LIRE, regles: REGLES_DU_MOMENT });
         for (const cle of Object.keys(total) as (keyof typeof total)[]) total[cle] += b[cle];
         for (const t of b.trouves) trouves.add(t);
         for (const e of b.ecarts) ecarts.push(`${noeud.id} · ${e}`);

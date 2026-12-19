@@ -107,7 +107,7 @@ function RegleCourte({ texte, repere }: { texte: string; repere?: { mot: string;
   // T19 : lue en couleurs comme tout texte de lecture ; la lettre cible est marquée par un
   // soulignement de TRAIT, jamais par le bleu de l'indice de Gobi (E08, point 4).
   return <strong data-regle-courte="oui">{debut < 0 ? <TexteColore texte={texte} /> : <>
-    <TexteColore texte={texte.slice(0, debut)} /><span data-grapheme-repere="oui"><TexteColore texte={texte.slice(debut, debut + longueur)} /></span><TexteColore texte={texte.slice(debut + longueur)} />
+    <TexteColore texte={texte.slice(0, debut)} /><span data-grapheme-repere="oui" data-lettre-seule={lettre === undefined ? 'non' : 'oui'}><TexteColore texte={texte.slice(debut, debut + longueur)} /></span><TexteColore texte={texte.slice(debut + longueur)} />
   </>}</strong>;
 }
 

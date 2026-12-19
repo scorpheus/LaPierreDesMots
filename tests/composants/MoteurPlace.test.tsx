@@ -191,6 +191,22 @@ describe('MoteurPlace — les prises du contrat § 7', () => {
   });
 });
 
+describe('MoteurPlace — la règle du moment (T30)', () => {
+  it('dit chaque étape en une phrase, au-dessus des dessins, sans répéter la relation', () => {
+    render(<Harnais />);
+    const regle = (): string => (document.querySelector('[data-regle-du-moment="place"]')?.textContent ?? '').replace(/\s+/gu, ' ');
+    expect(document.querySelector('[data-regle-du-moment="place"] + [data-reserve="place"]')).not.toBeNull();
+    expect(regle()).toBe('Place un soleil dans le ciel.');
+    taperElement('soleil');
+    taperZone('ciel');
+    // Avant le 19 déc. 2026 : « un ballon · à côté de à côté du banc ».
+    expect(regle()).toBe('Place un ballon à côté du banc.');
+    taperElement('ballon');
+    taperZone('a-cote-du-banc');
+    expect(regle()).toBe('Place un oiseau sur le toit de l’école.');
+  });
+});
+
 describe('MoteurPlace — bonne réponse, mauvaise, aide, double-tap', () => {
   it('BONNE RÉPONSE : taper l’objet puis la zone le pose, et la consigne avance', () => {
     render(<Harnais />);

@@ -252,6 +252,8 @@ export const VERBES_DE_CONSIGNE = Object.freeze([
  */
 export const NOMS_DU_MONDE = Object.freeze([
   'gobi', 'filou', 'bulle', 'roc', 'plume', 'clairiere', 'galeries', 'pierre',
+  // Les paniers des noms (E79) : des noms connus de l'enfant, pas des compagnons à rencontrer.
+  'lea', 'tom', 'paris', 'lili',
   // Les deux compagnons nommés par le parent le 18 déc. 2026.
   'nenu', 'braise',
 ]);

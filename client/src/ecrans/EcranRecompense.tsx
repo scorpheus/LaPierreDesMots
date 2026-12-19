@@ -20,6 +20,7 @@ import {
   lireProgression,
   urlAsset
 } from '../api/client.js';
+import type { PlanSortie } from '@pierre/partage/pedagogie';
 import { compagnonsDuDocument, regionsDuDocument, stadesDuDocument } from '@pierre/partage/monde';
 import compagnonsDocument from '../../../contenu/monde/compagnons.json' with { type: 'json' };
 import { CascadeRecompense } from '../composants/CascadeRecompense.js';
@@ -31,6 +32,7 @@ import { PortraitDeGobi } from '../composants/Gobi.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
 import { DessinButin } from '../monde/Butin.js';
 import { useEtatJeu, useMagasin, useServices } from '../etat/services.js';
+import { regionDansLaPhrase, regionRallumee } from '../monde/nom-region.js';
 import { noeudSuivant, repriseDeRegion } from '../monde/reprise.js';
 import { jouerEffet } from '../services/audio-tone.js';
 import { effacerParticules } from '../gamefeel/particules.js';
@@ -99,7 +101,7 @@ export function texteProgressionRegionale(
       ? 'Ta sortie est terminée, et cette région aussi. '
       : 'Ta sortie est terminée. Cette région continue : ';
   }
-  return termines >= total ? 'Cette région est terminée. ' : 'Exercice terminé. ';
+  return '';
 }
 
 /** Une région est complète seulement quand son référentiel contient des nœuds et qu'ils sont tous faits. */
@@ -107,6 +109,32 @@ export function regionEstTerminee(
   progression: { readonly termines: number; readonly total: number } | null
 ): boolean {
   return progression !== null && progression.total > 0 && progression.termines >= progression.total;
+}
+
+/**
+ * La sortie qui suit une sortie finie, dans une région inachevée : même compagnon, exercices
+ * composés par le sélecteur. S'il n'a plus de quoi composer sans resservir un exercice déjà réussi,
+ * la suite prend simplement ceux qui restent.
+ */
+async function composerLaSuite(
+  profil: IdProfil,
+  precedente: PlanSortie,
+  region: PlanSortie['region'],
+  resteAFaire: readonly IdNoeud[]
+): Promise<PlanSortie> {
+  const plan = await composerSortie(profil, { region: String(region), compagnon: precedente.compagnon })
+    .catch(() => null);
+  if (plan !== null && plan.etapes.length > 0 && plan.etapes.every((etape) => resteAFaire.includes(etape.noeud))) {
+    return plan;
+  }
+  const paquets = await Promise.all(resteAFaire.slice(0, 5).map((noeud) => lirePaquetNoeud(noeud)));
+  return {
+    profil, region, compagnon: precedente.compagnon, composeeLe: precedente.composeeLe,
+    etapes: paquets.map((unPaquet, rang) => ({
+      rang: rang + 1, role: 'synthese', noeud: unPaquet.noeud.id, habillage: unPaquet.habillage.id,
+      competences: unPaquet.exercice.competences, revisions: []
+    }))
+  };
 }
 
 export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}): ReactElement {
@@ -392,6 +420,14 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
     return repriseDeRegion(laRegion.noeuds, faits);
   }, [region, paquet, requeteMonde.data, requeteProgression.data]);
 
+  /** Les exercices de la région que l'enfant n'a jamais réussis, dans l'ordre de la région. */
+  const resteAFaire = useMemo((): readonly IdNoeud[] => {
+    const laRegion = requeteMonde.data?.carte.regions.find((une) => une.region === region);
+    const faits = new Set((requeteProgression.data ?? []).filter((ligne) => ligne.etoiles > 0).map((ligne) => String(ligne.noeud)));
+    faits.add(String(paquet?.noeud.id ?? ''));
+    return (laRegion?.noeuds ?? []).filter((noeud) => !faits.has(String(noeud)));
+  }, [region, paquet, requeteMonde.data, requeteProgression.data]);
+
   const nomRegion =
     requeteRegions.data?.find((une) => String(une.region) === String(region))?.libelle ??
     String(region ?? 'la région');
@@ -501,13 +537,18 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
         });
       return;
     }
-    if (continuerRegion === null) return;
+    if (continuerRegion === null || region === null || sortie === null || profil === null) return;
     effacerParticules();
     fixerChargementSuivant(true);
-    void lirePaquetNoeud(continuerRegion)
-      .then((paquetSuivant) => {
+    // T37 et T38 (19 déc. 2026) : ce bouton FERMAIT la sortie. Le compagnon choisi disparaissait, et
+    // les exercices suivaient l'ordre brut de la région, deux voisins presque pareils d'affilée.
+    void composerLaSuite(profil.id, sortie, region, resteAFaire)
+      .then(async (plan) => {
+        const premiere = plan.etapes[0];
+        if (premiere === undefined) throw new Error('Sortie sans exercice.');
+        const paquetSuivant = await lirePaquetNoeud(premiere.noeud);
         if (!estToujoursLaTentative()) return;
-        magasin.getState().cloreSortie();
+        magasin.getState().demarrerSortie(plan);
         magasin.getState().demarrerNoeud(paquetSuivant);
       })
       .catch(() => {
@@ -515,7 +556,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
         fixerChargementSuivant(false);
         magasin.getState().naviguer('carte');
       });
-  }, [continuerRegion, magasin, estToujoursLaTentative, sortie, profil, recomposerLaSortie, regionVisee]);
+  }, [continuerRegion, region, resteAFaire, magasin, estToujoursLaTentative, sortie, profil, recomposerLaSortie, regionVisee]);
 
   const terminerSortie = useCallback((): void => {
     effacerParticules();
@@ -552,6 +593,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
       className="ecran-recompense"
       // Une seule valeur possible, aujourd'hui et toujours.
       data-fin="reussite"
+      data-fin-region={regionTerminee ? 'oui' : 'non'}
       data-animations={animationsDesactivees ? 'non' : 'oui'}
       // L'accusé du serveur est arrivé et son gain est appliqué : ce qui doit être annoncé l'est.
       // Un test qui lit les paliers annoncés attend cet état, jamais une durée.
@@ -586,7 +628,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
             className="titre recompense-titre"
             data-victoire-region={regionTerminee ? 'oui' : 'non'}
           >
-            {regionTerminee ? `${nomRegion} est rallumée !` : 'Bravo !'}
+            {regionTerminee ? regionRallumee(nomRegion) : 'Bravo !'}
           </h1>
 
           <Etoiles
@@ -598,11 +640,54 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
 
           <p className="zone-lecture recompense-message">
             {regionTerminee
-              ? `Tu as terminé tous les exercices de ${nomRegion}. La région brille de nouveau !`
+              ? `Tu as terminé tous les exercices : ${String(progressionRegionale?.total ?? 0)} sur ${String(progressionRegionale?.total ?? 0)} !`
               : FELICITATIONS[nombreEtoiles] ?? FELICITATIONS[1]}
           </p>
         </div>
       </section>
+
+      {/* T33 — les cadeaux AVANT les boutons : sous le bilan, en tablette tenue droite, ils étaient
+          hors de l'écran et rien ne disait de défiler. Une seule rangée, la nouvelle région comprise. */}
+      {compagnonRallie === null && objetRapporte === null && nomsRegionsOuvertes.length === 0 ? null : (
+        <section
+          className="recompense-region-acquis"
+          data-recompenses-region="oui"
+          aria-label="Les cadeaux de la région"
+        >
+          {compagnonRallie === null ? null : (
+            <CadeauRegion
+              titre={compagnonRallie.libelle}
+              annonce={`${compagnonRallie.libelle} rejoint ta bande !`}
+              compagnon={String(compagnonRallie.code)}
+              illustration={<img
+                src={urlAsset(String(compagnonRallie.asset))}
+                alt={compagnonRallie.libelle}
+                draggable={false}
+              />}
+            />
+          )}
+          {objetRapporte === null ? null : (
+            <CadeauRegion
+              titre={objetRapporte.libelle}
+              annonce={`${objetRapporte.libelle.charAt(0).toUpperCase()}${objetRapporte.libelle.slice(1)} rejoint le campement !`}
+              objet={String(objetRapporte.code)}
+              illustration={<DessinButin code={String(objetRapporte.code)} taille={112} />}
+              illustrationFenetre={<DessinButin code={String(objetRapporte.code)} taille={240} />}
+            />
+          )}
+          {nomsRegionsOuvertes.length === 0 ? null : (
+            <CadeauRegion
+              titre={nomsRegionsOuvertes.join(', ')}
+              regions={nomsRegionsOuvertes.join('|')}
+              illustration={<img src={urlAsset('assets/decors/carte-six-regions.png')}
+                alt="La carte du monde" draggable={false} />}
+              annonce={nomsRegionsOuvertes.length === 1
+                ? `Une nouvelle région s’ouvre : ${regionDansLaPhrase(nomsRegionsOuvertes[0] ?? '')} !`
+                : `De nouvelles régions s’ouvrent : ${nomsRegionsOuvertes.map(regionDansLaPhrase).join(', ')} !`}
+            />
+          )}
+        </section>
+      )}
 
       {/* La continuité de jeu vient immédiatement après la célébration. Les explications sur les
           étoiles et les gains restent juste dessous, mais ne peuvent plus repousser l'action
@@ -637,11 +722,10 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
             type="button"
             className="cible action-recompense action-recompense--principale"
             data-action="continuer-region"
-            data-noeud-suivant={continuerRegion === null ? undefined : String(continuerRegion)}
-            disabled={chargementSuivant || sauvegardeEnCours}
+                        disabled={chargementSuivant || sauvegardeEnCours}
             onClick={() => agirApresSauvegarde(continuerLaRegion)}
           >
-            {chargementSuivant ? 'On y va…' : recomposerLaSortie ? 'On y va !' : `Continuer ${nomRegion}`}
+            {chargementSuivant ? 'On y va…' : recomposerLaSortie ? 'On y va !' : `Continuer ${regionDansLaPhrase(nomRegion)}`}
           </button>
         )}
         {finDeSortie || regionTerminee ? (
@@ -678,59 +762,22 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
       </div>
 
       <div className="recompense-bilan">
-        {resume === null ? null : <DetailEtoiles resume={resume} />}
-        <CascadeRecompense gain={dernierGain} />
+        {/* Fin de région : la fête et les cadeaux suffisent, le détail des étoiles et les jauges
+            (« encore 35 exercices… ») restent pour les exercices ordinaires et le coffre. */}
+        {resume === null || regionTerminee ? null : <DetailEtoiles resume={resume} />}
+        <CascadeRecompense gain={dernierGain} avecJauges={!regionTerminee} />
       </div>
-      {compagnonRallie === null && objetRapporte === null ? null : (
-        <section
-          className="recompense-region-acquis"
-          data-recompenses-region="oui"
-          aria-label="Les cadeaux de la région"
-        >
-          <h2>Ta bande et ton campement grandissent !</h2>
-          <div className="recompense-region-acquis__cartes">
-            {compagnonRallie === null ? null : (
-              <CadeauRegion
-                titre={compagnonRallie.libelle}
-                annonce={`${compagnonRallie.libelle} rejoint ta bande !`}
-                compagnon={String(compagnonRallie.code)}
-                illustration={<img
-                  src={urlAsset(String(compagnonRallie.asset))}
-                  alt={compagnonRallie.libelle}
-                  draggable={false}
-                />}
-              />
-            )}
-            {objetRapporte === null ? null : (
-              <CadeauRegion
-                titre={objetRapporte.libelle}
-                annonce={`${objetRapporte.libelle} rejoint le campement !`}
-                objet={String(objetRapporte.code)}
-                illustration={<DessinButin code={String(objetRapporte.code)} taille={112} />}
-                illustrationFenetre={<DessinButin code={String(objetRapporte.code)} taille={240} />}
-              />
-            )}
-          </div>
-        </section>
-      )}
-
-      {nomsRegionsOuvertes.length === 0 ? null : (
-        <CadeauRegion
-          titre={nomsRegionsOuvertes.join(', ')}
-          regions={nomsRegionsOuvertes.join('|')}
-          illustration={<img src={urlAsset('assets/decors/carte-six-regions.png')}
-            alt="La carte du monde" draggable={false} />}
-          annonce={nomsRegionsOuvertes.length === 1
-            ? `Une nouvelle région s’ouvre : ${nomsRegionsOuvertes[0]} !`
-            : `De nouvelles régions s’ouvrent : ${nomsRegionsOuvertes.join(', ')} !`}
-        />
-      )}
-
-      {progressionRegionale === null ? null : (
+      {progressionRegionale === null || regionTerminee ? null : (
         <p
           className="zone-lecture recompense-progression"
           data-progression-regionale="oui"
         >
+          <progress
+            className="recompense-progression__barre"
+            value={progressionRegionale.termines}
+            max={progressionRegionale.total}
+            aria-hidden="true"
+          />
           {texteProgressionRegionale(
             finDeSortie,
             progressionRegionale.termines,
@@ -738,7 +785,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
           )}
           {String(Math.min(progressionRegionale.termines, progressionRegionale.total))}{' '}
           {Math.min(progressionRegionale.termines, progressionRegionale.total) === 1 ? 'exercice terminé' : 'exercices terminés'} sur{' '}
-          {String(progressionRegionale.total)} dans cette région.
+          {String(progressionRegionale.total)} dans {nomRegion === String(region) ? 'cette région' : regionDansLaPhrase(nomRegion)}.
         </p>
       )}
 

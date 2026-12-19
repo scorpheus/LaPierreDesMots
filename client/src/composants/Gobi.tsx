@@ -79,6 +79,7 @@ import { BoutonEcouter } from './BoutonEcouter.js';
 import { TexteColore } from '../lecture/TexteColore.js';
 import { urlAsset } from '../api/client.js';
 import { GOBI_VUE } from './gobi-dessin.gen.js';
+import type { PersonnageCite } from '../monde/personnages-cites.js';
 
 export interface ProprietesGobi {
   /** L'aide que le moteur propose, ou `null` quand il n'en propose aucune. */
@@ -120,6 +121,8 @@ export interface ProprietesGobi {
     readonly libelle: string;
     readonly asset: CheminAsset;
   }> | null;
+  /** Les compagnons dont l'exercice parle : Gobi les montre, l'enfant ne les a pas tous rencontrés. */
+  readonly personnages?: readonly PersonnageCite[];
   /** L'un des 5 états de l'addendum § A.2. */
   readonly animation?: EtatAnimationGobi;
   /** Taille du dessin, en pixels. 64 dans la bulle d'aide, davantage au campement. */
@@ -242,6 +245,7 @@ export function Gobi({
   cristal = null,
   libelleForme = null,
   compagnon = null,
+  personnages = [],
   animation = 'repos',
   taille = 64,
   surVoirEvolutions = null
@@ -267,7 +271,8 @@ export function Gobi({
 
   // L'invitation ne sert QUE quand Gobi n'a rien proposé. Elle ne remplace jamais une aide :
   // c'est exactement le repli qui a permis au défaut de survivre trois campagnes.
-  const texte = texteDeLAide ?? INVITE_PAR_DEFAUT;
+  const texte = texteDeLAide ??
+    (personnages.length === 0 ? INVITE_PAR_DEFAUT : `Voici ${personnages.map((p) => p.libelle).join(' et ')}.`);
 
   const dessinDeGobi = (
     <svg
@@ -343,6 +348,16 @@ export function Gobi({
         className="zone-lecture gobi-bulle"
       >
         {/* T19 : ce que Gobi dit, l'enfant le lit — en couleurs, comme tout texte de lecture. */}
+        {personnages.map((personnage) => (
+          <img
+            key={personnage.libelle}
+            className="gobi-personnage"
+            data-personnage-cite={personnage.libelle}
+            src={urlAsset(personnage.asset)}
+            alt={personnage.libelle}
+            draggable={false}
+          />
+        ))}
         <p style={{ margin: 0 }}><TexteColore texte={texte} /></p>
       </div>
 

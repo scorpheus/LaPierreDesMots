@@ -168,7 +168,10 @@ describe('moteur histoire', () => {
   it('affiche la question variable près des réponses sans jargon de rang', () => {
     const { container } = render(<Harnais />);
     const carte = container.querySelector('[data-plateau="etape-histoire"]');
-    expect(carte?.textContent).toContain('À toi de choisir');
+    // T39 (parent, 19 déc. 2026) : la question SEULE, dans la règle du moment. « À toi de choisir : »
+    // passait devant elle, et l'enfant ne voyait pas ce qu'on lui demandait.
+    expect(carte?.textContent).toBe('Le loup sort la nuit.');
+    expect(carte?.getAttribute('data-regle-du-moment')).toBe('histoire');
     expect(carte?.textContent).not.toMatch(/Étape\s+\d+\s+sur/u);
     expect(carte?.getAttribute('aria-label')).toContain('Question actuelle');
     expect(container.querySelector('[data-cible-histoire="oui"]')?.textContent).toBe(

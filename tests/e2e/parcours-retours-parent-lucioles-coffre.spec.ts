@@ -27,6 +27,7 @@ test.describe('retours parent — lucioles et coffre', () => {
       'Lis le mot. Retrouve ensuite la luciole qui porte ce mot.'
     );
     await expect(page.locator('[data-repere-etape="eclair"]')).not.toContainText('rouge');
+    await expect(page.locator('[data-regle-du-moment="eclair"]')).not.toContainText('rouge');
 
     for (const luciole of await lucioles.all()) {
       const boite = await luciole.boundingBox();
