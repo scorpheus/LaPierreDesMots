@@ -87,12 +87,16 @@ function texteCadreDeConsigne(moteur: string, exercice: string, texteDetaille: s
     colorie: 'Choisis une couleur, puis touche la bonne partie du dessin.',
     grave: 'Touche les lettres pour compléter le mot.',
     histoire: 'Lis l’histoire, puis réponds à la question.',
-    paires: 'Trouve les paires.',
     phrase: 'Touche les mots dans l’ordre pour construire la phrase.',
     place: 'Place chaque dessin au bon endroit dans l’image.',
     trace: 'Trace la lettre demandée sur l’ardoise.',
     tri: 'Range chaque mot dans le bon panier.',
   };
+  // T47 (parent, 19 déc. 2026) : « Trouve les paires » ne disait pas POURQUOI deux mots vont ensemble.
+  // La règle de l'exercice s'affiche donc telle quelle ; ici, la consigne donnait les réponses.
+  if (exercice === 'galeries-echos-paires-01') return 'Relie les mots qui se ressemblent, comme « bain » et « pain ».';
+  // T63 (parent, 19 déc. 2026) : « il n'y a que du texte […] il faut changer l'intitulé ».
+  if (moteur === 'chrono' && /phrases/u.test(texteDetaille)) return 'Range les phrases dans l’ordre de l’histoire.';
   const cadre = cadres[moteur];
   if (cadre !== undefined) return cadre;
   if (moteur !== 'eclair') return texteDetaille;
@@ -540,6 +544,7 @@ export function EcranNoeud(): ReactElement {
     >
       <EnteteActivite
         className="barre-consigne"
+        region={paquet.noeud.region}
         destination="carte"
         libelleRetour="La carte"
         nomRetour="Revenir à la carte"
@@ -572,7 +577,12 @@ export function EcranNoeud(): ReactElement {
         ) : (
           // T19 : la consigne est ce qu'on DEMANDE — thème question du socle, lue en couleurs.
           <p key={etape.id} className="activite-consigne-texte" data-consigne={etape.id} {...ROLE_QUESTION}>
-            <TexteColore texte={texteCadreDeConsigne(codeMoteur, paquet.exercice.id, etape.texte)} />
+            <TexteColore texte={texteCadreDeConsigne(
+              codeMoteur, paquet.exercice.id,
+              // `paires` laisse l'ordre libre : la première consigne porte la règle de tout le plateau.
+              // `chrono` : la première consigne dit si l'on range des images ou des phrases.
+              codeMoteur === 'paires' || codeMoteur === 'chrono' ? (etapes[0]?.texte ?? etape.texte) : etape.texte,
+            )} />
           </p>
         ))}
       </EnteteActivite>

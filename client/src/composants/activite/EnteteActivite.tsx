@@ -1,4 +1,8 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
+
+import type { CodeRegion } from '@pierre/partage';
+
+import { urlAsset } from '../../api/client.js';
 
 interface ProprietesEnteteActivite {
   readonly destination: 'carte' | 'campement';
@@ -9,6 +13,8 @@ interface ProprietesEnteteActivite {
   readonly ecoute?: ReactNode;
   readonly progression?: ReactNode;
   readonly className?: string;
+  /** T49 : la région de l'exercice, rappelée par son paysage derrière la consigne. */
+  readonly region?: CodeRegion;
 }
 
 /** La sortie et l'écoute entourent la consigne ; aucune commande ne recouvre la scène. */
@@ -21,9 +27,16 @@ export function EnteteActivite({
   ecoute,
   progression,
   className = '',
+  region,
 }: ProprietesEnteteActivite): ReactElement {
   return (
-    <header className={`zone-lecture entete-activite ${className}`}>
+    <header
+      className={`zone-lecture entete-activite ${className}`}
+      data-decor-region={region}
+      style={region === undefined ? undefined : {
+        '--decor-region': `url("${urlAsset(`assets/decors/regions/${region}.webp`)}")`,
+      } as CSSProperties}
+    >
       <button
         type="button"
         className="cible activite-retour"

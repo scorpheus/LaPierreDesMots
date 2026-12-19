@@ -35,6 +35,8 @@ export interface ProprietesEtagere {
   readonly titre?: string;
   /** Réduit seulement les vignettes dans l'album plein écran du coffre. */
   readonly compacte?: boolean;
+  /** T51 : comment se gagne la prochaine forme, écrit en clair. */
+  readonly explication?: string | null;
 }
 
 /** Le contour d'une case : plein quand elle est gagnée, en creux sinon. Jamais de cadenas. */
@@ -117,6 +119,7 @@ export function Etagere({
   etagere,
   titre = 'L’étagère de Gobi',
   compacte = false,
+  explication = null,
 }: ProprietesEtagere): ReactElement {
   const vides = etagere.nbTotal - etagere.nbObtenues;
   const [ouverte, fixerOuverte] = useState<CaseEtagere | null>(null);
@@ -142,6 +145,9 @@ export function Etagere({
           ? 'Tout est découvert.'
           : `Il reste ${String(vides)} forme${vides > 1 ? 's' : ''} à découvrir.`}
       </p>
+      {explication === null || etagere.nbObtenues === etagere.nbTotal ? null : (
+        <p className="collection-explication" data-explication-formes="oui">{explication}</p>
+      )}
       <ul
         style={{
           listStyle: 'none',

@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 2, fiche 5, « LE LAPIN QUI VOULAIT FAIRE DU VÉLO ». CORRIGÉ PRODUIT : la fiche livre huit affirmations à `reponseAttendue: null` ; le texte source les tranche une à une — « Lili essaie de monter sur le vélo, mais elle tombe plusieurs fois » (affirmation 3 : VRAI), « Le renard lui tient le guidon » (affirmation 5 : VRAI), « Lili réussit enfin à rouler toute seule » (affirmation 6, « Lili n’arrive jamais » : FAUX). Les douze ponts reprennent ces étapes VRAIES, dans leur ordre, et l’enfant les remet en marchant : c’est le seul moteur sans champ de texte qui puisse porter une chronologie, parce que le parcours EST la chronologie. Voisinage symétrique remesuré ; les trois parcours sont disjoints et aucun départ n’entre dans un parcours.",
+  "$commentaire": "Réécrit le 19 déc. 2026, retour du parent : « c'est hyper dur de savoir la suite […] est-ce que c'est fait exprès de mettre le vélo marche ? ». Les trois parcours racontaient le même lapin : chaque pont voisin semblait être une suite possible, et « Le vélo marche » voulait dire « fonctionne ». Trois histoires distinctes maintenant, un personnage chacune (le lapin et son vélo, le gâteau de Plume, Gobi sous la pluie), où chaque phrase est la conséquence de la précédente. Un pont voisin appartient toujours à une autre histoire, donc à un autre personnage. Attendu CE1, `comp.chronologie`. Tous les mots sont au lexique CE1. ORIGINE du thème : NIVEAU 2, fiche 5, « LE LAPIN QUI VOULAIT FAIRE DU VÉLO ».",
   "id": "cite-des-histoires-ponts-chemin-01",
-  "version": 1,
+  "version": 2,
   "titre": "Les ponts de livres",
   "origine": {
     "source": "fiches-origine/NIVEAU 2.pdf",
@@ -84,7 +84,7 @@
       "cases": [
         {
           "id": "pont-un",
-          "libelle": "Le lapin est dans le jardin.",
+          "libelle": "Le matin, le lapin a un vélo neuf.",
           "position": [
             120,
             140
@@ -97,7 +97,7 @@
         },
         {
           "id": "pont-deux",
-          "libelle": "Il a un vélo.",
+          "libelle": "Puis il tombe du vélo.",
           "position": [
             340,
             140
@@ -111,7 +111,7 @@
         },
         {
           "id": "pont-trois",
-          "libelle": "Le lapin tombe.",
+          "libelle": "Alors le renard porte le lapin.",
           "position": [
             560,
             140
@@ -125,7 +125,7 @@
         },
         {
           "id": "pont-quatre",
-          "libelle": "Puis le renard porte le vélo.",
+          "libelle": "Le soir, le lapin est dans son lit.",
           "position": [
             780,
             140
@@ -138,7 +138,7 @@
         },
         {
           "id": "pont-cinq",
-          "libelle": "Le lapin est sur le vélo.",
+          "libelle": "Plume a une pomme et de la farine.",
           "position": [
             120,
             340
@@ -152,7 +152,7 @@
         },
         {
           "id": "pont-six",
-          "libelle": "Le vélo marche.",
+          "libelle": "Elle coupe la pomme.",
           "position": [
             340,
             340
@@ -167,7 +167,7 @@
         },
         {
           "id": "pont-sept",
-          "libelle": "Le lapin danse.",
+          "libelle": "Puis le gâteau est dans le four.",
           "position": [
             560,
             340
@@ -182,7 +182,7 @@
         },
         {
           "id": "pont-huit",
-          "libelle": "Puis les amis sont dans le jardin.",
+          "libelle": "Alors le gâteau chaud est sur la table.",
           "position": [
             780,
             340
@@ -196,7 +196,7 @@
         },
         {
           "id": "pont-neuf",
-          "libelle": "Le matin, le lapin est dans le jardin.",
+          "libelle": "Gobi joue dans le jardin.",
           "position": [
             120,
             540
@@ -209,7 +209,7 @@
         },
         {
           "id": "pont-dix",
-          "libelle": "Puis le soleil est chaud.",
+          "libelle": "La pluie tombe sur Gobi.",
           "position": [
             340,
             540
@@ -223,7 +223,7 @@
         },
         {
           "id": "pont-onze",
-          "libelle": "Le lapin joue avec le renard.",
+          "libelle": "Alors il entre dans la maison.",
           "position": [
             560,
             540
@@ -237,7 +237,7 @@
         },
         {
           "id": "pont-douze",
-          "libelle": "Le soir, le lapin est dans son lit.",
+          "libelle": "Puis il a un chocolat chaud.",
           "position": [
             780,
             540

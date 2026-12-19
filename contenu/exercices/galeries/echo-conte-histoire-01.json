@@ -1,110 +1,274 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot S3 : la marque de bouchon est retirée de ce texte — elle nommait l'état antérieur du fichier, et un recensement par mot comptait ce contenu-ci parmi les bouchons livrés. Lot M1 — réécriture du contenu bouchon du lot A4. LE RÉCIT A CHANGÉ POUR DEUX RAISONS MESURÉES. (1) `scripts/valider-brouillons.mjs` REFUSAIT ce fichier : « récit : voit est hors du lexique CE1 », deux fois. Le mot est parti, la chaîne cesse de rougir sur un fichier livré — c'était l'un des treize refus mesurés à l'ouverture du lot. (2) Le récit oppose désormais quatre couples sourde/sonore que l'enfant doit LIRE pour répondre : pot/bol (p/b), four/verre (f/v), sac (s), et il n'y a plus de couleur qui suffise à trancher. C'est ce qui fait de cet exercice le second moteur de `gph.confusion.sourde-sonore`, avec `chrono`. `lex.couleur` reste déclarée, et sans complaisance : deux questions sur huit exigent bien de lire un nom de couleur. LE DOSAGE DES OPTIONS EST DÉLIBÉRÉ ET RESTE CELUI DE A4, ÉTENDU : `modeReponseHistoire(contenu, index)` déduit le mode du nombre d'options de CHAQUE question — 2 options donnent `vrai-faux` (p_devinette 0,50), 3 donnent `qcm-3` (0,33). Une seule question est en vrai/faux, et c'est la PREMIÈRE : celle dont la réussite doit être quasi certaine. Les sept suivantes sont à trois options, conformément à D13 qui nomme le vrai/faux comme le format le moins informatif. DEUX CONTRAINTES MESURÉES. (1) `acquis` n'est jamais remis à zéro : les huit bonnes réponses sont huit options distinctes, et les huit jeux d'options sont deux à deux disjoints — un leurre ne peut donc jamais être une bonne réponse déjà consommée, c'est-à-dire un bouton mort sous le doigt. (2) Le récit reste consultable pendant les questions (`recitVisible`, action `basculerRecit`) et relire est GRATUIT (R15) — le texte n'est jamais retiré à un enfant qui déchiffre encore (D14).",
+  "$commentaire": "Réécrit le 19 déc. 2026, demande du parent (« corrige les histoires en vraies petites histoires qui soient carrément mieux ») : Gobi rangeait un four chaud dans son sac, et le conte de l'écho n'avait pas d'écho. Les paires sourde/sonore que l'enfant doit LIRE restent : pot/bol, brun/bleu, bol/balle/bille. Bonnes réponses toutes portées par des options distinctes (`partage/src/moteurs/histoire/validation.ts`). Tous les mots sont au lexique CE1 déclaré (`scripts/generer-phonologie.mjs`).",
   "id": "galeries-echo-conte-histoire-01",
-  "version": 2,
+  "version": 3,
   "titre": "Le conte de l’écho",
-  "competences": ["gph.confusion.sourde-sonore", "comp.consigne.simple", "lex.couleur"],
+  "competences": [
+    "gph.confusion.sourde-sonore",
+    "comp.consigne.simple",
+    "lex.couleur"
+  ],
   "difficulte": 3,
   "jeu": {
     "moteur": "histoire",
     "habillage": "galeries.echo-conte",
     "noeud": "galeries-10",
-    "etoiles": { "sansAide": true, "sansErreur": true },
-    "aideGobi": ["relire-consigne", "souffle-syllabe", "surligne-graphene", "montre-couleur"],
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "surligne-graphene",
+      "montre-couleur"
+    ],
     "contenu": {
       "titre": "Le conte de l’écho",
-      "recit": "Gobi marche dans la grotte. Il trouve un pot et un bol. Le pot est brun. Le bol est bleu. Puis il trouve un four et un verre. Le four est chaud. Le verre est froid. Alors Gobi range le pot, le bol, le four et le verre dans son sac.",
+      "recit": "Gobi marche dans la grotte. Il trouve un pot brun et un bol bleu. Dans le pot, il y a de la soupe ! Gobi porte le pot sur le feu. Vite, la soupe est chaude ! Gobi a un bol plein : « C’est bon ! » Une voix répète : « Bon ! Bon ! » Qui est là ? C’est l’écho de la grotte ! Alors Gobi joue avec l’écho.",
       "audioRecit": null,
       "questions": [
         {
           "id": "c1",
           "texte": "Gobi trouve un pot.",
           "audio": null,
-          "options": ["q1-oui", "q1-non"],
+          "options": [
+            "q1-oui",
+            "q1-non"
+          ],
           "reponse": "q1-oui",
-          "motsCles": ["gobi", "trouve", "pot"]
-        },
-        {
-          "id": "c2",
-          "texte": "Le pot est brun ou bleu ?",
-          "audio": null,
-          "options": ["q2-brun", "q2-bleu", "q2-vert"],
-          "reponse": "q2-brun",
-          "motsCles": ["pot", "brun", "bleu"]
-        },
-        {
-          "id": "c3",
-          "texte": "Le bol est brun ou bleu ?",
-          "audio": null,
-          "options": ["q3-bleu", "q3-brun", "q3-noir"],
-          "reponse": "q3-bleu",
-          "motsCles": ["bol", "brun", "bleu"]
-        },
-        {
-          "id": "c4",
-          "texte": "Le four est chaud ou froid ?",
-          "audio": null,
-          "options": ["q4-chaud", "q4-froid", "q4-doux"],
-          "reponse": "q4-chaud",
-          "motsCles": ["four", "chaud", "froid"]
-        },
-        {
-          "id": "c5",
-          "texte": "Le verre est chaud ou froid ?",
-          "audio": null,
-          "options": ["q5-froid", "q5-chaud", "q5-doux"],
-          "reponse": "q5-froid",
-          "motsCles": ["verre", "chaud", "froid"]
+          "motsCles": [
+            "gobi",
+            "trouve",
+            "pot"
+          ]
         },
         {
           "id": "c6",
           "texte": "Où marche Gobi ?",
           "audio": null,
-          "options": ["q6-grotte", "q6-ville", "q6-cour"],
+          "options": [
+            "q6-grotte",
+            "q6-ville",
+            "q6-cour"
+          ],
           "reponse": "q6-grotte",
-          "motsCles": ["où", "marche", "gobi"]
+          "motsCles": [
+            "où",
+            "marche",
+            "gobi"
+          ]
         },
         {
-          "id": "c7",
-          "texte": "Où range Gobi le pot ?",
+          "id": "c2",
+          "texte": "Le pot est brun ou bleu ?",
           "audio": null,
-          "options": ["q7-sac", "q7-poche", "q7-cahier"],
-          "reponse": "q7-sac",
-          "motsCles": ["où", "range", "pot"]
+          "options": [
+            "q2-brun",
+            "q2-bleu",
+            "q2-vert"
+          ],
+          "reponse": "q2-brun",
+          "motsCles": [
+            "pot",
+            "brun",
+            "bleu"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Le bol est brun ou bleu ?",
+          "audio": null,
+          "options": [
+            "q3-bleu",
+            "q3-brun",
+            "q3-noir"
+          ],
+          "reponse": "q3-bleu",
+          "motsCles": [
+            "bol",
+            "brun",
+            "bleu"
+          ]
         },
         {
           "id": "c8",
           "texte": "Gobi trouve un bol ou une balle ?",
           "audio": null,
-          "options": ["q8-bol", "q8-balle", "q8-bille"],
+          "options": [
+            "q8-bol",
+            "q8-balle",
+            "q8-bille"
+          ],
           "reponse": "q8-bol",
-          "motsCles": ["trouve", "bol", "balle"]
+          "motsCles": [
+            "trouve",
+            "bol",
+            "balle"
+          ]
+        },
+        {
+          "id": "c11",
+          "texte": "Dans le pot, il y a…",
+          "audio": null,
+          "options": [
+            "q11-a",
+            "q11-b",
+            "q11-c"
+          ],
+          "reponse": "q11-a",
+          "motsCles": [
+            "pot"
+          ]
+        },
+        {
+          "id": "c12",
+          "texte": "Où Gobi porte-t-il le pot ?",
+          "audio": null,
+          "options": [
+            "q12-a",
+            "q12-b",
+            "q12-c"
+          ],
+          "reponse": "q12-a",
+          "motsCles": [
+            "où",
+            "porte",
+            "pot"
+          ]
+        },
+        {
+          "id": "c13",
+          "texte": "Qui répète « Bon ! Bon ! » ?",
+          "audio": null,
+          "options": [
+            "q13-a",
+            "q13-b",
+            "q13-c"
+          ],
+          "reponse": "q13-a",
+          "motsCles": [
+            "qui",
+            "répète"
+          ]
         }
       ],
       "options": [
-        { "id": "q1-oui", "libelle": "oui", "confusionAvec": null },
-        { "id": "q1-non", "libelle": "non", "confusionAvec": "oui" },
-        { "id": "q2-brun", "libelle": "brun", "confusionAvec": null },
-        { "id": "q2-bleu", "libelle": "bleu", "confusionAvec": "brun" },
-        { "id": "q2-vert", "libelle": "vert", "confusionAvec": "brun" },
-        { "id": "q3-bleu", "libelle": "bleu", "confusionAvec": null },
-        { "id": "q3-brun", "libelle": "brun", "confusionAvec": "bleu" },
-        { "id": "q3-noir", "libelle": "noir", "confusionAvec": "bleu" },
-        { "id": "q4-chaud", "libelle": "chaud", "confusionAvec": null },
-        { "id": "q4-froid", "libelle": "froid", "confusionAvec": "chaud" },
-        { "id": "q4-doux", "libelle": "doux", "confusionAvec": "chaud" },
-        { "id": "q5-froid", "libelle": "froid", "confusionAvec": null },
-        { "id": "q5-chaud", "libelle": "chaud", "confusionAvec": "froid" },
-        { "id": "q5-doux", "libelle": "doux", "confusionAvec": "froid" },
-        { "id": "q6-grotte", "libelle": "dans la grotte", "confusionAvec": null },
-        { "id": "q6-ville", "libelle": "dans la ville", "confusionAvec": "dans la grotte" },
-        { "id": "q6-cour", "libelle": "dans la cour", "confusionAvec": "dans la grotte" },
-        { "id": "q7-sac", "libelle": "dans son sac", "confusionAvec": null },
-        { "id": "q7-poche", "libelle": "dans sa poche", "confusionAvec": "dans son sac" },
-        { "id": "q7-cahier", "libelle": "dans son cahier", "confusionAvec": "dans son sac" },
-        { "id": "q8-bol", "libelle": "un bol", "confusionAvec": null },
-        { "id": "q8-balle", "libelle": "une balle", "confusionAvec": "un bol" },
-        { "id": "q8-bille", "libelle": "une bille", "confusionAvec": "un bol" }
+        {
+          "id": "q1-oui",
+          "libelle": "oui",
+          "confusionAvec": null
+        },
+        {
+          "id": "q1-non",
+          "libelle": "non",
+          "confusionAvec": "oui"
+        },
+        {
+          "id": "q6-grotte",
+          "libelle": "dans la grotte",
+          "confusionAvec": null
+        },
+        {
+          "id": "q6-ville",
+          "libelle": "dans la ville",
+          "confusionAvec": "dans la grotte"
+        },
+        {
+          "id": "q6-cour",
+          "libelle": "dans la cour",
+          "confusionAvec": "dans la grotte"
+        },
+        {
+          "id": "q2-brun",
+          "libelle": "brun",
+          "confusionAvec": null
+        },
+        {
+          "id": "q2-bleu",
+          "libelle": "bleu",
+          "confusionAvec": "brun"
+        },
+        {
+          "id": "q2-vert",
+          "libelle": "vert",
+          "confusionAvec": "brun"
+        },
+        {
+          "id": "q3-bleu",
+          "libelle": "bleu",
+          "confusionAvec": null
+        },
+        {
+          "id": "q3-brun",
+          "libelle": "brun",
+          "confusionAvec": "bleu"
+        },
+        {
+          "id": "q3-noir",
+          "libelle": "noir",
+          "confusionAvec": "bleu"
+        },
+        {
+          "id": "q8-bol",
+          "libelle": "un bol",
+          "confusionAvec": null
+        },
+        {
+          "id": "q8-balle",
+          "libelle": "une balle",
+          "confusionAvec": "un bol"
+        },
+        {
+          "id": "q8-bille",
+          "libelle": "une bille",
+          "confusionAvec": "un bol"
+        },
+        {
+          "id": "q11-a",
+          "libelle": "de la soupe",
+          "confusionAvec": null
+        },
+        {
+          "id": "q11-b",
+          "libelle": "du sable",
+          "confusionAvec": "de la soupe"
+        },
+        {
+          "id": "q11-c",
+          "libelle": "du bois",
+          "confusionAvec": "de la soupe"
+        },
+        {
+          "id": "q12-a",
+          "libelle": "sur le feu",
+          "confusionAvec": null
+        },
+        {
+          "id": "q12-b",
+          "libelle": "sur le lit",
+          "confusionAvec": "sur le feu"
+        },
+        {
+          "id": "q12-c",
+          "libelle": "sur son dos",
+          "confusionAvec": "sur le feu"
+        },
+        {
+          "id": "q13-a",
+          "libelle": "l’écho de la grotte",
+          "confusionAvec": null
+        },
+        {
+          "id": "q13-b",
+          "libelle": "un loup",
+          "confusionAvec": "l’écho de la grotte"
+        },
+        {
+          "id": "q13-c",
+          "libelle": "un chat",
+          "confusionAvec": "l’écho de la grotte"
+        }
       ],
       "competence": "gph.confusion.sourde-sonore"
     }

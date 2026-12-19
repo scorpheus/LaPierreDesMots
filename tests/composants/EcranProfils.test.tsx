@@ -45,7 +45,15 @@ vi.mock('@client/api/client', async (importOriginal) => {
     },
     // Les trois appels de `PastilleSortie` (D46). Sans eux, la pastille reste en attente et
     // la moitié de l'écran ne se rend jamais.
-    lireMonde: () => Promise.resolve(mondeDeTest()),
+    // T45 : une sortie ne joue que des exercices de sa région. Le monde porte donc ceux du plan servi.
+    lireMonde: () => {
+      const monde = mondeDeTest();
+      return Promise.resolve({ ...monde, carte: { ...monde.carte, regions: monde.carte.regions.map((une) => ({
+        ...une,
+        noeuds: une.noeuds.length === 0 ? une.noeuds
+          : [...new Set([...une.noeuds.map(String), ...['04', '05', '06'].map((rang) => `${String(une.region)}-${rang}`)])]
+      })) } });
+    },
     lireProgression: () => Promise.resolve(progressionServie),
     composerSortie: (_profil: string, demande: unknown) => {
       demandesDeSortie.push(demande);

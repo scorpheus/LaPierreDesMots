@@ -119,6 +119,9 @@ function usePageDefilante(): boolean {
 const LARGEUR_COLONNE_MIN = 112;
 const COLONNES_PAR_DEFAUT = 4;
 
+/** Nombre d'essais de grille en débordement avant de découper le plateau (T57). */
+const ESSAIS_AVANT_CONFIRMATION = 4;
+
 interface DispositionGrille {
   readonly colonnes: number;
   readonly serree: boolean;
@@ -589,6 +592,18 @@ export function MoteurPaires(
         if (!actif) return;
         const deborde = carteTronquee(noeud) || (hauteurBornee(noeud) && debordementReel(noeud) > 1);
         if (!deborde && corrections >= 2) return;
+        // T57 (19 déc. 2026) : quand AUCUNE des deux grilles en balance ne tient, la correction sans
+        // borne clignotait à chaque image (mesuré : cite-des-histoires-12 en 800×1100, 2 mélanges sur
+        // 5), et chaque essai annulait la confirmation qui aurait ajouté une vague. Au bout de quatre
+        // essais, le débordement est confirmé une fois : une vague de plus, puis plus rien ne bouge.
+        if (corrections >= ESSAIS_AVANT_CONFIRMATION) {
+          if (corrections === ESSAIS_AVANT_CONFIRMATION) {
+            corrections += 1;
+            cancelAnimationFrame(confirmation);
+            ajuster(true);
+          }
+          return;
+        }
         const avant = `${noeud.style.getPropertyValue('--paires-colonnes')}|${noeud.style.getPropertyValue('--paires-image')}|${noeud.dataset['serree'] ?? ''}`;
         ajuster(false);
         if (`${noeud.style.getPropertyValue('--paires-colonnes')}|${noeud.style.getPropertyValue('--paires-image')}|${noeud.dataset['serree'] ?? ''}` !== avant) corrections += 1;

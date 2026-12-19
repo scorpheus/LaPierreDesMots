@@ -32,6 +32,8 @@ export interface DestinationRegion {
   readonly conseillee: boolean;
   /** Nœuds réellement acquis pour ce profil ; aucune déduction par position. */
   readonly noeudsAcquis: ReadonlySet<string>;
+  /** T51 : la meilleure note de chaque exercice déjà joué, de 1 à 3 étoiles. */
+  readonly etoilesParNoeud: ReadonlyMap<string, number>;
   /** La région est ouverte dans le monde ou entièrement acquise et donc revisitable. */
   readonly jouable: boolean;
 }

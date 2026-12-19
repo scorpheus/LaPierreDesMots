@@ -1,8 +1,8 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Lot contenu-langue du chantier « finir le français » (18 déc. 2026), décision du parent : monter le niveau en AJOUTANT à la fin de la région (audit-niveau-lecture-ce1-ce2.md § 4). Vocabulaire et orthographe lexicale (piste 8) : la lettre muette finale se retrouve par un mot de la même famille (attendu CE1). Chaque paire fait ENTENDRE la lettre que le premier mot tait : camp/campagne, drap/drapeau, grand/grande, vert/verte, rond/ronde, froid/froide. Tous les mots sont au lexique CE1.",
+  "$commentaire": "Revu le 19 déc. 2026, retour du parent : « je vois pas le rapport avec drap et drapeau et camp et campagne. C'est juste des paires parce que ça commence pareil ? ». Deux règles se mélangeaient : la famille de mots et le féminin. Une seule reste, la même partout : le mot et son féminin, où la lettre muette se met à s'entendre (petit/petite, gris/grise, grand/grande, vert/verte, rond/ronde, froid/froide). La consigne montre l'exemple. Attendu CE1, `gph.finale.muette`. Tous les mots sont au lexique CE1.",
   "id": "foret-muette-bestiaire-familles-paires-01",
-  "version": 1,
-  "titre": "Les familles qui font parler les lettres",
+  "version": 2,
+  "titre": "Un grand, une grande",
   "competences": [
     "gph.finale.muette"
   ],
@@ -23,22 +23,22 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Relie un mot et le mot de sa famille.",
+          "texte": "Relie comme « haut » et « haute ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
-            "paire-camp",
-            "paire-drap"
+            "paire-petit",
+            "paire-gris"
           ],
           "motsCles": [
             "relie",
-            "mot",
-            "famille"
+            "haut",
+            "haute"
           ]
         },
         {
           "id": "c2",
-          "texte": "Relie aussi un mot et le mot de sa famille.",
+          "texte": "Relie aussi comme « haut » et « haute ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -47,13 +47,13 @@
           ],
           "motsCles": [
             "relie",
-            "mot",
-            "famille"
+            "haut",
+            "haute"
           ]
         },
         {
           "id": "c3",
-          "texte": "Relie les derniers mots de la même famille.",
+          "texte": "Relie les derniers mots comme « haut » et « haute ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -62,39 +62,39 @@
           ],
           "motsCles": [
             "relie",
-            "mot",
-            "famille"
+            "haut",
+            "haute"
           ]
         }
       ],
       "cartes": [
         {
-          "id": "mot-camp",
-          "libelle": "camp",
+          "id": "mot-petit",
+          "libelle": "petit",
           "face": "mot",
           "asset": null,
-          "paire": "paire-camp"
+          "paire": "paire-petit"
         },
         {
-          "id": "mot-campagne",
-          "libelle": "campagne",
+          "id": "mot-petite",
+          "libelle": "petite",
           "face": "mot",
           "asset": null,
-          "paire": "paire-camp"
+          "paire": "paire-petit"
         },
         {
-          "id": "mot-drap",
-          "libelle": "drap",
+          "id": "mot-gris",
+          "libelle": "gris",
           "face": "mot",
           "asset": null,
-          "paire": "paire-drap"
+          "paire": "paire-gris"
         },
         {
-          "id": "mot-drapeau",
-          "libelle": "drapeau",
+          "id": "mot-grise",
+          "libelle": "grise",
           "face": "mot",
           "asset": null,
-          "paire": "paire-drap"
+          "paire": "paire-gris"
         },
         {
           "id": "mot-grand",

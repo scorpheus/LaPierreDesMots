@@ -17,6 +17,7 @@ import type { ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { EtatMonde } from '@pierre/partage';
 import { construireEtagere } from '@pierre/partage/monde';
+import { jaugesDe } from '@pierre/partage/recompenses';
 import { lireMonde, urlAsset } from '../api/client.js';
 import { useEtatJeu } from '../etat/services.js';
 import { DessinButin } from '../monde/Butin.js';
@@ -238,6 +239,12 @@ export function EcranCoffre({
   const catalogue = useCatalogueFormes();
   const etagere = construireEtagere(catalogue, monde?.gobi.formes ?? []);
 
+  // T51 : « de dire voilà, on en attend ». La règle vient des seuils en données, jamais d'un chiffre écrit ici.
+  const seuils = useEtatJeu((etat) => etat.seuils);
+  const prochaineForme = seuils === null || monde?.cascade === undefined
+    ? null
+    : (jaugesDe(monde.cascade, seuils).find((jauge) => jauge.palier === 'intermediaire') ?? null);
+
   const nbEclats = regions.filter((region) => region.eclatObtenuLe !== null).length;
 
   return (
@@ -297,7 +304,13 @@ export function EcranCoffre({
           aria-label="Les formes de Gobi"
           data-collection-titre="formes"
         >
-          <Etagere etagere={etagere} titre="Les formes de Gobi" compacte />
+          <Etagere
+            etagere={etagere}
+            titre="Les formes de Gobi"
+            compacte
+            explication={prochaineForme === null ? null
+              : `Réussis ${String(prochaineForme.requis)} nouveaux exercices pour gagner une forme. Encore ${String(prochaineForme.restant)} !`}
+          />
         </section>
 
         <CollectionMaths

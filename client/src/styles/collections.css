@@ -147,6 +147,7 @@
 .collection-coffre--formes { grid-column: 1 / -1; }
 .collection-coffre-titre { margin: 0 0 .35rem; font-size: 1.5rem; }
 .collection-progression { margin: 0 0 .65rem; }
+.collection-explication { inline-size: fit-content; margin: 0 0 .65rem; padding: .35rem .9rem; border: 2px solid var(--trait); border-radius: 1rem; background: var(--soleil); font-weight: 700; }
 .liste-cases-coffre { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .case-coffre-porte { display: contents; }
 .case-coffre { box-sizing: border-box; inline-size: 10rem; min-block-size: 11rem; flex-direction: column; gap: .35rem; color: inherit; border: var(--epaisseur-trait) solid transparent; border-radius: var(--rayon-carte); background: color-mix(in srgb, var(--parchemin) 88%, var(--grisaille)); box-shadow: 0 .15rem 0 rgb(27 36 64 / 12%); transition: transform 120ms ease, box-shadow 120ms ease; }

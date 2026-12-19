@@ -193,6 +193,7 @@ export function MoteurColorie(
         <PaletteConsigne
           consignes={contenu.consignes}
           indexConsigne={etat.indexConsigne}
+          nombreRestant={etatConsigne?.ciblesRestantes.length ?? 0}
           nuancier={contenu.nuancierAutorise}
           couleurChoisie={etat.couleurChoisie}
           niveauAide={etatConsigne === undefined ? 'aucune' : etatConsigne.niveauAide}

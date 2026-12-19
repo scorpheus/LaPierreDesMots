@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Le lion est un animal. Relie de même deux mots.",
+          "texte": "Relie comme « animal » et « lion ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -38,7 +38,7 @@
         },
         {
           "id": "c2",
-          "texte": "Relie aussi deux mots de même.",
+          "texte": "Relie aussi comme « animal » et « lion ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -52,7 +52,7 @@
         },
         {
           "id": "c3",
-          "texte": "Relie les derniers mots de même.",
+          "texte": "Relie les derniers mots comme « animal » et « lion ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [

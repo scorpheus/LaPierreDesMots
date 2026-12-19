@@ -24,13 +24,28 @@ for (const format of formats) for (const fiche of fiches) {
         etapes: plan.etapes.map((etape) => ({ ...etape, noeud: fiche.id })),
       } });
     });
+    // T45 (19 déc. 2026) : une sortie reste dans sa région. La fixture range donc le plateau demandé
+    // parmi les exercices de la Clairière, au lieu de l'imposer depuis une autre région.
+    await page.route('**/api/profils/*/monde', async (route) => {
+      const reponse = await route.fetch();
+      const monde = await reponse.json() as { carte: { regions: { region: string; noeuds: string[] }[] } };
+      for (const region of monde.carte.regions) {
+        region.noeuds = region.noeuds.filter((noeud) => noeud !== fiche.id);
+        if (region.region === 'clairiere') region.noeuds.push(fiche.id);
+      }
+      await route.fulfill({ response: reponse, json: monde });
+    });
     await choisirLeProfil(page, 'PairesCadrees');
     const vue = await ouvrirVueRegion(page, 'clairiere');
+    // Le monde gardé en mémoire peut précéder la fixture : on part quand l'exercice est dans la région.
+    await expect(vue.locator(`[data-lieu="${fiche.id}"]`)).toHaveCount(1);
     await vue.locator('[data-depart="clairiere"]').click();
     await page.locator('[data-confirmer-depart]').click();
     await expect(page.locator('[data-ecran="noeud"]')).toHaveAttribute('data-test-pret', 'oui');
     await expect(page.locator('[data-progression-sortie]')).toContainText('Exercice 1 sur');
-    await expect(page.getByText('Trouve les paires.', { exact: true })).toHaveCount(1);
+    // T47 : la consigne dit la RÈGLE des paires, jamais le seul « Trouve les paires. ».
+    await expect(page.locator('.activite-consigne-texte')).toHaveText(/\S/u);
+    await expect(page.getByText('Trouve les paires.', { exact: true })).toHaveCount(0);
     await expect(page.locator('[data-moteur="paires"]')).toBeVisible();
     await attendreGeometrieStable(page);
     await test.info().attach('composition', { contentType: 'application/json', body: JSON.stringify(await page.locator('main, .barre-consigne, .scene-noeud, [data-repere-etape], [data-plateau], .gobi, .gobi-bulle').evaluateAll((elements) => elements.map((element) => ({

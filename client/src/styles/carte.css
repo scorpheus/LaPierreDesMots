@@ -39,6 +39,10 @@
 .vue-region__chemin li { position: relative; display: grid; place-items: center; inline-size: var(--diametre-lieu); block-size: var(--diametre-lieu); border: 2px solid var(--trait); border-radius: 50%; background: var(--parchemin); box-shadow: 0 4px 0 var(--trait); font-size: 1.15rem; font-weight: 700; line-height: 1.1; text-align: center; }
 
 .vue-region__lieu { position: relative; z-index: 1; inline-size: var(--diametre-lieu); block-size: var(--diametre-lieu); min-block-size: var(--cible-min); padding: 0; border-radius: 50%; font-size: 1.15rem; line-height: 1.1; }
+/* T51 — les étoiles gagnées, sous le numéro, dans le même rond. */
+.vue-region__lieu { display: grid; align-content: center; justify-items: center; gap: 2px; }
+.vue-region__etoiles { inline-size: 46px; block-size: 15px; }
+.vue-region__scene > .vue-region__ameliorer { inline-size: fit-content; margin-block-start: 1.25rem; padding: .35rem 1rem; border-radius: 1rem; background: var(--parchemin); font-size: 1.125rem; }
 .vue-region__numero { display: grid; place-items: center; inline-size: 100%; block-size: 100%; }
 .vue-region__chemin li:not(:last-child)::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 100%; inline-size: max(12px, calc((100cqw + 12px) / var(--colonnes-chemin) - var(--diametre-lieu))); border-block-start: 3px dashed var(--parchemin); filter: drop-shadow(0 1px 1px var(--trait)); pointer-events: none; }
 .vue-region__chemin li[data-sens-chemin="retour"]::after { inset-inline-start: auto; inset-inline-end: 100%; }

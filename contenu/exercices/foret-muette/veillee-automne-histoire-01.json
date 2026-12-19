@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Le récit est écrit POUR ses liaisons : « un hibou », « un arbre », « un ours », « les amis », « les enfants ». Six phrases très courtes — l'enfant déchiffre encore (D14) — et le récit reste consultable pendant les questions (`recitVisible`, action `basculerRecit`), relire étant GRATUIT (R15). L'ordre des questions suit D13 : le vrai/faux d'abord, celui dont la réussite doit être quasi certaine, puis deux questions à trois options qui portent l’information. Les trois bonnes réponses sont des options DISTINCTES, sans quoi la seconde serait refusée en `question-deja-repondue` et l’exercice deviendrait interminable.",
+  "$commentaire": "Réécrit le 19 déc. 2026, demande du parent : six phrases sans lien entre elles. Le récit garde ses liaisons (« un ours », « les enfants », « les enfants ont », « un arbre ») et devient une histoire : un bruit, une peur, une surprise. Bonnes réponses toutes portées par des options distinctes (`partage/src/moteurs/histoire/validation.ts`). Tous les mots sont au lexique CE1 déclaré (`scripts/generer-phonologie.mjs`).",
   "id": "foret-muette-veillee-automne-histoire-01",
-  "version": 1,
+  "version": 2,
   "titre": "La veillée sous les arbres roux",
   "competences": [
     "flu.liaison",
@@ -23,94 +23,123 @@
     ],
     "contenu": {
       "titre": "La veillée",
-      "recit": "Le soir, Plume est dans la forêt. Un hibou est sur un arbre. Les enfants sont devant le feu. Un ours est très grand. Les amis ont un livre. La nuit est très noire.",
+      "recit": "Le soir, les enfants sont devant un feu. Plume a un livre. Dans la forêt, il y a un gros bruit. C’est un ours ! Il est très grand. Les enfants ont peur, et Plume aussi. L’ours montre le livre : il est là pour l’histoire ! Alors Plume lit, et l’ours écoute avec les enfants, sous un arbre.",
       "audioRecit": null,
       "questions": [
         {
-          "id": "c1",
-          "texte": "Un hibou est sur un arbre.",
+          "id": "c11",
+          "texte": "Les enfants ont peur.",
           "audio": null,
           "options": [
-            "q1-oui",
-            "q1-non"
+            "q11-a",
+            "q11-b"
           ],
-          "reponse": "q1-oui",
+          "reponse": "q11-a",
           "motsCles": [
-            "hibou",
-            "arbre"
+            "enfants",
+            "peur"
           ]
         },
         {
-          "id": "c2",
-          "texte": "Où sont les enfants ?",
+          "id": "c12",
+          "texte": "Le gros bruit, c’est…",
           "audio": null,
           "options": [
-            "q2-feu",
-            "q2-arbre",
-            "q2-toit"
+            "q12-a",
+            "q12-b",
+            "q12-c"
           ],
-          "reponse": "q2-feu",
+          "reponse": "q12-a",
           "motsCles": [
-            "enfant",
-            "où"
+            "bruit"
           ]
         },
         {
-          "id": "c3",
-          "texte": "Qui est très grand ?",
+          "id": "c13",
+          "texte": "L’ours montre…",
           "audio": null,
           "options": [
-            "q3-ours",
-            "q3-hibou",
-            "q3-lapin"
+            "q13-a",
+            "q13-b",
+            "q13-c"
           ],
-          "reponse": "q3-ours",
+          "reponse": "q13-a",
           "motsCles": [
-            "grand",
-            "qui"
+            "ours",
+            "montre"
+          ]
+        },
+        {
+          "id": "c14",
+          "texte": "Où écoute l’ours ?",
+          "audio": null,
+          "options": [
+            "q14-a",
+            "q14-b",
+            "q14-c"
+          ],
+          "reponse": "q14-a",
+          "motsCles": [
+            "où",
+            "écoute"
           ]
         }
       ],
       "options": [
         {
-          "id": "q1-oui",
+          "id": "q11-a",
           "libelle": "oui",
           "confusionAvec": null
         },
         {
-          "id": "q1-non",
+          "id": "q11-b",
           "libelle": "non",
           "confusionAvec": "oui"
         },
         {
-          "id": "q2-feu",
-          "libelle": "devant le feu",
+          "id": "q12-a",
+          "libelle": "un ours",
           "confusionAvec": null
         },
         {
-          "id": "q2-arbre",
-          "libelle": "sur un arbre",
-          "confusionAvec": "devant le feu"
+          "id": "q12-b",
+          "libelle": "un hibou",
+          "confusionAvec": "un ours"
         },
         {
-          "id": "q2-toit",
-          "libelle": "sur le toit",
-          "confusionAvec": "devant le feu"
+          "id": "q12-c",
+          "libelle": "un loup",
+          "confusionAvec": "un ours"
         },
         {
-          "id": "q3-ours",
-          "libelle": "l'ours",
+          "id": "q13-a",
+          "libelle": "le livre",
           "confusionAvec": null
         },
         {
-          "id": "q3-hibou",
-          "libelle": "le hibou",
-          "confusionAvec": "l'ours"
+          "id": "q13-b",
+          "libelle": "le feu",
+          "confusionAvec": "le livre"
         },
         {
-          "id": "q3-lapin",
-          "libelle": "le lapin",
-          "confusionAvec": "l'ours"
+          "id": "q13-c",
+          "libelle": "l’arbre",
+          "confusionAvec": "le livre"
+        },
+        {
+          "id": "q14-a",
+          "libelle": "sous un arbre",
+          "confusionAvec": null
+        },
+        {
+          "id": "q14-b",
+          "libelle": "sur un toit",
+          "confusionAvec": "sous un arbre"
+        },
+        {
+          "id": "q14-c",
+          "libelle": "dans un lit",
+          "confusionAvec": "sous un arbre"
         }
       ],
       "competence": "flu.liaison"

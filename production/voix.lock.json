@@ -63,7 +63,7 @@
     "clesACouvrir": 368,
     "clipsRendus": 25,
     "clipsReutilises": 640,
-    "clipsAuManifeste": 657,
+    "clipsAuManifeste": 636,
     "clipsRefuses": 0,
     "clipsQcMemorises": 349,
     "clipsRepris": 0,
@@ -425,17 +425,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-bibliotheque-histoire-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c4.normal.9d4f9d04.opus",
-      "empreinteTexte": "9d4f9d04f03d1a820e0561f24c9b2f4223cb89334d5713cb3a422ae74f844a6f",
-      "dureeMs": 2215,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/four",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -524,17 +513,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-bibliotheque-histoire-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c1.normal.697b15b5.opus",
-      "empreinteTexte": "697b15b50d1e6c1e448f4861f602944bee185aca1ac27555ee21fcab25e9ea3c",
-      "dureeMs": 1658,
-      "qcScore": 0.9778,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/dessin",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -619,39 +597,6 @@
       "empreinteTexte": "c2e31c0d127d8b19efb895793567275be29777a1439443fc5b91ff5eb2eb6e0e",
       "dureeMs": 1112,
       "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c4.normal.52223e64.opus",
-      "empreinteTexte": "52223e64b6c6bf73f4cb3a792d17f82c342e286de1443ed1891792644ff16759",
-      "dureeMs": 1600,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-02/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c5.normal.7770712b.opus",
-      "empreinteTexte": "7770712b2742d3f674d01ae17b85a1449019b8678eee93fa8e75d537c81bb966",
-      "dureeMs": 1472,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-bibliotheque-histoire-02/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-recit.normal.390119a0.opus",
-      "empreinteTexte": "390119a078f0cee53b2a617d490465c5f6bf251d016d9a608e3d60ef231a87aa",
-      "dureeMs": 13807,
-      "qcScore": 0.9771,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
@@ -2966,17 +2911,6 @@
       "tirages": 1
     },
     {
-      "cle": "clairiere-veillee-histoire-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-veillee-histoire-01-c3.normal.d956d3fd.opus",
-      "empreinteTexte": "d956d3fddc0c4749013064637ed5722d08236dba99b7c54ce5851f8a55e6debf",
-      "dureeMs": 1762,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/joue",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -3018,17 +2952,6 @@
       "dureeMs": 1346,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-veillee-histoire-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-veillee-histoire-01-c4.normal.e3f2774c.opus",
-      "empreinteTexte": "e3f2774cae8787e52809ae4664730dc4132b4c5b53fef7b5a1aeecc174de552d",
-      "dureeMs": 2076,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -3098,17 +3021,6 @@
       "tirages": 1
     },
     {
-      "cle": "clairiere-veillee-histoire-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-veillee-histoire-01-c5.normal.91c48779.opus",
-      "empreinteTexte": "91c48779a72aa0eb2e644ce692ec00a0326eeb7dcc88288eb10fece08c921860",
-      "dureeMs": 1971,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/froid",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -3128,17 +3040,6 @@
       "dureeMs": 497,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-veillee-histoire-01/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-veillee-histoire-01-recit.normal.de1aa334.opus",
-      "empreinteTexte": "de1aa33462c3eec9f4ecddd0c807dce620111365e6c55e2c79dc10a3e265b083",
-      "dureeMs": 14907,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -3967,50 +3868,6 @@
       "tirages": 1
     },
     {
-      "cle": "foret-muette-veillee-automne-histoire-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-veillee-automne-histoire-01-c1.normal.c0bdbf64.opus",
-      "empreinteTexte": "c0bdbf645691bb490e8e30e8e21dc26fa0d7415f124ff232a83b69421bbae7c6",
-      "dureeMs": 2401,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-veillee-automne-histoire-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-veillee-automne-histoire-01-c2.normal.9dc9845d.opus",
-      "empreinteTexte": "9dc9845d94949c6e6d67c9852da9608d587d76ab39f011d3d9fa483ff0f0f1f3",
-      "dureeMs": 1507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-veillee-automne-histoire-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-veillee-automne-histoire-01-c3.normal.41841c2d.opus",
-      "empreinteTexte": "41841c2d7f18a1fc572d97eb69172e90453d0bd96cfffa82b5cf11effc973c00",
-      "dureeMs": 1251,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-veillee-automne-histoire-01/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-veillee-automne-histoire-01-recit.normal.ed13464f.opus",
-      "empreinteTexte": "ed13464f2aca0fe8bfffdf4d8e0ca7eb8dce3ad08acaa67922aa85bc6445499a",
-      "dureeMs": 12707,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "galeries-cristal-bd-01/c1",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -4198,28 +4055,6 @@
       "tirages": 1
     },
     {
-      "cle": "galeries-echo-conte-histoire-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-echo-conte-histoire-01-c4.normal.9d4f9d04.opus",
-      "empreinteTexte": "9d4f9d04f03d1a820e0561f24c9b2f4223cb89334d5713cb3a422ae74f844a6f",
-      "dureeMs": 2122,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-echo-conte-histoire-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-echo-conte-histoire-01-c5.normal.a7140e09.opus",
-      "empreinteTexte": "a7140e092e622514485f91073d996cc7702d678cf8f8b023602b0b6dafd56a5d",
-      "dureeMs": 1925,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/verre",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -4249,17 +4084,6 @@
       "empreinteTexte": "dfc5892ddeb417547e90409c438ed11d404d90c8564e04f51f5b3f010a429667",
       "dureeMs": 1472,
       "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-echo-conte-histoire-01/c7",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-echo-conte-histoire-01-c7.normal.9349cabb.opus",
-      "empreinteTexte": "9349cabb0a2ffd3bbe9fa52d3b427efa1c005980fd1a9f6b6171d4e9eefdfb2e",
-      "dureeMs": 1716,
-      "qcScore": 0.9474,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
@@ -4294,17 +4118,6 @@
       "dureeMs": 1439,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-echo-conte-histoire-01/recit",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-echo-conte-histoire-01-recit.normal.b6ab415e.opus",
-      "empreinteTexte": "b6ab415e7f834796988dc149c02c9b9fc905534b801332c817d2b18999cd4c33",
-      "dureeMs": 18207,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -6420,17 +6233,6 @@
       "tirages": 1
     },
     {
-      "cle": "volcan-forge-colorie-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-forge-colorie-01-c5.normal.2f0b2981.opus",
-      "empreinteTexte": "2f0b2981e1cd18fd6a547ca4a32a7b24bb49e85b1c01b45051274c082548de07",
-      "dureeMs": 2308,
-      "qcScore": 0.9706,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/cristal",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -6904,28 +6706,6 @@
       "tirages": 1
     },
     {
-      "cle": "volcan-wagons-tri-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c3.normal.d0caff57.opus",
-      "empreinteTexte": "d0caff57716d034c1266bcbb8dee46ba46cb34a6617ee4bc4e58fd92f6dd5cca",
-      "dureeMs": 3407,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c4.normal.acc3aa26.opus",
-      "empreinteTexte": "acc3aa2632ff65a67394955d485093df8161d4ab37665fbb8921b970b87c13d3",
-      "dureeMs": 3907,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "volcan-wagons-tri-02/c5",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -6976,17 +6756,6 @@
       "fichier": "audio/volcan/volcan-wagons-tri-02-wagon-milieu.normal.1576ca5f.opus",
       "empreinteTexte": "1576ca5f7c2b47dabebd1d7edb6dd550bc3226660be130ce051bd5f1cfad7606",
       "dureeMs": 2041,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-02/wagon-droite",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-wagon-droite.normal.e4211f53.opus",
-      "empreinteTexte": "e4211f5394616980cfc802fc47b636f4db1834e199a9646acf6fdf69b2a84896",
-      "dureeMs": 1820,
       "qcScore": 1,
       "qcInstrument": "transcription-inverse",
       "tirages": 1

@@ -92,6 +92,10 @@ export function EcranCarte({
     () => new Set((requeteProgression.data ?? []).filter((ligne) => ligne.etoiles > 0).map((ligne) => String(ligne.noeud))),
     [requeteProgression.data]
   );
+  const etoilesParNoeud = useMemo(
+    () => new Map((requeteProgression.data ?? []).map((ligne) => [String(ligne.noeud), Number(ligne.etoiles)])),
+    [requeteProgression.data]
+  );
   const parCode = useMemo(
     () => new Map(regions.map((region) => [String(region.region), region])),
     [regions]
@@ -116,9 +120,10 @@ export function EcranCarte({
       rang: reprise.rang,
       conseillee: recommandables.has(String(code)),
       noeudsAcquis,
+      etoilesParNoeud,
       jouable: region.ouverte
     };
-  }, [noeudsAcquis, parCode, recommandables]);
+  }, [etoilesParNoeud, noeudsAcquis, parCode, recommandables]);
 
   const destination = regionChoisie === null ? null : destinationDe(regionChoisie);
   const prochainDeblocage = useMemo(() => {
@@ -208,7 +213,7 @@ export function EcranCarte({
         if (demandeActive.current === identifiant) fixerRegionEnChargement(null);
       }
     })();
-  }, [magasin, profil, regionEnChargement, services]);
+  }, [magasin, noeudsAcquis, parCode, profil, regionEnChargement, services]);
 
   const confirmerDepart = useCallback((): void => {
     if (departDemande === null) return;

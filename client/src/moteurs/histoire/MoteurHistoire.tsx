@@ -292,7 +292,11 @@ export function MoteurHistoire(
 
   const scene = (
     <div ref={racine} className="histoire" style={variablesLecture as CSSProperties}>
-      <div className="histoire__grille" data-recit-long={recitLong ? 'oui' : undefined}>
+      <div
+        className="histoire__grille"
+        data-recit-long={recitLong && etat.recitVisible ? 'oui' : undefined}
+        data-recit-cache={etat.recitVisible ? undefined : 'oui'}
+      >
       {/* ── LE RÉCIT — en haut de la scène, jamais sur le décor animé ──────────────────────
           Basculer est GRATUIT et sans limite (R15), et ne bloque JAMAIS les options. */}
       {etat.recitVisible && recitLong ? (

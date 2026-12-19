@@ -321,6 +321,22 @@ describe('une prise n’existe que si elle répond (M23)', () => {
     expect(demandesDeSortie).toEqual([{ region: 'galeries', compagnon: 'filou' }]);
   });
 
+  it('T45 — le départ suit la progression chargée, jamais celle du premier affichage', async () => {
+    // Le plan servi propose galeries-01, déjà réussi : la sortie doit prendre un exercice neuf.
+    progressionServie = [{ noeud: 'galeries-01', etoiles: 3 }];
+    const neufs = mondeServi.carte.regions.find((region) => String(region.region) === 'galeries')!
+      .noeuds.map(String).filter((noeud) => noeud !== 'galeries-01');
+    expect(neufs.length).toBeGreaterThan(0);
+    await monterEtAttendre();
+    ouvrirDepartDeRegion('galeries');
+    fireEvent.click(document.querySelector('[data-confirmer-depart]')!);
+    await waitFor(() => {
+      expect(paquetsDemandes.length).toBeGreaterThan(0);
+    });
+    expect(paquetsDemandes[0]).toBe(neufs[0]);
+    expect(paquetsDemandes).not.toContain('galeries-01');
+  });
+
   it('un rejet final garde la carte vivante et propose de réessayer', async () => {
     compositionEchoue = true;
     paquetRejete = true;
@@ -369,6 +385,10 @@ describe('une prise n’existe que si elle répond (M23)', () => {
     'le repli de composition conserve $libelle jusqu’au nœud isolé',
     async ({ compagnon }) => {
       compositionEchoue = true;
+      // T45 : tant qu'il reste un exercice neuf, le repli en fait une sortie. Le nœud isolé ne sert
+      // donc plus que dans une région déjà toute réussie.
+      progressionServie = mondeServi.carte.regions.find((region) => String(region.region) === 'galeries')!
+        .noeuds.map((noeud) => ({ noeud: String(noeud), etoiles: 3 }));
       const { magasin } = await monterEtAttendre();
       ouvrirDepartDeRegion('galeries');
       fireEvent.click(

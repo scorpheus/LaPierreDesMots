@@ -279,9 +279,11 @@ function FenteChrono({
   placee,
   prochaine,
   boite,
+  sansImage,
   brancher,
 }: {
   readonly cle: string;
+  readonly sansImage: boolean;
   readonly rang: number;
   readonly libelle: string;
   readonly asset: string | null;
@@ -294,7 +296,8 @@ function FenteChrono({
     <span
       ref={brancher}
       className="chrono-fente"
-      role="img"
+      // Sans image, la case n'est pas une image : c'est une place numérotée (T62).
+      role={sansImage ? 'group' : 'img'}
       data-fente={cle}
       data-placee={placee ? 'oui' : 'non'}
       data-prochaine={prochaine ? 'oui' : 'non'}
@@ -558,6 +561,17 @@ export function MoteurChrono(
   const etalon = useRef<HTMLSpanElement | null>(null);
   const etalonImage = useRef<HTMLSpanElement | null>(null);
   const [policesChargees, fixerPolicesChargees] = useState(0);
+  // T62 : les cartes peuvent grandir APRÈS la mesure sans que la scène bouge (mesuré en 1100×700 :
+  // disposition jugée bonne, puis 543 px de contenu pour 487). On suit donc leur hauteur réelle. Le
+  // choix repart toujours du même premier essai : à hauteur égale il est le même, rien n'oscille.
+  const [hauteurPlateau, fixerHauteurPlateau] = useState(0);
+  useEffect(() => {
+    const zone = plateau.current;
+    if (zone === null || typeof ResizeObserver !== 'function') return undefined;
+    const observateur = new ResizeObserver(() => { fixerHauteurPlateau(Math.round(zone.getBoundingClientRect().height)); });
+    observateur.observe(zone);
+    return () => { observateur.disconnect(); };
+  }, []);
   const [placeDesPhrases, fixerPlaceDesPhrases] = useState<{
     readonly disposition: DispositionChrono;
     readonly frise: PlaceDeLaFrise;
@@ -579,6 +593,19 @@ export function MoteurChrono(
       document.fonts.removeEventListener('loadingdone', relancer);
     };
   }, []);
+
+  /** La version lecture : des phrases seules, sans aucune image. */
+  const sansImage = ordre.length > 0 && ordre.every((id) => (vignetteParId.get(id)?.asset ?? null) === null);
+  const boiteFente = useMemo<Boite>(() => {
+    const nb = Math.max(ordre.length, 1);
+    // T62 (19 déc. 2026) : sans image, une case ne porte qu'un numéro. À la taille d'une image, les
+    // cases sortaient de l'écran à l'horizontale (mesuré : 111 px de haut, 590 px pour 487 en 1100×700).
+    if (sansImage) return { largeur: CIBLE_MIN, hauteur: CIBLE_MIN };
+    const largeurDisponible = Math.max(cadre.largeur - 2 * MARGE - (nb - 1) * 10, CIBLE_MIN * nb);
+    // Une fente garde son image 4:3 à 96 px au moins : si la ligne ne tient pas, elle passe à la ligne.
+    const largeur = Math.max((IMAGE_MIN * 4) / 3, Math.min(168, Math.floor(largeurDisponible / nb)));
+    return { largeur, hauteur: Math.max(IMAGE_MIN, Math.round(largeur * 0.75)) };
+  }, [cadre.largeur, ordre.length, sansImage]);
 
   useLayoutEffect(() => {
     const scene = racine.current;
@@ -634,15 +661,7 @@ export function MoteurChrono(
         && avant.filet === filet
         ? avant
         : { disposition, frise, largeurCarte, filet });
-  }, [cadre.largeur, cadre.hauteur, reglages, empreinteLegendes, ordre.length, policesChargees, restants.length]);
-
-  const boiteFente = useMemo<Boite>(() => {
-    const nb = Math.max(ordre.length, 1);
-    const largeurDisponible = Math.max(cadre.largeur - 2 * MARGE - (nb - 1) * 10, CIBLE_MIN * nb);
-    // Une fente garde son image 4:3 à 96 px au moins : si la ligne ne tient pas, elle passe à la ligne.
-    const largeur = Math.max((IMAGE_MIN * 4) / 3, Math.min(168, Math.floor(largeurDisponible / nb)));
-    return { largeur, hauteur: Math.max(IMAGE_MIN, Math.round(largeur * 0.75)) };
-  }, [cadre.largeur, ordre.length]);
+  }, [cadre.largeur, cadre.hauteur, reglages, empreinteLegendes, ordre.length, policesChargees, restants.length, boiteFente, hauteurPlateau]);
 
   const messageDeRefus =
     etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
@@ -717,7 +736,7 @@ export function MoteurChrono(
                 afficherRang={false}
                 detail={restants.length === 0
                   ? 'Histoire terminée !'
-                  : `${String(restants.length)} ${restants.length === 1 ? 'image' : 'images'} à ranger.`}
+                  : `${String(restants.length)} ${sansImage ? 'phrase' : 'image'}${restants.length === 1 ? '' : 's'} à ranger.`}
                 animationsDesactivees={animationsDesactivees}
               />
             )}
@@ -828,6 +847,7 @@ export function MoteurChrono(
                       asset={vignette?.asset === null || vignette?.asset === undefined ? null : String(vignette.asset)}
                       placee={placee}
                       boite={boiteFente}
+                      sansImage={sansImage}
                       prochaine={!placee && restants[0] === id}
                       brancher={(noeud) => {
                         refFentes.current.set(id, noeud);

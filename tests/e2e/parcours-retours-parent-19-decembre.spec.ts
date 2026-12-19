@@ -3,7 +3,7 @@
  * verticalement. Docs/tableau-retours.md, T30 (la règle du moment) et T31 (tout le panier reçoit).
  */
 import { expect, test } from './invariants.js';
-import { appliquerReglagesLectureReels, entrerDansLeNoeud } from './qa-outils.js';
+import { appliquerReglagesLectureReels, choisirLeProfil, entrerDansLeNoeud, ouvrirVueRegion } from './qa-outils.js';
 
 const FORMATS = [[800, 1100], [1100, 700]] as const;
 
@@ -185,3 +185,121 @@ test('T41 — chemin des sons : le son cherché est dans sa vignette', async ({ 
   await expect(vignette).toHaveText('ou');
   await expect(vignette).toHaveCSS('border-top-width', '3px');
 });
+
+/** T46 — l'histoire cachée rend sa place au dessin, longue histoire comprise. */
+for (const noeud of ['galeries-10', 'cite-des-histoires-22']) for (const [largeur, hauteur] of FORMATS) {
+  test(`T46 — ${noeud} ${String(largeur)}×${String(hauteur)} : sans l'histoire, le dessin prend la place libre`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur });
+    await appliquerReglagesLectureReels(page, 'Dessin');
+    await entrerDansLeNoeud(page, noeud, 'Dessin');
+    await page.locator('[data-action="recit"]').click();
+    await expect(page.locator('[data-plateau="recit"]')).toHaveAttribute('data-visible', 'non');
+    const decor = page.locator('.histoire__decor');
+    await expect(decor).toBeInViewport({ ratio: 0.98 });
+    if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-dessin-${noeud}-${String(largeur)}.png` });
+    const m = await page.evaluate(() => {
+      const r = (s: string): DOMRect => document.querySelector(s)!.getBoundingClientRect();
+      return { decor: r('.histoire__decor').height, scene: r('.histoire__grille').height, options: r('.histoire__options').height };
+    });
+    expect(m.decor / m.scene, 'part de la scène').toBeGreaterThan(0.5);
+    await page.locator('[data-action="recit"]').click();
+    await expect(page.locator('[data-plateau="recit"]')).toHaveAttribute('data-visible', 'oui');
+  });
+}
+
+/** T47 — « c'est juste des paires parce que ça commence pareil ? » : la règle est écrite. */
+for (const [noeud, regle] of [['foret-muette-30', /comme «\s*haut\s*» et «\s*haute\s*»/u], ['marais-jumeau-31', /contraire/u], ['cite-des-histoires-30', /animal/u]] as const) {
+  test(`T47 — ${noeud} : la consigne dit pourquoi deux mots vont ensemble`, async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 1100 });
+    await appliquerReglagesLectureReels(page, 'Paires');
+    await entrerDansLeNoeud(page, noeud, 'Paires');
+    await expect(page.locator('.activite-consigne-texte')).toHaveText(regle);
+    if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-paires-${noeud}.png` });
+  });
+}
+
+/** T49 — « quand on fait un exercice, on ne sait plus dans quelle région on est ». */
+for (const noeud of ['clairiere-06', 'galeries-03', 'marais-jumeau-04', 'foret-muette-30', 'volcan-03', 'cite-des-histoires-30']) {
+  for (const [largeur, hauteur] of FORMATS) {
+    test(`T49 — ${noeud} ${String(largeur)}×${String(hauteur)} : le paysage de la région est derrière la consigne`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: hauteur });
+      await appliquerReglagesLectureReels(page, 'Region');
+      await entrerDansLeNoeud(page, noeud, 'Region');
+      const region = noeud.replace(/-\d+$/u, '');
+      const entete = page.locator('.entete-activite');
+      await expect(entete).toHaveAttribute('data-decor-region', region);
+      const fonds = await entete.evaluate(async (e) => {
+        const image = getComputedStyle(e).backgroundImage;
+        const adresse = /url\("([^"]+)"\)/u.exec(image)?.[1] ?? '';
+        const reponse = await fetch(adresse);
+        const transparents = [...e.querySelectorAll('.activite-consigne-texte, .activite-retour, .jauge-palier')]
+          .filter((enfant) => getComputedStyle(enfant).backgroundColor === 'rgba(0, 0, 0, 0)').length;
+        return { adresse, statut: reponse.status, type: reponse.headers.get('content-type'), transparents };
+      });
+      expect(fonds.adresse).toContain(`regions/${region}.webp`);
+      expect(fonds.statut).toBe(200);
+      expect(fonds.type).toContain('image/webp');
+      expect(fonds.transparents, 'aucun texte posé directement sur le paysage').toBe(0);
+      if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-region-${region}-${String(largeur)}.png` });
+    });
+  }
+}
+
+/** T51 — « voir là où on a eu une étoile ou deux, et pouvoir refaire directement pour s'améliorer ». */
+for (const [largeur, hauteur] of FORMATS) {
+  test(`T51 — ${String(largeur)}×${String(hauteur)} : la région montre les étoiles et relance l'exercice touché`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur });
+    await appliquerReglagesLectureReels(page, 'Etoiles');
+    await page.route('**/api/profils/*/progression', async (route) => {
+      await route.fulfill({ json: ([['clairiere-01', 3], ['clairiere-03', 1], ['clairiere-04', 2]] as const)
+        .map(([noeud, etoiles]) => ({ noeud, etoiles, nbTentatives: 1, dernierLe: '2026-12-19T09:00:00.000Z' })) });
+    });
+    await choisirLeProfil(page, 'Etoiles');
+    const vue = await ouvrirVueRegion(page, 'clairiere');
+    await expect(vue.locator('[data-revisiter="clairiere-01"]')).toHaveAttribute('data-etoiles', '3');
+    await expect(vue.locator('[data-revisiter="clairiere-03"]')).toHaveAttribute('data-etoiles', '1');
+    await expect(vue.locator('[data-revisiter="clairiere-04"]')).toHaveAccessibleName(/2 étoiles sur 3/u);
+    await expect(vue.locator('[data-ameliorer]')).toBeVisible();
+    if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-etoiles-${String(largeur)}.png` });
+    const rond = (await vue.locator('[data-revisiter="clairiere-03"]').boundingBox())!;
+    expect(Math.min(rond.width, rond.height), 'assez grand pour le doigt').toBeGreaterThanOrEqual(64);
+    await vue.locator('[data-revisiter="clairiere-03"]').click();
+    await expect(page.locator('[data-ecran="noeud"]')).toHaveAttribute('data-noeud', 'clairiere-03');
+  });
+}
+
+test('T51 — le coffre dit combien d’exercices manquent pour la prochaine forme', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 1100 });
+  await appliquerReglagesLectureReels(page, 'Formes');
+  await choisirLeProfil(page, 'Formes');
+  await page.locator('[data-vers="campement"]').click();
+  await page.locator('[data-vers="coffre"]').first().click();
+  await expect(page.locator('[data-explication-formes]')).toHaveText(/5 nouveaux exercices.*Encore 5/u);
+  if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-coffre.png` });
+});
+
+/** T58 — « il n'y a que 2 petits ronds, alors qu'il y a l'air d'avoir plus de demandes ». */
+for (const [noeud, demandes] of [['volcan-21', 4], ['clairiere-01', 6], ['volcan-08', 8]] as const) {
+  test(`T58 — ${noeud} : un rond par coloriage demandé`, async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 1100 });
+    await appliquerReglagesLectureReels(page, 'Ronds');
+    await entrerDansLeNoeud(page, noeud, 'Ronds');
+    const ronds = page.locator('[data-progression-consignes] > span');
+    await expect(ronds).toHaveCount(demandes);
+    await expect(page.locator('[data-progression-consignes] > [data-etat="courante"]')).toHaveCount(1);
+  });
+}
+
+/** T62, T63 — l'histoire en phrases : toutes les cases numérotées à l'écran, et le bon intitulé. */
+for (const noeud of ['volcan-20', 'cite-des-histoires-24', 'cite-des-histoires-21']) for (const [largeur, hauteur] of [...FORMATS, [1280, 800]] as const) {
+  test(`T62 — ${noeud} ${String(largeur)}×${String(hauteur)} : phrases et cases numérotées tiennent à l'écran`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur });
+    await appliquerReglagesLectureReels(page, 'Phrases');
+    await entrerDansLeNoeud(page, noeud, 'Phrases');
+    await expect(page.locator('.activite-consigne-texte')).toHaveText('Range les phrases dans l’ordre de l’histoire.');
+    await expect(page.locator('[data-repere-etape="chrono"]')).toContainText('phrases à ranger');
+    if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-phrases-${noeud}-${String(largeur)}.png` });
+    for (const fente of await page.locator('.chrono-fente').all()) await expect(fente).toBeInViewport({ ratio: 1 });
+    for (const phrase of await page.locator('.chrono-vignette').all()) await expect(phrase).toBeInViewport({ ratio: 1 });
+  });
+}

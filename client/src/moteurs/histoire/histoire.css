@@ -207,3 +207,17 @@
 
   .histoire__grille[data-recit-long='oui'] .histoire__options { grid-column: 1 / -1; }
 }
+
+/* T46 (parent, 19 déc. 2026) : « l'image reste petite, elle prend pas toute la place en dessous,
+   parce qu'elle pourrait ». L'histoire cachée rend sa place au dessin, sous la question. */
+.histoire__grille[data-recit-cache='oui'] {
+  grid-template-rows: max-content minmax(var(--socle-image-min), 1fr);
+}
+
+/* En paysage, les réponses restent à gauche et le dessin prend la plus grande colonne. */
+@container scene (aspect-ratio > 1.15) {
+  .histoire__grille[data-recit-cache='oui'] { grid-template-columns: minmax(0, 2fr) minmax(var(--socle-image-min), 3fr); }
+  .histoire__grille[data-recit-cache='oui'] .histoire__question { grid-row: 1; }
+  .histoire__grille[data-recit-cache='oui'] .histoire__options { grid-row: 2; align-self: center; }
+  .histoire__grille[data-recit-cache='oui'] .histoire__decor { grid-row: 2; }
+}

@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. `ville` est L'EXCEPTION du graphème, et elle est ici EXPRÈS, dans le wagon de droite : mêmes lettres que `fille`, autre son. Un graphème enseigné sans son exception se défait au premier mot rencontré dans un livre. Le wagon du milieu ouvre `gn`, qui n’avait qu’UN mot au lexique CE1 au début de ce lot et en compte treize depuis M3. Sept consignes, quatorze éléments disjoints.",
+  "$commentaire": "Revu le 19 déc. 2026, retour du parent : « dans le même son que dans fille, il y a feuille. Je suis pas sûr que ça marche bien ». Deux défauts : « feuille » et « grenouille » ne finissent pas comme « fille », et le panier « pas le même son que dans fille » acceptait aussi bien « ligne » ou « champignon », donc deux réponses justes pour un seul mot. Trois paniers qui s'excluent maintenant : fille (bille, quille, famille, vanille, chenille), montagne (ligne, signe, agneau, champignon), ville (pile, fil, facile, île, mille). « mille » s'écrit comme « fille » et se lit comme « ville » : c'est l'exception à retenir. Attendu CE1, `gph.rare.*`. Tous les mots sont au lexique CE1.",
   "id": "volcan-wagons-tri-02",
-  "version": 1,
+  "version": 2,
   "titre": "Les wagons de la fille et de la ville",
   "competences": [
     "gph.rare.ill",
@@ -48,7 +48,7 @@
           "audio": null,
           "aRanger": [
             "mot-famille",
-            "mot-feuille"
+            "mot-vanille"
           ],
           "motsCles": [
             "range",
@@ -59,34 +59,34 @@
         },
         {
           "id": "c3",
-          "texte": "Range les mots où tu n'entends pas le même son que dans « fille ».",
+          "texte": "Range les mots où tu entends le même son que dans « ville ».",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
-            "mot-balle",
-            "mot-salle"
+            "mot-pile",
+            "mot-fil"
           ],
           "motsCles": [
             "range",
             "mot",
             "son",
-            "fille"
+            "ville"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les autres mots où tu n'entends pas le même son que dans « fille ».",
+          "texte": "Range les autres mots où tu entends le même son que dans « ville ».",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
-            "mot-colle",
-            "mot-pile"
+            "mot-facile",
+            "mot-ile"
           ],
           "motsCles": [
             "range",
             "mot",
             "son",
-            "fille"
+            "ville"
           ]
         },
         {
@@ -127,8 +127,8 @@
           "forme": "imperative",
           "audio": null,
           "aRanger": [
-            "mot-grenouille",
-            "mot-ville"
+            "mot-chenille",
+            "mot-mille"
           ],
           "motsCles": [
             "range",
@@ -187,7 +187,7 @@
         {
           "id": "wagon-droite",
           "libelle": "le troisième wagon",
-          "critere": "pas le même son que dans « fille »",
+          "critere": "le même son que dans « ville »",
           "zone": [
             [
               660,
@@ -214,14 +214,14 @@
           "libelle": "bille",
           "asset": null,
           "receptacleAttendu": "wagon-gauche",
-          "confusionAvec": "ville"
+          "confusionAvec": "pile"
         },
         {
           "id": "mot-quille",
           "libelle": "quille",
           "asset": null,
           "receptacleAttendu": "wagon-gauche",
-          "confusionAvec": "pile"
+          "confusionAvec": "mille"
         },
         {
           "id": "mot-famille",
@@ -231,38 +231,17 @@
           "confusionAvec": null
         },
         {
-          "id": "mot-feuille",
-          "libelle": "feuille",
+          "id": "mot-vanille",
+          "libelle": "vanille",
           "asset": null,
           "receptacleAttendu": "wagon-gauche",
           "confusionAvec": null
         },
         {
-          "id": "mot-grenouille",
-          "libelle": "grenouille",
+          "id": "mot-chenille",
+          "libelle": "chenille",
           "asset": null,
           "receptacleAttendu": "wagon-gauche",
-          "confusionAvec": null
-        },
-        {
-          "id": "mot-balle",
-          "libelle": "balle",
-          "asset": null,
-          "receptacleAttendu": "wagon-droite",
-          "confusionAvec": "bille"
-        },
-        {
-          "id": "mot-salle",
-          "libelle": "salle",
-          "asset": null,
-          "receptacleAttendu": "wagon-droite",
-          "confusionAvec": null
-        },
-        {
-          "id": "mot-colle",
-          "libelle": "colle",
-          "asset": null,
-          "receptacleAttendu": "wagon-droite",
           "confusionAvec": null
         },
         {
@@ -270,14 +249,35 @@
           "libelle": "pile",
           "asset": null,
           "receptacleAttendu": "wagon-droite",
-          "confusionAvec": "quille"
+          "confusionAvec": "bille"
         },
         {
-          "id": "mot-ville",
-          "libelle": "ville",
+          "id": "mot-fil",
+          "libelle": "fil",
           "asset": null,
           "receptacleAttendu": "wagon-droite",
-          "confusionAvec": "bille"
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-facile",
+          "libelle": "facile",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-ile",
+          "libelle": "île",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-mille",
+          "libelle": "mille",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": "quille"
         },
         {
           "id": "mot-ligne",

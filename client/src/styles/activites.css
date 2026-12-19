@@ -17,6 +17,21 @@
   box-shadow: 0 3px 0 color-mix(in srgb, var(--trait) 8%, transparent);
 }
 
+/* T49 (parent, 19 déc. 2026) : « derrière le titre […] un fond qui rappelle l'endroit où on est ».
+   Le paysage reste derrière : la consigne, les boutons et les repères gardent leur propre fond
+   parchemin, aucun texte n'est posé sur l'image. */
+.entete-activite[data-decor-region] {
+  background-image: var(--decor-region);
+  background-position: center;
+  background-size: cover;
+}
+
+.entete-activite[data-decor-region] .jauge-palier {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--parchemin);
+}
+
 .activite-retour {
   grid-column: 1;
   grid-row: 1 / span 2;

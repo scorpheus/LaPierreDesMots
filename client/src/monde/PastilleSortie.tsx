@@ -25,9 +25,10 @@ import { useQuery } from '@tanstack/react-query';
 import type { CodeRegion, EtatMonde, IdNoeud, Profil } from '@pierre/partage';
 import type { PlanSortie } from '@pierre/partage/pedagogie';
 import { regionsOuvertes } from '@pierre/partage/monde';
-import { composerSortie, lireMonde, lirePaquetNoeud, lireProgression } from '../api/client.js';
+import { lireMonde, lirePaquetNoeud, lireProgression } from '../api/client.js';
 import { prechargerEcranNoeud } from '../ecrans/EcranNoeudDiffere.js';
-import { useMagasin } from '../etat/services.js';
+import { useMagasin, useServices } from '../etat/services.js';
+import { composerDansLaRegion } from './sortie-de-region.js';
 
 /** Là où le prochain tap emmène : une région ouverte, et le nœud où l'on reprend. */
 export interface SortieProchaine {
@@ -105,6 +106,7 @@ export function PastilleSortie({
   surRepli
 }: ProprietesPastilleSortie): ReactElement {
   const magasin = useMagasin();
+  const services = useServices();
   const departVerrouille = useRef(false);
   const affichee = useRef(false);
   useEffect(() => {
@@ -153,6 +155,13 @@ export function PastilleSortie({
     [sortieInjectee, requeteMonde.data, noeudsFaits]
   );
 
+  // T45 : la même règle que la carte. Sans elle, la pastille pouvait quitter la région en cours.
+  const composer = useCallback((region: CodeRegion): Promise<PlanSortie> => {
+    const reste = (requeteMonde.data?.carte.regions.find((une) => une.region === region)?.noeuds ?? [])
+      .filter((noeud) => !noeudsFaits.has(String(noeud)));
+    return composerDansLaRegion(profil.id, region, null, reste, services.horloge.maintenant());
+  }, [noeudsFaits, profil.id, requeteMonde.data, services.horloge]);
+
   /** Le plan réel 4–6, composé par la même pédagogie en LAN et dans l'APK autonome. */
   const requetePlan = useQuery({
     queryKey: [
@@ -167,7 +176,7 @@ export function PastilleSortie({
       if (destination === null) {
         throw new Error('Plan demandé sans région ouverte.');
       }
-      return composerSortie(profil.id, { region: String(destination.region), compagnon: null });
+      return composer(destination.region);
     },
     enabled: destination !== null,
     staleTime: 30_000
@@ -231,8 +240,7 @@ export function PastilleSortie({
             throw new Error(magasin.getState().erreurRepriseLecture ?? 'Sauvegarde impossible.');
           }
         };
-        await ouvrir(plan ?? await composerSortie(profil.id,
-          { region: String(destination.region), compagnon: null }));
+        await ouvrir(plan ?? await composer(destination.region));
       } catch {
         if (magasin.getState().profil?.id === profil.id && magasin.getState().paquet === null) {
           magasin.getState().cloreSortie();
@@ -244,7 +252,7 @@ export function PastilleSortie({
         fixerDepartEnCours(false);
       }
     })();
-  }, [magasin, profil, destination, plan, requetePaquet.data, surRepli]);
+  }, [magasin, profil, destination, plan, composer, requetePaquet.data, surRepli]);
 
   return (<>
     <button

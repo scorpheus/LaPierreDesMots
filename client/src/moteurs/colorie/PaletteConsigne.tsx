@@ -39,6 +39,8 @@ function motsClesEnIndice(motsCles: readonly string[]): ReactNode {
 export interface ProprietesPaletteConsigne {
   readonly consignes: readonly ConsigneColorie[];
   readonly indexConsigne: number;
+  /** Coloriages encore à faire dans la consigne active. */
+  readonly nombreRestant: number;
   /** Sous-ensemble du nuancier de l'habillage, dans l'ordre du contenu. */
   readonly nuancier: readonly CouleurColoriage[];
   readonly couleurChoisie: CouleurColoriage | null;
@@ -56,6 +58,7 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
   const {
     consignes,
     indexConsigne,
+    nombreRestant,
     nuancier,
     couleurChoisie,
     niveauAide,
@@ -73,6 +76,11 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
   );
 
   const consigneCourante = consignes[indexConsigne];
+  // T58 (19 déc. 2026) : un rond par COLORIAGE demandé. Un rond par consigne montrait 2 ronds pour
+  // 4 demandes quand une consigne en porte deux (« le feu en orange, puis le seau en bleu »).
+  const demandes = consignes.flatMap((consigne) => consigne.cibles.map((cible) => `${consigne.id}-${String(cible.region)}`));
+  const faites = consignes.slice(0, indexConsigne).reduce((somme, consigne) => somme + consigne.cibles.length, 0)
+    + Math.max(0, (consigneCourante?.cibles.length ?? 0) - nombreRestant);
 
   return (
     <div
@@ -107,10 +115,10 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
         aria-valuemax={consignes.length}
         aria-valuenow={indexConsigne + 1}
       >
-        {consignes.map((consigne, index) => (
+        {demandes.map((demande, index) => (
           <span
-            key={consigne.id}
-            data-etat={index === indexConsigne ? 'courante' : index < indexConsigne ? 'faite' : 'a-venir'}
+            key={demande}
+            data-etat={index === faites ? 'courante' : index < faites ? 'faite' : 'a-venir'}
             aria-hidden="true"
           />
         ))}

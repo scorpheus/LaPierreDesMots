@@ -1,7 +1,7 @@
 {
-  "$commentaire": "Réécrit le 19 déc. 2026 sur retour du parent : « l'histoire, elle veut rien dire ». L'ancien récit alignait six phrases sans lien (le pain était chaud avant d'être au four). Le sujet reste celui de la fiche, NIVEAU 2, fiche 3, « COMMENT FABRIQUE-T-ON LE PAIN ? » : farine, sel, four chaud ; il devient une histoire dans l'ordre, avec un personnage, un but et une fin. Chaque question se répond dans le texte, la première est un oui/non presque certain (D13). Les six bonnes réponses sont des options DISTINCTES : `partage/src/moteurs/histoire/validation.ts` refuse une option déjà choisie.",
+  "$commentaire": "Réécrit le 19 déc. 2026 sur retour du parent : « l'histoire, elle veut rien dire ». L'ancien récit alignait six phrases sans lien (le pain était chaud avant d'être au four). Le sujet reste celui de la fiche, NIVEAU 2, fiche 3, « COMMENT FABRIQUE-T-ON LE PAIN ? » : farine, sel, four chaud ; il devient une histoire, en mots du lexique CE1 déclaré seulement, dans l'ordre, avec un personnage, un but et une fin. Chaque question se répond dans le texte, la première est un oui/non presque certain (D13). Les six bonnes réponses sont des options DISTINCTES : `partage/src/moteurs/histoire/validation.ts` refuse une option déjà choisie.",
   "id": "cite-des-histoires-bibliotheque-histoire-01",
-  "version": 2,
+  "version": 3,
   "titre": "Le pain du four",
   "origine": {
     "source": "fiches-origine/NIVEAU 2.pdf",
@@ -27,51 +27,35 @@
     ],
     "contenu": {
       "titre": "Le pain du four",
-      "recit": "Ce matin, Gobi a faim. Il fait un pain avec de la farine et du sel. Puis il met le pain dans le four. Le four est très chaud. Gobi regarde son pain. Il est beau ! Gobi pose le pain sur la table. Alors Filou entre dans la maison. Les deux amis mangent le pain. Il est très bon !",
+      "recit": "Ce matin, Gobi a une idée : un bon pain pour Filou ! Dans un grand bol, il y a de la farine et du sel. Puis le pain est dans le four. Le four est très chaud. Vite, le pain est bon ! Gobi porte le pain sur la table. Filou entre : « Du pain chaud ! » Les deux amis sont contents.",
       "audioRecit": null,
       "questions": [
         {
           "id": "c11",
-          "texte": "Gobi a faim.",
+          "texte": "Gobi a une idée.",
           "audio": null,
           "options": [
-            "q1-a",
-            "q1-b"
+            "q11-a",
+            "q11-b"
           ],
-          "reponse": "q1-a",
+          "reponse": "q11-a",
           "motsCles": [
             "Gobi",
-            "faim"
+            "idée"
           ]
         },
         {
           "id": "c12",
-          "texte": "Gobi fait le pain avec…",
+          "texte": "Dans le bol, il y a…",
           "audio": null,
           "options": [
-            "q2-a",
-            "q2-b",
-            "q2-c"
+            "q12-a",
+            "q12-b",
+            "q12-c"
           ],
-          "reponse": "q2-a",
+          "reponse": "q12-a",
           "motsCles": [
-            "fait",
-            "avec"
-          ]
-        },
-        {
-          "id": "c13",
-          "texte": "Où Gobi met-il le pain ?",
-          "audio": null,
-          "options": [
-            "q3-a",
-            "q3-b",
-            "q3-c"
-          ],
-          "reponse": "q3-a",
-          "motsCles": [
-            "où",
-            "met"
+            "bol"
           ]
         },
         {
@@ -90,76 +74,77 @@
           ]
         },
         {
-          "id": "c15",
-          "texte": "Où Gobi pose-t-il le pain ?",
+          "id": "c13",
+          "texte": "Avant la table, où est le pain ?",
           "audio": null,
           "options": [
-            "q5-a",
-            "q5-b",
-            "q5-c"
+            "q13-a",
+            "q13-b",
+            "q13-c"
           ],
-          "reponse": "q5-a",
+          "reponse": "q13-a",
+          "motsCles": [
+            "avant",
+            "où",
+            "pain"
+          ]
+        },
+        {
+          "id": "c15",
+          "texte": "Où Gobi porte-t-il le pain ?",
+          "audio": null,
+          "options": [
+            "q15-a",
+            "q15-b",
+            "q15-c"
+          ],
+          "reponse": "q15-a",
           "motsCles": [
             "où",
-            "pose"
+            "porte"
           ]
         },
         {
           "id": "c16",
-          "texte": "Qui mange le pain avec Gobi ?",
+          "texte": "Le pain est pour…",
           "audio": null,
           "options": [
-            "q6-a",
-            "q6-b",
-            "q6-c"
+            "q16-a",
+            "q16-b",
+            "q16-c"
           ],
-          "reponse": "q6-a",
+          "reponse": "q16-a",
           "motsCles": [
-            "qui",
-            "mange"
+            "pain",
+            "pour"
           ]
         }
       ],
       "options": [
         {
-          "id": "q1-a",
+          "id": "q11-a",
           "libelle": "oui",
           "confusionAvec": null
         },
         {
-          "id": "q1-b",
+          "id": "q11-b",
           "libelle": "non",
           "confusionAvec": "oui"
         },
         {
-          "id": "q2-a",
+          "id": "q12-a",
           "libelle": "de la farine",
           "confusionAvec": null
         },
         {
-          "id": "q2-b",
+          "id": "q12-b",
           "libelle": "du riz",
           "confusionAvec": "de la farine"
         },
         {
-          "id": "q2-c",
+          "id": "q12-c",
           "libelle": "du sable",
           "confusionAvec": "de la farine"
-        },
-        {
-          "id": "q3-a",
-          "libelle": "dans le four",
-          "confusionAvec": null
-        },
-        {
-          "id": "q3-b",
-          "libelle": "dans un sac",
-          "confusionAvec": "dans le four"
-        },
-        {
-          "id": "q3-c",
-          "libelle": "dans un lit",
-          "confusionAvec": "dans le four"
         },
         {
           "id": "q4-a",
@@ -177,32 +162,47 @@
           "confusionAvec": "chaud"
         },
         {
-          "id": "q5-a",
+          "id": "q13-a",
+          "libelle": "dans le four",
+          "confusionAvec": null
+        },
+        {
+          "id": "q13-b",
+          "libelle": "dans un sac",
+          "confusionAvec": "dans le four"
+        },
+        {
+          "id": "q13-c",
+          "libelle": "dans un lit",
+          "confusionAvec": "dans le four"
+        },
+        {
+          "id": "q15-a",
           "libelle": "sur la table",
           "confusionAvec": null
         },
         {
-          "id": "q5-b",
+          "id": "q15-b",
           "libelle": "sur le lit",
           "confusionAvec": "sur la table"
         },
         {
-          "id": "q5-c",
+          "id": "q15-c",
           "libelle": "sur le sol",
           "confusionAvec": "sur la table"
         },
         {
-          "id": "q6-a",
+          "id": "q16-a",
           "libelle": "Filou",
           "confusionAvec": null
         },
         {
-          "id": "q6-b",
+          "id": "q16-b",
           "libelle": "Roc",
           "confusionAvec": "Filou"
         },
         {
-          "id": "q6-c",
+          "id": "q16-c",
           "libelle": "Plume",
           "confusionAvec": "Filou"
         }

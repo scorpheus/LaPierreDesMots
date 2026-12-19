@@ -20,15 +20,36 @@ function colonnesPourLargeur(largeur: number): 2 | 3 | 4 {
   return 2;
 }
 
+/** Trois étoiles sous le numéro : pleines si gagnées, en creux sinon. Jamais un reproche. */
+function EtoilesDuLieu({ nombre }: { readonly nombre: number }): ReactElement {
+  return (
+    <svg className="vue-region__etoiles" viewBox="0 0 60 20" aria-hidden="true" focusable="false">
+      {[0, 1, 2].map((rang) => (
+        <path
+          key={rang}
+          d="M0-9 2.6-3 9-2.6 4.2 1.6 5.8 8 0 4.6-5.8 8-4.2 1.6-9-2.6-2.6-3Z"
+          transform={`translate(${String(10 + rang * 20)} 10)`}
+          fill={rang < nombre ? 'var(--trait)' : 'var(--parchemin)'}
+          stroke="var(--trait)"
+          strokeWidth={1.5}
+          strokeLinejoin="round"
+        />
+      ))}
+    </svg>
+  );
+}
+
 export function VueRegion({
   destination,
   surRetour,
   surContinuer,
   surRevisiter
 }: ProprietesVueRegion): ReactElement {
-  const { region, libelle, noeud, conseillee, noeudsAcquis, jouable } = destination;
+  const { region, libelle, noeud, conseillee, noeudsAcquis, etoilesParNoeud, jouable } = destination;
   const total = region.noeuds.length;
   const acquis = region.noeuds.filter((etape) => noeudsAcquis.has(String(etape)));
+  // T51 : « voir là où on a eu une étoile ou deux, et pouvoir refaire directement pour s'améliorer ».
+  const aAmeliorer = jouable && acquis.some((etape) => (etoilesParNoeud.get(String(etape)) ?? 0) < 3);
   const scene = useRef<HTMLDivElement>(null);
   const [colonnesChemin, fixerColonnesChemin] = useState<2 | 3 | 4>(4);
 
@@ -64,6 +85,7 @@ export function VueRegion({
         >
           {region.noeuds.map((etape, index) => {
             const estAcquis = noeudsAcquis.has(String(etape));
+            const etoiles = etoilesParNoeud.get(String(etape)) ?? 0;
             const estConseille = jouable && noeud === etape;
             const ligne = Math.floor(index / colonnesChemin);
             const positionDansLigne = index % colonnesChemin;
@@ -84,10 +106,12 @@ export function VueRegion({
                     type="button"
                     className="cible vue-region__lieu"
                     data-revisiter={String(etape)}
-                    aria-label={`Repère ${String(index + 1)}`}
+                    data-etoiles={String(etoiles)}
+                    aria-label={`Exercice ${String(index + 1)} : ${String(etoiles)} ${etoiles > 1 ? 'étoiles' : 'étoile'} sur 3`}
                     onClick={() => surRevisiter(region.region, etape)}
                   >
-                    <span aria-hidden="true">{String(index + 1)} ✦</span>
+                    <span aria-hidden="true">{String(index + 1)}</span>
+                    <EtoilesDuLieu nombre={etoiles} />
                   </button>
                 ) : estConseille ? (
                   <button type="button" className="cible cible-appel vue-region__lieu"
@@ -98,6 +122,11 @@ export function VueRegion({
             );
           })}
         </ol>
+        {aAmeliorer ? (
+          <p className="vue-region__ameliorer" data-ameliorer="oui">
+            Touche un exercice déjà réussi pour gagner plus d’étoiles.
+          </p>
+        ) : null}
       </div>
       <aside className="vue-region__action">
         {jouable && noeud !== null ? (

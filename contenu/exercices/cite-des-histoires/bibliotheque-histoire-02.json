@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 4, fiche 11, « Le secret du mot gentil ». CORRIGÉ PRODUIT : la fiche demande « Quel détail aide Mina à reconnaître l’auteur du mot ? » avec trois options et aucune réponse ; le texte source tranche — « Mina remarque un petit dessin en coin du mot qui ressemble à celui de sa camarade Lila ». C’est le petit dessin, et c’est une INFÉRENCE : le texte ne dit jamais « Lila a écrit le mot ». La question 4 reprend ce mouvement — le récit ne dit jamais que Filou est l’ami de Gobi, il le montre. Nœud le plus difficile de la Cité (difficulté 5) : c’est lui qui ferme la sortie. Cinq questions, bonnes réponses toutes distinctes.",
+  "$commentaire": "Réécrit le 19 déc. 2026, demande du parent (relecture de toutes les histoires). ORIGINE : NIVEAU 4, fiche 11, « Le secret du mot gentil » : un petit dessin trahit l'auteur du mot. C'est une INFÉRENCE : le texte ne dit jamais que Plume a écrit le mot, la plume bleue le montre. La fin répond à la question du début. Bonnes réponses toutes portées par des options distinctes (`partage/src/moteurs/histoire/validation.ts`). Tous les mots sont au lexique CE1 déclaré (`scripts/generer-phonologie.mjs`).",
   "id": "cite-des-histoires-bibliotheque-histoire-02",
-  "version": 1,
+  "version": 2,
   "titre": "Le mot posé sur la table",
   "origine": {
     "source": "fiches-origine/NIVEAU 4.pdf",
@@ -28,23 +28,9 @@
     ],
     "contenu": {
       "titre": "Le mot posé sur la table",
-      "recit": "Le matin, Gobi trouve un mot sur la table. Sur le mot, il y a un petit dessin. Gobi montre le mot à Filou. Filou montre le dessin. Le dessin est de Plume. Puis Gobi joue avec Plume.",
+      "recit": "Le matin, Gobi trouve un mot sur la table : « À midi, sous le gros arbre ! » De qui est ce mot ? Sur le mot, il y a un petit dessin : une plume bleue. Gobi montre le dessin à Filou. Filou a une idée ! À midi, les deux amis sont sous le gros arbre. Plume est là, avec un gâteau. C’est la fête de Gobi !",
       "audioRecit": null,
       "questions": [
-        {
-          "id": "c1",
-          "texte": "Le dessin est de Plume.",
-          "audio": null,
-          "options": [
-            "q1-oui",
-            "q1-non"
-          ],
-          "reponse": "q1-oui",
-          "motsCles": [
-            "dessin",
-            "Plume"
-          ]
-        },
         {
           "id": "c2",
           "texte": "Qui trouve le mot ?",
@@ -76,47 +62,80 @@
           ]
         },
         {
-          "id": "c4",
-          "texte": "Qui est l'ami de Gobi ?",
+          "id": "c11",
+          "texte": "Le petit dessin, c’est…",
           "audio": null,
           "options": [
-            "q4-filou",
-            "q4-chat",
-            "q4-rat"
+            "q11-a",
+            "q11-b",
+            "q11-c"
           ],
-          "reponse": "q4-filou",
+          "reponse": "q11-a",
           "motsCles": [
-            "qui",
-            "ami"
+            "dessin"
           ]
         },
         {
-          "id": "c5",
-          "texte": "Qui montre le dessin ?",
+          "id": "c12",
+          "texte": "Le mot est de…",
           "audio": null,
           "options": [
-            "q5-filou",
-            "q5-gobi",
-            "q5-plume"
+            "q12-a",
+            "q12-b",
+            "q12-c"
           ],
-          "reponse": "q5-filou",
+          "reponse": "q12-a",
           "motsCles": [
-            "qui",
-            "dessin"
+            "mot"
+          ]
+        },
+        {
+          "id": "c13",
+          "texte": "Le mot est de Plume, car…",
+          "audio": null,
+          "options": [
+            "q13-a",
+            "q13-b",
+            "q13-c"
+          ],
+          "reponse": "q13-a",
+          "motsCles": [
+            "Plume",
+            "car"
+          ]
+        },
+        {
+          "id": "c14",
+          "texte": "À midi, où sont les amis ?",
+          "audio": null,
+          "options": [
+            "q14-a",
+            "q14-b",
+            "q14-c"
+          ],
+          "reponse": "q14-a",
+          "motsCles": [
+            "où",
+            "midi"
+          ]
+        },
+        {
+          "id": "c15",
+          "texte": "Pour la fête, Plume a…",
+          "audio": null,
+          "options": [
+            "q15-a",
+            "q15-b",
+            "q15-c"
+          ],
+          "reponse": "q15-a",
+          "motsCles": [
+            "fête",
+            "Plume"
           ]
         }
       ],
       "options": [
-        {
-          "id": "q1-oui",
-          "libelle": "oui",
-          "confusionAvec": null
-        },
-        {
-          "id": "q1-non",
-          "libelle": "non",
-          "confusionAvec": "oui"
-        },
         {
           "id": "q2-gobi",
           "libelle": "Gobi",
@@ -148,34 +167,79 @@
           "confusionAvec": "sur la table"
         },
         {
-          "id": "q4-filou",
-          "libelle": "Filou",
+          "id": "q11-a",
+          "libelle": "une plume",
           "confusionAvec": null
         },
         {
-          "id": "q4-chat",
-          "libelle": "le chat",
-          "confusionAvec": "Filou"
+          "id": "q11-b",
+          "libelle": "une pomme",
+          "confusionAvec": "une plume"
         },
         {
-          "id": "q4-rat",
-          "libelle": "le rat",
-          "confusionAvec": "Filou"
+          "id": "q11-c",
+          "libelle": "un chat",
+          "confusionAvec": "une plume"
         },
         {
-          "id": "q5-filou",
-          "libelle": "Filou",
-          "confusionAvec": null
-        },
-        {
-          "id": "q5-gobi",
-          "libelle": "Gobi",
-          "confusionAvec": "Filou"
-        },
-        {
-          "id": "q5-plume",
+          "id": "q12-a",
           "libelle": "Plume",
-          "confusionAvec": "Filou"
+          "confusionAvec": null
+        },
+        {
+          "id": "q12-b",
+          "libelle": "Filou",
+          "confusionAvec": "Plume"
+        },
+        {
+          "id": "q12-c",
+          "libelle": "Roc",
+          "confusionAvec": "Plume"
+        },
+        {
+          "id": "q13-a",
+          "libelle": "le dessin est une plume",
+          "confusionAvec": null
+        },
+        {
+          "id": "q13-b",
+          "libelle": "le mot est sur la table",
+          "confusionAvec": "le dessin est une plume"
+        },
+        {
+          "id": "q13-c",
+          "libelle": "Filou a une idée",
+          "confusionAvec": "le dessin est une plume"
+        },
+        {
+          "id": "q14-a",
+          "libelle": "sous le gros arbre",
+          "confusionAvec": null
+        },
+        {
+          "id": "q14-b",
+          "libelle": "dans la cabane",
+          "confusionAvec": "sous le gros arbre"
+        },
+        {
+          "id": "q14-c",
+          "libelle": "devant l’école",
+          "confusionAvec": "sous le gros arbre"
+        },
+        {
+          "id": "q15-a",
+          "libelle": "un gâteau",
+          "confusionAvec": null
+        },
+        {
+          "id": "q15-b",
+          "libelle": "un ballon",
+          "confusionAvec": "un gâteau"
+        },
+        {
+          "id": "q15-c",
+          "libelle": "une lampe",
+          "confusionAvec": "un gâteau"
         }
       ],
       "competence": "comp.inference"
