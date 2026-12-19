@@ -1043,33 +1043,9 @@
     "file": "assets/cite-des-histoires-banniere-phrase-02-c2.normal.7d711b9e-D_yUNvLf.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-02-c2.normal.7d711b9e.opus"
   },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c1.normal.b7d81104.opus": {
-    "file": "assets/cite-des-histoires-bibliotheque-histoire-01-c1.normal.b7d81104-DbM19dqu.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c1.normal.b7d81104.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c2.normal.fd37072b.opus": {
-    "file": "assets/cite-des-histoires-bibliotheque-histoire-01-c2.normal.fd37072b-CXQ-PuYh.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c2.normal.fd37072b.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c3.normal.d8c202b6.opus": {
-    "file": "assets/cite-des-histoires-bibliotheque-histoire-01-c3.normal.d8c202b6-D7LD7Ag1.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c3.normal.d8c202b6.opus"
-  },
   "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c4.normal.9d4f9d04.opus": {
     "file": "assets/cite-des-histoires-bibliotheque-histoire-01-c4.normal.9d4f9d04-k3ZHjuRv.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c4.normal.9d4f9d04.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c5.normal.049f8e23.opus": {
-    "file": "assets/cite-des-histoires-bibliotheque-histoire-01-c5.normal.049f8e23-9is8CaRn.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c5.normal.049f8e23.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c6.normal.ea0ab7af.opus": {
-    "file": "assets/cite-des-histoires-bibliotheque-histoire-01-c6.normal.ea0ab7af-DA84z1wa.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-c6.normal.ea0ab7af.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-recit.normal.18748914.opus": {
-    "file": "assets/cite-des-histoires-bibliotheque-histoire-01-recit.normal.18748914-kQVln8Ns.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-01-recit.normal.18748914.opus"
   },
   "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c1.normal.697b15b5.opus": {
     "file": "assets/cite-des-histoires-bibliotheque-histoire-02-c1.normal.697b15b5-C2LYO2JR.opus",
@@ -1207,10 +1183,6 @@
     "file": "assets/cite-des-histoires-theatre-ombres-histoire-01-c2.normal.c22fab4f-BiXLDBoP.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c2.normal.c22fab4f.opus"
   },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c3.normal.c0b2c5ff.opus": {
-    "file": "assets/cite-des-histoires-theatre-ombres-histoire-01-c3.normal.c0b2c5ff-C5tEETZl.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c3.normal.c0b2c5ff.opus"
-  },
   "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c4.normal.bb152992.opus": {
     "file": "assets/cite-des-histoires-theatre-ombres-histoire-01-c4.normal.bb152992-B03oWk_b.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c4.normal.bb152992.opus"
@@ -1218,10 +1190,6 @@
   "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c5.normal.c0696cc7.opus": {
     "file": "assets/cite-des-histoires-theatre-ombres-histoire-01-c5.normal.c0696cc7-CqT1YW1W.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c5.normal.c0696cc7.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-recit.normal.473b5cab.opus": {
-    "file": "assets/cite-des-histoires-theatre-ombres-histoire-01-recit.normal.473b5cab-lDLuWfsJ.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-recit.normal.473b5cab.opus"
   },
   "../contenu/audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c1.normal.31bfd1b7.opus": {
     "file": "assets/cite-des-histoires-vitrail-chrono-01-c1.normal.31bfd1b7-DVEor4Vh.opus",
@@ -1928,7 +1896,7 @@
     "src": "../contenu/audio/locuteurs/locuteur-roc.normal.8dad8c39.opus"
   },
   "../contenu/audio/manifeste.json": {
-    "file": "assets/manifeste-BTUc-ley.json",
+    "file": "assets/manifeste-CK8-elRr.json",
     "src": "../contenu/audio/manifeste.json"
   },
   "../contenu/audio/marais-jumeau/marais-jumeau-brume-colorie-01-c1.normal.6aae9a1b.opus": {
@@ -2927,32 +2895,32 @@
     "file": "assets/ductus-minuscules-B8XBqC8V.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_CadreSceneActivite-B8cObVV6.js": {
-    "file": "assets/CadreSceneActivite-B8cObVV6.js",
+  "_CadreSceneActivite-RRRVPlsQ.js": {
+    "file": "assets/CadreSceneActivite-RRRVPlsQ.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html"
     ]
   },
-  "_EnteteActivite-Bcoi0OnM.js": {
-    "file": "assets/EnteteActivite-Bcoi0OnM.js",
+  "_EnteteActivite-DJ3ESo_O.js": {
+    "file": "assets/EnteteActivite-DJ3ESo_O.js",
     "name": "EnteteActivite",
     "imports": [
       "index.html",
-      "_partage-CHPg045X.js",
-      "_activites-bOPshdC6.js"
+      "_partage-LaBbaQst.js",
+      "_activites-DZeGpxmR.js"
     ]
   },
-  "_GalerieExercices-D3ppPHPP.js": {
-    "file": "assets/GalerieExercices-D3ppPHPP.js",
+  "_GalerieExercices-CJpLrQ7f.js": {
+    "file": "assets/GalerieExercices-CJpLrQ7f.js",
     "name": "GalerieExercices",
     "imports": [
       "index.html",
-      "_partage-CHPg045X.js"
+      "_partage-LaBbaQst.js"
     ]
   },
-  "_activites-bOPshdC6.js": {
-    "file": "assets/activites-bOPshdC6.js",
+  "_activites-DZeGpxmR.js": {
+    "file": "assets/activites-DZeGpxmR.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -2962,15 +2930,15 @@
     "file": "assets/commun-BGaluCk_.js",
     "name": "commun"
   },
-  "_conseil-parent--BjNR6eC.js": {
-    "file": "assets/conseil-parent--BjNR6eC.js",
+  "_conseil-parent-CnfFclfM.js": {
+    "file": "assets/conseil-parent-CnfFclfM.js",
     "name": "conseil-parent",
     "imports": [
-      "_partage-CHPg045X.js"
+      "_partage-LaBbaQst.js"
     ]
   },
-  "_partage-CHPg045X.js": {
-    "file": "assets/partage-CHPg045X.js",
+  "_partage-LaBbaQst.js": {
+    "file": "assets/partage-LaBbaQst.js",
     "name": "partage"
   },
   "_referentiels-CaKrWQ6t.js": {
@@ -2985,13 +2953,13 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-DT1Ha9N5.js",
+    "file": "assets/index-B6Y971Ao.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-CHPg045X.js",
+      "_partage-LaBbaQst.js",
       "_referentiels-CaKrWQ6t.js"
     ],
     "dynamicImports": [
@@ -3007,13 +2975,13 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-DsYKiHSh.js",
+    "file": "assets/port-local-QXUQlQjD.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-CHPg045X.js",
+      "_partage-LaBbaQst.js",
       "_referentiels-CaKrWQ6t.js"
     ],
     "dynamicImports": [
@@ -3339,13 +3307,7 @@
       "assets/cite-des-histoires-banniere-phrase-01-c2.normal.7d711b9e-3jrLTDl7.opus",
       "assets/cite-des-histoires-banniere-phrase-02-c1.normal.7d711b9e-CrSrcPm3.opus",
       "assets/cite-des-histoires-banniere-phrase-02-c2.normal.7d711b9e-D_yUNvLf.opus",
-      "assets/cite-des-histoires-bibliotheque-histoire-01-c1.normal.b7d81104-DbM19dqu.opus",
-      "assets/cite-des-histoires-bibliotheque-histoire-01-c2.normal.fd37072b-CXQ-PuYh.opus",
-      "assets/cite-des-histoires-bibliotheque-histoire-01-c3.normal.d8c202b6-D7LD7Ag1.opus",
       "assets/cite-des-histoires-bibliotheque-histoire-01-c4.normal.9d4f9d04-k3ZHjuRv.opus",
-      "assets/cite-des-histoires-bibliotheque-histoire-01-c5.normal.049f8e23-9is8CaRn.opus",
-      "assets/cite-des-histoires-bibliotheque-histoire-01-c6.normal.ea0ab7af-DA84z1wa.opus",
-      "assets/cite-des-histoires-bibliotheque-histoire-01-recit.normal.18748914-kQVln8Ns.opus",
       "assets/cite-des-histoires-bibliotheque-histoire-02-c1.normal.697b15b5-C2LYO2JR.opus",
       "assets/cite-des-histoires-bibliotheque-histoire-02-c2.normal.a5661597-Csuudp03.opus",
       "assets/cite-des-histoires-bibliotheque-histoire-02-c4.normal.52223e64-D0pmd0FT.opus",
@@ -3380,10 +3342,8 @@
       "assets/cite-des-histoires-rayonnages-tri-01-rayon-gauche.normal.d2a7a22b-DhIyUe9F.opus",
       "assets/cite-des-histoires-theatre-ombres-histoire-01-c1.normal.f120a39a-CsbYrOr-.opus",
       "assets/cite-des-histoires-theatre-ombres-histoire-01-c2.normal.c22fab4f-BiXLDBoP.opus",
-      "assets/cite-des-histoires-theatre-ombres-histoire-01-c3.normal.c0b2c5ff-C5tEETZl.opus",
       "assets/cite-des-histoires-theatre-ombres-histoire-01-c4.normal.bb152992-B03oWk_b.opus",
       "assets/cite-des-histoires-theatre-ombres-histoire-01-c5.normal.c0696cc7-CqT1YW1W.opus",
-      "assets/cite-des-histoires-theatre-ombres-histoire-01-recit.normal.473b5cab-lDLuWfsJ.opus",
       "assets/cite-des-histoires-vitrail-chrono-01-c1.normal.31bfd1b7-DVEor4Vh.opus",
       "assets/cite-des-histoires-vitrail-chrono-01-c2.normal.0f0f69a0-DPt1ph9u.opus",
       "assets/cite-des-histoires-vitrail-chrono-01-c3.normal.0a4b9dc7-CZ7x8IWe.opus",
@@ -3745,7 +3705,7 @@
       "assets/volcan-wagons-tri-02-wagon-droite.normal.e4211f53-CW9MfP93.opus",
       "assets/volcan-wagons-tri-02-wagon-gauche.normal.b1ff73c7-DzorLug9.opus",
       "assets/volcan-wagons-tri-02-wagon-milieu.normal.1576ca5f-vSg04-dQ.opus",
-      "assets/manifeste-BTUc-ley.json",
+      "assets/manifeste-CK8-elRr.json",
       "assets/minuscules-BZoXV0wx.json"
     ]
   },
@@ -3756,29 +3716,29 @@
     "isDynamicEntry": true
   },
   "src/ecrans/EcranChaudron.tsx": {
-    "file": "assets/EcranChaudron-DlBzT00N.js",
+    "file": "assets/EcranChaudron-C5czvEmo.js",
     "name": "EcranChaudron",
     "src": "src/ecrans/EcranChaudron.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CHPg045X.js",
-      "_EnteteActivite-Bcoi0OnM.js",
-      "_activites-bOPshdC6.js",
+      "_partage-LaBbaQst.js",
+      "_EnteteActivite-DJ3ESo_O.js",
+      "_activites-DZeGpxmR.js",
       "_commun-BGaluCk_.js",
       "_referentiels-CaKrWQ6t.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard-DSYxDRqT.js",
+    "file": "assets/EcranDashboard-CEb48nWe.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-D3ppPHPP.js",
-      "_partage-CHPg045X.js",
-      "_conseil-parent--BjNR6eC.js",
+      "_GalerieExercices-CJpLrQ7f.js",
+      "_partage-LaBbaQst.js",
+      "_conseil-parent-CnfFclfM.js",
       "_commun-BGaluCk_.js",
       "_referentiels-CaKrWQ6t.js"
     ],
@@ -3787,74 +3747,74 @@
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-B3EQ3SBJ.js",
+    "file": "assets/EcranDebugRecompenses-Bf6CQ4YW.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CHPg045X.js",
+      "_partage-LaBbaQst.js",
       "_referentiels-CaKrWQ6t.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-Citfz-4N.js",
+    "file": "assets/EcranGalerieParent-C7wtXBGF.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-D3ppPHPP.js",
+      "_GalerieExercices-CJpLrQ7f.js",
       "_commun-BGaluCk_.js",
-      "_partage-CHPg045X.js",
+      "_partage-LaBbaQst.js",
       "_referentiels-CaKrWQ6t.js"
     ]
   },
   "src/ecrans/EcranNoeud.tsx": {
-    "file": "assets/EcranNoeud-DEBaYK8v.js",
+    "file": "assets/EcranNoeud-BTYnxlUh.js",
     "name": "EcranNoeud",
     "src": "src/ecrans/EcranNoeud.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CHPg045X.js",
+      "_partage-LaBbaQst.js",
       "_referentiels-CaKrWQ6t.js",
-      "_EnteteActivite-Bcoi0OnM.js",
-      "_activites-bOPshdC6.js",
-      "_CadreSceneActivite-B8cObVV6.js",
+      "_EnteteActivite-DJ3ESo_O.js",
+      "_activites-DZeGpxmR.js",
+      "_CadreSceneActivite-RRRVPlsQ.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/mathematiques/EcranMathematiques.tsx": {
-    "file": "assets/EcranMathematiques-DXS10a7y.js",
+    "file": "assets/EcranMathematiques-Dtgtbb_P.js",
     "name": "EcranMathematiques",
     "src": "src/mathematiques/EcranMathematiques.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CHPg045X.js",
-      "_conseil-parent--BjNR6eC.js",
-      "_activites-bOPshdC6.js",
-      "_CadreSceneActivite-B8cObVV6.js",
+      "_partage-LaBbaQst.js",
+      "_conseil-parent-CnfFclfM.js",
+      "_activites-DZeGpxmR.js",
+      "_CadreSceneActivite-RRRVPlsQ.js",
       "_commun-BGaluCk_.js",
       "_referentiels-CaKrWQ6t.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-BtDg6F3R.js",
+    "file": "assets/VisiteDesEcrans-DkUOlR3r.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-CHPg045X.js",
+      "_partage-LaBbaQst.js",
       "_commun-BGaluCk_.js",
       "_referentiels-CaKrWQ6t.js"
     ]
   },
   "style.css": {
-    "file": "assets/style-BI7nRKxF.css",
+    "file": "assets/style-CT8Mrn2s.css",
     "src": "style.css"
   }
 }
