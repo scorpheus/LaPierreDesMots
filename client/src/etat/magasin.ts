@@ -8,7 +8,7 @@
 // jamais la source — sans quoi `window.__test.etat().ecran` pourrait mentir.
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
-import { calculerEtoiles, obtenirMoteur } from '@pierre/partage';
+import { calculerEtoiles, creerRythme, noterGeste, noterReponse, obtenirMoteur, reprendreRythme } from '@pierre/partage';
 import { LANCEMENT_ENFANT } from '@pierre/partage/parent';
 import type { OptionsLancement } from '@pierre/partage/parent';
 import type {
@@ -16,6 +16,7 @@ import type {
   CodeEcran,
   CodeMoteur,
   EtatCascade,
+  EtatRythme,
   GainCascade,
   MoteurQuelconque,
   NombreEtoiles,
@@ -65,6 +66,27 @@ function refusCourant(etat: unknown): unknown {
   return champ ?? null;
 }
 
+/** T50 — la pause « Trop vite ! » : les réponses sont couvertes, rien n'est perdu ni compté. */
+export interface PauseRythme {
+  readonly debutMs: number;
+  readonly dureeMs: number;
+  /** Vrai quand le temps de lire est passé : l'enfant peut reprendre. */
+  readonly ouverte: boolean;
+}
+
+/** Toucher au hasard n'y rapporte rien : ni réponse à deviner, ni pause. */
+const MOTEURS_SANS_PAUSE: ReadonlySet<string> = new Set(['trace', 'libre']);
+
+/** Ces actions ne sont pas des gestes de réponse. */
+const ACTIONS_HORS_RYTHME: ReadonlySet<unknown> = new Set(['battementHorloge', 'demanderAide', 'ecouterConsigne']);
+
+const typeDAction = (action: unknown): unknown =>
+  typeof action === 'object' && action !== null ? (action as Record<string, unknown>)['type'] : undefined;
+
+/** Ce qui vient d'être refusé, sans l'instant : deux appuis sur la même réponse ont la même clé. */
+const cleDuRefus = (etat: unknown): string =>
+  JSON.stringify(refusCourant(etat), (cle, valeur: unknown) => (cle === 'instantMs' ? undefined : valeur));
+
 export interface EtatMagasin {
   readonly ecran: CodeEcran;
   readonly profil: Profil | null;
@@ -90,6 +112,9 @@ export interface EtatMagasin {
   /** Barrière du routeur : un lien profond attend la lecture SQLite du profil. */
   readonly hydratationRepriseLecture: 'en-attente' | 'en-cours' | 'terminee' | 'echec';
   readonly suspenduLeMs: number | null;
+  /** T50 — jamais persistés : une reprise repart sans pause et sans soupçon. */
+  readonly rythme: EtatRythme;
+  readonly pause: PauseRythme | null;
   /**
    * Cette partie compte-t-elle dans le journal de l'enfant ? — R30.
    *
@@ -139,6 +164,8 @@ export interface EtatMagasin {
    */
   demarrerNoeud(paquet: PaquetNoeudAttendu, options?: OptionsLancement): void;
   emettre(action: unknown): void;
+  /** T50 — « Je joue » : rend l'exercice au même point. Sans effet tant que la pause n'est pas ouverte. */
+  finirPause(): void;
   rejouer(): void;
   fixerGraine(graine: number): void;
   sauterAnimations(): void;
@@ -284,6 +311,8 @@ export function creerMagasin(
     erreurRepriseLecture: null,
     hydratationRepriseLecture: 'en-attente',
     suspenduLeMs: null,
+    rythme: creerRythme(0),
+    pause: null,
     // Vrai par défaut : c'est l'enfant qui joue. Un défaut à `false` serait la pire valeur
     // possible — un journal muet ne se voit nulle part avant que la pédagogie n'ait dérivé.
     journalise: true,
@@ -349,7 +378,7 @@ export function creerMagasin(
           progression: null, aide: null, resume: null, etoiles: null,
           demarreLe: null, termineLe: null, tentativeEnvoyee: false,
           erreurConservation: null, erreurRepriseLecture: null,
-          suspenduLeMs: null, reprisePersistable: true,
+          suspenduLeMs: null, pause: null, reprisePersistable: true,
           cascade: ETAT_CASCADE_VIDE, dernierGain: null, serie: 0
         }) });
     },
@@ -436,6 +465,7 @@ export function creerMagasin(
         erreurRepriseLecture: null,
         hydratationRepriseLecture: 'en-attente',
         suspenduLeMs: null,
+        pause: null,
         reprisePersistable: true,
         // La cascade appartient au PROFIL : elle repart de zéro quand on en change. Les seuils,
         // eux, appartiennent au jeu et restent chargés.
@@ -471,6 +501,8 @@ export function creerMagasin(
         erreurConservation: null,
         erreurRepriseLecture: null,
         suspenduLeMs: null,
+        rythme: creerRythme(services.horloge.maintenantMs()),
+        pause: null,
         // Même un ancien lien direct vers l'activité libre ne peut promettre un acquis
         // que le serveur refusera (progression:false). La règle appartient au lancement.
         journalise: options.journalise && paquet.noeud.progression !== false,
@@ -507,6 +539,16 @@ export function creerMagasin(
       // Une tentative terminée n'accepte plus d'action : c'est ce qui rend le double-tap
       // final inoffensif (annexe T § T1) et l'écran de récompense stable.
       if (resume !== null) {
+        return;
+      }
+
+      const pause = lire().pause;
+      if (pause !== null) {
+        // Pendant la pause, seule l'horloge passe : c'est elle qui rend le bouton à l'enfant.
+        if (!pause.ouverte && typeDAction(action) === 'battementHorloge' &&
+            services.horloge.maintenantMs() - pause.debutMs >= pause.dureeMs) {
+          fixer({ pause: { ...pause, ouverte: true } });
+        }
         return;
       }
 
@@ -580,8 +622,40 @@ export function creerMagasin(
         return;
       }
 
-      fixer({ etatMoteur: suivant, progression, aide, serie });
+      // T50 — le rythme des réponses. Une horloge figée ne mesure aucune durée : rien n'est jugé.
+      let rythme = lire().rythme;
+      let nouvellePause: PauseRythme | null = null;
+      if (!services.horloge.figee && !MOTEURS_SANS_PAUSE.has(String(lire().codeMoteur))) {
+        if (suivant !== etatMoteur && !ACTIONS_HORS_RYTHME.has(typeDAction(action))) rythme = noterGeste(rythme);
+        const fausse = aEteRefuse && moteur.resume(suivant).nbErreurs > moteur.resume(etatMoteur).nbErreurs;
+        if (aAvance || fausse) {
+          const maintenantMs = services.horloge.maintenantMs();
+          const note = noterReponse(rythme, { fausse, maintenantMs, cle: cleDuRefus(suivant) });
+          rythme = note.rythme;
+          if (note.pauseMs !== null) {
+            nouvellePause = { debutMs: maintenantMs, dureeMs: note.pauseMs, ouverte: false };
+          }
+        }
+      }
+
+      fixer({ etatMoteur: suivant, progression, aide, serie, rythme, pause: nouvellePause });
       if (suivant !== etatMoteur) ecrireReprise();
+    },
+
+    finirPause(): void {
+      const { pause, moteur, etatMoteur, rythme } = lire();
+      if (pause === null || !pause.ouverte || moteur === null) return;
+      const maintenantMs = services.horloge.maintenantMs();
+      // Les instants du moteur sont décalés : la pause ne gonfle pas les durées du journal.
+      const repris = reprendreEtatLecture(etatMoteur, Math.max(0, maintenantMs - pause.debutMs));
+      fixer({
+        etatMoteur: repris,
+        progression: moteur.progression(repris),
+        aide: moteur.aideProposee(repris),
+        rythme: reprendreRythme(rythme, maintenantMs),
+        pause: null
+      });
+      ecrireReprise();
     },
 
     rejouer(): void {
@@ -637,7 +711,9 @@ export function creerMagasin(
         reprisePersistable: true,
         graine: compatible.graine,
         serie: compatible.serie,
-        suspenduLeMs: compatible.suspenduLeMs
+        suspenduLeMs: compatible.suspenduLeMs,
+        rythme: creerRythme(services.horloge.maintenantMs()),
+        pause: null
       });
     },
 
@@ -669,6 +745,9 @@ export function creerMagasin(
         progression: etat.moteur.progression(etatMoteur),
         aide: etat.moteur.aideProposee(etatMoteur),
         suspenduLeMs: null,
+        rythme: reprendreRythme(etat.rythme, services.horloge.maintenantMs()),
+        // Partir et revenir ne raccourcit pas la pause : le temps d'absence n'est pas du temps de lecture.
+        pause: etat.pause === null ? null : { ...etat.pause, debutMs: etat.pause.debutMs + absenceMs },
         ecran: etat.resume === null ? 'noeud' : 'recompense'
       });
       ecrireReprise();

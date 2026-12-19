@@ -1,0 +1,61 @@
+/* T50 — le panneau « Trop vite ! ». Opaque : les réponses ne se devinent pas dessous. */
+.pause-trop-vite {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: var(--parchemin);
+  touch-action: manipulation;
+}
+
+/* Collant : sur un petit écran qui défile, le panneau reste sous les yeux de l'enfant. */
+.pause-trop-vite__contenu {
+  position: sticky;
+  inset-block: 8px;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 8px;
+}
+
+.pause-trop-vite__personnage {
+  inline-size: clamp(96px, 24vmin, 200px);
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pause-trop-vite__texte {
+  margin: 0;
+  color: var(--trait);
+  font-family: var(--font-lecture);
+  font-size: clamp(26px, 4.4vmin, 44px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* Deux phrases, jamais coupées au milieu. */
+.pause-trop-vite__texte > span { display: inline-block; }
+.pause-trop-vite[data-place='reponses'] .pause-trop-vite__texte { font-size: 26px; }
+
+.pause-trop-vite__bouton { min-inline-size: 136px; }
+.pause-trop-vite__bouton[aria-disabled='true'] { background: var(--parchemin); box-shadow: none; }
+
+.pause-trop-vite[data-place='scene'] > .pause-trop-vite__contenu { flex-flow: column nowrap; }
+.pause-trop-vite[data-place='reponses'] .pause-trop-vite__personnage { inline-size: 56px; }
+
+.pause-trop-vite__personnage[data-saut='oui'] { animation: pause-trop-vite-saut 320ms ease-out; }
+
+@keyframes pause-trop-vite-saut {
+  40% { transform: translateY(-14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pause-trop-vite__personnage[data-saut='oui'] { animation: none; }
+}

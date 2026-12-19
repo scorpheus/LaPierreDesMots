@@ -17,11 +17,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { CheminAsset, JaugePalier as ModeleJauge, NiveauAide } from '@pierre/partage';
-import { lireMonde } from '../api/client.js';
+import { lireMonde, urlAsset } from '../api/client.js';
 import { compagnonsDuDocument } from '@pierre/partage/monde';
 import compagnonsDocument from '../../../contenu/monde/compagnons.json' with { type: 'json' };
 import { jaugesDe } from '@pierre/partage/recompenses';
-import { Gobi } from '../composants/Gobi.js';
+import { Gobi, assetDeStadeGobi } from '../composants/Gobi.js';
 import { resoudreAideDeGobi } from '../composants/aide-de-gobi.js';
 import { BoutonEcouter } from '../composants/BoutonEcouter.js';
 import { JaugePalier } from '../composants/JaugePalier.js';
@@ -35,6 +35,7 @@ import { reveillerAudio } from '../services/audio-tone.js';
 import { effacerParticules } from '../gamefeel/particules.js';
 import { EnteteActivite } from '../composants/activite/EnteteActivite.js';
 import { CadreSceneActivite } from '../composants/activite/CadreSceneActivite.js';
+import { PauseTropVite } from '../composants/activite/PauseTropVite.js';
 import '../styles/activites.css';
 import '../activite/socle.css';
 import { personnagesCites } from '../monde/personnages-cites.js';
@@ -243,6 +244,7 @@ export function EcranNoeud(): ReactElement {
   const journalise = useEtatJeu((etat) => etat.journalise);
   const cascade = useEtatJeu((etat) => etat.cascade);
   const seuils = useEtatJeu((etat) => etat.seuils);
+  const pause = useEtatJeu((etat) => etat.pause);
   const sortie = useEtatJeu((etat) => etat.sortie);
   const rangSortie =
     sortie === null || paquet === null
@@ -262,6 +264,10 @@ export function EcranNoeud(): ReactElement {
   // n'est jamais retirée. `aide` peut redevenir `null` quand le moteur l'a consommée ; le
   // palier atteint, lui, ne redescend pas — c'est ce que `data-aide` doit refléter.
   const [niveauAide, fixerNiveauAide] = useState<NiveauAide>('aucune');
+  // T50 — un appui sur « Aide-moi ! » pendant la pause fait sautiller le personnage du panneau.
+  const [appuisAide, fixerAppuisAide] = useState(0);
+  const debutPause = pause?.debutMs ?? null;
+  useEffect(() => { fixerAppuisAide(0); }, [debutPause]);
 
   const emettre = useCallback(
     (action: unknown): void => {
@@ -508,6 +514,10 @@ export function EcranNoeud(): ReactElement {
   // qu'une phrase affichée différente de celle qui serait entendue.
   const aideDeGobi = resoudreAideDeGobi(aide, etapeCourante, paquet.exercice.id, paquet.exercice.jeu.moteur);
 
+  const stadeGobi = requeteMonde.data?.gobi.stade ?? null;
+  const personnageDePause = compagnonAide !== null ? urlAsset(compagnonAide.asset)
+    : stadeGobi === null ? null : urlAsset(assetDeStadeGobi(stadeGobi));
+
   // La jauge du palier intermédiaire — « trois étoiles sur cinq » (D25, point 3). C'est celle
   // qui a du sens PENDANT une partie : elle dit ce que ce nœud-ci rapproche.
   const jaugeIntermediaire: ModeleJauge | null =
@@ -592,7 +602,18 @@ export function EcranNoeud(): ReactElement {
       {retourEnCours ? <p role="status">On garde ta partie…</p> : null}
       {erreurRetour === null ? null : <p role="alert">{erreurRetour}</p>}
 
-      <CadreSceneActivite decor={<DecorDeFond habillage={paquet.habillage} moteur={codeMoteur} />}>
+      <CadreSceneActivite
+        decor={<DecorDeFond habillage={paquet.habillage} moteur={codeMoteur} />}
+        pause={pause === null ? null : (
+          <PauseTropVite
+            ouverte={pause.ouverte}
+            personnage={personnageDePause}
+            appuisAilleurs={appuisAide}
+            animationsDesactivees={animationsDesactivees}
+            surReprise={() => magasin.getState().finirPause()}
+          />
+        )}
+      >
         <FournisseurRepereEtape fente={fenteEtape}>
           <ComposantMoteurMonte
             contenu={paquet.exercice.jeu.contenu}
@@ -607,7 +628,7 @@ export function EcranNoeud(): ReactElement {
       <Gobi
         aide={aide}
         niveau={niveauAide}
-        surDemande={() => emettre(ACTION_AIDE)}
+        surDemande={() => { if (pause === null) emettre(ACTION_AIDE); else fixerAppuisAide((n) => n + 1); }}
         aideResolue={aideDeGobi}
         compagnon={compagnonAide}
         personnages={personnages}

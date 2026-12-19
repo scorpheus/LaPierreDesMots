@@ -127,6 +127,8 @@ export type {
 export type {
   DelaisAide, EtatAidable, EtapeGenerique, Point, Polygone,
 } from './moteurs/commun/index.js';
+export type { EtatRythme, ReglagesRythme } from './moteurs/commun/index.js';
+export { REGLAGES_RYTHME, creerRythme, noterGeste, noterReponse, reprendreRythme } from './moteurs/commun/index.js';
 
 export type {
   ContenuPlace, ConsignePlace, ElementPlacable, ZoneCible, DepotAttendu,

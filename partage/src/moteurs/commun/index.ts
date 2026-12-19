@@ -15,6 +15,9 @@
 export type { DelaisAide } from './delais.js';
 export { DELAIS_AIDE_PAR_DEFAUT } from './delais.js';
 
+export type { EtatRythme, ReglagesRythme } from './rythme.js';
+export { REGLAGES_RYTHME, creerRythme, noterGeste, noterReponse, reprendreRythme } from './rythme.js';
+
 export type { EtatAidable } from './aide.js';
 export {
   RANG_AIDE,
