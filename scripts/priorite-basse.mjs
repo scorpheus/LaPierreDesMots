@@ -16,9 +16,14 @@
  * `playwright.config.ts` et `vitest.config.ts`. Posé une seule fois par arbre de processus
  * (`PIERRE_FILS_POSES`). `PIERRE_PRIORITE=normale` désactive les deux (mesure de durée sur machine
  * calme). Le plafond de 4 travailleurs reste la première protection.
+ *
+ * Les fils tenus sont annoncés au registre commun des projets du PC (`PARTS_PY`, 22 déc. 2026) :
+ * les autres campagnes et compilations se partagent alors le reste. Sans registre, rien ne change.
  */
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 
 const FILS_PAR_DEFAUT = 8;
 
@@ -32,6 +37,14 @@ function poserLAffinite() {
   const masque = ((1n << BigInt(fils)) - 1n) << BigInt(total - fils);
   execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
     `(Get-Process -Id ${String(process.pid)}).ProcessorAffinity = [IntPtr]${masque.toString()}`], { stdio: 'ignore' });
+  annoncer(`${String(total - fils)}-${String(total - 1)}`);
+}
+
+function annoncer(plage) {
+  const registre = process.env['PARTS_PY'] ?? 'D:\\KT\\outils\\parts.py';
+  if (!existsSync(registre)) return;
+  execFileSync('python', ['-I', registre, 'declarer', '--pid', String(process.pid), '--fils', plage,
+    '--projet', 'pierre', '--nom', path.basename(process.argv[1] ?? 'tests')], { stdio: 'ignore', timeout: 5000, windowsHide: true });
 }
 
 export function cantonnerLesTests() {
