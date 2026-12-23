@@ -137,17 +137,6 @@
       "qcScore": 1
     },
     {
-      "cle": "campement/mur-des-noms",
-      "rendu": "normal",
-      "locuteur": "gobi",
-      "texte": "le mur des noms",
-      "fichier": "audio/campement/campement-mur-des-noms.normal.d0267f6e.opus",
-      "dureeMs": 1146,
-      "octets": 4498,
-      "empreinteTexte": "d0267f6ec1073ad698ec2bd8d200426a14c65fea26a7d07bf0be3b92dcf348d0",
-      "qcScore": 1
-    },
-    {
       "cle": "campement/panier-de-pommes",
       "rendu": "normal",
       "locuteur": "gobi",
@@ -6273,61 +6262,6 @@
       "octets": 7803,
       "empreinteTexte": "6ac56698cdf0324fe1f38afbad1a3190d229431f91bd15924b0d82a9cc7bf8c5",
       "qcScore": 1
-    },
-    {
-      "cle": "ouverture/appel",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Viens. On commence par la Clairière : le premier mot que tu liras rallume déjà tout un pré.",
-      "fichier": "audio/ouverture/ouverture-appel.normal.07bf5683.opus",
-      "dureeMs": 5907,
-      "octets": 23178,
-      "empreinteTexte": "07bf5683652938449153f025873c0c3cc517c0f8cf0237b30c92a1d67d507335",
-      "qcScore": 1
-    },
-    {
-      "cle": "ouverture/grisaille",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Ce qui n’a plus de nom perd ses couleurs. Le monde t’attend en gris : tu peux les lui rendre.",
-      "fichier": "audio/ouverture/ouverture-grisaille.normal.176399ec.opus",
-      "dureeMs": 5307,
-      "octets": 20578,
-      "empreinteTexte": "176399ec277a9f57227450bb509bf159d93ae1af5f90921b77705795301e309a",
-      "qcScore": 1
-    },
-    {
-      "cle": "ouverture/habitants",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Gobi, Filou, Bulle, Roc et Plume vivent ici. Ils t’attendent pour retrouver leurs couleurs.",
-      "fichier": "audio/ouverture/ouverture-habitants.normal.a927c7cc.opus",
-      "dureeMs": 6807,
-      "octets": 25885,
-      "empreinteTexte": "a927c7cce6130b837d9fe08ec453a9f532e475a80a9f7429102c76d31d80213c",
-      "qcScore": 0.924
-    },
-    {
-      "cle": "ouverture/noms",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "Toi, tu sais encore lire les noms. Chaque mot que tu lis rend sa couleur à un morceau du monde.",
-      "fichier": "audio/ouverture/ouverture-noms.normal.9f7c27d1.opus",
-      "dureeMs": 5507,
-      "octets": 21518,
-      "empreinteTexte": "9f7c27d1e9fd9b583efeaec765030a0b5b2503b6eb4cd37c4620bd69a886658a",
-      "qcScore": 1
-    },
-    {
-      "cle": "ouverture/pierre",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "texte": "La Pierre des Mots gardait tous les noms du monde. Un jour, elle s’est brisée — et chaque nom que tu sais lire en recolle un éclat.",
-      "fichier": "audio/ouverture/ouverture-pierre.normal.cfca2cf4.opus",
-      "dureeMs": 7707,
-      "octets": 30459,
-      "empreinteTexte": "cfca2cf45a30fa135c700760467ab76c956ab927e0e55cbd104632c836ad61e1",
-      "qcScore": 0.988
     },
     {
       "cle": "volcan-coulee-chemin-01/c1",
