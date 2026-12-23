@@ -1,7 +1,9 @@
 /** Les six chemins : où en est l'enfant, ce qu'il ouvre, et l'inscription des pierres finies. */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import type { CodeStadeGobi, Profil } from '@pierre/partage';
-import { etoilesChemin, type CodeChemin, type EtatChemins, type FinirPierre, type PartieChemin, type PortApiMaths } from '@pierre/partage/mathematiques';
+import {
+  etoilesChemin, etoilesDePierre, retirerPierre, type CodeChemin, type EtatChemins, type FinirPierre, type PartieChemin, type PierreChemin, type PortApiMaths,
+} from '@pierre/partage/mathematiques';
 import { apiMathematiques, lireMonde } from '../../api/client.js';
 import { useServices } from '../../etat/services.js';
 import { prechargerImagesChemins } from './dessins.js';
@@ -14,8 +16,9 @@ import './chemins.css';
 type Vue =
   | { readonly nom: 'vallee' }
   | { readonly nom: 'chemin'; readonly chemin: CodeChemin }
-  | { readonly nom: 'pierre'; readonly chemin: CodeChemin; readonly rang: number }
-  | { readonly nom: 'reussite'; readonly chemin: CodeChemin; readonly etoiles: number };
+  /** `tour` distingue deux parties de la même pierre ; `pierre` porte les calculs tirés quand elle se rejoue. */
+  | { readonly nom: 'pierre'; readonly chemin: CodeChemin; readonly rang: number; readonly tour: number; readonly pierre: PierreChemin | undefined }
+  | { readonly nom: 'reussite'; readonly chemin: CodeChemin; readonly rang: number; readonly etoiles: number };
 
 export interface ProprietesParcoursChemins {
   readonly profil: Profil;
@@ -43,6 +46,7 @@ export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques
   const attente = useRef<FinirPierre[]>([]);
   const envoi = useRef(false);
   const ordre = useRef(0);
+  const tours = useRef(0);
 
   const lire = useCallback(async (): Promise<void> => {
     try {
@@ -84,7 +88,7 @@ export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques
     attente.current.push({ profilId, generationMaths: etat.generationMaths, chemin, rang, erreurs: partie.erreurs, aideUtilisee: partie.aideUtilisee,
       cleGeste: `chemin:${profilId}:${chemin}:${String(rang)}:${String(ordre.current)}:${String(services.horloge.maintenant())}` });
     fixerEtat(avecPierre(etat, chemin, rang, etoiles));
-    fixerVue({ nom: 'reussite', chemin, etoiles });
+    fixerVue({ nom: 'reussite', chemin, rang, etoiles });
     void inscrire();
   };
 
@@ -95,14 +99,21 @@ export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques
     </div>
   );
   const ouvrir = (chemin: CodeChemin): void => { fixerDernier(chemin); fixerVue({ nom: 'chemin', chemin }); };
+  /** La première fois, les calculs du chemin ; une pierre déjà finie se rejoue avec d'autres nombres. */
+  const jouerPierre = (chemin: CodeChemin, rang: number): void => {
+    tours.current += 1;
+    fixerVue({ nom: 'pierre', chemin, rang, tour: tours.current,
+      pierre: etoilesDePierre(etat?.pierres ?? [], chemin, rang) > 0 ? retirerPierre(chemin, rang, services.alea) : undefined });
+  };
   const commun = { pierres: etat?.pierres ?? [], stade, message };
 
   switch (vue.nom) {
     case 'vallee': return <EntreeVallee {...commun} dernier={dernier} pret={etat !== null} surChoix={ouvrir} surRetour={surRetour} />;
     case 'chemin': return <EcranChemin {...commun} chemin={vue.chemin} surRetour={() => { fixerVue({ nom: 'vallee' }); }}
-      surPierre={(rang) => { fixerVue({ nom: 'pierre', chemin: vue.chemin, rang }); }} />;
-    case 'pierre': return <EcranPierre key={`${vue.chemin}-${String(vue.rang)}`} chemin={vue.chemin} rang={vue.rang} stade={stade}
+      surPierre={(rang) => { jouerPierre(vue.chemin, rang); }} />;
+    case 'pierre': return <EcranPierre key={vue.tour} chemin={vue.chemin} rang={vue.rang} pierre={vue.pierre} stade={stade}
       surQuitter={() => { ouvrir(vue.chemin); }} surFinie={(partie) => { finie(vue.chemin, vue.rang, partie); }} />;
-    case 'reussite': return <PierreReussie chemin={vue.chemin} etoiles={vue.etoiles} message={message} surContinuer={() => { ouvrir(vue.chemin); }} />;
+    case 'reussite': return <PierreReussie chemin={vue.chemin} etoiles={vue.etoiles} message={message} surContinuer={() => { ouvrir(vue.chemin); }}
+      surEncore={() => { jouerPierre(vue.chemin, vue.rang); }} />;
   }
 }

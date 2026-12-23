@@ -19,9 +19,13 @@ phrases, `jeu.js` l'enchaînement).
   `client/src/parent/anciennes-activites-maths.ts`) et des trouvailles gagnées (coffre, campement). Qui n'en a
   aucune ne voit plus de cases vides. Restent aussi `ponts-des-rives-v1.png`, source du décor de la rivière au
   verrou des images, et `contenu/brouillons/mathematiques/`.
-- **Nombres fixes** : 144 calculs (6 chemins × 6 pierres × 4), mêmes nombres à chaque partie. L'ancienne Vallée
-  les tirait au hasard. Question du parent, 23 déc. : « les additions ou ce genre de choses peuvent être
-  automatiquement aléatoire non ? » Proposé : bornes déclarées par pierre, tirage par `Alea`. Pas fait.
+- **Rejouer avec d'autres nombres** (parent, 23 déc. : « il faudrait que ce soit rejouable a certains endroit pour
+  refaire des mathematiques »). La première fois, l'enfant joue les 144 calculs validés. Une pierre déjà finie se
+  rejoue avec quatre calculs tirés par `Alea`, depuis le chemin ou par « Encore une fois » sur l'écran de réussite.
+  Chaque calcul validé sert de modèle : sorte, objet et difficulté restent, seuls les nombres changent. Bornes par
+  sorte : `partage/src/mathematiques/chemins/tirage.ts`, proposées, à revoir avec le parent s'il trouve trop facile ou
+  trop dur. Les meilleures étoiles restent. Contrôle : 300 tirages par pierre, rejugés par un oracle à part, et les
+  pierres rejouées à l'écran aux trois formats.
 - **Retour de la Vallée** : vers la carte (maquette validée), et non plus vers le campement. Une lecture
   suspendue reprend depuis la carte.
 - **Carnet parent** : un tableau des six chemins (pierres finies, étoiles), puis les réussites d'avant, s'il y

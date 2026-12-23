@@ -1,0 +1,74 @@
+/** Une pierre qui se rejoue : d'autres nombres, même sorte, même niveau, toujours une réponse. */
+import { describe, expect, it } from 'vitest';
+import { creerAlea } from '../../../partage/src/alea.js';
+import {
+  CHEMINS, creerPartieChemin, exerciceCourant, jouerChemin, retirerPierre, type ExerciceChemin, type PierreChemin,
+} from '../../../partage/src/mathematiques/index.js';
+import { gestesJustes, grandsNombres, verifierReponse } from './oracle-chemins.js';
+
+const PIERRES = CHEMINS.flatMap((c) => c.pierres.map((modele, rang) => ({ chemin: c.code, rang, modele, type: modele.type })));
+const TIRAGES = 300;
+const tirages = (chemin: (typeof PIERRES)[number]['chemin'], rang: number): readonly PierreChemin[] => {
+  const alea = creerAlea(1000 + rang);
+  return Array.from({ length: TIRAGES }, () => retirerPierre(chemin, rang, alea));
+};
+/** Ce que les dessins savent montrer (`client/src/mathematiques/chemins/scenes/`). */
+function verifierDessin(e: ExerciceChemin, nom: string): void {
+  const dit = `${nom} ${JSON.stringify(e)}`;
+  switch (e.type) {
+    case 'pose': expect(e.a + e.b, dit).toBeLessThan(100); return;
+    case 'pierre-vide': expect(e.signe === '+' ? e.a + e.b : e.a - e.b, dit).toBeGreaterThan(9); return;
+    case 'porte': expect(e.a + e.b, dit).toBeLessThanOrEqual(18); return;
+    case 'pont': expect(Math.min(...e.choix), dit).toBeGreaterThan(0); expect(e.a + Math.max(...e.choix), dit).toBeLessThanOrEqual((e.a + e.reste) * 1.17); return;
+    case 'rendre': {
+      expect(e.prix / e.donne, `l'objet garde sa place : ${dit}`).toBeGreaterThanOrEqual(0.3);
+      if (e.donne === 5000) expect(gestesJustes(e), `une pièce de 1 € ne se verrait pas : ${dit}`).not.toContain(100);
+      return;
+    }
+    case 'panier': {
+      const prix = e.articles.map(([, p]) => p);
+      expect(new Set(prix).size, dit).toBe(4);
+      expect(prix.flatMap((p, i) => prix.slice(i + 1).map((q) => p + q)).filter((s) => s === e.budget), `une seule paire : ${dit}`).toHaveLength(1);
+      return;
+    }
+    case 'lire-heure': for (const h of e.choix) { expect(h, dit).toBeGreaterThanOrEqual(60); expect(h, dit).toBeLessThan(780); } return;
+    case 'regler': case 'voyage': { const arrivee = e.instant + (e.type === 'voyage' ? 60 : 0); expect(e.instant, dit).toBeGreaterThanOrEqual(60); expect(arrivee, dit).toBeLessThan(780); return; }
+    case 'graines': expect(e.centaines, dit).toBeLessThanOrEqual(4); expect(e.dizaines, dit).toBeLessThanOrEqual(14); expect(e.unites, dit).toBeLessThanOrEqual(9); return;
+    case 'charrettes': expect(e.charrettes, dit).toBeLessThanOrEqual(6); expect(e.sacs, dit).toBeLessThanOrEqual(9); return;
+    case 'partage': expect(e.charrettes, dit).toBeLessThanOrEqual(4); expect(e.total, dit).toBeLessThanOrEqual(42); expect(Math.min(...e.choix), dit).toBeGreaterThanOrEqual(2); return;
+    case 'parts': for (const [p, t] of e.choix) { expect(p, dit).toBeLessThan(t); expect(t, dit).toBeLessThanOrEqual(10); } return;
+    default: return;
+  }
+}
+
+describe('rejouer une pierre', () => {
+  it.each(PIERRES)('$chemin, pierre $rang ($type) : trois cents tirages tous jouables, au même niveau', ({ chemin, rang, modele }) => {
+    for (const pierre of tirages(chemin, rang)) {
+      expect(pierre.type).toBe(modele.type);
+      expect(pierre.exercices.map((e) => e.type)).toEqual(modele.exercices.map((e) => e.type));
+      expect(new Set(pierre.exercices.map((e) => JSON.stringify(e))).size).toBe(4);
+      let partie = creerPartieChemin(chemin, rang, pierre);
+      pierre.exercices.forEach((e, i) => {
+        verifierReponse(e);
+        for (const n of grandsNombres(e)) expect(n, JSON.stringify(e)).toBeLessThanOrEqual(1000);
+        verifierDessin(e, `${chemin} ${String(rang)}.${String(i)}`);
+        expect(exerciceCourant(partie)).toBe(e);
+        for (const valeur of gestesJustes(e)) partie = jouerChemin(partie, { type: 'toucher', valeur });
+        expect(partie.reussi, JSON.stringify(e)).toBe(true);
+        partie = jouerChemin(partie, { type: 'suivant' });
+      });
+      expect(partie).toMatchObject({ terminee: true, erreurs: 0 });
+    }
+  });
+
+  it.each(PIERRES)('$chemin, pierre $rang ($type) : les nombres changent vraiment', ({ chemin, rang }) => {
+    const vus = new Set(tirages(chemin, rang).map((p) => JSON.stringify(p.exercices)));
+    expect(vus.size).toBeGreaterThan(TIRAGES / 2);
+  });
+
+  it('la même graine rend les mêmes calculs, et les calculs validés ne bougent pas', () => {
+    const avant = JSON.stringify(CHEMINS);
+    expect(retirerPierre('marche', 1, creerAlea(7))).toEqual(retirerPierre('marche', 1, creerAlea(7)));
+    expect(JSON.stringify(CHEMINS)).toBe(avant);
+  });
+});

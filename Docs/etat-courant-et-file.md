@@ -10,8 +10,8 @@ go » : rivière, marché, horloge, jardin, moulin, chantier, six pierres chacun
 français. Choix, suivi et limites : [construction des chemins](chemins-maths-construction-2026-12-23.md).
 L'ancienne Vallée est supprimée à sa demande, réussites et trouvailles passées gardées. **Publié** le 23 décembre
 (source `05df878`, version `d209bae68bc51931`), une pierre de chaque chemin jouée sur le vrai site. `main` n'est
-pas poussé : le crochet exige une vérification verte, et deux étapes attendent le parent. À décider par le parent : des
-nombres tirés au hasard à chaque partie (ils sont fixes aujourd'hui).
+pas poussé : le crochet exige une vérification verte, et deux étapes attendent le parent. Une pierre finie se
+rejoue avec d'autres nombres (sa demande du 23 décembre).
 
 **30 octobre (suite) — décisions du parent sur la densité, implantées.** Découper d'abord, défiler
 en filet déclaré, ne jamais rogner (contrat du socle § 12 et § 12.1) : vagues en tri et paires,

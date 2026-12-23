@@ -3,3 +3,4 @@ export * from './contenu.js';
 export * from './partie.js';
 export * from './phrases.js';
 export * from './progression.js';
+export * from './tirage.js';

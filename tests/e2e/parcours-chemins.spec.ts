@@ -53,6 +53,8 @@ function gesteFaux(e: ExerciceChemin, proposes: readonly number[]): number {
 for (const format of FORMATS) for (const chemin of CHEMINS) {
   test(`chemins : ${chemin.nom}, les six pierres au doigt en ${format.nom}`, async ({ page }) => {
     await page.setViewportSize({ width: format.largeur, height: format.hauteur });
+    // `ATELIER_GRAINE`, lue au démarrage (`partage/src/alea.ts`) : les calculs rejoués se reproduisent.
+    await page.addInitScript(() => { Object.assign(window, { process: { env: { ATELIER_GRAINE: '23' } } }); });
     const prenom = `${chemin.code} ${format.nom}`.slice(0, 20);
     await appliquerReglagesLectureReels(page, prenom);
     await choisirLeProfil(page, prenom);
@@ -120,7 +122,33 @@ for (const format of FORMATS) for (const chemin of CHEMINS) {
       await page.getByRole('button', { name: 'Continuer' }).tap();
     }
     await expect(page.locator('.chemin-pierre[data-etat="finie"]')).toHaveCount(6);
-    await etat('chemin-fini');
+    await etat('chemin-fini', true);
+
+    // Rejouer : d'autres nombres. Le test ne les connaît pas, il suit la réponse que l'aide entoure de bleu.
+    for (const [rang, pierre] of chemin.pierres.entries()) {
+      await page.locator(`.chemin-pierre[data-rang="${String(rang)}"]`).tap();
+      const ecran = page.locator('[data-vue-maths="pierre"]');
+      for (const index of pierre.exercices.keys()) {
+        await expect(ecran).toHaveAttribute('data-index', String(index));
+        await expect(ecran).toHaveAttribute('data-reussi', 'non');
+        const nom = `rejouee-${String(rang + 1)}-${pierre.type}-${String(index + 1)}`;
+        await etat(nom, index === 0);
+        await page.getByRole('button', { name: 'Aide-moi' }).tap();
+        await etat(`${nom}-aide`, index === 1);
+        await page.getByRole('button', { name: 'Aide-moi' }).tap();
+        for (let garde = 0; garde < 12 && await ecran.getAttribute('data-reussi') === 'non'; garde += 1) {
+          const poses = await ecran.getAttribute('data-poses');
+          await page.locator('.aide-cible, .chemin-touchable--cible').first().tap();
+          await expect(ecran).not.toHaveAttribute('data-poses', poses!);
+          if (await ecran.getAttribute('data-reussi') === 'non' && await ecran.getAttribute('data-aide') !== '2') await page.getByRole('button', { name: 'Aide-moi' }).tap();
+        }
+        await expect(ecran).toHaveAttribute('data-reussi', 'oui');
+        await etat(`${nom}-reussi`);
+        await page.clock.runFor(3000);
+      }
+      await expect(page.locator('[data-vue-maths="reussite"]')).toBeVisible();
+      await page.getByRole('button', { name: 'Continuer' }).tap();
+    }
     // La progression vient du journal : elle est là après un rechargement.
     await page.locator('[data-vers="vallee"]').tap();
     await expect(page.locator(`.chemin-porte[data-chemin="${chemin.code}"] i[data-faite="oui"]`)).toHaveCount(6);

@@ -165,7 +165,7 @@ export function refusChemin(e: ExerciceChemin, essai: readonly number[], poses: 
 export const PHRASES_VALLEE = {
   choisir: 'Choisis ton chemin.',
   jouer: 'Touche la pierre jaune pour jouer.',
-  fini: 'Tu as fini ce chemin. Bravo !',
+  fini: 'Bravo ! Choisis une pierre pour jouer encore.',
   juste: 'Bien joué !',
   sansAide: 'Tu as tout trouvé tout seul. Bravo !',
   bravo: 'Bravo !',

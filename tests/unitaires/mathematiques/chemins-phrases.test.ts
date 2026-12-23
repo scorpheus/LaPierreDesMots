@@ -1,12 +1,16 @@
 /** Tout ce que l'enfant peut lire sur les chemins : des phrases entières, courtes, aux mots du CE1. */
 import { describe, expect, it } from 'vitest';
+import { creerAlea } from '../../../partage/src/alea.js';
 import {
-  AIDE_ENTOUREE, CHEMINS, PHRASES_VALLEE, aideChemin, consigneChemin, prochainGeste, refusChemin, regleDe, regleDuMomentChemin, texteHeure, texteMontant, textePoids,
+  AIDE_ENTOUREE, CHEMINS, PHRASES_VALLEE, aideChemin, consigneChemin, prochainGeste, refusChemin, regleDe, regleDuMomentChemin, retirerPierre, texteHeure, texteMontant, textePoids,
 } from '../../../partage/src/mathematiques/index.js';
 import { estAuLexique, estUnNomDuMonde } from '../../../scripts/generer-phonologie.mjs';
 
-const textes = new Set<string>([AIDE_ENTOUREE, ...Object.values(PHRASES_VALLEE), 'Continuer', ...CHEMINS.flatMap((c) => [c.nom, c.invitation])]);
-for (const e of CHEMINS.flatMap((c) => c.pierres.flatMap((p) => p.exercices))) {
+const textes = new Set<string>([AIDE_ENTOUREE, ...Object.values(PHRASES_VALLEE), 'Continuer', 'Encore une fois', ...CHEMINS.flatMap((c) => [c.nom, c.invitation])]);
+// Les calculs du chemin, et ceux d'une pierre qui se rejoue avec d'autres nombres.
+const alea = creerAlea(23);
+const rejouees = CHEMINS.flatMap((c) => c.pierres.flatMap((_, rang) => Array.from({ length: 40 }, () => retirerPierre(c.code, rang, alea)).flatMap((p) => p.exercices)));
+for (const e of [...CHEMINS.flatMap((c) => c.pierres.flatMap((p) => p.exercices)), ...rejouees]) {
   textes.add(consigneChemin(e.type));
   const regle = regleDe(e);
   const valeurs = regle.mode === 'suite' ? [0, 1, 2, 5, 12, ...('choix' in e && e.type !== 'parts' ? e.choix : [])].filter((v) => e.type !== 'parts' || v < e.choix.length)

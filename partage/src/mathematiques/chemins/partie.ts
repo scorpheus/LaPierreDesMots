@@ -93,8 +93,8 @@ export function cheminDe(code: CodeChemin): (typeof CHEMINS)[number] {
   return CHEMINS.find((c) => c.code === code)!;
 }
 
-export function creerPartieChemin(chemin: CodeChemin, rang: number): PartieChemin {
-  const pierre = cheminDe(chemin).pierres[rang];
+/** `pierre` : les calculs à jouer ; sans elle, ceux du chemin (la première fois). */
+export function creerPartieChemin(chemin: CodeChemin, rang: number, pierre: PierreChemin | undefined = cheminDe(chemin).pierres[rang]): PartieChemin {
   if (pierre === undefined) throw new Error(`Le chemin ${chemin} n’a pas de pierre ${String(rang + 1)}.`);
   return { chemin, rang, pierre, index: 0, poses: [], reussi: false, aide: 0, aideUtilisee: false, erreurs: 0, retour: null, terminee: false };
 }

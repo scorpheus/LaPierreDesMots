@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState, type ReactElement } from 'rea
 import type { AideProposee, CodeStadeGobi } from '@pierre/partage';
 import {
   AIDE_ENTOUREE, PHRASES_VALLEE, aideChemin, consigneChemin, creerPartieChemin, exerciceCourant, jouerChemin, prochainGeste,
-  refusChemin, regleDuMomentChemin, type ActionChemin, type CodeChemin, type PartieChemin, type TypeExerciceChemin,
+  refusChemin, regleDuMomentChemin, type ActionChemin, type CodeChemin, type PartieChemin, type PierreChemin, type TypeExerciceChemin,
 } from '@pierre/partage/mathematiques';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
@@ -41,15 +41,17 @@ const SE_TAPE = new Set<TypeExerciceChemin>(['pierre-vide', 'pose', 'porte', 'gr
 export interface ProprietesEcranPierre {
   readonly chemin: CodeChemin;
   readonly rang: number;
+  /** D'autres calculs que ceux du chemin, quand la pierre se rejoue. */
+  readonly pierre?: PierreChemin | undefined;
   readonly stade: CodeStadeGobi;
   readonly surQuitter: () => void;
   readonly surFinie: (partie: PartieChemin) => void;
 }
 
-export function EcranPierre({ chemin, rang, stade, surQuitter, surFinie }: ProprietesEcranPierre): ReactElement {
+export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie }: ProprietesEcranPierre): ReactElement {
   const services = useServices();
   const animationsDesactivees = useEtatJeu((etat) => etat.animationsDesactivees);
-  const [partie, fixerPartie] = useState<PartieChemin>(() => creerPartieChemin(chemin, rang));
+  const [partie, fixerPartie] = useState<PartieChemin>(() => creerPartieChemin(chemin, rang, pierre));
   const [refusVu, fixerRefusVu] = useState(true);
   const [fente, brancherFente] = useState<HTMLElement | null>(null);
   const partieRef = useRef(partie);

@@ -1,59 +1,14 @@
 /**
  * Les six chemins de la Vallée : contenu et règles (Docs/chemins-maths-construction-2026-12-23.md).
- * Les réponses sont recalculées ICI, sans passer par `regleDe` : l'oracle ne partage rien avec le jeu.
+ * Les réponses sont recalculées ICI, sans passer par `regleDe` (`oracle-chemins.ts`).
  */
 import { describe, expect, it } from 'vitest';
 import {
   CHEMINS, CODES_CHEMINS, PIERRES_PAR_CHEMIN, creerPartieChemin, etoilesChemin, exerciceCourant, jouerChemin,
-  pierresProposees, prochainGeste, type ExerciceChemin, type PartieChemin,
+  prochainGeste, type PartieChemin,
 } from '../../../partage/src/mathematiques/index.js';
+import { gestesJustes, grandsNombres, verifierReponse } from './oracle-chemins.js';
 
-const chiffres = (n: number): number[] => String(n).split('').map(Number);
-function rendu(cible: number, valeurs: readonly number[]): number[] {
-  const gestes: number[] = [];
-  let reste = cible;
-  for (const v of [...valeurs].sort((a, b) => b - a)) while (reste >= v) { gestes.push(v); reste -= v; }
-  expect(reste, `on ne peut pas faire ${String(cible)} avec ${valeurs.join(', ')}`).toBe(0);
-  return gestes;
-}
-/** L'oracle : les gestes d'un enfant qui sait. */
-function gestesJustes(e: ExerciceChemin): number[] {
-  switch (e.type) {
-    case 'pierres': return [e.signe === '+' ? e.a + e.b : e.a - e.b];
-    case 'pierre-vide': return chiffres(e.trou === 1 ? e.b : e.signe === '+' ? e.a + e.b : e.a - e.b);
-    case 'pose': return chiffres(e.a + e.b).reverse();
-    case 'pont': return [e.reste];
-    case 'porte': return chiffres(e.a + e.b);
-    case 'payer': return rendu(e.prix, e.pieces);
-    case 'rendre': return rendu(e.donne - e.prix, e.pieces);
-    case 'balance': return rendu(e.cible, e.poids);
-    case 'panier': {
-      const paires = e.articles.flatMap(([, p], i) => e.articles.slice(i + 1).map(([, q], k) => ({ gestes: [i, i + 1 + k], prix: p + q })))
-        .filter(({ prix }) => prix === e.budget);
-      expect(paires.length, 'une paire doit faire la somme').toBeGreaterThan(0);
-      return paires[0]!.gestes;
-    }
-    case 'lire-heure': return [e.instant];
-    case 'regler': return [Math.floor(e.instant / 60), e.instant % 60 === 0 ? 12 : (e.instant % 60) / 5];
-    case 'voyage': return [e.duree];
-    case 'graines': return chiffres(e.centaines * 100 + e.dizaines * 10 + e.unites);
-    case 'pancartes': return [(e.cible - e.debut) / e.pas];
-    case 'recoltes': return e.valeurs.map(([, n]) => n / e.pas);
-    case 'charrettes': return chiffres(e.charrettes * e.sacs);
-    case 'partage': return [e.total / e.charrettes];
-    case 'parts': return [0];
-    case 'scie': return [e.debut + e.longueur];
-    case 'clous': {
-      const [p, coin, q] = e.poses;
-      // L'angle du coin posé au milieu est droit : c'est lui qui rend le quatrième clou unique.
-      expect((p[0] - coin[0]) * (q[0] - coin[0]) + (p[1] - coin[1]) * (q[1] - coin[1])).toBe(0);
-      const x = p[0] + q[0] - coin[0], y = p[1] + q[1] - coin[1];
-      expect([x, y]).toEqual([...e.cible]);
-      expect(x >= 0 && x <= 6 && y >= 0 && y <= 4).toBe(true);
-      return [y * 7 + x];
-    }
-  }
-}
 const TOUS = CHEMINS.flatMap((c) => c.pierres.flatMap((p, rang) => p.exercices.map((exercice, i) =>
   ({ nom: `${c.code} ${String(rang + 1)}.${String(i + 1)} ${exercice.type}`, exercice, pierre: p }))));
 const toucher = (partie: PartieChemin, valeur: number): PartieChemin => jouerChemin(partie, { type: 'toucher', valeur });
@@ -71,36 +26,14 @@ describe('le contenu des six chemins', () => {
     }
   });
 
-  it.each(TOUS)('$nom : la réponse est proposée une seule fois', ({ exercice: e }) => {
-    const [premier] = gestesJustes(e);
-    if (e.type === 'pierres') {
-      const propositions = pierresProposees(e);
-      expect(new Set(propositions).size).toBe(3);
-      expect(propositions).toContain(premier);
-      expect(Math.min(...propositions)).toBeGreaterThanOrEqual(0);
-    }
-    if ('choix' in e && e.type !== 'parts') {
-      expect(new Set(e.choix).size).toBe(e.choix.length);
-      expect(e.choix).toContain(premier);
-    }
-    if (e.type === 'parts') {
-      const [juste, ...autres] = e.choix.map(([p, t]) => p / t);
-      expect(autres).not.toContain(juste);
-      if (e.somme !== undefined) expect(e.somme[0] + e.somme[1]).toBe(e.choix[0]![0]);
-      expect(Math.max(juste!, ...autres)).toBeLessThanOrEqual(1);
-    }
-    if (e.type === 'pancartes') { expect(premier! >= 0 && premier! <= 6).toBe(true); expect(e.vues).not.toContain(premier); }
-    if (e.type === 'recoltes') for (const g of gestesJustes(e)) expect(Number.isInteger(g) && g >= 1 && g <= 6).toBe(true);
-    if (e.type === 'scie') expect(e.debut + e.longueur).toBeLessThan(10);
+  it.each(TOUS)('$nom : la réponse est proposée une seule fois', ({ exercice }) => {
+    verifierReponse(exercice);
+    const partie = creerPartieChemin('riviere', 0, { type: exercice.type, exercices: [exercice] });
+    expect(gestesJustes(exercice).reduce(toucher, partie)).toMatchObject({ terminee: true, erreurs: 0 });
   });
 
   it('les nombres restent au programme du CE1 : jamais plus de 1 000, hors centimes et grammes', () => {
-    for (const { exercice: e, nom } of TOUS) {
-      const grands = e.type === 'graines' ? [e.centaines * 100 + e.dizaines * 10 + e.unites]
-        : e.type === 'pancartes' ? [e.debut, e.cible] : e.type === 'pose' ? [e.a + e.b]
-        : e.type === 'recoltes' ? e.valeurs.map(([, n]) => n) : [];
-      for (const n of grands) expect(n, nom).toBeLessThanOrEqual(1000);
-    }
+    for (const { exercice, nom } of TOUS) for (const n of grandsNombres(exercice)) expect(n, nom).toBeLessThanOrEqual(1000);
   });
 });
 

@@ -159,6 +159,42 @@ describe('les six chemins', () => {
     expect(document.querySelector<HTMLButtonElement>('.chemin-pierre[data-rang="1"]')?.disabled).toBe(false);
   });
 
+  it('une pierre finie se rejoue avec d’autres nombres, depuis la réussite ou le chemin, sans perdre ses étoiles', async () => {
+    const finirPierre = vi.fn(async (c: FinirPierre) => etat([{ chemin: c.chemin, rang: c.rang, etoiles: 3 }]));
+    monter({ lireChemins: vi.fn(async () => etat()), finirPierre });
+    await pretes();
+    ouvrir('riviere');
+    const calcul = (): string => document.querySelector('.chemin-dessin')!.textContent!;
+    const premiere = (): void => { fireEvent.click(document.querySelector('.chemin-pierre[data-rang="0"]')!); };
+    premiere();
+    expect(calcul()).toContain('6 + 4 =');
+    vi.useFakeTimers();
+    await jouerPierre('riviere', 0);
+    fireEvent.click(screen.getByRole('button', { name: 'Encore une fois' }));
+    expect(ecran().dataset).toMatchObject({ vueMaths: 'pierre', chemin: 'riviere', pierre: '0', index: '0' });
+    const vus = new Set<string>();
+    for (let partie = 0; partie < 3; partie += 1) {
+      vus.add(calcul());
+      let erreur = partie === 0;
+      for (let index = 0; index < 4; index += 1) {
+        const [, a, b] = /(\d+) \+ (\d+) =/u.exec(calcul())!;
+        if (erreur) { fireEvent.click(commande(Number(a) + Number(b) + 1)); await act(async () => { vi.runOnlyPendingTimers(); }); erreur = false; }
+        fireEvent.click(commande(Number(a) + Number(b)));
+        await act(async () => { vi.runOnlyPendingTimers(); });
+      }
+      expect(document.querySelector('[data-vue-maths="reussite"]')).not.toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: 'Continuer' }));
+      // Deux étoiles cette fois : les trois déjà gagnées restent.
+      expect(document.querySelector('.chemin-pierres [data-etoiles]')?.getAttribute('data-etoiles')).toBe('3');
+      if (partie < 2) premiere();
+    }
+    vi.useRealTimers();
+    expect(vus.size).toBeGreaterThan(1);
+    expect(finirPierre).toHaveBeenCalledTimes(4);
+    expect(finirPierre.mock.calls[1]![0]).toMatchObject({ chemin: 'riviere', rang: 0, erreurs: 1 });
+    expect(new Set(finirPierre.mock.calls.map(([c]) => c.cleGeste)).size).toBe(4);
+  });
+
   it('une sauvegarde qui échoue ne reprend pas la pierre, et se retente avec la même clé', async () => {
     const finirPierre = vi.fn<Port['finirPierre']>()
       .mockResolvedValueOnce({ ok: false, erreur: { code: 'stockage', message: 'plein' } })

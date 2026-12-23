@@ -171,6 +171,7 @@
 }
 
 .chemin-reussite .chemin-etoiles { gap: 14px; --etoile: clamp(56px, 17cqmin, 124px); }
+.chemin-reussite__suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .chemin-reussite img { max-block-size: 40cqh; }
 .chemin-reussite .cible { min-inline-size: 13rem; min-block-size: 5rem; font-size: 1.8rem; font-weight: 700; }
 

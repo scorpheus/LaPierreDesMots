@@ -75,8 +75,10 @@ export function EcranChemin({ chemin, pierres, stade, message, surPierre, surRet
 }
 
 /** Toute pierre finie est une réussite : jamais moins d'une étoile, jamais un reproche. */
-export function PierreReussie({ chemin, etoiles, message, surContinuer }: {
+export function PierreReussie({ chemin, etoiles, message, surContinuer, surEncore }: {
   readonly chemin: CodeChemin; readonly etoiles: number; readonly message: ReactNode; readonly surContinuer: () => void;
+  /** Rejoue la même pierre avec d'autres nombres. */
+  readonly surEncore: () => void;
 }): ReactElement {
   return (
     <main className="ecran-activite ecran-chemin" data-ecran="mathematiques" data-vue-maths="reussite" data-chemin={chemin}>
@@ -87,7 +89,10 @@ export function PierreReussie({ chemin, etoiles, message, surContinuer }: {
         <section className="chemin-reussite">
           <Etoiles nombre={etoiles} />
           <img src={imageChemin('gobi-joie')} alt="Gobi est content" />
-          <button type="button" className="cible cible-primaire" onClick={surContinuer}>Continuer</button>
+          <div className="chemin-reussite__suite">
+            <button type="button" className="cible cible-primaire" onClick={surContinuer}>Continuer</button>
+            <button type="button" className="cible" data-action="encore" onClick={surEncore}>Encore une fois</button>
+          </div>
         </section>
       </CadreSceneActivite>
     </main>
