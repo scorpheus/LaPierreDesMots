@@ -41,7 +41,7 @@ export interface ProprietesPaletteConsigne {
   readonly indexConsigne: number;
   /** Coloriages encore à faire dans la consigne active. */
   readonly nombreRestant: number;
-  /** Sous-ensemble du nuancier de l'habillage, dans l'ordre du contenu. */
+  /** Sous-ensemble du nuancier de l'habillage, dans l'ordre commun (`nuancier.ts`). */
   readonly nuancier: readonly CouleurColoriage[];
   readonly couleurChoisie: CouleurColoriage | null;
   /** Palier d'aide de la consigne active. */

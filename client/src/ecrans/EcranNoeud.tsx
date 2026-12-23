@@ -39,6 +39,7 @@ import { PauseTropVite } from '../composants/activite/PauseTropVite.js';
 import '../styles/activites.css';
 import '../activite/socle.css';
 import { personnagesCites } from '../monde/personnages-cites.js';
+import { FournisseurExplicationRefus } from '../activite/ExplicationRefus.js';
 import { FenteRepereEtape, FournisseurRepereEtape } from '../activite/RepereEtape.js';
 import { ROLE_QUESTION } from '../activite/Question.js';
 import { TexteColore } from '../lecture/TexteColore.js';
@@ -266,6 +267,8 @@ export function EcranNoeud(): ReactElement {
   const [niveauAide, fixerNiveauAide] = useState<NiveauAide>('aucune');
   // T50 — un appui sur « Aide-moi ! » pendant la pause fait sautiller le personnage du panneau.
   const [appuisAide, fixerAppuisAide] = useState(0);
+  // T81 — la phrase du dernier refus, dite par Gobi jusqu'au geste suivant ou jusqu'à « Aide-moi ! ».
+  const [explication, fixerExplication] = useState<string | null>(null);
   const debutPause = pause?.debutMs ?? null;
   useEffect(() => { fixerAppuisAide(0); }, [debutPause]);
 
@@ -615,23 +618,30 @@ export function EcranNoeud(): ReactElement {
         )}
       >
         <FournisseurRepereEtape fente={fenteEtape}>
-          <ComposantMoteurMonte
-            contenu={paquet.exercice.jeu.contenu}
-            habillage={paquet.habillage}
-            etat={etatMoteur}
-            emettre={emettre}
-            services={services}
-            animationsDesactivees={animationsDesactivees}
-          />
+          <FournisseurExplicationRefus recevoir={fixerExplication}>
+            <ComposantMoteurMonte
+              contenu={paquet.exercice.jeu.contenu}
+              habillage={paquet.habillage}
+              etat={etatMoteur}
+              emettre={emettre}
+              services={services}
+              animationsDesactivees={animationsDesactivees}
+            />
+          </FournisseurExplicationRefus>
         </FournisseurRepereEtape>
       </CadreSceneActivite>
       <Gobi
         aide={aide}
         niveau={niveauAide}
-        surDemande={() => { if (pause === null) emettre(ACTION_AIDE); else fixerAppuisAide((n) => n + 1); }}
+        surDemande={() => {
+          if (pause !== null) { fixerAppuisAide((n) => n + 1); return; }
+          fixerExplication(null);
+          emettre(ACTION_AIDE);
+        }}
         aideResolue={aideDeGobi}
         compagnon={compagnonAide}
         personnages={personnages}
+        explication={explication}
         stade={requeteMonde.data?.gobi.stade ?? null}
       />
     </main>

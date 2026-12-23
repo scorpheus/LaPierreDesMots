@@ -162,6 +162,7 @@ export type {
 // ═══════════════════════════════════════════════════════════════════════════════════════════
 
 export type { ContenuAttrape, EtatAttrape, ActionAttrape } from './moteurs/attrape/types.js';
+export { tirerReserve } from './moteurs/place/ordre.js';
 export type { ContenuTri, EtatTri, ActionTri } from './moteurs/tri/types.js';
 export type { ContenuAssemble, EtatAssemble, ActionAssemble } from './moteurs/assemble/types.js';
 export type { ContenuChemin, EtatChemin, ActionChemin } from './moteurs/chemin/types.js';

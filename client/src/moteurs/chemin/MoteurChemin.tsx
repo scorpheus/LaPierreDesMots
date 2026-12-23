@@ -151,7 +151,13 @@ const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
 export function MoteurChemin(
   proprietes: ProprietesMoteur<ContenuChemin, EtatChemin, ActionChemin>,
 ): ReactElement {
-  const { contenu, habillage, etat, emettre, services, animationsDesactivees } = proprietes;
+  const { habillage, etat, emettre, services, animationsDesactivees } = proprietes;
+  // T77 — le plateau de CETTE partie : les mots y ont changé de case (`etat.cases`, tiré une fois
+  // par `redessinerPlateau`). `contenu.cases` ne s'affiche jamais, il montrerait l'ordre d'édition.
+  const contenu = useMemo<ContenuChemin>(
+    () => ({ ...proprietes.contenu, cases: etat.cases }),
+    [proprietes.contenu, etat.cases],
+  );
 
   // --- le battement ---------------------------------------------------------
   useEffect(() => {

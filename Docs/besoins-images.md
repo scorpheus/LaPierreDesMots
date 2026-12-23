@@ -322,3 +322,9 @@ A small square button picture for a French reading game for a 7-year-old child: 
 ```text
 A small square button picture for a French reading game for a 7-year-old child: a soft fluffy grey-blue cloud of mist sleeping peacefully, with a very faint path disappearing into it. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
 ```
+
+## 5. Tout réunir pour Gemini (23 déc. 2026)
+
+Les 38 prompts restants (refonte de la carte, de l’histoire, du campement et du coffre, jardin, boutons) sont sur une
+page privée où chacun se copie et se coche : https://claude.ai/artifact/JbyCrAyQqK14CXxdMWyHTd. Texte complet et noms :
+[prompts-images-gemini.md](prompts-images-gemini.md). Les images reçues : `contenu/brouillons/images-gemini/<nom>.jpeg`.

@@ -45,6 +45,8 @@ import type {
   Boite,
   Bornes,
   Cadre,
+  Emplacement,
+  ParametresDerivation,
   RegionDHabillage,
   ResultatDerivation,
   TransformeDecor,
@@ -177,6 +179,50 @@ export function planifierCascade(parametres: {
   }
 
   return plans;
+}
+
+/** Deux éléments dont les centres diffèrent de moins d'une demi-hauteur se lisent sur la même ligne. */
+function ordreDeLecture(emplacements: readonly Emplacement[]): readonly Emplacement[] {
+  const lignes: Emplacement[][] = [];
+  for (const emplacement of [...emplacements].sort((a, b) => a.y - b.y || a.x - b.x)) {
+    const ligne = lignes[lignes.length - 1];
+    const tete = ligne?.[0];
+    if (ligne !== undefined && tete !== undefined && emplacement.y - tete.y < tete.boite.hauteur / 2) ligne.push(emplacement);
+    else lignes.push([emplacement]);
+  }
+  return lignes.flatMap((ligne) => ligne.sort((a, b) => a.x - b.x));
+}
+
+/** Chaque essai rapproche l'écran de l'ordre voulu ; au-delà, les largeurs des mots tournent en rond. */
+const ESSAIS_DE_LECTURE = 6;
+
+/**
+ * La même dérivation, mais lue À L'ÉCRAN, de haut en bas et de gauche à droite, dans l'ordre des clés.
+ *
+ * `deriverEmplacements` donne la i-ème région à la i-ème clé, et les régions sont rangées par taille,
+ * pas par place : le mélange du moteur était donc rebattu par le décor. Mesuré (T77) : un mot de trois
+ * syllabes que le moteur refuse de montrer dans l'ordre se retrouvait dans l'ordre à l'écran. On
+ * redonne les places aux clés jusqu'à ce que la lecture suive ; si aucun essai n'y arrive sans
+ * chevauchement de plus, la première dérivation reste.
+ */
+export function deriverEnOrdreDeLecture(parametres: ParametresDerivation): ResultatDerivation {
+  const voulu = parametres.cles;
+  const premier = deriverEmplacements(parametres);
+  let entree: readonly string[] = voulu;
+  let resultat = premier;
+  for (let essai = 0; essai < ESSAIS_DE_LECTURE; essai += 1) {
+    const lu = ordreDeLecture(resultat.emplacements).map((emplacement) => emplacement.cle);
+    if (lu.every((cle, rang) => cle === voulu[rang])) {
+      const parCle = new Map(resultat.emplacements.map((e) => [e.cle, e] as const));
+      return { ...resultat, emplacements: voulu.flatMap((cle) => parCle.get(cle) ?? []) };
+    }
+    // La place lue au rang r revient à la r-ième clé voulue.
+    const rangLu = new Map(lu.map((cle, rang) => [cle, rang] as const));
+    entree = entree.map((cle) => voulu[rangLu.get(cle) ?? 0] ?? cle);
+    resultat = deriverEmplacements({ ...parametres, cles: entree });
+    if (resultat.chevauchements > premier.chevauchements || resultat.horsBornes > premier.horsBornes) return premier;
+  }
+  return premier;
 }
 
 /**

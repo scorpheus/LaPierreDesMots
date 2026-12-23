@@ -21,6 +21,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import type { ReactElement } from 'react';
 import { DndContext, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
+import { tirerReserve } from '@pierre/partage';
 import type { ActionPlace, ContenuPlace, EtatPlace, Point } from '@pierre/partage';
 import type { ProprietesMoteur } from '../types.js';
 import { ScenePlace } from './ScenePlace.js';
@@ -47,7 +48,7 @@ const RESERVES_DE_SESSION = new WeakMap<object, Map<string, ContenuPlace['reserv
 function tirerReserveDeSession(
   alea: ProprietesMoteur<ContenuPlace, EtatPlace, ActionPlace>['services']['alea'],
   identifiantSession: string,
-  reserve: ContenuPlace['reserve'],
+  contenu: ContenuPlace,
 ): ContenuPlace['reserve'] {
   let reserves = RESERVES_DE_SESSION.get(alea);
   if (reserves === undefined) {
@@ -56,7 +57,7 @@ function tirerReserveDeSession(
   }
   const connue = reserves.get(identifiantSession);
   if (connue !== undefined) return connue;
-  const melangee = alea.melanger(reserve);
+  const melangee = tirerReserve(alea, contenu);
   reserves.set(identifiantSession, melangee);
   return melangee;
 }
@@ -169,7 +170,7 @@ export function MoteurPlace(
   );
   const identifiantSession = useId();
   const [reserveInitiale] = useState(() => etat.reserveMelangee ??
-    tirerReserveDeSession(services.alea, identifiantSession, contenu.reserve));
+    tirerReserveDeSession(services.alea, identifiantSession, contenu));
   const reserveMelangee = etat.reserveMelangee ?? reserveInitiale;
   useEffect(() => {
     if (etat.reserveMelangee === null) emettre({ type: 'fixerReserveMelangee', reserve: reserveInitiale });

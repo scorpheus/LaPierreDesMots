@@ -20,10 +20,12 @@ import {
   DELAIS_AIDE_PAR_DEFAUT,
   aideLaPlusHaute,
   construireAide,
+  motifsDeSuites,
   niveauAideSuivant,
   progressionDepuisEtapes,
   relecturesDues,
   resumeDepuisEtapes,
+  tirerSansMotif,
 } from '../commun/index.js';
 import type {
   AideProposee,
@@ -38,9 +40,11 @@ import { evaluerAssemble, modeReponseAssemble } from './validation.js';
 import type { DecisionAssemble } from './validation.js';
 import type {
   ActionAssemble,
+  BlocSyllabe,
   ContenuAssemble,
   EtatAssemble,
   EtatEtapeAssemble,
+  IdBloc,
   RefusAssemble,
 } from './types.js';
 
@@ -172,6 +176,18 @@ function appliquerDecision(
   );
 }
 
+/**
+ * Les blocs offerts pour un mot, dans l'ordre du plateau : ceux de la solution et ses INTRUS, ceux
+ * dont `confusionAvec` désigne une syllabe de ce mot. T77 : les intrus étaient ajoutés après coup
+ * par l'écran, donc toujours en dernière place (100 % des mots à intrus) ; ils se mélangent ici.
+ */
+function blocsOfferts(blocs: readonly BlocSyllabe[], solution: readonly IdBloc[]): readonly IdBloc[] {
+  const syllabes = new Set(blocs.filter((b) => solution.includes(b.id)).map((b) => b.libelle));
+  return blocs
+    .filter((b) => solution.includes(b.id) || (b.intrus && b.confusionAvec !== null && syllabes.has(b.confusionAvec)))
+    .map((b) => b.id);
+}
+
 export const moteurAssemble: Moteur<ContenuAssemble, EtatAssemble, ActionAssemble> = {
   code: 'assemble',
   version: 1,
@@ -195,13 +211,20 @@ export const moteurAssemble: Moteur<ContenuAssemble, EtatAssemble, ActionAssembl
     // mot était toujours le premier bloc du plateau, et taper de gauche à droite gagnait sans
     // lire. Le mélange porte sur le CATALOGUE ENTIER (tous les mots de l'exercice) — c'est lui
     // qui fixe l'ordre réel du plateau. Le tirage passe par `Alea`, jamais `Math.random`.
-    const blocsMelanges = entree.alea.melanger(entree.contenu.blocs);
+    // Repris tant qu'un mot arrive déjà rangé (`commun/melange.ts`, T77).
+    const blocsMelanges = tirerSansMotif(
+      () => entree.alea.melanger(entree.contenu.blocs),
+      (tirage) => motifsDeSuites(entree.contenu.consignes.map(({ solution }) => ({
+        affiche: blocsOfferts(tirage, solution), solution,
+      }))),
+    );
     const idsMelanges = blocsMelanges.map((b) => b.id);
     const etapes = entree.contenu.consignes.map(
       (etape, index): EtatEtapeAssemble => ({
         identifiant: etape.id,
         // La projection, propre à cette étape, de l'ordre du plateau mélangé ci-dessus.
         ordreAffichage: idsMelanges.filter((id) => etape.solution.includes(id)),
+        ordreAvecIntrus: blocsOfferts(blocsMelanges, etape.solution),
         restantes: [...etape.solution],
         nbErreurs: 0,
         niveauAide: 'aucune',

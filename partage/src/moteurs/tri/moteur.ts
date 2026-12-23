@@ -25,6 +25,7 @@ import {
   progressionDepuisEtapes,
   relecturesDues,
   resumeDepuisEtapes,
+  tirerSansMotif,
 } from '../commun/index.js';
 import type {
   AideProposee,
@@ -213,7 +214,17 @@ export const moteurTri: Moteur<ContenuTri, EtatTri, ActionTri> = {
     // réponse gratuite. Le moteur garde le contenu dans l'état pour rester rejouable, mais en
     // tire une copie mélangée une seule fois par Alea (jamais au rendu). Les consignes, elles,
     // restent dans leur ordre pédagogique imposé.
-    const elementsMelanges = entree.alea.melanger(entree.contenu.elements);
+    // T77 — et repris tant qu'il sort un panier après l'autre, ou un panier sur deux.
+    const elementsMelanges = tirerSansMotif(
+      () => entree.alea.melanger(entree.contenu.elements),
+      (tirage) => {
+        const paniers = tirage.map((element) => element.receptacleAttendu);
+        const cycle = new Set(paniers).size;
+        const changements = paniers.filter((panier, i) => i > 0 && panier !== paniers[i - 1]).length;
+        const enCycle = paniers.every((panier, i) => i < cycle || panier === paniers[i - cycle]);
+        return cycle > 1 && (changements === cycle - 1 || enCycle) ? 1 : 0;
+      },
+    );
     const etapes = entree.contenu.consignes.map(
       (etape, index): EtatEtapeTri => ({
         identifiant: etape.id,

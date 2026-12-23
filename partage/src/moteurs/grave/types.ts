@@ -81,6 +81,11 @@ export interface EtatEtapeGrave {
    */
   readonly nbElements: number | null;
   readonly confusion: ConfusionObservee | null;
+  /**
+   * L'ordre des touches pour ce mot, tiré une fois à la création (T77). Absent d'une partie
+   * enregistrée avant le 23 déc. 2026 : l'écran reprend alors l'ordre du contenu.
+   */
+  readonly ordreClavier?: readonly string[];
 }
 
 export interface EtatGrave {

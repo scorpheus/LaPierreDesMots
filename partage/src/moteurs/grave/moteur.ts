@@ -21,6 +21,7 @@ import {
   DELAIS_AIDE_PAR_DEFAUT,
   aideLaPlusHaute,
   construireAide,
+  melangerChoix,
   niveauAideSuivant,
   progressionDepuisEtapes,
   relecturesDues,
@@ -186,9 +187,16 @@ export const moteurGrave: Moteur<ContenuGrave, EtatGrave, ActionGrave> = {
 
   creerEtat(entree: EntreeMoteur<ContenuGrave>): EtatGrave {
     const instant = entree.horloge.maintenantMs();
+    // T77 — les touches changent de place d'un mot à l'autre : la bonne était la première à tous les
+    // coups dans deux exercices, et une fois sur deux, en alternance parfaite, dans deux autres.
+    const claviers = melangerChoix(entree.alea, entree.contenu.consignes.map((etape) => ({
+      options: entree.contenu.clavier,
+      reponse: [...etape.trous].sort((a, b) => a.position - b.position)[0]?.attendu ?? '',
+    })));
     const etapes = entree.contenu.consignes.map(
       (etape, index): EtatEtapeGrave => ({
         identifiant: etape.id,
+        ordreClavier: claviers[index] ?? [...entree.contenu.clavier],
         restantes: etape.trous.map((t) => t.id),
         nbErreurs: 0,
         niveauAide: 'aucune',

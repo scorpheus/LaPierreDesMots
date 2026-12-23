@@ -20,10 +20,12 @@ import {
   DELAIS_AIDE_PAR_DEFAUT,
   aideLaPlusHaute,
   construireAide,
+  motifsDeSuites,
   niveauAideSuivant,
   progressionDepuisEtapes,
   relecturesDues,
   resumeDepuisEtapes,
+  tirerSansMotif,
 } from '../commun/index.js';
 import type {
   AideProposee,
@@ -193,7 +195,16 @@ export const moteurChrono: Moteur<ContenuChrono, EtatChrono, ActionChrono> = {
     // fois, dans cet ordre-là : taper de gauche à droite numérotait juste à 100 %. Le mélange
     // porte sur le CATALOGUE ENTIER (toutes les étapes), pas étape par étape — c'est lui qui
     // fixe l'ordre réel du plateau. Le tirage passe par `Alea`, jamais `Math.random`.
-    const vignettesMelangees = entree.alea.melanger(entree.contenu.vignettes);
+    // Repris tant qu'une étape arrive déjà rangée (`commun/melange.ts`, T77).
+    const vignettesMelangees = tirerSansMotif(
+      () => entree.alea.melanger(entree.contenu.vignettes),
+      (tirage) => {
+        const ids = tirage.map((v) => v.id);
+        return motifsDeSuites(entree.contenu.consignes.map(({ ordre }) => ({
+          affiche: ids.filter((id) => ordre.includes(id)), solution: ordre,
+        })));
+      },
+    );
     const idsMelanges = vignettesMelangees.map((v) => v.id);
     const etapes = entree.contenu.consignes.map(
       (etape, index): EtatEtapeChrono => ({

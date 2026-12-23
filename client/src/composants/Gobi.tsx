@@ -123,6 +123,8 @@ export interface ProprietesGobi {
   }> | null;
   /** Les compagnons dont l'exercice parle : Gobi les montre, l'enfant ne les a pas tous rencontrés. */
   readonly personnages?: readonly PersonnageCite[];
+  /** T81 : ce qu'il faut regarder après une erreur. Passe devant l'aide tant que l'enfant n'a pas repris. */
+  readonly explication?: string | null;
   /** L'un des 5 états de l'addendum § A.2. */
   readonly animation?: EtatAnimationGobi;
   /** Taille du dessin, en pixels. 64 dans la bulle d'aide, davantage au campement. */
@@ -246,7 +248,8 @@ export function Gobi({
   libelleForme = null,
   compagnon = null,
   personnages = [],
-  animation = 'repos',
+  explication = null,
+  animation: animationDemandee = 'repos',
   taille = 64,
   surVoirEvolutions = null
 }: ProprietesGobi): ReactElement {
@@ -271,7 +274,8 @@ export function Gobi({
 
   // L'invitation ne sert QUE quand Gobi n'a rien proposé. Elle ne remplace jamais une aide :
   // c'est exactement le repli qui a permis au défaut de survivre trois campagnes.
-  const texte = texteDeLAide ??
+  const animation = explication === null ? animationDemandee : 'hesitation';
+  const texte = explication ?? texteDeLAide ??
     (personnages.length === 0 ? INVITE_PAR_DEFAUT : `Voici ${new Intl.ListFormat('fr').format(personnages.map((p) => p.libelle))}.`);
 
   const dessinDeGobi = (
@@ -311,7 +315,7 @@ export function Gobi({
       // « Gobi parle-t-il, ou attend-il ? » — la distinction que le DOM ne portait pas, et
       // sans laquelle « avant le tap » et « après le tap » étaient indiscernables pour un
       // test comme pour l'œil.
-      data-gobi-dit={aide === null ? 'invite' : 'aide'}
+      data-gobi-dit={explication !== null ? 'erreur' : aide === null ? 'invite' : 'aide'}
       {...(source === null ? {} : { 'data-aide-source': source })}
       {...(aide === null ? {} : { 'data-aide-code': aide.code })}
       {...(aide?.cible === null || aide?.cible === undefined ? {} : { 'data-aide-cible': aide.cible })}
@@ -372,7 +376,7 @@ export function Gobi({
           (D42). Rendre le bouton ici quand il n'y a pas de clip serait recréer le bouton muet
           que D42 interdit ; le cacher quand il y en a un serait taire une aide qui existe.
           Un seul objet sait — celui qui joue le son. */}
-      {aide === null ? null : (
+      {aide === null || explication !== null ? null : (
         <BoutonEcouter
           texte={texte}
           cle={resolue?.cle ?? null}

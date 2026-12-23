@@ -282,7 +282,7 @@ export function MoteurGrave(
   // Le clavier est ce qu'on prend : il va dans la réserve du socle, sous ou à côté du mot.
   const clavier = (
     <div data-plateau="clavier" className="grave-clavier">
-      {contenu.clavier.map((cle) => {
+      {(etape?.ordreClavier ?? contenu.clavier).map((cle) => {
         const refusee = lettreRefusee === cle;
         const classes = ['cible', 'grave-touche'];
         if (!animationsDesactivees && refusee) classes.push('oscillation');

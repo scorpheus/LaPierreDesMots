@@ -22,9 +22,12 @@ test.describe('retours parent — chemin de la Clairière', () => {
     await expect(page.locator('[data-case="depart-arbre"]')).toBeDisabled();
     await expect(page.locator('[data-case="depart-arbre"]')).toHaveAttribute('data-atteignable', 'non');
     await expect(page.locator('[data-case="case-papa"]')).toHaveAttribute('data-atteignable', 'oui');
-    // Deux choix restent réellement ouverts depuis « chat » : « papa » et le leurre « lit ».
-    // Le retour vers « l’arbre », lui, ne doit plus être présenté comme une possibilité.
-    await expect(page.locator('[data-trait-actif="oui"]')).toHaveCount(2);
+    // T77 (parent, 23 déc. 2026) : les mots changent de case à chaque partie, le nombre de choix autour
+    // de « chat » aussi. Restent vrais : au moins deux choix, un trait allumé par case ouverte, et le
+    // retour vers « l’arbre » n'est plus présenté comme une possibilité.
+    const ouvertes = await page.locator('[data-case][data-atteignable="oui"]').count();
+    expect(ouvertes).toBeGreaterThanOrEqual(2);
+    await expect(page.locator('[data-trait-actif="oui"]')).toHaveCount(ouvertes);
     await expect(page.locator('[data-message-chemin="oui"]')).toContainText(
       'Suis le chemin des mots avec la lettre a.'
     );

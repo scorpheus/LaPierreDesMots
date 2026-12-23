@@ -19,6 +19,7 @@ import type { ProprietesMoteur } from '../types.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { CadreColoriage } from './CadreColoriage.js';
+import { nuancierDansLOrdreCommun } from './nuancier.js';
 import { PaletteConsigne } from './PaletteConsigne.js';
 import { SceneSvg } from './SceneSvg.js';
 import { urlAsset } from '../../api/client.js';
@@ -194,7 +195,7 @@ export function MoteurColorie(
           consignes={contenu.consignes}
           indexConsigne={etat.indexConsigne}
           nombreRestant={etatConsigne?.ciblesRestantes.length ?? 0}
-          nuancier={contenu.nuancierAutorise}
+          nuancier={nuancierDansLOrdreCommun(contenu.nuancierAutorise)}
           couleurChoisie={etat.couleurChoisie}
           niveauAide={etatConsigne === undefined ? 'aucune' : etatConsigne.niveauAide}
           couleurEnDemonstration={couleurEnDemonstration}

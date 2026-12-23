@@ -21,7 +21,9 @@ import {
   DELAIS_AIDE_PAR_DEFAUT,
   aideLaPlusHaute,
   construireAide,
+  melangerChoix,
   niveauAideSuivant,
+  ordreNaturel,
   progressionDepuisEtapes,
   relecturesDues,
   resumeDepuisEtapes,
@@ -186,6 +188,14 @@ export const moteurHistoire: Moteur<ContenuHistoire, EtatHistoire, ActionHistoir
 
   creerEtat(entree: EntreeMoteur<ContenuHistoire>): EtatHistoire {
     const instant = entree.horloge.maintenantMs();
+    // T77 — la règle commune : la réponse n'est jamais trois fois de suite à la même place, et
+    // « oui / non » garde son ordre de lecture.
+    const optionParId = new Map(entree.contenu.options.map((option) => [option.id, option]));
+    const ordres = melangerChoix(entree.alea, entree.contenu.questions.map((question) => ({
+      options: question.options,
+      reponse: question.reponse,
+      ordreNaturel: ordreNaturel(question.options.map((id) => ({ id, libelle: optionParId.get(id)?.libelle ?? '' }))),
+    })));
     const etapes = entree.contenu.questions.map(
       (etape, index): EtatEtapeHistoire => ({
         identifiant: etape.id,
@@ -196,7 +206,7 @@ export const moteurHistoire: Moteur<ContenuHistoire, EtatHistoire, ActionHistoir
         // faisait gagner sans lire. Le tirage passe par `Alea` (jamais `Math.random`, règle
         // ESLint à l'appui) et n'a lieu qu'à la création de l'état : l'ordre ne bouge plus sous
         // les yeux de l'enfant, et il se rejoue à l'identique à graine égale.
-        ordreAffichage: entree.alea.melanger(etape.options),
+        ordreAffichage: ordres[index] ?? [...etape.options],
         restantes: [etape.reponse],
         nbErreurs: 0,
         niveauAide: 'aucune',

@@ -34,6 +34,7 @@ import type {
   ProgressionMoteur,
   ResumeTentative,
 } from '../types.js';
+import { tirerPlateauPaires } from './composition.js';
 import { SCHEMA_CONTENU_PAIRES } from './schema-contenu.js';
 import { evaluerPaires, modeReponsePaires } from './validation.js';
 import type { DecisionPaires } from './validation.js';
@@ -209,7 +210,8 @@ export const moteurPaires: Moteur<ContenuPaires, EtatPaires, ActionPaires> = {
     // retourner les deux premières cartes visibles gagnait toujours la BONNE paire. Le mélange
     // porte sur le CATALOGUE ENTIER (toutes les étapes) — c'est lui qui fixe l'ordre réel du
     // plateau. Le tirage passe par `Alea`, jamais `Math.random`.
-    const cartesMelangees = entree.alea.melanger(entree.contenu.cartes);
+    // T77 — sans deux cartes d'une même paire côte à côte (`composition.ts`).
+    const cartesMelangees = tirerPlateauPaires(entree.alea, entree.contenu);
     // L'ordre des PAIRES tel qu'une main qui scanne le plateau mélangé de gauche à droite les
     // rencontrerait — première apparition de chaque `IdPaire`, cartes dédoublonnées.
     const ordrePairesGlobal: IdPaire[] = [];

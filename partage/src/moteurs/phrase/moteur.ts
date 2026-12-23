@@ -20,10 +20,12 @@ import {
   DELAIS_AIDE_PAR_DEFAUT,
   aideLaPlusHaute,
   construireAide,
+  motifsDeSuites,
   niveauAideSuivant,
   progressionDepuisEtapes,
   relecturesDues,
   resumeDepuisEtapes,
+  tirerSansMotif,
 } from '../commun/index.js';
 import type {
   AideProposee,
@@ -194,6 +196,12 @@ export const moteurPhrase: Moteur<ContenuPhrase, EtatPhrase, ActionPhrase> = {
 
   creerEtat(entree: EntreeMoteur<ContenuPhrase>): EtatPhrase {
     const instant = entree.horloge.maintenantMs();
+    // Tiré pour toute la partie d'un coup (`commun/melange.ts`, T77) : ni phrase déjà rangée, ni
+    // premier mot trois fois de suite à la même place.
+    const ordres = tirerSansMotif(
+      () => entree.contenu.consignes.map((etape) => entree.alea.melanger(etape.ordre)),
+      (tirage) => motifsDeSuites(entree.contenu.consignes.map((etape, i) => ({ affiche: tirage[i] ?? [], solution: etape.ordre }))),
+    );
     const etapes = entree.contenu.consignes.map(
       (etape, index): EtatEtapePhrase => ({
         identifiant: etape.id,
@@ -209,7 +217,7 @@ export const moteurPhrase: Moteur<ContenuPhrase, EtatPhrase, ActionPhrase> = {
         //
         // ⚠ La position de cette ligne compte : voir le commentaire de `ordreAffichage` dans
         // `types.ts`. Déclarée après `restantes`, elle serait invisible au garde Q4.
-        ordreAffichage: entree.alea.melanger(etape.ordre),
+        ordreAffichage: ordres[index] ?? [...etape.ordre],
         restantes: [...etape.ordre],
         nbErreurs: 0,
         niveauAide: 'aucune',

@@ -100,6 +100,11 @@ export interface EtatEtapeAssemble {
    * interroge. Déclaré en DERNIER pour ne pas devancer `ordreAffichage` auprès du garde Q4.
    */
   readonly solution: readonly IdBloc[];
+  /**
+   * Les blocs que l'écran montre pour ce mot : ceux de `ordreAffichage` et les intrus qui leur
+   * ressemblent, mélangés ensemble (T77). Absent d'une partie enregistrée avant le 23 déc. 2026.
+   */
+  readonly ordreAvecIntrus?: readonly IdBloc[];
 }
 
 export interface EtatAssemble {

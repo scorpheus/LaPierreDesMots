@@ -39,7 +39,7 @@
  * `contenu.blocs` porte des blocs INTRUS — des syllabes offertes qui n'entrent dans le mot
  * d'AUCUNE consigne (`bloc-bis`, jumeau de `bloc-pis`). Une première version de ce fichier ne
  * les rendait pas du tout, en s'appuyant uniquement sur `EtatEtapeAssemble.ordreAffichage`
- * (`partage/src/moteurs/assemble/moteur.ts`, toujours NON modifié) qui les exclut par
+ * (`partage/src/moteurs/assemble/moteur.ts`) qui les exclut par
  * construction : il filtre sur `etape.solution.includes(id)`, et c'est volontaire — l'ENSEMBLE
  * TRIÉ de ce champ doit rester identique à `consigne.solution` pour que le garde Q4
  * (`tests/unitaires/melange-des-reponses.test.ts`) continue de le reconnaître comme « l'ordre
@@ -57,10 +57,11 @@
  * Le remède tient donc en DEUX dérivations disjointes, jamais une seule élargie :
  *   1. `plans` (via `planifier`, INCHANGÉ) ne voit QUE `ordreAffichage` — c'est lui qui alimente
  *      le pool de régions rallumées d'une étape à l'autre, et Q4 le lit tel quel ;
- *   2. `planAffiche`, plus bas, REFAIT la dérivation de la SEULE étape courante en y ajoutant
- *      les intrus pertinents (`intrusPertinents`) — sur le MÊME pool de régions encore
- *      disponibles à ce point, pour que solution et intrus se relaxent l'un contre l'autre sans
- *      jamais se chevaucher. C'est ce second plan, et lui seul, qui est rendu à l'écran.
+ *   2. `planAffiche`, plus bas, REFAIT la dérivation de la SEULE étape courante avec
+ *      `ordreAvecIntrus` — solution et intrus pertinents, mélangés ENSEMBLE par le moteur (T77 :
+ *      ajoutés ici après coup, les intrus tombaient toujours en dernier) — sur le MÊME pool de
+ *      régions encore disponibles à ce point, pour que tous se relaxent sans se chevaucher. C'est
+ *      ce second plan, et lui seul, qui est rendu à l'écran.
  * ══════════════════════════════════════════════════════════════════════════════════════════════
  */
 
@@ -92,6 +93,7 @@ import {
   decalageEntre,
 } from '../commun/fentes.js';
 import { CibleDeDepot, ZoneDeGlisser, useJetonGlissable } from '../commun/glisser.js';
+import { deriverEnOrdreDeLecture } from '../commun/mise-en-scene.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import './assemble.css';
@@ -477,26 +479,6 @@ export function MoteurAssemble(
   const planCourant = plans[etat.indexEtape] ?? plans[plans.length - 1] ?? null;
 
   /**
-   * Les blocs INTRUS pertinents pour l'étape courante : ceux dont `confusionAvec` désigne le
-   * libellé d'un bloc de LA SOLUTION de cette étape — les « jumeaux » que le contenu prévoit,
-   * jamais des intrus au hasard. Mesuré sur la fixture de `tests/composants/MoteurAssemble.test.tsx`
-   * (`bloc-bis`, `confusionAvec: 'pis'`, solution `['bloc-ta', 'bloc-pis']`) : un seul intrus
-   * pertinent, celui que le test tape.
-   */
-  const intrusPertinents = useMemo(() => {
-    const etapeContenu = contenu.consignes[etat.indexEtape];
-    if (etapeContenu === undefined) return [];
-    const libellesSolution = new Set(
-      etapeContenu.solution
-        .map((id) => blocParId.get(id)?.libelle)
-        .filter((l): l is string => l !== undefined),
-    );
-    return contenu.blocs
-      .filter((b) => b.intrus && b.confusionAvec !== null && libellesSolution.has(b.confusionAvec))
-      .map((b) => b.id);
-  }, [contenu, etat.indexEtape, blocParId]);
-
-  /**
    * Les régions déjà réservées par les étapes PRÉCÉDENTES — le même calcul que `planifier()`
    * fait en interne pour la disponibilité de l'étape courante, reproduit ici pour poser les
    * intrus sur le MÊME pool sans toucher `plans`, qui doit rester une fonction du seul
@@ -515,18 +497,19 @@ export function MoteurAssemble(
   }, [plans, regions]);
 
   /**
-   * Le plan RENDU : celui de l'étape courante, enrichi des intrus pertinents dans la MÊME
-   * dérivation — une seule relaxation, pour que solution et intrus ne se chevauchent jamais.
-   * `plans`/`ordreAffichage` restent intacts (Q4), ce plan-ci n'existe que pour l'écran.
+   * Le plan RENDU : les blocs de l'étape courante et ses intrus, dans l'ordre que le moteur a tiré
+   * (`ordreAvecIntrus`, T77), lisible tel quel à l'écran. `plans` reste intact : c'est lui qui dit
+   * quelle région chaque bloc acquis rallume, et il ne dépend pas des intrus.
    */
+  const ordreMontre = etat.etapes[etat.indexEtape]?.ordreAvecIntrus
+    ?? etat.etapes[etat.indexEtape]?.ordreAffichage;
   const planAffiche = useMemo((): PlanDeConsigne | null => {
-    if (planCourant === null) return null;
-    if (intrusPertinents.length === 0) return planCourant;
+    if (planCourant === null || ordreMontre === undefined) return planCourant;
     return {
       id: planCourant.id,
-      resultat: deriverEmplacements({
+      resultat: deriverEnOrdreDeLecture({
         habillage,
-        cles: [...(etat.etapes[etat.indexEtape]?.ordreAffichage ?? []), ...intrusPertinents],
+        cles: ordreMontre,
         disponibles: disponiblesPourCourant,
         toutes: regions,
         cadre: cadreJeu,
@@ -535,18 +518,7 @@ export function MoteurAssemble(
         margeVisibilite: MARGE_VISIBILITE,
       }),
     };
-  }, [
-    planCourant,
-    intrusPertinents,
-    etat.etapes,
-    etat.indexEtape,
-    habillage,
-    disponiblesPourCourant,
-    regions,
-    cadreJeu,
-    bornes,
-    mesurer,
-  ]);
+  }, [planCourant, ordreMontre, habillage, disponiblesPourCourant, regions, cadreJeu, bornes, mesurer]);
 
   const centroideParRegion = useMemo(
     () => new Map(regions.map((r) => [r.id, r.centroide] as const)),
@@ -832,7 +804,7 @@ export function MoteurAssemble(
         data-aide={etat.niveauAide}
         data-etape={etape === undefined ? '' : etape.identifiant}
         data-regions-allumees={String(allumees.length)}
-        data-blocs-affiches={String(solution.length + intrusPertinents.length)}
+        data-blocs-affiches={String(planAffiche?.resultat.emplacements.length ?? 0)}
         scene={plateau}
         // T10 — le repère commun : affiché sous la consigne de l'écran, le pied reste vide.
         pied={

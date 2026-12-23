@@ -34,6 +34,7 @@ import type {
   ProgressionMoteur,
   ResumeTentative,
 } from '../types.js';
+import { redessinerPlateau } from './disposition.js';
 import { SCHEMA_CONTENU_CHEMIN } from './schema-contenu.js';
 import { preparerPlateauChemin } from './plateau.js';
 import { evaluerChemin, modeReponseChemin } from './validation.js';
@@ -187,6 +188,9 @@ export const moteurChemin: Moteur<ContenuChemin, EtatChemin, ActionChemin> = {
 
   creerEtat(entree: EntreeMoteur<ContenuChemin>): EtatChemin {
     const instant = entree.horloge.maintenantMs();
+    // T77 — les mots changent de case à chaque partie (`disposition.ts`) ; `etat.cases` est le
+    // plateau que l'enfant voit, et le seul que le client affiche.
+    const cases = redessinerPlateau(entree.contenu, entree.alea);
     const etapes = entree.contenu.consignes.map(
       (etape, index): EtatEtapeChemin => ({
         identifiant: etape.id,
@@ -202,7 +206,7 @@ export const moteurChemin: Moteur<ContenuChemin, EtatChemin, ActionChemin> = {
         instantIndiceMs: null,
         modeReponse: modeReponseChemin({
           ...entree.contenu,
-          cases: preparerPlateauChemin(entree.contenu, index).cases,
+          cases: preparerPlateauChemin({ ...entree.contenu, cases }, index).cases,
         }),
         // Mode à `p_devinette` tabulée : aucun nombre d'éléments à transmettre (D13).
         nbElements: null,
@@ -213,7 +217,7 @@ export const moteurChemin: Moteur<ContenuChemin, EtatChemin, ActionChemin> = {
     return {
       indexEtape: 0,
       etapes,
-      cases: [...entree.contenu.cases],
+      cases,
       departs: entree.contenu.consignes.map((c) => c.depart),
       competence: entree.contenu.competence,
       acquis: {},

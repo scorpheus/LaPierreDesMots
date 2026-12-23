@@ -1,0 +1,371 @@
+# Images à faire dans Gemini : tous les prompts
+
+Le parent, le 23 décembre 2026 : « Je ferais les images avec Gemini un autre jour, il faut bien garder tout les
+prompt et les noms des images ». Ce fichier les garde. La même liste se copie et se coche sur une page privée :
+https://claude.ai/artifact/JbyCrAyQqK14CXxdMWyHTd.
+
+- Une image reçue se range dans `contenu/brouillons/images-gemini/<nom>.jpeg`, avec le nom exact donné ici.
+- Aucune ne bloque : le jeu marche sans elles.
+- Images à joindre quand c’est indiqué : la carte actuelle (`carte-six-regions.png`) et le campement actuel
+  (`campement-v6.png`), tous deux dans `contenu/assets/`.
+- Jardin : une planche de trois âges se coupe en trois images, `-1`, `-2` et `-3`, à inscrire dans
+  `client/src/jardin/images.ts`. Les huit plantes se remplacent ensemble.
+
+## Liste des noms
+
+- [ ] `monde-couleurs` : Le monde en couleurs
+- [ ] `pierre-brisee` : La Pierre brisée
+- [ ] `trois-mots` : Le pays des trois mots
+- [ ] `campement-couche` : Le campement, tablette couchée
+- [ ] `campement-debout` : Le campement, tablette debout
+- [ ] `coffre-dedans` : Le dedans du coffre
+- [ ] `jardin-campement` : Le décor
+- [ ] `jardin-radis` : Radis : trois âges
+- [ ] `jardin-tulipe` : Tulipe : trois âges
+- [ ] `jardin-carotte` : Carotte : trois âges
+- [ ] `jardin-marguerite` : Marguerite : trois âges
+- [ ] `jardin-salade` : Salade : trois âges
+- [ ] `jardin-tournesol` : Tournesol : trois âges
+- [ ] `jardin-tomate` : Tomate : trois âges
+- [ ] `jardin-citrouille` : Citrouille : trois âges
+- [ ] `objet-radis` : Radis : récolte
+- [ ] `objet-tulipe` : Tulipe : récolte
+- [ ] `objet-carotte` : Carotte : récolte
+- [ ] `objet-marguerite` : Marguerite : récolte
+- [ ] `objet-salade` : Salade : récolte
+- [ ] `objet-tournesol` : Tournesol : récolte
+- [ ] `objet-tomate` : Tomate : récolte
+- [ ] `objet-citrouille` : Citrouille : récolte
+- [ ] `jardin-outil-becher` : La bêche
+- [ ] `jardin-outil-planter` : Le sachet de graines
+- [ ] `jardin-outil-arroser` : L’arrosoir
+- [ ] `jardin-outil-recolter` : Le panier
+- [ ] `bouton-campement` : Le campement
+- [ ] `bouton-histoire` : L’histoire
+- [ ] `bouton-joueurs` : Changer de joueur
+- [ ] `bouton-clairiere` : La Clairière
+- [ ] `bouton-galeries` : Les Galeries
+- [ ] `bouton-marais` : Le Marais Jumeau
+- [ ] `bouton-foret` : La Forêt Muette
+- [ ] `bouton-volcan` : Le Volcan
+- [ ] `bouton-cite` : La Cité des Histoires
+- [ ] `bouton-vallee` : La Vallée des Nombres
+- [ ] `sceau-bientot` : Bientôt, région fermée
+
+## La carte, l’histoire, le campement, le coffre (6)
+
+À faire en premier si tu dis oui à la refonte. Les deux premières changent le plus ce que voit l’enfant.
+
+### Le monde en couleurs (`monde-couleurs`)
+
+Le fond de la carte. Celle d’aujourd’hui est peinte en gris : ici, je l’ai seulement teintée. Joins la carte actuelle à ta demande.
+Image à joindre : la carte actuelle.
+
+```text
+Repaint the attached map of a small fantasy world as if all its colours had come back. Keep exactly the same composition, the same camera angle and the same position of every place, because the game places its buttons on them: the large round carved stone in the center, the volcano on the lower left, the desert ruins on the left, the purple forest on the upper right, the turquoise lagoon on the right, the crystal cave on the lower right. Everything that is grey today becomes alive: fresh green meadows and woods, a clear blue sky with a few soft clouds, small winding paths, tiny flowers. Add one new small place at the top center: a gentle green valley with a watermill and a little river. The round stone in the center is whole, with no cracks and no light coming out of it, and it has six empty diamond-shaped hollows evenly spaced around its rim. No floating crystals. Bright gentle morning light, light and dark areas clearly separated so that the picture still reads well when it is turned to grey. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals. Horizontal format, 3 by 2, high resolution.
+```
+
+### La Pierre brisée (`pierre-brisee`)
+
+L’histoire : ce que l’enfant voit après avoir touché la Pierre. Joins l’image précédente.
+
+```text
+Close view of the attached round carved stone lying in a forest clearing, seen slightly from above, at the very moment after it broke: four large cracks full of warm golden light cross its surface, and the six diamond-shaped hollows around its rim are empty. The stone is alone in the center and fills about half of the width. Around it, calm grass and low bushes, with few details, because the game places a text panel over the bottom third. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no floating crystals. Square format, 1 by 1, high resolution. The center must still work when the picture is cropped to a wide or to a tall rectangle.
+```
+
+### Le pays des trois mots (`trois-mots`)
+
+L’histoire : l’arbre, l’oiseau et la maison à réparer. Le dessin actuel montre un garçon de dos, alors que le joueur peut être une fille.
+
+```text
+A wide painted background for a French reading game for a 7-year-old child: a friendly countryside with three subjects that are clearly separated from left to right. On the left, one big round leafy tree. In the center, high in the open sky, one large blue bird flying, wings open. On the right, one small stone house with a red roof and a garden gate. Between them, open meadow and sky, so that the game can colour each subject on its own. The lower third is calm short grass with few details, because the game places a text panel on it. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people and no other animal. Horizontal format, 3 by 2, high resolution.
+```
+
+### Le campement, tablette couchée (`campement-couche`)
+
+Le campement avec son potager peint dedans, et de la place pour Gobi et ses amis. Joins le campement actuel.
+Image à joindre : le campement actuel.
+
+```text
+Repaint the attached forest camp with the same camera angle, the same light and the same objects in the same places: the big blue tent, the map on its wooden easel, the blue treasure chest with a star, the black cauldron full of paints, the stone fire circle on the blue blanket, the telescope and the hammock. Make four changes. First, in the lower left foreground, replace the flat carved stone and the small flowers with one raised wooden vegetable bed seen from the front, filled with dark soil, with a few young plants and a small watering can beside it. Second, remove the pile of carved stones on the left edge and leave grass there. Third, the map on the easel shows a small fantasy valley with a volcano, a forest and a lake, not the real Earth. Fourth, keep the grass on the right of the fire and in front of the blanket open and empty, because the game places its characters there. No fire in the stone circle, because the game animates it. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals. Horizontal format, 16 by 10, high resolution.
+```
+
+### Le campement, tablette debout (`campement-debout`)
+
+Le même lieu en hauteur. Aujourd’hui, debout, le dessin n’occupe que 38 % de l’écran. Joins l’image précédente.
+
+```text
+The same forest camp as in the attached picture, repainted as a tall vertical scene. From top to bottom: the sky and the tree tops with the string of small flags, then the big blue tent in the middle, then the map on its easel and the blue treasure chest on the left, the black cauldron of paints on the right, then the stone fire circle on the blue blanket, then the raised wooden vegetable bed in the foreground. Every object is fully visible, large and clearly separated from the others, because each one is a button in the game. The bottom fifth is calm dark grass with no object. No fire in the stone circle. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals. Vertical format, 5 by 8, high resolution.
+```
+
+### Le dedans du coffre (`coffre-dedans`)
+
+Facultatif : un fond peint derrière les trois onglets, au lieu du jaune uni.
+
+```text
+The inside of an open wooden treasure chest seen exactly from above, lined with soft plain cream velvet, with a thin border of blue painted wood and small brass corners. The velvet is completely empty, smooth and evenly lit, because the game places its cards on it. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No object, no jewel, no coin. Square format, 1 by 1, high resolution. The center must still work when the picture is cropped to a wide or to a tall rectangle.
+```
+
+## Le jardin (21)
+
+Le jardin marche déjà avec mes dessins. Pour changer de style, il faut les huit plantes ensemble.
+
+### Le décor (`jardin-campement`)
+
+Le fond de la page du jardin.
+
+```text
+A wide painted background for a gentle gardening game for a 7-year-old child: a sunny kitchen garden at the edge of a small southern mountain village, seen from slightly above. The upper third shows a bright sky, blue mountains far away, a low dry-stone wall, a small wooden tool shed with a red tiled roof on the right and an old leafy tree on the left. The lower two thirds are one single calm, open lawn of short green grass that fills the whole width, with only soft brush variations and a few tiny flowers near the left and right edges. The game places its own six wooden planting beds on this lawn, so there are no planting beds, no rows, no dug soil, no crates, no pots and no path on the grass. The picture must still work when it is cropped to a tall vertical strip around its center. Bright gentle morning light. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no characters. Horizontal landscape format, 3 by 2, high resolution.
+```
+
+### Radis : trois âges (`jardin-radis`)
+
+Une planche avec la plante à trois âges.
+
+```text
+A growth sheet of one radish plant for a gardening game for a 7-year-old child: exactly three drawings of the same plant side by side in one horizontal row, from left to right. Left: a tiny sprout with two round green leaves. Middle: a small tuft of four rounded green leaves. Right: a full tuft of leaves with one round bright pink radish half out of the soil. The three drawings are at the same scale, seen exactly from the front, clearly separated by wide empty white gaps, and all three stand on the same invisible horizontal ground line, each rising from one very small mound of brown soil. The three silhouettes are clearly different from each other and easy to recognise at a very small size on a tablet. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No arrows, no pot, no planting bed, no tools, no hand, no character. Very wide horizontal format, 3 by 1 if possible, otherwise 16 by 9 with the row in the middle.
+```
+
+### Tulipe : trois âges (`jardin-tulipe`)
+
+Une planche avec la plante à trois âges.
+
+```text
+A growth sheet of one tulip plant for a gardening game for a 7-year-old child: exactly three drawings of the same plant side by side in one horizontal row, from left to right. Left: a short pointed green shoot. Middle: two long green leaves around a stem with one closed green bud. Right: three open tulips, one red, one yellow and one pink, with long green leaves. The three drawings are at the same scale, seen exactly from the front, clearly separated by wide empty white gaps, and all three stand on the same invisible horizontal ground line, each rising from one very small mound of brown soil. The three silhouettes are clearly different from each other and easy to recognise at a very small size on a tablet. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No arrows, no pot, no planting bed, no tools, no hand, no character. Very wide horizontal format, 3 by 1 if possible, otherwise 16 by 9 with the row in the middle.
+```
+
+### Carotte : trois âges (`jardin-carotte`)
+
+Une planche avec la plante à trois âges.
+
+```text
+A growth sheet of one carrot plant for a gardening game for a 7-year-old child: exactly three drawings of the same plant side by side in one horizontal row, from left to right. Left: a tiny sprout with thin feathery leaves. Middle: a medium tuft of feathery green leaves. Right: a tall tuft of feathery leaves with the wide orange top of one carrot out of the soil. The three drawings are at the same scale, seen exactly from the front, clearly separated by wide empty white gaps, and all three stand on the same invisible horizontal ground line, each rising from one very small mound of brown soil. The three silhouettes are clearly different from each other and easy to recognise at a very small size on a tablet. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No arrows, no pot, no planting bed, no tools, no hand, no character. Very wide horizontal format, 3 by 1 if possible, otherwise 16 by 9 with the row in the middle.
+```
+
+### Marguerite : trois âges (`jardin-marguerite`)
+
+Une planche avec la plante à trois âges.
+
+```text
+A growth sheet of one daisy plant for a gardening game for a 7-year-old child: exactly three drawings of the same plant side by side in one horizontal row, from left to right. Left: a tiny flat rosette of small green leaves. Middle: a leafy green bush with three small closed white buds. Right: a round bush covered with five large open white daisies with yellow hearts. The three drawings are at the same scale, seen exactly from the front, clearly separated by wide empty white gaps, and all three stand on the same invisible horizontal ground line, each rising from one very small mound of brown soil. The three silhouettes are clearly different from each other and easy to recognise at a very small size on a tablet. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No arrows, no pot, no planting bed, no tools, no hand, no character. Very wide horizontal format, 3 by 1 if possible, otherwise 16 by 9 with the row in the middle.
+```
+
+### Salade : trois âges (`jardin-salade`)
+
+Une planche avec la plante à trois âges.
+
+```text
+A growth sheet of one lettuce plant for a gardening game for a 7-year-old child: exactly three drawings of the same plant side by side in one horizontal row, from left to right. Left: a tiny sprout with two soft light green leaves. Middle: a small open rosette of wavy light green leaves. Right: one big round head of lettuce with many wavy light green leaves. The three drawings are at the same scale, seen exactly from the front, clearly separated by wide empty white gaps, and all three stand on the same invisible horizontal ground line, each rising from one very small mound of brown soil. The three silhouettes are clearly different from each other and easy to recognise at a very small size on a tablet. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No arrows, no pot, no planting bed, no tools, no hand, no character. Very wide horizontal format, 3 by 1 if possible, otherwise 16 by 9 with the row in the middle.
+```
+
+### Tournesol : trois âges (`jardin-tournesol`)
+
+Une planche avec la plante à trois âges.
+
+```text
+A growth sheet of one sunflower plant for a gardening game for a 7-year-old child: exactly three drawings of the same plant side by side in one horizontal row, from left to right. Left: a small stem with two wide green leaves. Middle: a medium stem with four wide leaves and one closed green and yellow bud. Right: a tall straight stem with wide leaves and one very large open yellow sunflower with a brown heart. The three drawings are at the same scale, seen exactly from the front, clearly separated by wide empty white gaps, and all three stand on the same invisible horizontal ground line, each rising from one very small mound of brown soil. The three silhouettes are clearly different from each other and easy to recognise at a very small size on a tablet. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No arrows, no pot, no planting bed, no tools, no hand, no character. Very wide horizontal format, 3 by 1 if possible, otherwise 16 by 9 with the row in the middle.
+```
+
+### Tomate : trois âges (`jardin-tomate`)
+
+Une planche avec la plante à trois âges.
+
+```text
+A growth sheet of one tomato plant for a gardening game for a 7-year-old child: exactly three drawings of the same plant side by side in one horizontal row, from left to right. Left: a tiny sprout with small jagged green leaves. Middle: a leafy bush tied to a wooden stick, with three small yellow flowers. Right: a full leafy bush tied to a wooden stick, with five large round red tomatoes. The three drawings are at the same scale, seen exactly from the front, clearly separated by wide empty white gaps, and all three stand on the same invisible horizontal ground line, each rising from one very small mound of brown soil. The three silhouettes are clearly different from each other and easy to recognise at a very small size on a tablet. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No arrows, no pot, no planting bed, no tools, no hand, no character. Very wide horizontal format, 3 by 1 if possible, otherwise 16 by 9 with the row in the middle.
+```
+
+### Citrouille : trois âges (`jardin-citrouille`)
+
+Une planche avec la plante à trois âges.
+
+```text
+A growth sheet of one pumpkin plant for a gardening game for a 7-year-old child: exactly three drawings of the same plant side by side in one horizontal row, from left to right. Left: a tiny sprout with two thick round leaves. Middle: a low spreading vine with large leaves and one wide orange flower. Right: one very large round orange pumpkin sitting on the soil with large green leaves behind it. The three drawings are at the same scale, seen exactly from the front, clearly separated by wide empty white gaps, and all three stand on the same invisible horizontal ground line, each rising from one very small mound of brown soil. The three silhouettes are clearly different from each other and easy to recognise at a very small size on a tablet. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No arrows, no pot, no planting bed, no tools, no hand, no character. Very wide horizontal format, 3 by 1 if possible, otherwise 16 by 9 with the row in the middle.
+```
+
+### Radis : récolte (`objet-radis`)
+
+La plante cueillie, pour le panier et le choix des graines.
+
+```text
+A single object for a gardening game for a 7-year-old child: one round bright pink radish with a white tip, a thin root and a short tuft of green leaves. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Tulipe : récolte (`objet-tulipe`)
+
+La plante cueillie, pour le panier et le choix des graines.
+
+```text
+A single object for a gardening game for a 7-year-old child: one red tulip flower with a short stem and two green leaves. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Carotte : récolte (`objet-carotte`)
+
+La plante cueillie, pour le panier et le choix des graines.
+
+```text
+A single object for a gardening game for a 7-year-old child: one plump orange carrot, slightly tilted, with a tuft of feathery green leaves. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Marguerite : récolte (`objet-marguerite`)
+
+La plante cueillie, pour le panier et le choix des graines.
+
+```text
+A single object for a gardening game for a 7-year-old child: one large open white daisy with a yellow heart, a short stem and one leaf. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Salade : récolte (`objet-salade`)
+
+La plante cueillie, pour le panier et le choix des graines.
+
+```text
+A single object for a gardening game for a 7-year-old child: one big round head of lettuce, light green, with wavy leaves. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Tournesol : récolte (`objet-tournesol`)
+
+La plante cueillie, pour le panier et le choix des graines.
+
+```text
+A single object for a gardening game for a 7-year-old child: one large open yellow sunflower with a brown heart and two green leaves. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Tomate : récolte (`objet-tomate`)
+
+La plante cueillie, pour le panier et le choix des graines.
+
+```text
+A single object for a gardening game for a 7-year-old child: one large round red tomato with a green star-shaped stem. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Citrouille : récolte (`objet-citrouille`)
+
+La plante cueillie, pour le panier et le choix des graines.
+
+```text
+A single object for a gardening game for a 7-year-old child: one large round orange pumpkin with deep ribs and a short green stem. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### La bêche (`jardin-outil-becher`)
+
+Le bouton de l’outil.
+
+```text
+A single object for a gardening game for a 7-year-old child: a small garden spade with a short wooden handle and a shiny grey steel blade, tilted diagonally with the blade at the bottom left. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Le sachet de graines (`jardin-outil-planter`)
+
+Le bouton de l’outil.
+
+```text
+A single object for a gardening game for a 7-year-old child: a small upright brown paper seed packet, open at the top, seen from the front, with a simple green sprout painted in the middle and three plump seeds at its foot. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### L’arrosoir (`jardin-outil-arroser`)
+
+Le bouton de l’outil.
+
+```text
+A single object for a gardening game for a 7-year-old child: a round blue metal watering can seen exactly from the side, with a curved handle on the left and a long spout with a wide rose on the right. No water is coming out. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Le panier (`jardin-outil-recolter`)
+
+Le bouton de l’outil.
+
+```text
+A single object for a gardening game for a 7-year-old child: an empty wicker harvest basket with one tall round handle, seen from the front and slightly from above. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+## Les boutons de la carte (11)
+
+Facultatif : ils montrent déjà des morceaux des dessins du jeu.
+
+### Le campement (`bouton-campement`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a blue canvas tent with a small glowing campfire in front of it, in a green forest. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### L’histoire (`bouton-histoire`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a round grey ancient stone disc carved with leaves, broken by bright golden glowing cracks, on green grass. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### Changer de joueur (`bouton-joueurs`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: two smiling children seen from the shoulders up, side by side, one with a yellow shirt and one with a blue shirt. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### La Clairière (`bouton-clairiere`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a sunny forest clearing with round green trees, soft grass and a few blue flowers. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### Les Galeries (`bouton-galeries`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: the entrance of a small cave surrounded by big purple crystals. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### Le Marais Jumeau (`bouton-marais`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a calm turquoise pond with two identical water lilies and tall reeds. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### La Forêt Muette (`bouton-foret`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: three round purple magical trees in a quiet pink light. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### Le Volcan (`bouton-volcan`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a small friendly brown volcano with thin orange lava streams. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### La Cité des Histoires (`bouton-cite`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a small golden sandstone city with one tall tower and a green cactus. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### La Vallée des Nombres (`bouton-vallee`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a blue river with five round stepping stones crossing a green valley. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+### Bientôt, région fermée (`sceau-bientot`)
+
+Un petit bouton carré de la carte.
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a soft fluffy grey-blue cloud of mist sleeping peacefully, with a very faint path disappearing into it. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
