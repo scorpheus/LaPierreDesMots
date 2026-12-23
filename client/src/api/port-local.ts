@@ -59,7 +59,10 @@ import type {
   VerrouParent
 } from '@pierre/partage/parent';
 import {
+  ErreurJardin,
   GenerationProgressionPerimee,
+  STATUT_HTTP_JARDIN,
+  creerApiJardin,
   creerApiMathematiques,
   lireRepriseLecture,
   ecrireRepriseLecture,
@@ -114,7 +117,7 @@ import {
 } from '@pierre/partage/base';
 import type { AlimentationPedagogique, Base } from '@pierre/partage/base';
 
-import type { DashboardParent, PaquetNoeudAttendu, PortApi } from './contrat.js';
+import type { DashboardParent, PaquetNoeudAttendu, PortApi, PortApiJardin } from './contrat.js';
 import { ErreurReseau, lireJetonParent, poserJetonParent } from './commun.js';
 import { migrerBaseAutonome } from '../base/migrations-autonome.js';
 import { creerDepotContenuAutonome, urlAssetAutonome } from '../base/depot-contenu-autonome.js';
@@ -243,10 +246,29 @@ function construireCandidats(
   return candidats;
 }
 
+// ────────────────────────────────────────────────────────────────── le jardin du campement
+
+const jardin = creerApiJardin(garantirBase, horloge);
+
+/** Les mêmes statuts que la route du serveur. */
+async function auJardin<T>(action: () => Promise<T>): Promise<T> {
+  try { return await action(); }
+  catch (cause) {
+    if (!(cause instanceof ErreurJardin)) throw cause;
+    throw new ErreurReseau(STATUT_HTTP_JARDIN[cause.code], '(local)', cause.message);
+  }
+}
+
+const portJardin: PortApiJardin = {
+  lireJardin: (profil) => auJardin(() => jardin.lireJardin(profil)),
+  poserGesteJardin: (commande) => auJardin(() => jardin.poserGesteJardin(commande)),
+};
+
 // ══════════════════════════════════════════════════════════════════════════════════════════
 
 export const portLocal: PortApi = {
   mathematiques: creerApiMathematiques(garantirBase, horloge),
+  jardin: portJardin,
   repriseLecture: {
     lire: async (profil) => lireRepriseLecture(await garantirBase(), profil),
     ecrire: async (instantane, revision) => ecrireRepriseLecture(await garantirBase(), horloge, instantane, revision),

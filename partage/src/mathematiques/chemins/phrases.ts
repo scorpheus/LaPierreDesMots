@@ -162,10 +162,19 @@ export function refusChemin(e: ExerciceChemin, essai: readonly number[], poses: 
   }
 }
 
+/** Ce qui reste à prendre, jamais ce qui a manqué. */
+export const phraseResteEtoiles = (nombre: number): string => `Il reste ${String(nombre)} étoile${nombre > 1 ? 's' : ''}.`;
+export const phraseJouerPierre = (numero: number): string => `Jouer la pierre ${String(numero)}`;
+
 export const PHRASES_VALLEE = {
   choisir: 'Choisis ton chemin.',
   jouer: 'Touche la pierre jaune pour jouer.',
   fini: 'Bravo ! Choisis une pierre pour jouer encore.',
+  cheminFini: 'Bravo ! Tu as fini tout le chemin.',
+  toutesLesEtoiles: 'Bravo ! Tu as toutes les étoiles.',
+  autresNombres: 'Joue encore avec d’autres nombres.',
+  jouerEncore: 'Jouer encore',
+  autreChemin: 'Un autre chemin',
   juste: 'Bien joué !',
   sansAide: 'Tu as tout trouvé tout seul. Bravo !',
   bravo: 'Bravo !',

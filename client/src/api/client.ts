@@ -73,6 +73,14 @@ export const apiMathematiques: PortApi['mathematiques'] = {
   finirPierre: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.finirPierre(commande), optionsMaths),
 };
 
+// Un geste du jardin perdu ne coûte rien : l'enfant le refait. La sauvegarde attend ceux qui
+// sont en vol, mais un échec ne la bloque pas.
+export const apiJardin: PortApi['jardin'] = {
+  lireJardin: (profil) => port.jardin.lireJardin(profil),
+  poserGesteJardin: (commande) => activites.ecrire(`jardin:${commande.profilId}:${commande.cleGeste}`,
+    () => port.jardin.poserGesteJardin(commande), { erreurIndeterminee: () => false }),
+};
+
 export const lireProfil: PortApi['lireProfil'] = async (id) => {
   try { return await port.lireProfil(id); }
   catch (cause) {

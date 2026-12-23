@@ -13,7 +13,8 @@ import { CHEMINS } from './contenu.js';
 import type { CodeChemin, ExerciceChemin, PierreChemin } from './types.js';
 
 export type RegleExercice =
-  | { readonly mode: 'suite'; readonly attendus: readonly number[] }
+  /** `autre` : une seconde réponse juste, quand l'exercice n'attend qu'un geste. L'aide montre `attendus`. */
+  | { readonly mode: 'suite'; readonly attendus: readonly number[]; readonly autre?: number }
   | { readonly mode: 'somme'; readonly cible: number; readonly valeurs: readonly number[] }
   | { readonly mode: 'paire'; readonly cible: number; readonly prix: readonly number[] };
 
@@ -23,6 +24,8 @@ export const resultatEgalite = (e: { readonly a: number; readonly signe: '+' | '
 /** Les clous de la planche : 7 colonnes, 5 rangées, numérotés de gauche à droite puis vers le bas. */
 export const COLONNES_CLOUS = 7;
 export const RANGEES_CLOUS = 5;
+/** La planche à scier finit au bout de la règle, à 10 cm. */
+export const BOUT_PLANCHE = 10;
 
 /** Les trois pierres proposées ; leur ordre dépend du calcul, pas du hasard. */
 export function pierresProposees(e: { readonly a: number; readonly signe: '+' | '-'; readonly b: number }): readonly number[] {
@@ -57,7 +60,11 @@ export function regleDe(e: ExerciceChemin): RegleExercice {
       const attendu = e.somme === undefined ? parts : e.somme[0] + e.somme[1];
       return suite(e.choix.findIndex(([p, t]) => p === attendu && t === total));
     }
-    case 'scie': return suite(e.debut + e.longueur);
+    case 'scie': {
+      // T76 : le morceau de droite mesure aussi la bonne longueur quand on coupe en comptant depuis l'autre bout.
+      const autre = BOUT_PLANCHE - e.longueur;
+      return { mode: 'suite', attendus: [e.debut + e.longueur], ...(autre > e.debut ? { autre } : {}) };
+    }
     case 'clous': return suite(e.cible[1] * COLONNES_CLOUS + e.cible[0]);
     case 'balance': return { mode: 'somme', cible: e.cible, valeurs: e.poids };
   }
@@ -124,7 +131,7 @@ export function prochainGeste(e: ExerciceChemin, poses: readonly number[]): numb
 function juger(e: ExerciceChemin, poses: readonly number[], valeur: number): 'refus' | 'repose' | 'juste' | 'reussi' {
   const regle = regleDe(e);
   if (regle.mode === 'suite') {
-    if (valeur !== regle.attendus[poses.length]) return 'refus';
+    if (valeur !== regle.attendus[poses.length] && valeur !== regle.autre) return 'refus';
     return poses.length + 1 === regle.attendus.length ? 'reussi' : 'juste';
   }
   if (regle.mode === 'somme') {

@@ -4,10 +4,10 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  CHEMINS, CODES_CHEMINS, PIERRES_PAR_CHEMIN, creerPartieChemin, etoilesChemin, exerciceCourant, jouerChemin,
-  prochainGeste, type PartieChemin,
+  CHEMINS, CODES_CHEMINS, ETOILES_PAR_CHEMIN, PIERRES_PAR_CHEMIN, aToutesLesEtoiles, creerPartieChemin, etoilesChemin, etoilesDuChemin,
+  exerciceCourant, jouerChemin, pierreARejouer, prochainGeste, type PartieChemin, type PierreFinie,
 } from '../../../partage/src/mathematiques/index.js';
-import { gestesJustes, grandsNombres, verifierReponse } from './oracle-chemins.js';
+import { coupesJustes, gestesJustes, grandsNombres, verifierReponse } from './oracle-chemins.js';
 
 const TOUS = CHEMINS.flatMap((c) => c.pierres.flatMap((p, rang) => p.exercices.map((exercice, i) =>
   ({ nom: `${c.code} ${String(rang + 1)}.${String(i + 1)} ${exercice.type}`, exercice, pierre: p }))));
@@ -92,6 +92,22 @@ describe('jouer une pierre', () => {
     expect(toucher(un, 0)).toMatchObject({ poses: [], erreurs: 1, retour: { type: 'refus', essai: [2, 0] } });
   });
 
+  it('la scie accepte les deux coupes qui donnent un morceau de la bonne longueur, et elles seules', () => {
+    for (const { exercice, nom } of TOUS) {
+      if (exercice.type !== 'scie') continue;
+      const debut = creerPartieChemin('chantier', 0, { type: 'scie', exercices: [exercice] });
+      const acceptees = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((coupe) => coupe > exercice.debut && toucher(debut, coupe).reussi);
+      expect(acceptees, nom).toEqual(coupesJustes(exercice));
+      // L'aide n'en montre qu'une : celle qu'on compte depuis le bout de la planche.
+      expect(prochainGeste(exercice, []), nom).toBe(exercice.debut + exercice.longueur);
+    }
+    // Le cas du parent : la planche va de 2 à 10, il faut 6 cm. On coupe à 8, ou à 4.
+    const parent = creerPartieChemin('chantier', 0, { type: 'scie', exercices: [{ type: 'scie', debut: 2, longueur: 6 }] });
+    expect(toucher(parent, 8)).toMatchObject({ reussi: true, erreurs: 0 });
+    expect(toucher(parent, 4)).toMatchObject({ reussi: true, erreurs: 0 });
+    expect(toucher(parent, 6)).toMatchObject({ reussi: false, erreurs: 1 });
+  });
+
   it('ignore un geste impossible, un geste après la réussite et une suite trop tôt', () => {
     const partie = creerPartieChemin('marche', 0);
     expect(toucher(partie, 300)).toBe(partie);
@@ -100,5 +116,27 @@ describe('jouer une pierre', () => {
     const reussie = toucher(creerPartieChemin('riviere', 0), 10);
     expect(toucher(reussie, 10)).toBe(reussie);
     expect(jouerChemin(reussie, { type: 'aide' })).toBe(reussie);
+  });
+});
+
+describe('les étoiles d’un chemin', () => {
+  const chemin = (...etoiles: readonly number[]): readonly PierreFinie[] => etoiles.map((n, rang) => ({ chemin: 'jardin' as const, rang, etoiles: n }));
+  it('se comptent sur dix-huit, chemin par chemin', () => {
+    expect(ETOILES_PAR_CHEMIN).toBe(18);
+    const pierres = [...chemin(3, 2, 1), { chemin: 'moulin' as const, rang: 0, etoiles: 3 }];
+    expect(etoilesDuChemin(pierres, 'jardin')).toBe(6);
+    expect(etoilesDuChemin(pierres, 'marche')).toBe(0);
+  });
+  it('la pierre à rejouer est la moins étoilée, la première en cas d’égalité', () => {
+    expect(pierreARejouer(chemin(3, 2, 1, 3, 1, 2), 'jardin')).toBe(2);
+    expect(pierreARejouer(chemin(3, 3, 3, 3, 3, 2), 'jardin')).toBe(5);
+    expect(pierreARejouer(chemin(3, 3, 3, 3, 3, 3), 'jardin')).toBeNull();
+    // L'ordre du carnet ne compte pas.
+    expect(pierreARejouer([...chemin(3, 1, 1, 3, 3, 3)].reverse(), 'jardin')).toBe(1);
+  });
+  it('la couronne demande les dix-huit', () => {
+    expect(aToutesLesEtoiles(chemin(3, 3, 3, 3, 3, 3), 'jardin')).toBe(true);
+    expect(aToutesLesEtoiles(chemin(3, 3, 3, 3, 3, 2), 'jardin')).toBe(false);
+    expect(aToutesLesEtoiles(chemin(3, 3, 3), 'jardin')).toBe(false);
   });
 });

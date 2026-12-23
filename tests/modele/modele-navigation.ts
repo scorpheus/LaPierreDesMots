@@ -145,6 +145,7 @@ export const ETATS: readonly EtatModele[] = [
   },
   { code: 'campement', nature: 'jouable', role: 'le campement de Gobi' },
   { code: 'chaudron', nature: 'jouable', role: 'l’activité libre de coloriage' },
+  { code: 'jardin', nature: 'jouable', role: 'bêcher, planter, arroser, récolter (T48)' },
   { code: 'coffre', nature: 'jouable', role: 'les collections' },
   { code: 'ouverture', nature: 'jouable', role: 'la séquence d’ouverture (D35)' },
   { code: 'reglages-lecture', nature: 'jouable', role: 'comment je lis (D19)' },
@@ -445,6 +446,25 @@ export const TRANSITIONS: readonly TransitionModele[] = [
     vers: 'campement',
     prise: { selecteur: '[data-vers="campement"]' },
     motif: 'R25 — revenir au campement depuis l’activité libre'
+  },
+  // ── le jardin ───────────────────────────────────────────────────────────────────────
+  {
+    depuis: 'campement',
+    vers: 'jardin',
+    prise: { selecteur: '[data-vers="jardin"]' },
+    motif: 'T48 — le jardin s’ouvre depuis le campement, comme le chaudron'
+  },
+  {
+    depuis: 'jardin',
+    vers: 'campement',
+    prise: { selecteur: '[data-vers="campement"]' },
+    motif: 'T48 — revenir au campement'
+  },
+  {
+    depuis: 'jardin',
+    vers: 'carte',
+    prise: { selecteur: '[data-vers="carte"]' },
+    motif: 'T48 — les graines se gagnent en jouant : la carte est à un tap'
   },
   {
     depuis: 'campement',

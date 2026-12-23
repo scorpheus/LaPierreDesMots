@@ -1,0 +1,236 @@
+/*
+ * Le jardin du campement (T48) : une page pleine, sans défilement. Le paysage occupe tout l'écran,
+ * l'en-tête et les outils sont posés dessus, les six parcelles se partagent la place entre les deux.
+ */
+.ecran-jardin {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(4px, 1vmin, 12px);
+  inline-size: 100%;
+  block-size: 100dvh;
+  padding: clamp(6px, 1.2vmin, 16px);
+  padding-block-end: max(clamp(10px, 1.6vmin, 18px), env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: #7fb545;
+}
+
+.jardin-titre { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ecran-jardin > .jardin-entete { border-color: transparent; background: transparent; box-shadow: none; }
+/* Deux lignes réservées : une consigne plus longue ne déplace pas les parcelles sous le doigt. */
+.jardin-entete .activite-consigne { display: grid; place-content: center; block-size: 5.25rem; }
+.jardin-entete .activite-consigne-texte { line-height: 1.35; }
+.jardin-entete .activite-retour { font-size: 1.125rem; }
+
+/* ── Le paysage ── */
+.jardin-decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.jardin-decor__image { position: absolute; inset: 0; background-position: 50% 60%; background-size: cover; background-repeat: no-repeat; }
+.jardin-pelouse { position: absolute; inset: 31% 0 0; }
+.jardin-pelouse > svg { display: block; inline-size: 100%; block-size: 100%; }
+.jardin-touffe { position: absolute; inline-size: clamp(34px, 6vmin, 64px); transform-origin: 50% 100%; }
+
+.jardin-nuage { position: absolute; inline-size: clamp(90px, 14vw, 190px); aspect-ratio: 3; border-radius: 999px; background: rgb(255 255 255 / 72%); filter: blur(5px); }
+.jardin-nuage::before { content: ''; position: absolute; inset: -55% 30% 35% 22%; border-radius: 50%; background: inherit; }
+.jardin-nuage--1 { inset: 5% auto auto 18%; }
+.jardin-nuage--2 { inset: 10% auto auto 62%; scale: 0.7; }
+.jardin-papillon { position: absolute; inline-size: clamp(26px, 4vmin, 42px); }
+.jardin-papillon--1 { left: 12%; top: 34%; }
+.jardin-papillon--2 { left: 82%; top: 58%; scale: 0.8; }
+
+/* ── Les parcelles ── */
+.jardin-scene { position: relative; min-block-size: 0; min-inline-size: 0; }
+.jardin-parcelles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(2px, 1vmin, 12px) clamp(4px, 2vw, 32px);
+  inline-size: min(100%, 1240px);
+  block-size: 100%;
+  margin-inline: auto;
+}
+
+.jardin-parcelle {
+  display: grid;
+  min-inline-size: 64px;
+  min-block-size: 64px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-carte);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.jardin-parcelle > svg { display: block; inline-size: 100%; block-size: 100%; min-block-size: 0; overflow: visible; transition: transform 120ms ease-out; }
+.jardin-parcelle:active > svg { transform: scale(0.97); }
+.jardin-parcelle:focus-visible { outline: var(--epaisseur-trait) solid var(--soleil); outline-offset: -2px; }
+.jardin-parcelle[data-appel='oui'] .jardin-carre { filter: drop-shadow(0 0 7px #fff2a8) drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 3px #ffd23f); }
+/* Le cadran porte sa rotation en attribut : il garde l'origine du dessin. */
+.jardin-parcelle [class]:not(.jardin-attente, .jardin-cadran), .jardin-vent { transform-box: fill-box; }
+.jardin-plante { transform-origin: 50% 100%; }
+.jardin-plante--soif { transform: scaleY(0.92); filter: saturate(0.72); }
+.jardin-parcelle svg .jardin-cadran, .jardin-attente circle { stroke-dashoffset: var(--depart, 0); }
+
+/* ── Les outils ── */
+.jardin-outils { display: flex; justify-content: center; gap: clamp(6px, 1.6vw, 20px); }
+.cible.jardin-outil-bouton {
+  position: relative;
+  flex: 0 1 132px;
+  min-inline-size: 64px;
+  block-size: clamp(66px, 13vmin, 108px);
+  padding: 4px;
+}
+.jardin-outil-bouton > svg { inline-size: auto; block-size: 100%; min-inline-size: 0; }
+.cible.jardin-outil-bouton[disabled] { opacity: 1; }
+.cible.jardin-outil-bouton[data-attendu='oui'] { background-color: var(--soleil); }
+.jardin-outil-bouton--carte > span { font-size: clamp(2rem, 7vmin, 3.6rem); line-height: 1; }
+.jardin-pastille {
+  position: absolute;
+  inset: -8px -6px auto auto;
+  display: grid;
+  place-items: center;
+  min-inline-size: 2.1rem;
+  block-size: 2.1rem;
+  padding-inline: 0.4rem;
+  border: 3px solid var(--trait);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── Les panneaux ── */
+.jardin-voile { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 12px; background: rgb(27 36 64 / 42%); }
+.jardin-panneau {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 2vmin, 20px);
+  inline-size: min(100%, 860px);
+  max-block-size: 100%;
+  padding: clamp(12px, 2.4vmin, 26px);
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--parchemin);
+  box-shadow: var(--ombre-bd);
+  outline: none;
+}
+.jardin-panneau__titre { margin: 0; font-family: var(--font-lecture); font-size: clamp(1.35rem, 3.6vmin, 2.1rem); font-weight: 700; line-height: 1.65; }
+.jardin-panneau__fermer { font-size: 1.6rem; font-weight: 700; }
+.jardin-especes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.8vmin, 18px); min-block-size: 0; margin: 0; padding: 0 0 6px; list-style: none; }
+.jardin-espece { position: relative; display: grid; justify-items: center; gap: 2px; min-inline-size: 0; padding: clamp(4px, 1.4vmin, 12px); border-radius: var(--rayon-carte); font-family: var(--font-lecture); font-size: clamp(0.95rem, 2.7vmin, 1.5rem); line-height: 1.3; text-align: center; }
+.jardin-espece > svg { inline-size: min(100%, 15vmin, 130px); block-size: auto; aspect-ratio: 1; }
+li.jardin-espece { background: #fff; }
+.jardin-espece .jardin-pastille { inset: 4px 4px auto auto; background: var(--soleil); }
+.jardin-espece[data-connue='non'] > svg { filter: brightness(0); opacity: 0.22; }
+.jardin-jouer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 5vmin, 48px); }
+.jardin-jouer > svg { inline-size: clamp(84px, 20vmin, 150px); block-size: auto; }
+.jardin-jouer > .cible { min-block-size: 5rem; padding-inline: 2rem; font-size: 1.6rem; font-weight: 700; }
+
+.jardin-nouvelle { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.jardin-nouvelle > svg { inline-size: clamp(120px, 30vmin, 230px); padding: 12px; border: var(--epaisseur-trait) solid var(--trait); border-radius: 50%; background: radial-gradient(circle, #fff 40%, #ffe48a); box-shadow: 0 0 0 10px rgb(255 226 128 / 60%); }
+
+.jardin-message {
+  position: absolute;
+  inset: auto 0 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  padding: 0.4rem 0.6rem 0.5rem 1.2rem;
+  border: 3px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--parchemin);
+  font-size: 1.125rem;
+}
+.jardin-message p { margin: 0; }
+
+@media (min-width: 1000px) { .jardin-entete .activite-consigne { block-size: 4rem; } }
+
+/* ── Debout : trois rangées de deux ── */
+@media (orientation: portrait) {
+  .jardin-decor__image { inset-block-end: 40%; background-position: 50% 0; }
+  .jardin-pelouse { inset-block-start: 23%; }
+  .jardin-parcelles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .jardin-decor__image { inset-block-end: 25%; }
+  .jardin-pelouse { inset-block-start: 31%; }
+  .jardin-especes { gap: 8px; }
+  .jardin-especes[data-nombre='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jardin-especes:not([data-nombre='4']) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jardin-espece { font-size: 0.95rem; }
+  .jardin-espece > svg { inline-size: min(100%, 76px); }
+}
+
+/* Téléphone couché : les six parcelles sur une rangée. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .jardin-parcelles { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+  .jardin-entete .activite-consigne { block-size: 4rem; }
+}
+
+/* ── Les mouvements ── */
+@media (prefers-reduced-motion: no-preference) {
+  .ecran-jardin[data-animations='vives'] {
+    .jardin-vent { transform-origin: 50% 100%; animation: jardin-vent 3.6s ease-in-out infinite; }
+    .jardin-touffe:nth-of-type(2n) .jardin-vent, .jardin-parcelle:nth-child(2n) .jardin-vent { animation-delay: -1.7s; animation-duration: 4.3s; }
+    .jardin-plante { animation: jardin-vent 4.2s ease-in-out infinite; }
+    .jardin-parcelle:nth-child(2n) .jardin-plante { animation-delay: -1.9s; }
+    .jardin-plante--soif { animation: none; }
+    .jardin-nuage { animation: jardin-nuage 46s ease-in-out infinite alternate; }
+    .jardin-nuage--2 { animation-duration: 62s; animation-direction: alternate-reverse; }
+    .jardin-papillon--1 { animation: jardin-vol-1 26s ease-in-out infinite; }
+    .jardin-papillon--2 { animation: jardin-vol-2 32s ease-in-out infinite; }
+    .jardin-aile { transform-origin: 0 0; animation: jardin-aile 260ms ease-in-out infinite alternate; }
+    .jardin-bulle { animation: jardin-bulle 1.9s ease-in-out infinite; transform-origin: 20% 90%; }
+    .jardin-parcelle[data-appel='oui'] .jardin-bulle { animation: jardin-appel 620ms ease-in-out infinite; }
+    .jardin-halo { transform-origin: 50% 60%; animation: jardin-halo 2.4s ease-in-out infinite; }
+    .jardin-eclat { transform-origin: 50% 50%; animation: jardin-eclat 2s ease-in-out infinite both; }
+    .jardin-eclat--une { animation: jardin-eclat 900ms ease-out 1 both; }
+    .jardin-cadran { animation: jardin-cadran var(--reste, 1s) linear both; }
+    .jardin-carre { transform-origin: 50% 100%; animation: jardin-pose 420ms cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+    .jardin-pousse { transform-origin: 50% 100%; animation: jardin-pousse 1.1s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+    .jardin-caresse { transform-origin: 50% 100%; animation: jardin-caresse 620ms ease-in-out both; }
+    .jardin-effet > .jardin-outil { transform-origin: 60% 80%; }
+    .jardin-effet--becher > .jardin-outil { animation: jardin-beche 900ms ease-in-out both; }
+    .jardin-effet--planter > .jardin-outil { animation: jardin-verse 1s ease-in-out both; --penche: -58deg; }
+    .jardin-effet--arroser > .jardin-outil { animation: jardin-verse 1.3s ease-in-out both; --penche: 30deg; }
+    .jardin-motte { animation: jardin-motte 620ms ease-out 260ms both; }
+    .jardin-chute { animation: jardin-chute 460ms ease-in both; }
+    .jardin-envol { transform-origin: 50% 50%; animation: jardin-envol 1.2s ease-in-out both; }
+    .jardin-nouvelle > svg { animation: jardin-pousse 900ms cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+    .jardin-panneau { animation: jardin-panneau 220ms ease-out both; }
+    .jardin-outil-bouton[data-attendu='oui'] > :first-child { animation: jardin-appel 1.5s ease-in-out infinite; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .jardin-effet, .jardin-papillon, .jardin-nuage { display: none; } }
+
+@keyframes jardin-vent { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.6deg); } }
+@keyframes jardin-nuage { to { translate: 16vw 0; } }
+@keyframes jardin-vol-1 { 0%, 100% { translate: 0 0; } 22% { translate: 22vw -12vh; } 46% { translate: 46vw 6vh; } 70% { translate: 28vw 26vh; } 86% { translate: 8vw 14vh; } }
+@keyframes jardin-vol-2 { 0%, 100% { translate: 0 0; } 25% { translate: -24vw -22vh; } 52% { translate: -52vw -8vh; } 78% { translate: -26vw 12vh; } }
+@keyframes jardin-aile { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+@keyframes jardin-bulle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes jardin-appel { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.13); } }
+@keyframes jardin-halo { 0%, 100% { opacity: 0.3; transform: scale(0.92); } 50% { opacity: 0.7; transform: scale(1.05); } }
+@keyframes jardin-eclat { 0%, 100% { opacity: 0; transform: scale(0.2) rotate(0); } 45% { opacity: 1; transform: scale(1.25) rotate(50deg); } }
+@keyframes jardin-cadran { from { stroke-dashoffset: var(--depart, 100); } to { stroke-dashoffset: 0; } }
+@keyframes jardin-pose { from { transform: scaleY(0.82); } to { transform: none; } }
+@keyframes jardin-pousse { 0% { transform: scale(0.25); } 60% { transform: scale(1.12); } 100% { transform: none; } }
+@keyframes jardin-caresse { 0%, 100% { transform: none; } 25% { transform: rotate(-9deg); } 55% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
+@keyframes jardin-beche { 0% { opacity: 0; transform: translate(30px, -70px) rotate(12deg); } 18% { opacity: 1; } 32% { transform: translate(0, 0); } 48% { transform: translate(-6px, -34px) rotate(-26deg); } 66% { transform: translate(0, 0); } 84% { opacity: 1; transform: translate(-8px, -30px) rotate(-26deg); } 100% { opacity: 0; transform: translate(-4px, -60px) rotate(-10deg); } }
+@keyframes jardin-verse { 0% { opacity: 0; transform: translateY(-24px); } 18% { opacity: 1; transform: none; } 30%, 80% { opacity: 1; transform: rotate(var(--penche)); } 100% { opacity: 0; transform: translateY(-24px); } }
+@keyframes jardin-motte { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 55% { opacity: 1; transform: translate(calc(var(--sens) * 0.7), -52px); } 100% { opacity: 0; transform: translate(var(--sens), 14px); } }
+@keyframes jardin-chute { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 85% { opacity: 1; transform: translateY(96px); } 100% { opacity: 0; transform: translateY(104px); } }
+@keyframes jardin-envol { 0% { opacity: 1; transform: scale(0.6); } 40% { opacity: 1; transform: translateY(-58px) scale(1.3); } 65% { opacity: 1; transform: translateY(-58px) scale(1.2); } 100% { opacity: 0; transform: translateY(90px) scale(0.35); } }
+@keyframes jardin-panneau { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }

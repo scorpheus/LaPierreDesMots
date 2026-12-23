@@ -111,6 +111,10 @@ export const portHttp: PortApi = {
     lireChemins: (profil) => demanderMaths(`/api/mathematiques/chemins?profilId=${encodeURIComponent(profil)}`),
     finirPierre: (commande) => demanderMaths('/api/mathematiques/chemins', corpsJson(commande)),
   },
+  jardin: {
+    lireJardin: (profil) => demander(`/api/jardin?profilId=${encodeURIComponent(profil)}`),
+    poserGesteJardin: (commande) => demander('/api/jardin', corpsJson(commande)),
+  },
   repriseLecture: {
     lire: (profil) => demander(cheminRepriseLecture(profil)),
     ecrire: async (instantane, revisionAttendue) => {

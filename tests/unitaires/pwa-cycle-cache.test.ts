@@ -26,7 +26,7 @@ interface Evenement {
   respondWith(promesse: Promise<Response>): void;
 }
 
-function creerWorker(ressources: string[] = [INDEX]) {
+function creerWorker(ressources: string[] = [INDEX], empreintes: Record<string, string> = {}) {
   const contenus = new Map<string, Map<string, Response>>();
   const cle = (requete: Request | string): string =>
     new URL(typeof requete === 'string' ? requete : requete.url, ORIGINE).href;
@@ -41,6 +41,8 @@ function creerWorker(ressources: string[] = [INDEX]) {
         const octets = await reponse.arrayBuffer();
         cache.set(cle(requete), new Response(octets, { status: reponse.status, headers: reponse.headers }));
       },
+      keys: async () => [...cache.keys()].map((url) => new Request(url)),
+      delete: async (requete: Request | string) => cache.delete(cle(requete)),
     };
   };
   const caches = {
@@ -69,7 +71,8 @@ function creerWorker(ressources: string[] = [INDEX]) {
   }
   const source = readFileSync('client/src/pwa/service-worker.js', 'utf8')
     .replace('__PIERRE_VERSION__', 'courant').replace('__PIERRE_BASE__', BASE)
-    .replace('globalThis.__PIERRE_PRECACHE__', JSON.stringify(ressources));
+    .replace('globalThis.__PIERRE_PRECACHE__', JSON.stringify(ressources))
+    .replace('globalThis.__PIERRE_IMAGES__', JSON.stringify(empreintes));
   runInNewContext(source, {
     self: {
       location: { origin: ORIGINE }, clients, skipWaiting,
@@ -280,5 +283,31 @@ describe('activation explicite de la mise à jour PWA', () => {
     const repondre = await worker.envoyer({ type: 'pierre:activer', version: 'courant' });
     expect(repondre).toHaveBeenCalledExactlyOnceWith({ ok: false, message: expect.any(String) });
     expect(worker.skipWaiting).not.toHaveBeenCalled();
+  });
+});
+
+describe('T71 — les images gardées d’une mise à jour à l’autre', () => {
+  const IMAGES = 'pierre-des-mots-pwa-images';
+  const moulin = `${BASE}assets/moulin.webp`, jardin = `${BASE}assets/jardin.webp`;
+
+  it('une image inchangée se relit sans réseau après la mise à jour', async () => {
+    const worker = creerWorker([INDEX], { [moulin]: 'aaa' });
+    await worker.stocker(IMAGES, `${moulin}?empreinte=aaa`, 'deja la');
+    await worker.activer();
+    expect(await (await worker.lire(moulin)).text()).toBe('deja la');
+    expect(worker.reseau).not.toHaveBeenCalled();
+  });
+
+  it('une image modifiée se redemande, puis reste ; l’ancienne et les retirées partent', async () => {
+    const worker = creerWorker([INDEX], { [moulin]: 'bbb' });
+    await worker.stocker(IMAGES, `${moulin}?empreinte=aaa`, 'ancienne');
+    await worker.stocker(IMAGES, `${jardin}?empreinte=ccc`, 'retiree');
+    await worker.activer();
+    expect([...worker.contenus.get(IMAGES)!.keys()]).toEqual([]);
+    expect(await (await worker.lire(moulin)).text()).toContain('courant:');
+    expect(await (await worker.lire(moulin)).text()).toContain('courant:');
+    expect(worker.reseau).toHaveBeenCalledTimes(1);
+    expect(worker.reseau.mock.calls[0]![0].cache).toBe('no-cache');
+    expect([...worker.contenus.get(IMAGES)!.keys()]).toEqual([`${ORIGINE}${moulin}?empreinte=bbb`]);
   });
 });

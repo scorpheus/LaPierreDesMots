@@ -254,7 +254,7 @@ test.describe('campement — T23, réorganisé au format tablette', () => {
         const grille = main.querySelector<HTMLElement>('[data-campement-grille="oui"]')!;
         const panneaux = [
           main.querySelector<HTMLElement>('[data-scene="campement"]')!,
-          ...main.querySelectorAll<HTMLElement>('.campement-gobi, .campement-sections > *'),
+          ...main.querySelectorAll<HTMLElement>('.campement-cote > *, .campement-sections > *'),
         ].map((el) => el.getBoundingClientRect());
         const ecart = Number.parseFloat(getComputedStyle(grille).rowGap) || 0;
         const bloc = {

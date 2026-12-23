@@ -32,10 +32,13 @@ export function PaysageChemin({ chemin, part }: { readonly chemin: CodeChemin; r
   );
 }
 
-export function Etoiles({ nombre }: { readonly nombre: number }): ReactElement {
+export const TRACE_ETOILE = 'm24 4 6.200 12.700 13.900 2-10 9.800 2.300 13.900L24 35.800l-12.400 6.600 2.300-13.900-10-9.800 13.900-2z';
+/** `arrivee` : quand la première étoile gagnée se pose, puis le temps entre deux. Sans elle, tout est déjà là. */
+export function Etoiles({ nombre, arrivee }: { readonly nombre: number; readonly arrivee?: { readonly debutMs: number; readonly pasMs: number } | undefined }): ReactElement {
   return (
     <span className="chemin-etoiles" role="img" aria-label={`${String(nombre)} étoile${nombre > 1 ? 's' : ''} sur 3`} data-etoiles={String(nombre)}>
-      {[0, 1, 2].map((i) => <svg key={i} viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 6.200 12.700 13.900 2-10 9.800 2.300 13.900L24 35.800l-12.400 6.600 2.300-13.900-10-9.800 13.900-2z"
+      {[0, 1, 2].map((i) => <svg key={i} viewBox="0 0 48 48" aria-hidden="true"
+        {...(arrivee === undefined || i >= nombre ? {} : { className: 'chemin-etoile-arrive', style: { '--delai': `${String(arrivee.debutMs + i * arrivee.pasMs)}ms` } as CSSProperties })}><path d={TRACE_ETOILE}
         fill={i < nombre ? 'var(--soleil)' : '#ffffffcc'} stroke="var(--trait)" strokeWidth="3.500" strokeLinejoin="round" /></svg>)}
     </span>
   );

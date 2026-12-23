@@ -236,10 +236,14 @@ export function finaliserLivrable() {
     .map(urlDeFichier);
   exiger(precache.includes(`${BASE_PAGES}index.html`), 'Le precache ne contient pas index.html.');
 
+  const images = Object.fromEntries(fichiers.map((fichier) => relatifPosix(DIST_PWA, fichier)).filter(estImageLourde)
+    .map((fichier) => [new URL(urlDeFichier(fichier), 'https://jeu.example').pathname, createHash('sha256').update(readFileSync(path.join(DIST_PWA, fichier))).digest('hex').slice(0, 12)]));
+
   const serviceWorker = modele
     .replace('__PIERRE_VERSION__', version)
     .replace('__PIERRE_BASE__', BASE_PAGES)
-    .replace('globalThis.__PIERRE_PRECACHE__', JSON.stringify(precache, null, 2));
+    .replace('globalThis.__PIERRE_PRECACHE__', JSON.stringify(precache, null, 2))
+    .replace('globalThis.__PIERRE_IMAGES__', JSON.stringify(images));
   exiger(!serviceWorker.includes('__PIERRE_'), 'Un marqueur du service worker n a pas ete remplace.');
   writeFileSync(path.join(DIST_PWA, 'service-worker.js'), serviceWorker, 'utf8');
 

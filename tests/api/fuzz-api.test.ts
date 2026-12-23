@@ -347,6 +347,16 @@ const DESCRIPTEURS: readonly Descripteur[] = [
     statutNominal: 200
   },
   {
+    methode: 'GET', motif: '/api/jardin',
+    params: () => ({}), query: (c) => ({ profilId: c.profil }), statutNominal: 200
+  },
+  {
+    methode: 'POST', motif: '/api/jardin',
+    params: () => ({}),
+    corps: (c) => ({ profilId: c.profil, cleGeste: 'fuzz-geste-nominal', parcelle: 0, geste: 'becher', espece: null }),
+    statutNominal: 200
+  },
+  {
     methode: 'POST',
     motif: '/api/profils/:id/sortie',
     params: (c) => ({ id: c.profil }),

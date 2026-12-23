@@ -18,6 +18,7 @@
     "./ton": { "types": "./src/ton/index.ts", "default": "./dist/ton/index.js" },
     "./base": { "types": "./src/base/index.ts", "default": "./dist/base/index.js" },
     "./mathematiques": { "types": "./src/mathematiques/index.ts", "default": "./dist/mathematiques/index.js" },
+    "./jardin": { "types": "./src/jardin/index.ts", "default": "./dist/jardin/index.js" },
     "./reprise-lecture": { "types": "./src/reprise-lecture/index.ts", "default": "./dist/reprise-lecture/index.js" }
   },
   "scripts": { "construire": "tsc -b" },

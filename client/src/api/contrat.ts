@@ -8,6 +8,7 @@
 import type { CreationProfil, IdExercice, IdNoeud, IdProfil, PaquetNoeud, Profil, ProgressionNoeud, ReponseSante, ReponseTentative, TentativeAEnregistrer } from '@pierre/partage';
 import type { ComparaisonTypographie, ReglagesLecture } from '@pierre/partage/lecture';
 import type { PortApiMaths } from '@pierre/partage/mathematiques';
+import type { PortApiJardin } from '@pierre/partage/jardin';
 import type { DepotRepriseLecture } from '../etat/reprise-lecture-depot.js';
 import type { CodeCompagnon, EtatMaitrise, ItemLeitner, PlanSortie } from '@pierre/partage/pedagogie';
 import type { CodeObjetCampement, EtatMonde } from '@pierre/partage/monde';
@@ -27,6 +28,7 @@ import type {
   ResumeDashboard
 } from '@pierre/partage/parent';
 
+export type { PortApiJardin } from '@pierre/partage/jardin';
 export type PaquetNoeudAttendu = PaquetNoeud;
 
 export interface DashboardParent extends ResumeDashboard {
@@ -35,6 +37,7 @@ export interface DashboardParent extends ResumeDashboard {
 
 export interface PortApi {
   readonly mathematiques: PortApiMaths;
+  readonly jardin: PortApiJardin;
   readonly repriseLecture: DepotRepriseLecture;
   lireSante(): Promise<ReponseSante>;
 

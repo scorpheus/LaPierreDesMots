@@ -15,6 +15,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { campementDuDocument, stadesDuDocument } from '@pierre/partage/monde';
 import type { EtatMonde } from '@pierre/partage';
+import { etatDuJardin } from '@pierre/partage/jardin';
 import { EcranCampement } from '@client/ecrans/EcranCampement';
 import { lieuDeRencontre } from '@client/composants/Compagnon';
 import { creerMagasin } from '@client/etat/magasin';
@@ -234,6 +235,35 @@ describe('R11 comptée dans le DOM', () => {
       .map((element) => element.getAttribute('data-point'))
       .sort();
     expect(rendus).toEqual(attendus);
+  });
+});
+
+describe('T48 — l’entrée du jardin', () => {
+  const VIDE = etatDuJardin([], 3, '2026-09-01T08:00:00.000Z');
+  const avec = (...plantes: readonly { readonly stade: 0 | 3; readonly soif: boolean }[]): typeof VIDE => ({
+    ...VIDE,
+    parcelles: VIDE.parcelles.map((p, i) => plantes[i] === undefined ? p : { ...p, terre: 'plantee', espece: 'radis', ...plantes[i] }),
+  });
+
+  it('ouvre la page du jardin, sans devenir un point du décor', () => {
+    const surOuvrirJardin = vi.fn();
+    monter({ surOuvrirJardin, jardin: VIDE });
+    const entree = screen.getByRole('button', { name: 'Le jardin' });
+    expect(entree.hasAttribute('data-interaction')).toBe(false);
+    expect(document.querySelector('[data-signe]')).toBeNull();
+    fireEvent.click(entree);
+    expect(surOuvrirJardin).toHaveBeenCalledOnce();
+  });
+
+  it('montre d’une image ce qui est mûr et ce qui a soif', () => {
+    monter({ surOuvrirJardin: vi.fn(), jardin: avec({ stade: 3, soif: false }, { stade: 0, soif: true }) });
+    expect([...document.querySelectorAll('[data-signe]')].map((s) => s.getAttribute('data-signe'))).toEqual(['mure', 'soif']);
+    expect(screen.getByRole('button', { name: 'Le jardin, une plante est mûre, une plante a soif' })).toBeDefined();
+  });
+
+  it('n’offre pas une porte qui ne mène nulle part', () => {
+    monter({ jardin: VIDE });
+    expect(document.querySelector('[data-vers="jardin"]')).toBeNull();
   });
 });
 

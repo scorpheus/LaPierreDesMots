@@ -175,6 +175,59 @@
 .chemin-reussite img { max-block-size: 40cqh; }
 .chemin-reussite .cible { min-inline-size: 13rem; min-block-size: 5rem; font-size: 1.8rem; font-weight: 700; }
 
+/* ── La fête du chemin : ses six pierres, son total, sa couronne ── */
+.chemin-reussite { position: relative; }
+.chemin-reussite > :not(.chemin-confettis) { position: relative; z-index: 1; }
+
+.chemin-fete { gap: clamp(6px, 2cqmin, 20px); background: radial-gradient(ellipse at 50% 50%, rgb(255 246 227 / 94%) 0, rgb(255 246 227 / 78%) 46%, transparent 74%); }
+.chemin-fete__pierres { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(2px, 1.4cqi, 18px); inline-size: min(96%, 860px); margin: 0; padding: 0; list-style: none; }
+.chemin-fete__pierres li { display: flex; flex-direction: column; align-items: center; gap: 8px; min-inline-size: 0; }
+.chemin-fete__pierres b { display: grid; place-items: center; inline-size: min(11cqmin, 11cqi, 88px); block-size: min(8.4cqmin, 8.6cqi, 68px); border: 4px solid var(--trait); border-radius: 50%; background: #8be3bb; box-shadow: 0 5px 0 #2f9d6c, 0 5px 0 3px var(--trait); font-size: min(5.6cqmin, 5.6cqi, 44px); line-height: 1; }
+.chemin-fete .chemin-fete__pierres .chemin-etoiles { gap: 1px; --etoile: min(4.6cqmin, 4.4cqi, 36px); }
+.chemin-fete__milieu { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 4cqi, 48px); }
+.chemin-fete__milieu > div { display: grid; justify-items: center; }
+.chemin-fete img { max-block-size: 28cqh; max-inline-size: 44cqi; object-fit: contain; }
+.chemin-fete__milieu .chemin-couronne { inline-size: min(17cqmin, 150px); }
+.chemin-fete__total { display: flex; align-items: center; gap: 0.25em; margin: 0; font-family: var(--font-lecture); font-size: clamp(1.6rem, 6cqmin, 3.2rem); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.chemin-fete__total svg { inline-size: 1.1em; block-size: 1.1em; flex: none; }
+.chemin-fete__phrase { margin: 0; font-family: var(--font-lecture); font-size: clamp(1.25rem, 4cqmin, 2rem); font-weight: 700; line-height: 1.3; text-align: center; }
+
+.chemin-couronne { display: block; pointer-events: none; }
+.chemin-pierres__couronne { position: absolute; inset: 3% auto auto 50%; inline-size: clamp(64px, 17cqmin, 150px); translate: -50% 0; }
+.chemin-porte__couronne { position: absolute; inset: 6% auto auto 50%; inline-size: clamp(44px, 10cqmin, 86px); translate: -50% 0; }
+
+/* Des étoiles à prendre : une pastille au bord de la pierre, du côté où Gobi n'est pas. */
+.chemin-pierre__gain {
+  --cote: var(--cc);
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 0.3em;
+  border: 3px solid var(--trait);
+  border-radius: 999px;
+  background: var(--parchemin);
+  font-family: var(--font-interface);
+  font-size: clamp(1.1rem, 3.4cqmin, 1.7rem);
+  font-weight: 700;
+  line-height: 1.3;
+  pointer-events: none;
+  translate: calc(-50% - var(--cote) * clamp(38px, 7cqmin, 60px)) calc(-50% - clamp(32px, 6cqmin, 52px));
+}
+
+.chemin-pierre__gain svg { inline-size: 1em; block-size: 1em; }
+
+@media (orientation: portrait) {
+  .chemin-pierre__gain { --cote: var(--cd); }
+  /* Debout, la sixième pierre et Gobi sont en haut à gauche. */
+  .chemin-pierres__couronne { inset-inline-start: 84%; }
+}
+
+/* Les confettis passent derrière ce qu'on lit et ce qu'on touche, puis disparaissent. */
+.chemin-confettis { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.chemin-confettis > i { position: absolute; inset: -6% auto auto var(--x); inline-size: clamp(9px, 2cqmin, 18px); aspect-ratio: 0.6; border: 2px solid var(--trait); border-radius: 3px; background: var(--teinte); opacity: 0; }
+
 /* ── Un exercice : le dessin et ce qu'on touche ── */
 .chemin-dessin { inline-size: 100%; block-size: 100%; overflow: visible; filter: drop-shadow(0 5px 0 rgb(27 36 64 / 32%)); user-select: none; -webkit-user-select: none; }
 .chemin-dessin text { font-family: var(--font-lecture); font-weight: 700; }
@@ -288,6 +341,10 @@
 /* ── Les mouvements : l'erreur et la réussite se voient dans la scène ── */
 @media (prefers-reduced-motion: no-preference) {
   .chemin-bascule { transition: transform 500ms ease-in-out; }
+  .ecran-chemin[data-animations='vives'] .chemin-etoile-arrive { animation: chemin-etoile-arrive 460ms ease-out var(--delai) backwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-gobi-saute { animation: chemin-gobi-saute 640ms ease-in-out var(--delai, 300ms) 3; }
+  .ecran-chemin[data-animations='vives'] .chemin-couronne-arrive { animation: chemin-couronne-arrive 620ms ease-out var(--delai) backwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-confettis > i { animation: chemin-confetti var(--duree) ease-in var(--delai) var(--fois, 1); }
   .cible.chemin-pierre[data-etat='ici']::before { content: ''; position: absolute; inset: -12px; border: 9px solid var(--soleil); border-radius: 50%; animation: chemin-halo 1.6s ease-out infinite; }
   .ecran-chemin[data-animations='vives'] .chemin-reponse[data-refusee='oui'] { animation: chemin-non 340ms ease-in-out; }
   .ecran-chemin[data-animations='vives'] .chemin-arrive { animation: chemin-arrive 280ms ease-out backwards; }
@@ -317,6 +374,10 @@
 /* Sans mouvement permis, la porte et le train sont directement arrivés. */
 .chemin-battant { transform: translateX(var(--ouvre)); }
 
+@keyframes chemin-etoile-arrive { 0% { transform: scale(0) rotate(-70deg); } 65% { transform: scale(1.3) rotate(8deg); } 100% { transform: none; } }
+@keyframes chemin-gobi-saute { 0%, 100% { transform: none; } 45% { transform: translateY(-11%) rotate(-3deg); } }
+@keyframes chemin-couronne-arrive { 0% { transform: translateY(-140%) scale(1.5); opacity: 0; } 70% { transform: scale(0.92); opacity: 1; } 100% { transform: none; } }
+@keyframes chemin-confetti { 0% { transform: none; opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(var(--vent), 112cqh) rotate(var(--tours)); opacity: 0; } }
 @keyframes chemin-halo { from { opacity: 1; transform: scale(0.96); } to { opacity: 0; transform: scale(1.16); } }
 @keyframes chemin-non { 25% { translate: -8px 0; } 50% { translate: 8px 0; } 75% { translate: -5px 0; } }
 @keyframes chemin-arrive { from { transform: translateY(170px); } }

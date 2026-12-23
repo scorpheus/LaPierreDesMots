@@ -49,6 +49,14 @@ export function gestesJustes(e: ExerciceChemin): number[] {
   }
 }
 
+/**
+ * T76 : la planche va jusqu'à 10. Une coupe est bonne si l'un des deux morceaux a la longueur du trou.
+ * L'oracle les essaie toutes, sans formule.
+ */
+export function coupesJustes(e: Extract<ExerciceChemin, { type: 'scie' }>): number[] {
+  return [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((coupe) => coupe > e.debut && (coupe - e.debut === e.longueur || 10 - coupe === e.longueur));
+}
+
 /** La bonne réponse est à l'écran, une seule fois, parmi des réponses distinctes. */
 export function verifierReponse(e: ExerciceChemin): void {
   const [premier] = gestesJustes(e);
@@ -70,7 +78,13 @@ export function verifierReponse(e: ExerciceChemin): void {
   }
   if (e.type === 'pancartes') { expect(premier! >= 0 && premier! <= 6).toBe(true); expect(e.vues).not.toContain(premier); }
   if (e.type === 'recoltes') for (const g of gestesJustes(e)) expect(Number.isInteger(g) && g >= 1 && g <= 6).toBe(true);
-  if (e.type === 'scie') expect(e.debut + e.longueur).toBeLessThan(10);
+  if (e.type === 'scie') {
+    expect(e.debut + e.longueur).toBeLessThan(10);
+    const coupes = coupesJustes(e);
+    expect(coupes).toContain(premier);
+    // Deux bouts, donc deux coupes, sauf quand on coupe la planche au milieu.
+    expect(coupes).toHaveLength(e.debut + 2 * e.longueur === 10 ? 1 : 2);
+  }
 }
 
 /** Les grands nombres que l'enfant lit ou écrit, hors centimes et grammes : 1 000 au plus au CE1. */

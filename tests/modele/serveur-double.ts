@@ -56,6 +56,8 @@ import { analyserInstantaneLecture } from '@pierre/partage/reprise-lecture';
 import type { InstantaneRepriseLecture } from '@pierre/partage/reprise-lecture';
 import { etoilesChemin } from '@pierre/partage/mathematiques';
 import type { EtatChemins, EtatMaths, FinirPierre } from '@pierre/partage/mathematiques';
+import { etatDuJardin } from '@pierre/partage/jardin';
+import type { GesteJardin, PoserGesteJardin } from '@pierre/partage/jardin';
 import { REGLAGES_PAR_DEFAUT } from '@pierre/partage/lecture';
 import type { ReglagesLecture } from '@pierre/partage/lecture';
 import { MANIFESTE_VIDE } from '@pierre/partage/voix';
@@ -354,6 +356,16 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
     }
     return succesMaths({ generationMaths: courant.generationMaths, pierres: chemins.get(profilId) ?? [] });
   };
+  /** Le jardin (T48) : les vraies règles, rejouées depuis les gestes reçus. Trois graines offertes. */
+  const gestesJardin = new Map<string, readonly GesteJardin[]>();
+  const jardin: Gestionnaire = ({ methode, recherche, corps }) => {
+    const demande = methode === 'POST' ? corps as PoserGesteJardin | null : null;
+    const profilId = demande?.profilId ?? recherche.get('profilId') ?? '';
+    if (!profilConnu(profilId)) return json({ code: 'absent', message: 'profil inconnu' }, 404);
+    const gestes = gestesJardin.get(profilId) ?? [];
+    if (demande !== null) gestesJardin.set(profilId, [...gestes, { ...demande, faitLe: String(MAINTENANT) }]);
+    return json(etatDuJardin(gestesJardin.get(profilId) ?? [], 3, String(MAINTENANT)));
+  };
   const gestionnaires: Readonly<Record<string, Gestionnaire>> = {
     sante: () => json({ statut: 'ok', version: 'double', maintenant: MAINTENANT, base: 'ouverte' }),
     repriseLecture,
@@ -617,6 +629,8 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
       }
       return gestionnaire({ chemin: sansRequete, methode, parametres: trouve.slice(1), corps, recherche });
     }
+    // Hors de `CHEMINS_API.motifs`, comme les clips : `port-http.ts` écrit ce chemin lui-même.
+    if (sansRequete === '/api/jardin') return jardin({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (MOTIF_CLIP_AUDIO.test(sansRequete)) {
       // Aucun clip n'est livré au double : 404 est la réponse RÉELLE d'une installation où
       // `npm run voix` n'a jamais tourné, et D42 masque alors les boutons. Rien n'est masqué.

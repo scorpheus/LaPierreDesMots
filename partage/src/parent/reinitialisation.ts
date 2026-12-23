@@ -76,7 +76,7 @@ export const TABLES_CONSERVEES_PAR_PROGRESSION: readonly string[] = [
   'reglages_lecture'
 ];
 
-export const TABLES_PAR_DOMAINE: Readonly<Record<string, 'lecture' | 'maths' | 'reglages' | 'partage'>> = {
+export const TABLES_PAR_DOMAINE: Readonly<Record<string, 'lecture' | 'maths' | 'jardin' | 'reglages' | 'partage'>> = {
   tentatives: 'lecture', progression_noeud: 'lecture', etapes_tentative: 'lecture',
   maitrise_competence: 'lecture', items_leitner: 'lecture', sorties: 'lecture',
   progression_cascade: 'lecture', progression_region: 'lecture', compagnons: 'lecture',
@@ -87,6 +87,8 @@ export const TABLES_PAR_DOMAINE: Readonly<Record<string, 'lecture' | 'maths' | '
   tentatives_maths: 'maths', progression_maths: 'maths', recompenses_maths: 'maths',
   sessions_projets_maths: 'maths', progression_projets_maths: 'maths',
   preferences_niveaux_maths: 'maths', pierres_chemins_maths: 'maths',
+  // Ses graines viennent de la lecture et des maths : ni l'une ni l'autre seule ne l'efface.
+  gestes_jardin: 'jardin',
   // Tables communes sans profil_id : elles doivent être connues, jamais vidées par un reset.
   profils: 'partage', code_parent: 'partage', verrou_parent: 'partage',
   relecture_contenu: 'partage', schema_migrations: 'partage'
@@ -128,7 +130,7 @@ export function pertesDeLaPortee(portee: PorteeReinitialisation): readonly strin
     'la progression des maths : projets, étoiles, transformations et cadeaux de la vallée',
     'le journal des tentatives de maths et les activités en cours'
   ];
-  if (portee === 'maths') return maths;
+  if (portee === 'maths') return [...maths, 'les graines du jardin gagnées en maths et pas encore plantées'];
   const communes = [
     'toute la progression : les nœuds terminés, les étoiles, les régions recoloriées et les Éclats',
     'la maîtrise mesurée de chaque compétence, et les révisions en attente',
@@ -136,12 +138,16 @@ export function pertesDeLaPortee(portee: PorteeReinitialisation): readonly strin
     'le stade de Gobi, qui redevient celui du premier jour',
     'le journal des tentatives — c’est lui qui fait foi, donc rien ne pourra être reconstruit'
   ];
-  if (portee === 'lecture') return [...communes, 'la reprise de lecture en cours'];
-  if (portee === 'progression') return [...communes, 'la reprise de lecture en cours', ...maths];
+  if (portee === 'lecture') {
+    return [...communes, 'la reprise de lecture en cours', 'les graines du jardin gagnées en lecture et pas encore plantées'];
+  }
+  const jardin = 'le jardin du campement : les plantes, les récoltes et les graines';
+  if (portee === 'progression') return [...communes, 'la reprise de lecture en cours', ...maths, jardin];
   return [
     ...communes,
     'la reprise de lecture en cours',
     ...maths,
+    jardin,
     'les réglages de lecture : police, corps, interlettrage, espacement, fond'
   ];
 }
@@ -158,7 +164,8 @@ export function conservesParLaPortee(portee: PorteeReinitialisation): readonly s
     ...(portee === 'maths' ? ['le journal et les gains de lecture'] : []),
     ...(portee === 'lecture' ? ['le journal et les cadeaux des maths'] : []),
     ...(portee === 'maths' ? ['toute la progression et la reprise de lecture'] : []),
-    ...(portee === 'lecture' ? ['toute la progression et la reprise des maths'] : [])
+    ...(portee === 'lecture' ? ['toute la progression et la reprise des maths'] : []),
+    ...(portee === 'progression' ? [] : ['ce qui pousse au jardin et ses récoltes'])
   ];
 }
 

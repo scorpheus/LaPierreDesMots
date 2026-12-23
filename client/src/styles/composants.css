@@ -167,6 +167,11 @@
 .modele-phrase-centre .ligne-lecture {
   text-align: center;
 }
+/* Tout bouton se touche (T73) : `interaction/toucher-indulgent.ts` s'y fie. Les jetons à glisser gardent `none`. */
+:where(button) {
+  touch-action: manipulation;
+}
+
 .ligne-lecture-tapable {
   display: block;
   inline-size: 100%;

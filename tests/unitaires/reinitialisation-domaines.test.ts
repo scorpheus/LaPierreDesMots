@@ -14,6 +14,9 @@ describe('remise à zéro par domaine — Vallée §9.3', () => {
       expect(porteeEfface('maths', table)).toBe(false);
       expect(porteeEfface('lecture', table)).toBe(true);
     }
+    // Le jardin (T48) vit des deux domaines : seules les portées qui effacent tout le vident.
+    expect((['complete', 'progression', 'lecture', 'maths'] as const).filter((portee) => porteeEfface(portee, 'gestes_jardin')))
+      .toEqual(['complete', 'progression']);
     expect(porteeEfface('lecture', 'reglages_lecture')).toBe(false);
     expect(porteeEfface('maths', 'reglages_lecture')).toBe(false);
   });

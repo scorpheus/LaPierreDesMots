@@ -1,13 +1,15 @@
 /** Le chantier : couper une longueur, finir un rectangle, équilibrer la balance. */
 import type { ReactElement } from 'react';
-import { COLONNES_CLOUS, RANGEES_CLOUS, textePoids } from '@pierre/partage/mathematiques';
+import { BOUT_PLANCHE, COLONNES_CLOUS, RANGEES_CLOUS, textePoids } from '@pierre/partage/mathematiques';
 import { BLEU, BLEU_CLAIR, Dessin, Etiquette, OR, PECHE, Panneau, Poids, TRAIT, Touchable, Txt, VERT, dernier, useEtroit, serie, somme, variables, type ProprietesScene } from '../dessins.js';
 
 export function SceneScie({ e, poses, essai, aide, reussi, cible, toucher }: ProprietesScene<'scie'>): ReactElement {
   // Au téléphone, la même scène tourne d'un quart : la règle se lit de haut en bas, les nombres restent droits.
   const etroit = useEtroit(), X = 28, u = etroit ? 78 : 64, L = 10 * u + 60;
   const droit = (x: number, y: number, contenu: ReactElement): ReactElement => (etroit ? <g transform={`rotate(-90 ${String(x)} ${String(y)})`}>{contenu}</g> : contenu);
-  const coupe = dernier(essai) ?? (reussi ? poses[0]! : null), long = coupe === null ? 0 : coupe - e.debut;
+  const coupe = dernier(essai) ?? (reussi ? poses[0]! : null), parLaDroite = reussi && coupe !== null && coupe !== e.debut + e.longueur;
+  // Le morceau qui part vers le trou : celui de gauche, ou celui de droite quand c'est lui qui a la bonne longueur (T76).
+  const depart = coupe !== null && parLaDroite ? coupe : e.debut, long = coupe === null ? 0 : (parLaDroite ? BOUT_PLANCHE : coupe) - depart;
   const bois = (x: number, y: number, l: number): ReactElement => <><rect x={x} y={y} width={l} height="72" rx="6" fill="#e0a55a" stroke="#6b431c" strokeWidth="6" />
     <path d={`M${String(x + 14)} ${String(y + 24)}H${String(x + l - 14)}M${String(x + 14)} ${String(y + 48)}H${String(x + l - 14)}`} stroke="#c4853d" strokeWidth="5" /></>;
   return (
@@ -16,9 +18,10 @@ export function SceneScie({ e, poses, essai, aide, reussi, cible, toucher }: Pro
       <rect x="4" y="4" width={L - 8} height="150" rx="14" fill="#c9bfae" stroke={TRAIT} strokeWidth="6" /><path d={`M8 32H${String(L - 8)}M8 126H${String(L - 8)}`} stroke="#9f937f" strokeWidth="6" />
       {serie(12, (i) => <path key={i} d={`M${String(40 + i * (L - 28) / 12)} ${i % 2 === 0 ? '128' : '8'}v22`} stroke="#9f937f" strokeWidth="6" />)}
       <rect x={X} y="42" width={e.longueur * u} height="76" rx="6" fill="#4b4438" stroke="#fff" strokeWidth="6" strokeDasharray="14 10" />
-      {long > 0 ? <g className={reussi ? 'chemin-morceau' : long < e.longueur ? 'chemin-morceau chemin-morceau--court' : 'chemin-morceau chemin-morceau--long'} style={variables({ '--dx': `${String(e.debut * u)}px` })}>{bois(X, 44, long * u)}</g> : null}
+      {long > 0 ? <g className={reussi ? 'chemin-morceau' : long < e.longueur ? 'chemin-morceau chemin-morceau--court' : 'chemin-morceau chemin-morceau--long'} style={variables({ '--dx': `${String(depart * u)}px` })}>{bois(X, 44, long * u)}</g> : null}
       {droit(X + e.longueur * u / 2, 80, <Etiquette x={X + e.longueur * u / 2} y={80} l={etroit ? 136 : 150} h={56} t={42}>{`${String(e.longueur)} cm`}</Etiquette>)}
-      {coupe === null ? bois(X + e.debut * u, 232, (10 - e.debut) * u) : long > 0 ? bois(X + coupe * u + 6, 232, (10 - coupe) * u - 6) : null}
+      {coupe === null ? bois(X + e.debut * u, 232, (BOUT_PLANCHE - e.debut) * u) : long <= 0 ? null
+        : <g data-reste={parLaDroite ? 'gauche' : 'droite'}>{parLaDroite ? bois(X + e.debut * u, 232, (coupe - e.debut) * u - 6) : bois(X + coupe * u + 6, 232, (BOUT_PLANCHE - coupe) * u - 6)}</g>}
       <rect x="8" y="312" width={L - 16} height="108" rx="12" fill="#fff3c4" stroke={TRAIT} strokeWidth="6" />
       {serie(101, (i) => <line key={i} x1={X + i * u / 10} x2={X + i * u / 10} y1="315" y2={i % 10 === 0 ? 346 : i % 5 === 0 ? 332 : 325} stroke={TRAIT} strokeWidth={i % 10 === 0 ? 5 : 2} />)}
       {serie(11, (i) => <g key={i}>{droit(X + i * u, 378, <Txt x={X + i * u} y={378} t={44}>{i}</Txt>)}</g>)}

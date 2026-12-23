@@ -102,6 +102,7 @@ async function lireSauvegarde(page) {
       ['progression_maths', 'famille, niveau, projet_id'],
       ['progression_projets_maths', 'projet_id'], ['recompenses_maths', 'projet_id'],
       ['preferences_niveaux_maths', 'famille'], ['pierres_chemins_maths', 'chemin, rang, cle_geste'],
+      ['gestes_jardin', 'rang'],
     ]) tables[table] = await base.lignes(`SELECT * FROM ${table} WHERE profil_id = ? ORDER BY ${ordre}`, [profil.id]);
     return { profil, joueurMemorise: localStorage.getItem('pierre.joueur'), tables };
   }, { moduleUrl: urlAdaptateur, nom: prenom });

@@ -2,7 +2,7 @@
  * Les six chemins de la Vallée, joués de bout en bout au doigt (Docs/chemins-maths-construction-2026-12-23.md).
  * Chaque chemin : 24 exercices, une erreur et les deux aides au premier de chaque pierre. À chaque état,
  * la page ne défile pas aux formats tablette et PC, et rien de ce qu'on touche ne sort de l'écran ni n'est
- * recouvert. L'horloge du navigateur est avancée : les délais du jeu ne s'attendent pas.
+ * recouvert. La fête du chemin et sa couronne (T75) se vérifient aussi. L'horloge du navigateur est avancée : les délais du jeu ne s'attendent pas.
  */
 import type { Page } from '@playwright/test';
 import { CHEMINS, prochainGeste, regleDe, type ExerciceChemin } from '../../partage/src/mathematiques/index.js';
@@ -51,28 +51,32 @@ async function mesurer(page: Page, defile: boolean): Promise<readonly string[]> 
 /** Un geste qui sera refusé, parmi ce que l'écran propose. */
 function gesteFaux(e: ExerciceChemin, proposes: readonly number[]): number {
   const regle = regleDe(e), juste = prochainGeste(e, []);
-  if (regle.mode === 'suite') return proposes.find((v) => v !== juste)!;
+  if (regle.mode === 'suite') return proposes.find((v) => v !== juste && v !== regle.autre)!;
   return Math.max(...proposes);
+}
+
+/** Du démarrage à l'entrée de la Vallée, avec un profil neuf. */
+async function allerALaVallee(page: Page, format: (typeof FORMATS)[number], prenom: string): Promise<void> {
+  await page.setViewportSize({ width: format.largeur, height: format.hauteur });
+  // `ATELIER_GRAINE`, lue au démarrage (`partage/src/alea.ts`) : les calculs rejoués se reproduisent.
+  await page.addInitScript(() => { Object.assign(window, { process: { env: { ATELIER_GRAINE: '23' } } }); });
+  await appliquerReglagesLectureReels(page, prenom);
+  await choisirLeProfil(page, prenom);
+  const allerAuxMaths = page.locator('[data-vers="mathematiques"]');
+  if (!await allerAuxMaths.isVisible()) await page.locator('[data-vers="campement"]').click();
+  await allerAuxMaths.click();
+  await expect(page.locator('[data-vue-maths="vallee"]')).toBeVisible();
+  await page.evaluate(async () => { await document.fonts.ready; });
 }
 
 for (const format of FORMATS) for (const chemin of CHEMINS) {
   test(`chemins : ${chemin.nom}, les six pierres au doigt en ${format.nom}`, async ({ page }) => {
-    await page.setViewportSize({ width: format.largeur, height: format.hauteur });
-    // `ATELIER_GRAINE`, lue au démarrage (`partage/src/alea.ts`) : les calculs rejoués se reproduisent.
-    await page.addInitScript(() => { Object.assign(window, { process: { env: { ATELIER_GRAINE: '23' } } }); });
-    const prenom = `${chemin.code} ${format.nom}`.slice(0, 20);
-    await appliquerReglagesLectureReels(page, prenom);
-    await choisirLeProfil(page, prenom);
     const defauts: string[] = [];
     const etat = async (nom: string, capture = false): Promise<void> => {
       for (const d of await mesurer(page, format.defile)) defauts.push(`${nom} — ${d}`);
       if (DOSSIER !== undefined && capture) await page.screenshot({ path: `${DOSSIER}/${format.nom}-${chemin.code}-${nom}.png`, fullPage: format.defile });
     };
-    const allerAuxMaths = page.locator('[data-vers="mathematiques"]');
-    if (!await allerAuxMaths.isVisible()) await page.locator('[data-vers="campement"]').click();
-    await allerAuxMaths.click();
-    await expect(page.locator('[data-vue-maths="vallee"]')).toBeVisible();
-    await page.evaluate(async () => { await document.fonts.ready; });
+    await allerALaVallee(page, format, `${chemin.code} ${format.nom}`.slice(0, 20));
     await etat('vallee', chemin.code === 'riviere');
     await page.locator(`.chemin-porte[data-chemin="${chemin.code}"]`).tap();
     await page.clock.install();
@@ -115,15 +119,18 @@ for (const format of FORMATS) for (const chemin of CHEMINS) {
         }
         for (let garde = 0; garde < 12 && await ecran.getAttribute('data-reussi') === 'non'; garde += 1) {
           const poses = (await ecran.getAttribute('data-poses'))!.split('-').filter((p) => p !== '').map(Number);
-          await page.locator(`.ecran-activite [data-valeur="${String(prochainGeste(e, poses))}"]`).first().tap();
+          // T76 : une fois sur deux, la scie coupe en comptant depuis l'autre bout de la planche.
+          const regle = regleDe(e), autre = regle.mode === 'suite' && index % 2 === 1 ? regle.autre : undefined;
+          await page.locator(`.ecran-activite [data-valeur="${String(autre ?? prochainGeste(e, poses))}"]`).first().tap();
           await expect(ecran).not.toHaveAttribute('data-poses', poses.join('-'));
         }
         await expect(ecran).toHaveAttribute('data-reussi', 'oui');
         await etat(`${nom}-reussi`, index === 1);
         await page.clock.runFor(3000);
       }
-      await expect(page.locator('[data-vue-maths="reussite"]')).toBeVisible();
-      if (rang === 0) await etat('reussite', true);
+      const fini = rang === chemin.pierres.length - 1;
+      await expect(page.locator(`[data-vue-maths="${fini ? 'chemin-fini' : 'reussite'}"]`)).toBeVisible();
+      if (rang === 0 || fini) { await page.clock.runFor(6000); await etat(fini ? 'fete-du-chemin' : 'reussite', true); }
       await page.getByRole('button', { name: 'Continuer' }).tap();
     }
     await expect(page.locator('.chemin-pierre[data-etat="finie"]')).toHaveCount(6);
@@ -157,6 +164,46 @@ for (const format of FORMATS) for (const chemin of CHEMINS) {
     // La progression vient du journal : elle est là après un rechargement.
     await page.locator('[data-vers="vallee"]').tap();
     await expect(page.locator(`.chemin-porte[data-chemin="${chemin.code}"] i[data-faite="oui"]`)).toHaveCount(6);
+    expect([...new Set(defauts)]).toEqual([]);
+  });
+}
+
+for (const format of FORMATS) {
+  test(`chemins : dix-huit étoiles, la couronne reste sur le chemin et sur la carte du lieu en ${format.nom}`, async ({ page }) => {
+    const chemin = CHEMINS[0]!, defauts: string[] = [];
+    const etat = async (nom: string): Promise<void> => {
+      for (const d of await mesurer(page, format.defile)) defauts.push(`${nom} — ${d}`);
+      if (DOSSIER !== undefined) await page.screenshot({ path: `${DOSSIER}/${format.nom}-couronne-${nom}.png`, fullPage: format.defile });
+    };
+    await allerALaVallee(page, format, `couronne ${format.nom}`.slice(0, 20));
+    await page.locator(`.chemin-porte[data-chemin="${chemin.code}"]`).tap();
+    await page.clock.install();
+    const ecran = page.locator('[data-vue-maths="pierre"]');
+    for (const [rang, pierre] of chemin.pierres.entries()) {
+      await page.locator(`.chemin-pierre[data-rang="${String(rang)}"]`).tap();
+      for (const [index, e] of pierre.exercices.entries()) {
+        await expect(ecran).toHaveAttribute('data-index', String(index));
+        await expect(ecran).toHaveAttribute('data-reussi', 'non');
+        for (let garde = 0; garde < 12 && await ecran.getAttribute('data-reussi') === 'non'; garde += 1) {
+          const poses = (await ecran.getAttribute('data-poses'))!.split('-').filter((p) => p !== '').map(Number);
+          await page.locator(`.ecran-activite [data-valeur="${String(prochainGeste(e, poses))}"]`).first().tap();
+          await expect(ecran).not.toHaveAttribute('data-poses', poses.join('-'));
+        }
+        await page.clock.runFor(3000);
+      }
+      if (rang < chemin.pierres.length - 1) await page.getByRole('button', { name: 'Continuer' }).tap();
+    }
+    const fete = page.locator('[data-vue-maths="chemin-fini"]');
+    await expect(fete).toHaveAttribute('data-etoiles-total', '18');
+    await expect(fete).toHaveAttribute('data-couronne', 'oui');
+    await page.clock.runFor(8000);
+    await etat('fete');
+    await page.getByRole('button', { name: 'Jouer encore' }).tap();
+    await expect(page.locator('[data-vue-maths="chemin"] [data-couronne="oui"]')).toBeVisible();
+    await etat('chemin');
+    await page.locator('[data-vers="vallee"]').tap();
+    await expect(page.locator(`.chemin-porte[data-chemin="${chemin.code}"] [data-couronne="oui"]`)).toBeVisible();
+    await etat('vallee');
     expect([...new Set(defauts)]).toEqual([]);
   });
 }

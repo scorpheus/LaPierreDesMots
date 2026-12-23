@@ -17,6 +17,7 @@ import type { IdProfil } from '@pierre/partage';
 import { FournisseurReglagesDuProfil } from './lecture/reglages-du-profil.js';
 import { Routeur } from './routeur.js';
 import { protegerChangementEcran } from './interaction/proteger-changement-ecran.js';
+import { rendreToucherIndulgent } from './interaction/toucher-indulgent.js';
 import { NotificationMiseAJourPwa } from './pwa/MiseAJourPwa.js';
 
 /**
@@ -114,6 +115,7 @@ export function Application({
   const [erreurRestauration, fixerErreurRestauration] = useState<string | null>(null);
   const [numeroEssai, fixerNumeroEssai] = useState(0);
   useEffect(() => protegerChangementEcran(document), []);
+  useEffect(() => rendreToucherIndulgent(document), []);
 
   // ══════════════════════════════════════════════════════════════════════════════════════════
   // R21 — ON REPREND AVEC LE MÊME JOUEUR APRÈS UN RAFRAÎCHISSEMENT

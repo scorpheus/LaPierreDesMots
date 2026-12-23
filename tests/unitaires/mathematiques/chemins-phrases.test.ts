@@ -2,11 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import { creerAlea } from '../../../partage/src/alea.js';
 import {
-  AIDE_ENTOUREE, CHEMINS, PHRASES_VALLEE, aideChemin, consigneChemin, prochainGeste, refusChemin, regleDe, regleDuMomentChemin, retirerPierre, texteHeure, texteMontant, textePoids,
+  AIDE_ENTOUREE, CHEMINS, PHRASES_VALLEE, aideChemin, consigneChemin, phraseJouerPierre, phraseResteEtoiles, prochainGeste, refusChemin, regleDe, regleDuMomentChemin, retirerPierre, texteHeure, texteMontant, textePoids,
 } from '../../../partage/src/mathematiques/index.js';
 import { estAuLexique, estUnNomDuMonde } from '../../../scripts/generer-phonologie.mjs';
 
-const textes = new Set<string>([AIDE_ENTOUREE, ...Object.values(PHRASES_VALLEE), 'Continuer', 'Encore une fois', ...CHEMINS.flatMap((c) => [c.nom, c.invitation])]);
+const textes = new Set<string>([AIDE_ENTOUREE, ...Object.values(PHRASES_VALLEE), 'Continuer', 'Encore une fois',
+  ...Array.from({ length: 17 }, (_, i) => `${phraseResteEtoiles(i + 1)} Choisis une pierre.`), ...[1, 2, 3, 4, 5, 6].map(phraseJouerPierre), ...CHEMINS.flatMap((c) => [c.nom, c.invitation])]);
 // Les calculs du chemin, et ceux d'une pierre qui se rejoue avec d'autres nombres.
 const alea = creerAlea(23);
 const rejouees = CHEMINS.flatMap((c) => c.pierres.flatMap((_, rang) => Array.from({ length: 40 }, () => retirerPierre(c.code, rang, alea)).flatMap((p) => p.exercices)));
@@ -42,6 +43,9 @@ describe('les phrases des chemins', () => {
   });
   it('ne font jamais de reproche', () => {
     for (const t of textes) expect(t).not.toMatch(/\b(faux|fausse|erreur|mauvais|perdu|raté)\b/iu);
+  });
+  it('comptent les étoiles qui restent, au singulier comme au pluriel', () => {
+    expect([1, 4].map(phraseResteEtoiles)).toEqual(['Il reste 1 étoile.', 'Il reste 4 étoiles.']);
   });
   it('écrivent les montants, les heures et les poids comme à l’école', () => {
     expect([1200, 380, 50, 105].map(texteMontant)).toEqual(['12 €', '3 € 80', '50 c', '1 € 05']);

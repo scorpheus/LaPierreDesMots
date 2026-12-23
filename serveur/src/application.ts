@@ -32,6 +32,7 @@ import { enregistrerRoutesPedagogie } from './routes/pedagogie.js';
 import { enregistrerRoutesSortie } from './routes/sortie.js';
 import { enregistrerRoutesMonde } from './routes/monde.js';
 import { enregistrerRoutesMathematiques } from './routes/mathematiques.js';
+import { enregistrerRoutesJardin } from './routes/jardin.js';
 import { enregistrerRoutesRepriseLecture } from './routes/reprise-lecture.js';
 import { enregistrerRoutesParent } from './routes/parent.js';
 // Lot N2 (contrat de finition v3 § 8) — le manifeste des voix et les clips Opus.
@@ -133,6 +134,7 @@ export function construireApplication(options: OptionsApplication): FastifyInsta
   enregistrerRoutesSortie(app, contexte); // L2-D — composition d'une sortie
   enregistrerRoutesMonde(app, contexte); // L2-F — monde, campement
   enregistrerRoutesMathematiques(app, contexte);
+  enregistrerRoutesJardin(app, contexte); // le jardin du campement (T48)
   enregistrerRoutesRepriseLecture(app, contexte);
   enregistrerRoutesParent(app, contexte); // L2-H — zone parent
 

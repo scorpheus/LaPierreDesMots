@@ -2,21 +2,26 @@
  * Service worker de La Pierre des Mots.
  *
  * Ce fichier est un MODELE. `scripts/preparer-publication-pages.mjs --finaliser` remplace les
- * trois marqueurs puis ecrit `client/dist-pwa/service-worker.js`.
+ * quatre marqueurs puis ecrit `client/dist-pwa/service-worker.js`.
  *
  * Cache hybride, volontairement : le noyau (HTML, JS, WASM, polices, SVG, JSON et voix Opus)
  * est installe avant que ce worker ne devienne actif. Les PNG/WebP/JPEG, environ 187 Mo dans
  * l'etat mesure du depot, sont mis en cache a leur premiere lecture. Ainsi « disponible hors
  * connexion » signifie honnêtement : tout le noyau et tous les ecrans illustres deja visites.
+ *
+ * Une image inchangee survit aux mises a jour (T71) : son empreinte fait partie de sa cle. Avant, chaque
+ * publication vidait ce cache, et chaque decor attendait de nouveau le reseau a sa premiere visite.
  */
 /* global self, caches */
 
 const VERSION = '__PIERRE_VERSION__';
 const BASE = '__PIERRE_BASE__';
 const PRECACHE = globalThis.__PIERRE_PRECACHE__;
+/** Chemin public de chaque image → empreinte de son contenu. */
+const EMPREINTES_IMAGES = globalThis.__PIERRE_IMAGES__ ?? {};
 const PREFIXE = 'pierre-des-mots-pwa-';
 const CACHE_NOYAU = `${PREFIXE}noyau-${VERSION}`;
-const CACHE_IMAGES = `${PREFIXE}images-${VERSION}`;
+const CACHE_IMAGES = `${PREFIXE}images`;
 const INDEX = `${BASE}index.html`;
 const TAILLE_LOT = 24;
 const ESSAIS_MAXIMUM = 3;
@@ -134,10 +139,22 @@ self.addEventListener('activate', (evenement) => {
           )
           .map((nom) => caches.delete(nom))
       );
+      if (noms.includes(CACHE_IMAGES)) await oublierImagesPerimees();
       await self.clients.claim();
     })()
   );
 });
+
+/** Une image sans empreinte connue ne vaut que pour cette version. */
+function cleImage(url) {
+  return `${self.location.origin}${url.pathname}?empreinte=${EMPREINTES_IMAGES[url.pathname] ?? VERSION}`;
+}
+
+async function oublierImagesPerimees() {
+  const cache = await caches.open(CACHE_IMAGES);
+  const cles = await cache.keys();
+  await Promise.all(cles.filter((cle) => cle.url !== cleImage(new URL(cle.url))).map((cle) => cache.delete(cle)));
+}
 
 function estImageLourde(url) {
   return /\.(?:avif|jpe?g|png|webp)$/iu.test(url.pathname);
@@ -189,12 +206,14 @@ async function reponsePartielle(reponse, plageDemandee) {
   return new Response(corps, { status: 206, headers: entetes });
 }
 
-async function lirePuisMettreEnCache(requete, nomCache) {
-  const cache = await caches.open(nomCache);
-  const presente = await cache.match(requete, { ignoreVary: true });
+async function lireImage(url) {
+  const cache = await caches.open(CACHE_IMAGES);
+  const cle = cleImage(url);
+  const presente = await cache.match(cle, { ignoreVary: true });
   if (presente !== undefined) return presente;
-  const reponse = await fetch(requete);
-  if (reponse.ok) await cache.put(requete, reponse.clone());
+  // `no-cache` : le navigateur verifie son exemplaire, sinon une ancienne image prendrait la nouvelle cle.
+  const reponse = await fetch(new Request(url.href, { cache: 'no-cache', credentials: 'same-origin' }));
+  if (reponse.ok) await cache.put(cle, reponse.clone());
   return reponse;
 }
 
@@ -215,14 +234,14 @@ self.addEventListener('fetch', (evenement) => {
       const plage = requete.headers.get('Range');
       if (plage !== null) {
         const sansPlage = new Request(requete.url, { credentials: 'same-origin' });
-        const cache = await caches.open(estImageLourde(url) ? CACHE_IMAGES : CACHE_NOYAU);
+        const cache = await caches.open(CACHE_NOYAU);
         const complete =
-          (await cache.match(sansPlage, { ignoreVary: true })) ?? (await fetch(sansPlage));
+          estImageLourde(url) ? await lireImage(url) : (await cache.match(sansPlage, { ignoreVary: true })) ?? (await fetch(sansPlage));
         return reponsePartielle(complete, plage);
       }
 
       if (estImageLourde(url)) {
-        return lirePuisMettreEnCache(requete, CACHE_IMAGES);
+        return lireImage(url);
       }
 
       const cache = await caches.open(CACHE_NOYAU);

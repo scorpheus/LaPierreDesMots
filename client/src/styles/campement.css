@@ -143,6 +143,9 @@
   box-shadow: none;
 }
 
+/* Gobi, puis l'entrée du jardin : deux rangées debout, une colonne à droite du dessin couché. */
+.campement-cote { display: contents; }
+
 /* Gobi : dessin et bulle côte à côte, la jauge à côté ou dessous selon la place. */
 .campement-gobi {
   display: grid;
@@ -188,6 +191,32 @@
 
 .campement-sections > [data-chaudron] > .cible { flex: 0 0 auto; }
 .campement-sections > [data-chaudron] > p { flex: 1 1 11rem; margin: 0; font-size: var(--campement-texte); }
+/* Le jardin (T48) : son carré de terre, son nom, et les bulles de ce qui attend l'enfant. */
+.cible.campement-jardin {
+  position: relative;
+  justify-content: start;
+  gap: .75rem;
+  min-inline-size: 0;
+  padding: .35rem clamp(.5rem, 1.2vw, .85rem);
+  overflow: hidden;
+  background: linear-gradient(#d9f0fb 0 38%, #a5d468 38%);
+  font-size: 1.1rem;
+}
+
+.campement-jardin__vue { flex: 0 1 auto; block-size: 4.25rem; inline-size: auto; min-inline-size: 0; }
+.campement-jardin__signes { display: flex; gap: .4rem; margin-inline-start: auto; }
+.campement-jardin__signe {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 3px solid var(--trait);
+  border-radius: 50%;
+  background: var(--parchemin);
+}
+.campement-jardin__signe[data-signe="mure"] { background: var(--soleil); }
+.campement-jardin__signe > svg { inline-size: 2.1rem; block-size: 2.1rem; }
+
 .campement-sections [data-chaudron-entree] > svg { inline-size: 3rem; block-size: 3rem; }
 
 /* La bande : les compagnons sur une rangée en tablette (six tiennent dans 740 px). */
@@ -250,9 +279,17 @@
     );
   }
 
-  .campement-gobi {
+  .campement-cote {
     grid-area: gobi;
     align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--campement-ecart);
+    min-inline-size: 0;
+  }
+
+  .campement-gobi {
+    flex: 1 1 auto;
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
     justify-items: center;
@@ -263,6 +300,8 @@
   .campement-gobi .gobi { flex-direction: column; gap: .45rem; }
   .campement-gobi .gobi-bulle,
   .campement-gobi-progression { inline-size: 100%; box-sizing: border-box; padding: .35rem .5rem; }
+  .campement-cote > .campement-jardin { flex: 0 0 auto; flex-direction: column; gap: .2rem; padding-block: .3rem; }
+  .campement-cote .campement-jardin__signes { position: absolute; inset: .3rem .3rem auto auto; margin: 0; flex-direction: column; }
   .campement-sections { grid-area: sections; }
   .campement-acces-parent { grid-area: pied; }
 }

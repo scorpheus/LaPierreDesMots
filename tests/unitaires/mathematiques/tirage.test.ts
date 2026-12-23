@@ -4,7 +4,7 @@ import { creerAlea } from '../../../partage/src/alea.js';
 import {
   CHEMINS, creerPartieChemin, exerciceCourant, jouerChemin, retirerPierre, type ExerciceChemin, type PierreChemin,
 } from '../../../partage/src/mathematiques/index.js';
-import { gestesJustes, grandsNombres, verifierReponse } from './oracle-chemins.js';
+import { coupesJustes, gestesJustes, grandsNombres, verifierReponse } from './oracle-chemins.js';
 
 const PIERRES = CHEMINS.flatMap((c) => c.pierres.map((modele, rang) => ({ chemin: c.code, rang, modele, type: modele.type })));
 const TIRAGES = 300;
@@ -53,6 +53,10 @@ describe('rejouer une pierre', () => {
         for (const n of grandsNombres(e)) expect(n, JSON.stringify(e)).toBeLessThanOrEqual(1000);
         verifierDessin(e, `${chemin} ${String(rang)}.${String(i)}`);
         expect(exerciceCourant(partie)).toBe(e);
+        // À la scie, chaque coupe juste réussit aussi avec les nombres tirés ; les autres se refusent.
+        if (e.type === 'scie') for (let coupe = e.debut + 1; coupe < 10; coupe += 1) {
+          expect(jouerChemin(partie, { type: 'toucher', valeur: coupe }).reussi, `${String(coupe)} ${JSON.stringify(e)}`).toBe(coupesJustes(e).includes(coupe));
+        }
         for (const valeur of gestesJustes(e)) partie = jouerChemin(partie, { type: 'toucher', valeur });
         expect(partie.reussi, JSON.stringify(e)).toBe(true);
         partie = jouerChemin(partie, { type: 'suivant' });

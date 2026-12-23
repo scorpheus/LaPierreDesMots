@@ -83,6 +83,16 @@ export function Image({ nom, x, y, t }: { readonly nom: string; readonly x: numb
   return <image href={imageChemin(nom)} x={x} y={y} width={t} height={t} />;
 }
 
+/** La couronne des dix-huit étoiles : dorée quand elle est gagnée, vide tant qu'il en reste à prendre. */
+export function Couronne({ gagnee, classe = '' }: { readonly gagnee: boolean; readonly classe?: string }): ReactElement {
+  return (
+    <svg className={`chemin-couronne ${classe}`.trim()} viewBox="0 0 96 72" data-couronne={gagnee ? 'oui' : 'non'} aria-hidden="true">
+      <path d="M12 60 5 20l24 17L48 7l19 30 24-17-7 40Z" fill={gagnee ? 'var(--soleil)' : '#ffffffcc'} stroke={TRAIT} strokeWidth="6" strokeLinejoin="round" {...(gagnee ? {} : { strokeDasharray: '9 9' })} />
+      {gagnee ? <><circle cx="28" cy="50" r="5" fill="var(--lagon)" /><circle cx="48" cy="48" r="6.5" fill="var(--framboise)" /><circle cx="68" cy="50" r="5" fill="var(--lagon)" /></> : null}
+    </svg>
+  );
+}
+
 /** Une zone de la scène qu'on touche, à la souris, au doigt ou au clavier. */
 export function Touchable({ valeur, nom, cible, toucher, children }: {
   readonly valeur: number; readonly nom: string; readonly cible: number | null; readonly toucher: (v: number) => void; readonly children: ReactNode;

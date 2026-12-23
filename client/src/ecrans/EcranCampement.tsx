@@ -23,11 +23,13 @@ import { campementDuDocument, prochainStade, stadesDuDocument } from "@pierre/pa
 // `DocumentCampement` et `StadeGobi` viennent du SOUS-CHEMIN : le barillet racine ne réexporte
 // que les seize types du § 4.5 (convention C1), et `DocumentCampement` n'en fait pas partie.
 import type { DocumentCampement, StadeGobi } from "@pierre/partage/monde";
-import { lireMonde, lirePaquetNoeud, noterVisitePointCampement, urlAsset } from "../api/client.js";
+import { apiJardin, lireMonde, lirePaquetNoeud, noterVisitePointCampement, urlAsset } from "../api/client.js";
 import { Compagnon } from "../composants/Compagnon.js";
 import { GalerieEvolutionsGobi } from "../composants/GalerieEvolutionsGobi.js";
 import { Gobi } from "../composants/Gobi.js";
 import { useEtatJeu, useMagasin } from "../etat/services.js";
+import { EntreeJardin } from "../jardin/EntreeJardin.js";
+import type { EtatJardin } from "@pierre/partage/jardin";
 import { Chaudron } from "../monde/Chaudron.js";
 import { MurDesNoms } from "../monde/MurDesNoms.js";
 import type { NomDuMur } from "../monde/MurDesNoms.js";
@@ -77,6 +79,10 @@ export interface ProprietesEcranCampement {
    * contenu (`campement.coloriageLibre`), jamais d'ici.
    */
   readonly surOuvrirChaudron?: (noeud: IdNoeud) => void;
+  /** Ouvre la page du jardin (T48). Sans elle, l'entrée n'existe pas. */
+  readonly surOuvrirJardin?: () => void;
+  /** Le jardin du profil. Injecté par les tests ; chargé sinon. */
+  readonly jardin?: EtatJardin | null;
 }
 
 /** `0 0 1200 800` → `[1200, 800]`. Retombe sur le gabarit par défaut si la chaîne est illisible. */
@@ -107,6 +113,8 @@ export function EcranCampement({
   surAllerCoffre,
   surAccesParent,
   surOuvrirChaudron,
+  surOuvrirJardin,
+  jardin: jardinInjecte = null,
 }: ProprietesEcranCampement = {}): ReactElement {
   const magasin = useMagasin();
   const profil = useEtatJeu((etat) => etat.profil);
@@ -145,6 +153,19 @@ export function EcranCampement({
     },
     enabled: mondeInjecte === null && profil !== null,
   });
+
+  // Au jardin, le temps passe sans l'enfant : l'état se relit à chaque retour au campement.
+  const requeteJardin = useQuery({
+    queryKey: ["jardin", profil === null ? null : String(profil.id)],
+    queryFn: () => {
+      if (profil === null) throw new Error("Jardin demandé sans profil choisi.");
+      return apiJardin.lireJardin(String(profil.id));
+    },
+    enabled: jardinInjecte === null && profil !== null && surOuvrirJardin !== undefined,
+    refetchOnMount: "always",
+    retry: false,
+  });
+  const jardin = jardinInjecte ?? requeteJardin.data ?? null;
 
   const campement = campementInjecte ?? requeteCampement.data ?? null;
   const monde = mondeInjecte ?? requeteMonde.data ?? null;
@@ -429,6 +450,7 @@ export function EcranCampement({
         {/* T23 (18 déc.) : Gobi sort de la grille des panneaux. En paysage il occupe la bande
             que la scène laissait vide à sa droite ; en portrait il tient sur une rangée, dessin,
             bulle et jauge côte à côte. « reorganisation a faire pour ne pas avoir de trou ». */}
+        <div className="campement-cote">
         <section className="panneau campement-gobi" aria-label="Gobi">
           <Gobi
             aide={null}
@@ -453,6 +475,9 @@ export function EcranCampement({
             </p>
           )}
         </section>
+          {/* T48 : à côté du dessin en paysage, sinon l'entrée se cachait plus bas que l'écran. */}
+          {surOuvrirJardin === undefined ? null : <EntreeJardin etat={jardin} surOuvrir={surOuvrirJardin} />}
+        </div>
 
         <div className="campement-sections">
           <CollectionMaths

@@ -31,6 +31,7 @@ import { memoriserProfil } from './etat/profil-memorise.js';
 
 const chargerEcranChaudron = async () => import('./ecrans/EcranChaudron.js');
 const EcranChaudron = lazy(async () => ({ default: (await chargerEcranChaudron()).EcranChaudron }));
+const EcranJardin = lazy(async () => ({ default: (await import('./jardin/EcranJardin.js')).EcranJardin }));
 
 // Les outils parent se chargent à leur ouverture, après le premier écran de jeu.
 const EcranDashboard = lazy(async () => ({ default: (await import('./ecrans/EcranDashboard.js')).EcranDashboard }));
@@ -91,6 +92,7 @@ export const CHEMINS = {
   debugExercice: '/debug/exercice',
   campement: '/campement',
   chaudron: '/chaudron',
+  jardin: '/jardin',
   coffre: '/coffre',
   reglagesLecture: '/reglages-lecture',
   parent: '/parent',
@@ -226,6 +228,9 @@ function HoteCampement(): ReactElement {
         // Le chaudron est une activité libre du campement. Il ne passe pas par `demarrerNoeud`.
         void naviguer({ to: CHEMINS.chaudron });
       }}
+      surOuvrirJardin={() => {
+        void naviguer({ to: CHEMINS.jardin });
+      }}
       surAccesParent={() => {
         void naviguer({ to: CHEMINS.parent });
       }}
@@ -270,6 +275,18 @@ function HoteChaudron(): ReactElement {
   // Même frontière que `RouteParent` : sans elle, la page est vide pendant le chargement.
   return <Suspense fallback={<EcranChargement />}>
     <EcranChaudron surRetour={() => { void naviguer({ to: CHEMINS.campement }); }} />
+  </Suspense>;
+}
+
+/** Le jardin garde le joueur de la session ; les graines se gagnent sur la carte. */
+function HoteJardin(): ReactElement {
+  const naviguer = useNavigate();
+  const profil = useEtatJeu((etat) => etat.profil);
+  if (profil === null) return <RacineOuProfils />;
+  return <Suspense fallback={<EcranChargement />}>
+    <EcranJardin key={String(profil.id)} profil={profil}
+      surRetour={() => { void naviguer({ to: CHEMINS.campement }); }}
+      surJouer={() => { void naviguer({ to: CHEMIN_PAR_ECRAN.carte }); }} />
   </Suspense>;
 }
 
@@ -799,6 +816,11 @@ function construireRouteur() {
       getParentRoute: () => routeRacine,
       path: CHEMINS.chaudron,
       component: HoteChaudron
+    }),
+    createRoute({
+      getParentRoute: () => routeRacine,
+      path: CHEMINS.jardin,
+      component: HoteJardin
     }),
     // ── la route de la campagne de finition v3 ─────────────────────────────────────────
     createRoute({
