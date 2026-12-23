@@ -36,9 +36,11 @@ interface ProprietesCartouche {
   readonly franchis: number;
   readonly total: number;
   readonly terminee: boolean;
+  /** T68 : la région n'est pas encore ouverte, son cartouche s'efface et le dit. */
+  readonly fermee?: boolean;
 }
 
-export function CartoucheRegion({ code, x, y, libelle, franchis, total, terminee }: ProprietesCartouche): ReactElement {
+export function CartoucheRegion({ code, x, y, libelle, franchis, total, terminee, fermee = false }: ProprietesCartouche): ReactElement {
   const lignes = LIGNES_NOM[libelle] ?? [libelle];
   const hauteurNom = lignes.length * (CORPS_NOM + 4);
   const hauteur = 14 + hauteurNom + (total > 0 ? CORPS_AVANCEMENT + 18 : 0) + 4;
@@ -52,13 +54,15 @@ export function CartoucheRegion({ code, x, y, libelle, franchis, total, terminee
   const yBarre = haut + 14 + hauteurNom + 8;
   const largeurBarre = 96;
   return (
-    <g data-cartouche-region={code}>
-      <rect data-cadre-cartouche x={gauche} y={haut} width={LARGEUR_CARTOUCHE} height={hauteur} rx={14} fill="var(--parchemin)"
-        stroke={terminee ? 'var(--soleil)' : 'var(--trait)'} strokeWidth={terminee ? 5 : 3} />
+    <g data-cartouche-region={code} data-cartouche-ferme={fermee ? 'oui' : undefined}>
+      <rect data-cadre-cartouche x={gauche} y={haut} width={LARGEUR_CARTOUCHE} height={hauteur} rx={14} fill={fermee ? 'var(--grisaille)' : 'var(--parchemin)'}
+        stroke={terminee ? 'var(--soleil)' : 'var(--trait)'} strokeWidth={terminee ? 5 : 3} strokeDasharray={fermee ? '9 8' : undefined} />
       <text x={centre} y={haut + 14 + CORPS_NOM - 4} textAnchor="middle" fontSize={CORPS_NOM} fill="var(--trait)" data-nom-region={libelle}>
         {lignes.map((ligne, index) => <tspan key={ligne} x={centre} dy={index === 0 ? 0 : CORPS_NOM + 4}>{ligne}</tspan>)}
       </text>
-      {total > 0 ? (
+      {fermee ? (
+        <text x={centre} y={yBarre + CORPS_AVANCEMENT - 4} textAnchor="middle" fontSize={CORPS_AVANCEMENT} fontStyle="italic" fill="var(--trait)" data-region-bientot={code}>Bientôt</text>
+      ) : total > 0 ? (
         <g data-avancement-region={`${String(franchis)}/${String(total)}`}>
           <rect x={centre - 104} y={yBarre + 6} width={largeurBarre} height={16} rx={8} fill="var(--grisaille)" fillOpacity={0.35} stroke="var(--trait)" strokeWidth={2} />
           {part > 0 ? <rect x={centre - 104} y={yBarre + 6} width={Math.max(16, largeurBarre * part)} height={16} rx={8} fill="var(--soleil)" stroke="var(--trait)" strokeWidth={2} /> : null}

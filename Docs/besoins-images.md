@@ -249,3 +249,76 @@ A wide painted background for a French maths game for a 7-year-old child: an old
 ```text
 A wide painted background for a French maths game for a 7-year-old child: a small, tidy village building site where a stone house is being built. On the right side, unfinished stone walls and simple wooden scaffolding. On the left, a neat pile of planks and stone blocks. In the center, a wide empty area of flat sandy ground. The game places its own buttons and boards on top, so the middle of the picture is calm, open and simple, with few details and soft contrast, while the richer details stay on the left and right edges and in the upper third. The lower third is a quiet, readable ground. The picture must still work when it is cropped to a tall vertical strip around its center, and it must still read well when it is turned to grey, so light and dark areas are clearly separated. Bright gentle morning light, blue mountains far away, a small friendly valley. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no characters, no writing on any sign. Horizontal landscape format, 3 by 2, high resolution.
 ```
+
+## 4. Les boutons de la carte du monde (23 déc. 2026, T67)
+
+Demande du parent : « faudrait les faire plus, stylisés, mais peut-être remettre dans Gemini des prompts pour
+les mettre les images ou retrouver les images qu'on a déjà fait ». Les boutons montrent déjà des morceaux des
+dessins du jeu (carte peinte, campement, rivière des maths). Ces images les remplaceraient, aucune n'est
+indispensable. Réception : `contenu/brouillons/images-gemini/<fichier>.jpeg`.
+
+**Le campement** (`bouton-campement`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a blue canvas tent with a small glowing campfire in front of it, in a green forest. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**L’histoire** (`bouton-histoire`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a round grey ancient stone disc carved with leaves, broken by bright golden glowing cracks, on green grass. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**Changer de joueur** (`bouton-joueurs`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: two smiling children seen from the shoulders up, side by side, one with a yellow shirt and one with a blue shirt. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**La Clairière** (`bouton-clairiere`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a sunny forest clearing with round green trees, soft grass and a few blue flowers. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**Les Galeries** (`bouton-galeries`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: the entrance of a small cave surrounded by big purple crystals. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**Le Marais Jumeau** (`bouton-marais`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a calm turquoise pond with two identical water lilies and tall reeds. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**La Forêt Muette** (`bouton-foret`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: three round purple magical trees in a quiet pink light. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**Le Volcan** (`bouton-volcan`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a small friendly brown volcano with thin orange lava streams. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**La Cité des Histoires** (`bouton-cite`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a small golden sandstone city with one tall tower and a green cactus. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**La Vallée des Nombres** (`bouton-vallee`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a blue river with five round stepping stones crossing a green valley. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+**Bientôt, région fermée** (`sceau-bientot`)
+
+```text
+A small square button picture for a French reading game for a 7-year-old child: a soft fluffy grey-blue cloud of mist sleeping peacefully, with a very faint path disappearing into it. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```

@@ -63,7 +63,7 @@
     "clesACouvrir": 368,
     "clipsRendus": 25,
     "clipsReutilises": 640,
-    "clipsAuManifeste": 636,
+    "clipsAuManifeste": 630,
     "clipsRefuses": 0,
     "clipsQcMemorises": 349,
     "clipsRepris": 0,
@@ -6860,17 +6860,6 @@
       "tirages": 1
     },
     {
-      "cle": "campement/mur-des-noms",
-      "rendu": "normal",
-      "locuteur": "gobi",
-      "fichier": "audio/campement/campement-mur-des-noms.normal.d0267f6e.opus",
-      "empreinteTexte": "d0267f6ec1073ad698ec2bd8d200426a14c65fea26a7d07bf0be3b92dcf348d0",
-      "dureeMs": 1146,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "campement/chaudron",
       "rendu": "normal",
       "locuteur": "gobi",
@@ -6932,61 +6921,6 @@
       "fichier": "audio/campement/campement-pierre-gravee.normal.549e535c.opus",
       "empreinteTexte": "549e535c7d070cf951f79642474be2905303ab97458e00f6446315015596bd17",
       "dureeMs": 1408,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "ouverture/pierre",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/ouverture/ouverture-pierre.normal.cfca2cf4.opus",
-      "empreinteTexte": "cfca2cf45a30fa135c700760467ab76c956ab927e0e55cbd104632c836ad61e1",
-      "dureeMs": 7707,
-      "qcScore": 0.988,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "ouverture/grisaille",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/ouverture/ouverture-grisaille.normal.176399ec.opus",
-      "empreinteTexte": "176399ec277a9f57227450bb509bf159d93ae1af5f90921b77705795301e309a",
-      "dureeMs": 5307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "ouverture/noms",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/ouverture/ouverture-noms.normal.9f7c27d1.opus",
-      "empreinteTexte": "9f7c27d1e9fd9b583efeaec765030a0b5b2503b6eb4cd37c4620bd69a886658a",
-      "dureeMs": 5507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "ouverture/habitants",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/ouverture/ouverture-habitants.normal.a927c7cc.opus",
-      "empreinteTexte": "a927c7cce6130b837d9fe08ec453a9f532e475a80a9f7429102c76d31d80213c",
-      "dureeMs": 6807,
-      "qcScore": 0.924,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "ouverture/appel",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/ouverture/ouverture-appel.normal.07bf5683.opus",
-      "empreinteTexte": "07bf5683652938449153f025873c0c3cc517c0f8cf0237b30c92a1d67d507335",
-      "dureeMs": 5907,
       "qcScore": 1,
       "qcInstrument": "transcription-inverse",
       "tirages": 1

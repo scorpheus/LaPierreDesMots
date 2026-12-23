@@ -70,13 +70,14 @@ export function VueRegion({
   }, []);
 
   return (
-    <section className="vue-region" data-vue-region={String(region.region)} aria-labelledby="titre-region">
+    <section className="vue-region" data-vue-region={String(region.region)} data-jouable={jouable ? 'oui' : 'non'} aria-labelledby="titre-region">
       <DecorRegion region={region.region} />
       <button type="button" className="cible cible-secondaire vue-region__retour" onClick={surRetour}>
         Retour à la carte
       </button>
       <div ref={scene} className="vue-region__scene" data-region-scene={String(region.region)}>
         <h2 id="titre-region" className="titre">{libelle}</h2>
+        {jouable ? null : <p className="vue-region__bientot" data-region-bientot="oui">Bientôt ! Joue d’abord là où il y a un rond jaune sur la carte.</p>}
         <ol
           className="vue-region__chemin"
           aria-label={libelle}

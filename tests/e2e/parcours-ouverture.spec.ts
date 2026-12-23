@@ -102,6 +102,20 @@ test.describe('la séquence d’ouverture', () => {
     await expect(page.locator('[data-ecran="ouverture"]')).toHaveCount(0);
   });
 
+  test('T64 — un joueur tout neuf commence par l’histoire, puis arrive au campement', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Créer un nouveau joueur' }).click();
+    await page.getByLabel('Ton prénom').fill('Neuf');
+    await page.getByRole('button', { name: 'C’est parti' }).click();
+    for (const tableau of sequence.tableaux) {
+      await expect(page.locator('[data-ecran="ouverture"]')).toHaveAttribute('data-tableau-courant', tableau.code);
+      await page.locator('[data-suite="ouverture"]').click();
+    }
+    await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
+    // T65 : le mur vide n'invite pas à toucher ce qui n'y est pas.
+    await expect(page.locator('[data-mur-message]')).toHaveAttribute('data-mur-message', 'vide');
+  });
+
   test('D35 — elle est trouvable depuis la carte, en un tap, et nommée', async ({ page }) => {
     await preparer(page);
     await allerALaCarte(page);

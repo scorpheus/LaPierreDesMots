@@ -116,6 +116,8 @@ interface Monte {
   readonly client: QueryClient;
   /** Les appels au rappel « ouvrir l'espace des parents ». */
   readonly accesParent: number[];
+  /** Les entrées dans l'histoire de la Pierre (T64). */
+  readonly histoires: string[];
 }
 
 function monter(): Monte {
@@ -124,14 +126,16 @@ function monter(): Monte {
   const magasin = creerMagasin(jeu);
   magasin.setState({ ecran: 'profils' } as never);
   const accesParent: number[] = [];
+  const histoires: string[] = [];
   render(
     <QueryClientProvider client={client}>
       <FournisseurJeu valeur={{ services: jeu, magasin }}>
-        <EcranProfils surAccesParent={() => accesParent.push(1)} />
+        <EcranProfils surAccesParent={() => accesParent.push(1)}
+          surNouveauJoueur={() => histoires.push(String(magasin.getState().profil?.prenom))} />
       </FournisseurJeu>
     </QueryClientProvider>
   );
-  return { magasin, client, accesParent };
+  return { magasin, client, accesParent, histoires };
 }
 
 /** Attend que la liste des profils soit là : les cartes viennent d'une requête. */
@@ -290,8 +294,15 @@ describe('la carte de profil RÉPOND au tap (M25)', () => {
     expect(magasin.getState().ecran).toBe('profils');
   });
 
+  it('T64 — un joueur déjà connu ne repasse pas par l’histoire', async () => {
+    const { magasin, histoires } = await monterEtAttendre();
+    fireEvent.click(document.querySelector('[data-profil="prf-1"]')!);
+    await waitFor(() => expect(magasin.getState().ecran).toBe('campement'));
+    expect(histoires).toEqual([]);
+  });
+
   it('la création demande un prénom et n’envoie rien tant qu’il est vide', async () => {
-    await monterEtAttendre();
+    const { histoires } = await monterEtAttendre();
     fireEvent.click(document.querySelector('[aria-label="Créer un nouveau joueur"]')!);
     const champ = document.querySelector<HTMLInputElement>('#prenom-nouveau');
     expect(champ, 'le formulaire de création ne s’ouvre pas').not.toBeNull();
@@ -304,6 +315,8 @@ describe('la carte de profil RÉPOND au tap (M25)', () => {
     await waitFor(() => {
       expect(creations).toEqual([{ prenom: 'Zoé', paletteVariante: 'clairiere' }]);
     });
+    // T64 : le nouveau joueur, une fois chargé, entre par l'histoire de la Pierre, une seule fois.
+    await waitFor(() => expect(histoires).toHaveLength(1));
   });
 });
 

@@ -161,6 +161,9 @@ function RacineOuProfils(): ReactElement {
       surAccesParent={() => {
         void naviguer({ to: CHEMINS.parent });
       }}
+      surNouveauJoueur={() => {
+        void naviguer({ to: CHEMINS.ouverture });
+      }}
     />
   );
 }

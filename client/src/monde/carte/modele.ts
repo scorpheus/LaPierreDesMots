@@ -9,6 +9,31 @@ export const ANCRES_CARTE: readonly (readonly [CodeRegion, number, number, strin
   ['cite-des-histoires', 160, 395, 'La Cité des Histoires']
 ];
 
+/** Le morceau de la carte peinte qui montre le mieux la région sur son bouton. */
+export const CENTRE_VIGNETTE: Readonly<Record<CodeRegion, readonly [number, number]>> = {
+  clairiere: [430, 330],
+  galeries: [1050, 550],
+  'marais-jumeau': [1050, 345],
+  'foret-muette': [975, 120],
+  volcan: [155, 580],
+  'cite-des-histoires': [130, 355]
+};
+
+/**
+ * T67 : l'image d'un bouton de la carte, découpée dans la carte peinte déjà chargée, en couleurs.
+ * `x` et `y` : le centre du morceau, dans le repère 1200 × 800 des ancres. `zoom` : la largeur de
+ * la carte entière, en largeurs de vignette.
+ */
+export function vignetteCarte(url: string, x: number, y: number, zoom = 6): Readonly<Record<'backgroundImage' | 'backgroundSize' | 'backgroundPosition', string>> {
+  const part = (centre: number, etendue: number): string =>
+    `${(Math.min(1, Math.max(0, (centre * etendue - 0.5) / (etendue - 1))) * 100).toFixed(1)}%`;
+  return {
+    backgroundImage: `url(${url})`,
+    backgroundSize: `${String(zoom * 100)}% auto`,
+    backgroundPosition: `${part(x / 1200, zoom)} ${part(y / 800, zoom / 1.5)}`
+  };
+}
+
 export const SVG_CARTE = 'habillages/carte/carte-monde-v3.svg';
 export const RASTER_CARTE = 'assets/decors/carte-six-regions.png';
 export const ANCRE_CONCLUSION = [600, 470] as const;

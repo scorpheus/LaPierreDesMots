@@ -279,7 +279,7 @@ export function EcranCampement({
         <div className="campement-introduction">
           <p className="campement-surtitre">Ton coin dans la forêt</p>
           <h1 className="titre campement-titre">Le campement</h1>
-          <p className="campement-accroche">Touche les choses qui t’intriguent, ou pars quand tu veux.</p>
+          <p className="campement-accroche">Touche les objets du dessin. Pour jouer, touche « On y va ! ».</p>
         </div>
 
         {/* D46 : le campement n'est JAMAIS sur le chemin obligatoire. On en repart en un tap. */}
@@ -449,8 +449,7 @@ export function EcranCampement({
               data-prochain-stade={suivant.stade.code}
               data-formes-restantes={String(suivant.formesRestantes)}
             >
-              Encore {suivant.formesRestantes} forme(s) et Gobi deviendra « {suivant.stade.libelle}{" "}
-              ».
+              Gagne encore {suivant.formesRestantes} {suivant.formesRestantes > 1 ? 'formes' : 'forme'} et Gobi grandit !
             </p>
           )}
         </section>

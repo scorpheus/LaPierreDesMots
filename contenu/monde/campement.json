@@ -60,7 +60,7 @@
     },
     {
       "id": "mur-des-noms",
-      "libelle": "le mur des noms",
+      "libelle": "le mur des lettres",
       "reaction": "replique",
       "animationUnique": true,
       "replique": "campement/mur-des-noms",

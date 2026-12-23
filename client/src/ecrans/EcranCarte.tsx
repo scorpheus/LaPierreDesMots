@@ -11,7 +11,7 @@ import { composerDansLaRegion } from '../monde/sortie-de-region.js';
 import { CarteMonde } from '../monde/carte/CarteMonde.js';
 import { ChoixCompagnon } from '../monde/carte/ChoixCompagnon.js';
 import { VueRegion } from '../monde/carte/VueRegion.js';
-import { ANCRES_CARTE, interieurDuSvg, libelleDeRegion, nombreReussis, SVG_CARTE } from '../monde/carte/modele.js';
+import { ANCRES_CARTE, CENTRE_VIGNETTE, interieurDuSvg, libelleDeRegion, nombreReussis, RASTER_CARTE, SVG_CARTE, vignetteCarte } from '../monde/carte/modele.js';
 import type { DestinationRegion } from '../monde/carte/modele.js';
 import '../styles/carte.css';
 
@@ -240,8 +240,21 @@ export function EcranCarte({
       <header className="entete-carte">
         <div><h1 className="titre">La carte du monde</h1></div>
         <div className="entete-carte__actions">
-          <button type="button" className="cible cible-secondaire" data-vers="campement" aria-label="Revenir au campement" onClick={quitterCarte}>Le campement</button>
-          <button type="button" className="cible cible-secondaire" aria-label="Changer de joueur" onClick={() => { annulerDemande(); magasin.getState().quitterProfil(); }}>Changer de joueur</button>
+          <button type="button" className="cible carte-bouton" data-vers="campement" aria-label="Revenir au campement" onClick={quitterCarte}>
+            <span aria-hidden="true" className="carte-bouton__image" style={{ backgroundImage: `url(${urlAsset('assets/campement/campement-v6.png')})`, backgroundSize: '240% auto', backgroundPosition: '66% 22%' }} />
+            <span>Le campement</span>
+          </button>
+          {surVoirOuverture === undefined ? null : <button type="button" className="cible carte-bouton" data-vers="ouverture" aria-label="Lire l’histoire de la Pierre" onClick={() => { annulerDemande(); surVoirOuverture(); }}>
+            <span aria-hidden="true" className="carte-bouton__image" style={vignetteCarte(urlAsset(RASTER_CARTE), 600, 470, 4)} />
+            <span>L’histoire</span>
+          </button>}
+          <button type="button" className="cible carte-bouton" aria-label="Changer de joueur" onClick={() => { annulerDemande(); magasin.getState().quitterProfil(); }}>
+            <svg aria-hidden="true" className="carte-bouton__image" viewBox="0 0 48 48" focusable="false">
+              <rect width="48" height="48" fill="var(--lagon)" />
+              <g fill="var(--parchemin)" stroke="var(--trait)" strokeWidth="2.5"><path d="M20 48c0-11 5-16 12-16s12 5 12 16Z" /><circle cx="32" cy="22" r="8" /><path fill="var(--soleil)" d="M3 48c0-11 5-16 12-16s12 5 12 16Z" /><circle cx="15" cy="22" r="8" /></g>
+            </svg>
+            <span>Changer de joueur</span>
+          </button>
         </div>
       </header>
       {regionChoisie !== null && destination !== null ? (
@@ -256,16 +269,14 @@ export function EcranCarte({
       ) : <>
         <section className="introduction-carte" aria-label="Choisir une destination">
           <div>
-            {profil === null ? null : <p>Bonjour {String(profil.prenom)} ! Le monde t’attend en gris : tu peux lui rendre ses couleurs.</p>}
-            {prochainDeblocage === null ? null : <p data-prochain-deblocage="oui">La prochaine région s’ouvrira quand la région actuelle sera entièrement coloriée.{prochainDeblocage.restant === null ? '' : ` Il reste ${String(prochainDeblocage.restant)} exercice${prochainDeblocage.restant > 1 ? 's' : ''} à découvrir.`}</p>}
+            {profil === null ? null : <p>Bonjour {String(profil.prenom)} ! <strong>Touche un rond jaune</strong> pour jouer et rendre ses couleurs au monde.</p>}
+            {prochainDeblocage === null ? null : <p data-prochain-deblocage="oui">Finis une région pour ouvrir la suivante.{prochainDeblocage.restant === null ? '' : ` Il reste ${String(prochainDeblocage.restant)} exercice${prochainDeblocage.restant > 1 ? 's' : ''} à découvrir.`}</p>}
           </div>
-          {surVoirOuverture === undefined ? null : <button type="button" className="cible cible-secondaire" data-vers="ouverture" aria-label="Écouter l’histoire de la Pierre" onClick={surVoirOuverture}>L’histoire de la Pierre</button>}
         </section>
         <section className="carte-monde" aria-label="Carte du monde">
           <CarteMonde regions={regions} noeudsAcquis={noeudsAcquis} decorSvg={requeteDecor.data} animationsDesactivees={animationsDesactivees} conclusionAccessible={monde !== null && conclusionCentraleAccessible(monde.carte)} surChoisirRegion={fixerRegionChoisie} surChoisirConclusion={() => fixerConclusionOuverte(true)} surAllerMaths={surAllerMaths} />
           <div className="carte-monde__legende">
             <h2 className="titre">Où veux-tu aller ?</h2>
-            {surAllerMaths === undefined ? null : <button type="button" className="cible carte-monde__destination" data-depart="mathematiques" onClick={surAllerMaths}>La Vallée des Nombres<span>Jouer avec les nombres</span></button>}
             {monde !== null && conclusionCentraleAccessible(monde.carte) ? <button type="button" className="cible carte-monde__destination" data-depart-conclusion="pierre" onClick={() => fixerConclusionOuverte(true)}>La Pierre t’attend !<span>Va au centre.</span></button> : null}
             {ANCRES_CARTE.map(([code, , , libelle]) => {
               const destinationListe = destinationDe(code);
@@ -274,8 +285,9 @@ export function EcranCarte({
                 !destinationListe.jouable ||
                 (!destinationListe.conseillee && destinationListe.noeudsAcquis.size === 0)
               ) return null;
-              return <button key={String(code)} type="button" className="cible carte-monde__destination" data-depart={String(code)} data-etape={`${String(destinationListe.rang)}/${String(destinationListe.region.noeuds.length)}`} onClick={() => fixerRegionChoisie(code)}>{libelle}<span data-restant={String(Math.round((1 - destinationListe.region.pourcentageColorie) * 100))} data-avancement-bouton="oui">{/* T28 : sur téléphone, la carte est trop petite pour lire son avancement ; le bouton le redit. */}{`${String(nombreReussis(destinationListe.region, destinationListe.noeudsAcquis))}\u00A0/\u00A0${String(destinationListe.region.noeuds.length)}`}</span></button>;
+              return <button key={String(code)} type="button" className="cible carte-monde__destination" data-depart={String(code)} data-etape={`${String(destinationListe.rang)}/${String(destinationListe.region.noeuds.length)}`} onClick={() => fixerRegionChoisie(code)}><span aria-hidden="true" className="carte-bouton__image" style={vignetteCarte(urlAsset(RASTER_CARTE), ...CENTRE_VIGNETTE[code])} /><span className="carte-monde__nom">{libelle}</span><span data-restant={String(Math.round((1 - destinationListe.region.pourcentageColorie) * 100))} data-avancement-bouton="oui">{/* T28 : sur téléphone, la carte est trop petite pour lire son avancement ; le bouton le redit. */}{`${String(nombreReussis(destinationListe.region, destinationListe.noeudsAcquis))}\u00A0/\u00A0${String(destinationListe.region.noeuds.length)}`}</span></button>;
             })}
+            {surAllerMaths === undefined ? null : <button type="button" className="cible carte-monde__destination" data-depart="mathematiques" onClick={surAllerMaths}><span aria-hidden="true" className="carte-bouton__image" style={{ backgroundImage: `url(${urlAsset('assets/mathematiques/chemins/riviere.webp')})`, backgroundSize: 'cover', backgroundPosition: 'center' }} /><span className="carte-monde__nom">La Vallée des Nombres</span><span>Les maths</span></button>}
           </div>
         </section>
       </>}

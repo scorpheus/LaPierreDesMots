@@ -47,36 +47,26 @@ export function MurDesNoms({ noms, surRejouer }: ProprietesMurDesNoms): ReactEle
   );
 
   return (
-    <section data-mur-des-noms="oui" aria-label="Le mur des noms">
+    <section data-mur-des-noms="oui" aria-label="Le mur des lettres">
       <h2 className="titre" style={{ fontSize: '1.2rem', margin: '0 0 0.5rem' }}>
-        Le mur des noms
+        Le mur des lettres
       </h2>
 
-      {nomChoisi === null ? (
-        <p
-          className="zone-lecture"
-          data-mur-message="instruction"
-          style={{ padding: '0.45rem 0.7rem', margin: '0 0 0.5rem' }}
-        >
-          Touche un nom pour l’ouvrir dans ton carnet.
-        </p>
-      ) : (
-        <p
-          className="zone-lecture"
-          data-mur-message="nom-choisi"
-          aria-live="polite"
-          style={{ padding: '0.45rem 0.7rem', margin: '0 0 0.5rem' }}
-        >
-          Tu as rencontré « {nomChoisi.texte} ». Ce nom est gravé sur ton mur.
-        </p>
-      )}
+      {/* T65 : un mur vide dit comment le remplir, il n'invite jamais à toucher ce qui n'y est pas. */}
+      <p
+        className="zone-lecture"
+        data-mur-message={noms.length === 0 ? 'vide' : nomChoisi === null ? 'instruction' : 'nom-choisi'}
+        aria-live="polite"
+        style={{ padding: '0.45rem 0.7rem', margin: '0 0 0.5rem' }}
+      >
+        {noms.length === 0
+          ? 'Joue dans la Clairière : les lettres que tu gagnes viendront s’écrire ici.'
+          : nomChoisi === null
+            ? 'Voici les lettres que tu as gagnées. Touche-les !'
+            : `Tu as gagné « ${nomChoisi.texte} ». C’est gravé sur ton mur.`}
+      </p>
 
-      {noms.length === 0 ? (
-        // Jamais un écran vide, jamais un reproche : le mur ATTEND, il ne manque pas.
-        <p className="zone-lecture" style={{ padding: '0.45rem 0.7rem', margin: 0 }}>
-          Le mur attend tes premiers noms. Ils s’y graveront tout seuls.
-        </p>
-      ) : (
+      {noms.length === 0 ? null : (
         <ul
           style={{
             listStyle: 'none',

@@ -161,9 +161,11 @@ export interface ProprietesEcranProfils {
    * écrans parent n'en font pas partie (défaut du contrat gelé, signalé par L2-F et L2-H).
    */
   readonly surAccesParent?: () => void;
+  /** T64 : un joueur tout neuf entre par l'histoire de la Pierre, avant le campement. */
+  readonly surNouveauJoueur?: () => void;
 }
 
-export function EcranProfils({ surAccesParent }: ProprietesEcranProfils = {}): ReactElement {
+export function EcranProfils({ surAccesParent, surNouveauJoueur }: ProprietesEcranProfils = {}): ReactElement {
   const magasin = useMagasin();
   const fileDAttente = useQueryClient();
   const [creationOuverte, fixerCreationOuverte] = useState(false);
@@ -172,14 +174,16 @@ export function EcranProfils({ surAccesParent }: ProprietesEcranProfils = {}): R
   const [chargementPour, fixerChargementPour] = useState<string | null>(null);
   const [erreurReprise, fixerErreurReprise] = useState<string | null>(null);
 
-  const charger = useCallback(async (profil: Profil): Promise<void> => {
+  const charger = useCallback(async (profil: Profil): Promise<boolean> => {
     fixerErreurReprise(null);
     fixerChargementPour(String(profil.id));
     try {
       await magasin.getState().chargerProfilEtReprise(profil);
+      return true;
     } catch {
       // L'ancien profil et son instantané restent disponibles si la sauvegarde ou la lecture échoue.
       fixerErreurReprise(`La partie de ${String(profil.prenom)} n'a pas pu être retrouvée. Réessaie.`);
+      return false;
     } finally {
       fixerChargementPour(null);
     }
@@ -211,7 +215,7 @@ export function EcranProfils({ surAccesParent }: ProprietesEcranProfils = {}): R
       await fileDAttente.invalidateQueries({ queryKey: ['profils'] });
       fixerCreationOuverte(false);
       fixerPrenomSaisi('');
-      await charger(profil);
+      if (await charger(profil)) surNouveauJoueur?.();
     }
   });
 

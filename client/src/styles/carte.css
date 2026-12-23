@@ -20,12 +20,23 @@
 .carte-monde__parchemin { inline-size: 100%; min-inline-size: 0; min-block-size: clamp(19rem, 62dvh, 46rem); display: grid; place-items: center; }
 .carte-monde__parchemin [data-scene-adaptative='carte'] { display: grid; inline-size: 100%; min-block-size: inherit; place-items: center; }
 .carte-monde__parchemin [data-parchemin] { max-inline-size: 1200px; max-block-size: 100%; }
-.carte-monde__legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; inline-size: min(100%, 64rem); padding: 0.5rem; border: 0.18rem solid var(--trait); border-radius: 999px; background: rgb(255 246 227 / 92%); box-shadow: 0 0.25rem 0 rgb(27 36 64 / 55%); }
-.carte-monde__legende h2 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-.carte-monde__destination { min-block-size: var(--cible-min); padding: 0.45rem 0.8rem; border-radius: 999px; }
-.carte-monde__destination > span { font-size: 0.76em; }
-/* T28 — l'avancement de la région, en gras, à côté de son nom (lisible même sur téléphone). */
-.carte-monde__destination > span[data-avancement-bouton] { margin-inline-start: 0.5em; font-size: 0.9em; font-weight: 700; }
+.carte-monde__legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; inline-size: min(100%, 64rem); padding: 0.5rem; border: 0.18rem solid var(--trait); border-radius: var(--rayon-carte); background: rgb(255 246 227 / 92%); box-shadow: 0 0.25rem 0 rgb(27 36 64 / 55%); }
+.carte-monde__legende h2 { flex: 1 0 100%; margin: 0; font-size: 1.15rem; line-height: 1.15; text-align: center; }
+/* T67 — des boutons à image, découpés dans les dessins du jeu (`vignetteCarte`). */
+.carte-bouton__image { flex: none; display: block; inline-size: 3rem; block-size: 3rem; border: 2px solid var(--trait); border-radius: .7rem; background-color: var(--parchemin); background-repeat: no-repeat; overflow: hidden; }
+.cible.carte-bouton { display: inline-flex; flex-direction: row; align-items: center; gap: .55rem; padding: .35rem .8rem .35rem .4rem; background: var(--parchemin); font-weight: 700; text-align: start; }
+.cible.carte-monde__destination { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-content: center; align-items: center; column-gap: .6rem; min-block-size: var(--cible-min); padding: .35rem .8rem .35rem .4rem; border-radius: 1.1rem; text-align: start; line-height: 1.15; }
+.carte-monde__destination > .carte-bouton__image { grid-row: 1 / span 2; }
+.carte-monde__destination > .carte-monde__nom { align-self: end; font-weight: 700; }
+.carte-monde__destination > span:last-child { align-self: start; font-size: .85em; }
+/* T28 — l'avancement de la région, en gras, sous son nom (lisible même sur téléphone). */
+.carte-monde__destination > span[data-avancement-bouton] { font-weight: 700; }
+/* T68 — l'onde du rond où l'on joue. */
+@keyframes pierre-carte-appel { 0% { opacity: .95; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.6); } }
+.carte-sceau-onde { transform-box: fill-box; transform-origin: center; animation: pierre-carte-appel 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .carte-sceau-onde { animation: none; } }
+.vue-region__scene > .vue-region__bientot { inline-size: fit-content; margin-block: .4rem 0; padding: .4rem 1rem; border-radius: 1rem; background: var(--parchemin); font-weight: 700; }
+.vue-region[data-jouable='non'] .vue-region__chemin, .vue-region[data-jouable='non'] .vue-region__decor { filter: grayscale(1); opacity: .6; }
 
 .vue-region { position: relative; min-block-size: min(68dvh, 45rem); align-items: stretch; gap: clamp(1rem, 3vw, 3rem); padding: clamp(1.25rem, 4vw, 3rem); border: var(--epaisseur-trait) solid var(--trait); border-radius: calc(var(--rayon-carte) * 1.4); background: var(--parchemin); box-shadow: var(--ombre-bd); overflow: hidden; isolation: isolate; }
 .vue-region__decor { position: absolute; z-index: 0; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0.8; }
@@ -83,8 +94,13 @@
   .entete-carte { align-items: center; gap: .5rem; }
   .entete-carte > div:first-child { min-inline-size: 0; flex: 1; }
   .entete-carte h1 { font-size: clamp(1.25rem, 3.5vw, 1.75rem); line-height: 1.1; }
-  .entete-carte__actions { display: grid; grid-template-columns: repeat(2, minmax(64px, 1fr)); flex: 0 0 clamp(128px, 38vw, 280px); gap: .35rem; }
-  .entete-carte__actions .cible { min-block-size: var(--cible-min); min-inline-size: var(--cible-min); padding: .25rem; font-size: .78rem; line-height: 1.05; }
+  .entete-carte__actions { display: grid; grid-template-columns: repeat(3, minmax(64px, 1fr)); flex: 0 0 clamp(246px, 48vw, 380px); gap: .35rem; }
+  .entete-carte__actions .cible { min-block-size: var(--cible-min); min-inline-size: var(--cible-min); padding: .25rem; flex-direction: column; justify-content: center; gap: .15rem; font-size: .72rem; line-height: 1; text-align: center; }
+  .entete-carte__actions .carte-bouton__image { inline-size: 2rem; block-size: 2rem; border-radius: .5rem; }
+}
+@media (max-width: 540px) {
+  .entete-carte__actions .cible { padding: .2rem 0; font-size: .6rem; letter-spacing: 0; }
+  .entete-carte__actions .cible > span:last-child { max-inline-size: 6.5em; }
 }
 
 /* T14 (2026-10-09) — PC portable et écrans paysage peu hauts (1366×768, 1280×720, 1920×1080).
@@ -99,5 +115,6 @@
   .carte-monde { min-block-size: 0; flex-direction: row; align-items: stretch; }
   .carte-monde__parchemin { flex: 1 1 0; min-inline-size: 0; min-block-size: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
   .carte-monde__parchemin [data-parchemin] { block-size: 100%; }
-  .carte-monde__legende { flex: 0 0 clamp(14rem, 20vw, 18rem); inline-size: auto; flex-direction: column; flex-wrap: nowrap; justify-content: center; align-self: center; border-radius: var(--rayon-carte); }
+  .carte-monde__legende { flex: 0 0 clamp(14rem, 20vw, 18rem); inline-size: auto; flex-direction: column; flex-wrap: nowrap; justify-content: center; align-self: center; }
+  .carte-monde__legende h2 { flex: none; }
 }

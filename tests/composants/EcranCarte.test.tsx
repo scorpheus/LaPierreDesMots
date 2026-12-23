@@ -420,6 +420,7 @@ describe('une prise n’existe que si elle répond (M23)', () => {
   it('taper une région voilée ne demande RIEN, et n’affiche aucun reproche', async () => {
     await monterEtAttendre();
     fireEvent.click(prise('volcan')!);
+    expect(document.querySelector('.vue-region [data-region-bientot]')?.textContent).toContain('rond jaune');
     expect(paquetsDemandes).toEqual([]);
     expect(document.querySelectorAll('[data-etat="echec"]')).toHaveLength(0);
     expect(document.body.textContent).not.toMatch(/verrouill|interdit|pas le droit/iu);
@@ -482,6 +483,13 @@ describe('la carte montre le VIDE restant (D25, point 3)', () => {
     expect(etats.get('clairiere')).toBe('terminee');
     expect(etats.get('galeries')).toBe('ouverte');
     expect(etats.get('volcan')).toBe('voilee');
+    // T68 : seul un rond ouvert appelle le doigt ; une région fermée dit « Bientôt », sans compteur.
+    const dans = (region: string, prise: string): Element | null => document.querySelector(`[data-region="${region}"] ${prise}`);
+    expect(dans('galeries', '[data-sceau-jouer]')).not.toBeNull();
+    expect(dans('galeries', '[data-region-bientot]')).toBeNull();
+    expect(dans('volcan', '[data-sceau-jouer]')).toBeNull();
+    expect(dans('volcan', '[data-region-bientot]')?.textContent).toBe('Bientôt');
+    expect(dans('volcan', '[data-avancement-region]')).toBeNull();
     // Trois valeurs distinctes : un rendu unique pour les six serait M23 sous sa forme large.
     expect(new Set(etats.values()).size).toBe(3);
   });
