@@ -1,0 +1,108 @@
+/** Les six chemins : où en est l'enfant, ce qu'il ouvre, et l'inscription des pierres finies. */
+import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
+import type { CodeStadeGobi, Profil } from '@pierre/partage';
+import { etoilesChemin, type CodeChemin, type EtatChemins, type FinirPierre, type PartieChemin, type PortApiMaths } from '@pierre/partage/mathematiques';
+import { apiMathematiques, lireMonde } from '../../api/client.js';
+import { useServices } from '../../etat/services.js';
+import { prechargerImagesChemins } from './dessins.js';
+import { EcranPierre } from './EcranPierre.js';
+import { EcranChemin, EntreeVallee, PierreReussie } from './EcransVallee.js';
+import '../../styles/activites.css';
+import '../../activite/socle.css';
+import './chemins.css';
+
+type Vue =
+  | { readonly nom: 'vallee' }
+  | { readonly nom: 'chemin'; readonly chemin: CodeChemin }
+  | { readonly nom: 'pierre'; readonly chemin: CodeChemin; readonly rang: number }
+  | { readonly nom: 'reussite'; readonly chemin: CodeChemin; readonly etoiles: number };
+
+export interface ProprietesParcoursChemins {
+  readonly profil: Profil;
+  readonly surRetour: () => void;
+  readonly apiMaths?: Pick<PortApiMaths, 'lireChemins' | 'finirPierre'>;
+  readonly chargerStade?: (profilId: Profil['id']) => Promise<CodeStadeGobi>;
+}
+const stadeDuMonde = async (profilId: Profil['id']): Promise<CodeStadeGobi> => (await lireMonde(profilId)).gobi.stade;
+
+/** La pierre finie se voit tout de suite, même si la sauvegarde attend. */
+function avecPierre(etat: EtatChemins, chemin: CodeChemin, rang: number, etoiles: number): EtatChemins {
+  const avant = etat.pierres.find((p) => p.chemin === chemin && p.rang === rang)?.etoiles ?? 0;
+  return { ...etat, pierres: [...etat.pierres.filter((p) => p.chemin !== chemin || p.rang !== rang), { chemin, rang, etoiles: Math.max(avant, etoiles) }] };
+}
+
+export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques, chargerStade = stadeDuMonde }: ProprietesParcoursChemins): ReactElement {
+  const services = useServices();
+  const profilId = String(profil.id);
+  const [etat, fixerEtat] = useState<EtatChemins | null>(null);
+  const [vue, fixerVue] = useState<Vue>({ nom: 'vallee' });
+  const [dernier, fixerDernier] = useState<CodeChemin>('riviere');
+  const [stade, fixerStade] = useState<CodeStadeGobi>('oeuf');
+  const [probleme, fixerProbleme] = useState<'lecture' | 'ecriture' | null>(null);
+  /** Les pierres finies pas encore inscrites, dans l'ordre : la deuxième n'existe qu'après la première. */
+  const attente = useRef<FinirPierre[]>([]);
+  const envoi = useRef(false);
+  const ordre = useRef(0);
+
+  const lire = useCallback(async (): Promise<void> => {
+    try {
+      const lu = await apiMaths.lireChemins(profilId);
+      if (!lu.ok) throw new Error(lu.erreur.code);
+      fixerEtat(lu.valeur);
+      fixerProbleme(null);
+    } catch { fixerProbleme('lecture'); }
+  }, [apiMaths, profilId]);
+  useEffect(() => { void lire(); }, [lire]);
+  useEffect(() => { prechargerImagesChemins(); }, []);
+  useEffect(() => {
+    let vivant = true;
+    void chargerStade(profil.id).then((lu) => { if (vivant) fixerStade(lu); }).catch(() => undefined);
+    return () => { vivant = false; };
+  }, [chargerStade, profil.id]);
+
+  const inscrire = useCallback(async (): Promise<void> => {
+    if (envoi.current) return;
+    envoi.current = true;
+    try {
+      while (attente.current.length > 0) {
+        const resultat = await apiMaths.finirPierre(attente.current[0]!);
+        if (!resultat.ok && resultat.erreur.code === 'stockage') throw new Error('stockage');
+        attente.current.shift();
+        if (!resultat.ok) { attente.current = []; await lire(); return; }
+        // L'état lu ne connaît pas encore les pierres qui attendent : il ne remplace l'écran qu'à la fin.
+        if (attente.current.length === 0) fixerEtat(resultat.valeur);
+      }
+      fixerProbleme(null);
+    } catch { fixerProbleme('ecriture'); }
+    finally { envoi.current = false; }
+  }, [apiMaths, lire]);
+
+  const finie = (chemin: CodeChemin, rang: number, partie: PartieChemin): void => {
+    if (etat === null) return;
+    const etoiles = etoilesChemin(partie);
+    ordre.current += 1;
+    attente.current.push({ profilId, generationMaths: etat.generationMaths, chemin, rang, erreurs: partie.erreurs, aideUtilisee: partie.aideUtilisee,
+      cleGeste: `chemin:${profilId}:${chemin}:${String(rang)}:${String(ordre.current)}:${String(services.horloge.maintenant())}` });
+    fixerEtat(avecPierre(etat, chemin, rang, etoiles));
+    fixerVue({ nom: 'reussite', chemin, etoiles });
+    void inscrire();
+  };
+
+  const message = probleme === null ? null : (
+    <div className="chemin-message" role="alert">
+      <p>{probleme === 'lecture' ? 'Le carnet des nombres ne s’ouvre pas encore.' : 'La sauvegarde attend encore.'}</p>
+      <button type="button" className="cible" onClick={() => { void (probleme === 'lecture' ? lire() : inscrire()); }}>Réessayer</button>
+    </div>
+  );
+  const ouvrir = (chemin: CodeChemin): void => { fixerDernier(chemin); fixerVue({ nom: 'chemin', chemin }); };
+  const commun = { pierres: etat?.pierres ?? [], stade, message };
+
+  switch (vue.nom) {
+    case 'vallee': return <EntreeVallee {...commun} dernier={dernier} pret={etat !== null} surChoix={ouvrir} surRetour={surRetour} />;
+    case 'chemin': return <EcranChemin {...commun} chemin={vue.chemin} surRetour={() => { fixerVue({ nom: 'vallee' }); }}
+      surPierre={(rang) => { fixerVue({ nom: 'pierre', chemin: vue.chemin, rang }); }} />;
+    case 'pierre': return <EcranPierre key={`${vue.chemin}-${String(vue.rang)}`} chemin={vue.chemin} rang={vue.rang} stade={stade}
+      surQuitter={() => { ouvrir(vue.chemin); }} surFinie={(partie) => { finie(vue.chemin, vue.rang, partie); }} />;
+    case 'reussite': return <PierreReussie chemin={vue.chemin} etoiles={vue.etoiles} message={message} surContinuer={() => { ouvrir(vue.chemin); }} />;
+  }
+}

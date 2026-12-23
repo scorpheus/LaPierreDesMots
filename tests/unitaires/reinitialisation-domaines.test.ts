@@ -6,7 +6,7 @@ describe('remise à zéro par domaine — Vallée §9.3', () => {
     expect(estPorteeReinitialisation('maths')).toBe(true);
     for (const table of ['sessions_projets_maths', 'instances_maths', 'actions_maths',
       'reprises_maths', 'tentatives_maths', 'progression_maths', 'progression_projets_maths',
-      'recompenses_maths', 'preferences_niveaux_maths']) {
+      'recompenses_maths', 'preferences_niveaux_maths', 'pierres_chemins_maths']) {
       expect(porteeEfface('maths', table)).toBe(true);
       expect(porteeEfface('lecture', table)).toBe(false);
     }

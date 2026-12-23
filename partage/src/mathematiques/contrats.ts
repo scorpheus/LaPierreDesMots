@@ -3,6 +3,7 @@ import type {
   NiveauMaths, PreferenceNiveauMaths, ProjetMathsId, ProgressionProjetMaths, RepriseMaths, ResultatApiMaths,
   TentativeMaths, TerminerPartieMaths, ValidationMaths,
 } from './types.js';
+import type { EtatChemins, FinirPierre } from './chemins/progression.js';
 import type { ProgressionMathsLue, RecompenseMathsLue } from '../base/depots/mathematiques.js';
 
 /** Les deux ports (HTTP et PWA) exposent les mêmes opérations et les mêmes conflits. */
@@ -16,6 +17,9 @@ export interface PortApiMaths {
   pause(commande: EcritureMaths): Promise<ResultatApiMaths<ResultatPartieMaths>>;
   terminer(commande: TerminerPartieMaths): Promise<ResultatApiMaths<ConclusionMaths>>;
   lireBilanParent(profilId: string): Promise<ResultatApiMaths<readonly BilanParentMaths[]>>;
+  /** Les six chemins (23 déc. 2026) : pierres finies et meilleures étoiles. */
+  lireChemins(profilId: string): Promise<ResultatApiMaths<EtatChemins>>;
+  finirPierre(commande: FinirPierre): Promise<ResultatApiMaths<EtatChemins>>;
 }
 export interface EtatMaths {
   readonly generationMaths: number;

@@ -1,0 +1,339 @@
+/*
+ * Les six chemins de la Vallée. Le cadre (en-tête, scène, guide) est celui du socle d'activité :
+ * ici, seulement ce qui est propre aux chemins. Les tailles suivent la scène (`cq*`).
+ */
+
+/* ── Le paysage qui reprend ses couleurs ── */
+.chemin-paysage { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.chemin-paysage > div { position: absolute; inset: 0; background-position: center; background-size: cover; }
+.chemin-paysage__gris { filter: grayscale(1) contrast(0.62) brightness(1.18); }
+
+@property --part { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+.chemin-paysage__couleur {
+  --sens: to right;
+  transition: --part 900ms ease;
+  -webkit-mask-image: linear-gradient(var(--sens), #000 calc(var(--part) - 9%), transparent var(--part));
+  mask-image: linear-gradient(var(--sens), #000 calc(var(--part) - 9%), transparent var(--part));
+}
+
+@media (orientation: portrait) { .chemin-paysage__couleur { --sens: to top; } }
+
+.chemin-lieu {
+  margin: 0;
+  padding: 0.05rem 0.9rem;
+  border-radius: 999px;
+  background: var(--parchemin);
+  font-family: var(--font-interface);
+  font-size: var(--socle-texte-interface);
+  font-weight: 700;
+}
+
+.chemin-message {
+  position: absolute;
+  inset: auto 0 var(--socle-espace);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2rem);
+  margin-inline: auto;
+  padding: 0.4rem 0.6rem 0.5rem 1.2rem;
+  border: 3px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--parchemin);
+  font-size: var(--socle-texte-interface);
+}
+
+.chemin-message p { margin: 0; }
+
+.ecran-chemin .porteur-moteur { container: chemin / size; }
+
+/* ── L'entrée de la Vallée : six cartes ── */
+.chemin-portes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.4cqmin, 26px);
+  block-size: 100%;
+  padding: clamp(8px, 2cqmin, 22px);
+  padding-block-end: clamp(14px, 2.6cqmin, 28px);
+}
+
+.cible.chemin-porte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  gap: 0;
+  align-items: center;
+  justify-items: center;
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding: 0 0 clamp(4px, 1.2cqmin, 12px);
+  overflow: hidden;
+  text-align: center;
+}
+
+.chemin-porte__vue {
+  position: relative;
+  align-self: stretch;
+  justify-self: stretch;
+  border-block-end: var(--epaisseur-trait) solid var(--trait);
+  background-position: 50% 42%;
+  background-size: cover;
+}
+
+.chemin-porte__vue > img { position: absolute; inset: auto 2% 0 auto; block-size: min(76%, 130px); }
+
+.chemin-porte__signe {
+  position: absolute;
+  inset: 6% auto auto 3%;
+  display: grid;
+  place-items: center;
+  min-inline-size: 2em;
+  block-size: 1.7em;
+  padding-inline: 0.35em;
+  border: 4px solid var(--trait);
+  border-radius: 2em;
+  background: var(--soleil);
+  font-size: clamp(1.2rem, 4.2cqmin, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chemin-porte b { font-size: clamp(1.25rem, 4.4cqmin, 2.4rem); line-height: 1.25; }
+.chemin-porte__invitation { font-family: var(--font-lecture); font-size: clamp(1.05rem, 2.9cqmin, 1.6rem); line-height: 1.25; }
+.chemin-porte__pas { display: flex; gap: 6px; margin-block-start: 5px; }
+.chemin-porte__pas i { inline-size: 20px; block-size: 14px; border: 3px solid var(--trait); border-radius: 50%; background: #fff; }
+.chemin-porte__pas i[data-faite='oui'] { background: #3ddc97; }
+
+/* ── Le chemin : six pierres posées sur le paysage ── */
+.chemin-pierres { position: relative; block-size: 100%; margin: 0; padding: 0; list-style: none; }
+.chemin-pierres > li { position: absolute; left: var(--xc); top: var(--yc); inline-size: 0; block-size: 0; }
+
+.cible.chemin-pierre {
+  --l: clamp(82px, 15cqmin, 128px);
+  position: absolute;
+  inline-size: var(--l);
+  block-size: calc(var(--l) * 0.8);
+  min-block-size: 0;
+  padding: 0;
+  border-width: 5px;
+  border-radius: 50%;
+  background: #c3cbd4;
+  box-shadow: 0 10px 0 #55606e, 0 10px 0 4px var(--trait);
+  color: #3d4757;
+  font-size: calc(var(--l) * 0.42);
+  font-weight: 700;
+  translate: -50% -50%;
+}
+
+.cible.chemin-pierre:disabled, .cible.chemin-porte:disabled { cursor: default; opacity: 1; }
+.cible.chemin-pierre[data-etat='finie'] { background: #8be3bb; color: var(--trait); box-shadow: 0 10px 0 #2f9d6c, 0 10px 0 4px var(--trait); }
+
+.cible.chemin-pierre[data-etat='ici'] {
+  --l: clamp(104px, 21cqmin, 184px);
+  background: var(--soleil);
+  color: var(--trait);
+  box-shadow: 0 12px 0 #c98a00, 0 12px 0 4px var(--trait);
+}
+
+.chemin-pierres__gobi {
+  position: absolute;
+  inline-size: clamp(76px, 19cqmin, 160px);
+  max-inline-size: none;
+  pointer-events: none;
+  --cote: var(--cc);
+  translate: calc(-50% + var(--cote) * clamp(88px, 19cqmin, 166px)) -72%;
+}
+
+.chemin-pierres .chemin-etoiles { position: absolute; translate: -50% 0; top: clamp(30px, 6.6cqmin, 58px); --etoile: clamp(22px, 5cqmin, 36px); }
+.chemin-etoiles { display: inline-flex; gap: 2px; }
+.chemin-etoiles svg { inline-size: var(--etoile, 40px); block-size: var(--etoile, 40px); }
+
+@media (orientation: portrait) {
+  .chemin-portes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .chemin-pierres > li { left: var(--xd); top: var(--yd); }
+  .chemin-pierres__gobi { --cote: var(--cd); }
+}
+
+/* ── La pierre finie ── */
+.chemin-reussite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3cqmin, 30px);
+  block-size: 100%;
+  background: radial-gradient(circle at 50% 50%, rgb(255 246 227 / 94%) 0, rgb(255 246 227 / 60%) 36%, transparent 66%);
+}
+
+.chemin-reussite .chemin-etoiles { gap: 14px; --etoile: clamp(56px, 17cqmin, 124px); }
+.chemin-reussite img { max-block-size: 40cqh; }
+.chemin-reussite .cible { min-inline-size: 13rem; min-block-size: 5rem; font-size: 1.8rem; font-weight: 700; }
+
+/* ── Un exercice : le dessin et ce qu'on touche ── */
+.chemin-dessin { inline-size: 100%; block-size: 100%; overflow: visible; filter: drop-shadow(0 5px 0 rgb(27 36 64 / 32%)); user-select: none; -webkit-user-select: none; }
+.chemin-dessin text { font-family: var(--font-lecture); font-weight: 700; }
+.chemin-touchable { cursor: pointer; outline: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.chemin-touchable:focus-visible { filter: drop-shadow(0 0 5px #1465c0) drop-shadow(0 0 5px #1465c0); }
+
+/* T42 : la réponse montrée par l'aide, du bleu de tous les jeux (`.aide-cible`). */
+.chemin-touchable--cible { filter: drop-shadow(0 0 8px var(--lagon)) drop-shadow(0 0 4px var(--lagon)) drop-shadow(0 0 3px var(--lagon)) drop-shadow(0 0 1px #0d6fae); }
+
+.disposition-moteur[data-moteur='chemin'] > .disposition-moteur__reserve { container-type: inline-size; align-self: safe center; }
+
+.cible.chemin-reponse {
+  min-inline-size: 0;
+  padding: 0.25rem;
+  font-family: var(--font-lecture);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chemin-reponse[data-juste='oui'] { background-color: #8be3bb; }
+.chemin-reponse[data-pris='oui'] { opacity: 0.3; }
+
+.chemin-pave { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-block-end: 6px; }
+.chemin-pave .chemin-touche { min-block-size: clamp(60px, 13cqh, 118px); font-size: clamp(2rem, 7cqmin, 3.8rem); }
+.chemin-pave .chemin-touche:last-child { grid-column: 1 / -1; }
+
+.chemin-tuiles { display: grid; gap: 14px; padding-block-end: 6px; }
+.chemin-tuile { min-block-size: clamp(76px, 16cqh, 150px); font-size: clamp(1.7rem, 15cqi, 3.4rem); }
+.chemin-tuile > svg { inline-size: 1.25em; block-size: 1.25em; }
+/* La place de l'image est réservée : le prix ne bouge pas quand elle arrive. */
+.chemin-tuile > img { inline-size: min(100%, 104px, 12cqh); aspect-ratio: 1; min-block-size: 0; }
+.chemin-dessinees .chemin-tuile { position: relative; }
+.chemin-dessinees .chemin-tuile > svg { inline-size: clamp(78px, 19cqh, 170px); block-size: clamp(78px, 19cqh, 170px); }
+.chemin-part-dite { position: absolute; inset: 0; display: grid; place-content: center; }
+.chemin-part-dite svg { inline-size: 74px; block-size: 104px; border: 5px solid #e8740c; border-radius: 16px; background: #fff; }
+
+.chemin-pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chemin-pieces .chemin-tuile { min-block-size: clamp(76px, 18cqh, 132px); }
+.chemin-pieces .chemin-tuile > svg { inline-size: 100%; block-size: clamp(66px, 15cqh, 112px); }
+
+.chemin-etal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chemin-etal .chemin-tuile { flex-direction: column; gap: 4px; padding-block: 6px 10px; font-size: clamp(1.4rem, 12cqi, 2.4rem); }
+
+.chemin-planches .chemin-tuile { justify-content: start; padding: 8px; }
+.chemin-planche { display: grid; place-items: center; min-block-size: clamp(56px, 11cqh, 84px); border: 5px solid #6b431c; border-radius: 8px; background: repeating-linear-gradient(0deg, #e0a55a 0 20px, #c4853d 20px 24px); }
+
+.chemin-heure, .chemin-a-planter { display: flex; justify-content: center; gap: 0.1em; inline-size: fit-content; margin: 0 auto; padding: 0.2em 0.25em; border: 4px solid var(--trait); border-radius: var(--rayon-carte); background: var(--parchemin); font-family: var(--font-lecture); font-size: clamp(2rem, 19cqi, 4.4rem); line-height: 1.2; white-space: nowrap; }
+.chemin-heure b { padding-inline: 0.14em; border: 5px solid transparent; border-radius: 0.25em; }
+.chemin-heure b[data-etat='ici'], .chemin-recoltes li[data-etat='ici'] { border-color: #e79a00; background: #ffe9a8; }
+.chemin-heure b[data-etat='ok'], .chemin-recoltes li[data-etat='ok'] { background: #d5f7e7; }
+.chemin-a-planter { padding-inline: 0.5em; font-size: clamp(2.6rem, 26cqi, 5.6rem); }
+
+.chemin-recoltes { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.chemin-recoltes li { display: flex; align-items: center; justify-content: center; gap: 0.2em; padding: 0.1em; border: 5px solid var(--trait); border-radius: var(--rayon-carte); background: var(--parchemin); font-family: var(--font-lecture); font-size: clamp(1.9rem, 16cqi, 3.6rem); line-height: 1.2; }
+.chemin-recoltes img { inline-size: 1.3em; }
+
+/* Debout, ou sur petit écran : la réserve est sous la scène, en rangées. */
+@container scene (aspect-ratio <= 1.15) {
+  .chemin-pave { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .chemin-pave .chemin-touche { min-block-size: clamp(60px, 9.4cqh, 104px); }
+  .chemin-pave .chemin-touche:last-child { grid-column: auto; }
+  /* Sur cinq colonnes, les chiffres se lisent dans l'ordre : 1 2 3 4 5, puis 6 7 8 9 0. */
+  .chemin-pave .chemin-touche:nth-child(-n + 3) { order: 3; }
+  .chemin-pave .chemin-touche:nth-child(n + 4):nth-child(-n + 6) { order: 2; }
+  .chemin-pave .chemin-touche:nth-child(n + 7):nth-child(-n + 9) { order: 1; }
+  .chemin-pave .chemin-touche:last-child { order: 4; }
+  .chemin-tuiles { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .chemin-tuile { font-size: clamp(1.4rem, 7.6cqi, 3.6rem); }
+  .chemin-dessinees .chemin-tuile > svg { inline-size: min(100%, 176px); block-size: auto; }
+  .chemin-pieces { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chemin-etal { grid-template-columns: none; }
+  .chemin-etal .chemin-tuile { font-size: clamp(1.3rem, 6cqi, 2.8rem); }
+  .chemin-planches { grid-auto-flow: row; }
+  .chemin-heure { font-size: clamp(2.4rem, 11cqi, 4.8rem); }
+  .chemin-a-planter { font-size: clamp(2.8rem, 14cqi, 6rem); }
+  .chemin-recoltes { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .chemin-recoltes li { font-size: clamp(1.7rem, 9cqi, 3.8rem); }
+}
+
+/* ── Petit écran : la page défile (socle), la scène garde le format du dessin ── */
+@media (max-width: 600px), (max-height: 500px) {
+  .ecran-chemin .porteur-moteur { container-type: inline-size; }
+  .ecran-chemin .disposition-moteur > .disposition-moteur__scene { block-size: auto; min-block-size: 0; }
+  .chemin-dessin { block-size: auto; max-block-size: 74svh; }
+  .chemin-dessin--haut { max-block-size: none; }
+  .chemin-portes { grid-template-rows: none; grid-auto-rows: minmax(190px, 30svh); block-size: auto; }
+  .chemin-pierres, .chemin-reussite { min-block-size: 68svh; }
+  .chemin-reussite img { max-block-size: 28svh; }
+}
+
+@media (max-width: 600px) {
+  .chemin-pave { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .chemin-pave .chemin-touche:last-child { grid-column: auto; }
+  /* Sur cinq colonnes, les chiffres se lisent dans l'ordre : 1 2 3 4 5, puis 6 7 8 9 0. */
+  .chemin-pave .chemin-touche:nth-child(-n + 3) { order: 3; }
+  .chemin-pave .chemin-touche:nth-child(n + 4):nth-child(-n + 6) { order: 2; }
+  .chemin-pave .chemin-touche:nth-child(n + 7):nth-child(-n + 9) { order: 1; }
+  .chemin-pave .chemin-touche:last-child { order: 4; }
+  .chemin-pave .chemin-touche { min-block-size: 64px; font-size: 2rem; }
+  .chemin-tuiles { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  .chemin-tuile { font-size: clamp(1.3rem, 7.6cqi, 2.4rem); }
+  .chemin-dessinees .chemin-tuile > svg { inline-size: 100%; block-size: auto; }
+  .chemin-pieces { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chemin-etal { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chemin-etal .chemin-tuile { font-size: 1.25rem; }
+  .chemin-planches { grid-auto-flow: row; }
+  .chemin-recoltes { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .chemin-recoltes li { font-size: clamp(1.4rem, 8cqi, 2.4rem); }
+}
+
+/* ── Les mouvements : l'erreur et la réussite se voient dans la scène ── */
+@media (prefers-reduced-motion: no-preference) {
+  .chemin-bascule { transition: transform 500ms ease-in-out; }
+  .cible.chemin-pierre[data-etat='ici']::before { content: ''; position: absolute; inset: -12px; border: 9px solid var(--soleil); border-radius: 50%; animation: chemin-halo 1.6s ease-out infinite; }
+  .ecran-chemin[data-animations='vives'] .chemin-reponse[data-refusee='oui'] { animation: chemin-non 340ms ease-in-out; }
+  .ecran-chemin[data-animations='vives'] .chemin-arrive { animation: chemin-arrive 280ms ease-out backwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-repart { animation: chemin-repart 1200ms ease-in-out forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-retombe { animation: chemin-retombe 1400ms ease-in-out forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-attend-puis-tombe { animation: chemin-attend-puis-tombe 1400ms ease-in forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-coule { animation: chemin-coule 1050ms ease-in-out; }
+  .ecran-chemin[data-animations='vives'] .chemin-saute { animation: chemin-saute 720ms ease-in-out forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-pose { animation: chemin-pose 420ms ease-out; }
+  .ecran-chemin[data-animations='vives'] .chemin-planche-courte { animation: chemin-planche-courte 1450ms ease-in-out forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-planche-longue { animation: chemin-planche-longue 1450ms ease-in-out forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-traverse { animation: chemin-traverse 1200ms ease-in-out 450ms forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-battant { animation: chemin-battant 700ms ease-in-out forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-train { animation: chemin-train 1000ms ease-in-out forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-train--revient { animation: chemin-train-revient 2250ms ease-in-out forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-tombe-cote { transform-box: fill-box; transform-origin: 50% 100%; animation: chemin-tombe-cote 1450ms ease-in forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-efface { animation: chemin-efface 1050ms ease-in forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-sac { animation: chemin-sac 260ms ease-out calc(var(--rang) * 34ms) backwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-morceau { animation: chemin-morceau 1000ms ease-in-out; }
+  .ecran-chemin[data-animations='vives'] .chemin-morceau--court { animation: chemin-morceau 1000ms ease-in-out, chemin-morceau-court 500ms ease-in 1750ms forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-morceau--long { animation: chemin-morceau 1000ms ease-in-out, chemin-morceau-long 500ms ease-in 1750ms forwards; }
+}
+
+.chemin-battant--gauche { --ouvre: -146px; }
+.chemin-battant--droite { --ouvre: 146px; }
+
+/* Sans mouvement permis, la porte et le train sont directement arrivés. */
+.chemin-battant { transform: translateX(var(--ouvre)); }
+
+@keyframes chemin-halo { from { opacity: 1; transform: scale(0.96); } to { opacity: 0; transform: scale(1.16); } }
+@keyframes chemin-non { 25% { translate: -8px 0; } 50% { translate: 8px 0; } 75% { translate: -5px 0; } }
+@keyframes chemin-arrive { from { transform: translateY(170px); } }
+@keyframes chemin-repart { 0% { transform: translateY(260px); } 30%, 58% { transform: none; } 100% { transform: translate(120px, 420px) rotate(200deg); } }
+@keyframes chemin-retombe { 0% { transform: translateY(170px); } 28%, 64% { transform: none; } 100% { transform: translateY(190px); } }
+@keyframes chemin-attend-puis-tombe { 0%, 68% { transform: none; opacity: 1; } 100% { transform: translateY(190px); opacity: 0; } }
+@keyframes chemin-coule { 0%, 100% { transform: none; opacity: 1; } 35%, 65% { transform: translateY(58px); opacity: 0.1; } }
+@keyframes chemin-saute { 50% { transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2 - 110px)); } 100% { transform: translate(var(--dx), var(--dy)); } }
+@keyframes chemin-pose { from { transform: translateY(190px); } }
+@keyframes chemin-planche-courte { 0% { transform: translateY(190px); } 32%, 60% { transform: none; } 80%, 100% { transform: translateY(130px); } }
+@keyframes chemin-planche-longue { 0% { transform: translateY(190px); } 32%, 60% { transform: none; } 80%, 100% { transform: translateY(-34px); } }
+@keyframes chemin-traverse { to { transform: translateX(596px); } }
+@keyframes chemin-battant { from { transform: none; } }
+@keyframes chemin-train { to { transform: translateX(var(--dx)); } }
+@keyframes chemin-train-revient { 0%, 100% { transform: none; } 44%, 76% { transform: translateX(var(--dx)); } }
+@keyframes chemin-tombe-cote { 0% { transform: translateY(-110px); } 20%, 34% { transform: none; } 78%, 100% { transform: rotate(84deg); } }
+@keyframes chemin-efface { 0%, 50% { transform: none; opacity: 1; } 100% { transform: translateY(90px); opacity: 0; } }
+@keyframes chemin-sac { from { transform: translateY(-190px); opacity: 0; } }
+@keyframes chemin-morceau { 0%, 28% { transform: translate(var(--dx), 188px); } 100% { transform: none; } }
+@keyframes chemin-morceau-court { to { transform: translateY(330px) rotate(8deg); } }
+@keyframes chemin-morceau-long { to { transform: translateY(-150px); } }

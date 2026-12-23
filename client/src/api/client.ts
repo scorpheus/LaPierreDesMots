@@ -73,6 +73,8 @@ export const apiMathematiques: PortApi['mathematiques'] = {
     () => port.mathematiques.choisirNiveau(commande), optionsMaths),
   lirePartie: (profil, instance) => port.mathematiques.lirePartie(profil, instance),
   lireBilanParent: (profil) => port.mathematiques.lireBilanParent(profil),
+  lireChemins: (profil) => port.mathematiques.lireChemins(profil),
+  finirPierre: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.finirPierre(commande), optionsMaths),
   creerPartie: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.creerPartie(commande), optionsMaths),
   creerProjet: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.creerProjet(commande), optionsMaths),
   manipuler: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.manipuler(commande), optionsMaths),

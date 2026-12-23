@@ -228,6 +228,7 @@ export const CHEMINS_API = {
     repriseLecture: '/api/profils/:id/reprise-lecture',
     repriseLectureEffacer: '/api/profils/:id/reprise-lecture/effacer',
     mathematiquesEtat: '/api/mathematiques/etat',
+    mathematiquesChemins: '/api/mathematiques/chemins',
     mathematiquesNiveaux: '/api/mathematiques/niveaux',
     mathematiquesParties: '/api/mathematiques/parties',
     mathematiquesProjets: '/api/mathematiques/projets',

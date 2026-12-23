@@ -60,3 +60,192 @@ Filou et Roc. Le fond doit rester blanc uni : c'est lui qui permet le détourage
   ambiguïté, question posée au parent (retirer la paire ?). Prompts à écrire quand il décide.
 - E64, E74 : textes réécrits le 18 déc. sur les images existantes : aucune image nécessaire.
 - Pose joyeuse de Gobi déclinée sur 10 stades (L-7 du bilan d'octobre) : à préciser.
+
+## 3. La Vallée des Nombres redessinée (23 déc. 2026)
+
+Demande du parent (23-12) : « S'il faut du décor ou des images, prépare aussi quelque part tout les
+prompts pour les images pour Gemini ». Les 27 prompts ci-dessous sont aussi dans l'artefact de la
+maquette, avec un bouton pour les copier. Aucun n'est indispensable : la maquette a déjà un dessin à
+la place de chacun. Source : `bac-a-sable/redesign-2026-12-23/prompts.py`.
+
+- Réception : `contenu/brouillons/images-gemini/<fichier>.jpeg`, puis détourage et verrou (voir en tête).
+- **Jamais de nombre dans l'image** : le jeu l'écrit. Restent dessinés par le code, parce qu'ils
+  doivent être exacts : horloges, pièces et billets, règle, graphique, fractions, position des clous.
+
+### À faire en premier
+
+Un décor et huit objets. Ce sont eux qui changent le plus ce que voit l’enfant.
+
+**L’entrée de la Vallée** (`vallee-entree`). Le fond de l’écran où il choisit son chemin, vert uni aujourd’hui.
+
+```text
+A wide painted background for a French maths game for a 7-year-old child: a gentle green valley seen from a low hill, where one sandy path arrives from the bottom center and opens like a fan into six smaller paths. Each small path leads to a tiny place far away: a blue river with stepping stones, a village market with striped awnings, a stone clock tower with a completely blank dial, a vegetable garden in neat rows, a watermill with a wooden wheel, and a little building site with wooden scaffolding. The six places are small, clearly separate and evenly spread from left to right. The game places its own buttons and boards on top, so the middle of the picture is calm, open and simple, with few details and soft contrast, while the richer details stay on the left and right edges and in the upper third. The lower third is a quiet, readable ground. The picture must still work when it is cropped to a tall vertical strip around its center, and it must still read well when it is turned to grey, so light and dark areas are clearly separated. Bright gentle morning light, blue mountains far away, a small friendly valley. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no characters, no writing on any sign. Horizontal landscape format, 3 by 2, high resolution.
+```
+
+**Le sac** (`sac`). Les graines, les charrettes et le partage. Le jeu écrit 100 dessus.
+
+```text
+A single object for a French maths game for a 7-year-old child: a plump burlap grain sack standing upright, tied at the top with a simple rope, seen straight from the front. The belly of the sack is large, smooth, plain and empty, because the game will write a number on it. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**La caisse** (`caisse`). Les graines : une caisse vaut 10.
+
+```text
+A single object for a French maths game for a 7-year-old child: a small square wooden garden crate made of light brown slats, seen exactly from the front, closed, with one wide smooth plank in the middle left empty, because the game will write a number on it. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**La graine** (`graine`). Les graines : une graine vaut 1.
+
+```text
+A single object for a French maths game for a 7-year-old child: one single big plump brown bean seed, slightly tilted, with a small soft highlight. It is a very simple rounded shape. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**La charrette** (`charrette`). Les charrettes et le partage. Le jeu pose les sacs dedans.
+
+```text
+A single object for a French maths game for a 7-year-old child: an empty wooden farm cart seen exactly from the side, perfectly horizontal, with a long low rectangular box, short side walls, an open top and two small round wooden wheels. The inside of the box is empty and the front side wall is low and plain, because the game will place grain sacks standing in it. No horse and no handles. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Horizontal format, 3 by 2.
+```
+
+**Le train** (`train`). Le voyage : il roule vers la droite.
+
+```text
+A single object for a French maths game for a 7-year-old child: a small friendly toy-like steam train seen exactly from the side, driving to the right, with one blue locomotive with a short round chimney and one yellow wagon attached behind it. The wheels are all on the same straight horizontal line. No rails and no smoke. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Horizontal format, 2 by 1.
+```
+
+**La maison d’arrivée** (`maison-gare`). Le voyage : le train doit s’arrêter là.
+
+```text
+A single object for a French maths game for a 7-year-old child: a very small country train station house seen exactly from the front, cream stone walls, a red tiled roof, one round-topped wooden door in the middle and one little window on each side, with a flower box. The bottom edge is perfectly horizontal. No clock and no sign. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**La pancarte** (`pancarte`). Les pancartes : le jeu écrit le nombre.
+
+```text
+A single object for a French maths game for a 7-year-old child: a garden sign made of one wide smooth pale wooden board, nailed on a single straight wooden stake with a pointed lower end, seen exactly from the front and perfectly vertical. The board is large, plain and completely empty, because the game will write a number on it. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Vertical format, 2 by 3.
+```
+
+**La bourse** (`bourse`). Deux objets : l’argent à dépenser.
+
+```text
+A single object for a French maths game for a 7-year-old child: a small round brown leather coin purse with a flap, a brass button and a thin leather cord, plump as if it were full of coins, seen from the front. No coins are visible. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Ensuite, le chantier et la rivière
+
+Le jeu les fait bouger, les coupe ou les allonge : il faut les voir bien de face.
+
+**La planche** (`planche`). La scie et le pont. Le jeu la coupe à la bonne longueur.
+
+```text
+A single object for a French maths game for a 7-year-old child: one long straight wooden plank lying perfectly horizontal, seen exactly from the front, with the same height from one end to the other, straight cut ends, a warm honey colour and thin regular wood grain along its whole length. No knots, no nails and no cracks, because the game will cut it at any place. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Very wide horizontal format, 4 by 1 if possible, otherwise 16 by 9 with the plank in the middle.
+```
+
+**Le mur** (`mur`). La scie : le jeu y creuse le trou à combler.
+
+```text
+A single object for a French maths game for a 7-year-old child: one long low piece of old village stone wall, seen exactly from the front, perfectly horizontal, made of regular beige stones with thin pale joints, with a flat top, a flat bottom and straight ends. No plants, no window and no hole. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Very wide horizontal format, 4 by 1 if possible, otherwise 16 by 9 with the wall in the middle.
+```
+
+**Le pied de la balance** (`balance-pied`). La balance, pièce 1 sur 3 : elle ne bouge pas.
+
+```text
+A single object for a French maths game for a 7-year-old child: only the stand of an old market balance scale: one straight vertical brass column on a wide dark wooden base, with a small round brass pivot at the very top. Seen exactly from the front and perfectly symmetrical. The horizontal beam, the chains and the pans are absent, because the game adds them separately. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Vertical format, 2 by 3.
+```
+
+**Le bras de la balance** (`balance-bras`). La balance, pièce 2 sur 3 : elle penche.
+
+```text
+A single object for a French maths game for a 7-year-old child: only the horizontal beam of an old market balance scale: one long slim brass bar, perfectly horizontal and perfectly symmetrical, with a round hole exactly in the middle and a small hook at each end. The stand, the chains and the pans are absent, because the game adds them separately. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Very wide horizontal format, 4 by 1 if possible, otherwise 16 by 9 with the bar in the middle.
+```
+
+**Le plateau de la balance** (`balance-plateau`). La balance, pièce 3 sur 3 : le jeu s’en sert deux fois.
+
+```text
+A single object for a French maths game for a 7-year-old child: only one hanging pan of an old market balance scale: a shallow round brass dish seen from the side, held by two thin straight chains that meet at one small ring at the top, forming a tall triangle. The dish is empty and perfectly horizontal. The beam and the stand are absent. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**Le poids** (`poids`). La balance : le jeu écrit 500 g, 200 g ou 100 g.
+
+```text
+A single object for a French maths game for a 7-year-old child: one old cast-iron market weight, dark blue-grey, shaped like a short wide block that is a little narrower at the top, with a small handle ring on top, seen exactly from the front. Its front face is large, smooth, plain and empty, because the game will write a number on it in white. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**Le bloc de pierre** (`bloc-pierre`). La balance : ce que l’on pèse.
+
+```text
+A single object for a French maths game for a 7-year-old child: one square block of beige building stone with slightly rounded corners, seen exactly from the front, with a large, smooth, plain and empty front face, because the game will write a number on it. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**La planche à clous** (`planche-clous`). Le quatrième clou : le jeu place les clous.
+
+```text
+A single object for a French maths game for a 7-year-old child: one large flat rectangular wooden workshop board seen exactly from above, light warm brown, with soft regular wood grain and slightly rounded corners. Its surface is completely empty: no nails, no holes, no lines and no string, because the game will place them. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Horizontal format, 4 by 3.
+```
+
+**Le battant de la porte** (`porte-battant`). La porte à code : le jeu le retourne pour faire l’autre côté.
+
+```text
+A single object for a French maths game for a 7-year-old child: only the left half of an old double stone door, one tall heavy grey stone panel seen exactly from the front, with a straight right edge, a top that curves like the left half of a round arch, three carved horizontal lines and a few soft moss spots. No handle, no wall and no arch around it. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Vertical format, 1 by 2.
+```
+
+### Pour varier le marché
+
+Quatre objets chers, pour que les grands prix paraissent normaux.
+
+**Le cerf-volant** (`cerf-volant`). Payer, Deux objets, Rendre la monnaie.
+
+```text
+A single object for a French maths game for a 7-year-old child: a diamond-shaped paper kite, red and yellow, with a short curled tail with three little bows, slightly tilted. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**Le chapeau de paille** (`chapeau`). Payer, Deux objets, Rendre la monnaie.
+
+```text
+A single object for a French maths game for a 7-year-old child: a wide straw sun hat with a blue ribbon, seen from the front and slightly from above. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**La lanterne** (`lanterne`). Payer, Deux objets, Rendre la monnaie.
+
+```text
+A single object for a French maths game for a 7-year-old child: a small explorer's lantern with a brass frame, warm yellow glass and a round handle on top, seen from the front. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+**Le tambour** (`tambour`). Payer, Deux objets, Rendre la monnaie.
+
+```text
+A single object for a French maths game for a 7-year-old child: a small child's drum, red with golden zigzag cords and two wooden drumsticks resting on top of it, seen from the front and slightly from above. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that the object can be cut out automatically; every pale part of the object has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Seulement si un décor ne te plaît pas
+
+Ces cinq décors sont déjà peints, tu les vois plus haut. Ne les refais que si tu réponds non.
+
+**Le marché** (`decor-marche`). Fond du chemin et de ses exercices.
+
+```text
+A wide painted background for a French maths game for a 7-year-old child: the small paved square of a southern village on market day. On the left and right edges, wooden stalls with red and cream striped awnings, baskets of fruit and vegetables and flower pots. In the center, an empty square of pale paving stones. The game places its own buttons and boards on top, so the middle of the picture is calm, open and simple, with few details and soft contrast, while the richer details stay on the left and right edges and in the upper third. The lower third is a quiet, readable ground. The picture must still work when it is cropped to a tall vertical strip around its center, and it must still read well when it is turned to grey, so light and dark areas are clearly separated. Bright gentle morning light, blue mountains far away, a small friendly valley. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no characters, no writing on any sign. Horizontal landscape format, 3 by 2, high resolution.
+```
+
+**L’horloge** (`decor-horloge`). Fond du chemin et de ses exercices.
+
+```text
+A wide painted background for a French maths game for a 7-year-old child: a quiet village terrace beside an old stone bell tower standing on the right side. The tower has one large round clock dial that is completely blank, with no hands and no marks. On the left, an old olive tree and climbing flowers. In the center, an empty terrace of pale stones above the valley. The game places its own buttons and boards on top, so the middle of the picture is calm, open and simple, with few details and soft contrast, while the richer details stay on the left and right edges and in the upper third. The lower third is a quiet, readable ground. The picture must still work when it is cropped to a tall vertical strip around its center, and it must still read well when it is turned to grey, so light and dark areas are clearly separated. Bright gentle morning light, blue mountains far away, a small friendly valley. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no characters, no writing on any sign. Horizontal landscape format, 3 by 2, high resolution.
+```
+
+**Le jardin** (`decor-jardin`). Fond du chemin et de ses exercices.
+
+```text
+A wide painted background for a French maths game for a 7-year-old child: a sunny terraced vegetable garden. On the left and right edges, leafy plants, flowers, clay pots and a watering can beside a low stone wall. In the center, a wide empty area of raked brown soil. The game places its own buttons and boards on top, so the middle of the picture is calm, open and simple, with few details and soft contrast, while the richer details stay on the left and right edges and in the upper third. The lower third is a quiet, readable ground. The picture must still work when it is cropped to a tall vertical strip around its center, and it must still read well when it is turned to grey, so light and dark areas are clearly separated. Bright gentle morning light, blue mountains far away, a small friendly valley. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no characters, no writing on any sign. Horizontal landscape format, 3 by 2, high resolution.
+```
+
+**Le moulin** (`decor-moulin`). Fond du chemin et de ses exercices.
+
+```text
+A wide painted background for a French maths game for a 7-year-old child: an old stone watermill beside a clear stream, with its big wooden wheel on the right side and a small waterfall. On the left, trees and wild flowers. In the center, an empty meadow of short grass and a sandy path. The game places its own buttons and boards on top, so the middle of the picture is calm, open and simple, with few details and soft contrast, while the richer details stay on the left and right edges and in the upper third. The lower third is a quiet, readable ground. The picture must still work when it is cropped to a tall vertical strip around its center, and it must still read well when it is turned to grey, so light and dark areas are clearly separated. Bright gentle morning light, blue mountains far away, a small friendly valley. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no characters, no writing on any sign. Horizontal landscape format, 3 by 2, high resolution.
+```
+
+**Le chantier** (`decor-chantier`). Fond du chemin et de ses exercices.
+
+```text
+A wide painted background for a French maths game for a 7-year-old child: a small, tidy village building site where a stone house is being built. On the right side, unfinished stone walls and simple wooden scaffolding. On the left, a neat pile of planks and stone blocks. In the center, a wide empty area of flat sandy ground. The game places its own buttons and boards on top, so the middle of the picture is calm, open and simple, with few details and soft contrast, while the richer details stay on the left and right edges and in the upper third. The lower third is a quiet, readable ground. The picture must still work when it is cropped to a tall vertical strip around its center, and it must still read well when it is turned to grey, so light and dark areas are clearly separated. Bright gentle morning light, blue mountains far away, a small friendly valley. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No people, no animals, no characters, no writing on any sign. Horizontal landscape format, 3 by 2, high resolution.
+```

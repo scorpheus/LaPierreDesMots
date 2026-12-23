@@ -20,7 +20,7 @@ const profil = { ...profilDeTest('profil-navigation-maths', 'Alma'),
   generationProgression: 0, generationMaths: 0 } as Profil;
 const paquet = { exercice: lireJson<Exercice>(CHEMIN_EXERCICE_ECOLE),
   noeud: lireJson<Noeud>(CHEMIN_NOEUD_CLAIRIERE), habillage: habillageEcole() };
-const api = vi.hoisted(() => ({ lireProfil: vi.fn(), lireEtatMaths: vi.fn() }));
+const api = vi.hoisted(() => ({ lireProfil: vi.fn(), lireEtatMaths: vi.fn(), lireChemins: vi.fn() }));
 const files: QueryClient[] = [];
 
 vi.mock('@client/api/client', async (charger) => {
@@ -37,7 +37,7 @@ vi.mock('@client/api/client', async (charger) => {
       composeeLe: '2026-09-01T08:00:00.000Z', etapes: [{ rang: 1, role: 'echauffement',
         noeud: paquet.noeud.id, habillage: paquet.habillage.id, competences: [], revisions: [] }] }),
     lirePaquetNoeud: async () => paquet,
-    apiMathematiques: { ...(original['apiMathematiques'] as object), lireEtat: api.lireEtatMaths },
+    apiMathematiques: { ...(original['apiMathematiques'] as object), lireEtat: api.lireEtatMaths, lireChemins: api.lireChemins },
   };
 });
 
@@ -85,6 +85,11 @@ function monter(chemin: string, souvenir: boolean, magasinPrepare?: ReturnType<t
   return { magasin, file };
 }
 
+/** Les six chemins, une fois la progression lue : avant, aucune carte ne répond. */
+async function valleeOuverte(): Promise<void> {
+  await waitFor(() => { expect(document.querySelectorAll('.chemin-porte:not(:disabled)')).toHaveLength(6); });
+}
+
 beforeEach(() => {
   oublierProfil();
   fermerZoneParent();
@@ -98,6 +103,7 @@ beforeEach(() => {
       { niveau: 'decouverte', revision: 0 }])) as EtatMaths['preferencesNiveaux'],
   } };
   api.lireEtatMaths.mockReset().mockResolvedValue(carnetVide);
+  api.lireChemins.mockReset().mockResolvedValue({ ok: true, valeur: { generationMaths: 0, pierres: [] } });
 });
 
 afterEach(() => {
@@ -123,10 +129,10 @@ describe('navigation entre lecture et Vallée des Nombres', () => {
     const entree = document.querySelector('[data-campement-sorties="oui"] [data-vers="mathematiques"]');
     expect(entree).not.toBeNull();
     fireEvent.click(entree!);
-    await screen.findByTestId('lieux-maths');
+    await valleeOuverte();
     expect(window.location.pathname).toBe('/mathematiques');
     expect(magasin.getState().ecran).toBe('mathematiques');
-    expect(document.querySelector('[data-testid="lieu-ponts"]')).not.toBeNull();
+    expect(document.querySelector('[data-vue-maths="vallee"] [data-chemin="riviere"]')).not.toBeNull();
   });
 
   it('rejoint les maths par la destination distincte de la carte sans septième région', async () => {
@@ -136,7 +142,7 @@ describe('navigation entre lecture et Vallée des Nombres', () => {
     expect(mondeDeTest().carte.regions).toHaveLength(6);
     expect(document.querySelector('[data-region="mathematiques"]')).toBeNull();
     fireEvent.click(document.querySelector('[data-destination="mathematiques"] [role="button"]')!);
-    await screen.findByTestId('lieux-maths');
+    await valleeOuverte();
     expect(window.location.pathname).toBe('/mathematiques');
     expect(magasin.getState().ecran).toBe('mathematiques');
   });
@@ -150,13 +156,13 @@ describe('navigation entre lecture et Vallée des Nombres', () => {
     await waitFor(() => expect(document.querySelector('[data-ecran="chargement"]')).not.toBeNull());
     expect(window.location.pathname + window.location.search + window.location.hash).toBe(chemin);
     await act(async () => { resoudre(profil); });
-    await screen.findByTestId('lieux-maths');
+    await valleeOuverte();
     expect(window.location.pathname + window.location.search + window.location.hash).toBe(chemin);
     expect(window.history.length).toBe(longueur);
     expect(magasin.getState().ecran).toBe('mathematiques');
   });
 
-  it('revient au nœud suspendu depuis les maths, avec le même paquet de lecture', async () => {
+  it('revient à la carte, d’où la lecture suspendue reprend avec le même paquet', async () => {
     const jeu = services();
     const magasin = creerMagasin(jeu, 1,
       lireJson<SeuilsCascade>('contenu/referentiel/parametres-recompenses.json'));
@@ -165,9 +171,14 @@ describe('navigation entre lecture et Vallée des Nombres', () => {
     await magasin.getState().suspendreLecture();
     magasin.getState().naviguer('mathematiques');
     monter('/mathematiques', false, magasin, jeu);
-    await screen.findByTestId('lieux-maths');
+    await valleeOuverte();
     expect(document.querySelector('[data-ecran="mathematiques"]')).not.toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Reprendre la lecture' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Revenir à la carte' }));
+    await waitFor(() => expect(document.querySelector('[data-ecran="carte"]')).not.toBeNull());
+    expect(window.location.pathname).toBe('/carte');
+    expect(magasin.getState().paquet).toEqual(paquet);
+    expect(magasin.getState().suspenduLeMs).not.toBeNull();
+    act(() => { magasin.getState().reprendreLecture(); });
     await waitFor(() => expect(document.querySelector(`[data-noeud="${String(paquet.noeud.id)}"]`)).not.toBeNull());
     expect(window.location.pathname).toBe('/noeud');
     expect(magasin.getState().paquet).toEqual(paquet);

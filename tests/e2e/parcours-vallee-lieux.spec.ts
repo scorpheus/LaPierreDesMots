@@ -3,6 +3,7 @@
  * Cette recette prouve navigation, persistance et cadrage ; elle ne juge pas la compréhension CE1.
  */
 import { expect, test } from './invariants.js';
+import { servirAncienneVallee } from './ancienne-vallee.js';
 import type { Page } from '@playwright/test';
 import type { EtatMaths, ResultatApiMaths } from '@pierre/partage/mathematiques';
 
@@ -124,6 +125,7 @@ async function manipuler(page: Page, profilId: string, famille: Famille): Promis
 }
 
 async function creerProfil(page: Page, nom: string): Promise<string> {
+  await servirAncienneVallee(page);
   await page.goto('/');
   await expect(page.locator('[data-ecran="profils"]')).toBeVisible();
   await page.getByRole('button', { name: 'Créer un nouveau joueur' }).click();

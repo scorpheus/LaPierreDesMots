@@ -368,6 +368,17 @@ const DESCRIPTEURS: readonly Descripteur[] = [
     params: () => ({}), query: (c) => ({ profilId: c.profil }), statutNominal: 200
   },
   {
+    methode: 'GET', motif: '/api/mathematiques/chemins',
+    params: () => ({}), query: (c) => ({ profilId: c.profil }), statutNominal: 200
+  },
+  {
+    methode: 'POST', motif: '/api/mathematiques/chemins',
+    params: () => ({}),
+    corps: (c) => ({ profilId: c.profil, generationMaths: 0, chemin: 'riviere', rang: 0,
+      erreurs: 1, aideUtilisee: false, cleGeste: 'fuzz-pierre-nominale' }),
+    statutNominal: 200
+  },
+  {
     methode: 'PUT', motif: '/api/mathematiques/niveaux',
     params: () => ({}),
     corps: (c) => ({ profilId: c.profil, generationMaths: 0, famille: 'MAT-PON-03',

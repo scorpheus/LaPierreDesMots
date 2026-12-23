@@ -1,0 +1,129 @@
+/**
+ * Les six chemins de la Vallée, joués de bout en bout au doigt (Docs/chemins-maths-construction-2026-12-23.md).
+ * Chaque chemin : 24 exercices, une erreur et les deux aides au premier de chaque pierre. À chaque état,
+ * la page ne défile pas aux formats tablette et PC, et rien de ce qu'on touche ne sort de l'écran ni n'est
+ * recouvert. L'horloge du navigateur est avancée : les délais du jeu ne s'attendent pas.
+ */
+import type { Page } from '@playwright/test';
+import { CHEMINS, prochainGeste, regleDe, type ExerciceChemin } from '../../partage/src/mathematiques/index.js';
+import { expect, test } from './invariants.js';
+import { appliquerReglagesLectureReels, choisirLeProfil } from './qa-outils.js';
+
+const FORMATS = [
+  { nom: 'tablette-portrait', largeur: 800, hauteur: 1100, defile: false },
+  { nom: 'tablette-paysage', largeur: 1280, hauteur: 720, defile: false },
+  { nom: 'telephone', largeur: 390, hauteur: 800, defile: true },
+] as const;
+const DOSSIER = process.env['PIERRE_CAPTURES_CHEMINS'];
+
+/** Ce qui sort de l'écran, ce qui est recouvert, la plus petite cible. */
+async function mesurer(page: Page, defile: boolean): Promise<readonly string[]> {
+  return page.evaluate((peutDefiler) => {
+    const defauts: string[] = [], racine = document.documentElement;
+    if (racine.scrollWidth > innerWidth) defauts.push(`défile de côté : ${String(racine.scrollWidth - innerWidth)} px`);
+    if (!peutDefiler && racine.scrollHeight > innerHeight) defauts.push(`défile : ${String(racine.scrollHeight - innerHeight)} px`);
+    for (const e of document.querySelectorAll<HTMLElement>('.ecran-activite button, .ecran-activite [data-valeur], .regle-du-moment, .activite-consigne-texte, .repere-etape, .gobi-bulle, .chemin-dessin')) {
+      const r = e.getBoundingClientRect(), nom = `${e.getAttribute('aria-label') ?? ''}${e.className instanceof SVGAnimatedString ? e.className.baseVal : e.className}`.slice(0, 60);
+      if (r.left < -1 || r.right > innerWidth + 1 || (!peutDefiler && (r.top < -1 || r.bottom > innerHeight + 1))) defauts.push(`hors écran : ${nom}`);
+      if (e instanceof HTMLElement && !e.matches('.chemin-dessin')) {
+        const contenu = document.createRange();
+        contenu.selectNodeContents(e);
+        const c = contenu.getBoundingClientRect();
+        if (c.width > 0 && (c.left < r.left - 1 || c.right > r.right + 1)) defauts.push(`texte coupé : ${nom}`);
+      }
+      if (e.matches('button:not(:disabled), [data-valeur]')) {
+        if (r.top < 0 || r.bottom > innerHeight) continue;
+        const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (dessus === null || !(e.contains(dessus) || dessus.contains(e))) defauts.push(`recouvert : ${nom} par ${dessus?.getAttribute('class') ?? dessus?.tagName ?? 'rien'}`);
+        if (e instanceof HTMLButtonElement && Math.min(r.width, r.height) < 64) defauts.push(`petit : ${nom} ${r.width.toFixed(0)}×${r.height.toFixed(0)}`);
+      }
+    }
+    // Une image encore en route garde sa place : sinon le bouton bouge sous le doigt.
+    for (const image of document.querySelectorAll<HTMLImageElement>('.chemin-tuile > img')) if (image.getBoundingClientRect().height < 16) defauts.push(`image sans place réservée : ${image.src.split('/').pop() ?? ''}`);
+    return defauts;
+  }, defile);
+}
+/** Un geste qui sera refusé, parmi ce que l'écran propose. */
+function gesteFaux(e: ExerciceChemin, proposes: readonly number[]): number {
+  const regle = regleDe(e), juste = prochainGeste(e, []);
+  if (regle.mode === 'suite') return proposes.find((v) => v !== juste)!;
+  return Math.max(...proposes);
+}
+
+for (const format of FORMATS) for (const chemin of CHEMINS) {
+  test(`chemins : ${chemin.nom}, les six pierres au doigt en ${format.nom}`, async ({ page }) => {
+    await page.setViewportSize({ width: format.largeur, height: format.hauteur });
+    const prenom = `${chemin.code} ${format.nom}`.slice(0, 20);
+    await appliquerReglagesLectureReels(page, prenom);
+    await choisirLeProfil(page, prenom);
+    const defauts: string[] = [];
+    const etat = async (nom: string, capture = false): Promise<void> => {
+      for (const d of await mesurer(page, format.defile)) defauts.push(`${nom} — ${d}`);
+      if (DOSSIER !== undefined && capture) await page.screenshot({ path: `${DOSSIER}/${format.nom}-${chemin.code}-${nom}.png`, fullPage: format.defile });
+    };
+    const allerAuxMaths = page.locator('[data-vers="mathematiques"]');
+    if (!await allerAuxMaths.isVisible()) await page.locator('[data-vers="campement"]').click();
+    await allerAuxMaths.click();
+    await expect(page.locator('[data-vue-maths="vallee"]')).toBeVisible();
+    await page.evaluate(async () => { await document.fonts.ready; });
+    await etat('vallee', chemin.code === 'riviere');
+    await page.locator(`.chemin-porte[data-chemin="${chemin.code}"]`).tap();
+    await page.clock.install();
+
+    for (const [rang, pierre] of chemin.pierres.entries()) {
+      await expect(page.locator('[data-vue-maths="chemin"]')).toBeVisible();
+      if (rang === 3) await etat('chemin', true);
+      await page.locator(`.chemin-pierre[data-rang="${String(rang)}"]`).tap();
+      const ecran = page.locator('[data-vue-maths="pierre"]');
+      for (const [index, e] of pierre.exercices.entries()) {
+        await expect(ecran).toHaveAttribute('data-index', String(index));
+        await expect(ecran).toHaveAttribute('data-reussi', 'non');
+        const nom = `${String(rang + 1)}-${e.type}-${String(index + 1)}`;
+        await etat(nom, index === 0);
+        if (index === 0) {
+          const proposes = await page.locator('.ecran-activite [data-valeur]').evaluateAll((L) => L.map((x) => Number(x.getAttribute('data-valeur'))));
+          const faux = gesteFaux(e, proposes);
+          if (e.type === 'panier') {
+            // Deux objets qui ne font pas la somme.
+            const regle = regleDe(e), prix = regle.mode === 'paire' ? regle.prix : [];
+            const autre = prix.findIndex((p, i) => i !== 0 && p + prix[0]! !== e.budget);
+            await page.locator('.ecran-activite [data-valeur="0"]').tap();
+            await page.locator(`.ecran-activite [data-valeur="${String(autre)}"]`).tap();
+          } else {
+            const somme = regleDe(e);
+            const fois = somme.mode === 'somme' ? Math.floor(somme.cible / faux) + 1 : 1;
+            for (let i = 0; i < fois; i += 1) await page.locator(`.ecran-activite [data-valeur="${String(faux)}"]`).first().tap();
+          }
+          // Une cible ronde se remplit sans erreur (500 + 500) : l'exercice est alors déjà réussi.
+          if (await ecran.getAttribute('data-reussi') === 'non') {
+            await etat(`${nom}-erreur`, true);
+            await page.clock.runFor(3000);
+            await expect(ecran).toHaveAttribute('data-refus', 'non');
+            await page.getByRole('button', { name: 'Aide-moi' }).tap();
+            await etat(`${nom}-aide`, true);
+            await page.getByRole('button', { name: 'Aide-moi' }).tap();
+            await expect(page.locator('.aide-cible, .chemin-touchable--cible')).toHaveCount(1);
+            await etat(`${nom}-aide2`, true);
+          }
+        }
+        for (let garde = 0; garde < 12 && await ecran.getAttribute('data-reussi') === 'non'; garde += 1) {
+          const poses = (await ecran.getAttribute('data-poses'))!.split('-').filter((p) => p !== '').map(Number);
+          await page.locator(`.ecran-activite [data-valeur="${String(prochainGeste(e, poses))}"]`).first().tap();
+          await expect(ecran).not.toHaveAttribute('data-poses', poses.join('-'));
+        }
+        await expect(ecran).toHaveAttribute('data-reussi', 'oui');
+        await etat(`${nom}-reussi`, index === 1);
+        await page.clock.runFor(3000);
+      }
+      await expect(page.locator('[data-vue-maths="reussite"]')).toBeVisible();
+      if (rang === 0) await etat('reussite', true);
+      await page.getByRole('button', { name: 'Continuer' }).tap();
+    }
+    await expect(page.locator('.chemin-pierre[data-etat="finie"]')).toHaveCount(6);
+    await etat('chemin-fini');
+    // La progression vient du journal : elle est là après un rechargement.
+    await page.locator('[data-vers="vallee"]').tap();
+    await expect(page.locator(`.chemin-porte[data-chemin="${chemin.code}"] i[data-faite="oui"]`)).toHaveCount(6);
+    expect([...new Set(defauts)]).toEqual([]);
+  });
+}

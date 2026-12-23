@@ -1,5 +1,6 @@
 /** Parcours grand écran des dix-huit projets et de la fête, gestes uniquement dans l'interface. */
 import { expect, test } from './invariants.js';
+import { servirAncienneVallee } from './ancienne-vallee.js';
 import type { Locator, Page } from '@playwright/test';
 import { FETE_MATHS, PROJETS_MATHS, estInstanceMaths, proposerAideMaths, validerMaths } from '@pierre/partage/mathematiques';
 import type { EtatMaths, GesteMaths, RepriseMaths, ResultatApiMaths } from '@pierre/partage/mathematiques';
@@ -417,6 +418,7 @@ test('les dix-huit projets puis la fête se jouent par les ateliers visibles ave
   test.setTimeout(30 * 60_000);
   page.setDefaultTimeout(10_000);
   await page.setViewportSize({ width: 1920, height: 1200 });
+  await servirAncienneVallee(page);
   await page.goto('/');
   await expect(page.locator('[data-ecran="profils"]')).toBeVisible();
   await page.getByRole('button', { name: 'Créer un nouveau joueur' }).click();

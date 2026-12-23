@@ -5,7 +5,7 @@ import type { CodeRegion } from '@pierre/partage';
 import { urlAsset } from '../../api/client.js';
 
 interface ProprietesEnteteActivite {
-  readonly destination: 'carte' | 'campement';
+  readonly destination: 'carte' | 'campement' | 'vallee' | 'chemin';
   readonly libelleRetour: string;
   readonly nomRetour: string;
   readonly surRetour: () => void;
@@ -15,6 +15,8 @@ interface ProprietesEnteteActivite {
   readonly className?: string;
   /** T49 : la région de l'exercice, rappelée par son paysage derrière la consigne. */
   readonly region?: CodeRegion;
+  /** Le paysage d'un chemin de la Vallée, à la même place : le chemin de l'image. */
+  readonly decor?: string;
 }
 
 /** La sortie et l'écoute entourent la consigne ; aucune commande ne recouvre la scène. */
@@ -28,13 +30,14 @@ export function EnteteActivite({
   progression,
   className = '',
   region,
+  decor = region === undefined ? undefined : `assets/decors/regions/${region}.webp`,
 }: ProprietesEnteteActivite): ReactElement {
   return (
     <header
       className={`zone-lecture entete-activite ${className}`}
-      data-decor-region={region}
-      style={region === undefined ? undefined : {
-        '--decor-region': `url("${urlAsset(`assets/decors/regions/${region}.webp`)}")`,
+      data-decor-region={region ?? (decor === undefined ? undefined : 'vallee')}
+      style={decor === undefined ? undefined : {
+        '--decor-region': `url("${urlAsset(decor)}")`,
       } as CSSProperties}
     >
       <button

@@ -17,7 +17,7 @@ import type { Alea } from '../../../alea.js';
 import type { NiveauAide } from '../../../moteurs/types.js';
 
 /** Les codes des moteurs de maths montés sur le socle d'activité (§ 3.0). */
-export type CodeMoteurMaths = 'calcul';
+export type CodeMoteurMaths = 'calcul' | 'chemin';
 
 export type ActiviteCalcul = 'gue' | 'pose';
 

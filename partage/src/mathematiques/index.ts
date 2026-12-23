@@ -14,3 +14,4 @@ export * from './jeux/marche/index.js';
 export * from './jeux/chantier/index.js';
 export * from './jeux/horloge/index.js';
 export * from './jeux/calcul/index.js';
+export * from './chemins/index.js';

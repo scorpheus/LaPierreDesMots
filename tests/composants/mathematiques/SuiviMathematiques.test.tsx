@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { IdProfil } from '@pierre/partage';
 import { CATALOGUE_MATHS } from '@pierre/partage/mathematiques';
 import { SuiviMathematiques } from '@client/parent/SuiviMathematiques';
@@ -8,7 +8,8 @@ import { effacerConseilParentMaths, enregistrerConseilParentMaths, lireConseilPa
 
 const lireBilanParent = vi.hoisted(() => vi.fn());
 const lireEtat = vi.hoisted(() => vi.fn());
-vi.mock('@client/api/client', () => ({ apiMathematiques: { lireBilanParent, lireEtat } }));
+const lireChemins = vi.hoisted(() => vi.fn());
+vi.mock('@client/api/client', () => ({ apiMathematiques: { lireBilanParent, lireEtat, lireChemins } }));
 
 const tentative = (id: string, famille: string, niveau: string, aide = 'aucune', erreursValidees = 0) => ({
   id, instanceId: `instance-${id}`, famille, niveau, projetId: null, erreursValidees, aide, etoiles: 3,
@@ -34,7 +35,32 @@ function monter(profil = 'profil-maths') {
 }
 afterEach(() => { cleanup(); lireBilanParent.mockReset(); lireEtat.mockReset(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
+beforeEach(() => { lireChemins.mockReset().mockResolvedValue({ ok: true, valeur: { generationMaths: 1, pierres: [] } }); });
+
 describe('SuiviMathematiques', () => {
+  it('montre les pierres finies de chaque chemin et leurs étoiles', async () => {
+    lireBilanParent.mockResolvedValue({ ok: true, valeur: [] });
+    lireEtat.mockResolvedValue({ ok: true, valeur: etat([]) });
+    lireChemins.mockResolvedValue({ ok: true, valeur: { generationMaths: 1, pierres: [
+      { chemin: 'marche', rang: 1, etoiles: 2 }, { chemin: 'marche', rang: 0, etoiles: 3 }] } });
+    monter();
+    await screen.findByText('Les six chemins de la Vallée');
+    const ligne = (chemin: string) => document.querySelector(`tr[data-chemin="${chemin}"]`)?.textContent;
+    expect(document.querySelectorAll('tr[data-chemin]')).toHaveLength(6);
+    expect(ligne('marche')).toContain('2 sur 6');
+    expect(ligne('marche')).toContain('3 ★, 2 ★');
+    expect(ligne('horloge')).toContain('Pas encore commencé');
+  });
+
+  it('dit que les chemins ne se lisent pas, sans les montrer vides', async () => {
+    lireBilanParent.mockResolvedValue({ ok: true, valeur: [] });
+    lireEtat.mockResolvedValue({ ok: true, valeur: etat([]) });
+    lireChemins.mockResolvedValue({ ok: false, erreur: { code: 'stockage', message: 'indisponible' } });
+    monter();
+    await screen.findByRole('button', { name: 'Relire les chemins' });
+    expect(document.querySelectorAll('tr[data-chemin]')).toHaveLength(0);
+  });
+
   it('filtre les réussites du profil par lieu et niveau, sans conclure à une maîtrise', async () => {
     lireBilanParent.mockResolvedValue({ ok: true, valeur: bilan });
     lireEtat.mockResolvedValue({ ok: true, valeur: etat([

@@ -6,6 +6,7 @@
  * faut voir ou toucher ne sort de l'écran (S1) ni n'est recouvert (S10).
  */
 import { expect, test } from './invariants.js';
+import { servirAncienneVallee } from './ancienne-vallee.js';
 import { appliquerReglagesLectureReels, choisirLeProfil } from './qa-outils.js';
 import { jouerEtape, mesurerEcranCalcul, ouvrirCalcul, reponseCourante, type MesureEcran } from './calcul-outils.js';
 
@@ -28,6 +29,7 @@ for (const format of FORMATS) {
   test(`calcul : un gué et une addition posée, au doigt et au clavier, sans défilement en ${format.nom}`, async ({ page }) => {
     await page.setViewportSize({ width: format.largeur, height: format.hauteur });
     const prenom = `Calcul ${format.nom}`;
+    await servirAncienneVallee(page);
     await appliquerReglagesLectureReels(page, prenom);
     await choisirLeProfil(page, prenom);
 

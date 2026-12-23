@@ -360,8 +360,7 @@ async function stabiliser(session: Session): Promise<boolean> {
     const ecran = ecranCourant();
     // Les imports lazy et le carnet maths utilisent aussi des promesses hors React Query.
     // Deux tours au même nombre d'octets pouvaient figer « chargement » avant leur résolution.
-    const ouvertureMaths = document.querySelector('[data-ecran="mathematiques"]')?.textContent
-      ?.includes('Ouverture du carnet des nombres…') ?? false;
+    const ouvertureMaths = document.querySelector('.chemin-porte:disabled') !== null;
     const occupe = session.file.isFetching() > 0 || session.file.isMutating() > 0 ||
       ecran === 'chargement' || ouvertureMaths ||
       document.querySelector('[aria-busy="true"]') !== null;
@@ -417,7 +416,7 @@ export async function explorer(options: OptionsExploration): Promise<RapportExpl
     import('@client/ecrans/EcranChaudron'),
     import('@client/ecrans/EcranDashboard'),
     import('@client/ecrans/EcranGalerieParent'),
-    import('@client/mathematiques/EcranMathematiques'),
+    import('@client/mathematiques/chemins/ParcoursChemins'),
     import('@client/parent/VisiteDesEcrans')
   ]);
 

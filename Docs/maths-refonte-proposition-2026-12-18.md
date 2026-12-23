@@ -199,3 +199,71 @@ des dessins, mesure aux 7 formats, habillages vallee.*, branchement de la Vallé
 **Lexique** : cinq, six, sept, huit, combien, retenue manquent (les consignes sont « Trouve le
 nombre. », « Trouve la somme. », « Écris le nombre. »). `valider-brouillons.mjs` ne lit pas
 `contenu/brouillons/maths/` : son « aucun mot hors lexique » sur ces fichiers est un faux vert.
+
+## 7. Redesign « comprendre sans lire », 23 déc. 2026 — proposition en attente de l'accord du parent
+
+Demande du parent : « La pierre des mots pourrait partir directement sur un redesign pour les enfants
+parce que la c'est vraiment impossible a comprendre. […] Donc design et artefact pour que je valide ».
+Maquette jouable (artefact privé) : https://claude.ai/artifact/711zMG8ZXhRYxkwLerJK7N. Sources et
+essais : `bac-a-sable/redesign-2026-12-23/`. **Aucun code du jeu n'est écrit avant son oui.**
+
+- **Mesuré sur le jeu actuel, 800×1100** (mots et nombres affichés) : carte 102, entrée de la Vallée
+  121, un calcul du gué 32. Maquette : 22, 10, 7.
+- **Tient** : le gué comme base, la Vallée en région à nœuds, un seul geste, ni Vérifier ni niveau,
+  verdict chiffre par chiffre, pavé près de la case, aide sur demande.
+- **Changé, à valider** : plus de consigne écrite (une main montre la première réponse d'un jeu
+  nouveau), plus de message d'erreur écrit (la pierre coule puis revient, Gobi lève la patte), des
+  cailloux et le paysage qui se recolorie à la place de « Étape n sur N » en maths (revient sur T10),
+  problèmes en histoire repoussés parce qu'ils demandent de lire.
+- **Trois pistes jouables** : les pierres (conseillée), le pont (proche des « planches bout à bout »
+  jugées CP, T07), la porte à code.
+- **Trois questions posées** : la piste, la nouvelle carte pour tout le jeu ou non, les cailloux.
+
+### 7 bis. Réponse du parent, 23 déc. 2026, et deuxième maquette
+
+« La carte principale reste, mais quand on va dans la vallée en effet il faut tout refaire, tout les
+exercices que tu m'a montré en calcul sont bien, et apporte de la variété c'est pour ça que je dis oui,
+mais en fait la d autres exercices et ceux la sont a redesign, les enfants en entrant dans la vallée
+peuvent choisir quel path faire. Tes idées sont bonne pour le calcul, c'est le reste que je veux voir.
+Dans la vallée il y a plusieurs choix. »
+
+- **Décidé** : la carte du monde ne change pas. Pierres, pont, porte à code, pierre vide et calcul posé
+  sont tous gardés. L'entrée de la Vallée offre plusieurs chemins au choix, ce qui remplace le « sans
+  page du lieu » de Q6 (18-12).
+- **Proposé, en attente de son accord** : six chemins ouverts (rivière, marché, horloge, jardin, moulin,
+  chantier), six pierres chacun, et quinze exercices redessinés : payer, deux objets, rendre la monnaie,
+  quelle heure, régler l'horloge, le voyage, les graines, les pancartes, les récoltes, les charrettes, le
+  partage, les parts, la scie, le quatrième clou, la balance.
+- **Proposé à l'écart** : le patron du cube (CHA-02), le tableau des départs (HOR-03), les 18 « projets ».
+- **Pas dessinés** : le coffre des maths, les histoires à problèmes.
+- Même artefact, sources `bac-a-sable/redesign-2026-12-23/`. Prompts Gemini : `Docs/besoins-images.md` § 3.
+  **Toujours aucun code du jeu avant son oui.**
+
+### 7 ter. Les textes reviennent, dans le cadre du français, 23 déc. 2026
+
+« Il faut quand même mettre les règles et ce qu'on doit faire, ce n'est pas totalement sans texte non
+plus et ça doit être cohérent par rapport aux exercices en français aussi »
+
+- **Décidé** : chaque exercice de maths affiche sa consigne et sa règle. Le « sans texte » du § 7 et les
+  cailloux à la place de « Étape n sur N » sont abandonnés (T10 reste valable en maths).
+- **Repris du français** (relevé sur l'écran réel, `captures/fr-*.png`) : retour en haut à gauche avec son
+  nom, consigne jaune pâle en haut, « Étape n sur N » dessous (T10), règle du moment jaune vif près de ce
+  qu'on touche (T30), bulle de Gobi et « Aide-moi ! », bonne réponse entourée de bleu (T42).
+- **Gardé en plus** : l'erreur se voit dans la scène, et la bulle dit ce qui ne va pas. Premier appui sur
+  l'aide : une phrase et un dessin. Deuxième appui : le bleu.
+- **Dans le jeu, cela doit passer par les composants communs** `EnteteActivite`, `RepereEtape`,
+  `RegleDuMoment`, `Gobi`, pas par une copie.
+- **Reste à faire avant le jeu** : le lexique. `estAuLexique` refuse « heure », « monnaie », « combien »,
+  « reste », « règle » et la plupart des verbes de ces phrases (`lexique.mjs`). Soit la liste s'étend au
+  vocabulaire des maths, soit les phrases changent. Textes : `artefact/textes.js`.
+
+### 7 quater. Accord du parent, 23 déc. 2026
+
+À la question « est-ce que je construis ces six chemins dans le jeu, en ajoutant les mots des maths à la
+liste CE1 ? » : « C'est mieux , il manque le bouton de retour et on est bon ». Bouton ajouté partout
+(petits écrans, réussite). **La construction peut commencer**, rivière d'abord, puis marché et horloge.
+Pas de publication sur la tablette sans son accord explicite. Non répondu : les cinq décors peints
+(brouillons) et la mise à l'écart de CHA-02 et HOR-03, proposés avec un conseil favorable.
+
+**Pas de main qui montre** (parent, même jour, pendant la construction) : « La petite main que tu a rajouté
+n'est pas nécessaire,les enfants appuient sur les boutons ». Retirée de la maquette, jamais dans le jeu.

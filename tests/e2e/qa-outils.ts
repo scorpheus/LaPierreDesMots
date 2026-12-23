@@ -1062,9 +1062,7 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
     },
   },
   {
-    // La Vallée des Nombres, telle que l'enfant l'ouvre depuis le campement. Ses défauts connus
-    // relèvent de la reconception des maths (tableau des retours, T06) : on les mesure, on ne
-    // les tait pas.
+    // La Vallée des Nombres et ses six chemins, telle que l'enfant l'ouvre depuis le campement.
     nom: 'mathématiques (Vallée des Nombres)',
     attendu: 'mathematiques',
     aller: async (page) => {
@@ -1072,8 +1070,8 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
       await choisirLeProfil(page);
       await revenirAuCampement(page);
       await page.locator('[data-vers="mathematiques"]').click();
-      // L'écran existe pendant le chargement : on attend les lieux, pas une durée.
-      await expect(page.getByTestId('lieux-maths')).toBeVisible();
+      // Une carte ne répond qu'une fois la progression lue : on attend cet état, pas une durée.
+      await expect(page.locator('.chemin-porte').first()).toBeEnabled();
     },
   },
   {

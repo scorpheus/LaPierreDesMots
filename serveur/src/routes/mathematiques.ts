@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { ContexteServeur } from '../configuration.js';
 import { creerApiMathematiques } from '@pierre/partage/base';
 import { STATUT_HTTP_MATHS, estGesteMaths, estProjetMaths } from '@pierre/partage/mathematiques';
-import type { CreerPartieMaths, CreerProjetMaths, EcrirePreferenceNiveauMaths, EcritureMaths, ManipulerPartieMaths, ResultatApiMaths, TerminerPartieMaths } from '@pierre/partage/mathematiques';
+import type { FinirPierre, CreerPartieMaths, CreerProjetMaths, EcrirePreferenceNiveauMaths, EcritureMaths, ManipulerPartieMaths, ResultatApiMaths, TerminerPartieMaths } from '@pierre/partage/mathematiques';
 
 function objet(valeur: unknown): valeur is Record<string, unknown> {
   return typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
@@ -31,6 +31,10 @@ function choixNiveau(valeur: unknown): valeur is EcrirePreferenceNiveauMaths {
     /^MAT-(JAR|PON|MOU|MAR|CHA|HOR)-0[123]$/u.test(valeur['famille']) &&
     niveau(valeur['niveau']) && entier(valeur['revisionAttendue']);
 }
+/** Le chemin, le rang et les comptes sont contrôlés par le service, commun aux deux ports. */
+function pierreFinie(valeur: unknown): valeur is FinirPierre {
+  return enveloppe(valeur) && chaine(valeur['chemin']);
+}
 function envoyer<T>(reponse: FastifyReply, resultat: ResultatApiMaths<T>): FastifyReply {
   if (resultat.ok) return reponse.code(200).send(resultat);
   return reponse.code(STATUT_HTTP_MATHS[resultat.erreur.code]).send(resultat);
@@ -45,6 +49,10 @@ export function enregistrerRoutesMathematiques(app: FastifyInstance, contexte: C
     chaine(requete.query.profilId) ? envoyer(reponse, await api.lireEtat(requete.query.profilId)) : invalide(reponse));
   app.put('/api/mathematiques/niveaux', async (requete, reponse) =>
     choixNiveau(requete.body) ? envoyer(reponse, await api.choisirNiveau(requete.body)) : invalide(reponse));
+  app.get<{ Querystring: { profilId?: string } }>('/api/mathematiques/chemins', async (requete, reponse) =>
+    chaine(requete.query.profilId) ? envoyer(reponse, await api.lireChemins(requete.query.profilId)) : invalide(reponse));
+  app.post('/api/mathematiques/chemins', async (requete, reponse) =>
+    pierreFinie(requete.body) ? envoyer(reponse, await api.finirPierre(requete.body)) : invalide(reponse));
   app.get<{ Params: { id: string }; Querystring: { profilId?: string } }>('/api/mathematiques/parties/:id', async (requete, reponse) =>
     chaine(requete.query.profilId) ? envoyer(reponse, await api.lirePartie(requete.query.profilId, requete.params.id)) : invalide(reponse));
   app.post('/api/mathematiques/parties', async (requete, reponse) =>

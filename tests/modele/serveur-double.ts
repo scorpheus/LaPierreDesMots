@@ -54,9 +54,9 @@ import { CHEMINS_API, calculerEtoiles, creerAlea } from '@pierre/partage';
 import type { Profil } from '@pierre/partage';
 import { analyserInstantaneLecture } from '@pierre/partage/reprise-lecture';
 import type { InstantaneRepriseLecture } from '@pierre/partage/reprise-lecture';
-import { appliquerGestePont, CATALOGUE_MATHS, creerProjetPremiereTraversee, genererPont, validerPont } from '@pierre/partage/mathematiques';
+import { appliquerGestePont, CATALOGUE_MATHS, creerProjetPremiereTraversee, etoilesChemin, genererPont, validerPont } from '@pierre/partage/mathematiques';
 import type { BilanParentMaths, EtatMaths, InstancePont, NiveauMaths, ProjetMathsEnCours, RepriseMaths, TentativeMaths } from '@pierre/partage/mathematiques';
-import type { CreerPartieMaths, CreerProjetMaths, EcrirePreferenceNiveauMaths, EcritureMaths, ManipulerPartieMaths, TerminerPartieMaths } from '@pierre/partage/mathematiques';
+import type { EtatChemins, FinirPierre, CreerPartieMaths, CreerProjetMaths, EcrirePreferenceNiveauMaths, EcritureMaths, ManipulerPartieMaths, TerminerPartieMaths } from '@pierre/partage/mathematiques';
 import { REGLAGES_PAR_DEFAUT } from '@pierre/partage/lecture';
 import type { ReglagesLecture } from '@pierre/partage/lecture';
 import { MANIFESTE_VIDE } from '@pierre/partage/voix';
@@ -382,6 +382,20 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
     const courant = carnet(recherche.get('profilId') ?? '');
     return courant ? succesMaths(courant.etat) : erreurMaths('absente', 404);
   };
+  const chemins = new Map<string, EtatChemins['pierres']>();
+  const mathematiquesChemins: Gestionnaire = ({ methode, recherche, corps }) => {
+    const demande = methode === 'POST' ? corps as FinirPierre | null : null;
+    const profilId = demande?.profilId ?? recherche.get('profilId') ?? '';
+    const courant = carnet(profilId);
+    if (!courant) return erreurMaths('absente', 404);
+    const pierres = chemins.get(profilId) ?? [];
+    if (demande !== null) {
+      const autres = pierres.filter((p) => p.chemin !== demande.chemin || p.rang !== demande.rang);
+      const avant = pierres.find((p) => p.chemin === demande.chemin && p.rang === demande.rang)?.etoiles ?? 0;
+      chemins.set(profilId, [...autres, { chemin: demande.chemin, rang: demande.rang, etoiles: Math.max(avant, etoilesChemin(demande)) }]);
+    }
+    return succesMaths({ generationMaths: courant.etat.generationMaths, pierres: chemins.get(profilId) ?? [] });
+  };
   const mathematiquesNiveaux: Gestionnaire = ({ methode, corps }) => {
     if (methode !== 'PUT') return erreurMaths('requete-invalide', 400);
     const demande = corps as EcrirePreferenceNiveauMaths | null;
@@ -594,6 +608,7 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
     repriseLecture,
     repriseLectureEffacer: effacerRepriseLecture,
     mathematiquesEtat,
+    mathematiquesChemins,
     mathematiquesNiveaux,
     mathematiquesPartie,
     mathematiquesParties,

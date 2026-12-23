@@ -6,6 +6,7 @@ import {
   ErreurMathematiques, choisirNiveauMaths, creerPartieMaths, creerProjetMaths, lireBilanParentMaths,
   lireEtatMaths, lirePartieMaths, manipulerPartieMaths, mettreEnPausePartieMaths, terminerPartieMaths,
 } from './mathematiques.js';
+import { finirPierreMaths, lireCheminsMaths } from './chemins-maths.js';
 
 async function resultat<T>(action: () => Promise<T>): Promise<ResultatApiMaths<T>> {
   try { return { ok: true, valeur: await action() }; }
@@ -32,5 +33,7 @@ export function creerApiMathematiques(base: () => Promise<Base>, horloge: Horlog
     pause: (commande) => resultat(async () => mettreEnPausePartieMaths(await base(), horloge, commande)),
     terminer: (commande) => resultat(async () => terminerPartieMaths(await base(), horloge, commande)),
     lireBilanParent: (profil) => resultat(async () => lireBilanParentMaths(await base(), profil)),
+    lireChemins: (profil) => resultat(async () => lireCheminsMaths(await base(), profil)),
+    finirPierre: (commande) => resultat(async () => finirPierreMaths(await base(), horloge, commande)),
   };
 }

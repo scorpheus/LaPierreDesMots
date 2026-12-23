@@ -110,6 +110,8 @@ export const portHttp: PortApi = {
   mathematiques: {
     lireEtat: (profil) => demanderMaths(`/api/mathematiques/etat?profilId=${encodeURIComponent(profil)}`),
     choisirNiveau: (commande) => demanderMaths('/api/mathematiques/niveaux', { method: 'PUT', body: JSON.stringify(commande) }),
+    lireChemins: (profil) => demanderMaths(`/api/mathematiques/chemins?profilId=${encodeURIComponent(profil)}`),
+    finirPierre: (commande) => demanderMaths('/api/mathematiques/chemins', corpsJson(commande)),
     creerPartie: (commande) => demanderMaths('/api/mathematiques/parties', corpsJson(commande)),
     creerProjet: (commande) => demanderMaths('/api/mathematiques/projets', corpsJson(commande)),
     lirePartie: (profil, instance) => demanderMaths(`${cheminPartieMaths(instance)}?profilId=${encodeURIComponent(profil)}`),

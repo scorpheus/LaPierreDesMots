@@ -232,6 +232,14 @@
   grid-template-rows: auto minmax(0, 1fr) auto auto;
 }
 
+/* Règle et réserve ensemble, scène large : la règle au-dessus, sur toute la largeur. */
+@container scene (aspect-ratio > 1.15) {
+  .disposition-moteur[data-disposition-socle='auto']:has(> .disposition-moteur__regle):has(> .disposition-moteur__reserve) {
+    grid-template-areas: 'regle regle' 'scene reserve' 'pied reserve';
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+
 .disposition-moteur__regle {
   grid-area: regle;
   display: flex;

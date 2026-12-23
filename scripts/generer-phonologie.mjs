@@ -285,15 +285,36 @@ export const MOTS_PERMIS_PAR_LE_PARENT = Object.freeze([
 ]);
 
 /**
+ * LES MOTS DES CHEMINS DE MATHS, 23 décembre 2026.
+ *
+ * Question posée au parent : « est-ce que je construis ces six chemins dans le jeu, en ajoutant les
+ * mots des maths à la liste CE1 ? » Réponse : « C'est mieux , il manque le bouton de retour et on
+ * est bon ». Ce sont exactement les mots des phrases qu'il a vues dans la maquette, contrôlées par
+ * `tests/unitaires/mathematiques/chemins-phrases.test.ts`. Rien d'autre n'y entre sans lui.
+ */
+export const MOTS_DES_CHEMINS_MATHS = Object.freeze([
+  'abord', 'aiguille', 'ajoute', 'arrivée', 'arrête', 'au', 'avance', 'balance', 'bien',
+  'billet', 'bonne', 'bout', 'bravo', 'caisse', 'calcule', 'cela', 'chantier', 'chaque',
+  'charrette', 'cherche', 'chiffre', 'coin', 'colonne', 'combien', 'commence', 'continue',
+  'continuer', 'coule', 'couper', 'courte', 'depuis', 'donne', 'droits', 'encore', 'enlève',
+  'fais', 'fait', 'faut', 'fini', 'fois', 'font', 'graines', 'heure', 'horloge', 'ici', 'juste',
+  'loin', 'longue', 'lourd', 'manque', 'mesure', 'mets', 'minute', 'monnaie', 'monte',
+  'multiplie', 'ouvre', 'paie', 'part', 'partage', 'partie', 'partout', 'pièce', 'planche',
+  'poids', 'pose', 'prends', 'pèse', 'quelle', 'rectangle', 'regarde', 'rends', 'reste', 'roule',
+  'règle', 'récoltes', 'répare', 'réponse', 'résultat', 'seul', 'suivant', 'terre', 'tous',
+  'tout', 'traverser', 'tôt', 'va', 'égales',
+]);
+
+/**
  * Le lexique CE1 opposable : mots outils + noms et verbes + verbes de consigne + les entrées
- * inscrites par M3 + les mots permis par le parent le 18 déc. 2026.
+ * inscrites par M3 + les mots permis par le parent le 18 déc. 2026 + ceux des chemins de maths.
  *
  * Aucun mot hors de cette liste — au pluriel et au féminin près, voir `estAuLexique`.
  */
 export const LEXIQUE_CE1 = Object.freeze(
   [...new Set([
     ...MOTS_OUTILS, ...NOMS_ET_VERBES, ...VERBES_DE_CONSIGNE, ...MOTS_INSCRITS_PAR_M3,
-    ...MOTS_PERMIS_PAR_LE_PARENT,
+    ...MOTS_PERMIS_PAR_LE_PARENT, ...MOTS_DES_CHEMINS_MATHS,
   ])].sort(),
 );
 

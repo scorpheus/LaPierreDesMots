@@ -1298,6 +1298,348 @@
       },
       "valide_par": "parent",
       "valide_le": "2026-12-18"
+    },
+    {
+      "id": "mathematiques.chemins.riviere.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/riviere.webp",
+      "empreinte": "sha256:38B679D0E3F01B87EF643CFAD507664F042CBE01E435C8CB19EA312107C943FD",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/mathematiques/ponts-des-rives-v1.png"
+      },
+      "qc": {
+        "technique": "décor approuvé le 26 sept. 2026, passé en WebP",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.marche.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/marche.webp",
+      "empreinte": "sha256:90199631E7FE5A4D232B6197CC63170A8B8A717D833703E102EC9B818885D51F",
+      "generation": {
+        "outil": "dérivation déterministe Pillow d’une image image_gen intégrée à Codex",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": "Use case: illustration-story, companion environment background for the French CE1 game La Pierre des Mots. Reference image role: approved visual style reference only. Create a NEW scene replacing its subject with this: A charming small empty market square in the same French mountain village. Three clearly separated wooden stalls with muted plain fabric awnings, currently empty counters, timber and pale stone houses behind, fountain distant side, cobbled courtyard foreground left open for characters. No products on the stall counters yet, no prices, no people or animals.\nMatch the approved reference's beautiful hand-painted children's adventure illustration: painterly textured foliage and stone, soft sunlight, natural sage greens, ochre and turquoise, atmospheric mountains, gentle welcoming detail, no harsh outlines, no glossy 3D, no flat vector shapes. Wide landscape 1536x1024 composition. Put all important architecture and scene identity in the central vertical band (y=300 to700 of1024) so landscape banner crops remain meaningful. Keep character overlay space at x=65-80%, y=65-85% quiet. No text, labels, numbers, symbols, logos, UI or characters. Do not draw Gobi. This is the starting location before child projects add decorative crops, constructions and garlands. Preserve the reference's artistic world, change the environment to the requested location.",
+        "source": "contenu/brouillons/mathematiques/images/marche-vallee-v1.png"
+      },
+      "qc": {
+        "technique": "brouillon peint réduit à 1152 × 768, WebP",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.horloge.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/horloge.webp",
+      "empreinte": "sha256:18467F85446D44A4A40DE9491DBDB04A0C8719E05C9A3E46C7AC7E9950966129",
+      "generation": {
+        "outil": "dérivation déterministe Pillow d’une image image_gen intégrée à Codex",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": "Use case: illustration-story, companion environment background for the French CE1 game La Pierre des Mots. Reference image role: approved visual style reference only. Create a NEW scene replacing its subject with this: A village journey square with a beautiful small freestanding stone clock tower left-middle, circular dial EMPTY of numbers and hands so exact clock can be drawn by game later. Branching walking paths toward garden and river, empty wooden timetable board at right-middle, hazy mountains behind. Wide quiet cobbled foreground. No people or animals, no vehicles.\nMatch the approved reference's beautiful hand-painted children's adventure illustration: painterly textured foliage and stone, soft sunlight, natural sage greens, ochre and turquoise, atmospheric mountains, gentle welcoming detail, no harsh outlines, no glossy 3D, no flat vector shapes. Wide landscape 1536x1024 composition. Put all important architecture and scene identity in the central vertical band (y=300 to700 of1024) so landscape banner crops remain meaningful. Keep character overlay space at x=65-80%, y=65-85% quiet. No text, labels, numbers, symbols, logos, UI or characters. Do not draw Gobi. This is the starting location before child projects add decorative crops, constructions and garlands. Preserve the reference's artistic world, change the environment to the requested location.",
+        "source": "contenu/brouillons/mathematiques/images/horloge-vallee-v1.png"
+      },
+      "qc": {
+        "technique": "brouillon peint réduit à 1152 × 768, WebP",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.jardin.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/jardin.webp",
+      "empreinte": "sha256:CB8B663519AFF76A0714AA64526FCF7587C3D333204DF4A6976B66495742E5FD",
+      "generation": {
+        "outil": "dérivation déterministe Pillow d’une image image_gen intégrée à Codex",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": "Use case: illustration-story, companion environment background for the French CE1 game La Pierre des Mots. Reference image role: approved visual style reference only. Create a NEW scene replacing its subject with this: A welcoming kitchen garden at the edge of the same French storybook village. Terraced empty dark soil beds for future planting, wooden low fencing, fruit trees to the side, a potting shed on the left, a clear peaceful path leading toward the village. Central lower play area visually quiet, no crops in the beds yet. No people or animals.\nMatch the approved reference's beautiful hand-painted children's adventure illustration: painterly textured foliage and stone, soft sunlight, natural sage greens, ochre and turquoise, atmospheric mountains, gentle welcoming detail, no harsh outlines, no glossy 3D, no flat vector shapes. Wide landscape 1536x1024 composition. Put all important architecture and scene identity in the central vertical band (y=300 to700 of1024) so landscape banner crops remain meaningful. Keep character overlay space at x=65-80%, y=65-85% quiet. No text, labels, numbers, symbols, logos, UI or characters. Do not draw Gobi. This is the starting location before child projects add decorative crops, constructions and garlands. Preserve the reference's artistic world, change the environment to the requested location.",
+        "source": "contenu/brouillons/mathematiques/images/jardin-vallee-v1.png"
+      },
+      "qc": {
+        "technique": "brouillon peint réduit à 1152 × 768, WebP",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.moulin.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/moulin.webp",
+      "empreinte": "sha256:0DD64E167D9169F845ABF1D0978C7D1B21F6FFBE2C7D07D5C2E1F6E1F98E730B",
+      "generation": {
+        "outil": "dérivation déterministe Pillow d’une image image_gen intégrée à Codex",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": "Use case: illustration-story, companion environment background for the French CE1 game La Pierre des Mots. Reference image role: approved visual style reference only. Create a NEW scene replacing its subject with this: An old charming WATERMILL beside the turquoise river in the same mountain village. Large stationary wooden waterwheel clearly visible on the left-middle, limestone and timber mill, a small open grain shed to the right, quiet courtyard in foreground, sacks stored subtly to side. No windmill. Leave center lower foreground quiet for character overlays. No people or animals.\nMatch the approved reference's beautiful hand-painted children's adventure illustration: painterly textured foliage and stone, soft sunlight, natural sage greens, ochre and turquoise, atmospheric mountains, gentle welcoming detail, no harsh outlines, no glossy 3D, no flat vector shapes. Wide landscape 1536x1024 composition. Put all important architecture and scene identity in the central vertical band (y=300 to700 of1024) so landscape banner crops remain meaningful. Keep character overlay space at x=65-80%, y=65-85% quiet. No text, labels, numbers, symbols, logos, UI or characters. Do not draw Gobi. This is the starting location before child projects add decorative crops, constructions and garlands. Preserve the reference's artistic world, change the environment to the requested location.",
+        "source": "contenu/brouillons/mathematiques/images/moulin-vallee-v1.png"
+      },
+      "qc": {
+        "technique": "brouillon peint réduit à 1152 × 768, WebP",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.chantier.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/chantier.webp",
+      "empreinte": "sha256:38B61AE6D7FCF26F9BB67B7EC05AA5DBCD6DA60E9C02F4CDCC67E917CDE8502B",
+      "generation": {
+        "outil": "dérivation déterministe Pillow d’une image image_gen intégrée à Codex",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": "Use case: illustration-story, companion environment background for the French CE1 game La Pierre des Mots. Reference image role: approved visual style reference only. Create a NEW scene replacing its subject with this: A friendly building workshop by the same French village, half-built small timber community house left-middle, careful stacks of rectangular wood pieces and stone blocks to the sides, workshop shelter behind, wide quiet dirt courtyard center foreground. Peaceful inviting work site, no hazards or large machinery, no people or animals.\nMatch the approved reference's beautiful hand-painted children's adventure illustration: painterly textured foliage and stone, soft sunlight, natural sage greens, ochre and turquoise, atmospheric mountains, gentle welcoming detail, no harsh outlines, no glossy 3D, no flat vector shapes. Wide landscape 1536x1024 composition. Put all important architecture and scene identity in the central vertical band (y=300 to700 of1024) so landscape banner crops remain meaningful. Keep character overlay space at x=65-80%, y=65-85% quiet. No text, labels, numbers, symbols, logos, UI or characters. Do not draw Gobi. This is the starting location before child projects add decorative crops, constructions and garlands. Preserve the reference's artistic world, change the environment to the requested location.",
+        "source": "contenu/brouillons/mathematiques/images/chantier-vallee-v1.png"
+      },
+      "qc": {
+        "technique": "brouillon peint réduit à 1152 × 768, WebP",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-carotte.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-carotte.webp",
+      "empreinte": "sha256:FBD9C76375571F264DE945BA90CE56D1AF6DF4367FF064EB95A3213CB59F02AC",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/cite/carotte.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-citron.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-citron.webp",
+      "empreinte": "sha256:BAC91776A20C632401D451C0344359F6035A77C4F45EE5972EA8DE8EC355BACF",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/cite/citron.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-pomme-panier.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-pomme-panier.webp",
+      "empreinte": "sha256:1181891F8DC707007D654B25BEE75ADD01FD7E1337412D488318116342D8EBB6",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/cite/pomme-panier.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-cartable.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-cartable.webp",
+      "empreinte": "sha256:69662900AF1384005020E1D5D1CD9E67F311C408AB38B7ADFD2C654D4FFBCA38",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/cite/cartable.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-tomate.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-tomate.webp",
+      "empreinte": "sha256:E7AB8BCC9413D57D0734CE4E2E78DF2DE65686F93C7D6CB37DC361E277913D86",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/cite/tomate.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-salade.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-salade.webp",
+      "empreinte": "sha256:98857C37A72CD53B5783CB945D185C6DA3EA3747329897D2D2FFA1AB51D8D03E",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/cite/salade.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-raisin.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-raisin.webp",
+      "empreinte": "sha256:12699327014A01F620CE6ED69BE202949F560842081E8F809196A078CBB715B1",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/cite/raisin.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-pain.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-pain.webp",
+      "empreinte": "sha256:99DD3C62DEA56F444A0B0CCE9271C822DB850DD16F54EE45080E3C740C9AA221",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/marais/pain.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-bille.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-bille.webp",
+      "empreinte": "sha256:B0BFE8637F13F08D7A7D3A605F00CDD19A8F1462DAB13D91CDB3056E805AB408",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/volcan/bille.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.objet-quille.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/objet-quille.webp",
+      "empreinte": "sha256:3EC936F5FE3B31CD8044D49FEE118107F6740FE96928852F2746A6DFC7098BAF",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/cartes/volcan/quille.png"
+      },
+      "qc": {
+        "technique": "carte du jeu, fond détouré, 240 × 240",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.filou.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/filou.webp",
+      "empreinte": "sha256:177B42D90DD9E2863D85FC98BB62C80C5CBDAC032BC8CD63F774395AD22CA272",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/compagnons/filou.png"
+      },
+      "qc": {
+        "technique": "compagnon du jeu réduit",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
+    },
+    {
+      "id": "mathematiques.chemins.gobi-joie.v1",
+      "fichier": "contenu/assets/mathematiques/chemins/gobi-joie.webp",
+      "empreinte": "sha256:B93C26357E54233D07C5AEF05EFA082B0AE179F8FED60FE825DE39095C787E23",
+      "generation": {
+        "outil": "dérivation déterministe Pillow",
+        "workflow": null,
+        "checkpoint": null,
+        "graine": null,
+        "prompt": null,
+        "source": "contenu/assets/gobi/animation/joie.webp"
+      },
+      "qc": {
+        "technique": "Gobi du jeu, fond détouré",
+        "integration": "six chemins de la Vallée, client/src/mathematiques/chemins"
+      },
+      "valide_par": "parent, maquette du 23 déc. 2026 qui montrait cette image : « C’est mieux , il manque le bouton de retour et on est bon »",
+      "valide_le": "2026-12-23"
     }
   ]
 }

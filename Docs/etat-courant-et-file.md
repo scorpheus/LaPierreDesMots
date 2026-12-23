@@ -1,9 +1,14 @@
 # État courant et file de travail
 
-Mise à jour : 30 octobre 2026. Cette page porte uniquement l'état actif.
+Mise à jour : 23 décembre 2026. Cette page porte uniquement l'état actif.
 Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilitation-site.md).
 
 ## Décision et demande active
+
+**23 décembre — la Vallée des Nombres refaite en six chemins.** Maquette validée par le parent, puis « Et bien
+go » : rivière, marché, horloge, jardin, moulin, chantier, six pierres chacun, dans le cadre des exercices de
+français. Choix, suivi et limites : [construction des chemins](chemins-maths-construction-2026-12-23.md).
+Pas publié sur la tablette. À décider par le parent : le sort de l'ancienne Vallée.
 
 **30 octobre (suite) — décisions du parent sur la densité, implantées.** Découper d'abord, défiler
 en filet déclaré, ne jamais rogner (contrat du socle § 12 et § 12.1) : vagues en tri et paires,

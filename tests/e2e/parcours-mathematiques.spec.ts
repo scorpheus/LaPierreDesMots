@@ -1,5 +1,6 @@
 /** Première traversée réelle : les paramètres se lisent dans le carnet, les gestes se font dans l'UI. */
 import { expect, test } from './invariants.js';
+import { servirAncienneVallee } from './ancienne-vallee.js';
 import type { Page, TestInfo } from '@playwright/test';
 import type { EtatMaths, RepriseMaths, ResultatApiMaths } from '@pierre/partage/mathematiques';
 import type { InstancePont01, InstancePont02, InstancePont03 } from '@pierre/partage/mathematiques';
@@ -60,6 +61,7 @@ for (const format of FORMATS) {
   test(`MAT-PON-P01 : trois ateliers, erreur, aide et reprise durable en ${format.nom}`, async ({ page }, info) => {
     test.slow();
     await page.setViewportSize({ width: format.largeur, height: format.hauteur });
+    await servirAncienneVallee(page);
     await page.goto('/');
     await expect(page.locator('[data-ecran="profils"]')).toBeVisible();
     await page.getByRole('button', { name: 'Créer un nouveau joueur' }).click();

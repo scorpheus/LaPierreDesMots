@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { IdProfil } from '@pierre/partage';
-import { CATALOGUE_MATHS, type LieuMaths, type NiveauMaths, type TentativeMaths } from '@pierre/partage/mathematiques';
+import { CATALOGUE_MATHS, CHEMINS, PIERRES_PAR_CHEMIN, etoilesDePierre, pierresFiniesDe, type LieuMaths, type NiveauMaths, type TentativeMaths } from '@pierre/partage/mathematiques';
 import { apiMathematiques } from '../api/client.js';
 import { enregistrerConseilParentMaths } from '../mathematiques/conseil-parent.js';
 import './suivi-mathematiques.css';
@@ -55,6 +55,15 @@ export function SuiviMathematiques({ profil }: { readonly profil: IdProfil }): R
       return resultat.valeur;
     },
   });
+  const chemins = useQuery({
+    queryKey: ['parent', 'mathematiques', 'chemins', String(profil)],
+    queryFn: async () => {
+      const resultat = await apiMathematiques.lireChemins(String(profil));
+      if (!resultat.ok) throw new Error('Les chemins de la Vallée ne peuvent pas être lus.');
+      return resultat.valeur.pierres;
+    },
+  });
+  const pierres = chemins.data;
   const etatMaths = historique.data;
   const tentatives = etatMaths?.tentatives ?? [];
   const visibles = useMemo(() => tentatives.filter((tentative) =>
@@ -74,6 +83,14 @@ export function SuiviMathematiques({ profil }: { readonly profil: IdProfil }): R
       </button>
     </header>
     {!exportPossible && !bilan.isError && !historique.isError ? <p className="suivi-maths__attente">Le téléchargement sera prêt après les deux lectures du carnet.</p> : null}
+    {pierres !== undefined ? <div className="suivi-maths__tableau"><table><caption>Les six chemins de la Vallée</caption><thead><tr>
+      <th scope="col">Chemin</th><th scope="col">Ce qu’on y travaille</th><th scope="col">Pierres finies</th><th scope="col">Étoiles par pierre</th>
+    </tr></thead><tbody>{CHEMINS.map((c) => <tr key={c.code} data-chemin={c.code}>
+      <th scope="row">{c.nom}</th><td>{c.invitation}</td><td>{`${String(pierresFiniesDe(pierres, c.code))} sur ${String(PIERRES_PAR_CHEMIN)}`}</td>
+      <td>{c.pierres.map((_, rang) => etoilesDePierre(pierres, c.code, rang)).filter((n) => n > 0).map((n) => `${String(n)} ★`).join(', ') || 'Pas encore commencé'}</td>
+    </tr>)}</tbody></table></div> : null}
+    {chemins.isError ? <div className="suivi-maths__erreur"><p role="status">Les chemins de la Vallée ne s’ouvrent pas pour le moment.</p>
+      <button type="button" className="cible" onClick={() => { void chemins.refetch(); }}>Relire les chemins</button></div> : null}
     {bilan.isPending || historique.isPending ? <p role="status">Lecture du carnet…</p> : null}
     {bilan.isError || historique.isError ? <div className="suivi-maths__erreur"><p role="status">Le carnet de maths ne s’ouvre pas pour le moment. Les données ne sont pas remplacées par un carnet vide.</p>
       <button type="button" className="cible" onClick={() => { void bilan.refetch(); void historique.refetch(); }}>Réessayer</button></div> : null}

@@ -86,7 +86,7 @@ export const TABLES_PAR_DOMAINE: Readonly<Record<string, 'lecture' | 'maths' | '
   instances_maths: 'maths', actions_maths: 'maths', reprises_maths: 'maths',
   tentatives_maths: 'maths', progression_maths: 'maths', recompenses_maths: 'maths',
   sessions_projets_maths: 'maths', progression_projets_maths: 'maths',
-  preferences_niveaux_maths: 'maths',
+  preferences_niveaux_maths: 'maths', pierres_chemins_maths: 'maths',
   // Tables communes sans profil_id : elles doivent être connues, jamais vidées par un reset.
   profils: 'partage', code_parent: 'partage', verrou_parent: 'partage',
   relecture_contenu: 'partage', schema_migrations: 'partage'

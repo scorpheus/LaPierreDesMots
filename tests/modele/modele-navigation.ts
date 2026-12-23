@@ -123,7 +123,7 @@ export const ETATS: readonly EtatModele[] = [
   },
   { code: 'profils', nature: 'jouable', role: 'qui joue — la racine' },
   { code: 'carte', nature: 'jouable', role: 'la carte du monde' },
-  { code: 'mathematiques', nature: 'jouable', role: 'les ateliers de la Vallée des Nombres' },
+  { code: 'mathematiques', nature: 'jouable', role: 'les six chemins de la Vallée des Nombres' },
   { code: 'noeud', nature: 'jouable', role: 'un exercice' },
   {
     code: 'recompense',
@@ -173,9 +173,7 @@ export const ETAT_RACINE = 'profils';
 export const TRANSITIONS: readonly TransitionModele[] = [
   { depuis: 'carte', vers: 'mathematiques', prise: { selecteur: '[data-depart="mathematiques"]' }, motif: 'la vallée est disponible dès le premier profil' },
   { depuis: 'campement', vers: 'mathematiques', prise: { selecteur: '[data-vers="mathematiques"]' }, motif: 'accès permanent depuis le campement' },
-  { depuis: 'mathematiques', vers: 'campement', prise: { selecteur: 'button', libelle: 'Retour' }, motif: 'la sortie des ateliers rejoint le campement' },
-  { depuis: 'mathematiques', vers: 'carte', prise: { selecteur: 'button', libelle: 'Reprendre la lecture' }, motif: 'sans partie lecture suspendue, le choix revient sur la carte' },
-  { depuis: 'mathematiques', vers: 'noeud', prise: null, motif: 'une lecture suspendue retrouve exactement son nœud', horsPorteeExplorateur: { motif: 'nécessite une suspension durable avant la visite de la vallée', verifiePar: ['tests/composants/NavigationMathematiques.test.tsx'] } },
+  { depuis: 'mathematiques', vers: 'carte', prise: { selecteur: '[data-vers="carte"]' }, motif: 'la Vallée rend l’enfant à la carte, d’où une lecture suspendue reprend' },
   // ── depuis « qui joue ? » ──────────────────────────────────────────────────────────────
   {
     depuis: 'profils',
