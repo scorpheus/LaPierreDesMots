@@ -2911,32 +2911,32 @@
     "file": "assets/ductus-minuscules-4uEVk-WB.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_CadreSceneActivite-BIpERVhm.js": {
-    "file": "assets/CadreSceneActivite-BIpERVhm.js",
+  "_CadreSceneActivite-0v8RYjeN.js": {
+    "file": "assets/CadreSceneActivite-0v8RYjeN.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html"
     ]
   },
-  "_GalerieExercices-DNcbRIxb.js": {
-    "file": "assets/GalerieExercices-DNcbRIxb.js",
+  "_GalerieExercices-xzswTbiP.js": {
+    "file": "assets/GalerieExercices-xzswTbiP.js",
     "name": "GalerieExercices",
     "imports": [
       "index.html",
-      "_partage-BLjQuLIh.js"
+      "_partage-LBba5k4Y.js"
     ]
   },
-  "_MoteurLibre-00weoN8B.js": {
-    "file": "assets/MoteurLibre-00weoN8B.js",
+  "_MoteurLibre-DOczzFWd.js": {
+    "file": "assets/MoteurLibre-DOczzFWd.js",
     "name": "MoteurLibre",
     "imports": [
       "index.html",
-      "_partage-BLjQuLIh.js",
-      "_activites-D4b9cScn.js"
+      "_partage-LBba5k4Y.js",
+      "_activites-DaD4Q-lX.js"
     ]
   },
-  "_activites-D4b9cScn.js": {
-    "file": "assets/activites-D4b9cScn.js",
+  "_activites-DaD4Q-lX.js": {
+    "file": "assets/activites-DaD4Q-lX.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -2946,8 +2946,8 @@
     "file": "assets/commun-BGaluCk_.js",
     "name": "commun"
   },
-  "_partage-BLjQuLIh.js": {
-    "file": "assets/partage-BLjQuLIh.js",
+  "_partage-LBba5k4Y.js": {
+    "file": "assets/partage-LBba5k4Y.js",
     "name": "partage"
   },
   "_referentiels-DArNdh1I.js": {
@@ -2962,13 +2962,13 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-Ds3PkaxS.js",
+    "file": "assets/index-DjyggGpU.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-BLjQuLIh.js",
+      "_partage-LBba5k4Y.js",
       "_referentiels-DArNdh1I.js"
     ],
     "dynamicImports": [
@@ -2984,13 +2984,13 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-BYArgz0T.js",
+    "file": "assets/port-local-Bf6SrTl9.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-BLjQuLIh.js",
+      "_partage-LBba5k4Y.js",
       "_referentiels-DArNdh1I.js"
     ],
     "dynamicImports": [
@@ -3729,28 +3729,28 @@
     "isDynamicEntry": true
   },
   "src/ecrans/EcranChaudron.tsx": {
-    "file": "assets/EcranChaudron-DWgeMLb0.js",
+    "file": "assets/EcranChaudron-B-vg4vPY.js",
     "name": "EcranChaudron",
     "src": "src/ecrans/EcranChaudron.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-BLjQuLIh.js",
-      "_MoteurLibre-00weoN8B.js",
-      "_activites-D4b9cScn.js",
+      "_partage-LBba5k4Y.js",
+      "_MoteurLibre-DOczzFWd.js",
+      "_activites-DaD4Q-lX.js",
       "_commun-BGaluCk_.js",
       "_referentiels-DArNdh1I.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard-B9cQ75lO.js",
+    "file": "assets/EcranDashboard-3Tt7Rvop.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-DNcbRIxb.js",
-      "_partage-BLjQuLIh.js",
+      "_GalerieExercices-xzswTbiP.js",
+      "_partage-LBba5k4Y.js",
       "_commun-BGaluCk_.js",
       "_referentiels-DArNdh1I.js"
     ],
@@ -3759,73 +3759,73 @@
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-CaIsbwsT.js",
+    "file": "assets/EcranDebugRecompenses-zinjaItk.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-BLjQuLIh.js",
+      "_partage-LBba5k4Y.js",
       "_referentiels-DArNdh1I.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-DNI_P7Fm.js",
+    "file": "assets/EcranGalerieParent-Dqb1PBnU.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-DNcbRIxb.js",
+      "_GalerieExercices-xzswTbiP.js",
       "_commun-BGaluCk_.js",
-      "_partage-BLjQuLIh.js",
+      "_partage-LBba5k4Y.js",
       "_referentiels-DArNdh1I.js"
     ]
   },
   "src/ecrans/EcranNoeud.tsx": {
-    "file": "assets/EcranNoeud-Cs2hkcce.js",
+    "file": "assets/EcranNoeud-Ca4-s9SW.js",
     "name": "EcranNoeud",
     "src": "src/ecrans/EcranNoeud.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-BLjQuLIh.js",
+      "_partage-LBba5k4Y.js",
       "_referentiels-DArNdh1I.js",
-      "_MoteurLibre-00weoN8B.js",
-      "_activites-D4b9cScn.js",
-      "_CadreSceneActivite-BIpERVhm.js",
+      "_MoteurLibre-DOczzFWd.js",
+      "_activites-DaD4Q-lX.js",
+      "_CadreSceneActivite-0v8RYjeN.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/mathematiques/chemins/ParcoursChemins.tsx": {
-    "file": "assets/ParcoursChemins-D-Wgl9b0.js",
+    "file": "assets/ParcoursChemins-BVMv8h1q.js",
     "name": "ParcoursChemins",
     "src": "src/mathematiques/chemins/ParcoursChemins.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-BLjQuLIh.js",
-      "_activites-D4b9cScn.js",
-      "_CadreSceneActivite-BIpERVhm.js",
+      "_partage-LBba5k4Y.js",
+      "_activites-DaD4Q-lX.js",
+      "_CadreSceneActivite-0v8RYjeN.js",
       "_commun-BGaluCk_.js",
       "_referentiels-DArNdh1I.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-2RsQ-Wn1.js",
+    "file": "assets/VisiteDesEcrans-MDLkFffs.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-BLjQuLIh.js",
+      "_partage-LBba5k4Y.js",
       "_commun-BGaluCk_.js",
       "_referentiels-DArNdh1I.js"
     ]
   },
   "style.css": {
-    "file": "assets/style-BPp41-Vu.css",
+    "file": "assets/style-sgsgwD6z.css",
     "src": "style.css"
   }
 }
