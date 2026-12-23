@@ -8,7 +8,9 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 **23 décembre — la Vallée des Nombres refaite en six chemins.** Maquette validée par le parent, puis « Et bien
 go » : rivière, marché, horloge, jardin, moulin, chantier, six pierres chacun, dans le cadre des exercices de
 français. Choix, suivi et limites : [construction des chemins](chemins-maths-construction-2026-12-23.md).
-L'ancienne Vallée est supprimée à sa demande, réussites et trouvailles passées gardées. À décider par le parent : des
+L'ancienne Vallée est supprimée à sa demande, réussites et trouvailles passées gardées. **Publié** le 23 décembre
+(source `05df878`, version `d209bae68bc51931`), une pierre de chaque chemin jouée sur le vrai site. `main` n'est
+pas poussé : le crochet exige une vérification verte, et deux étapes attendent le parent. À décider par le parent : des
 nombres tirés au hasard à chaque partie (ils sont fixes aujourd'hui).
 
 **30 octobre (suite) — décisions du parent sur la densité, implantées.** Découper d'abord, défiler

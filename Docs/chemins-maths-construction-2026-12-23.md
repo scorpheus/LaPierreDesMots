@@ -29,7 +29,11 @@ phrases, `jeu.js` l'enchaînement).
 - **Mots** : `MOTS_DES_CHEMINS_MATHS` (`scripts/generer-phonologie.mjs`), exactement ceux des phrases vues dans
   la maquette. Les deux messages de panne n'y sont pas.
 - **Limite connue** : quitter une pierre en cours perd ses calculs du moment. Une pierre finie ne se perd jamais.
-- **Publication** : demandée par le parent le 23 déc. (« Je testerais sur le git publish »).
+- **Publication** : demandée par le parent le 23 déc. (« Je testerais sur le git publish »). Faite en `--direct`
+  depuis une copie isolée du commit, `CLAUDE.md` étant modifié par une autre session. Vérification complète :
+  718 parcours, 333 cas de qualité et le budget du site verts, deux étapes rouges qui attendent le parent (six
+  captures de référence dépassées par ses retours des 18 et 19 déc., consigne c5 de
+  `grenouilles-main-pont-tri-01.json`). Une sauvegarde créée par le site d'avant s'ouvre intacte dans le nouveau.
 
 ## Suivi
 
@@ -41,5 +45,5 @@ phrases, `jeu.js` l'enchaînement).
 - [x] 6. Décors et objets rangés, inscrits au verrou des images
 - [x] 7. Mots des maths ajoutés à la liste CE1, phrases contrôlées
 - [x] 8. Bascule de l'accueil, ancienne Vallée supprimée
-- [~] 9. Vérification complète, puis publication sur GitHub Pages
-- [ ] 10. Essai du parent sur le site, retours
+- [x] 9. Vérification complète, puis publication sur GitHub Pages (commit `05df878`, version `d209bae68bc51931`)
+- [~] 10. Essai du parent sur le site, retours
