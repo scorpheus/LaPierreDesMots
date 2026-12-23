@@ -45,7 +45,7 @@ const CONSIGNES: Readonly<Record<TypeExerciceChemin, string>> = {
   pancartes: 'Range les nombres.',
   recoltes: 'Montre les récoltes avec des barres.',
   charrettes: 'Compte tous les sacs.',
-  partage: 'Partage les sacs.',
+  partage: 'Mets le même nombre de sacs partout.',
   parts: 'Trouve la bonne tarte.',
   scie: 'Bouche le trou du mur.',
   clous: 'Finis le rectangle.',
@@ -91,7 +91,7 @@ export function regleDuMomentChemin(e: ExerciceChemin, poses: readonly number[])
     case 'pancartes': return `Touche la place de ${String(e.cible)}.`;
     case 'recoltes': return `Monte la barre jusqu’à ${String(e.valeurs[Math.min(rang, e.valeurs.length - 1)]![1])}.`;
     case 'charrettes': return rang > 0 ? CHIFFRE_SUIVANT : `${String(e.charrettes)} fois ${String(e.sacs)} sacs, combien en tout ?`;
-    case 'partage': return 'Combien de sacs dans chaque charrette ?';
+    case 'partage': return `Partage ${String(e.total)} sacs. Combien par charrette ?`;
     case 'parts': {
       const [parts, total] = e.choix[0]!;
       return e.somme === undefined ? `Touche la tarte avec ${texteParts(parts, total)}.`
