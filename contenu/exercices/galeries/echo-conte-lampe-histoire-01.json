@@ -39,7 +39,16 @@
           "motsCles": [
             "marche",
             "roc"
-          ]
+          ],
+          "aRelire": [
+            "Roc marche dans la grotte avec sa lampe."
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/roc.png",
+            "x": 38,
+            "bas": 84,
+            "largeur": 14
+          }
         },
         {
           "id": "c2",
@@ -54,6 +63,9 @@
           "motsCles": [
             "tombe",
             "lampe"
+          ],
+          "aRelire": [
+            "Puis la lampe tombe dans un trou !"
           ]
         },
         {
@@ -70,6 +82,9 @@
             "roc",
             "peur",
             "car"
+          ],
+          "aRelire": [
+            "La grotte est noire, et Roc a peur."
           ]
         },
         {
@@ -87,6 +102,10 @@
             "est",
             "derrière",
             "cristal"
+          ],
+          "aRelire": [
+            "Il y a un petit bruit derrière un cristal.",
+            "C’est une luciole !"
           ]
         },
         {
@@ -103,6 +122,9 @@
             "cadeau",
             "luciole",
             "est"
+          ],
+          "aRelire": [
+            "Il a une fleur pour son amie la luciole."
           ]
         }
       ],

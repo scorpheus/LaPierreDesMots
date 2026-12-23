@@ -144,7 +144,9 @@ test.describe('D46 — un tap de l’ouverture au premier nœud', () => {
     expect(await page.locator('button:visible').count()).toBeGreaterThan(0);
   });
 
-  test('le campement se quitte lui aussi en un tap — il n’est jamais une impasse', async ({
+  /** T70 : au campement, « Lire » porte le nom du lieu qui attend et ouvre la carte dessus. Jouer y est
+   *  alors à un appui de plus ; le départ en UN tap reste sur l'écran des joueurs, ci-dessus. */
+  test('le campement se quitte en un tap, et l’exercice est au suivant — jamais une impasse', async ({
     page
   }) => {
     await preparer(page);
@@ -154,10 +156,13 @@ test.describe('D46 — un tap de l’ouverture au premier nœud', () => {
     await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
 
     const doigt = new Doigt();
-    await doigt.taper(page.locator('[data-ecran="campement"] [data-pastille-sortie]').first());
+    await doigt.taper(page.locator('[data-ecran="campement"] [data-vers="lire"]'));
+    await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
+    expect(doigt.taps).toBe(1);
+    await doigt.taper(page.locator('[data-depart][data-etape]').first());
     await expect(page.locator('[data-ecran="noeud"]')).toBeVisible();
 
     console.log(`[N6] taps du campement au nœud : ${String(doigt.taps)}`);
-    expect(doigt.taps).toBe(1);
+    expect(doigt.taps).toBe(2);
   });
 });

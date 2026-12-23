@@ -13,6 +13,7 @@
 import type {
   CodeTableauOuverture,
   EtatOuverture,
+  MotAReparer,
   SequenceOuverture,
   TableauOuverture,
 } from './types.js';
@@ -20,24 +21,13 @@ import type {
 export type {
   CodeTableauOuverture,
   EtatOuverture,
+  MotAReparer,
   SequenceOuverture,
   TableauOuverture,
 } from './types.js';
 
-/**
- * Les cinq tableaux, DANS L'ORDRE DU RÉCIT. Cet ordre est le récit : il ne se réarrange pas.
- *
- * On perd le sens en le cassant — « ce qui n'a plus de nom perd ses couleurs » ne veut rien
- * dire avant que la Pierre ne se soit brisée, et « viens » ne veut rien dire avant qu'on
- * sache qui attend.
- */
-export const ORDRE_TABLEAUX: readonly CodeTableauOuverture[] = [
-  'pierre',
-  'grisaille',
-  'noms',
-  'habitants',
-  'appel',
-];
+/** Les trois scènes (T70), DANS L'ORDRE DU RÉCIT. Cet ordre est le récit : il ne se réarrange pas. */
+export const ORDRE_TABLEAUX: readonly CodeTableauOuverture[] = ['pierre', 'mots', 'gobi'];
 
 /**
  * D35, point 3 : « passable au tap dès la première seconde ».
@@ -70,6 +60,23 @@ function entier(valeur: unknown, champ: string): number {
   return valeur;
 }
 
+const MOTS_DU_DESSIN: readonly MotAReparer['mot'][] = ['arbre', 'oiseau', 'maison'];
+
+/** Les mots de la scène du milieu : chacun désigne un morceau du dessin, et ses syllabes le refont. */
+function motsAReparer(valeur: unknown, champ: string): readonly MotAReparer[] {
+  if (!Array.isArray(valeur) || valeur.length === 0) return manquant(champ);
+  return valeur.map((entree, rang): MotAReparer => {
+    const ici = `${champ}[${String(rang)}]`;
+    if (typeof entree !== 'object' || entree === null) return manquant(ici);
+    const { mot, avecArticle, syllabes, ordre } = entree as Record<string, unknown>;
+    const connu = MOTS_DU_DESSIN.find((candidat) => candidat === mot);
+    if (connu === undefined) return manquant(`${ici}.mot`);
+    if (!Array.isArray(syllabes) || syllabes.join('') !== connu) return manquant(`${ici}.syllabes (elles ne refont pas « ${connu} »)`);
+    if (!Array.isArray(ordre) || [...ordre].sort().join() !== [...syllabes.keys()].join()) return manquant(`${ici}.ordre`);
+    return { mot: connu, avecArticle: texte(avecArticle, `${ici}.avecArticle`), syllabes: syllabes.map(String), ordre: ordre.map(Number) };
+  });
+}
+
 function manquant(champ: string): never {
   throw new Error(`Séquence d'ouverture invalide : « ${champ} » est absent ou mal typé.`);
 }
@@ -78,7 +85,7 @@ function manquant(champ: string): never {
  * Lit `contenu/monde/ouverture.json`. **Aucun repli silencieux** : un document incomplet lève.
  *
  * Le motif est celui de `chargerReferentielMonde` : « un monde à moitié chargé afficherait une
- * carte à trois régions sans que personne ne s'en aperçoive ». Une ouverture à trois tableaux
+ * carte à trois régions sans que personne ne s'en aperçoive ». Une ouverture à deux scènes
  * raconterait une histoire qui s'arrête avant que l'enfant n'apprenne qu'il peut agir — c'est
  * précisément le défaut que D35 corrige, réintroduit par la porte de derrière.
  */
@@ -106,8 +113,10 @@ export function sequenceDuDocument(document: unknown): SequenceOuverture {
       code: code as CodeTableauOuverture,
       texte: texte(champs['texte'], `tableaux[${String(rang)}].texte`),
       cleAudio: texte(champs['cleAudio'], `tableaux[${String(rang)}].cleAudio`),
-      dureeMs: entier(champs['dureeMs'], `tableaux[${String(rang)}].dureeMs`),
-      asset: texte(champs['asset'], `tableaux[${String(rang)}].asset`),
+      geste: texte(champs['geste'], `tableaux[${String(rang)}].geste`),
+      apres: texte(champs['apres'], `tableaux[${String(rang)}].apres`),
+      suite: texte(champs['suite'], `tableaux[${String(rang)}].suite`),
+      mots: code === 'mots' ? motsAReparer(champs['mots'], `tableaux[${String(rang)}].mots`) : [],
     };
   });
 

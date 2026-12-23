@@ -1,7 +1,7 @@
 {
-  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Mots de trois syllabes, aucune syllabe en double.",
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Mots de trois syllabes, aucune syllabe en double. T80 (23 déc. 2026, accord du parent) : chaque consigne est une devinette : elle dit quel mot écrire, sans l’écrire.",
   "id": "clairiere-collier-longs-mots-01",
-  "version": 1,
+  "version": 2,
   "titre": "Le collier des longs mots",
   "competences": [
     "syl.cv",
@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les syllabes pour écrire : tomate.",
+          "texte": "Elle est ronde et rouge. C’est pour la salade.",
           "forme": "imperative",
           "audio": null,
           "mot": "tomate",
@@ -35,16 +35,14 @@
             "bloc-te"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "ronde",
+            "rouge",
+            "salade"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les syllabes pour écrire : lavabo.",
+          "texte": "Il est dans la salle de bain, avec le savon.",
           "forme": "imperative",
           "audio": null,
           "mot": "lavabo",
@@ -54,16 +52,14 @@
             "bloc-bo"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "salle",
+            "bain",
+            "savon"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les syllabes pour écrire : domino.",
+          "texte": "C’est un jeu avec deux nombres sur chaque pièce.",
           "forme": "imperative",
           "audio": null,
           "mot": "domino",
@@ -73,16 +69,14 @@
             "bloc-no"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "jeu",
+            "nombres",
+            "pièce"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les syllabes pour écrire : sirène.",
+          "texte": "Elle est dans la mer, avec une queue de poisson.",
           "forme": "imperative",
           "audio": null,
           "mot": "sirène",
@@ -92,11 +86,9 @@
             "bloc-ne"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "mer",
+            "queue",
+            "poisson"
           ]
         }
       ],

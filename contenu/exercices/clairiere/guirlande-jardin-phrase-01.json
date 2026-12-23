@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Dans le jardin, une abeille danse sur la fleur rouge.",
@@ -36,16 +36,14 @@
             "abeille-4"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
+            "phrase",
+            "cache",
+            "refais"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que le chat gris est sous la table de Gobi ?",
@@ -57,16 +55,14 @@
             "chat-5"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
+            "phrase",
+            "cache",
+            "refais"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Il y a un gros gâteau pour la fête de Filou !",
@@ -77,11 +73,9 @@
             "gateau-4"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
+            "phrase",
+            "cache",
+            "refais"
           ]
         }
       ],
@@ -152,7 +146,8 @@
           "intrus": false
         }
       ],
-      "competence": "mot.outil.frequent"
+      "competence": "mot.outil.frequent",
+      "cacherLaPhrase": true
     }
   }
 }

@@ -163,6 +163,21 @@ export type {
 
 export type { ContenuAttrape, EtatAttrape, ActionAttrape } from './moteurs/attrape/types.js';
 export { tirerReserve } from './moteurs/place/ordre.js';
+// T81 : la phrase de Gobi après une erreur, une ligne par moteur, ajoutée par le lot du moteur.
+export { expliquerRefusAssemble } from './moteurs/assemble/explication.js';
+export { expliquerRefusAttrape } from './moteurs/attrape/explication.js';
+export { expliquerRefusColorie } from './moteurs/colorie/explication.js';
+export { explicationHistoire, passagesARelire } from './moteurs/histoire/explication.js';
+export { cartesDuRefus, explicationPaires, lienDeLaPaire, partieAllumee } from './moteurs/paires/explication.js';
+export { expliquerRefusTri } from './moteurs/tri/explication.js';
+export type { ExplicationTri } from './moteurs/tri/explication.js';
+export { expliquerRefusEclair } from './moteurs/eclair/explication.js';
+export type { MotCompare } from './moteurs/eclair/explication.js';
+export { expliquerRefusChrono } from './moteurs/chrono/explication.js';
+export { expliquerRefusChemin } from './moteurs/chemin/explication.js';
+export { expliquerRefusGrave } from './moteurs/grave/explication.js';
+export { expliquerRefusPhrase } from './moteurs/phrase/explication.js';
+export { expliquerRefusPlace, lieuDeZone } from './moteurs/place/explication.js';
 export type { ContenuTri, EtatTri, ActionTri } from './moteurs/tri/types.js';
 export type { ContenuAssemble, EtatAssemble, ActionAssemble } from './moteurs/assemble/types.js';
 export type { ContenuChemin, EtatChemin, ActionChemin } from './moteurs/chemin/types.js';

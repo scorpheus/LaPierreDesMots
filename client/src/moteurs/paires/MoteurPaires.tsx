@@ -50,6 +50,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { CSSProperties, ReactElement } from 'react';
 import { DndContext, MouseSensor, TouchSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import type { CollisionDetection, DragEndEvent, DragStartEvent, Modifier } from '@dnd-kit/core';
+import { cartesDuRefus, explicationPaires, lienDeLaPaire, partieAllumee } from '@pierre/partage';
 import type { ActionPaires, ContenuPaires, EtatPaires } from '@pierre/partage';
 
 import { urlAsset } from '../../api/client.js';
@@ -58,6 +59,7 @@ import type { RegionAllumee } from '../../habillages/SceneDecor.js';
 import { deriverEmplacements, regionsColoriables } from '../../habillages/emplacements.js';
 import type { Boite, Bornes, Cadre } from '../../habillages/emplacements.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { composerCartesPaires } from './composition.js';
 import { decouperEnVagues, policesChargees, vagueDeLEtape } from '../commun/vagues.js';
@@ -285,6 +287,7 @@ const LARGEUR_GLYPHE = 0.66;
 
 /**
  * CE QUE LE REFUS DIT — jamais ce qui a raté, jamais la carte attendue (v2 § 5.4, R58).
+ * `paire-fausse` ne fait plus que garder la place : Gobi dit pourquoi (T81, `explicationPaires`).
  */
 const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
   'paire-fausse': 'On cherche une autre carte qui va avec.',
@@ -303,6 +306,8 @@ interface ProprietesCarteFlottante {
   readonly enRefus: boolean;
   readonly marqueRefus: number;
   readonly aidee: boolean;
+  /** T85 — les lettres à allumer dans le mot, `[debut, fin)`, ou rien. */
+  readonly allumage: readonly [number, number] | null;
   onTaper(carte: CartePaires, evenement: { clientX: number; clientY: number }): void;
 }
 
@@ -313,6 +318,7 @@ function CarteFlottante({
   enRefus,
   marqueRefus,
   aidee,
+  allumage,
   onTaper,
 }: ProprietesCarteFlottante): ReactElement {
   // Le glisser, chemin SECOND : amener une carte SUR une autre simule les deux taps.
@@ -371,10 +377,29 @@ function CarteFlottante({
             aria-hidden="true"
             draggable={false}
           />
-        ) : (
+        ) : allumage === null ? (
           <TexteColore texte={carte.libelle} />
+        ) : (
+          <MotAllume texte={carte.libelle} allumage={allumage} />
         )}
       </button>
+    </span>
+  );
+}
+
+/**
+ * Le même mot, à la même place, une partie allumée (T85). Un fond sous les lettres : ni marge ni
+ * graisse, la carte garde sa largeur. Les couleurs des syllabes s'effacent : une seule chose à voir.
+ */
+function MotAllume({ texte, allumage: [debut, fin] }: {
+  readonly texte: string;
+  readonly allumage: readonly [number, number];
+}): ReactElement {
+  return (
+    <span>
+      {texte.slice(0, debut)}
+      <span className="paires-commun" data-partie-allumee={texte.slice(debut, fin)}>{texte.slice(debut, fin)}</span>
+      {texte.slice(fin)}
     </span>
   );
 }
@@ -384,10 +409,10 @@ function CarteFlottante({
 export function MoteurPaires(
   proprietes: ProprietesMoteur<ContenuPaires, EtatPaires, ActionPaires>,
 ): ReactElement {
-  // R49 — `contenu` n'est plus lu ici : la consigne (seule donnée que ce moteur en tirait)
-  // est désormais la propriété exclusive de `EcranNoeud` ; toutes les cartes viennent de
-  // `etat.cartes`, déjà mélangé (R32/R44).
-  const { habillage, etat, emettre, services, animationsDesactivees } = proprietes;
+  // R49 — la consigne n'est pas répétée ici (`EcranNoeud` la porte) et les cartes viennent de
+  // `etat.cartes`, déjà mélangé (R32/R44). `contenu` ne sert qu'à dire pourquoi deux cartes vont
+  // ensemble (T85).
+  const { contenu, habillage, etat, emettre, services, animationsDesactivees } = proprietes;
 
   // --- le battement ---------------------------------------------------------
   useEffect(() => {
@@ -734,8 +759,32 @@ export function MoteurPaires(
 
   const carteRefusee = etat.dernierRefus === null ? null : etat.dernierRefus.carte;
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
-  const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+  // T81 — Gobi dit pourquoi ces deux cartes-là ne vont pas ensemble, jusqu'au toucher suivant.
+  const refusees = cartesDuRefus(etat);
+  const explication = refusees === null ? null : explicationPaires(contenu, refusees[0], refusees[1]);
+  const ditParGobi = useExplicationRefus(explication, marqueRefusCourante);
+  const messageDeRefus = etat.dernierRefus === null ? ''
+    : explication === null ? (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '')
+      : ditParGobi ? '' : explication;
+
+  // T85 — la dernière paire trouvée reste écrite sous le plateau, sur la ligne déjà réservée au
+  // message. Les acquis se rangent dans l'ordre des trouvailles : la dernière clé est la dernière.
+  const derniereTrouvee = Object.keys(etat.acquis).at(-1);
+  const lien = derniereTrouvee === undefined ? '' : lienDeLaPaire(contenu, derniereTrouvee);
+  const placeDuMessage = useMemo(
+    () => [...Object.values(MESSAGES_DE_REFUS), ...contenu.cartes.map((carte) => lienDeLaPaire(contenu, carte.paire))],
+    [contenu],
+  );
+  const lienVisible = etat.dernierRefus === null && lien !== '';
+
+  /** Les lettres allumées : pour toujours dans une paire trouvée, le temps du refus sinon. */
+  const allumageDe = (carte: CartePaires): readonly [number, number] | null => {
+    const trouvee = etat.acquis[carte.paire] !== undefined;
+    const autre = trouvee
+      ? contenu.cartes.find((c) => c.paire === carte.paire && c.id !== carte.id)
+      : refusees?.some((c) => c.id === carte.id) === true ? refusees.find((c) => c.id !== carte.id) : undefined;
+    return autre === undefined ? null : partieAllumee(contenu, carte, autre);
+  };
 
   const taperCarte = useCallback(
     (carte: CartePaires, evenement: { clientX: number; clientY: number }) => {
@@ -822,6 +871,7 @@ export function MoteurPaires(
                   enRefus={!animationsDesactivees && carteRefusee === carte.id}
                   marqueRefus={marqueRefusCourante}
                   aidee={etat.aide !== null && etat.aide.cible === carte.paire}
+                  allumage={allumageDe(carte)}
                   onTaper={taperCarte}
                 />
               ))}
@@ -850,10 +900,14 @@ export function MoteurPaires(
             <p
               role="status"
               aria-live="polite"
-              data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
+              data-refus-texte={etat.dernierRefus === null ? 'non' : 'oui'}
               data-animations={animationsDesactivees ? 'calmes' : 'vives'}
             >
-              <MessageStable messages={Object.values(MESSAGES_DE_REFUS)}>{messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus}</MessageStable>
+              <MessageStable messages={placeDuMessage}>
+                {lienVisible
+                  ? <span className="paires-lien" data-lien-paire={derniereTrouvee}>{lien}</span>
+                  : messageDeRefus === '' ? (etat.aide?.texte ?? '') : messageDeRefus}
+              </MessageStable>
             </p>
           </div>
         }

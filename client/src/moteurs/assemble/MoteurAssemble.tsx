@@ -68,6 +68,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 import type { ActionAssemble, ContenuAssemble, EtatAssemble, Habillage } from '@pierre/partage';
+import { expliquerRefusAssemble } from '@pierre/partage';
 
 import { SceneDecor } from '../../habillages/SceneDecor.js';
 import type { RegionAllumee } from '../../habillages/SceneDecor.js';
@@ -95,6 +96,8 @@ import {
 import { CibleDeDepot, ZoneDeGlisser, useJetonGlissable } from '../commun/glisser.js';
 import { deriverEnOrdreDeLecture } from '../commun/mise-en-scene.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
+import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import './assemble.css';
 import type { VolDuJeton } from '../commun/fentes.js';
@@ -137,19 +140,23 @@ const LARGEUR_GLYPHE = 0.66;
  * une propriété du décor, donc pas prise dans `habillage.timings`. */
 const DUREE_VOL_MS = 320;
 
-/**
- * CE QUE LE REFUS DIT — et il ne dit JAMAIS ce qui a raté.
- *
- * Même loi que `phrase` (R58) : ni « tu », ni « non », ni « erreur », et jamais la syllabe
- * attendue — la nommer ferait du refus une aide gratuite.
- */
-const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
-  'bloc-hors-ordre': 'On cherche la syllabe qui vient à cette place-là.',
-  'bloc-intrus': 'Cette syllabe-là n’est pas dans ce mot.',
-  'bloc-deja-pose': 'Cette syllabe est déjà rangée dans le mot.',
-  'case-occupee': 'Cette place est déjà prise.',
-  'bloc-inconnu': 'On cherche la syllabe qui vient à cette place-là.',
-};
+/** T81 — le temps pendant lequel le bloc refusé reste montré dans la case où l'enfant l'a mis. */
+const DUREE_ESSAI_MS = 2400;
+
+/** T81 — la dernière pose refusée : elle se voit dans sa case, puis le bloc revient. */
+interface EssaiDePose {
+  readonly bloc: string;
+  readonly rang: number;
+  readonly explication: string;
+  readonly dansLaCase: boolean;
+  readonly marque: number;
+}
+
+/** Une phrase de la longueur la plus grande (60 caractères) : la place gardée dans le pied. */
+const RESERVE_DU_PIED = 'Le mot ne commence pas par « mous ». Relis la phrase jaune.';
+
+/** La région que rallume le début déjà écrit d'un mot (T80), en plus de celles de ses blocs. */
+const cleDuDebut = (consigne: string): string => `debut:${consigne}`;
 
 interface PlanDeConsigne {
   readonly id: string;
@@ -165,6 +172,7 @@ interface PlanDeConsigne {
 function planifier(parametres: {
   readonly habillage: Habillage;
   readonly etapes: EtatAssemble['etapes'];
+  readonly consignes: ContenuAssemble['consignes'];
   readonly indexCourant: number;
   readonly regions: readonly RegionDHabillage[];
   readonly cadre: Cadre;
@@ -180,7 +188,9 @@ function planifier(parametres: {
 
     // L'ORDRE AFFICHÉ VIENT DU MOTEUR (R44) : `ordreAffichage` est tiré une seule fois par
     // `Alea` dans `creerEtat`, jamais remélangé ici.
-    const cles = etape.ordreAffichage;
+    const cles = parametres.consignes[k]?.debut === undefined
+      ? etape.ordreAffichage
+      : [...etape.ordreAffichage, cleDuDebut(etape.identifiant)];
 
     const disponibles = parametres.regions.filter((region) => !allumees.has(region.id));
     const resultat = deriverEmplacements({
@@ -268,10 +278,13 @@ function BlocSaisissable({
  */
 function CaseAssemble({
   rang,
+  essai,
   surToucher,
   children,
 }: {
   readonly rang: number;
+  /** Le bloc refusé, montré par-dessus la case. Il ne la remplit pas : rien ne bouge autour. */
+  readonly essai: string | null;
   readonly surToucher: (rang: number) => void;
   readonly children: ReactElement;
 }): ReactElement {
@@ -288,6 +301,11 @@ function CaseAssemble({
           }}
         >
           {children}
+          {essai === null ? null : (
+            <span className="assemble-essai" data-bloc-essaye="oui">
+              <TexteColore texte={essai} />
+            </span>
+          )}
         </span>
       )}
     </CibleDeDepot>
@@ -324,6 +342,8 @@ export function MoteurAssemble(
   const volVise = useRef<Omit<VolDuJeton, 'marque'> | null>(null);
   const [vol, fixerVol] = useState<VolDuJeton | null>(null);
   const marqueVol = useRef(0);
+  /** Le vol du retour, prêt dès le refus. */
+  const retour = useRef<Omit<VolDuJeton, 'marque'> | null>(null);
 
   /**
    * LE BLOC PRIS — une sélection d'interface, pas un acte pédagogique : il vit ici et jamais
@@ -331,6 +351,10 @@ export function MoteurAssemble(
    * touchée (ou le dépôt sur elle) émet `poser` avec son rang.
    */
   const [prisId, fixerPris] = useState<string | null>(null);
+
+  /** La pose que l'enfant vient de faire, et l'essai montré quand elle est refusée (T81). */
+  const poseVisee = useRef<{ readonly bloc: string; readonly rang: number } | null>(null);
+  const [essai, fixerEssai] = useState<EssaiDePose | null>(null);
   useEffect(() => {
     // Nouvelle étape, ou bloc rangé : plus rien n'est tenu.
     fixerPris(null);
@@ -368,9 +392,46 @@ export function MoteurAssemble(
       serie.current = 0;
       services.retour.reinitialiserSerie();
       void services.retour.depotRefuse();
+
+      // T81 — le bloc va dans la case choisie, on le voit, Gobi en parle, puis il revient.
+      const visee = poseVisee.current;
+      if (visee !== null && etat.dernierRefus !== null) {
+        const { motif } = etat.dernierRefus;
+        const vise = volVise.current;
+        fixerEssai({
+          ...visee,
+          explication: expliquerRefusAssemble({
+            contenu, indexEtape: etat.indexEtape, acquis: etat.acquis, bloc: visee.bloc, rangCase: visee.rang, motif,
+          }),
+          dansLaCase: motif !== 'case-occupee',
+          marque,
+        });
+        if (vise !== null && motif !== 'case-occupee' && !animationsDesactivees) {
+          marqueVol.current += 1;
+          fixerVol({ ...vise, marque: marqueVol.current });
+          retour.current = { ...vise, depart: vise.arrivee, arrivee: vise.depart };
+        }
+        volVise.current = null;
+      }
     }
     marqueRefus.current = marque;
-  }, [etat.dernierRefus, services]);
+  }, [etat.dernierRefus, etat.indexEtape, etat.acquis, contenu, services, animationsDesactivees]);
+
+  useEffect(() => {
+    if (essai === null || !essai.dansLaCase) return undefined;
+    const minuterie = setTimeout(() => {
+      fixerEssai((courant) => (courant?.marque === essai.marque ? { ...courant, dansLaCase: false } : courant));
+      // Le chemin du retour ; animations réduites : le bloc est simplement de nouveau à sa place.
+      if (retour.current !== null) {
+        marqueVol.current += 1;
+        fixerVol({ ...retour.current, marque: marqueVol.current });
+        retour.current = null;
+      }
+    }, DUREE_ESSAI_MS);
+    return () => {
+      clearTimeout(minuterie);
+    };
+  }, [essai]);
 
   const noter = useCallback((evenement: { clientX: number; clientY: number }) => {
     origine.current = [evenement.clientX, evenement.clientY];
@@ -467,13 +528,14 @@ export function MoteurAssemble(
       planifier({
         habillage,
         etapes: etat.etapes,
+        consignes: contenu.consignes,
         indexCourant: etat.indexEtape,
         regions,
         cadre: cadreJeu,
         bornes,
         mesurer,
       }),
-    [habillage, etat.etapes, etat.indexEtape, regions, cadreJeu, bornes, mesurer],
+    [habillage, etat.etapes, contenu.consignes, etat.indexEtape, regions, cadreJeu, bornes, mesurer],
   );
 
   const planCourant = plans[etat.indexEtape] ?? plans[plans.length - 1] ?? null;
@@ -533,7 +595,11 @@ export function MoteurAssemble(
     for (const plan of plans) {
       for (const emplacement of plan.resultat.emplacements) {
         if (emplacement.region === null) continue;
-        if (etat.acquis[emplacement.cle] === undefined) continue;
+        // Le début déjà écrit s'allume avec la fin que l'enfant a trouvée, quand le mot est fini.
+        const acquise = emplacement.cle === cleDuDebut(plan.id)
+          ? contenu.consignes.find((c) => c.id === plan.id)?.solution.every((id) => etat.acquis[id] !== undefined) === true
+          : etat.acquis[emplacement.cle] !== undefined;
+        if (!acquise) continue;
         if (vues.has(emplacement.region)) continue;
         vues.add(emplacement.region);
         liste.push({
@@ -544,7 +610,7 @@ export function MoteurAssemble(
       }
     }
     return liste;
-  }, [plans, etat.acquis, centroideParRegion]);
+  }, [plans, etat.acquis, contenu.consignes, centroideParRegion]);
 
   const [derniere, fixerDerniere] = useState<RegionAllumee | null>(null);
   const empreinteAllumees = allumees.map((a) => a.id).join('|');
@@ -575,8 +641,9 @@ export function MoteurAssemble(
   const solution = consigne === null ? [] : consigne.solution;
   const restants = solution.filter((id) => etat.acquis[id] === undefined);
 
-  const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+  // T81 — Gobi parle du bloc que l'enfant vient de poser ; monté seul, le moteur l'écrit dans son pied.
+  const messageDeRefus = etat.dernierRefus === null ? '' : (essai?.explication ?? '');
+  const ditParGobi = useExplicationRefus(messageDeRefus === '' ? null : messageDeRefus, essai?.marque ?? 0);
 
   /** Vise la fente où ce bloc ira, AVANT d'émettre l'action — la fente existe encore. */
   const viser = (emplacement: Emplacement, libelle: string, rang: number): void => {
@@ -611,6 +678,9 @@ export function MoteurAssemble(
       if (emplacement === undefined) return;
       const libelle = blocParId.get(bloc)?.libelle ?? '';
       fixerVol(null);
+      fixerEssai(null);
+      retour.current = null;
+      poseVisee.current = { bloc, rang };
       viser(emplacement, libelle, rang);
       // Rien ne se perd (R14) : refusé ou accepté, le bloc n'est plus tenu.
       fixerPris(null);
@@ -634,6 +704,9 @@ export function MoteurAssemble(
 
   /** Toucher un bloc le prend (ou le repose s'il l'était) — aucun verdict, aucune action. */
   const toucherUnBloc = useCallback((bloc: string) => {
+    // L'enfant reprend : le bloc essayé est de retour, et Gobi a fini de parler de lui.
+    fixerEssai(null);
+    retour.current = null;
     fixerPris((courant) => (courant === bloc ? null : bloc));
   }, []);
 
@@ -684,6 +757,7 @@ export function MoteurAssemble(
                 classes.push('oscillation');
               }
               if (prisId === emplacement.cle) classes.push('assemble-bloc-pris');
+              if (essai?.dansLaCase === true && essai.bloc === emplacement.cle) classes.push('assemble-bloc-essaye');
 
               // R54 — DEUX ÉLÉMENTS, PORTEUR QUI CENTRE ET BOUTON QUI OSCILLE, jamais la même
               // transform sur les deux : c'est la loi que `phrase` a établie et qu'on reprend
@@ -742,10 +816,20 @@ export function MoteurAssemble(
           data-restantes={String(restants.length)}
           className="assemble-fentes"
         >
+          {consigne?.debut === undefined ? null : (
+            <span className="fente assemble-debut" data-placee="oui" data-debut-du-mot="oui">
+              <TexteColore texte={consigne.debut} />
+            </span>
+          )}
           {solution.map((id, rang) => {
             const placee = etat.acquis[id] !== undefined;
             return (
-              <CaseAssemble key={id} rang={rang} surToucher={toucherUneCase}>
+              <CaseAssemble
+                key={id}
+                rang={rang}
+                essai={essai?.dansLaCase === true && essai.rang === rang ? (blocParId.get(essai.bloc)?.libelle ?? null) : null}
+                surToucher={toucherUneCase}
+              >
                 <Fente
                   cle={id}
                   texte={placee ? (blocParId.get(id)?.libelle ?? '') : null}
@@ -762,8 +846,7 @@ export function MoteurAssemble(
           })}
         </div>
 
-        {/* CE QUE LE REFUS DIT — jamais ce qui a raté, jamais la syllabe attendue. S'efface tout
-            seul dès qu'un geste est pris (le réducteur remet `dernierRefus` à `null`). */}
+        {/* CE QUE LE REFUS DIT — jamais la syllabe attendue. Dans l'écran, c'est Gobi qui parle. */}
         <p
           role="status"
           aria-live="polite"
@@ -771,15 +854,13 @@ export function MoteurAssemble(
           data-animations={animationsDesactivees ? 'calmes' : 'vives'}
           className="assemble-refus"
         >
-          {/* La bande est mesurée pour dimensionner le décor. Réserver tous les refus,
-              y compris leurs retours à la ligne, évite de réduire l'image au mauvais geste. */}
-          {Array.from(new Set(Object.values(MESSAGES_DE_REFUS))).map((message) => (
-            <span key={message} aria-hidden="true" className="assemble-refus__reserve">
-              {message}
-            </span>
-          ))}
+          {/* La bande est mesurée pour dimensionner le décor : quand le pied parle lui-même, sa
+              place est gardée d'avance, pour ne pas réduire l'image au mauvais geste. */}
+          {ditParGobi ? null : (
+            <span aria-hidden="true" className="assemble-refus__reserve">{RESERVE_DU_PIED}</span>
+          )}
           <span data-message-refus="oui" className="assemble-refus__message">
-            {messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus}
+            {ditParGobi || messageDeRefus === '' ? (etat.aide?.texte ?? '') : messageDeRefus}
           </span>
         </p>
 
@@ -805,6 +886,15 @@ export function MoteurAssemble(
         data-etape={etape === undefined ? '' : etape.identifiant}
         data-regions-allumees={String(allumees.length)}
         data-blocs-affiches={String(planAffiche?.resultat.emplacements.length ?? 0)}
+        // T80 : la phrase écrite pour l'exercice dit quel mot écrire.
+        regle={consigne === null ? undefined : (
+          <RegleDuMoment
+            moteur="assemble"
+            cle={etat.indexEtape}
+            texte={consigne.texte}
+            animationsDesactivees={animationsDesactivees}
+          />
+        )}
         scene={plateau}
         // T10 — le repère commun : affiché sous la consigne de l'écran, le pied reste vide.
         pied={

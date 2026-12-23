@@ -1,74 +1,85 @@
-
-
-.ouverture-tableau {
-  inline-size: min(1100px, 100%);
-  min-block-size: 0;
-  margin: 0;
-  display: grid;
-  gap: clamp(0.75rem, 1.8dvh, 1.25rem);
-  justify-items: center;
-}
-
-.ouverture-tableau__decor {
+/* L'histoire du début (T70). `--u` est le pixel de la maquette (800 × 1280 debout, 1280 × 800 couchée).
+   En haut la toile, qui bouge ; en bas le bandeau de lecture, qui ne bouge jamais. */
+.ecran-ouverture {
+  --u: min(100vw / 800, 100dvh / 1280);
   position: relative;
-  inline-size: min(100%, 69dvh, 780px);
-  block-size: auto;
-  aspect-ratio: 3 / 2;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  block-size: 100dvh;
   overflow: hidden;
-  border: 3px solid color-mix(in srgb, var(--trait) 28%, transparent);
-  border-radius: clamp(1rem, 2.2vw, 1.75rem);
-  background:
-    radial-gradient(circle at 50% 42%, rgb(244 250 245 / 92%), rgb(203 220 213 / 92%)),
-    var(--parchemin);
-  box-shadow:
-    0 1rem 2.5rem rgb(32 63 70 / 16%),
-    inset 0 0 0 1px rgb(255 255 255 / 58%);
-  animation: apparition-tableau 420ms ease-out both;
-}
-
-.ouverture-tableau__decor > img,
-.ouverture-tableau__decor > svg {
-  inline-size: 100%;
-  block-size: 100%;
-  display: block;
-}
-
-.ouverture-tableau__decor > img {
-  object-fit: cover;
-  object-position: center;
-  user-select: none;
-}
-
-.ouverture-tableau__texte {
-  max-inline-size: min(52ch, 94vw);
-  margin: 0;
-  padding: clamp(0.85rem, 1.6dvh, 1.25rem) clamp(1.25rem, 2.2vw, 1.75rem);
-  border-radius: 0.9rem;
+  background: var(--parchemin);
   color: var(--trait);
-  font-size: clamp(1.25rem, 1.4vw + 0.65rem, 1.6rem);
-  line-height: 1.55;
-  text-align: center;
-  animation: none;
+}
+.ouverture-titre { position: absolute; font-size: 1rem; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ouverture-toile { position: relative; grid-area: 1 / 1; margin-block-end: calc(-34 * var(--u)); overflow: hidden; background: #c4cad3; container-type: size; }
+
+.ouverture-haut { position: absolute; z-index: 6; inset: max(16 * var(--u), .5rem) max(18 * var(--u), .5rem) auto; display: flex; justify-content: space-between; pointer-events: none; }
+.ouverture-haut > .cible { pointer-events: auto; }
+.cible.ouverture-bt { padding: .3rem max(30 * var(--u), 1.2rem); border: max(5 * var(--u), 3px) solid var(--trait); border-radius: max(26 * var(--u), 1rem); background: var(--soleil); box-shadow: 0 max(8 * var(--u), 4px) 0 var(--trait); font-family: var(--font-titre); font-size: max(34 * var(--u), 1.3rem); font-weight: 600; line-height: 1.1; min-block-size: max(88 * var(--u), var(--cible-min)); }
+.cible.ouverture-bt--petit { min-block-size: var(--cible-min); padding: .2rem max(18 * var(--u), .8rem); background: var(--parchemin); font-size: max(24 * var(--u), 1.1rem); }
+.ouverture-bt > svg { inline-size: 1.6em; block-size: 1.6em; }
+
+/* ── Le bandeau de lecture ── */
+.ouverture-recit { position: relative; z-index: 5; grid-area: 2 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: max(20 * var(--u), .6rem); min-block-size: calc(436 * var(--u)); padding: max(18 * var(--u), .7rem) max(36 * var(--u), .9rem) max(24 * var(--u), .8rem); border-block-start: max(6 * var(--u), 4px) solid var(--trait); border-radius: calc(34 * var(--u)) calc(34 * var(--u)) 0 0; background: var(--parchemin); text-align: center; }
+.ouverture-recit p { margin: 0; font-family: var(--font-lecture); font-size: max(34 * var(--u), 1.2rem); line-height: 1.3; text-wrap: balance; }
+.ouverture-recit__phrases { display: grid; justify-items: center; gap: max(18 * var(--u), .5rem); }
+.ouverture-recit .ouverture-recit__geste { padding: .25em .8em; border-radius: calc(18 * var(--u)); background: #ffe39a; font-size: max(30 * var(--u), 1.15rem); }
+.ouverture-points { display: flex; gap: max(10 * var(--u), .4rem); }
+.ouverture-points > i { inline-size: max(18 * var(--u), .6rem); block-size: max(18 * var(--u), .6rem); border: max(4 * var(--u), 2px) solid var(--trait); border-radius: 50%; background: #fff; }
+.ouverture-points > i[data-passe='oui'] { background: var(--soleil); }
+
+/* ── Gris et couleurs : le même dessin, deux fois ── */
+[data-gris='oui'] { filter: grayscale(1) contrast(.75) brightness(1.12); }
+.ouverture-couleurs { transition: opacity 1.6s ease; }
+.ouverture-couleurs[data-visible='non'] { opacity: 0; }
+
+/* ── 1. La Pierre, vue de près dans le dessin de la carte ── */
+.ouverture-toile--pierre { --l: max(2100 * var(--u), 112dvh); --cy: 34.4dvh; }
+.ouverture-pierre__image { position: absolute; background-repeat: no-repeat; }
+.ouverture-pierre__image[data-cadre='carte'] { inline-size: var(--l); block-size: calc(var(--l) * 2 / 3); inset: calc(var(--cy) - var(--l) * .375) auto auto calc(50% - var(--l) * .4975); background-size: 100% 100%; }
+.ouverture-pierre__image[data-cadre='plein'] { inset: 0; background-position: center; background-size: cover; }
+.ouverture-pierre__prise { position: absolute; inset: var(--cy) auto auto 50%; inline-size: calc(var(--l) * .25); block-size: calc(var(--l) * .165); transform: translate(-50%, -50%); }
+.ouverture-toucher { position: absolute; inset: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.ouverture-toucher::after { content: ''; position: absolute; inset: -3%; border: max(12 * var(--u), 5px) solid var(--soleil); border-radius: 50%; animation: ouverture-onde 1.7s ease-out infinite; }
+@keyframes ouverture-onde { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
+.ouverture-pierre__eclat { position: absolute; inline-size: 15%; transform: translate(-50%, -50%); transition: transform 1.8s cubic-bezier(.3, 0, .7, 1), opacity 1.8s; pointer-events: none; }
+[data-brisee='oui'] .ouverture-pierre__eclat { opacity: 0; transform: translate(calc(-50% + var(--dx) * var(--u)), calc(-50% + var(--dy) * var(--u))) scale(.7); }
+
+/* ── 2. Les trois mots : le dessin glisse vers celui qu'on répare ── */
+.ouverture-plan { --plan-l: max(100cqw, 150cqh); position: absolute; inset-block-start: calc((100cqh - var(--plan-l) * 2 / 3) / 2); inset-inline-start: 0; inline-size: var(--plan-l); aspect-ratio: 3 / 2; transform: translateX(clamp(100cqw - var(--plan-l), 50cqw - var(--regard) * var(--plan-l), 0px)); transition: transform 1.4s ease; }
+.ouverture-plan__image { position: absolute; inset: 0; background-size: 100% 100%; }
+.ouverture-atelier { display: grid; justify-items: center; gap: max(18 * var(--u), .6rem); }
+.ouverture-syllabes { display: flex; justify-content: center; gap: max(18 * var(--u), .6rem); }
+.ouverture-case, .cible.ouverture-tuile { display: grid; place-items: center; min-inline-size: max(140 * var(--u), 5.5rem); min-block-size: max(92 * var(--u), var(--cible-min)); padding: 0 max(20 * var(--u), .6rem); border: max(5 * var(--u), 3px) solid var(--trait); border-radius: max(22 * var(--u), .9rem); background: #fff; font-family: var(--font-lecture); font-size: max(46 * var(--u), 1.7rem); font-weight: 700; line-height: 1; }
+.cible.ouverture-tuile { background: #d9ecff; box-shadow: 0 max(8 * var(--u), 4px) 0 var(--trait); }
+/* Une syllabe posée garde sa place : l'autre ne saute pas sous le doigt. */
+.cible.ouverture-tuile[data-posee='oui'] { visibility: hidden; }
+.ouverture-case { border-color: #8e97a8; border-style: dashed; }
+.ouverture-case[data-case='posee'] { border-color: #1c9c66; border-style: solid; background: #d5f7e7; }
+.ouverture-case[data-case='ici'] { border-color: #e79a00; border-style: solid; background: #fff3cf; }
+
+/* ── 3. Gobi, au campement ── */
+.ouverture-campement { position: absolute; inset: 0; background-position: 52% 50%; background-size: cover; }
+.ouverture-gobi { position: absolute; inset: 66% auto auto 50%; inline-size: min(430 * var(--u), 60cqh); padding: 0; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.ouverture-gobi__dessin { display: block; }
+.ouverture-gobi__dessin > img { display: block; inline-size: 100%; }
+.ouverture-gobi__dessin[data-saute='oui'] { animation: ouverture-saut .7s ease; }
+@keyframes ouverture-saut { 40% { transform: translateY(-14%) scale(1.06); } }
+
+@media (min-aspect-ratio: 6/5) {
+  .ecran-ouverture { --u: min(100vw / 1280, 100dvh / 800); }
+  .ouverture-toile { grid-area: 1 / 1 / 3 / 2; margin: 0; }
+  .ouverture-toile--pierre { --l: max(2350 * var(--u), 225dvh, 104vw); --cy: 37.5dvh; }
+  .ouverture-recit { gap: max(14 * var(--u), .4rem); min-block-size: calc(214 * var(--u)); margin: 0 calc(90 * var(--u)) calc(28 * var(--u)); padding: max(16 * var(--u), .5rem) calc(34 * var(--u)) max(18 * var(--u), .5rem); border: max(6 * var(--u), 4px) solid var(--trait); border-radius: calc(34 * var(--u)); box-shadow: 0 calc(10 * var(--u)) 0 var(--trait); }
+  .ouverture-recit p { font-size: max(31 * var(--u), 1.1rem); }
+  .ouverture-gobi { inset-block-start: 41%; inline-size: calc(350 * var(--u)); }
+}
+/* Peu de hauteur : les cases et les syllabes sur une ligne, une phrase puis son geste aussi. */
+@media (min-aspect-ratio: 6/5) and (max-height: 560px) {
+  .ouverture-atelier, .ouverture-recit__phrases { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .ouverture-points { display: none; }
+  .ouverture-recit { margin-inline: .6rem; }
+  .ouverture-case, .cible.ouverture-tuile { min-inline-size: 4.2rem; padding-inline: .4rem; }
 }
 
-@media (orientation: landscape) and (max-height: 800px) {
-  .ouverture-tableau__decor {
-    inline-size: min(100%, 60dvh, 510px); /* T16 : 66dvh débordait de 18 px en 1366×768 */
-  }
-}
-
-@media (orientation: landscape) and (max-height: 800px) {
-
-  .ouverture-tableau__texte {
-    line-height: 1.42;
-  }
-}
-.ecran-ouverture { box-sizing: border-box; min-block-size: 100dvh; padding: clamp(1rem, 3vw, 2rem); display: grid; align-content: center; justify-items: center; gap: clamp(1rem, 2.5dvh, 1.75rem); background: radial-gradient(circle at 50% 15%, color-mix(in srgb, var(--soleil) 18%, transparent), transparent 34rem), var(--parchemin); }
-.ouverture-titre { margin: 0; text-align: center; font-size: clamp(1.75rem, 4vw, 2.5rem); }
-.ouverture-attente { margin: 0; max-inline-size: 35rem; text-align: center; font-size: 1.375rem; }
-.ouverture-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; }
-.ouverture-action-principale { min-inline-size: min(100%, 14rem); padding-inline: 2rem; font-size: 1.375rem; }
-.ouverture-progression { display: flex; gap: .75rem; }
-.ouverture-point { inline-size: .75rem; block-size: .75rem; border: 2px solid var(--trait); border-radius: 50%; background: transparent; }
-.ouverture-point--actif { background: var(--trait); }
-@media (max-width: 620px) { .ecran-ouverture { padding: 1rem; } .ouverture-actions > .cible { inline-size: 100%; } }
+.ecran-ouverture[data-calme='oui'] *, .ecran-ouverture[data-calme='oui'] *::before, .ecran-ouverture[data-calme='oui'] *::after { animation: none !important; transition: none !important; }

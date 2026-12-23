@@ -47,7 +47,10 @@
       "additionalProperties": false,
       "required": ["fichier", "consommateur", "symbole", "raison"],
       "properties": {
-        "fichier": { "$ref": "#/$defs/cheminAsset" },
+        "fichier": {
+          "description": "Un SVG vivant, ou l'illustration raster qui a pris la place d'un SVG archive (T70).",
+          "$ref": "#/$defs/cheminSuccesseur"
+        },
         "consommateur": {
           "description": "Le fichier source qui nomme cet asset. Il doit exister ET contenir litteralement `symbole` — sinon l'entree est une fiction, et le controle le dit.",
           "$ref": "#/$defs/cheminSource"

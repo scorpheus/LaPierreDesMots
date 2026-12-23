@@ -29,17 +29,18 @@
  *
  * TROIS INVARIANTS DE RENDU, inchangés et opposables :
  *   - **aucun `data-etat="echec"` n'est émis ici, ni ailleurs** (R14) ;
- *   - **aucun rouge sur un refus** : la cible oscille, elle ne se colore pas ;
+ *   - **aucun rouge sur un refus** : la cible oscille ; les deux mots se comparent, en orange (T81) ;
  *   - **toute cible fait au moins 64 px** — la classe `.cible` le pose, jamais un nombre recopié.
  */
 
 import { MessageStable } from '../../composants/MessageStable.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactElement, ReactNode } from 'react';
-import { hexDeCouleur } from '@pierre/partage';
+import { expliquerRefusEclair, hexDeCouleur } from '@pierre/partage';
 import type { ActionEclair, ContenuEclair, EtatEclair } from '@pierre/partage';
 import { ZoneDeLecture, useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
@@ -54,6 +55,8 @@ import {
   useMesureCadre,
 } from '../commun/mise-en-scene.js';
 import { PorteurPose } from '../commun/porteur-pose.js';
+import { LettresAllumees } from '../commun/lettres-allumees.js';
+import { useRefusNouveau } from '../commun/refus-nouveau.js';
 
 import './eclair.css';
 import { ROLE_QUESTION, ROLE_REPONSE } from '../../activite/Question.js';
@@ -68,13 +71,8 @@ const ECART_BANDE_ECLAIR_PX = 10;
 /** Largeur que prend la pastille de couleur d'une option : 28 px + 2 × 3 px de trait + 6,4 px de marge. */
 const PASTILLE_COULEUR_PX = 41;
 
-/** CE QUE LE REFUS DIT — jamais l'option attendue (v2 § 5.4, même discipline que `phrase`). */
-const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
-  'option-fausse': 'On cherche une autre option pour ce mot-là.',
-  'option-hors-consigne': 'Cette option n’est pas proposée pour l’instant.',
-  'option-deja-choisie': 'Cette option est déjà choisie.',
-  'option-inconnue': 'On cherche une autre option pour ce mot-là.',
-};
+/** La place d'une explication, quand le moteur est monté seul et l'écrit lui-même (T81). */
+const RESERVE_DU_REFUS = ['Ce n’est pas « carotte ». Regarde le début des deux mots.'];
 
 /** Posé sur le décor, ou simple élément de flux quand la place manque. */
 function Porteur({ enFlux, x, y, children }: { readonly enFlux: boolean; readonly x: number; readonly y: number; readonly children: ReactNode }): ReactElement {
@@ -278,8 +276,13 @@ export function MoteurEclair(
 
   const etiquetteRefusee = etat.dernierRefus === null ? null : etat.dernierRefus.option;
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
-  const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+
+  // --- l'erreur se voit, Gobi dit quoi regarder (T81) -------------------------
+  // « Revoir » n'efface pas le refus de l'état, mais l'enfant a repris : l'explication se retire.
+  const { refus, marque: marqueDuRefus } = useRefusNouveau(etat.dernierRefus);
+  const [marqueRevue, fixerMarqueRevue] = useState(0);
+  const explication = refus === null || marqueRevue === marqueDuRefus ? null : expliquerRefusEclair(contenu, etat);
+  const gobiParle = useExplicationRefus(explication?.texte ?? null, marqueDuRefus);
 
   // ══════════════════════════════════════════════════════════════════════════════════════════
   // « QUAND JE CLIQUE SUR REVOIR, ÇA NE FAIT RIEN » — R11, R12 (2026-08-03), inchangées.
@@ -331,7 +334,7 @@ export function MoteurEclair(
   }, [consigne, optionParId]);
 
   const messageAffiche =
-    messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus;
+    explication === null ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : gobiParle ? '' : explication.texte;
 
   return (
     <DispositionMoteur
@@ -376,6 +379,7 @@ export function MoteurEclair(
                 aria-label={tours === 0 ? 'Montre-moi le mot' : 'Revoir le mot'}
                 onClick={() => {
                   if (tours > 0) emettre({ type: 'revoirEclair' } as ActionEclair);
+                  fixerMarqueRevue(marqueDuRefus);
                   ouvrirLaPorte();
                 }}
               >
@@ -496,6 +500,21 @@ export function MoteurEclair(
               ) : null}
             </div>
           </PorteurPose>
+          {/* T81 : le mot lu (l'œil) et le mot touché (le doigt), l'un sous l'autre, à la place du mot montré. */}
+          {eclairVisible || explication === null || explication.comparaison === null ? null : (
+            <PorteurPose x={xEclair} y={yEclair}>
+              <div className="eclair-comparaison" data-comparaison-eclair="oui">
+                <span aria-hidden="true">👁</span>
+                <span data-mot-compare="lu" className="eclair-comparaison__mot">
+                  <LettresAllumees mot={explication.comparaison.lu.mot} places={[explication.comparaison.lu.allume]} />
+                </span>
+                <span aria-hidden="true">👆</span>
+                <span data-mot-compare="touche" className="eclair-comparaison__mot">
+                  <LettresAllumees mot={explication.comparaison.touche.mot} places={[explication.comparaison.touche.allume]} />
+                </span>
+              </div>
+            </PorteurPose>
+          )}
           </div>
         </div>
       }
@@ -505,11 +524,11 @@ export function MoteurEclair(
           <p
             role="status"
             aria-live="polite"
-            data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
+            data-refus-texte={explication === null ? 'non' : 'oui'}
             data-animations={animationsDesactivees ? 'calmes' : 'vives'}
             className="eclair-retour"
           >
-            <MessageStable messages={Object.values(MESSAGES_DE_REFUS)}>{messageAffiche}</MessageStable>
+            <MessageStable messages={gobiParle ? [] : RESERVE_DU_REFUS}>{messageAffiche}</MessageStable>
           </p>
 
           <p role="status" aria-live="polite" data-annonce="coloriage" className="eclair-annonce">

@@ -154,7 +154,10 @@
           "paire": "paire-fleur"
         }
       ],
-      "competence": "enc.pluriel.s"
+      "competence": "enc.pluriel.s",
+      "lien": {
+        "sorte": "pluriel"
+      }
     }
   }
 }

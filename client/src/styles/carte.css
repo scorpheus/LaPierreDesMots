@@ -1,120 +1,186 @@
+/* La carte (T70). Trois dispositions, une seule unité : `--u` est le pixel de la maquette (800 × 1280
+   debout, 1280 × 800 couchée), réduit à l'écran. Rien ne défile sur tablette.
+   `--terre-l` × `--terre-h` : le dessin peint, posé dans la vue `--vue-l`. Les ronds se placent en
+   pourcentage du dessin ; `--decal` les retient dans l'écran quand le dessin en déborde. */
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+
 .ecran-carte {
-  box-sizing: border-box;
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
-  gap: clamp(0.8rem, 2vw, 1.5rem);
-  inline-size: min(100%, 94rem);
-  min-block-size: 100dvh;
-  margin-inline: auto;
-  padding: clamp(0.8rem, 2vw, 1.75rem);
+  --u: min(100vw / 800, 100dvh / 1280);
+  --vue-l: 100vw;
+  --terre-l: max(100vw, min(108vw, 67.5dvh));
+  --terre-h: min(var(--terre-l) * 2 / 3, 52dvh);
+  --terre-haut: max(112 * var(--u), 5.25rem);
+  --decal: calc((var(--vue-l) - var(--terre-l)) / 2);
+  --rond: max(76 * var(--u), 3rem);
+  --large: max(156 * var(--u), var(--cible-min));
+  --demi: calc(var(--large) / 2);
+  position: relative;
+  block-size: 100dvh;
+  overflow: hidden;
+  background: #b9c3cc;
+  color: var(--trait);
+}
+.carte-titre { position: absolute; font-size: 1rem; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Les boutons de la carte ── */
+.cible.carte-bt { display: inline-flex; align-items: center; justify-content: center; gap: max(10 * var(--u), .4rem); padding: .3rem max(24 * var(--u), .8rem); border: max(5 * var(--u), 3px) solid var(--trait); border-radius: max(26 * var(--u), 1rem); background: var(--parchemin); box-shadow: 0 max(7 * var(--u), 4px) 0 var(--trait); font-family: var(--font-titre); font-size: max(28 * var(--u), 1.1rem); font-weight: 600; line-height: 1.1; }
+.cible.carte-bt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--trait); }
+.cible.carte-bt--or { background: var(--soleil); font-size: max(34 * var(--u), 1.3rem); min-block-size: max(88 * var(--u), var(--cible-min)); }
+.cible.carte-bt--petit { padding: .2rem max(18 * var(--u), .6rem); font-size: max(24 * var(--u), 1rem); }
+.carte-bt > svg:not(.carte-bt__image) { flex: none; inline-size: 1.1em; block-size: 1.1em; }
+.carte-bt__image { flex: none; display: block; inline-size: max(44 * var(--u), 2rem); block-size: max(44 * var(--u), 2rem); border: 2px solid var(--trait); border-radius: .6rem; background-color: var(--parchemin); background-repeat: no-repeat; overflow: hidden; }
+.carte-bt__texte { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.entete-carte { position: absolute; z-index: 6; inset: max(16 * var(--u), .5rem) max(18 * var(--u), .5rem) auto; display: flex; justify-content: space-between; gap: .75rem; pointer-events: none; }
+.entete-carte > .cible { pointer-events: auto; max-inline-size: calc(50% - .4rem); }
+
+/* ── Le dessin, gris, et ses morceaux en couleurs ── */
+.carte-monde { position: absolute; inset: var(--terre-haut) auto auto 0; inline-size: var(--vue-l); block-size: var(--terre-h); overflow: hidden; }
+.carte-monde__terre { position: absolute; inset-block-start: 0; inset-inline-start: var(--decal); inline-size: var(--terre-l); block-size: var(--terre-h); }
+.carte-monde__peinture { position: absolute; inset: 0; overflow: hidden; }
+.carte-monde__gris, .carte-monde__gris::before, .carte-monde__gris::after, .carte-monde__tout { position: absolute; inset: 0; }
+.carte-monde__gris::before, .carte-monde__gris::after { content: ''; }
+.carte-monde__gris::before { background: var(--image-monde) 0 0 / 100% 100%; filter: grayscale(1); }
+.carte-monde__gris::after { background: rgb(186 196 206 / 30%); }
+.carte-monde__tache { position: absolute; background-image: var(--image-monde); background-repeat: no-repeat; transition: --p 1.6s ease;
+  mask-image: radial-gradient(ellipse calc(50% * var(--p)) calc(50% * var(--p)) at 50% 50%, #000 66%, transparent 100%); }
+.carte-monde__tout { background: var(--image-monde) 0 0 / 100% 100%; animation: carte-revient 2s ease both; }
+@keyframes carte-revient { from { opacity: 0; } }
+
+/* ── La Pierre, au centre ── */
+.carte-pierre { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.carte-pierre[data-conclusion-centrale] { box-shadow: 0 0 calc(60 * var(--u)) calc(34 * var(--u)) rgb(255 228 138 / 80%), inset 0 0 calc(60 * var(--u)) calc(20 * var(--u)) rgb(255 242 184 / 67%); }
+.carte-pierre__creux { position: absolute; transform: translate(-50%, -50%); inline-size: 20%; aspect-ratio: 1; display: grid; place-items: center; }
+.carte-pierre__creux::before { content: ''; position: absolute; inset: 16% 24%; border-radius: 50%; background: rgb(27 36 64 / 67%); box-shadow: inset 0 0 0 max(3 * var(--u), 1.5px) #ffe9a8; }
+.carte-pierre__creux[data-pose='oui']::before { background: #ffe9a8; box-shadow: 0 0 calc(16 * var(--u)) calc(8 * var(--u)) #ffe9a8; }
+.carte-pierre__creux > img { position: relative; inline-size: 100%; }
+.carte-pierre__creux[data-vole='oui'] { z-index: 4; }
+.carte-pierre__creux[data-vole='oui'] > img { animation: carte-eclat-vole 1.5s cubic-bezier(.3, .1, .3, 1) both; }
+@keyframes carte-eclat-vole { from { transform: translate(calc(var(--dx) * var(--terre-l)), calc(var(--dy) * var(--terre-h))) scale(2.4); } }
+
+/* ── Les lieux : un rond, un nom ── */
+.carte-lieu, .carte-marcheur { position: absolute; inset-inline-start: clamp(var(--demi) - var(--decal), var(--x), var(--terre-l) + var(--decal) - var(--demi)); inset-block-start: var(--y); }
+.carte-lieu { z-index: 2; inline-size: 0; block-size: 0; }
+.carte-lieu[data-region-etat='voilee'] { --rond: max(64 * var(--u), 2.6rem); }
+.carte-lieu[data-choisi='oui'] { z-index: 3; }
+.carte-lieu__prise { position: absolute; inset-block-start: calc(max(var(--rond), var(--cible-min)) / -2); inset-inline-start: calc(var(--large) / -2); inline-size: var(--large); display: grid; justify-items: center; align-content: start; gap: calc(1 * var(--u)); padding: calc((max(var(--rond), var(--cible-min)) - var(--rond)) / 2) 0 0; border: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+.carte-lieu__rond { position: relative; display: grid; place-items: center; inline-size: var(--rond); block-size: var(--rond); border: max(6 * var(--u), 3px) solid var(--trait); border-radius: 50%; background-color: var(--soleil); }
+.carte-lieu__rond > svg { inline-size: 52%; block-size: 52%; }
+.carte-lieu__rond > img { inline-size: 82%; block-size: 82%; object-fit: contain; }
+.carte-lieu__nom { padding: calc(2 * var(--u)) calc(9 * var(--u)) calc(4 * var(--u)); border: max(3 * var(--u), 2px) solid var(--trait); border-radius: calc(14 * var(--u)); background: rgb(255 246 227 / 95%); font-family: var(--font-titre); font-size: max(23 * var(--u), 1rem); font-weight: 600; line-height: 1; text-align: center; text-wrap: balance; }
+.carte-lieu__nom > small { display: block; font-size: .8em; font-weight: 500; }
+.carte-lieu[data-region-etat='voilee'] .carte-lieu__rond { border-width: max(4 * var(--u), 2px); border-style: dashed; background-color: #cfd5de; }
+.carte-lieu[data-region-etat='voilee'] .carte-lieu__nom { background: #d9dee6; }
+.carte-lieu[data-region-etat='terminee'] .carte-lieu__rond { border-color: #d99a00; background-color: var(--parchemin); }
+.carte-lieu[data-choisi='oui'] .carte-lieu__nom { background: #ffe39a; }
+.carte-lieu[data-region-etat='ouverte'] .carte-lieu__rond::after { content: ''; position: absolute; inset: calc(-14 * var(--u)); border: max(8 * var(--u), 3px) solid var(--soleil); border-radius: 50%; animation: carte-onde 1.7s ease-out infinite; }
+@keyframes carte-onde { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+.carte-marcheur { z-index: 4; inline-size: calc(92 * var(--u)); transform: translate(-122%, -58%); transition: inset-inline-start 1s ease, inset-block-start 1s ease; pointer-events: none; }
+.carte-marcheur[data-cote='droite'] { transform: translate(30%, -58%); }
+.carte-marcheur > img { display: block; inline-size: 100%; }
+
+/* ── La fiche du lieu ── */
+.fiche-lieu { position: absolute; z-index: 5; inset: calc(var(--terre-haut) + var(--terre-h)) 0 0; display: grid; grid-template: 'vue' minmax(min-content, 1fr) 'dire' auto 'pierres' auto 'actions' auto / minmax(0, 1fr); gap: max(14 * var(--u), .5rem); padding: max(18 * var(--u), .7rem) max(22 * var(--u), .7rem) max(22 * var(--u), .8rem); overflow: auto; border-block-start: max(6 * var(--u), 4px) solid var(--trait); border-radius: calc(34 * var(--u)) calc(34 * var(--u)) 0 0; background: var(--parchemin); }
+.fiche-lieu[data-pierres='panneau'] { grid-template: 'vue' minmax(min-content, 1fr) 'dire' auto 'actions' auto / minmax(0, 1fr); }
+.fiche-lieu[data-panneau='oui'] { z-index: 50; }
+.fiche-lieu[data-fiche-en-attente] { display: grid; grid-template: none; place-content: center; text-align: center; }
+.fiche-lieu__vue { grid-area: vue; min-block-size: 3.5rem; border: max(4 * var(--u), 3px) solid var(--trait); border-radius: calc(24 * var(--u)); background: #cfd5de 50% 45% / cover; }
+.fiche-lieu[data-jouable='non'] .fiche-lieu__vue { filter: grayscale(1); }
+.fiche-lieu__nom { grid-area: vue; place-self: end start; margin: max(12 * var(--u), .5rem); padding: 0 max(16 * var(--u), .6rem) .15em; border-radius: calc(16 * var(--u)); background: rgb(255 246 227 / 95%); font-size: max(40 * var(--u), 1.4rem); line-height: 1.15; }
+.fiche-lieu__dire { grid-area: dire; margin: 0; font-family: var(--font-lecture); font-size: max(28 * var(--u), 1.1rem); line-height: 1.3; }
+.fiche-lieu__actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: max(16 * var(--u), .5rem); }
+.fiche-lieu__actions > .carte-bt--or { flex: 1 1 8.5rem; }
+.fiche-lieu__refus { display: grid; justify-items: center; gap: .75rem; font-family: var(--font-lecture); }
+.fiche-lieu__refus > p { margin: 0; }
+.cible.fiche-lieu__ami { flex: none; place-items: start center; display: grid; inline-size: max(92 * var(--u), var(--cible-min)); block-size: max(92 * var(--u), var(--cible-min)); padding: 0; border: max(5 * var(--u), 3px) solid var(--trait); border-radius: 50%; background: #dff1ee; overflow: hidden; }
+.fiche-lieu__ami > * { inline-size: 88%; block-size: auto; margin-block-start: 5%; }
+
+/* ── Les exercices du lieu ── */
+.pierres-lieu { grid-area: pierres; display: grid; grid-template-columns: repeat(auto-fit, var(--cible-min)); justify-content: center; gap: 7px clamp(4px, 11 * var(--u), 11px); margin: 0; padding: 0; list-style: none; }
+/* Dix ronds de 64 px : sur 720 px de large, l'écart se resserre plutôt que de rogner les bords. */
+.fiche-lieu > .pierres-lieu { grid-template-columns: repeat(10, var(--cible-min)); justify-content: space-between; column-gap: 0; margin-inline: calc(max(22 * var(--u), .7rem) * -1 + .4rem); }
+.pas-lieu, .cible.pas-lieu { display: grid; align-content: center; justify-items: center; gap: 2px; inline-size: var(--cible-min); block-size: var(--cible-min); padding: 0; border: max(4 * var(--u), 3px) solid var(--trait); border-radius: 50%; background: #fff; box-shadow: none; color: #5b6472; font-family: var(--font-titre); font-size: 1.4rem; font-weight: 600; line-height: 1; }
+[data-etat-lieu='acquis'] > .pas-lieu { background: #ffe39a; color: var(--trait); }
+[data-etat-lieu='conseille'] > .cible.pas-lieu { background: var(--soleil); color: var(--trait); outline: max(5 * var(--u), 3px) solid var(--soleil); outline-offset: 1px; }
+.pas-lieu__etoiles { inline-size: 42px; block-size: 14px; }
+
+/* ── Les feuilles posées sur la carte ── */
+.carte-voile { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: max(20 * var(--u), .5rem); overflow: hidden; background: rgb(27 36 64 / 60%); }
+.carte-feuille { position: relative; display: grid; justify-items: center; gap: max(18 * var(--u), .6rem); inline-size: min(100%, max(860 * var(--u), 30rem)); max-block-size: 100%; padding: max(26 * var(--u), .9rem) max(30 * var(--u), .8rem); overflow: auto; border: max(6 * var(--u), 4px) solid var(--trait); border-radius: max(34 * var(--u), 1.2rem); background: var(--parchemin); box-shadow: 0 max(12 * var(--u), 5px) 0 var(--trait); text-align: center; }
+.carte-feuille:focus { outline: none; }
+.carte-feuille > h2 { margin: 0; font-size: max(40 * var(--u), 1.4rem); line-height: 1.1; }
+.carte-feuille > p { margin: 0; font-family: var(--font-lecture); font-size: max(28 * var(--u), 1.1rem); line-height: 1.3; text-wrap: balance; }
+.carte-feuille > .pierres-lieu { justify-self: stretch; column-gap: 5px; }
+.carte-feuille__rang, .carte-feuille__images { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: max(18 * var(--u), .6rem); }
+.carte-feuille__images > img { block-size: min(150 * var(--u), 22dvh); inline-size: auto; }
+.carte-feuille__images > .carte-feuille__ami { block-size: min(210 * var(--u), 30dvh); }
+.carte-pluie { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.carte-pluie > img { position: absolute; inset-block-start: calc(-90 * var(--u)); inline-size: calc(64 * var(--u)); animation: carte-tombe 3.2s linear infinite; }
+@keyframes carte-tombe { to { transform: translateY(115dvh) rotate(300deg); } }
+
+/* « Qui vient avec toi ? » — Gobi et six amis tiennent dans l'écran sans défiler (T27). */
+.choix-compagnon__liste { display: flex; flex-wrap: wrap; justify-content: center; gap: max(14 * var(--u), .4rem); }
+.cible.choix-compagnon__tuile { display: grid; justify-items: center; gap: .25rem; inline-size: max(150 * var(--u), 5.2rem); padding: .4rem; border: max(5 * var(--u), 3px) solid var(--trait); border-radius: max(26 * var(--u), 1rem); background: #fff; font-family: var(--font-titre); font-size: max(24 * var(--u), 1rem); line-height: 1.1; }
+.choix-compagnon__tuile[aria-pressed='true'] { background: #ffe39a; outline: max(6 * var(--u), 4px) solid var(--soleil); }
+.choix-compagnon__portrait { display: grid; place-items: center; block-size: min(120 * var(--u), 18dvh); min-block-size: 2.5rem; inline-size: 100%; }
+.choix-compagnon__portrait > img, .choix-compagnon__portrait > .compagnon-sprite { inline-size: 100%; block-size: min(120 * var(--u), 18dvh); object-fit: contain; }
+
+/* ── Tablette couchée et ordinateur : le dessin remplit l'écran, la fiche flotte en bas ── */
+@media (min-aspect-ratio: 6/5) {
+  .ecran-carte {
+    --u: min(100vw / 1280, 100dvh / 800);
+    --terre-l: max(100vw, 135dvh);
+    --terre-h: max(100dvh, min(66.67vw, 106.67dvh));
+    --terre-haut: calc(100dvh - var(--terre-h));
+    --rond: max(82 * var(--u), 3rem);
+    --large: calc(210 * var(--u));
+  }
+  .carte-lieu__nom { font-size: max(25 * var(--u), 1rem); }
+  .carte-marcheur { inline-size: calc(118 * var(--u)); transform: translate(-128%, -62%); }
+  /* Le nom d'un joueur s'arrête avant le rond de la Forêt Muette, tout proche. */
+  .entete-carte > .cible:last-child { max-inline-size: calc(185 * var(--u)); }
+  .fiche-lieu, .fiche-lieu[data-pierres='panneau'] { inset: auto calc(16 * var(--u)) calc(15 * var(--u)); min-block-size: calc(132 * var(--u)); max-block-size: 45dvh; grid-template: 'vue nom actions' 1fr 'vue dire actions' 1fr / auto minmax(0, 1fr) auto; gap: 0 calc(18 * var(--u)); padding: calc(8 * var(--u)) calc(16 * var(--u)); border: max(5 * var(--u), 3px) solid var(--trait); border-radius: calc(30 * var(--u)); box-shadow: 0 calc(8 * var(--u)) 0 var(--trait); }
+  .fiche-lieu__vue { align-self: center; inline-size: calc(190 * var(--u)); block-size: calc(100 * var(--u)); }
+  .fiche-lieu__nom { grid-area: nom; place-self: end start; margin: 0; padding: 0; background: none; font-size: max(33 * var(--u), 1.2rem); }
+  .fiche-lieu__dire { font-size: max(25 * var(--u), 1rem); line-height: 1.2; }
+  .fiche-lieu__actions { flex-wrap: nowrap; }
+  .fiche-lieu__actions > .carte-bt--or { flex: none; min-inline-size: calc(210 * var(--u)); }
 }
 
-.entete-carte, .entete-carte__actions, .introduction-carte, .carte-monde, .vue-region { display: flex; }
-.entete-carte { align-items: center; justify-content: space-between; gap: 1rem; }
-.entete-carte h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; }
-.entete-carte__actions { flex-wrap: wrap; gap: 0.6rem; justify-content: end; }
-.introduction-carte { align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1rem; border-inline-start: 0.45rem solid var(--soleil); background: color-mix(in srgb, var(--parchemin) 87%, white); }
-.introduction-carte p { margin: 0; }
-.introduction-carte p + p { margin-block-start: 0.35rem; color: var(--texte-secondaire); font-size: 0.95em; }
-.carte-monde { min-block-size: clamp(21rem, 68dvh, 48rem); display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
-.carte-monde__parchemin { inline-size: 100%; min-inline-size: 0; min-block-size: clamp(19rem, 62dvh, 46rem); display: grid; place-items: center; }
-.carte-monde__parchemin [data-scene-adaptative='carte'] { display: grid; inline-size: 100%; min-block-size: inherit; place-items: center; }
-.carte-monde__parchemin [data-parchemin] { max-inline-size: 1200px; max-block-size: 100%; }
-.carte-monde__legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; inline-size: min(100%, 64rem); padding: 0.5rem; border: 0.18rem solid var(--trait); border-radius: var(--rayon-carte); background: rgb(255 246 227 / 92%); box-shadow: 0 0.25rem 0 rgb(27 36 64 / 55%); }
-.carte-monde__legende h2 { flex: 1 0 100%; margin: 0; font-size: 1.15rem; line-height: 1.15; text-align: center; }
-/* T67 — des boutons à image, découpés dans les dessins du jeu (`vignetteCarte`). */
-.carte-bouton__image { flex: none; display: block; inline-size: 3rem; block-size: 3rem; border: 2px solid var(--trait); border-radius: .7rem; background-color: var(--parchemin); background-repeat: no-repeat; overflow: hidden; }
-.cible.carte-bouton { display: inline-flex; flex-direction: row; align-items: center; gap: .55rem; padding: .35rem .8rem .35rem .4rem; background: var(--parchemin); font-weight: 700; text-align: start; }
-.cible.carte-monde__destination { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-content: center; align-items: center; column-gap: .6rem; min-block-size: var(--cible-min); padding: .35rem .8rem .35rem .4rem; border-radius: 1.1rem; text-align: start; line-height: 1.15; }
-.carte-monde__destination > .carte-bouton__image { grid-row: 1 / span 2; }
-.carte-monde__destination > .carte-monde__nom { align-self: end; font-weight: 700; }
-.carte-monde__destination > span:last-child { align-self: start; font-size: .85em; }
-/* T28 — l'avancement de la région, en gras, sous son nom (lisible même sur téléphone). */
-.carte-monde__destination > span[data-avancement-bouton] { font-weight: 700; }
-/* T68 — l'onde du rond où l'on joue. */
-@keyframes pierre-carte-appel { 0% { opacity: .95; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.6); } }
-.carte-sceau-onde { transform-box: fill-box; transform-origin: center; animation: pierre-carte-appel 1.8s ease-out infinite; }
-@media (prefers-reduced-motion: reduce) { .carte-sceau-onde { animation: none; } }
-.vue-region__scene > .vue-region__bientot { inline-size: fit-content; margin-block: .4rem 0; padding: .4rem 1rem; border-radius: 1rem; background: var(--parchemin); font-weight: 700; }
-.vue-region[data-jouable='non'] .vue-region__chemin, .vue-region[data-jouable='non'] .vue-region__decor { filter: grayscale(1); opacity: .6; }
-
-.vue-region { position: relative; min-block-size: min(68dvh, 45rem); align-items: stretch; gap: clamp(1rem, 3vw, 3rem); padding: clamp(1.25rem, 4vw, 3rem); border: var(--epaisseur-trait) solid var(--trait); border-radius: calc(var(--rayon-carte) * 1.4); background: var(--parchemin); box-shadow: var(--ombre-bd); overflow: hidden; isolation: isolate; }
-.vue-region__decor { position: absolute; z-index: 0; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0.8; }
-.vue-region__retour, .vue-region__scene, .vue-region__action, .vue-region__repere { z-index: 1; }
-
-.vue-region__retour { position: absolute; inset: 1rem auto auto 1rem; z-index: 1; }
-.vue-region__scene { flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; max-inline-size: 44rem; margin: 4rem auto 1rem; padding: .25rem; text-align: center; }
-.vue-region__scene h2 { display: table; margin: .2rem auto; padding: .25rem 1rem; border-radius: 1rem; background: rgb(255 246 227 / 94%); font-size: clamp(1.8rem, 5vw, 3rem); }
-.vue-region__scene > p { margin: 0 auto; max-inline-size: 36rem; }
-.vue-region__chemin { --diametre-lieu: 64px; --ecart-lieux: 28px; --colonnes-chemin: 4; container-type: inline-size; display: grid; grid-template-columns: repeat(var(--colonnes-chemin), minmax(64px, 1fr)); grid-auto-rows: var(--diametre-lieu); justify-items: center; gap: var(--ecart-lieux) 12px; margin: 2rem 0 0; padding: 0; list-style: none; }
-.vue-region__chemin li { position: relative; display: grid; place-items: center; inline-size: var(--diametre-lieu); block-size: var(--diametre-lieu); border: 2px solid var(--trait); border-radius: 50%; background: var(--parchemin); box-shadow: 0 4px 0 var(--trait); font-size: 1.15rem; font-weight: 700; line-height: 1.1; text-align: center; }
-
-.vue-region__lieu { position: relative; z-index: 1; inline-size: var(--diametre-lieu); block-size: var(--diametre-lieu); min-block-size: var(--cible-min); padding: 0; border-radius: 50%; font-size: 1.15rem; line-height: 1.1; }
-/* T51 — les étoiles gagnées, sous le numéro, dans le même rond. */
-.vue-region__lieu { display: grid; align-content: center; justify-items: center; gap: 2px; }
-.vue-region__etoiles { inline-size: 46px; block-size: 15px; }
-.vue-region__scene > .vue-region__ameliorer { inline-size: fit-content; margin-block-start: 1.25rem; padding: .35rem 1rem; border-radius: 1rem; background: var(--parchemin); font-size: 1.125rem; }
-.vue-region__numero { display: grid; place-items: center; inline-size: 100%; block-size: 100%; }
-.vue-region__chemin li:not(:last-child)::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 100%; inline-size: max(12px, calc((100cqw + 12px) / var(--colonnes-chemin) - var(--diametre-lieu))); border-block-start: 3px dashed var(--parchemin); filter: drop-shadow(0 1px 1px var(--trait)); pointer-events: none; }
-.vue-region__chemin li[data-sens-chemin="retour"]::after { inset-inline-start: auto; inset-inline-end: 100%; }
-.vue-region__chemin li[data-bout-de-ligne="oui"]:not(:last-child)::after { inset: 100% auto auto 50%; inline-size: 0; block-size: var(--ecart-lieux); border-inline-start: 3px dashed var(--parchemin); border-block-start: 0; }
-.vue-region__chemin [data-etat-lieu='acquis'] { background: var(--soleil); }
-.vue-region__chemin [data-etat-lieu='conseille'] { outline: 4px solid var(--soleil); outline-offset: 4px; }
-.vue-region__action { flex: 0 1 14rem; align-self: center; padding: .5rem; border-radius: var(--rayon-carte); background: rgb(255 246 227 / 94%); text-align: center; }
-.vue-region__action:empty { display: none; }
-.vue-region__action p { margin: 0 0 0.8rem; font-weight: 700; }
-.vue-region__action .cible { flex-direction: column; gap: 0.4rem; inline-size: 100%; }
-.vue-region__action .cible span { font-size: 0.85em; font-weight: 400; }
-
-/* « Avec qui pars-tu ? » — Gobi et six compagnons (T27, 18 déc. 2026) tiennent dans l'écran avec
-   « Partir », sans défiler (règle du parent n° 1). Mesuré par tests/e2e/parcours-choix-compagnon.spec.ts :
-   avant, 1100×700 défilait de 181 px et « Partir » finissait à 817 px. Une rangée de sept en
-   paysage, quatre colonnes en portrait, trois au téléphone ; le portrait suit la hauteur de l'écran. */
-.choix-compagnon { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: clamp(.5rem, 2vmin, 1rem); background: rgb(27 36 64 / 62%); }
-.choix-compagnon__carte { position: relative; inline-size: min(62rem, 100%); max-block-size: calc(100dvh - 2 * clamp(.5rem, 2vmin, 1rem)); overflow: auto; padding: clamp(1rem, 3vmin, 2.5rem); border: var(--epaisseur-trait) solid var(--trait); border-radius: calc(var(--rayon-carte) * 1.4); background: var(--parchemin); box-shadow: 0.7rem 0.8rem 0 var(--trait); text-align: center; }
-.choix-compagnon__fermer { position: absolute; inset: clamp(.5rem, 2vmin, 1rem) auto auto clamp(.5rem, 2vmin, 1rem); }
-.choix-compagnon__entete { max-inline-size: 38rem; margin-inline: auto; }
-.choix-compagnon__entete h2 { margin: 0.2rem 0; font-size: clamp(1.6rem, min(4vw, 5dvh), 2.8rem); }
-.choix-compagnon__entete p { margin: 0; }
-.choix-compagnon__destination { color: var(--texte-secondaire); font-weight: 700; }
-.choix-compagnon__liste { --colonnes: 7; --ecart: clamp(.5rem, 1.5vmin, 1rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ecart); margin-block: clamp(.75rem, 2.5dvh, 1.5rem); }
-.choix-compagnon__tuile { flex: 0 0 calc((100% - (var(--colonnes) - 1) * var(--ecart)) / var(--colonnes)); max-inline-size: 11rem; min-inline-size: 0; flex-direction: column; justify-content: start; gap: 0.25rem; padding: 0.5rem 0.35rem; }
-.choix-compagnon__tuile > strong { font-size: 1.05rem; line-height: 1.15; }
-.choix-compagnon__tuile > span:last-child { font-size: 0.85rem; line-height: 1.2; }
-.choix-compagnon__tuile[data-selectionne='oui'] { background: color-mix(in srgb, var(--soleil) 35%, var(--parchemin)); outline: 0.3rem solid var(--soleil); transform: translateY(-0.25rem); }
-.choix-compagnon__portrait { display: grid; place-items: center; inline-size: min(7rem, 100%); block-size: auto; aspect-ratio: 7 / 8; max-block-size: 22dvh; }
-.choix-compagnon__portrait > img { inline-size: 100%; block-size: 100%; object-fit: contain; }
-.choix-compagnon__partir { margin-inline: auto; }
-@media (orientation: portrait) { .choix-compagnon__liste { --colonnes: 4; } }
-@media (orientation: portrait) and (max-width: 540px) { .choix-compagnon__liste { --colonnes: 3; margin-block: .6rem; } .choix-compagnon__portrait { max-block-size: 10dvh; } }
-
-@media (max-width: 860px), (orientation: portrait) { .carte-monde { min-block-size: clamp(20rem, 67dvh, 42rem); } .carte-monde__parchemin { min-block-size: clamp(18rem, 59dvh, 38rem); } .carte-monde__parchemin [data-parchemin] { max-block-size: min(55dvh, 38rem); } .carte-monde__legende { inline-size: 100%; border-radius: var(--rayon-carte); } .vue-region { flex-direction: column; } .vue-region__action { flex-basis: auto; align-self: stretch; } }
-@media (max-width: 540px) { .ecran-carte { padding: 0.7rem; } .entete-carte { align-items: start; } .entete-carte__actions { justify-content: start; } .introduction-carte { align-items: start; flex-direction: column; } .vue-region { padding: 5.5rem 1rem 1rem; } .vue-region__scene { margin: .25rem auto; } .vue-region__scene h2 { font-size: 1.5rem; } .vue-region__chemin { margin-block-start: 1.25rem; padding-block: 0.7rem; } .choix-compagnon__entete { padding-block-start: 3rem; } }
-@media (max-width: 900px), (max-height: 520px) {
-  .entete-carte { align-items: center; gap: .5rem; }
-  .entete-carte > div:first-child { min-inline-size: 0; flex: 1; }
-  .entete-carte h1 { font-size: clamp(1.25rem, 3.5vw, 1.75rem); line-height: 1.1; }
-  .entete-carte__actions { display: grid; grid-template-columns: repeat(3, minmax(64px, 1fr)); flex: 0 0 clamp(246px, 48vw, 380px); gap: .35rem; }
-  .entete-carte__actions .cible { min-block-size: var(--cible-min); min-inline-size: var(--cible-min); padding: .25rem; flex-direction: column; justify-content: center; gap: .15rem; font-size: .72rem; line-height: 1; text-align: center; }
-  .entete-carte__actions .carte-bouton__image { inline-size: 2rem; block-size: 2rem; border-radius: .5rem; }
-}
-@media (max-width: 540px) {
-  .entete-carte__actions .cible { padding: .2rem 0; font-size: .6rem; letter-spacing: 0; }
-  .entete-carte__actions .cible > span:last-child { max-inline-size: 6.5em; }
+/* ── Téléphone couché : la carte à gauche, les boutons et la fiche à droite ── */
+@media (min-aspect-ratio: 6/5) and (max-height: 499px) {
+  .ecran-carte { --vue-l: 62vw; --terre-l: max(62vw, 125dvh); --terre-h: 100dvh; --terre-haut: 0px; --rond: 3rem; --large: var(--cible-min); }
+  .entete-carte { inset: .4rem .4rem auto calc(62vw + .4rem); gap: .4rem; }
+  .entete-carte > .cible, .entete-carte > .cible:last-child { flex: 1 1 0; flex-direction: column; gap: .1rem; max-inline-size: none; min-inline-size: 0; padding: .15rem; font-size: .8rem; }
+  .entete-carte .carte-bt__image { inline-size: 1.7rem; block-size: 1.7rem; }
+  .entete-carte .carte-bt__texte { max-inline-size: 100%; }
+  .fiche-lieu, .fiche-lieu[data-pierres='panneau'] { inset: calc(var(--cible-min) + 1.1rem) .4rem .5rem calc(62vw + .4rem); min-block-size: 0; max-block-size: none; grid-template: 'nom' auto 'dire' auto 'actions' auto / minmax(0, 1fr); align-content: center; gap: .4rem; padding: .4rem .5rem; border-radius: 1rem; }
+  .fiche-lieu__vue { display: none; }
+  .fiche-lieu__nom { place-self: start; }
+  .fiche-lieu__actions { flex-wrap: wrap; }
+  .fiche-lieu__actions > .carte-bt--or { flex: 1 1 6rem; min-inline-size: 0; padding-inline: .4rem; }
 }
 
-/* T14 (2026-10-09) — PC portable et écrans paysage peu hauts (1366×768, 1280×720, 1920×1080).
- * Mesuré par la sonde `bac-a-sable/carte-reglages/` : la carte défilait de 387 px à 1366×768,
- * parce que le parchemin se dimensionnait par sa LARGEUR (1 200 px max, donc 800 px de haut) et
- * que la légende s'empilait dessous. Ici l'écran prend exactement la hauteur de la fenêtre, le
- * parchemin occupe la hauteur restante (le SVG garde son rapport par `viewBox`, centré), et la
- * légende passe en colonne À CÔTÉ de la carte, où la largeur est libre. 1920×1200 et le portrait
- * ne sont pas concernés : leur mise en page tenait déjà. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-height: 1100px) {
-  .ecran-carte:has(> .carte-monde) { block-size: 100dvh; min-block-size: 0; padding: clamp(0.75rem, 1.5vw, 1.25rem); gap: 0.75rem; }
-  .carte-monde { min-block-size: 0; flex-direction: row; align-items: stretch; }
-  .carte-monde__parchemin { flex: 1 1 0; min-inline-size: 0; min-block-size: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-  .carte-monde__parchemin [data-parchemin] { block-size: 100%; }
-  .carte-monde__legende { flex: 0 0 clamp(14rem, 20vw, 18rem); inline-size: auto; flex-direction: column; flex-wrap: nowrap; justify-content: center; align-self: center; }
-  .carte-monde__legende h2 { flex: none; }
+/* ── Téléphone : le dessin est trop petit pour sept noms. Seul le lieu choisi dit le sien (T28) ;
+   la fiche le redit en grand, et chaque rond garde son nom pour le lecteur d'écran. ── */
+@media (max-width: 599px), (max-height: 499px) {
+  .ecran-carte { --demi: 2.9rem; }
+  .carte-lieu__nom { display: none; }
+  .carte-lieu[data-choisi='oui'] .carte-lieu__nom { display: block; inline-size: max-content; max-inline-size: 7rem; padding: 0 .4rem .1rem; border-radius: .6rem; font-size: .85rem; pointer-events: none; }
+  .carte-marcheur { inline-size: 2.6rem; }
 }
+@media (max-width: 599px) and (max-aspect-ratio: 6/5) {
+  .entete-carte .cible { font-size: .95rem; }
+  .fiche-lieu__actions { flex-wrap: nowrap; }
+  .fiche-lieu__actions > .carte-bt--petit { flex: 0 1 5.5rem; padding-inline: .3rem; }
+  .fiche-lieu__actions > .carte-bt--or { flex: 1 1 0; min-inline-size: 0; }
+}
+@media (max-width: 599px) and (max-aspect-ratio: 6/5) and (max-height: 620px) {
+  .fiche-lieu, .fiche-lieu[data-pierres='panneau'] { grid-template: 'nom' auto 'dire' auto 'actions' auto / minmax(0, 1fr); align-content: center; }
+  .fiche-lieu__vue { display: none; }
+  .fiche-lieu__nom { grid-area: nom; margin: 0; padding: 0; }
+}
+
+/* « Animations calmes » : tout est posé d'emblée. */
+.ecran-carte[data-calme='oui'] *, .ecran-carte[data-calme='oui'] *::before, .ecran-carte[data-calme='oui'] *::after { animation: none !important; transition: none !important; }
+.ecran-carte[data-calme='oui'] .carte-lieu__rond::after { opacity: 0; }

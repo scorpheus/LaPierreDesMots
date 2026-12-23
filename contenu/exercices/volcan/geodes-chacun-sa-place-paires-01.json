@@ -158,7 +158,36 @@
           "paire": "paire-voiture"
         }
       ],
-      "competence": "comp.inference"
+      "competence": "comp.inference",
+      "lien": {
+        "sorte": "place",
+        "phrases": [
+          {
+            "paire": "paire-oiseau",
+            "phrase": "L’oiseau est dans son nid."
+          },
+          {
+            "paire": "paire-train",
+            "phrase": "Le train entre dans la gare."
+          },
+          {
+            "paire": "paire-roi",
+            "phrase": "Le roi est dans son château."
+          },
+          {
+            "paire": "paire-poisson",
+            "phrase": "Le poisson est dans la mer."
+          },
+          {
+            "paire": "paire-enfant",
+            "phrase": "L’enfant lit à l’école."
+          },
+          {
+            "paire": "paire-voiture",
+            "phrase": "La voiture roule sur la route."
+          }
+        ]
+      }
     }
   }
 }

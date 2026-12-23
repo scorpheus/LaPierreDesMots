@@ -36,6 +36,7 @@ import {
 } from '@pierre/partage/ouverture';
 import type { EtatOuverture } from '@pierre/partage/ouverture';
 
+import { IMAGE_MONDE_COULEURS, IMAGE_PIERRE_BRISEE, IMAGE_TROIS_MOTS } from '@client/monde/images-monde';
 import { enregistrerRoutesMonde, validerFinOuverture } from '@serveur/routes/monde';
 import { enregistrerRoutesProfils } from '@serveur/routes/profils';
 import { enregistrerOuvertureVue, lireOuverture } from '@pierre/partage/base';
@@ -314,10 +315,10 @@ describe('contenu/schemas/ouverture.schema.json — la donnée livrée', () => {
     expect(valider({ ...document, passableDesMs: 1500 })).toBe(false);
   });
 
-  it('REFUSE un récit amputé — les cinq tableaux de D35 sont exigés', async () => {
+  it('REFUSE un récit amputé — les trois scènes sont exigées', async () => {
     const valider = await valideur();
     const document = lireJson<{ tableaux: unknown[] }>('contenu/monde/ouverture.json');
-    expect(valider({ ...document, tableaux: document.tableaux.slice(0, 3) })).toBe(false);
+    expect(valider({ ...document, tableaux: document.tableaux.slice(0, 2) })).toBe(false);
   });
 
   it('REFUSE une `cleAudio` qui serait un chemin de fichier', async () => {
@@ -333,13 +334,19 @@ describe('contenu/schemas/ouverture.schema.json — la donnée livrée', () => {
     expect(valider({ ...document, tableaux: abime })).toBe(false);
   });
 
-  it('les cinq décors déclarés existent sur disque', () => {
-    const document = lireJson<{ tableaux: readonly { readonly asset: string }[] }>(
-      'contenu/monde/ouverture.json'
-    );
-    for (const tableau of document.tableaux) {
-      expect(existsSync(join(RACINE_DEPOT, 'contenu', tableau.asset)), tableau.asset).toBe(true);
+  it('les dessins du récit existent sur disque', () => {
+    // T70 : un chemin par image, dans `images-monde.ts` ; le document ne porte plus de dessin.
+    for (const image of [IMAGE_MONDE_COULEURS, IMAGE_PIERRE_BRISEE, IMAGE_TROIS_MOTS]) {
+      expect(existsSync(join(RACINE_DEPOT, 'contenu', image)), image).toBe(true);
     }
+  });
+
+  it('REFUSE des mots ailleurs que dans leur scène, et la scène des mots sans mots', async () => {
+    const valider = await valideur();
+    const document = lireJson<{ tableaux: Record<string, unknown>[] }>('contenu/monde/ouverture.json');
+    const [pierre, mots, gobi] = document.tableaux;
+    expect(valider({ ...document, tableaux: [{ ...pierre, mots: mots!['mots'] }, mots, gobi] })).toBe(false);
+    expect(valider({ ...document, tableaux: [pierre, { ...mots, mots: undefined }, gobi] })).toBe(false);
   });
 });
 
@@ -347,18 +354,18 @@ describe('sequenceDuDocument — aucun repli silencieux', () => {
   const document = () =>
     lireJson<Record<string, unknown>>('contenu/monde/ouverture.json');
 
-  it('lit le document livré et rend les cinq tableaux dans l’ordre du récit', () => {
+  it('lit le document livré et rend les trois scènes dans l’ordre du récit', () => {
     const lue = sequenceDuDocument(document());
     expect(lue.tableaux.map((tableau) => tableau.code)).toEqual([...ORDRE_TABLEAUX]);
     expect(lue.passableDesMs).toBe(0);
   });
 
   it('LÈVE sur un récit amputé — un monde à moitié chargé ne se voit pas', () => {
-    // Même motif que `chargerReferentielMonde` : une ouverture à trois tableaux raconterait une
+    // Même motif que `chargerReferentielMonde` : une ouverture à deux scènes raconterait une
     // histoire qui s'arrête AVANT que l'enfant n'apprenne qu'il peut agir. C'est exactement le
     // défaut que D35 corrige, réintroduit par la porte de derrière.
     const brut = document() as { tableaux: unknown[] };
-    expect(() => sequenceDuDocument({ ...brut, tableaux: brut.tableaux.slice(0, 3) })).toThrow(
+    expect(() => sequenceDuDocument({ ...brut, tableaux: brut.tableaux.slice(0, 2) })).toThrow(
       /ordre du récit/u
     );
   });
@@ -384,6 +391,13 @@ describe('sequenceDuDocument — aucun repli silencieux', () => {
         tableaux: brut.tableaux.map((t, r) => (r === 1 ? { ...t, texte: '' } : t))
       })
     ).toThrow(/texte/u);
+
+    expect(() =>
+      sequenceDuDocument({
+        ...brut,
+        tableaux: brut.tableaux.map((t, r) => (r === 1 ? { ...t, mots: [{ mot: 'arbre', avecArticle: 'l’arbre', syllabes: ['bre', 'ar'], ordre: [0, 1] }] } : t))
+      })
+    ).toThrow(/syllabes/u);
 
     expect(() => sequenceDuDocument(null)).toThrow(/document/u);
     expect(() => sequenceDuDocument({ passableDesMs: 0 })).toThrow(/tableaux/u);

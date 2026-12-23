@@ -25,7 +25,7 @@ import { useDroppable } from '@dnd-kit/core';
 // tout passe par le barillet, et le barillet n'accueille que des TYPES (C1). Ces cinq
 // symboles y sont déclarés par L2-D au § 4.7 ; aucune valeur n'est importée d'ici, donc
 // aucun octet n'entre dans le bundle par cette ligne.
-import type { ContenuPlace, Habillage, Point, ZoneCible } from '@pierre/partage';
+import type { ContenuPlace, ElementPlacable, Habillage, Point, ZoneCible } from '@pierre/partage';
 import { urlAsset } from '../../api/client.js';
 
 /**
@@ -58,9 +58,63 @@ export interface ProprietesScenePlace {
   /** Instant du dernier refus : change à chaque refus, ce qui relance l'oscillation. */
   readonly marqueRefus: number;
   readonly animationsDesactivees: boolean;
+  /** T81/T84 — le dessin mal placé, montré là où l'enfant l'a mis, le temps qu'il voie. */
+  readonly essai: { readonly element: IdElement; readonly zone: IdZoneCible } | null;
   /** Corps du SVG d'habillage, sans sa balise racine. `null` → décor dérivé des polygones. */
   readonly svgMarkup: string | null;
   onDeposer(point: Point): void;
+}
+
+/**
+ * Un dessin dans le décor. Zone à `pose` (T84) : détouré, posé au sol, le bas caché s'il est dans
+ * l'eau ou dans la boîte. Sinon (E04) : sa carte encadrée, au centroïde de la zone.
+ */
+function DessinPose({ zone, modele }: { readonly zone: ZoneCible; readonly modele: ElementPlacable }): ReactElement {
+  const [largeur, hauteur] = modele.taille;
+  if (zone.pose === undefined) {
+    return (
+      <>
+        <rect
+          x={zone.centroide[0] - largeur / 2}
+          y={zone.centroide[1] - hauteur / 2}
+          width={largeur}
+          height={hauteur}
+          rx={Math.min(largeur, hauteur) / 6}
+          fill="rgba(255, 255, 255, 0.82)"
+          stroke={TRAIT}
+          strokeWidth={1.5}
+        />
+        <image
+          data-dessin-pose={modele.id}
+          href={urlAsset(modele.asset)}
+          x={zone.centroide[0] - largeur / 2 + 4}
+          y={zone.centroide[1] - hauteur / 2 + 4}
+          width={largeur - 8}
+          height={hauteur - 8}
+          preserveAspectRatio="xMidYMid meet"
+          aria-hidden="true"
+        />
+        <title>{modele.libelle}</title>
+      </>
+    );
+  }
+  const [x, y] = zone.pose;
+  const visible = hauteur * (1 - (zone.cache ?? 0));
+  return (
+    // Un `svg` imbriqué coupe ce qui dépasse : c'est lui qui cache le bas du dessin.
+    <svg x={x - largeur / 2} y={y - visible} width={largeur} height={visible} overflow="hidden">
+      <image
+        data-dessin-pose={modele.id}
+        className="place-dessin"
+        href={urlAsset(modele.asset)}
+        width={largeur}
+        height={hauteur}
+        preserveAspectRatio="xMidYMax meet"
+        aria-hidden="true"
+      />
+      <title>{modele.libelle}</title>
+    </svg>
+  );
 }
 
 function pointsSvg(zone: ZoneCible): string {
@@ -76,6 +130,10 @@ function Zone(proprietes: {
   readonly occupee: boolean;
   readonly enDemonstration: boolean;
   readonly enRefus: boolean;
+  /** Un dessin est en main : les endroits possibles se montrent plus fort. */
+  readonly enMain: boolean;
+  /** Un dessin y est montré en ce moment : le repère s'efface dessous. */
+  readonly couverte: boolean;
   readonly marqueRefus: number;
   readonly animationsDesactivees: boolean;
   readonly cotePrise: number;
@@ -147,14 +205,32 @@ function Zone(proprietes: {
         data-cible-frappe="oui"
         aria-hidden="true"
       />
-      <polygon
-        points={pointsSvg(zone)}
-        fill={isOver || enDemonstration ? ZONE_VISEE : ZONE_LIBRE}
-        stroke={TRAIT}
-        strokeWidth={enDemonstration && !animationsDesactivees ? 3 : 1.5}
-        strokeDasharray={occupee ? undefined : '6 5'}
-        aria-hidden="true"
-      />
+      {zone.pose === undefined ? (
+        <polygon
+          points={pointsSvg(zone)}
+          fill={isOver || enDemonstration ? ZONE_VISEE : ZONE_LIBRE}
+          stroke={TRAIT}
+          strokeWidth={enDemonstration && !animationsDesactivees ? 3 : 1.5}
+          strokeDasharray={occupee ? undefined : '6 5'}
+          aria-hidden="true"
+        />
+      ) : (
+        <>
+          <polygon points={pointsSvg(zone)} fill="transparent" stroke="none" aria-hidden="true" />
+          {occupee || proprietes.couverte ? null : (
+            <circle
+              className="place-endroit"
+              data-en-main={proprietes.enMain ? 'oui' : 'non'}
+              data-vise={isOver ? 'oui' : 'non'}
+              data-montre={enDemonstration ? 'oui' : 'non'}
+              cx={zone.centroide[0]}
+              cy={zone.centroide[1]}
+              r={Math.min(largeurPrise, hauteurPrise) * 0.42}
+              aria-hidden="true"
+            />
+          )}
+        </>
+      )}
     </g>
   );
 }
@@ -170,6 +246,8 @@ export function ScenePlace(proprietes: ProprietesScenePlace): ReactElement {
     animationsDesactivees,
     svgMarkup,
     onDeposer,
+    essai,
+    elementSaisi,
   } = proprietes;
 
   const viewBox = habillage.scene.viewBox || VIEWBOX_PAR_DEFAUT;
@@ -202,10 +280,14 @@ export function ScenePlace(proprietes: ProprietesScenePlace): ReactElement {
     [contenu],
   );
 
+  const dessinEssaye = essai === null ? undefined : reserveParId.get(essai.element);
+  const zoneEssayee = essai === null ? undefined : contenu.zones.find((zone) => zone.id === essai.zone);
+
   return (
     <svg
       ref={scene}
       data-scene="place"
+      data-animations={animationsDesactivees ? 'calmes' : 'vives'}
       viewBox={viewBox}
       // ── `group`, ET NON `img` ────────────────────────────────────────────────────────
       // `role="img"` déclare un contenu ATOMIQUE : un lecteur d'écran n'annonce alors que
@@ -235,6 +317,8 @@ export function ScenePlace(proprietes: ProprietesScenePlace): ReactElement {
             occupee={occupees.has(zone.id)}
             enDemonstration={zoneEnDemonstration === zone.id}
             enRefus={zoneEnRefus === zone.id}
+            enMain={elementSaisi !== null}
+            couverte={essai?.zone === zone.id}
             marqueRefus={marqueRefus}
             animationsDesactivees={animationsDesactivees}
             cotePrise={cotePrise}
@@ -244,39 +328,24 @@ export function ScenePlace(proprietes: ProprietesScenePlace): ReactElement {
         ))}
       </g>
 
-      <g data-calque="poses">
+      {/* Les dessins ne prennent jamais le doigt : le geste suivant atteint la zone dessous. */}
+      <g data-calque="poses" pointerEvents="none">
         {contenu.zones.map((zone) => {
           const element = parZone.get(zone.id);
           if (element === undefined) return null;
           const modele = reserveParId.get(element);
           if (modele === undefined) return null;
-          const [largeur, hauteur] = modele.taille;
           return (
             <g key={zone.id} data-pose={element} data-pose-zone={zone.id}>
-              <rect
-                x={zone.centroide[0] - largeur / 2}
-                y={zone.centroide[1] - hauteur / 2}
-                width={largeur}
-                height={hauteur}
-                rx={Math.min(largeur, hauteur) / 6}
-                fill="rgba(255, 255, 255, 0.82)"
-                stroke={TRAIT}
-                strokeWidth={1.5}
-              />
-              <image
-                data-dessin-pose={element}
-                href={urlAsset(modele.asset)}
-                x={zone.centroide[0] - largeur / 2 + 4}
-                y={zone.centroide[1] - hauteur / 2 + 4}
-                width={largeur - 8}
-                height={hauteur - 8}
-                preserveAspectRatio="xMidYMid meet"
-                aria-hidden="true"
-              />
-              <title>{modele.libelle}</title>
+              <DessinPose zone={zone} modele={modele} />
             </g>
           );
         })}
+        {dessinEssaye === undefined || zoneEssayee === undefined ? null : (
+          <g data-pose-essai={dessinEssaye.id} data-zone-essai={zoneEssayee.id} className="place-essai">
+            <DessinPose zone={zoneEssayee} modele={dessinEssaye} />
+          </g>
+        )}
       </g>
     </svg>
   );

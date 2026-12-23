@@ -38,6 +38,9 @@
           "motsCles": [
             "enfants",
             "peur"
+          ],
+          "aRelire": [
+            "Les enfants ont peur, et Plume aussi."
           ]
         },
         {
@@ -52,7 +55,17 @@
           "reponse": "q12-a",
           "motsCles": [
             "bruit"
-          ]
+          ],
+          "aRelire": [
+            "Dans la forêt, il y a un gros bruit.",
+            "C’est un ours !"
+          ],
+          "dessin": {
+            "asset": "assets/histoire/ours.webp",
+            "x": 74,
+            "bas": 90,
+            "largeur": 23
+          }
         },
         {
           "id": "c13",
@@ -67,7 +80,16 @@
           "motsCles": [
             "ours",
             "montre"
-          ]
+          ],
+          "aRelire": [
+            "L’ours montre le livre : il est là pour l’histoire !"
+          ],
+          "dessin": {
+            "asset": "assets/coffre/objets/livre-cite.png",
+            "x": 60,
+            "bas": 97,
+            "largeur": 10
+          }
         },
         {
           "id": "c14",
@@ -82,6 +104,9 @@
           "motsCles": [
             "où",
             "écoute"
+          ],
+          "aRelire": [
+            "Alors Plume lit, et l’ours écoute avec les enfants, sous un arbre."
           ]
         }
       ],

@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "La nuit, le hibou gris écoute les bruits de la forêt.",
@@ -37,16 +37,25 @@
             "hibou-5"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
-          ]
+            "phrase",
+            "cache",
+            "refais"
+          ],
+          "tableau": {
+            "nuit": true,
+            "dessins": [
+              {
+                "asset": "assets/decoupes/hibou-gris.webp",
+                "x": 540,
+                "y": 570,
+                "hauteur": 210
+              }
+            ]
+          }
         },
         {
           "id": "c2",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que les petits renards ont peur de l’orage ?",
@@ -57,16 +66,31 @@
             "renards-4"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
-          ]
+            "phrase",
+            "cache",
+            "refais"
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/renard.webp",
+                "x": 450,
+                "y": 580,
+                "hauteur": 140
+              },
+              {
+                "asset": "assets/decoupes/renard.webp",
+                "x": 620,
+                "y": 580,
+                "hauteur": 140,
+                "miroir": true
+              }
+            ]
+          }
         },
         {
           "id": "c3",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Il y a des noix et des champignons sous les feuilles !",
@@ -77,11 +101,9 @@
             "noix-4"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
+            "phrase",
+            "cache",
+            "refais"
           ]
         }
       ],
@@ -152,7 +174,8 @@
           "intrus": false
         }
       ],
-      "competence": "enc.pluriel.s"
+      "competence": "enc.pluriel.s",
+      "cacherLaPhrase": true
     }
   }
 }

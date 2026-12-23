@@ -1,7 +1,7 @@
 {
-  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Aucune syllabe en double.",
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Aucune syllabe en double. T80 (23 déc. 2026, accord du parent) : chaque consigne est une devinette : elle dit quel mot écrire, sans l’écrire.",
   "id": "marais-jumeau-ponton-son-pont-assemble-01",
-  "version": 1,
+  "version": 2,
   "titre": "Les planches du son de pont",
   "competences": [
     "gph.nasale.on"
@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les syllabes pour écrire : mouton.",
+          "texte": "Il est à la ferme. Son petit est l’agneau.",
           "forme": "imperative",
           "audio": null,
           "mot": "mouton",
@@ -33,16 +33,14 @@
             "bloc-ton"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "ferme",
+            "petit",
+            "agneau"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les syllabes pour écrire : savon.",
+          "texte": "Il est dans la salle de bain, pour tes mains.",
           "forme": "imperative",
           "audio": null,
           "mot": "savon",
@@ -51,16 +49,14 @@
             "bloc-von"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "salle",
+            "bain",
+            "mains"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les syllabes pour écrire : ballon.",
+          "texte": "Il est rond. Un coup de pied, et il roule.",
           "forme": "imperative",
           "audio": null,
           "mot": "ballon",
@@ -69,16 +65,14 @@
             "bloc-lon"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "rond",
+            "pied",
+            "roule"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les syllabes pour écrire : maison.",
+          "texte": "Elle a un toit, une porte et des fenêtres.",
           "forme": "imperative",
           "audio": null,
           "mot": "maison",
@@ -87,16 +81,14 @@
             "bloc-son"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "toit",
+            "porte",
+            "fenêtres"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les syllabes pour écrire : cochon.",
+          "texte": "À la ferme, il est tout rose.",
           "forme": "imperative",
           "audio": null,
           "mot": "cochon",
@@ -105,11 +97,8 @@
             "bloc-chon"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "ferme",
+            "rose"
           ]
         }
       ],

@@ -41,7 +41,7 @@
  */
 import { NUANCIER, PALETTE } from '@pierre/partage';
 import { describe, expect, it } from 'vitest';
-import { ANCRES_CARTE } from '@client/monde/carte/modele';
+import { LIEUX_CARTE } from '@client/monde/carte/modele';
 
 import { lireTexte } from '../configuration/preparation.js';
 
@@ -158,14 +158,14 @@ describe('les six territoires portent leur nom, accentué et conforme à l’éc
   it('l’écran affiche EXACTEMENT les mêmes six libellés à l’enfant', () => {
     // Le dessin et le texte doivent parler du même lieu. La table dédiée est importée par le
     // rendu monde et la vue région : elle n’est plus une copie dans l’écran orchestrateur.
-    expect(ANCRES_CARTE.map(([code, , , libelle]) => [String(code), libelle])).toEqual(LIBELLES);
+    expect(LIEUX_CARTE.map(({ code, libelle }) => [String(code), libelle])).toEqual(LIBELLES);
   });
 
-  it('le décor injecté est masqué au lecteur d’écran : ses 7 `<title>` ne parlent pas', () => {
-    // Sept `<title>` injectés, c'est sept noms accessibles de plus — treize nœuds nommés
-    // mesurés dans Chrome, en doublon des six prises qui portent déjà le nom de leur région.
+  it('le dessin est masqué au lecteur d’écran : seuls les six boutons parlent', () => {
+    // T70 : la carte affichée est le dessin peint (`monde-couleurs`), plus ce SVG. La règle reste :
+    // un dessin ne redit pas le nom que chaque bouton porte déjà.
     const ecran = lireTexte(CHEMIN_RENDU);
-    const balise = /<g\s+data-decor="carte"([\s\S]{0,200}?)\/>/u.exec(ecran)?.[1] ?? '';
+    const balise = /<div\s+data-decor="carte"([^>]{0,200})/u.exec(ecran)?.[1] ?? '';
     expect(balise, 'le décor de la carte doit être masqué : il n’est qu’un dessin').toContain(
       'aria-hidden="true"'
     );

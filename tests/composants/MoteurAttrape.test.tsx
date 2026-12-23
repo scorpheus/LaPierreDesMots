@@ -290,13 +290,14 @@ describe('moteur attrape', () => {
     // T30 (19 déc. 2026) : la cible a quitté la pastille pour la règle du moment, plus visible.
     const regle = () => container.querySelector<HTMLElement>('[data-regle-du-moment="attrape"]');
     expect(cartouche()?.textContent).toBe('Étape 1 sur 2');
-    expect(regle()?.textContent).toMatch(/^Attrape\s: b$/u);
+    // T80 (23 déc. 2026) : la règle dit la phrase de l'exercice, plus la liste des réponses.
+    expect(regle()?.textContent).toMatch(/^Attrape la lettre «\sb\s»\.$/u);
     expect(cartouche()?.getAttribute('data-nouvelle-etape')).toBe('non');
     taper(container, ['[data-cible="lettre-b"]']);
     expect(cartouche()?.textContent).toContain('Étape 2 sur 2');
     expect(cartouche()?.getAttribute('data-nouvelle-etape')).toBe('oui');
     expect(regle()?.getAttribute('data-nouvelle-etape')).toBe('oui');
-    expect(regle()?.textContent).toMatch(/^Attrape\s: p$/u);
+    expect(regle()?.textContent).toMatch(/^Attrape la lettre «\sp\s»\.$/u);
   });
 
   it('composition : le repère reste hors du décor et les prises publiées ne se recouvrent pas', () => {

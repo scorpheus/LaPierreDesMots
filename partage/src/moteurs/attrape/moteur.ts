@@ -35,7 +35,7 @@ import type {
   ResumeTentative,
 } from '../types.js';
 import { SCHEMA_CONTENU_ATTRAPE } from './schema-contenu.js';
-import { evaluerAttrape, modeReponseAttrape } from './validation.js';
+import { echangerMemeRegle, evaluerAttrape, modeReponseAttrape } from './validation.js';
 import type { DecisionAttrape } from './validation.js';
 import type {
   ActionAttrape,
@@ -203,6 +203,7 @@ export const moteurAttrape: Moteur<ContenuAttrape, EtatAttrape, ActionAttrape> =
         // Mode à `p_devinette` tabulée : aucun nombre d'éléments à transmettre (D13).
         nbElements: null,
         confusion: null,
+        regle: etape.texte,
       }),
     );
 
@@ -237,9 +238,10 @@ export const moteurAttrape: Moteur<ContenuAttrape, EtatAttrape, ActionAttrape> =
         return { ...etat, ordreAffichage: [...action.ordre] };
       }
       case 'toucher': {
-        const decision = evaluerAttrape(etat, action.cible);
+        const enCours = echangerMemeRegle(etat, action.cible);
+        const decision = evaluerAttrape(enCours, action.cible);
         return appliquerDecision(
-          etat,
+          enCours,
           decision,
           { cible: action.cible, motif: decision.motif ?? 'cible-inconnue', instantMs: instant },
           instant,

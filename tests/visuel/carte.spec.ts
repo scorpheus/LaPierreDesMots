@@ -7,7 +7,7 @@
  * TROIS CAPTURES, et l'ordre raconte l'histoire :
  *   1. `carte-voilee`  — un profil neuf : une région ouverte, cinq voilées de Grisaille ;
  *   2. `carte-eclat`   — après avoir terminé le seul nœud livré : la Clairière porte son Éclat,
- *                        deux régions se sont ouvertes, le chemin d'encre a avancé ;
+ *                        deux régions se sont ouvertes, ses couleurs sont revenues ;
  *   3. la persistance  — la même page RECHARGÉE rend exactement le même état.
  *
  * **L'assertion précède toujours la capture** : une image de référence ne prouve rien toute
@@ -100,14 +100,10 @@ test.describe('la carte du monde', () => {
     await ouvrirLaCarte(page);
 
     expect(await comptes(page)).toEqual({ voilee: 4, ouverte: 2, terminee: 0 });
-    // La carte validée est un raster : les gris et les couleurs font partie de son illustration,
-    // ils ne doivent plus être recouverts par les silhouettes du SVG historique. Les prises de
-    // région restent des éléments DOM séparés et sont donc toujours atteignables.
-    await expect(page.locator('[data-decor-raster="carte"]')).toHaveAttribute(
-      'data-format-decor',
-      'raster'
-    );
-    await expect(page.locator('[data-decor="carte"][data-format-decor="svg-repli"]')).toHaveCount(0);
+    // T70 : le dessin peint est gris partout tant que rien n'est réussi. Les prises des lieux restent
+    // des boutons séparés, posés dessus.
+    await expect(page.locator('[data-decor="carte"] [data-carte-grisaille="totale"]')).toHaveCount(1);
+    await expect(page.locator('[data-revelation-region]')).toHaveCount(0);
 
     await expect(page.locator('[data-ecran="carte"]')).toHaveScreenshot('carte-voilee.png');
   });
@@ -132,11 +128,11 @@ test.describe('la carte du monde', () => {
     );
     // D38 : la Clairière close, la fenêtre de deux régions glisse sur les suivantes.
     expect(await comptes(page)).toEqual({ voilee: 3, ouverte: 2, terminee: 1 });
-    // Le chemin d'encre a avancé : une dérivée de la progression, jamais un état à part.
-    const avancement = await page
-      .locator('[data-chemin="encre"]')
-      .getAttribute('data-chemin-avancement');
-    expect(Number(avancement)).toBeGreaterThan(0);
+    // T70 : le lieu a repris ses couleurs et son Éclat est sur la Pierre, des dérivées de la
+    // progression, jamais un état à part ; et rien ne se fête en retard.
+    await expect(page.locator('[data-revelation-region="clairiere"]')).toHaveAttribute('data-revelation-pourcentage', '1.00');
+    await expect(page.locator('[data-creux="clairiere"]')).toHaveAttribute('data-pose', 'oui');
+    await expect(page.locator('[data-fete-eclat]')).toHaveCount(0);
 
     await expect(page.locator('[data-ecran="carte"]')).toHaveScreenshot('carte-eclat.png');
   });

@@ -214,6 +214,28 @@
   font-weight: 700;
 }
 
+/* T81 : deux mots à comparer, à la place du mot montré. Même corps, l'un sous l'autre, immobiles. */
+.eclair-comparaison {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+  padding: 0.35rem 1rem;
+  border: 4px solid #e8740c;
+  border-radius: var(--rayon-carte);
+  background-color: var(--lecture-fond, var(--parchemin));
+  box-shadow: var(--ombre-bd);
+  color: var(--lecture-encre, var(--trait));
+  font-size: var(--lecture-corps);
+  line-height: var(--lecture-interligne);
+  white-space: nowrap;
+}
+
+.eclair-comparaison__mot {
+  font-family: var(--lecture-famille, var(--font-lecture));
+  letter-spacing: var(--lecture-interlettrage);
+}
+
 /* ── Le pied : retour bienveillant ──────────────────────────────────────────────────────── */
 
 .eclair-controles { position: relative; }

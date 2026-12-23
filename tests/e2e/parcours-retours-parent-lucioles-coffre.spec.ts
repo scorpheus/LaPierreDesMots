@@ -48,34 +48,28 @@ test.describe('retours parent — lucioles et coffre', () => {
     await page.locator('[data-vers="coffre"]').click();
     await expect(page.locator('[data-ecran="coffre"]')).toBeVisible();
 
-    await expect(page.locator('[data-progression-reste="oui"]')).toHaveCount(3);
+    // Chaque onglet dit combien est gagné, sur combien.
+    await expect(page.locator('[data-onglet] small')).toHaveText([/sur 25/u, /sur 6/u, /sur 10/u]);
     const premiereCase = page.locator('[data-case-etagere]').first();
     const boiteCase = await premiereCase.boundingBox();
-    expect(boiteCase?.width ?? 0).toBeGreaterThanOrEqual(144);
-    expect(boiteCase?.height ?? 0).toBeGreaterThanOrEqual(144);
-
+    expect(boiteCase?.width ?? 0).toBeGreaterThanOrEqual(120);
+    expect(boiteCase?.height ?? 0).toBeGreaterThanOrEqual(120);
     await page.screenshot({
       path: resolve(DOSSIER, 'coffre-collections-1920x1080.png'),
       scale: 'css'
     });
 
-    // Une forme future reste visible, mais ne doit plus ouvrir le grand dessin en couleur.
-    expect(await premiereCase.getAttribute('data-consultable')).toBe('non');
-    expect(await premiereCase.evaluate((element) => element.tagName)).not.toBe('BUTTON');
+    // Une lettre future reste visible, et ne montre ni son dessin en grand ni ses mots.
+    await expect(premiereCase).toHaveAttribute('data-obtenue', 'non');
     await premiereCase.click();
-    await expect(page.locator('[data-fiche-modal="oui"]')).toHaveCount(0);
+    await expect(page.locator('[data-detail-lettre] :is(img, [data-mot-de-lettre])')).toHaveCount(0);
 
-    // Les autres collections conservent leur fiche en silhouette : elle permet de vérifier
-    // la fenêtre centrée sans contredire le secret désormais propre aux formes de Gobi.
-    await page.locator('button[data-collection="eclat"]').first().click();
-    const fiche = page.locator('[data-fiche-modal="oui"]');
-    await expect(fiche).toBeVisible();
-    const visuel = fiche.locator('[data-fiche-visuel="oui"]');
-    await expect(visuel).toBeVisible();
-    const dessin = visuel.locator('img, svg').first();
-    const boiteDessin = await dessin.boundingBox();
-    expect(boiteDessin?.width ?? 0).toBeGreaterThanOrEqual(128);
-    expect(boiteDessin?.height ?? 0).toBeGreaterThanOrEqual(128);
+    // Un trésor se touche, et sa place dit quoi faire, sans fenêtre à refermer.
+    await page.locator('[data-onglet="tresors"]').click();
+    await page.locator('[data-etagere-region]').first().click();
+    const detail = page.locator('[data-detail-tresor]');
+    await expect(detail).toBeVisible();
+    await expect(detail).toContainText('Encore');
     await page.screenshot({
       path: resolve(DOSSIER, 'coffre-fiche-1920x1080.png'),
       scale: 'css'

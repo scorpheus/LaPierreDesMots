@@ -176,32 +176,23 @@ test.describe('le décor v2 arrive entier jusqu’à l’enfant', () => {
     await expect(scene).toHaveScreenshot('decor-ecole-v2.png');
   });
 
-  test('la carte du monde : six régions de six formes différentes', async ({ page }) => {
+  test('la carte du monde : six lieux, six paysages différents', async ({ page }) => {
     await preparer(page);
     await ouvrirLaCarte(page);
     await expect(page.locator('[data-region-etat]')).toHaveCount(6);
-    // Le calque SVG des régions se charge après les boutons : attendre ses six chemins (mesuré le
-    // 31 oct. : 0 trouvé une fois sur quatre quand on les lisait sans attendre).
-    await expect(page.locator('#calque-regions [data-region-svg]')).toHaveCount(6);
-
-    // La v1 dessinait six hexagones réguliers translatés. On compare les six chemins ramenés à
-    // l'origine : deux régions identiques à la translation près sont une légende obligatoire,
-    // c'est-à-dire du texte à déchiffrer.
-    const empreintes = await page.locator('#calque-regions [data-region-svg]').evaluateAll((noeuds) =>
-      noeuds.map((n) => {
-        const d = n.getAttribute('d') ?? '';
-        const points = [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/gu)].map(
-          (m) => [Number(m[1]), Number(m[2])] as const
-        );
-        if (points.length === 0) return d;
-        const x0 = Math.min(...points.map(([x]) => x));
-        const y0 = Math.min(...points.map(([, y]) => y));
-        return points.map(([x, y]) => `${(x - x0).toFixed(1)},${(y - y0).toFixed(1)}`).join(' ');
-      })
-    );
-    // Le cas n'a de valeur que s'il a trouvé six formes à comparer.
-    expect(empreintes).toHaveLength(6);
-    expect(new Set(empreintes).size, 'deux régions de la carte ont la même forme').toBe(6);
+    // La v1 dessinait six hexagones réguliers translatés : une légende obligatoire, c'est-à-dire du
+    // texte à déchiffrer. Depuis T70 la carte est peinte ; ce qui distingue un lieu d'un autre est le
+    // paysage de sa fiche. On les touche tous : six images, toutes servies, toutes différentes.
+    const paysages: string[] = [];
+    for (const code of ['galeries', 'marais-jumeau', 'foret-muette', 'volcan', 'cite-des-histoires', 'clairiere']) {
+      await page.locator(`[data-region="${code}"] button`).click();
+      const vue = page.locator(`[data-vue-region="${code}"] .fiche-lieu__vue`);
+      await expect(vue).toBeVisible();
+      const adresse = await vue.evaluate((element) => /url\("([^"]+)"\)/u.exec(getComputedStyle(element).backgroundImage)?.[1] ?? '');
+      expect((await page.request.get(adresse)).status(), code).toBe(200);
+      paysages.push(adresse);
+    }
+    expect(new Set(paysages).size, 'deux lieux de la carte ont le même paysage').toBe(6);
 
     await expect(page.locator('[data-ecran="carte"]')).toHaveScreenshot('carte-monde-v2.png');
   });

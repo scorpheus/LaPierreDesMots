@@ -31,7 +31,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from './invariants.js';
-import { ouvrirVueRegion } from './qa-outils.js';
+import { ouvrirVueRegion, partirDuLieu } from './qa-outils.js';
 
 import type { Page } from '@playwright/test';
 
@@ -118,9 +118,8 @@ test.describe('la Clairière enchaîne une SORTIE — ce que l’enfant atteint 
     const vue = await ouvrirVueRegion(page, REGION);
     const depart = vue.locator(`[data-depart="${REGION}"]`);
     await expect(depart, 'la Clairière n’offre aucune prise pour entrer').toHaveCount(1);
-    await depart.click();
-    await expect(page.locator('[data-choix-compagnon]')).toBeVisible();
-    await page.locator('[data-confirmer-depart]').click();
+    // T70 : un seul appui, sans autre écran.
+    await partirDuLieu(vue, REGION);
 
     const noeud = page.locator('[data-ecran="noeud"]');
     await expect(noeud).toBeVisible();

@@ -45,6 +45,8 @@ import type { CSSProperties, ReactElement } from 'react';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { CadreQuestion, ROLE_REPONSE } from '../../activite/Question.js';
 import { TexteColore } from '../../lecture/TexteColore.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
+import { explicationHistoire, passagesARelire } from '@pierre/partage';
 import type { ActionHistoire, ContenuHistoire, EtatHistoire } from '@pierre/partage';
 import { ZoneDeLecture, styleDeLecture, useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
@@ -60,18 +62,17 @@ import {
 } from '../commun/mise-en-scene.js';
 import { coupuresPermises, decouperEnPages, motsDuRecit, texteDePage } from './pages-recit.js';
 import type { DecoupageDuRecit } from './pages-recit.js';
+import { DessinsHistoire } from './DessinsHistoire.js';
 import './histoire.css';
 
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
 const PERIODE_BATTEMENT_MS = 1000;
 
-/** CE QUE LE REFUS DIT — jamais l'option attendue (v2 § 5.4, même discipline que `phrase`). */
-const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
-  'option-fausse': 'On cherche une autre réponse.',
-  'option-hors-question': 'Cette réponse n’est pas proposée pour cette question.',
-  'question-deja-repondue': 'Cette question a déjà sa réponse.',
-  'option-inconnue': 'On cherche une autre réponse.',
-};
+/**
+ * La place gardée dans le pied. Une mauvaise réponse a sa propre phrase, dite par Gobi (T81) ; le
+ * pied ne l'écrit que si le moteur est monté seul. Les autres refus ne viennent jamais d'un doigt.
+ */
+const PLACE_DU_MESSAGE = ['On cherche une autre réponse.'] as const;
 
 export function MoteurHistoire(
   proprietes: ProprietesMoteur<ContenuHistoire, EtatHistoire, ActionHistoire>,
@@ -287,8 +288,54 @@ export function MoteurHistoire(
 
   const etiquetteRefusee = etat.dernierRefus === null ? null : etat.dernierRefus.option;
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
-  const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+
+  // --- la phrase à relire (T82) -------------------------------------------------------------
+  // Allumée dès la première erreur, ou quand Gobi aide, et jusqu'à la bonne réponse. Elle se déduit
+  // de l'état : rien de neuf n'y est écrit, rien n'est compté.
+  const passages = useMemo(() => passagesARelire(contenu.recit, questionCourante), [contenu.recit, questionCourante]);
+  const relire = etat.termineMs === null && passages.length > 0
+    && ((etape?.nbErreurs ?? 0) > 0 || etat.aide !== null);
+
+  // `ZoneDeLecture` reste le seul à écrire du texte à lire : ses mots reçoivent un attribut, rien
+  // ne change de place ni de forme. À chaque rendu, car une page tournée apporte d'autres mots.
+  useLayoutEffect(() => {
+    const zone = panneauRecit.current?.querySelector<HTMLElement>('.zone-lecture');
+    if (zone === null || zone === undefined) return;
+    const affiches = [...zone.querySelectorAll<HTMLElement>('.mot-lecture')];
+    const passageDuMot = (rang: number): number => {
+      const mot = mots[debutPage + rang];
+      return !relire || mot === undefined ? -1 : passages.findIndex((p) => mot.debut >= p.debut && mot.fin <= p.fin);
+    };
+    affiches.forEach((element, rang) => {
+      const passage = passageDuMot(rang);
+      const allumer = (cible: Element | null, oui: boolean): void => {
+        if (oui) cible?.setAttribute('data-a-relire', 'oui');
+        else cible?.removeAttribute('data-a-relire');
+      };
+      allumer(element, passage >= 0);
+      // L'espace qui suit s'allume aussi, à l'intérieur de la même phrase : une bande, pas des mots.
+      const espace = element.nextElementSibling;
+      if (espace !== null && !espace.classList.contains('mot-lecture')) {
+        allumer(espace, passage >= 0 && passageDuMot(rang + 1) === passage);
+      }
+    });
+  });
+
+  // Dans un récit en pages, l'erreur ou l'appel à Gobi ouvre la page de la phrase. Jamais l'aide
+  // venue toute seule : elle arrive pendant que l'enfant lit une autre page.
+  const debutPassage = passages[0]?.debut;
+  const aideAppelee = etape !== undefined && etape.aideDemandee !== 'aucune';
+  useEffect(() => {
+    if (debutPassage === undefined || (marqueRefusCourante === 0 && !aideAppelee)) return;
+    const premier = mots.findIndex((mot) => mot.debut === debutPassage);
+    if (premier >= 0) fixerMotDebut(premier);
+  }, [marqueRefusCourante, aideAppelee, debutPassage, mots]);
+
+  // --- ce que Gobi dit (T81) ----------------------------------------------------------------
+  const reponseRefusee = etiquetteRefusee === null ? undefined : optionParId.get(etiquetteRefusee)?.libelle;
+  const explication = reponseRefusee === undefined ? null
+    : explicationHistoire(reponseRefusee, passages.length, etat.recitVisible);
+  const ditParGobi = useExplicationRefus(explication, marqueRefusCourante);
 
   const scene = (
     <div ref={racine} className="histoire" style={variablesLecture as CSSProperties}>
@@ -423,6 +470,7 @@ export function MoteurHistoire(
           animationsDesactivees={animationsDesactivees}
           ajustement="contenir"
         />
+        <DessinsHistoire contenu={contenu} etat={etat} animationsDesactivees={animationsDesactivees} />
       </div>
       </div>
     </div>
@@ -445,10 +493,12 @@ export function MoteurHistoire(
         role="status"
         aria-live="polite"
         className="histoire__interface histoire__message"
-        data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
+        data-refus-texte={explication === null ? 'non' : 'oui'}
         data-animations={animationsDesactivees ? 'calmes' : 'vives'}
       >
-        <MessageStable messages={Object.values(MESSAGES_DE_REFUS)}>{messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus}</MessageStable>
+        <MessageStable messages={PLACE_DU_MESSAGE}>
+          {explication === null ? (etat.aide?.texte ?? '') : ditParGobi ? '' : explication}
+        </MessageStable>
       </p>
 
       <p role="status" aria-live="polite" data-annonce="coloriage" className="sr-only">

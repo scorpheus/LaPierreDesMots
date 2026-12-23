@@ -32,11 +32,9 @@ import { R11_ANIMATIONS_UNIQUES_MIN, pointsDuDocument } from '@partage/monde/cam
 import type { PointInteraction } from '@partage/monde/types.js';
 import {
   ANIMATIONS_CAMPEMENT,
-  CYCLE_INVITE_S,
   animationDuPoint,
   classeAnimation,
-  empreinte,
-  phaseInvite
+  empreinte
 } from '@client/monde/animations-campement';
 
 import { lireJson } from '../configuration/preparation.js';
@@ -134,10 +132,10 @@ describe('aucun mouvement déclaré n’est inerte', () => {
     // Les COMMENTAIRES sont retirés d'abord — ils citent les valeurs hexadécimales des
     // contrastes mesurés par M8, et une recette qui les compterait mesurerait la prose.
     const sansCommentaires = FEUILLE.replace(/\/\*[\s\S]*?\*\//gu, '');
-    const nomsControles = new Set<string>(['invite', ...ANIMATIONS_CAMPEMENT]);
+    const nomsControles = new Set<string>(ANIMATIONS_CAMPEMENT);
     const mouvements = [...sansCommentaires.matchAll(/@keyframes pierre-campement-([a-z]+)\s*\{/gu)]
       .filter((mouvement) => nomsControles.has(mouvement[1]!));
-    expect(mouvements.length).toBe(NOMS_DE_MOUVEMENT_ATTENDUS + 1);
+    expect(mouvements.length).toBe(NOMS_DE_MOUVEMENT_ATTENDUS);
     // Inspecter les blocs concernés, pas une tranche entre deux classes devenues voisines
     // par hasard. Le découpage des feuilles ne change pas la propriété contrôlée.
     const corps = mouvements.map((mouvement) => {
@@ -156,29 +154,5 @@ describe('aucun mouvement déclaré n’est inerte', () => {
     expect(corps).not.toMatch(/background(-color)?\s*:/u);
     // Aucune valeur en dur : les seules couleurs citées sont des jetons de la palette.
     expect(corps).not.toMatch(/#[0-9a-fA-F]{3,6}/u);
-  });
-});
-
-describe('l’invitation au repos — l’affordance de R18', () => {
-  it('déphase les points, et la feuille porte le même cycle que le module', () => {
-    expect(FEUILLE).toContain(`animation: pierre-campement-invite ${String(CYCLE_INVITE_S)}s`);
-  });
-
-  it('donne à chaque point une phase distincte, dans le cycle et jamais positive', () => {
-    const phases = POINTS.map((point) => phaseInvite(point.id));
-    for (const phase of phases) {
-      expect(phase).toBeLessThanOrEqual(0);
-      expect(phase).toBeGreaterThan(-CYCLE_INVITE_S);
-    }
-    // Le halo doit passer d'un objet à l'autre : si tout le campement clignotait ensemble, ce
-    // serait une grille de boutons qui s'allume, c'est-à-dire le menu déguisé que D45 refuse.
-    const distinctes = new Set(phases);
-    console.log(
-      `[S5] ${String(POINTS.length)} point(s) → ${String(distinctes.size)} phase(s) d’invitation distincte(s)`
-    );
-    // Égalité STRICTE : sur le fichier réel, chaque point a sa phase. Une collision qui
-    // apparaîtrait un jour ferait clignoter deux objets ensemble — c'est le début de la grille
-    // de boutons, et il vaut mieux le voir en rouge que de le découvrir à l'écran.
-    expect(distinctes.size).toBe(POINTS.length);
   });
 });

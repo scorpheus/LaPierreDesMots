@@ -38,5 +38,6 @@ export {
   relationDeConsigne,
 } from './validation.js';
 
+export { expliquerRefusPlace, lieuDeZone } from './explication.js';
 export { SCHEMA_CONTENU_PLACE } from './schema-contenu.js';
 export { moteurPlace, niveauAideGlobal } from './moteur.js';

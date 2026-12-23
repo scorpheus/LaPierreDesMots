@@ -52,22 +52,6 @@
   30% { opacity: 1; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15); }
 }
-@keyframes pierre-campement-invite {
-  0%,
-  86%,
-  100% {
-    opacity: 0;
-  }
-  91% {
-    opacity: 0.9;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  96% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(2.1);
-  }
-}
-
 @keyframes pierre-campement-sursaut {
   0%,
   100% {

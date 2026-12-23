@@ -1,22 +1,11 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import type { Compagnon as CompagnonDuMonde } from '@pierre/partage';
-import { Compagnon } from '@client/composants/Compagnon';
-
-const compagnon: CompagnonDuMonde = {
-  code: 'filou',
-  libelle: 'Filou',
-  valeur: 'La malice',
-  domaine: 'Mots outils',
-  region: 'clairiere',
-  asset: 'assets/compagnons/filou.png',
-  rallieLe: '2026-09-01T08:00:00.000Z'
-};
+import { SpriteCompagnon } from '@client/composants/SpriteCompagnon';
 
 describe('portrait canonique des compagnons', () => {
   it('ne masque jamais le portrait validé derrière un ancien atlas', () => {
-    const { container } = render(<Compagnon compagnon={compagnon} />);
+    const { container } = render(<SpriteCompagnon code="filou" assetStatique="assets/compagnons/filou.png" />);
     const portrait = container.querySelector('.compagnon-sprite') as HTMLElement;
 
     expect(portrait.classList.contains('compagnon-sprite--atlas')).toBe(false);

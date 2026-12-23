@@ -136,6 +136,8 @@ export interface ProprietesSceneSvg {
   readonly regionEnDemonstration: IdRegionSvg | null;
   /** Région du dernier refus, ou `null`. */
   readonly regionEnRefus: IdRegionSvg | null;
+  /** T81 — la couleur refusée, montrée un instant sur la région sans la peindre, ou `null`. */
+  readonly essai?: { readonly region: IdRegionSvg; readonly couleur: CouleurColoriage } | null;
   /** Instant du dernier refus : change à chaque refus, même sur la même région. */
   readonly marqueRefus: number;
   readonly animationsDesactivees: boolean;
@@ -203,6 +205,7 @@ export function SceneSvg(proprietes: ProprietesSceneSvg): ReactElement {
     remplissages,
     regionEnDemonstration,
     regionEnRefus,
+    essai = null,
     marqueRefus,
     animationsDesactivees,
     regionsActives,
@@ -524,18 +527,21 @@ export function SceneSvg(proprietes: ProprietesSceneSvg): ReactElement {
       const active = identifiantsActifs === null || identifiantsActifs.has(identifiant);
       noeud.setAttribute('data-active', active ? 'oui' : 'non');
       noeud.setAttribute('data-peinte', couleur === undefined ? 'non' : 'oui');
-      noeud.setAttribute('fill', couleur === undefined ? REMPLISSAGE_VIDE : hexDeCouleur(couleur));
+      // Ce que l'œil voit : la couleur acquise, sinon celle que l'enfant vient d'essayer (T81).
+      const montree = couleur ?? (essai?.region === identifiant ? essai.couleur : undefined);
+      noeud.setAttribute('data-essai', couleur === undefined && montree !== undefined ? 'oui' : 'non');
+      noeud.setAttribute('fill', montree === undefined ? REMPLISSAGE_VIDE : hexDeCouleur(montree));
       // Sur les décors illustrés, seules les régions déjà réussies reçoivent un aplat. Le
       // mélange `color` conserve les ombres et le trait de l'image. Les anciennes zones de
       // blockout et la cible encore vierge restent ainsi invisibles.
       // Avant la réussite, seul le contour de la prise guide le doigt. Afficher ici le gris
       // bleuté de `REMPLISSAGE_VIDE` donnait l'impression que la réponse était déjà coloriée.
-      (noeud as SVGGraphicsElement).style.opacity = couleur === undefined ? '0'
-        : couleur === 'noir' || couleur === 'blanc' || couleur === 'gris' ? OPACITE_NEUTRE : '0.92';
+      (noeud as SVGGraphicsElement).style.opacity = montree === undefined ? '0'
+        : montree === 'noir' || montree === 'blanc' || montree === 'gris' ? OPACITE_NEUTRE : '0.92';
       // « color » conserve la luminosité du raster : sur le gris, peindre en noir/blanc
       // pouvait donc ne rien changer. Les couleurs neutres modifient aussi la valeur.
-      (noeud as SVGGraphicsElement).style.mixBlendMode = couleur === 'noir' ? 'multiply'
-        : couleur === 'blanc' ? 'screen' : couleur === 'gris' ? 'normal' : 'color';
+      (noeud as SVGGraphicsElement).style.mixBlendMode = montree === 'noir' ? 'multiply'
+        : montree === 'blanc' ? 'screen' : montree === 'gris' ? 'normal' : 'color';
       // `fill` respecte la géométrie exacte du path, y compris `fill-rule="evenodd"` et ses
       // trous. Les prises circulaires accessibles, rendues plus bas, ne reçoivent pas le doigt.
       (noeud as SVGGraphicsElement).style.pointerEvents = active ? 'fill' : 'none';
@@ -553,6 +559,7 @@ export function SceneSvg(proprietes: ProprietesSceneSvg): ReactElement {
     svgMarkup,
     habillage,
     remplissages,
+    essai,
     regionEnDemonstration,
     calquesColoriables,
     peindreAuClavier,
@@ -685,7 +692,8 @@ export function SceneSvg(proprietes: ProprietesSceneSvg): ReactElement {
                       // `CercleAccessible` conserve ses 66 px CSS même si la loupe compacte
                       // provisoirement la scène avant l'arrivée de l'asset.
                       rayonMinimal={Math.max(rayonEquivalent(region.surface), rayonPrise)}
-                      fill={couleur === undefined ? REMPLISSAGE_VIDE : hexDeCouleur(couleur)}
+                      fill={couleur !== undefined ? hexDeCouleur(couleur)
+                        : essai?.region === region.id ? hexDeCouleur(essai.couleur) : REMPLISSAGE_VIDE}
                       stroke={TRAIT}
                       strokeWidth={4}
                       data-region-svg={region.id}

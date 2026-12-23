@@ -289,7 +289,7 @@ test.describe('QA — le parcours complet et les deux régions', () => {
     await choisirLeProfil(page, PRENOM);
     const clairiere = await ouvrirVueRegion(page, 'clairiere');
     await expect(clairiere.locator('[data-depart="clairiere"]')).toHaveCount(1);
-    await page.getByRole('button', { name: 'Retour à la carte' }).click();
+    // T70 : la carte reste à l'écran, on touche simplement l'autre lieu.
     const galeries = await ouvrirVueRegion(page, 'galeries');
     await expect(galeries.locator('[data-depart="galeries"]')).toHaveCount(1);
     // D38 : « Les deux régions sont ouvertes d'emblée. » Nommées, pas comptées : un

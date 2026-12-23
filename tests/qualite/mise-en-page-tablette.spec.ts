@@ -108,82 +108,6 @@ const DEFILEMENT_TOLERE = new Map<string, DefilementTolere>([
     }
   ],
   [
-    /**
-     * ── LE CAMPEMENT — ARBITRAGE DU PÈRE, 2026-08-07, ET LE RAISONNEMENT DERRIÈRE ───────────
-     *
-     * Verbatim, après qu'on lui a donné la table des prix du décor en pleine largeur — 820 px
-     * de défilement en paysage :
-     *
-     *     « déplace le butin dans le coffre, ce n'est pas grave le défilement dans cet écran »
-     *
-     * ── POURQUOI CE N'EST PAS LA MÊME RAISON QUE LES DEUX AUTRES ────────────────────────────
-     *
-     * Le dashboard et la galerie sont exemptés parce que leur contenu est NON BORNÉ. Le
-     * campement, lui, a un contenu parfaitement borné : trente points d'interaction, comptés.
-     * Sa raison est d'un autre ordre, et elle tient à ce que l'écran EST :
-     *
-     *   • **c'est un hub qu'on explore, pas un exercice qu'on enchaîne.** Le grief de R20 —
-     *     « un enfant de 7 ans qui défile perd le fil » — vise l'écran où l'on JOUE, où
-     *     chaque seconde de recherche est une seconde volée à la lecture. Au campement on
-     *     flâne : le défilement y est le geste de l'exploration, pas un obstacle à une tâche ;
-     *   • **et les trente points doivent rester touchables.** Le père veut qu'ils soient assez
-     *     grands pour le doigt ; le recouvrement entre points ne s'éteint qu'au-delà de 640 px
-     *     de large. Borner le décor pour supprimer le défilement les ramènerait sous cette
-     *     largeur, donc les ferait se chevaucher — on échangerait « il faut défiler » contre
-     *     « on tape à côté », c'est-à-dire un grief de confort contre un grief d'atteignabilité.
-     *     C'est exactement l'arbitrage R16-contre-R20 déjà rendu pour `colorie`, et il se
-     *     tranche du même côté : la règle des cibles l'emporte sur le retour de confort.
-     *
-     * ── LA BORNE DE FORMAT, ET ELLE N'EST PAS COSMÉTIQUE ────────────────────────────────────
-     *
-     * Mesuré le 2026-08-07 : le débordement vaut `H + 20 px` en PAYSAGE et `H − 700 px` en
-     * PORTRAIT, où `H` est la hauteur du décor. Le format qui mord est le paysage — celui du
-     * banc (1920 × 1200, `playwright.config.ts`) — **pas celui du père, qui joue en portrait**
-     * (R39). L'exemption est donc bornée à la largeur où le grief a été mesuré et l'arbitrage
-     * rendu. Le jour où un banc portrait existera, le campement y sera jugé de nouveau au lieu
-     * d'hériter d'un pardon qu'on ne lui a pas accordé.
-     *
-     * ── CE QUI L'ÉTEINDRAIT ─────────────────────────────────────────────────────────────────
-     *
-     * `H + 20` en paysage veut dire que **toute** hauteur de décor déborde : le reste de la
-     * page remplit déjà la fenêtre. Aucun réglage de taille ne peut donc la solder — seule une
-     * mise en page où le décor cesse d'être EMPILÉ sous le reste (fond de page plutôt que bloc
-     * dans le flux) ferait cesser H de s'ajouter à la hauteur. Tant que le décor est un bloc du
-     * flux, cette exemption est **perpétuelle**, et c'est dit plutôt que sous-entendu.
-     */
-    'campement',
-    {
-      raison:
-        'hub qu’on explore, pas exercice qu’on enchaîne ; et borner le décor ramènerait les ' +
-        '30 points d’interaction sous les 640 px où ils se chevauchent — on échangerait « il ' +
-        'faut défiler » contre « on tape à côté ».',
-      scene:
-        'perpétuelle tant que le décor est un bloc du flux (le débordement vaut H + 20 px en ' +
-        'paysage, donc toute hauteur déborde). Seul un décor en FOND de page, qui cesse de ' +
-        's’empiler sous le reste, l’éteindrait.',
-      // Tous formats depuis le 2026-10-31 : le balayage par format (paliers du 9 oct.) mesure aussi
-      // le PC portable (1 263 px) et la tablette portrait (1 055 px). Décision du parent, sur ces
-      // mesures : « Accepter partout » — la raison (un hub qu'on explore) ne dépend pas du format.
-      largeursArbitrees: null,
-      date: '2026-08-07'
-    }
-  ],
-  [
-    /**
-     * Décision du parent du 2026-10-31 (« Accepter partout »), rendue sur ces mesures : le coffre
-     * défile de 1 003 px au PC portable, 1 993 px en tablette portrait, 143 px en 1920 ; la visite
-     * des écrans de 391 px au PC portable et 156 px ailleurs. Deux écrans qu'on PARCOURT (les
-     * collections de l'enfant, l'inventaire des écrans pour le parent), pas des exercices.
-     */
-    'coffre',
-    {
-      raison: 'collection qu’on parcourt, pas exercice qu’on enchaîne ; défilement accepté par le parent.',
-      scene: 'une mise en page du coffre qui tient dans la fenêtre l’éteindrait.',
-      largeursArbitrees: null,
-      date: '2026-10-31'
-    }
-  ],
-  [
     'visite-parent',
     {
       raison: 'inventaire des écrans pour le parent, qu’on parcourt ; défilement accepté par le parent.',
@@ -193,6 +117,16 @@ const DEFILEMENT_TOLERE = new Map<string, DefilementTolere>([
     }
   ]
 ]);
+
+/**
+ * ── DEUX EXEMPTIONS ÉTEINTES PAR LA REFONTE T70 (23 déc. 2026) ────────────────────────────────
+ *
+ * Le campement et le coffre avaient le droit de défiler. Pour le premier, le père avait dit, le
+ * 2026-08-07 : « déplace le butin dans le coffre, ce n'est pas grave le défilement dans cet écran »,
+ * et « Accepter partout » pour les deux le 2026-10-31. L'exemption du campement disait ce qui
+ * l'éteindrait : « Seul un décor en FOND de page ». C'est fait, le coffre tient en trois onglets, et
+ * les deux écrans sont donc jugés comme les autres.
+ */
 
 /**
  * ── LA DETTE, CHIFFRÉE, DATÉE, ET QUI NE PEUT QUE DÉCROÎTRE ───────────────────────────────────
@@ -343,7 +277,7 @@ async function exiger(nom: string, ecran: string, page: Page): Promise<void> {
   // ── L'EXEMPTION NE PORTE QUE SUR LE DÉFILEMENT, ET JAMAIS SUR L'ATTEIGNABILITÉ ───────────
   //
   // Elle est placée APRÈS l'assertion `horsDAtteinte` ci-dessus, et cette place est la garantie :
-  // « une commande hors d'atteinte » reste opposable partout, sans exception, campement compris.
+  // « une commande hors d'atteinte » reste opposable partout, sans exception.
   const tolere = DEFILEMENT_TOLERE.get(ecran);
   if (tolere !== undefined) {
     const largeur = page.viewportSize()?.width ?? 0;

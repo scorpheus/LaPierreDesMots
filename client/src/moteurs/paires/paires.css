@@ -88,8 +88,13 @@
 /* Une carte-image n'a pas de marge interne : toute la cellule va à l'image. */
 .paires-cartes .paires-carte:has([data-illustration-carte]) { padding: 0; }
 
-/* Appariée : elle ne s'efface jamais (R14), elle se calme. */
-.paires-carte[data-appariee='oui'] { opacity: 0.55; }
+/* Appariée : elle ne s'efface jamais (R14). T85 (23 déc. 2026) : elle devient verte au lieu de
+   pâlir, pour que le mot et sa partie allumée restent lisibles. Rien ne change de place. */
+.paires-carte[data-appariee='oui'] { opacity: 1; background-color: #d5f7e7; border-color: #1c9c66; box-shadow: 0 3px 0 #1c9c66; }
+.paires-carte[data-appariee='oui'] [data-illustration-carte] { opacity: 0.7; }
+
+/* Les lettres qui comptent : un fond et un trait dessous, ni marge ni graisse. */
+.paires-commun { background-color: #ffe08a; box-shadow: 0 3px 0 #e79a00; }
 
 .paires-carte [data-illustration-carte] {
   display: block;
@@ -112,4 +117,7 @@
 
 .paires-reperes > p { margin: 0; text-align: center; }
 .paires-reperes > p:empty { display: none; }
+
+/* La dernière paire trouvée, écrite. Même corps que le message : la ligne réservée ne grandit pas. */
+.paires-lien { font-weight: 700; background-color: #d5f7e7; box-shadow: 0 0 0 4px #d5f7e7; border-radius: 2px; }
 

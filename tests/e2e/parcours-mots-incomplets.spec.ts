@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './invariants.js';
 import { appliquerReglagesLectureReels, entrerDansLeNoeud, etatDuJeu, deuxImages,
-  fixtureProfil, noeudsDuMoteurBalayes, noeudsLivres, preparer, choisirLeProfil, ouvrirVueRegion } from './qa-outils.js';
+  fixtureProfil, noeudsDuMoteurBalayes, noeudsLivres, preparer, choisirLeProfil, ouvrirVueRegion, choisirLAmi, partirDuLieu, poserLesEclats } from './qa-outils.js';
 import { jouerProchainGesteDom, toucherPrise } from './gestes-dom.js';
 
 const fiches = noeudsDuMoteurBalayes('grave');
@@ -79,11 +79,10 @@ test('Roc choisi sur la carte accompagne les gestes réels puis la récompense',
     await crochets.chargerProfil({ ...fixture, progression });
   }, { fixture: fixtureProfil, progression });
   await choisirLeProfil(page);
+  await poserLesEclats(page, ['clairiere', 'galeries']);
   const vue = await ouvrirVueRegion(page, 'marais-jumeau');
-  await toucherPrise(vue.locator('[data-depart="marais-jumeau"]'));
-  await toucherPrise(page.locator('[data-choisir-compagnon="roc"]'));
-  await expect(page.locator('[data-choisir-compagnon="roc"]')).toHaveAttribute('aria-pressed', 'true');
-  await toucherPrise(page.locator('[data-confirmer-depart]'));
+  await choisirLAmi(page, 'roc', toucherPrise);
+  await partirDuLieu(vue, 'marais-jumeau', toucherPrise);
   await expect(page.locator('[data-ecran="noeud"]')).toBeVisible();
   await expect(page.locator('[data-action="aide"]')).toHaveAttribute('aria-label', /Roc/u);
   await page.evaluate(() => {

@@ -38,7 +38,7 @@ test.describe('assemble — pose par case, au doigt', () => {
     const [, second] = await solution(moteur);
     await bloc(moteur, second!).click();
     await expect(bloc(moteur, second!)).toHaveAttribute('data-pris', 'oui');
-    await expect(moteur.locator('[data-refus-texte="non"]')).toBeVisible();
+    await expect(moteur.locator('[data-refus-texte="non"]')).toBeAttached();
     await expect(moteur.locator('[data-fentes="mot"]')).toHaveAttribute('data-restantes', '2');
     // Retoucher le repose.
     await bloc(moteur, second!).click();
@@ -52,13 +52,13 @@ test.describe('assemble — pose par case, au doigt', () => {
     await bloc(moteur, second!).click();
     await caseNo(moteur, 1).click();
     await expect(moteur.locator('[data-fentes="mot"]')).toHaveAttribute('data-restantes', '1');
-    await expect(moteur.locator('[data-refus-texte="non"]')).toBeVisible();
+    await expect(moteur.locator('[data-refus-texte="non"]')).toBeAttached();
     await expect(bloc(moteur, second!)).toBeHidden();
     await bloc(moteur, premier!).click();
     await caseNo(moteur, 0).click();
     // L'étape est finie : le moteur passe tout seul à la suivante, sans refus ni erreur.
     await expect(moteur).not.toHaveAttribute('data-etape', etapeDepart!);
-    await expect(moteur.locator('[data-refus-texte="non"]')).toBeVisible();
+    await expect(moteur.locator('[data-refus-texte="non"]')).toBeAttached();
   });
 
   test('un bloc posé dans la mauvaise case est refusé avec bienveillance et revient', async ({ page }) => {
@@ -66,9 +66,9 @@ test.describe('assemble — pose par case, au doigt', () => {
     const [, second] = await solution(moteur);
     await bloc(moteur, second!).click();
     await caseNo(moteur, 0).click();
-    await expect(moteur.locator('[data-refus-texte="oui"] [data-message-refus="oui"]')).toHaveText(
-      'On cherche la syllabe qui vient à cette place-là.',
-    );
+    // T81 : Gobi le dit, et parle de la syllabe posée.
+    await expect(page.locator('aside.gobi')).toHaveAttribute('data-gobi-dit', 'erreur');
+    await expect(page.locator('.gobi-bulle')).toContainText('phrase jaune');
     await expect(moteur.locator('[data-fentes="mot"]')).toHaveAttribute('data-restantes', '2');
     await expect(bloc(moteur, second!)).toBeVisible();
     await expect(bloc(moteur, second!)).toHaveAttribute('data-pris', 'non');
@@ -87,6 +87,6 @@ test.describe('assemble — pose par case, au doigt', () => {
     await page.mouse.up();
     await expect(moteur.locator('[data-fentes="mot"]')).toHaveAttribute('data-restantes', '1');
     await expect(bloc(moteur, second!)).toBeHidden();
-    await expect(moteur.locator('[data-refus-texte="non"]')).toBeVisible();
+    await expect(moteur.locator('[data-refus-texte="non"]')).toBeAttached();
   });
 });

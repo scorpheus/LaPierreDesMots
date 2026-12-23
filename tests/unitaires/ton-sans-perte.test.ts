@@ -55,7 +55,7 @@ describe('C7 — le jeu ne dit jamais ce qui manque', () => {
     // Un libellé du monde (contenu/monde/campement.json).
     expect(TEXTES.some((texte) => texte === 'le feu de camp')).toBe(true);
     // Une chaîne rendue par un écran (client/src/ecrans/**.tsx).
-    expect(TEXTES.some((texte) => texte.includes('Où veux-tu aller'))).toBe(true);
+    expect(TEXTES.some((texte) => texte.includes('On déplie la carte'))).toBe(true);
   });
 
   it('AUCUN texte destiné à l’enfant n’énonce une perte', () => {

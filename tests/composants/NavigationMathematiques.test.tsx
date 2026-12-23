@@ -135,10 +135,10 @@ describe('navigation entre lecture et Vallée des Nombres', () => {
   it('rejoint les maths par la destination distincte de la carte sans septième région', async () => {
     const { magasin } = monter('/carte', true);
     await waitFor(() => expect(document.querySelector('[data-ecran="carte"]')).not.toBeNull());
-    await waitFor(() => expect(document.querySelector('[data-destination="mathematiques"] [role="button"]')).not.toBeNull());
+    await waitFor(() => expect(document.querySelector('[data-destination="mathematiques"] button')).not.toBeNull());
     expect(mondeDeTest().carte.regions).toHaveLength(6);
     expect(document.querySelector('[data-region="mathematiques"]')).toBeNull();
-    fireEvent.click(document.querySelector('[data-destination="mathematiques"] [role="button"]')!);
+    fireEvent.click(document.querySelector('[data-destination="mathematiques"] button')!);
     await valleeOuverte();
     expect(window.location.pathname).toBe('/mathematiques');
     expect(magasin.getState().ecran).toBe('mathematiques');

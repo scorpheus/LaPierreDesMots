@@ -12,7 +12,7 @@ import {
   useNavigate,
   useRouterState
 } from '@tanstack/react-router';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CodeEcran, IdNoeud, Profil } from '@pierre/partage';
 import { LANCEMENT_PARENT } from '@pierre/partage/parent';
 import type { EntreeGalerie, OptionsLancement, RapportReinitialisation } from '@pierre/partage/parent';
@@ -28,6 +28,7 @@ import { EcranRecompense } from './ecrans/EcranRecompense.js';
 import { EcranReglagesLecture } from './ecrans/EcranReglagesLecture.js';
 import { useEtatJeu, useMagasin } from './etat/services.js';
 import { memoriserProfil } from './etat/profil-memorise.js';
+import { suivreLesEclats } from './monde/carte/memoire-carte.js';
 
 const chargerEcranChaudron = async () => import('./ecrans/EcranChaudron.js');
 const EcranChaudron = lazy(async () => ({ default: (await chargerEcranChaudron()).EcranChaudron }));
@@ -191,7 +192,7 @@ function HoteCarte(): ReactElement {
   );
 }
 
-/** Le récit est optionnel, mémorise sa lecture et rend la main au campement. */
+/** Le récit est optionnel, mémorise sa lecture et finit sur la carte, devant la Clairière (T70). */
 function HoteOuverture(): ReactElement {
   const naviguer = useNavigate();
   const profil = useEtatJeu((etat) => etat.profil);
@@ -202,14 +203,13 @@ function HoteOuverture(): ReactElement {
         if (profil !== null) {
           void marquerOuvertureVue(String(profil.id), passee);
         }
-        // La fin du récit rejoint le campement ; sa réécoute reste proposée depuis ce lieu.
-        void naviguer({ to: CHEMINS.campement });
+        void naviguer({ to: CHEMIN_PAR_ECRAN.carte });
       }}
     />
   );
 }
 
-/** Le campement câble ses destinations réelles, dont la réécoute du récit. */
+/** Le campement câble ses destinations réelles. */
 function HoteCampement(): ReactElement {
   const naviguer = useNavigate();
   const magasin = useMagasin();
@@ -231,9 +231,6 @@ function HoteCampement(): ReactElement {
       surOuvrirJardin={() => {
         void naviguer({ to: CHEMINS.jardin });
       }}
-      surAccesParent={() => {
-        void naviguer({ to: CHEMINS.parent });
-      }}
     />
   );
 }
@@ -241,6 +238,10 @@ function HoteCampement(): ReactElement {
 /** Aucun hôte ne lit un profil partiel pendant la restauration de la session. */
 function RacineRouteur(): ReactElement {
   const chemin = useRouterState({ select: (etat) => cheminInterne(etat.location.pathname) });
+  const file = useQueryClient();
+  const magasin = useMagasin();
+  // Les Éclats déjà là au premier monde lu ne se fêteront pas : ils sont acquis, pas gagnés à l'instant.
+  useEffect(() => suivreLesEclats(file, magasin), [file, magasin]);
   // Préchargement des morceaux différés de l'exercice, une fois le premier écran rendu. Un échec
   // (hors ligne sans cache) n'empêche rien : le module sera redemandé à l'entrée du nœud.
   useEffect(() => {

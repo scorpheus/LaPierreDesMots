@@ -48,8 +48,8 @@ export interface ProprietesPaletteConsigne {
   readonly niveauAide: NiveauAide;
   /** Godet que la démonstration fait pulser, ou `null`. */
   readonly couleurEnDemonstration: CouleurColoriage | null;
-  /** Cible concrète à réaliser maintenant, annoncée juste au-dessus du nuancier. */
-  readonly cibleCourante: { readonly libelle: string; readonly couleur: CouleurColoriage } | null;
+  /** Couleur du prochain coloriage, pour la pastille qui suit la phrase ; `null` quand tout est fait. */
+  readonly prochaineCouleur: CouleurColoriage | null;
   readonly animationsDesactivees: boolean;
   onChoisir(couleur: CouleurColoriage): void;
 }
@@ -63,7 +63,7 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
     couleurChoisie,
     niveauAide,
     couleurEnDemonstration,
-    cibleCourante,
+    prochaineCouleur,
     animationsDesactivees,
     onChoisir
   } = proprietes;
@@ -134,18 +134,20 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
         </div>
       ) : null}
 
-      {cibleCourante === null ? null : (
+      {/* T80 : la phrase écrite pour l'exercice (« Le pull de la maîtresse est bleu. »), à la place
+          que le parent a vue marcher (T30), juste au-dessus des couleurs. */}
+      {prochaineCouleur === null || consigneCourante === undefined ? null : (
         <div
           className="pierre-cible-colorie"
           {...ROLE_QUESTION}
           data-cible-colorie
-          aria-label={`Cible : ${cibleCourante.libelle}, en ${cibleCourante.couleur}`}
+          aria-label={consigneCourante.texte}
         >
-          <span><TexteColore texte={`Colorie ${cibleCourante.libelle} en ${cibleCourante.couleur}`} /></span>
+          <span><TexteColore texte={consigneCourante.texte} /></span>
           <span
             className="pierre-cible-colorie__couleur"
             aria-hidden="true"
-            style={{ background: hexDeCouleur(cibleCourante.couleur) }}
+            style={{ background: hexDeCouleur(prochaineCouleur) }}
           />
         </div>
       )}

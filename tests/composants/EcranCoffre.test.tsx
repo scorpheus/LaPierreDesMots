@@ -1,21 +1,11 @@
 /**
- * LE COFFRE AUX COLLECTIONS, MONTÉ — `data-ecran="coffre"`. Lot QA-2, `Docs/audit-qa.md` § 7.
+ * LE COFFRE, MONTÉ — `data-ecran="coffre"`. Trois onglets depuis la refonte T70 (23 déc. 2026).
  *
- * ═══════════════════════════════════════════════════════════════════════════════════════════
- * CE QUE LE PLAN DEMANDE : « une sortie existe ». Ce fichier en garde une seconde, et elle est
- * la raison d'être de l'écran : **le vide se MONTRE, il ne se cache pas.**
+ * Deux propriétés traversent toutes les versions de cet écran : **une sortie existe**, et **le vide
+ * se MONTRE, il ne se cache pas** (D25, D44). On compte donc les cases gagnées ET celles qui restent.
  *
- * « Ce qui n'est pas encore obtenu est affiché en creux, jamais caché : montrer le vide restant
- * est le moteur de retour du jeu ; le cacher le supprimerait » (`EcranCoffre.tsx`, en-tête).
- * C'est aussi le défaut que le lot N6 a réparé — `formes.map(...)` ne rendait que les formes
- * gagnées, et les vingt-deux cases restantes n'existaient nulle part.
- *
- * Un test qui compterait « au moins une case » laisserait revenir exactement ce défaut. On
- * compte donc **les cases obtenues ET les cases en creux**, et on exige les deux comptes.
- * ═══════════════════════════════════════════════════════════════════════════════════════════
- *
- * Le catalogue des formes vient du DISQUE (`contenu/monde/gobi-stades.json`) : l'étagère lit
- * ce fichier par `fetch`, et une étagère sans catalogue est vide — donc verte à bon compte.
+ * Le catalogue des lettres vient du DISQUE (`contenu/monde/gobi-stades.json`) : une étagère sans
+ * catalogue est vide, donc verte à bon compte.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,13 +14,18 @@ import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { EcranCoffre, NOM_DE_REGION } from '@client/ecrans/EcranCoffre';
+import type { EtatMonde } from '@pierre/partage';
+import { lireSeuilsCascade } from '@pierre/partage/recompenses';
+
+import { EcranCoffre } from '@client/ecrans/EcranCoffre';
 import { creerMagasin } from '@client/etat/magasin';
 import { FournisseurJeu } from '@client/etat/services';
 import { creerHaptiqueMuette } from '@client/gamefeel/haptique-navigateur';
 import { creerRetourSensoriel } from '@client/gamefeel/retour';
+import { demanderOnglet } from '@client/monde/coffre/onglet-demande';
+import type { OngletCoffre } from '@client/monde/coffre/onglet-demande';
 
-import { RACINE_DEPOT, servicesDeTest } from '../configuration/preparation.js';
+import { INSTANT_DE_REFERENCE, RACINE_DEPOT, lireJson, servicesDeTest } from '../configuration/preparation.js';
 import { mondeDeTest, nbEclatsAttendus, profilDeTest } from './donnees-ecrans.js';
 import { HORS_ECRAN, exigerCibles64, exigerUneSortieQuiRepond } from './exigences-ecrans.js';
 
@@ -72,33 +67,54 @@ function installerFetchLocal(): void {
 
 interface Monte {
   readonly retours: number[];
+  readonly ecran: () => string;
 }
 
-function monter(): Monte {
+function monter(monde: EtatMonde = MONDE, demarrage?: (magasin: ReturnType<typeof creerMagasin>) => void): Monte {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const jeu = services();
   const magasin = creerMagasin(jeu);
-  magasin.setState({ profil: profilDeTest() } as never);
+  magasin.setState({ profil: profilDeTest(), ecran: 'coffre' } as never);
+  demarrage?.(magasin);
   const retours: number[] = [];
   render(
     <QueryClientProvider client={client}>
       <FournisseurJeu valeur={{ services: jeu, magasin }}>
-        {/* Le monde est INJECTÉ : `ProprietesEcranCoffre.monde` existe pour ça, et l'écran ne
-            fait alors aucune requête de monde. On ne teste pas la route ici. */}
-        <EcranCoffre monde={MONDE} surRetour={() => retours.push(1)} />
+        {/* Le monde est INJECTÉ : l'écran ne fait alors aucune requête de monde. */}
+        <EcranCoffre monde={monde} surRetour={() => retours.push(1)} />
       </FournisseurJeu>
     </QueryClientProvider>
   );
-  return { retours };
+  return { retours, ecran: () => magasin.getState().ecran };
 }
 
-/** L'étagère n'a ses cases qu'une fois le catalogue lu : on attend l'état, pas une durée. */
-async function monterEtAttendre(): Promise<Monte> {
-  const monte = monter();
+/** Le coffre n'a ses cases qu'une fois le catalogue lu : on attend l'état, pas une durée. */
+async function monterEtAttendre(...arguments_: Parameters<typeof monter>): Promise<Monte> {
+  const monte = monter(...arguments_);
   await waitFor(() => {
-    expect(document.querySelectorAll('[data-collection="eclat"]').length).toBeGreaterThan(0);
+    expect(document.querySelector('[data-onglet="lettres"]')?.textContent).toMatch(/sur 25/u);
   });
   return monte;
+}
+
+const ouvrir = (onglet: OngletCoffre): void => {
+  fireEvent.click(document.querySelector(`[data-onglet="${onglet}"]`)!);
+  expect(document.querySelector('[data-tiroir]')?.getAttribute('data-tiroir')).toBe(onglet);
+};
+
+const detail = (): string => (document.querySelector('.coffre-detail')?.textContent ?? '').replace(/\s+/gu, ' ');
+
+const lettre = (code: string): Element => document.querySelector(`[data-case-etagere="${code}"]`)!;
+
+/** Le même monde, avec les `nombre` premières lettres gagnées et la jauge de la suivante à 2 sur 5. */
+function mondeAvecLettres(nombre: number): EtatMonde {
+  const formes = (lireJson<{ formes: readonly { grapheme: string }[] }>('contenu/monde/gobi-stades.json')).formes
+    .slice(0, nombre).map((forme) => ({ ...forme, obtenueLe: INSTANT_DE_REFERENCE }));
+  return {
+    ...MONDE,
+    gobi: { ...MONDE.gobi, formes },
+    cascade: { etoilesTotal: 12, etoilesDepuisIntermediaire: 2, intermediairesTotal: nombre, intermediairesDepuisRare: 0, raresTotal: 0, dernierPalierLe: null }
+  } as unknown as EtatMonde;
 }
 
 beforeEach(() => {
@@ -110,309 +126,184 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('rien ne sort jamais du coffre, et le vide se montre (R14, D25)', () => {
-  it('organise les trois collections dans l’album compact du coffre', async () => {
+describe('trois onglets, un seul tiroir ouvert à la fois', () => {
+  it('ouvre sur les lettres, et chaque onglet dit combien est gagné', async () => {
     await monterEtAttendre();
-    const album = document.querySelector('.collections-coffre');
-    const groupe = document.querySelector('[data-coffre-collections="groupees"]');
-    expect(document.querySelector('[data-ecran="coffre"]')?.classList.contains('ecran-coffre')).toBe(
-      true,
-    );
-    expect(album?.querySelectorAll(':scope > [data-collection-titre]')).toHaveLength(3);
-    expect(groupe?.classList.contains('panneau')).toBe(true);
-    expect(groupe?.querySelectorAll('[data-collection-titre]')).toHaveLength(3);
-    expect(album?.querySelector('[data-etagere="oui"]')?.getAttribute('data-densite')).toBe(
-      'compacte',
-    );
+    const onglets = [...document.querySelectorAll('[role="tab"]')];
+    expect(onglets.map((onglet) => onglet.getAttribute('data-onglet'))).toEqual(['lettres', 'tresors', 'gobi']);
+    expect(onglets.map((onglet) => onglet.textContent)).toEqual(['Lettres1 sur 25', 'Trésors1 sur 6', 'Gobi5 sur 10']);
+    expect(document.querySelector('[data-tiroir]')?.getAttribute('data-tiroir')).toBe('lettres');
+    for (const code of ['tresors', 'gobi', 'lettres'] as const) {
+      ouvrir(code);
+      expect(document.querySelectorAll('[role="tab"][aria-selected="true"]')).toHaveLength(1);
+      expect(document.querySelectorAll('[role="tabpanel"]')).toHaveLength(1);
+    }
   });
 
-  it('laisse l’album prendre sa hauteur en portrait : les collections ne se chevauchent pas', () => {
-    const feuille = readFileSync(
-      join(RACINE_DEPOT, 'client', 'src', 'styles', 'collections.css'),
-      'utf8',
-    );
-
-    // À 360 × 640, un album `flex: 1` à hauteur minimale nulle plaçait la rangée
-    // « Éclats » sur les cartes de formes. Le défilement doit appartenir à la page,
-    // jamais à un album qui écrase ses propres sections.
-    // Réhabilitation § 3 : la page possède maintenant une grille de hauteur naturelle.
-    // L'album passe à une colonne en portrait ; aucune hauteur fixe ne borne ses rangées.
-    const compositions = [...feuille.matchAll(/\.collections-coffre\s*\{([^}]+)\}/gu)]
-      .map((regle) => regle[1] ?? '');
-    expect(compositions.length).toBeGreaterThan(0);
-    expect(compositions.join('\n')).not.toMatch(/(?:^|;)\s*(?:max-)?block-size\s*:/u);
-    expect(feuille).toMatch(
-      /@media \(max-width: 780px\), \(orientation: portrait\) \{[\s\S]*?\.collections-coffre \{[^}]*grid-template-columns: 1fr;/u,
-    );
+  it('s’ouvre sur Gobi quand l’enfant a touché Gobi au campement, une seule fois', async () => {
+    demanderOnglet('gobi');
+    await monterEtAttendre();
+    expect(document.querySelector('[data-tiroir]')?.getAttribute('data-tiroir')).toBe('gobi');
+    cleanup();
+    await monterEtAttendre();
+    expect(document.querySelector('[data-tiroir]')?.getAttribute('data-tiroir')).toBe('lettres');
   });
 
   it('accueille l’enfant avec le coffre illustré publié, pas un pictogramme technique', async () => {
     await monterEtAttendre();
-    const illustration = document.querySelector<HTMLImageElement>(
-      '[data-coffre-illustration="raster"] img',
-    );
-    expect(illustration).not.toBeNull();
-    expect(illustration?.src).toContain('assets/coffre/coffre-ouvert-v1.png');
-    expect(illustration?.classList.contains('coffre-en-tete-image')).toBe(true);
-    expect(document.querySelector('.coffre-en-tete-illustration')).not.toBeNull();
+    expect(document.querySelector<HTMLImageElement>('img[data-coffre-illustration="raster"]')?.src)
+      .toContain('assets/coffre/coffre-ouvert-v1.png');
   });
+});
 
-  it('emploie les images publiées pour les formes, les Éclats et le butin', async () => {
-    await monterEtAttendre();
-
-    await waitFor(() => {
-      expect(document.querySelectorAll('[data-case-etagere]')).toHaveLength(25);
-    });
-
-    const formes = [...document.querySelectorAll('[data-case-etagere]')];
-    expect(formes).toHaveLength(25);
-    for (const forme of formes) {
-      expect(forme.querySelector('img')?.getAttribute('src')).toMatch(
-        /assets\/coffre\/formes\/[^/]+\.png$/u,
-      );
-      expect(forme.querySelector('svg')).toBeNull();
+describe('Lettres : gagnée, elle se lit ; la suivante dit ce qui lui manque', () => {
+  it('montre les vingt-cinq lettres, gagnées ou non, chacune avec son image publiée', async () => {
+    await monterEtAttendre(mondeAvecLettres(9));
+    const cases = [...document.querySelectorAll('[data-case-etagere]')];
+    expect(cases).toHaveLength(25);
+    expect(cases.filter((une) => une.getAttribute('data-obtenue') === 'oui')).toHaveLength(9);
+    expect(cases.filter((une) => une.getAttribute('data-etat-lettre') === 'suivante').map((une) => une.getAttribute('data-case-etagere'))).toEqual(['t']);
+    expect(cases.filter((une) => une.getAttribute('data-etat-lettre') === 'plus-tard')).toHaveLength(15);
+    for (const une of cases) {
+      expect(une.querySelector('img')?.getAttribute('src')).toMatch(/assets\/coffre\/formes\/[^/]+\.png$/u);
+      expect(une.hasAttribute('disabled'), 'un acquis n’est jamais repris (R14)').toBe(false);
     }
-
-    const eclat = document.querySelector('[data-collection="eclat"]');
-    expect(eclat?.querySelector('img')?.getAttribute('src')).toMatch(
-      /assets\/coffre\/eclats\/[^/]+\.png$/u,
-    );
-    expect(eclat?.querySelector('svg')).toBeNull();
-
-    const objet = document.querySelector('[data-collection="objet"]');
-    expect(objet?.querySelector('img')?.getAttribute('src')).toMatch(
-      /assets\/coffre\/objets\/[^/]+\.png$/u,
-    );
-    expect(objet?.querySelector('svg')).toBeNull();
   });
 
-  it('donne une carte lumineuse aux acquis sans modifier le creux des cases restantes', async () => {
-    await monterEtAttendre();
-    const obtenue = document.querySelector('[data-piece][data-obtenue="oui"]');
-    const enCreux = document.querySelector('[data-piece][data-obtenue="non"]');
-    expect(obtenue?.classList.contains('case-coffre')).toBe(true);
-    expect(obtenue?.classList.contains('case-coffre--eclat') || obtenue?.classList.contains('case-coffre--objet')).toBe(true);
-    expect(enCreux?.classList.contains('case-coffre')).toBe(true);
-    expect(enCreux?.getAttribute('data-obtenue')).toBe('non');
+  it('montre d’abord la dernière lettre gagnée, dans trois mots où elle se voit', async () => {
+    await monterEtAttendre(mondeAvecLettres(9));
+    expect(document.querySelector('[data-detail-lettre]')?.getAttribute('data-detail-lettre')).toBe('q');
+    expect([...document.querySelectorAll('[data-mot-de-lettre]')].map((mot) => mot.textContent)).toEqual(['quatre', 'coq', 'musique']);
+    fireEvent.click(lettre('ch'));
+    expect(document.querySelectorAll('[data-mot-de-lettre]')).toHaveLength(0);
+    fireEvent.click(lettre('t'));
+    fireEvent.click(lettre('a'));
+    expect([...document.querySelectorAll('.coffre-detail u')].map((marque) => marque.textContent)).toEqual(['a', 'a', 'a', 'a']);
   });
 
+  it('dit combien d’exercices il reste avant la prochaine lettre, et rien de plus pour les autres', async () => {
+    const seuils = lireSeuilsCascade(lireJson('contenu/referentiel/parametres-recompenses.json'));
+    await monterEtAttendre(mondeAvecLettres(9), (magasin) => { magasin.getState().fixerSeuils(seuils); });
+    fireEvent.click(lettre('t'));
+    expect(detail()).toBe(`Encore ${String(seuils.etoilesParIntermediaire - 2)} exerciceset la lettre « t » est à toi.`);
+    expect(document.querySelectorAll('.coffre-grains [data-plein="oui"]')).toHaveLength(2);
+    expect(document.querySelectorAll('.coffre-grains i')).toHaveLength(seuils.etoilesParIntermediaire);
+    fireEvent.click(lettre('ou'));
+    expect(detail()).toBe('La lettre « ou » arrive plus tard.');
+  });
+
+  it('montre la première lettre à gagner à qui n’en a aucune', async () => {
+    await monterEtAttendre(mondeAvecLettres(0));
+    expect(lettre('a').getAttribute('data-etat-lettre')).toBe('suivante');
+    expect(lettre('a').getAttribute('aria-pressed')).toBe('true');
+  });
+});
+
+describe('Trésors : une étagère par région, le vide compris (R14, D25)', () => {
   it('rend une case d’Éclat par région — les obtenues ET les autres', async () => {
     await monterEtAttendre();
+    ouvrir('tresors');
     const cases = document.querySelectorAll('[data-collection="eclat"]');
-    const obtenues = document.querySelectorAll('[data-collection="eclat"][data-obtenue="oui"]');
     const enCreux = document.querySelectorAll('[data-collection="eclat"][data-obtenue="non"]');
-    console.log(
-      `[QA-2 · coffre] Éclats — cases : ${String(cases.length)}, obtenus : ` +
-        `${String(obtenues.length)}, en creux : ${String(enCreux.length)}`
-    );
     expect(cases.length, 'une région n’a pas sa case d’Éclat').toBe(MONDE.carte.regions.length);
     expect(MONDE.carte.regions.length, 'le monde de test a perdu ses régions').toBeGreaterThan(0);
-    expect(obtenues.length, 'les Éclats obtenus ne suivent pas le monde servi').toBe(
-      nbEclatsAttendus()
-    );
-    // LE CAS QUI ATTRAPE LE DÉFAUT DE N6 : sans les cases en creux, le coffre ne donne plus
-    // aucune raison d'y revenir.
+    expect(cases.length - enCreux.length, 'les Éclats obtenus ne suivent pas le monde servi').toBe(nbEclatsAttendus());
     expect(enCreux.length, 'aucune case en creux : le vide restant a disparu').toBeGreaterThan(0);
+    for (const eclat of cases) {
+      expect(eclat.getAttribute('src')).toMatch(/assets\/coffre\/eclats\/[^/]+\.png$/u);
+    }
   });
 
   it('rend une case d’objet par objet du campement, placé ou non', async () => {
     await monterEtAttendre();
-    expect(document.querySelectorAll('[data-collection="objet"]')).toHaveLength(
-      MONDE.campement.length
-    );
-    expect(
-      document.querySelectorAll('[data-collection="objet"][data-obtenue="non"]').length
-    ).toBe(MONDE.campement.filter((objet) => objet.placeLe === null).length);
+    ouvrir('tresors');
+    expect(document.querySelectorAll('[data-collection="objet"]')).toHaveLength(MONDE.campement.length);
+    expect(document.querySelectorAll('[data-collection="objet"][data-obtenue="non"]').length)
+      .toBe(MONDE.campement.filter((objet) => objet.placeLe === null).length);
+    expect(document.querySelector('[data-piece="fanion-clairiere"]')?.getAttribute('src'))
+      .toMatch(/assets\/coffre\/objets\/[^/]+\.png$/u);
   });
 
   it('nomme les régions en FRANÇAIS lisible, jamais par leur identifiant technique', async () => {
     await monterEtAttendre();
-    // Le défaut du lot M8 : l'enfant lisait « cite-des-histoires ». Un identifiant n'est pas
-    // un mot, et c'est justement l'écran qui doit donner envie d'y retourner.
+    ouvrir('tresors');
     const texte = document.body.textContent ?? '';
-    expect(texte).toContain(NOM_DE_REGION['cite-des-histoires']);
-    expect(texte, 'un identifiant technique est affiché à l’enfant').not.toMatch(
-      /cite-des-histoires|marais-jumeau|foret-muette/u
-    );
+    expect(texte).toContain('La Cité des Histoires');
+    expect(texte, 'un identifiant technique est affiché à l’enfant').not.toMatch(/cite-des-histoires|marais-jumeau|foret-muette/u);
   });
 
-  it('les trois collections sont là, chacune sous son titre', async () => {
-    await monterEtAttendre();
-    const titres = [...document.querySelectorAll('[data-collection-titre]')].map((section) =>
-      section.getAttribute('data-collection-titre')
-    );
-    expect(titres).toEqual(['formes', 'eclats', 'objets']);
+  it('dit ce qui est gagné, ce qu’il reste à faire, et y mène', async () => {
+    const { retours, ecran } = await monterEtAttendre();
+    ouvrir('tresors');
+    expect(detail()).toBe('Tu as gagné l’Éclat et le fanion. Regarde au campement !Voir');
+    fireEvent.click(document.querySelector('[data-tresor-vers="campement"]')!);
+    expect(retours).toHaveLength(1);
+
+    fireEvent.click(document.querySelector('[data-etagere-region="galeries"]')!);
+    expect(detail()).toBe('Encore 2 exercices pour gagner ces deux trésors.Y aller');
+    fireEvent.click(document.querySelector('[data-etagere-region="volcan"]')!);
+    expect(detail()).toBe('Ce chemin s’ouvrira bientôt.Y aller');
+    fireEvent.click(document.querySelector('[data-tresor-vers="carte"]')!);
+    expect(ecran()).toBe('carte');
   });
 
-  it('publie le reste réel à découvrir pour chaque collection', async () => {
+  it('AUCUN mot d’échec dans le coffre, gagné ou non (R14)', async () => {
     await monterEtAttendre();
-    const restes = [...document.querySelectorAll('[data-progression-reste="oui"]')];
-    expect(restes).toHaveLength(3);
-    expect(document.querySelector('[data-etagere="oui"]')?.getAttribute('data-progression-restante')).toBe(
-      String(document.querySelector('[data-etagere="oui"]')?.getAttribute('data-cases-vides'))
-    );
-    expect(document.querySelector('[data-collection-titre="eclats"]')?.getAttribute('data-progression-restante')).toBe(
-      String(MONDE.carte.regions.length - nbEclatsAttendus())
-    );
-    expect(document.querySelector('[data-collection-titre="objets"]')?.getAttribute('data-progression-restante')).toBe(
-      String(MONDE.campement.filter((objet) => objet.placeLe === null).length)
-    );
-  });
-
-  /**
-   * ══════════════════════════════════════════════════════════════════════════════════════════
-   * L'EXIGENCE QUI A SUIVI SES OBJETS — R27, puis l'arbitrage du 2026-08-07
-   *
-   * Deux collections ont quitté le campement pour le coffre, et le père a tranché les deux :
-   *
-   *   • R27 — « Dans le coffre, il y a aussi les Gobi. Je pense qu'il faut les laisser dans le
-   *     coffre, ça sert à rien de les mettre dans le campement. » (l'étagère)
-   *   • 2026-08-07 — « déplace le butin dans le coffre, ce n'est pas grave le défilement dans
-   *     cet écran » (le butin)
-   *
-   * `campement-affordance.test.tsx` exigeait leurs pictogrammes AU CAMPEMENT. L'exiger encore
-   * là-bas reviendrait à exiger qu'ils reviennent ; le retirer sans plus reviendrait à perdre
-   * l'exigence avec le déménagement — et **une exigence qui disparaît avec un déménagement
-   * n'aurait jamais rien gardé**. Elle se pose donc ICI, sur l'écran qui les rend désormais.
-   *
-   * Le besoin, lui, n'a pas bougé d'un pouce : un enfant de sept ans qui ne déchiffre pas
-   * encore distingue ses collections par leur DESSIN. C'est le même garde, sur un autre écran.
-   * ══════════════════════════════════════════════════════════════════════════════════════════
-   */
-  it('rend le pictogramme de chaque collection qui l’a rejoint (R27, et le butin depuis)', async () => {
-    await monterEtAttendre();
-    const pictogrammes = [...document.querySelectorAll('[data-pictogramme]')].map((element) =>
-      element.getAttribute('data-pictogramme')
-    );
-    console.log(`[coffre] pictogrammes rendus : ${pictogrammes.join(', ') || 'aucun'}`);
-    for (const attendu of ['etagere', 'butin']) {
-      expect(
-        pictogrammes,
-        `« ${attendu} » a déménagé au coffre : son pictogramme doit être rendu ICI, ` +
-          'sinon l’exigence a disparu avec le déménagement'
-      ).toContain(attendu);
+    for (const onglet of ['lettres', 'tresors', 'gobi'] as const) {
+      ouvrir(onglet);
+      const texte = (document.body.textContent ?? '').toLowerCase();
+      for (const interdit of ['verrou', 'bloqué', 'cadenas', 'raté', 'échec', 'perdu']) {
+        expect(texte, `« ${interdit} » n’a rien à faire dans un album`).not.toContain(interdit);
+      }
+      expect(document.querySelectorAll('[data-etat="echec"]')).toHaveLength(0);
     }
-  });
-
-  it('aucune case n’est désactivée ni retirée : un acquis n’est jamais repris (R14)', async () => {
-    await monterEtAttendre();
-    for (const boite of document.querySelectorAll('[data-piece]')) {
-      expect(boite.hasAttribute('disabled'), `${boite.getAttribute('data-piece')} désactivée`)
-        .toBe(false);
-    }
-    expect(document.querySelectorAll('[data-etat="echec"]')).toHaveLength(0);
   });
 });
 
-describe('l’exigence commune des dix écrans', () => {
+describe('Gobi : les dix stades, ceux qui viennent en ombre', () => {
+  it('montre Gobi aujourd’hui, dit ce qui le fait grandir, et ne nomme pas les suivants', async () => {
+    await monterEtAttendre();
+    ouvrir('gobi');
+    const stades = [...document.querySelectorAll('[data-evolution-stade]')];
+    expect(stades).toHaveLength(10);
+    expect(stades.filter((stade) => stade.getAttribute('data-stade-acquis') === 'oui')).toHaveLength(5);
+    expect(document.querySelector('[data-stade-actuel="oui"]')?.getAttribute('data-evolution-stade')).toBe('crete');
+    expect(document.querySelector('.coffre-tiroir h2')?.textContent).toMatch(/^Encore \d+ lettres? et Gobi grandit !$/u);
+    for (const futur of stades.filter((stade) => stade.getAttribute('data-stade-acquis') === 'non')) {
+      expect(futur.getAttribute('aria-label')).toMatch(/à découvrir$/u);
+      expect(futur.textContent).toBe('');
+    }
+  });
+});
+
+describe('l’exigence commune des écrans', () => {
   it('AU MOINS un objet tapable mène ailleurs — essayés un par un', async () => {
     let dernier: Monte | null = null;
     const rapport = await exigerUneSortieQuiRepond(
       'coffre',
       async () => {
         dernier = await monterEtAttendre();
-        return {
-          racine: document.body,
-          aQuitte: () => dernier !== null && dernier.retours.length > 0
-        };
+        return { racine: document.body, aQuitte: () => dernier !== null && dernier.retours.length > 0 };
       },
       cleanup
     );
-    // Une seule sortie, et c'est bien : le coffre est un album, pas un menu.
+    // Sur l'onglet des lettres, une seule sortie, et c'est bien : un album, pas un menu.
     expect(rapport.repondent).toHaveLength(1);
     expect(rapport.repondent[0]).toContain('data-vers="campement"');
   });
 
-  it('aucune cible tapable ne manque sa déclaration de 64 px (R16)', async () => {
+  it('aucune cible tapable ne manque sa déclaration de 64 px (R16), dans les trois onglets', async () => {
     await monterEtAttendre();
-    const rapport = exigerCibles64('coffre', document.body, HORS_ECRAN);
-    expect(rapport.population).toBeGreaterThanOrEqual(1);
+    for (const onglet of ['lettres', 'tresors', 'gobi'] as const) {
+      ouvrir(onglet);
+      const rapport = exigerCibles64('coffre', document.body, HORS_ECRAN);
+      expect(rapport.population).toBeGreaterThanOrEqual(4);
+    }
   });
 
   it('le retour appelle son rappel, une fois, sans rien changer d’autre', async () => {
     const { retours } = await monterEtAttendre();
     fireEvent.click(document.querySelector('[data-vers="campement"]')!);
     expect(retours).toHaveLength(1);
-  });
-
-  /**
-   * ══════════════════════════════════════════════════════════════════════════════════════════
-   * R28 — LA PRÉVISUALISATION DU COFFRE, ET LES DEUX CONTRATS DE COULEUR QUI Y COHABITENT
-   *
-   * « Il faudrait aussi du coup dans les Éclats de Pierre et ce que tu as rapporté, bah cette
-   * prévisualisation quoi, sans donner les couleurs, parce que ça c'est à deviner. »
-   *
-   * Le coffre porte TROIS collections, et deux règles opposées sur la même page :
-   *
-   *     Les formes de Gobi    → la couleur est MONTRÉE   (R24, demandé explicitement)
-   *     Les Éclats de Pierre  → la couleur est CACHÉE    (R28, « c'est à deviner »)
-   *     Ce que tu as rapporté → la couleur est CACHÉE    (R28)
-   *
-   * Ce n'est pas une incohérence, c'est la conception : l'étagère donne envie en montrant, le
-   * reste en cachant. Mais deux règles opposées dans un même écran DÉRIVENT si rien ne les
-   * tient — c'est exactement le genre d'écart qu'aucun outil ne voit. Ces cas les tiennent
-   * toutes les deux, côte à côte, pour qu'on ne puisse pas en aligner une sur l'autre par
-   * distraction.
-   * ══════════════════════════════════════════════════════════════════════════════════════════
-   */
-  it('R28 — un Éclat NON gagné s’ouvre, et sa couleur reste à deviner', async () => {
-    await monterEtAttendre();
-    const nonGagne = document.querySelector(
-      '[data-collection="eclat"][data-obtenue="non"]'
-    );
-    expect(nonGagne, 'aucun Éclat non gagné dans la fixture : le cas serait creux').not.toBeNull();
-
-    const imageDeLaCase = nonGagne?.querySelector('img')?.getAttribute('src');
-    expect(imageDeLaCase).toMatch(/assets\/coffre\/eclats\/[^/]+\.png$/u);
-    expect(nonGagne?.querySelector('svg')).toBeNull();
-    fireEvent.click(nonGagne!);
-    const fiche = document.querySelector('[data-fiche-collection="eclat"]');
-    expect(fiche, 'taper un Éclat n’ouvre rien').not.toBeNull();
-    expect(
-      fiche?.querySelector('[data-fiche-visuel]')?.getAttribute('data-couleur-revelee'),
-      'la couleur de l’Éclat est montrée : elle devait rester à deviner'
-    ).toBe('non');
-    expect(fiche?.querySelector('[data-couleur-a-deviner]')).not.toBeNull();
-    expect(
-      fiche?.querySelector('[data-promesse-couleur]'),
-      'la fiche promet la couleur comme le fait l’étagère de Gobi : ce n’est pas le même contrat'
-    ).toBeNull();
-    expect(
-      fiche?.querySelector('img')?.getAttribute('src'),
-      'la fiche ne réemploie pas la vraie image régionale de la vignette'
-    ).toBe(imageDeLaCase);
-    expect(fiche?.querySelector('svg')).toBeNull();
-  });
-
-  it('R28 — un objet rapporté s’ouvre aussi, et dit ce qu’il attend', async () => {
-    await monterEtAttendre();
-    const piece = document.querySelector('[data-collection="objet"]');
-    expect(piece).not.toBeNull();
-    fireEvent.click(piece!);
-
-    const fiche = document.querySelector('[data-fiche-collection="objet"]');
-    expect(fiche).not.toBeNull();
-    expect(fiche?.textContent ?? '').toMatch(/campement/iu);
-  });
-
-  it('AUCUN mot d’échec dans une fiche du coffre, gagnée ou non (R14)', async () => {
-    await monterEtAttendre();
-    fireEvent.click(document.querySelector('[data-collection="eclat"]')!);
-    const texte = (document.querySelector('[data-fiche-coffre]')?.textContent ?? '').toLowerCase();
-    for (const interdit of ['verrou', 'bloqué', 'cadenas', 'raté', 'échec', 'perdu']) {
-      expect(texte, `« ${interdit} » n’a rien à faire dans un album`).not.toContain(interdit);
-    }
-  });
-
-  it('la fiche du coffre se referme — un panneau sans sortie est un piège (D46)', async () => {
-    await monterEtAttendre();
-    fireEvent.click(document.querySelector('[data-collection="eclat"]')!);
-    expect(document.querySelector('[data-fiche-coffre]')).not.toBeNull();
-
-    fireEvent.click(document.querySelector('[data-fermer-fiche]')!);
-    expect(
-      document.querySelector('[data-fiche-coffre]'),
-      'la fiche ne se referme pas : l’enfant est piégé dedans'
-    ).toBeNull();
   });
 });

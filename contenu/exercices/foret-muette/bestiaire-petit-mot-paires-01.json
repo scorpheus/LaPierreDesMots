@@ -159,7 +159,10 @@
           "paire": "paire-son-livre"
         }
       ],
-      "competence": "enc.pluriel.s"
+      "competence": "enc.pluriel.s",
+      "lien": {
+        "sorte": "pluriel"
+      }
     }
   }
 }

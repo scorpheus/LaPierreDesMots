@@ -90,6 +90,12 @@
   border-radius: 0.8rem;
 }
 
+/* T81 : la carte touchée trop tôt. Un liseré, qui ne change aucune taille ; orange, jamais rouge. */
+.chrono-vignette[data-refusee='oui'] {
+  outline: 5px solid #e8740c;
+  outline-offset: 1px;
+}
+
 /* ── L'histoire qu'on reconstruit : une fente par image ─────────────────────────────────── */
 
 .chrono-histoire {

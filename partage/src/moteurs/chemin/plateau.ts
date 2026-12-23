@@ -73,6 +73,19 @@ const VOLCAN_GN = ['montagne', 'ligne', 'signe', 'agneau'] as const;
 const VOLCAN_L = ['balle', 'salle', 'colle', 'pile'] as const;
 const VOLCAN_SANS_ILL = [...VOLCAN_L, ...VOLCAN_GN] as const;
 
+/** Le mot de référence du son de chaque mot livré (T81). `ville` : le son l de la fin, « balle », « pile ». */
+const SON_DE: ReadonlyMap<string, string> = new Map(
+  ([
+    ['trou', MARAIS_OU], ['noir', MARAIS_OI], ['main', MARAIS_IN], ['pont', MARAIS_ON],
+    ['fille', VOLCAN_ILL], ['montagne', VOLCAN_GN], ['ville', VOLCAN_L],
+  ] as const).flatMap(([reference, mots]) => mots.map((mot) => [mot, reference] as const)),
+);
+
+/** Le mot de référence du son que porte `libelle`, ou `null` hors du corpus fermé. */
+export function sonDeReference(libelle: string): string | null {
+  return SON_DE.get(normaliser(libelle)) ?? null;
+}
+
 const CRITERES_PAR_TEXTE: ReadonlyMap<string, CriterePlateau> = new Map([
   ['Suis le chemin des mots avec la lettre a.', critereLettre('a', false, 'Avec la lettre a')],
   ['Suis le chemin des mots avec la lettre i.', critereLettre('i', false, 'Avec la lettre i')],

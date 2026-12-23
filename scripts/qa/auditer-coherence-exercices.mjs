@@ -148,7 +148,7 @@ export function auditerExercice(exercice, chemin = 'exercice.json', regions = ne
     const blocs = indexer(contenu.blocs, '/blocs', (p, r, m) => dire(p, r, m));
     verifierReferences(consignes, 'solution', blocs, '', (p, r, m) => dire(p, r, m));
     for (const consigne of consignes) {
-      const recompose = (consigne.solution ?? []).map((id) => blocs.get(id)?.libelle ?? '').join('');
+      const recompose = (consigne.debut ?? '') + (consigne.solution ?? []).map((id) => blocs.get(id)?.libelle ?? '').join('');
       if (recompose && normaliser(recompose) !== normaliser(consigne.mot)) {
         dire(`/consignes/${consigne.id}/solution`, 'mot-mal-recompose', `« ${recompose} » ne recompose pas « ${consigne.mot} ».`);
       }

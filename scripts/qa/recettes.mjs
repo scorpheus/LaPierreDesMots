@@ -365,19 +365,13 @@ export const MUTATIONS = [
   },
   {
     id: 'M23',
-    titre: 'La pastille de région passe de 50 à 20 de rayon — la carte devient intapable',
+    titre: 'Le rond d’un lieu passe à 26 px — la carte devient intapable',
     regle: 'R16',
     fichier: 'client/src/monde/carte/CarteMonde.tsx',
-    // Le rayon s'adapte au zoom du SVG. Ne muter que la constante nominale laisserait le
-    // clamp `33 / echelle` rendre une cible de 66 px : mutant équivalent, donc banc trompeur.
-    // Cette recette abaisse les deux bornes à 20 et 13 / échelle (26 px de diamètre).
-    ancrage:
-      /const RAYON_PRISE = 50;([\s\S]{0,1600}?if \(echelle > 0\) fixerRayonPrise\()Math\.max\(RAYON_PRISE, 33 \/ echelle\)(\);)/,
-    remplacement: 'const RAYON_PRISE = 20;$1Math.max(20, 13 / echelle)$2',
-    attendu: 'SURVIT',
-    couvertPar: 'e2e',
-    assertionE2E: 'tests/e2e/qa-outils.ts:471 — `ciblesTropPetites()` sur `SELECTEUR_INTERACTIF`',
-    pourquoi: 'Écran non couvert au composant (2 écrans sur 12 le sont). Lot QA-2.'
+    // T70 : les prises de la carte sont des boutons, leur minimum est déclaré une fois.
+    ancrage: "const CIBLE: CSSProperties = { minBlockSize: 'var(--cible-min)', minInlineSize: 'var(--cible-min)' };",
+    remplacement: "const CIBLE: CSSProperties = { blockSize: '26px', inlineSize: '26px' };",
+    attendu: 'DETECTEE'
   },
   {
     id: 'M24',

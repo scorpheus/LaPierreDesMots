@@ -42,7 +42,7 @@
  *
  * TROIS INVARIANTS DE RENDU, inchangés et opposables :
  *   - **aucun `data-etat="echec"` n'est émis ici, ni ailleurs** (R14) ;
- *   - **aucun rouge sur un refus** : la cible oscille, elle ne se colore pas ;
+ *   - **aucun rouge sur un refus** : la case oscille, bordée d'orange (T81) ;
  *   - **toute cible fait au moins 64 px** — la classe `.cible` le pose, jamais un nombre recopié.
  */
 
@@ -50,11 +50,12 @@ import { MessageStable } from '../../composants/MessageStable.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { CadreQuestion, ROLE_REPONSE } from '../../activite/Question.js';
 import { TexteColore } from '../../lecture/TexteColore.js';
 import type { ActionChemin, ContenuChemin, EtatChemin } from '@pierre/partage';
-import { preparerPlateauChemin } from '@pierre/partage';
+import { expliquerRefusChemin, preparerPlateauChemin } from '@pierre/partage';
 import { styleDeLecture, useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
 import type { ProprietesMoteur } from '../types.js';
@@ -68,6 +69,7 @@ import {
   useMesureCadre,
 } from '../commun/mise-en-scene.js';
 import { PorteurPose } from '../commun/porteur-pose.js';
+import { useRefusNouveau } from '../commun/refus-nouveau.js';
 import { policesChargees } from '../commun/vagues.js';
 import './chemin.css';
 
@@ -136,17 +138,10 @@ function useRepliDerivationStable(cleComposition: string, derivationImpossible: 
   return repliVerrouille.current;
 }
 
-/**
- * CE QUE LE REFUS DIT — jamais la case attendue. `case-non-adjacente` n'est PAS un motif de
- * refus au sens sensoriel : `validation.ts` le dit explicitement (« un geste hors de portée est
- * ignoré sans bruit ») — le pion ne bouge pas, rien n'est compté, et le rendu ne joue donc ni
- * oscillation ni son pour lui. Les deux autres motifs sont de vraies erreurs de lecture.
- */
-const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
-  'case-hors-parcours': 'On cherche une autre case pour continuer le chemin.',
-  'case-deja-franchie': 'Cette case est déjà franchie.',
-  'case-inconnue': 'On cherche une autre case pour continuer le chemin.',
-};
+const INDICE = 'Indice : une case possible brille en bleu.';
+
+/** La place d'une explication, quand le moteur est monté seul et l'écrit lui-même (T81). */
+const RESERVE_DU_REFUS = '« famille » va bien. Avant, il y a une autre case.';
 
 export function MoteurChemin(
   proprietes: ProprietesMoteur<ContenuChemin, EtatChemin, ActionChemin>,
@@ -541,18 +536,16 @@ export function MoteurChemin(
 
   const etiquetteRefusee = etat.dernierRefus === null ? null : etat.dernierRefus.caseVisee;
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
-  const messageDeRefus =
-    etat.dernierRefus === null || etat.dernierRefus.motif === 'case-non-adjacente'
-      ? ''
-      : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+
+  // --- Gobi dit quoi regarder (T81) -------------------------------------------
+  // Une case trop loin n'est toujours pas une erreur (ni son, ni oscillation, rien de compté), mais
+  // elle a sa réponse : « Va d'abord sur une case jaune. »
+  const { refus, marque: marqueDuRefus } = useRefusNouveau(etat.dernierRefus);
+  const explication = refus === null ? null : expliquerRefusChemin(contenu, etat);
+  const gobiParle = useExplicationRefus(explication, marqueDuRefus);
 
   const retourChemin =
-    messageDeRefus !== ''
-      ? messageDeRefus
-      : cibleAide === null
-        ? ''
-        : 'Indice : une case possible brille en bleu.';
-
+    explication === null ? (cibleAide === null ? '' : INDICE) : gobiParle ? '' : explication;
 
   // Les mesures du panneau et de la bande réservent le plateau ; la feuille de style les lit.
   const styleScene = {
@@ -660,6 +653,7 @@ export function MoteurChemin(
                 data-franchie={franchie ? 'oui' : 'non'}
                 data-consommee={consommee ? 'oui' : 'non'}
                 data-aide-cible={aidee ? 'oui' : 'non'}
+                data-refusee={refus !== null && refusee ? 'oui' : 'non'}
                 data-deja-fait={franchie || consommee ? 'oui' : 'non'}
                 data-statut-chemin={statut}
                 data-en-grille={repliCompact ? 'oui' : 'non'}
@@ -717,7 +711,7 @@ export function MoteurChemin(
         className="chemin__panneau"
         data-message-chemin="oui"
         data-critere-reconnu={plateau.critereReconnu ? 'oui' : 'non'}
-        data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
+        data-refus-texte={explication === null ? 'non' : 'oui'}
         data-fond-opaque="oui"
       >
         {/* T10 — le repère commun (le rang du chemin) est affiché sous la consigne de l'écran ;
@@ -750,7 +744,7 @@ export function MoteurChemin(
               : `${etat.position === departEtape ? 'Départ' : 'Tu es sur'} : « ${caseCourante.libelle} ».`} />
           </span>
           <span data-retour-chemin="oui" className="chemin__retour">
-            <MessageStable messages={[...Object.values(MESSAGES_DE_REFUS), 'Indice : une case possible brille en bleu.']}>
+            <MessageStable messages={gobiParle ? [INDICE] : [INDICE, RESERVE_DU_REFUS]}>
               <TexteColore texte={retourChemin} />
             </MessageStable>
           </span>
@@ -763,7 +757,7 @@ export function MoteurChemin(
         <p
           role="status"
           aria-live="polite"
-          data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
+          data-refus-texte={explication === null ? 'non' : 'oui'}
           data-animations={animationsDesactivees ? 'calmes' : 'vives'}
         >
           {retourChemin}

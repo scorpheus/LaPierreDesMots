@@ -5,23 +5,35 @@
  * Tout ce fichier est PUR : des types, aucune valeur, aucune horloge, aucun aléa, aucun DOM.
  */
 
-import type { CheminAsset } from '../identifiants.js';
 import type { CleAudio } from '../voix/manifeste.js';
 
 export type CodeTableauOuverture =
-  | 'pierre'      // la Pierre se brise
-  | 'grisaille'   // ce qui n'a plus de nom perd ses couleurs
-  | 'noms'        // toi, tu sais encore lire les noms
-  | 'habitants'   // les habitants t'attendent
-  | 'appel';      // viens
+  | 'pierre'   // la Pierre se brise sous le doigt de l'enfant
+  | 'mots'     // il répare trois mots, et les couleurs reviennent
+  | 'gobi';    // il dit bonjour à Gobi, et part à la Clairière
+
+/** Un mot en morceaux : les syllabes se remettent dans l'ordre du mot. */
+export interface MotAReparer {
+  readonly mot: 'arbre' | 'oiseau' | 'maison';
+  readonly avecArticle: string;
+  readonly syllabes: readonly string[];
+  /** Ordre d'affichage : des rangs dans `syllabes`. */
+  readonly ordre: readonly number[];
+}
 
 export interface TableauOuverture {
   readonly code: CodeTableauOuverture;
-  /** Relu par `enonceUnePerte` : il dit ce que l'enfant peut rendre, jamais ce qui manque. */
+  /** Lu en arrivant. */
   readonly texte: string;
+  /** Ce qu'il faut toucher. Pour les mots : ce qu'il faut regarder après une syllabe mal choisie. */
+  readonly geste: string;
+  /** Lu une fois le geste fait. */
+  readonly apres: string;
+  /** Le bouton qui mène à la suite. */
+  readonly suite: string;
   readonly cleAudio: CleAudio;
-  readonly dureeMs: number;
-  readonly asset: CheminAsset;
+  /** Les trois mots à réparer. Vide ailleurs que dans la scène `mots`. */
+  readonly mots: readonly MotAReparer[];
 }
 
 export interface SequenceOuverture {

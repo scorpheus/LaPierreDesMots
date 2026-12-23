@@ -61,5 +61,26 @@ export const SCHEMA_CONTENU_PAIRES: SchemaJson = {
       },
     },
     competence: { type: 'string', minLength: 3 },
+    // T85 : pourquoi deux cartes vont ensemble. Facultatif.
+    lien: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['sorte'],
+      properties: {
+        sorte: { enum: ['rime', 'lettre', 'feminin', 'pluriel', 'contraire', 'groupe', 'place'] },
+        phrases: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 8,
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['paire', 'phrase'],
+            // 40 caractères : la phrase s'écrit sur la ligne déjà réservée sous le plateau.
+            properties: { paire: ID, phrase: { type: 'string', minLength: 3, maxLength: 40 } },
+          },
+        },
+      },
+    },
   },
 };

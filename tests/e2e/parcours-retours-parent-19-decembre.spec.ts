@@ -3,7 +3,7 @@
  * verticalement. Docs/tableau-retours.md, T30 (la règle du moment) et T31 (tout le panier reçoit).
  */
 import { expect, test } from './invariants.js';
-import { appliquerReglagesLectureReels, choisirLeProfil, entrerDansLeNoeud, ouvrirVueRegion } from './qa-outils.js';
+import { appliquerReglagesLectureReels, choisirLeProfil, entrerDansLeNoeud, montrerLesExercices, ouvrirVueRegion } from './qa-outils.js';
 
 const FORMATS = [[800, 1100], [1100, 700]] as const;
 
@@ -98,7 +98,8 @@ test('T30 — chemin 800×1100 : aucun mot n’est coupé en deux, aucune case n
 });
 
 for (const [noeud, attendue] of [
-  ['clairiere-06', /^Attrape\s: /u],
+  // T80 (23 déc. 2026) : la règle dit la phrase de l'exercice, plus la liste des réponses.
+  ['clairiere-06', /^Attrape les lucioles avec le mot «\sbleu\s»\.$/u],
   ['clairiere-11', 'Quelle voyelle lis-tu dans ce mot ?'],
   // T36 — aux Galeries, « la règle qui est en dessous, elle est petite ».
   ['galeries-03', 'Retrouve le mot que tu viens de lire.'],
@@ -250,16 +251,23 @@ for (const [largeur, hauteur] of FORMATS) {
   test(`T51 — ${String(largeur)}×${String(hauteur)} : la région montre les étoiles et relance l'exercice touché`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: hauteur });
     await appliquerReglagesLectureReels(page, 'Etoiles');
-    await page.route('**/api/profils/*/progression', async (route) => {
-      await route.fulfill({ json: ([['clairiere-01', 3], ['clairiere-03', 1], ['clairiere-04', 2]] as const)
-        .map(([noeud, etoiles]) => ({ noeud, etoiles, nbTentatives: 1, dernierLe: '2026-12-19T09:00:00.000Z' })) });
+    // De vraies étoiles, enregistrées : l'écran des joueurs lit déjà la progression, une réponse
+    // simulée après coup n'atteindrait plus la carte.
+    await page.evaluate(async () => {
+      const crochets = (window as unknown as { __test: { chargerProfil(f: unknown): Promise<void> } }).__test;
+      await crochets.chargerProfil({ id: 'profil-test-etoiles', prenom: 'Etoiles', avatar: 'gobi', paletteVariante: 'clairiere', progression: [
+        { noeud: 'clairiere-01', etoiles: 3 }, { noeud: 'clairiere-03', etoiles: 1 }, { noeud: 'clairiere-04', etoiles: 2 },
+      ] });
     });
     await choisirLeProfil(page, 'Etoiles');
     const vue = await ouvrirVueRegion(page, 'clairiere');
+    // T70 : debout, les étoiles sont dans la fiche ; couchée, derrière « Mes étoiles », avec l'invitation.
+    const enFeuille = await vue.getAttribute('data-pierres') === 'panneau';
+    await montrerLesExercices(vue);
     await expect(vue.locator('[data-revisiter="clairiere-01"]')).toHaveAttribute('data-etoiles', '3');
     await expect(vue.locator('[data-revisiter="clairiere-03"]')).toHaveAttribute('data-etoiles', '1');
     await expect(vue.locator('[data-revisiter="clairiere-04"]')).toHaveAccessibleName(/2 étoiles sur 3/u);
-    await expect(vue.locator('[data-ameliorer]')).toBeVisible();
+    await expect(vue.locator('[data-ameliorer]')).toHaveCount(enFeuille ? 1 : 0);
     if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-etoiles-${String(largeur)}.png` });
     const rond = (await vue.locator('[data-revisiter="clairiere-03"]').boundingBox())!;
     expect(Math.min(rond.width, rond.height), 'assez grand pour le doigt').toBeGreaterThanOrEqual(64);
@@ -274,7 +282,8 @@ test('T51 — le coffre dit combien d’exercices manquent pour la prochaine for
   await choisirLeProfil(page, 'Formes');
   await page.locator('[data-vers="campement"]').click();
   await page.locator('[data-vers="coffre"]').first().click();
-  await expect(page.locator('[data-explication-formes]')).toHaveText(/5 nouveaux exercices.*Encore 5/u);
+  await page.locator('[data-etat-lettre="suivante"]').click();
+  await expect(page.locator('[data-detail-lettre]')).toHaveText(/Encore 5 exercices.*est à toi/u);
   if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-coffre.png` });
 });
 

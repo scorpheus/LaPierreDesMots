@@ -17,9 +17,11 @@
  * quel que soit le sens dans lequel il se trompe.
  * ═══════════════════════════════════════════════════════════════════════════════════════════
  *
- * Le monde vient de `donnees-ecrans.ts` — deux régions ouvertes dont une terminée, quatre
- * voilées. Le décor vient du DISQUE (`contenu/habillages/carte/carte-monde-v3.svg`), parce que
- * `EcranCarte` ne rend ses pastilles QUE lorsque le décor est arrivé.
+ * Le monde vient de `donnees-ecrans.ts` — deux régions ouvertes dont une terminée, quatre voilées.
+ *
+ * T70 (23 déc. 2026) : la page d'un lieu a disparu. La carte montre la fiche du lieu choisi, et un
+ * seul appui sur « Jouer » fait jouer. Ce que ce fichier protégeait reste protégé : les six lieux, la
+ * reprise, les lieux acquis rejouables, l'ami choisi, l'annulation, le vide restant.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -34,6 +36,7 @@ const paquetsDemandes: string[] = [];
 const demandesDeSortie: { region: string; compagnon: string | null }[] = [];
 let compositionEchoue = false;
 let paquetRejete = false;
+let mondeRejete = false;
 let paquetDiffere: { readonly promesse: Promise<unknown>; readonly resoudre: (paquet: unknown) => void } | null = null;
 
 /** Le monde servi par le bouchon. Une variable, pour qu'un cas puisse en poser un autre. */
@@ -57,7 +60,7 @@ vi.mock('@client/api/client', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
-    lireMonde: () => Promise.resolve(mondeServi),
+    lireMonde: () => (mondeRejete ? Promise.reject(new Error('Monde indisponible.')) : Promise.resolve(mondeServi)),
     composerSortie: (_profil: unknown, demande: { region: string; compagnon: string | null }) => {
       demandesDeSortie.push(demande);
       if (compositionEchoue) {
@@ -93,12 +96,13 @@ vi.mock('@client/api/client', async (importOriginal) => {
 });
 
 const { EcranCarte } = await import('@client/ecrans/EcranCarte');
+const { eclatsNouveaux, memoireDeCarte } = await import('@client/monde/carte/memoire-carte');
 const { creerMagasin } = await import('@client/etat/magasin');
 const { FournisseurJeu } = await import('@client/etat/services');
 const { creerHaptiqueMuette } = await import('@client/gamefeel/haptique-navigateur');
 const { creerRetourSensoriel } = await import('@client/gamefeel/retour');
 const { RACINE_DEPOT, servicesDeTest } = await import('../configuration/preparation.js');
-const { CIBLE_MIN_PX, HORS_ECRAN, exigerCibles64, exigerUneSortieQuiRepond } = await import(
+const { HORS_ECRAN, exigerCibles64, exigerUneSortieQuiRepond } = await import(
   './exigences-ecrans.js'
 );
 
@@ -145,10 +149,11 @@ interface Monte {
   readonly ouverture: number[];
 }
 
-function monter(): Monte {
+function monter(preparer?: (magasin: Magasin) => void): Monte {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const jeu = services();
   const magasin = creerMagasin(jeu);
+  preparer?.(magasin);
   magasin.setState({ ecran: 'carte', profil: profilDeTest() } as never);
   const campement: number[] = [];
   const ouverture: number[] = [];
@@ -166,45 +171,55 @@ function monter(): Monte {
 }
 
 /**
- * On attend un ÉTAT, jamais une durée — et surtout pas n'importe quel état.
- *
- * ⚠ PIÈGE MESURÉ, et il a rendu ce fichier vert à tort pendant une première exécution :
- * les six `[data-region]` sont rendues par la table `ANCRES`, **avant** toute donnée. Attendre
- * leur présence, c'est n'attendre rien : les six sortaient `voilee`, aucun départ n'existait,
- * et les assertions tombaient sur un écran encore vide. On attend donc deux choses qui ne
- * peuvent venir que des requêtes : le décor injecté (`[data-decor]`) et au moins un départ,
- * qui exige à la fois le monde et la progression.
+ * On attend un ÉTAT, jamais une durée : la fiche d'un lieu n'existe qu'une fois le monde arrivé, et
+ * « Jouer » ne s'allume qu'une fois la progression connue.
  */
-async function monterEtAttendre(): Promise<Monte> {
-  const monte = monter();
+async function monterEtAttendre(preparer?: (magasin: Magasin) => void): Promise<Monte> {
+  const monte = monter(preparer);
   await waitFor(() => {
-    expect(document.querySelector('[data-decor="carte"]')).not.toBeNull();
-    expect(document.querySelector('[data-depart]')).not.toBeNull();
+    expect(document.querySelector('[data-vue-region]')).not.toBeNull();
+    expect(document.querySelector('[data-vue-region] .carte-bt--or:not([disabled])')).not.toBeNull();
   });
   return monte;
 }
 
-/** La prise tactile d'une région : le `<circle>` de rayon 46, jamais le sceau décoratif. */
+/** Le bouton d'un lieu sur la carte. */
 function prise(region: string): Element | null {
-  return document.querySelector(`[data-region="${region}"] circle[aria-label]`);
+  return document.querySelector(`[data-region="${region}"] button`);
 }
 
-/** La région mène d'abord à sa vue dédiée ; seul son départ ouvre le choix du compagnon. */
-function ouvrirDepartDeRegion(region: string): Element {
+/** Choisir un lieu : sa fiche s'affiche sous la carte. */
+function choisirLieu(region: string): Element {
   fireEvent.click(prise(region)!);
-  const vue = document.querySelector(`[data-vue-region="${region}"]`);
-  expect(vue, `la région ${region} doit ouvrir sa vue avant le départ`).not.toBeNull();
-  const depart = vue?.querySelector(`[data-depart="${region}"]`);
-  expect(depart, `la vue de ${region} doit porter son départ réel`).not.toBeNull();
+  const fiche = document.querySelector(`[data-vue-region="${region}"]`);
+  expect(fiche, `le lieu ${region} doit montrer sa fiche`).not.toBeNull();
+  return fiche!;
+}
+
+/** Un seul appui : « Jouer » sur la fiche. Un lieu déjà fini le propose dans la feuille « Rejouer ». */
+function jouer(region: string): void {
+  const fiche = choisirLieu(region);
+  const rejouer = fiche.querySelector('[data-rejouer]');
+  if (rejouer !== null) fireEvent.click(rejouer);
+  const depart = fiche.querySelector(`[data-depart="${region}"]`);
+  expect(depart, `la fiche de ${region} doit porter son départ réel`).not.toBeNull();
   fireEvent.click(depart!);
-  return depart!;
+}
+
+/** « Qui vient avec toi ? » : on ouvre le choix, on touche, on ferme. */
+function choisirAmi(code: string): void {
+  fireEvent.click(document.querySelector('[data-ouvrir-compagnon]')!);
+  fireEvent.click(document.querySelector(`[data-choisir-compagnon="${code}"]`)!);
+  fireEvent.click(document.querySelector('[data-choix-compagnon] [data-fermer-panneau]')!);
 }
 
 beforeEach(() => {
+  globalThis.localStorage.clear();
   paquetsDemandes.length = 0;
   demandesDeSortie.length = 0;
   compositionEchoue = false;
   paquetRejete = false;
+  mondeRejete = false;
   paquetDiffere = null;
   mondeServi = mondeDeTest();
   progressionServie = [];
@@ -216,109 +231,108 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('une prise n’existe que si elle répond (M23)', () => {
-  it('sert la carte illustrée validée en raster, avec le SVG seulement en repli', async () => {
-    await monterEtAttendre();
+/** Le monde de test, retouché région par région. */
+function mondeAvec(changer: (region: ReturnType<typeof mondeDeTest>['carte']['regions'][number]) => object): ReturnType<typeof mondeDeTest> {
+  const monde = mondeDeTest();
+  return { ...monde, carte: { ...monde.carte, regions: monde.carte.regions.map((region) => ({ ...region, ...changer(region) })) } } as never;
+}
+const ECLAT = '2026-09-01T08:00:00.000Z';
+const mondeFini = (): ReturnType<typeof mondeDeTest> => mondeAvec(() => ({ ouverte: true, pourcentageColorie: 1, eclatObtenuLe: ECLAT }));
 
-    const raster = document.querySelector('[data-decor-raster="carte"]');
-    expect(raster, 'la carte principale ne doit pas retomber sur le SVG historique').not.toBeNull();
-    expect(raster?.getAttribute('data-format-decor')).toBe('raster');
-    expect(raster?.querySelector('image')?.getAttribute('href')).toContain(
-      'assets/decors/carte-six-regions.png',
-    );
-    expect(document.querySelector('[data-decor="carte"][data-format-decor="svg-repli"]')).toBeNull();
-    // Les silhouettes SVG restent disponibles pour le seul repli réseau, mais ne sont plus
-    // peintes au-dessus du paysage raster.
-    expect(document.querySelector('[data-definitions-decor="carte"]')).not.toBeNull();
+describe('une prise n’existe que si elle répond (M23)', () => {
+  it('sert la carte peinte, masquée au lecteur d’écran, et ses six lieux sont des boutons nommés', async () => {
+    await monterEtAttendre();
+    const peinture = document.querySelector('[data-decor="carte"]');
+    expect(peinture?.getAttribute('aria-hidden')).toBe('true');
+    expect((peinture as HTMLElement).style.getPropertyValue('--image-monde')).toContain('assets/decors/monde-couleurs.webp');
+    for (const region of mondeServi.carte.regions) {
+      expect(prise(String(region.region))?.getAttribute('aria-label')).toBeTruthy();
+    }
   });
 
   it('rend les SIX régions, ouvertes comme voilées — aucune n’est cachée', async () => {
     await monterEtAttendre();
-    const groupes = document.querySelectorAll('[data-region]');
-    console.log(
-      `[QA-2 · carte] régions rendues : ${String(groupes.length)} sur ` +
-        `${String(mondeServi.carte.regions.length)} servies`
-    );
-    // Le nombre vient du MONDE SERVI, pas d'un 6 écrit en dur : c'est la même donnée qui pilote
-    // le rendu, donc le cas dit « la carte rend tout ce qu'on lui donne » — ce qui reste vrai
-    // le jour où une septième région existe, et faux le jour où l'une disparaît de l'écran.
-    expect(groupes.length, 'une région servie ne trouve pas sa place sur la carte').toBe(
+    // Le nombre vient du MONDE SERVI, pas d'un 6 écrit en dur : la carte rend tout ce qu'on lui donne.
+    expect(document.querySelectorAll('[data-region]').length, 'une région servie ne trouve pas sa place sur la carte').toBe(
       mondeServi.carte.regions.length
     );
     expect(mondeServi.carte.regions.length, 'le monde de test a perdu ses régions').toBe(6);
   });
 
-  it('la région JOUABLE porte `role="button"`, un focus et un diamètre ≥ 64 unités', async () => {
-    await monterEtAttendre();
-    const cercle = prise('galeries');
-    expect(cercle, 'aucune prise sur « galeries »').not.toBeNull();
-    expect(cercle!.getAttribute('role'), '« galeries » n’est pas un bouton').toBe('button');
-    expect(cercle!.getAttribute('tabindex')).toBe('0');
-    const rayon = Number(cercle!.getAttribute('r'));
-    expect(rayon * 2, `« galeries » sous ${String(CIBLE_MIN_PX)} unités`).toBeGreaterThanOrEqual(
-      CIBLE_MIN_PX
-    );
+  it('sans le monde, dit qu’il arrive ; refusé, propose de réessayer', async () => {
+    mondeRejete = true;
+    monter();
+    expect(document.querySelector('[data-fiche-en-attente]')?.textContent).toContain('On déplie la carte');
+    await waitFor(() => expect(document.querySelector('[data-fiche-en-attente]')?.textContent).toContain('On réessaie'));
+    expect(document.querySelector('[data-vers="campement"]')).not.toBeNull();
+    mondeRejete = false;
+    fireEvent.click(document.querySelector('[data-fiche-en-attente] button')!);
+    await waitFor(() => expect(document.querySelector('[data-vue-region="galeries"]')).not.toBeNull());
   });
 
-  it('la région TERMINÉE ouvre ses lieux acquis, même si une autre région est conseillée', async () => {
+  it('UN SEUL APPUI : « Jouer » fait jouer, dans le lieu qu’il faut finir', async () => {
+    const { magasin } = await monterEtAttendre();
+    expect(document.querySelector('[data-vue-region]')?.getAttribute('data-vue-region')).toBe('galeries');
+    fireEvent.click(document.querySelector('[data-depart="galeries"]')!);
+    await waitFor(() => expect(magasin.getState().ecran).toBe('noeud'));
+    expect(paquetsDemandes).toEqual(['galeries-01']);
+    // Sans choix de l'enfant, le premier ami de la bande vient avec lui.
+    expect(demandesDeSortie).toEqual([{ region: 'galeries', compagnon: 'filou' }]);
+  });
+
+  it('la région TERMINÉE rejoue ses exercices réussis, même si une autre région est conseillée', async () => {
     progressionServie = [
       { noeud: 'clairiere-01', etoiles: 3 },
       { noeud: 'clairiere-02', etoiles: 2 }
     ];
     await monterEtAttendre();
-    const cercle = prise('clairiere');
-    expect(cercle).not.toBeNull();
-    expect(cercle!.getAttribute('role')).toBe('button');
-    expect(
-      document.querySelector('[data-region="clairiere"]')?.getAttribute('data-region-etat')
-    ).toBe('terminee');
-    fireEvent.click(cercle!);
-    expect(document.querySelector('[data-vue-region="clairiere"]')).not.toBeNull();
-    const lieux = document.querySelectorAll('[data-revisiter]');
-    expect(lieux).toHaveLength(2);
+    expect(document.querySelector('[data-region="clairiere"]')?.getAttribute('data-region-etat')).toBe('terminee');
+    const fiche = choisirLieu('clairiere');
+    expect(fiche.textContent).toContain('Rejoue pour gagner des étoiles');
+    fireEvent.click(fiche.querySelector('[data-rejouer]')!);
+    const lieux = fiche.querySelectorAll('[data-revisiter]');
+    expect([...lieux].map((lieu) => lieu.getAttribute('data-etoiles'))).toEqual(['3', '2']);
+    expect(fiche.querySelector('[data-ameliorer]')).not.toBeNull();
     fireEvent.click(lieux[1]!);
     await waitFor(() => expect(paquetsDemandes).toContain('clairiere-02'));
   });
 
-  it('la région VOILÉE est consultable mais ne propose aucun départ', async () => {
+  it('« Mes étoiles » montre les exercices d’un lieu commencé, le prochain compris', async () => {
+    progressionServie = [{ noeud: 'galeries-01', etoiles: 1 }];
+    await monterEtAttendre();
+    const fiche = choisirLieu('galeries');
+    fireEvent.click(fiche.querySelector('[data-mes-etoiles]')!);
+    expect([...fiche.querySelectorAll('[data-lieu]')].map((lieu) => lieu.getAttribute('data-etat-lieu'))).toEqual(['acquis', 'conseille', 'a-decouvrir']);
+    fireEvent.click(fiche.querySelector('[data-fermer-panneau]')!);
+    expect(fiche.querySelector('[data-pierres-du-lieu]')).toBeNull();
+  });
+
+  it('la région VOILÉE se regarde sans départ, et mène au lieu à finir d’abord', async () => {
     await monterEtAttendre();
     for (const region of ['marais-jumeau', 'foret-muette', 'volcan', 'cite-des-histoires']) {
-      const cercle = prise(region);
-      expect(cercle, `aucun cercle sur « ${region} »`).not.toBeNull();
-      expect(cercle!.getAttribute('role')).toBe('button');
-      fireEvent.click(cercle!);
-      const vue = document.querySelector(`[data-vue-region="${region}"]`);
-      expect(vue).not.toBeNull();
-      expect(vue?.querySelector('[data-depart]')).toBeNull();
-      expect(vue?.querySelector('[data-revisiter]')).toBeNull();
-      fireEvent.click(document.querySelector('.vue-region__retour')!);
+      const fiche = choisirLieu(region);
+      expect(fiche.querySelector('[data-depart]')).toBeNull();
+      expect(fiche.querySelector('[data-revisiter]')).toBeNull();
+      expect(fiche.querySelector('[data-region-bientot]')?.textContent).toBe('Bientôt\u00A0! Finis d’abord les Galeries.');
     }
+    fireEvent.click(document.querySelector('[data-y-aller]')!);
+    expect(document.querySelector('[data-vue-region]')?.getAttribute('data-vue-region')).toBe('galeries');
   });
 
-  it('la légende ne transforme pas une région voilée en faux départ après un acquis', async () => {
-    progressionServie = [{ noeud: 'galeries-01', etoiles: 3 }];
+  it('l’ami se choisit à côté de « Jouer », et le dernier choisi reste choisi', async () => {
     await monterEtAttendre();
-
-    expect(document.querySelector('[data-depart="galeries"]')).not.toBeNull();
-    expect(document.querySelector('[data-depart="volcan"]')).toBeNull();
-  });
-
-  it('demande avec qui partir avant de composer la sortie', async () => {
+    choisirAmi('gobi');
+    expect(demandesDeSortie, 'choisir un ami ne fait pas partir').toEqual([]);
+    cleanup();
     await monterEtAttendre();
-    ouvrirDepartDeRegion('galeries');
-
+    fireEvent.click(document.querySelector('[data-ouvrir-compagnon]')!);
     const choix = document.querySelector('[data-choix-compagnon]');
-    expect(choix?.getAttribute('role')).toBe('dialog');
-    expect(choix?.textContent).toContain('Avec qui pars-tu');
-    expect(document.querySelector('[data-choisir-compagnon="filou"]')).not.toBeNull();
-    expect(demandesDeSortie).toEqual([]);
-
-    fireEvent.click(document.querySelector('[data-choisir-compagnon="filou"]')!);
-    fireEvent.click(document.querySelector('[data-confirmer-depart]')!);
-    await waitFor(() => {
-      expect(paquetsDemandes).toEqual(['galeries-01']);
-    });
-    expect(demandesDeSortie).toEqual([{ region: 'galeries', compagnon: 'filou' }]);
+    expect(choix?.querySelector('[role="dialog"]')?.textContent).toContain('Qui vient avec toi');
+    expect(choix?.querySelector('[data-choisir-compagnon="gobi"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(choix?.querySelector('[data-choisir-compagnon="filou"]')?.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(choix!.querySelector('[data-fermer-panneau]')!);
+    jouer('galeries');
+    await waitFor(() => expect(demandesDeSortie).toEqual([{ region: 'galeries', compagnon: null }]));
   });
 
   it('T45 — le départ suit la progression chargée, jamais celle du premier affichage', async () => {
@@ -327,9 +341,12 @@ describe('une prise n’existe que si elle répond (M23)', () => {
     const neufs = mondeServi.carte.regions.find((region) => String(region.region) === 'galeries')!
       .noeuds.map(String).filter((noeud) => noeud !== 'galeries-01');
     expect(neufs.length).toBeGreaterThan(0);
-    await monterEtAttendre();
-    ouvrirDepartDeRegion('galeries');
-    fireEvent.click(document.querySelector('[data-confirmer-depart]')!);
+    monter();
+    // T70 : un seul appui suffit pour partir, donc « Jouer » attend que la progression soit connue.
+    await waitFor(() => expect(document.querySelector('[data-depart="galeries"]')).not.toBeNull());
+    await waitFor(() => expect(document.querySelector('[data-depart="galeries"]')?.hasAttribute('disabled')).toBe(false));
+    expect(document.querySelector('[data-depart="galeries"]')?.getAttribute('data-etape')).toBe('2/3');
+    jouer('galeries');
     await waitFor(() => {
       expect(paquetsDemandes.length).toBeGreaterThan(0);
     });
@@ -343,14 +360,18 @@ describe('une prise n’existe que si elle répond (M23)', () => {
     const { magasin } = await monterEtAttendre();
     const demarrages: unknown[] = [];
     magasin.setState({ demarrerNoeud: (paquet: unknown) => demarrages.push(paquet) } as never);
-    ouvrirDepartDeRegion('galeries');
-    fireEvent.click(document.querySelector('[data-confirmer-depart]')!);
+    jouer('galeries');
 
     await waitFor(() => expect(document.querySelector('[data-depart-refuse="oui"]')).not.toBeNull());
-    expect(document.body.textContent).toContain('La Pierre n’a pas répondu. On réessaie ?');
-    expect(document.querySelector('[data-depart-refuse="oui"]')?.textContent).toContain('Réessayer');
+    const refus = document.querySelector('[data-depart-refuse="oui"]')!;
+    expect(refus.textContent).toContain('La Pierre n’a pas répondu.');
+    expect(refus.textContent).toContain('On réessaie');
     expect(demarrages).toEqual([]);
     expect(magasin.getState().ecran).toBe('carte');
+    paquetRejete = false;
+    fireEvent.click([...refus.querySelectorAll('button')].find((bouton) => bouton.textContent === 'Réessayer')!);
+    await waitFor(() => expect(demarrages).toHaveLength(1));
+    expect(document.querySelector('[data-depart-refuse="oui"]')).toBeNull();
   });
 
   it('une réponse tardive après le retour au campement ne démarre aucun exercice', async () => {
@@ -362,9 +383,9 @@ describe('une prise n’existe que si elle répond (M23)', () => {
     const { magasin, campement } = await monterEtAttendre();
     const demarrages: unknown[] = [];
     magasin.setState({ demarrerNoeud: (paquet: unknown) => demarrages.push(paquet) } as never);
-    ouvrirDepartDeRegion('galeries');
-    fireEvent.click(document.querySelector('[data-confirmer-depart]')!);
-    await waitFor(() => expect(document.querySelector('[data-confirmer-depart]')?.hasAttribute('disabled')).toBe(true));
+    jouer('galeries');
+    await waitFor(() => expect(document.querySelector('[data-depart="galeries"]')?.hasAttribute('disabled')).toBe(true));
+    expect(document.querySelector('[data-depart-en-cours]')?.textContent).toContain('On prépare les sacs');
 
     fireEvent.click(document.querySelector('[data-vers="campement"]')!);
     paquetDiffere.resoudre({
@@ -390,11 +411,8 @@ describe('une prise n’existe que si elle répond (M23)', () => {
       progressionServie = mondeServi.carte.regions.find((region) => String(region.region) === 'galeries')!
         .noeuds.map((noeud) => ({ noeud: String(noeud), etoiles: 3 }));
       const { magasin } = await monterEtAttendre();
-      ouvrirDepartDeRegion('galeries');
-      fireEvent.click(
-        document.querySelector(`[data-choisir-compagnon="${compagnon ?? 'gobi'}"]`)!
-      );
-      fireEvent.click(document.querySelector('[data-confirmer-depart]')!);
+      choisirAmi(compagnon ?? 'gobi');
+      jouer('galeries');
 
       await waitFor(() => {
         expect(magasin.getState().ecran).toBe('noeud');
@@ -419,8 +437,7 @@ describe('une prise n’existe que si elle répond (M23)', () => {
 
   it('taper une région voilée ne demande RIEN, et n’affiche aucun reproche', async () => {
     await monterEtAttendre();
-    fireEvent.click(prise('volcan')!);
-    expect(document.querySelector('.vue-region [data-region-bientot]')?.textContent).toContain('rond jaune');
+    choisirLieu('volcan');
     expect(paquetsDemandes).toEqual([]);
     expect(document.querySelectorAll('[data-etat="echec"]')).toHaveLength(0);
     expect(document.body.textContent).not.toMatch(/verrouill|interdit|pas le droit/iu);
@@ -428,47 +445,26 @@ describe('une prise n’existe que si elle répond (M23)', () => {
 });
 
 describe('la carte montre le VIDE restant (D25, point 3)', () => {
-  it('un monde sans couleur désature réellement tout le PNG et ne révèle aucun paysage', async () => {
-    const mondeInitial = mondeDeTest();
-    mondeServi = {
-      ...mondeInitial,
-      carte: {
-        ...mondeInitial.carte,
-        regions: mondeInitial.carte.regions.map((region) => ({
-          ...region,
-          pourcentageColorie: 0,
-          eclatObtenuLe: null
-        }))
-      }
-    };
+  it('un monde sans couleur est un dessin gris, sans aucun morceau rallumé', async () => {
+    mondeServi = mondeAvec(() => ({ pourcentageColorie: 0, eclatObtenuLe: null }));
     await monterEtAttendre();
-
-    const grisaille = document.querySelector('[data-carte-grisaille="totale"]');
-    expect(grisaille?.getAttribute('filter')).toBe('url(#carte-raster-grisaille)');
+    expect(document.querySelector('[data-carte-grisaille="totale"]')).not.toBeNull();
     expect(document.querySelectorAll('[data-revelation-region]')).toHaveLength(0);
+    expect(document.querySelectorAll('[data-pose="oui"]')).toHaveLength(0);
   });
 
-  it('la couleur réapparaît uniquement dans les régions progressées, aux ancres du raster', async () => {
+  it('la couleur ne revient que dans les régions progressées, un lieu fini en entier', async () => {
     await monterEtAttendre();
-
-    expect(
-      document
-        .querySelector('[data-revelation-region="clairiere"]')
-        ?.getAttribute('data-revelation-pourcentage')
-    ).toBe('1.00');
-    expect(
-      document
-        .querySelector('[data-revelation-region="galeries"]')
-        ?.getAttribute('data-revelation-pourcentage')
-    ).toBe('0.40');
+    const tache = (region: string): HTMLElement | null => document.querySelector(`[data-revelation-region="${region}"]`);
+    expect(tache('clairiere')?.getAttribute('data-revelation-pourcentage')).toBe('1.00');
+    expect(tache('galeries')?.getAttribute('data-revelation-pourcentage')).toBe('0.40');
     expect(document.querySelectorAll('[data-revelation-region]')).toHaveLength(2);
-    expect(document.querySelector('[data-region="clairiere"]')?.getAttribute('data-ancre-raster'))
-      .toBe('600,690');
-    expect(document.querySelector('[data-region="galeries"]')?.getAttribute('data-ancre-raster'))
-      .toBe('990,560');
-    expect(
-      document.querySelector('[data-region="marais-jumeau"]')?.getAttribute('data-ancre-raster')
-    ).toBe('1040,370');
+    expect(Number(tache('clairiere')?.style.getPropertyValue('--p'))).toBe(1);
+    expect(Number(tache('galeries')?.style.getPropertyValue('--p'))).toBeGreaterThan(0);
+    expect(Number(tache('galeries')?.style.getPropertyValue('--p'))).toBeLessThan(1);
+    // Les ancres sont celles du dessin peint : un rond déplacé ne désignerait plus son lieu.
+    const ancre = (region: string): string | null => document.querySelector(`[data-region="${region}"]`)!.getAttribute('data-ancre-raster');
+    expect([ancre('clairiere'), ancre('galeries'), ancre('marais-jumeau')]).toEqual(['600,572', '1030,552', '1040,344']);
   });
 
   it('l’état de chaque région suit le monde servi, il n’est pas peint en dur', async () => {
@@ -479,7 +475,6 @@ describe('la carte montre le VIDE restant (D25, point 3)', () => {
         groupe.getAttribute('data-region-etat')
       ])
     );
-    console.log(`[QA-2 · carte] états : ${[...etats].map((paire) => paire.join('=')).join(' ')}`);
     expect(etats.get('clairiere')).toBe('terminee');
     expect(etats.get('galeries')).toBe('ouverte');
     expect(etats.get('volcan')).toBe('voilee');
@@ -489,135 +484,126 @@ describe('la carte montre le VIDE restant (D25, point 3)', () => {
     expect(dans('galeries', '[data-region-bientot]')).toBeNull();
     expect(dans('volcan', '[data-sceau-jouer]')).toBeNull();
     expect(dans('volcan', '[data-region-bientot]')?.textContent).toBe('Bientôt');
-    expect(dans('volcan', '[data-avancement-region]')).toBeNull();
     // Trois valeurs distinctes : un rendu unique pour les six serait M23 sous sa forme large.
     expect(new Set(etats.values()).size).toBe(3);
   });
 
-  it('la jauge annulaire compte ce qui RESTE, pas ce qui est acquis', async () => {
+  it('la fiche dit ce qui RESTE à faire, pas ce qui est acquis', async () => {
+    progressionServie = [{ noeud: 'galeries-01', etoiles: 3 }];
     await monterEtAttendre();
-    // Les Galeries sont recoloriées à 40 % : il reste 0,60. Une jauge qui montrerait l'acquis
-    // afficherait 0,40 — c'est la seconde vérité que D25 refuse.
-    const jauge = document.querySelector('[data-region="galeries"] [data-jauge-restant]');
-    expect(jauge?.getAttribute('data-jauge-restant')).toBe('0.60');
-    // La région terminée n'a plus de jauge : il n'y a plus de vide à montrer.
-    expect(document.querySelector('[data-region="clairiere"] [data-jauge-restant]')).toBeNull();
+    await waitFor(() => expect(choisirLieu('galeries').querySelector('[data-reste-a-faire]')?.getAttribute('data-reste-a-faire')).toBe('2'));
+    expect(choisirLieu('galeries').textContent).toContain('Encore 2 exercices pour finir de colorier.');
+    expect(choisirLieu('clairiere').querySelector('[data-reste-a-faire]')?.getAttribute('data-reste-a-faire')).toBe('0');
+  });
+
+  it('un lieu jamais commencé invite à lire, sans compteur', async () => {
+    mondeServi = mondeAvec((region) => (String(region.region) === 'galeries' ? { pourcentageColorie: 0 } : {}));
+    await monterEtAttendre();
+    expect(choisirLieu('galeries').querySelector('[data-reste-a-faire]')?.textContent).toBe('Lis, et les couleurs reviennent.');
   });
 
   it('un départ n’est proposé QUE s’il mène quelque part (D48)', async () => {
     await monterEtAttendre();
-    const departs = [...document.querySelectorAll('[data-depart]')].map((bouton) =>
-      bouton.getAttribute('data-depart')
-    );
-    console.log(`[QA-2 · carte] départs proposés : ${departs.join(', ') || '(aucun)'}`);
-    // Une seule région est EN COURS (les Galeries) ; la Clairière est finie, et les quatre
-    // autres sont voilées — dont trois sans aucun nœud livré. Un bouton de plus serait une
-    // prise qui ne mène nulle part : « compter les éléments interactifs n'est pas compter les
-    // sorties » (D48).
+    // Un seul lieu à la fois porte un départ : celui dont on voit la fiche, s'il est ouvert.
+    const departs = [...document.querySelectorAll('[data-depart]')].map((bouton) => bouton.getAttribute('data-depart'));
     expect(departs).toEqual(['galeries']);
-    expect(
-      document.querySelector('[data-depart="galeries"]')?.getAttribute('data-etape')
-    ).toBe('1/3');
-    expect(document.querySelector('[data-depart="galeries"] [data-restant]')
-      ?.getAttribute('data-restant')).toBe('60');
-    // T28 (18 déc. 2026) : sur téléphone la carte est trop petite pour lire son avancement,
-    // le bouton le redit en clair — même compte que le cartouche de la carte.
-    expect(document.querySelector('[data-depart="galeries"] [data-avancement-bouton]')
-      ?.textContent).toBe('1\u00A0/\u00A03');
+    expect(document.querySelector('[data-depart="galeries"]')?.getAttribute('data-etape')).toBe('1/3');
   });
 
-  it('T59 — une région finie avant l’ajout d’exercices montre ceux qui restent', async () => {
-    const monde = mondeDeTest();
-    const galeries = monde.carte.regions.find((region) => String(region.region) === 'galeries')!;
-    mondeServi = { ...monde, carte: { ...monde.carte, regions: monde.carte.regions.map((region) =>
-      region === galeries ? { ...region, pourcentageColorie: 1 } : region) } };
-    progressionServie = [{ noeud: String(galeries.noeuds[0]), etoiles: 3 }];
+  it('T59 — une région finie avant l’ajout d’exercices montre ceux qui restent, et les fait jouer', async () => {
+    mondeServi = mondeAvec((region) => (String(region.region) === 'galeries' ? { pourcentageColorie: 1 } : {}));
+    progressionServie = [{ noeud: 'galeries-01', etoiles: 3 }];
     await monterEtAttendre();
-    await waitFor(() => {
-      expect(document.querySelector('[data-depart="galeries"] [data-avancement-bouton]')
-        ?.textContent).toBe('1\u00A0/\u00A03');
-    });
+    const fiche = choisirLieu('galeries');
+    expect(fiche.querySelector('[data-reste-a-faire]')?.textContent).toBe('Il reste 2 exercices à découvrir.');
+    expect(fiche.querySelector('[data-depart="galeries"]')).not.toBeNull();
   });
 
   /**
-   * LE FILET DE R14 : quand TOUT est fini, la carte reste vivante.
-   *
-   * C'est le seul cas où `regionsOuvertes` retombe sur ses `rejouables`. Sans ce repli, un
-   * enfant qui a terminé le jeu trouverait une carte entièrement dorée et entièrement inerte
-   * — l'état sans issue le plus cruel qu'on puisse lui livrer, et le seul qu'aucun parcours
-   * E2E ne rencontrera avant des mois de jeu.
+   * LE FILET DE R14 : quand TOUT est fini, la carte reste vivante. Sans lui, un enfant qui a terminé
+   * le jeu trouverait une carte entièrement dorée et entièrement inerte.
    */
   it('un monde ENTIÈREMENT terminé garde des prises : la carte ne devient jamais inerte', async () => {
-    const tout = mondeDeTest();
-    const termine = {
-      ...tout,
-      carte: {
-        ...tout.carte,
-        regions: tout.carte.regions.map((region) => ({
-          ...region,
-          ouverte: true,
-          pourcentageColorie: 1,
-          eclatObtenuLe: '2026-09-01T08:00:00.000Z'
-        }))
-      }
-    };
-    mondeServi = termine as never;
+    mondeServi = mondeFini();
+    progressionServie = mondeServi.carte.regions.flatMap((region) => region.noeuds.map((noeud) => ({ noeud: String(noeud), etoiles: 3 })));
+    const { magasin } = await monterEtAttendre();
+    expect(document.querySelector('[data-monde-en-couleurs]'), 'le monde entier reprend ses couleurs').not.toBeNull();
+    jouer('clairiere');
+    await waitFor(() => expect(magasin.getState().ecran).toBe('noeud'));
+  });
+});
 
-    monter();
-    await waitFor(() => {
-      expect(document.querySelector('[data-decor="carte"]')).not.toBeNull();
-      expect(document.querySelector('[data-depart]')).not.toBeNull();
-    });
+describe('la Pierre porte les Éclats (T70)', () => {
+  const poses = (): (string | null)[] => [...document.querySelectorAll('[data-pose="oui"]')].map((creux) => creux.getAttribute('data-creux'));
 
-    const departs = [...document.querySelectorAll('[data-depart]')].map((bouton) =>
-      bouton.getAttribute('data-depart')
-    );
-    console.log(`[QA-2 · carte] monde terminé → départs : ${departs.join(', ')}`);
-    expect(departs.length).toBeGreaterThan(0);
-    expect(prise(departs[0]!)?.getAttribute('role')).toBe('button');
+  it('une sauvegarde avancée montre tout de suite ses Éclats, sans fête en retard', async () => {
+    await monterEtAttendre();
+    expect(poses()).toEqual(['clairiere']);
+    expect(document.querySelector('[data-fete-eclat]')).toBeNull();
   });
 
-  it('réserve la Pierre centrale pour la conclusion après les six Éclats', async () => {
-    await monterEtAttendre();
+  it('un Éclat gagné depuis se fête, se pose, et le lieu suivant est proposé', async () => {
+    await monterEtAttendre((magasin) => {
+      // Un autre écran a lu le monde avant : la Clairière n'était pas finie.
+      const avant = mondeAvec(() => ({ eclatObtenuLe: null, pourcentageColorie: 0.5 }));
+      eclatsNouveaux(memoireDeCarte(magasin, 'prf-1'), avant as never);
+    });
+    const fete = document.querySelector('[data-fete-eclat="clairiere"]');
+    expect(fete?.textContent).toContain('La Clairière a retrouvé ses couleurs');
+    expect(fete?.textContent).toContain('le fanion pour le campement, et Filou rejoint la bande');
+    expect(poses(), 'l’Éclat attend dans la main de l’enfant').toEqual([]);
+    fireEvent.click(document.querySelector('[data-poser-eclat]')!);
+    expect(document.querySelector('[data-fete-eclat]')).toBeNull();
+    expect(poses()).toEqual(['clairiere']);
+    expect(document.querySelector('[data-creux="clairiere"]')?.getAttribute('data-vole')).toBe('oui');
+    expect(document.querySelector('[data-vue-region]')?.getAttribute('data-vue-region')).toBe('galeries');
+  });
+
+  it('la fête ne revient pas quand on repasse par la carte', async () => {
+    let session: Magasin | null = null;
+    const { magasin } = await monterEtAttendre((neuf) => { eclatsNouveaux(memoireDeCarte(neuf, 'prf-1'), mondeAvec(() => ({ eclatObtenuLe: null })) as never); });
+    session = magasin;
+    fireEvent.click(document.querySelector('[data-poser-eclat]')!);
+    expect(eclatsNouveaux(memoireDeCarte(session, 'prf-1'), mondeServi as never)).toEqual([]);
+  });
+
+  it('avant les six Éclats, elle dit combien elle en porte et relit l’histoire', async () => {
+    const { ouverture } = await monterEtAttendre();
     expect(document.querySelector('[data-conclusion-centrale]')).toBeNull();
+    fireEvent.click(document.querySelector('[data-pierre="carte"]')!);
+    expect(document.querySelector('[data-panneau-pierre]')?.textContent).toContain('Elle a 1 Éclat sur 6.');
+    fireEvent.click(document.querySelector('[data-vers="ouverture"]')!);
+    expect(ouverture).toHaveLength(1);
+  });
 
-    const tout = mondeDeTest();
-    mondeServi = {
-      ...tout,
-      carte: {
-        ...tout.carte,
-        regions: tout.carte.regions.map((region) => ({
-          ...region,
-          ouverte: true,
-          pourcentageColorie: 1,
-          eclatObtenuLe: '2026-09-01T08:00:00.000Z'
-        }))
-      }
-    } as never;
-
-    cleanup();
-    await monterEtAttendre();
-    const pierre = document.querySelector('[data-conclusion-centrale]');
-    expect(pierre?.getAttribute('role')).toBe('button');
-    expect(pierre?.getAttribute('data-ancre-raster')).toBe('600,470');
-    const departConclusion = document.querySelector('[data-depart-conclusion]');
-    expect(departConclusion?.textContent).toContain('Va au centre');
-    expect(document.querySelector('[data-region="clairiere"]')?.getAttribute('data-ancre-raster'))
-      .toBe('600,690');
-
-    fireEvent.click(departConclusion!);
-    expect(document.querySelector('[data-conclusion-pierre]')?.textContent)
-      .toContain('La Pierre des Mots est entière');
+  it('après les six Éclats, elle est entière ; le dernier ouvre la fin de l’aventure', async () => {
+    mondeServi = mondeFini();
+    await monterEtAttendre((magasin) => {
+      const avant = mondeAvec((region) => ({ eclatObtenuLe: String(region.region) === 'volcan' ? null : ECLAT }));
+      eclatsNouveaux(memoireDeCarte(magasin, 'prf-1'), avant as never);
+    });
+    const finale = document.querySelector('[data-fete-finale]');
+    expect(finale?.textContent).toContain('Merci, Alma');
+    fireEvent.click(finale!.querySelector('[data-poser-eclat]')!);
+    expect(document.querySelector('[data-fete-finale]')).toBeNull();
+    const pierre = document.querySelector('[data-conclusion-centrale="pierre"]');
+    expect(poses()).toHaveLength(6);
+    fireEvent.click(pierre!);
+    expect(document.querySelector('[data-conclusion-pierre]')?.textContent).toContain('Elle est entière');
   });
 });
 
 describe('l’exigence commune des dix écrans', () => {
   it('AU MOINS un objet tapable mène ailleurs — essayés un par un', async () => {
     let dernier: Monte | null = null;
+    // La fiche du lieu conseillé est là d'emblée : une prise ne répond que si elle CHANGE l'écran.
+    const lieuMontre = (): string | null => document.querySelector('[data-vue-region]')?.getAttribute('data-vue-region') ?? null;
+    let auDepart: string | null = null;
     const rapport = await exigerUneSortieQuiRepond(
       'carte',
       async () => {
         dernier = await monterEtAttendre();
+        auDepart = lieuMontre();
         return {
           racine: document.body,
           aQuitte: () => {
@@ -627,8 +613,8 @@ describe('l’exigence commune des dix écrans', () => {
               dernier.campement.length > 0 ||
               dernier.ouverture.length > 0 ||
               paquetsDemandes.length > 0 ||
-              document.querySelector('[data-vue-region]') !== null ||
-              document.querySelector('[data-choix-compagnon]') !== null
+              lieuMontre() !== auDepart ||
+              document.querySelector('[role="dialog"]') !== null
             );
           }
         };
@@ -638,9 +624,8 @@ describe('l’exigence commune des dix écrans', () => {
         cleanup();
       }
     );
-    // Les vues régionales sont des sorties réelles : elles donnent ensuite accès au chemin,
-    // au départ conseillé ou aux lieux acquis. Les compter interdit de ramener la carte à une
-    // image décorative dont les repères ne changent aucun état.
+    // Changer de lieu, ouvrir une feuille ou partir : compter ces effets interdit de ramener la
+    // carte à une image décorative dont les repères ne changent aucun état.
     expect(rapport.repondent.length).toBeGreaterThanOrEqual(4);
   });
 

@@ -25,16 +25,16 @@ vi.mock('@client/api/client', async (original) => ({
 // Les mécanismes de navigation et la restauration sont réels. Les écrans sont isolés pour
 // détecter leur montage prématuré sans confondre le test avec leurs requêtes ou leurs moteurs.
 vi.mock('@client/ecrans/EcranProfils', () => ({
-  EcranProfils: () => <main data-testid="profils" data-ecran="profils" />
+  EcranProfils: ({ surAccesParent }: { surAccesParent: () => void }) =>
+    <main data-testid="profils" data-ecran="profils"><button onClick={surAccesParent}>Parents</button></main>
 }));
 vi.mock('@client/ecrans/EcranCampement', () => ({
-  EcranCampement: ({ surAllerCarte, surAccesParent, surReprendreLecture }: {
-    surAllerCarte: () => void; surAccesParent: () => void;
+  EcranCampement: ({ surAllerCarte, surReprendreLecture }: {
+    surAllerCarte: () => void;
     surReprendreLecture?: () => void;
   }) =>
     <main data-testid="campement" data-ecran="campement">
       <button onClick={surAllerCarte}>Ouvrir la carte</button>
-      <button onClick={surAccesParent}>Parents</button>
       {surReprendreLecture === undefined ? null :
         <button onClick={surReprendreLecture}>Reprendre la lecture</button>}
     </main>
@@ -323,13 +323,13 @@ describe('restauration du joueur et de sa destination', () => {
 });
 
 describe('liens parent et visite', () => {
-  it('relie le campement à la porte parent', async () => {
-    const { magasin } = monter('/campement');
-    await screen.findByTestId('campement');
+  // T70 (23 déc. 2026) : la porte des parents s'ouvre depuis le choix du joueur, plus depuis le campement.
+  it('relie le choix du joueur à la porte parent', async () => {
+    monter('/', false);
+    await screen.findByTestId('profils');
     fireEvent.click(screen.getByRole('button', { name: 'Parents' }));
     await screen.findByTestId('code-parent');
     expect(urlActuelle()).toBe('/parent');
-    expect(magasin.getState().profil).toEqual(profil);
     expect(api.afficherParent).not.toHaveBeenCalled();
   });
 

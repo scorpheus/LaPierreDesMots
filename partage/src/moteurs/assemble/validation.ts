@@ -22,6 +22,15 @@ export function modeReponseAssemble(_contenu: ContenuAssemble): ModeReponse {
   return 'ordre';
 }
 
+/**
+ * Un seul bloc à poser après un début déjà écrit (T80) : ce n'est plus un ordre, c'est un choix
+ * parmi les blocs offerts. `ordre` vaudrait 1/1!, donc « deviné à coup sûr ».
+ */
+export function modeReponseChoixDeFin(nbOfferts: number): ModeReponse {
+  if (nbOfferts <= 2) return 'vrai-faux';
+  return nbOfferts === 3 ? 'qcm-3' : 'qcm-4';
+}
+
 export interface DecisionAssemble {
   readonly acceptee: boolean;
   readonly motif: MotifRefusAssemble | null;

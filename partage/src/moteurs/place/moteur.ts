@@ -112,14 +112,17 @@ function texteAidePlace(consigne: EtatConsignePlace, niveau: NiveauAide): string
   const avantObjet =
     indexObjet < 0
       ? ''
-      : (/(?:un|une|le|la|les|des)\s*$/iu.exec(texte.slice(0, indexObjet))?.[0]?.trim() ?? '');
-  const objet = `${avantObjet === '' ? 'le' : avantObjet} ${identifiantObjet}`;
+      : (/(?:une?|les?|la|des|l[’'])\s*$/iu.exec(texte.slice(0, indexObjet))?.[0]?.trim() ?? '');
+  const objet = /[’']$/u.test(avantObjet)
+    ? `${avantObjet}${identifiantObjet}`
+    : `${avantObjet === '' ? 'le' : avantObjet} ${identifiantObjet}`;
+  const pronom = /^(?:une|la)$/iu.test(avantObjet) ? 'la' : 'le';
   const zone =
     indexObjet < 0
       ? depot.zone.replaceAll('-', ' ')
       : texte.slice(indexObjet + identifiantObjet.length).trim();
   if (niveau === 'indice') {
-    return `Cherche ${objet}. Pose-le ${zone}.`;
+    return `Cherche ${objet}. Pose-${pronom} ${zone}.`;
   }
   return `Regarde ${zone}. C’est ici que va ${objet}.`;
 }

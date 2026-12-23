@@ -1,150 +1,119 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { ReactElement } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, ReactElement } from 'react';
 import type { CodeRegion, EtatRegion } from '@pierre/partage';
 import { etatAfficheRegion } from '@pierre/partage/monde';
+import type { EtatAfficheRegion } from '@pierre/partage/monde';
 import { urlAsset } from '../../api/client.js';
-import { CarteRasterProgression } from '../CarteRasterProgression.js';
-import { CheminEncre } from '../CheminEncre.js';
-import { Parchemin } from '../Parchemin.js';
-import { CORPS_NOM, CartoucheRegion, LARGEUR_CARTOUCHE } from './CartoucheRegion.js';
-import {
-  ANCRES_CARTE,
-  ANCRE_CONCLUSION,
-  RASTER_CARTE,
-  nombreReussis
-} from './modele.js';
+import { PortraitDeGobi } from '../../composants/Gobi.js';
+import type { StadeAffiche } from '../../composants/Gobi.js';
+import { eclatDeRegion } from '../eclats.js';
+import { IMAGE_MONDE_COULEURS } from '../images-monde.js';
+import type { MemoireCarte } from './memoire-carte.js';
+import { CREUX_PIERRE, LIEUX_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
+import type { LieuCarte } from './modele.js';
+import { PictoBientot, PictoJouer } from './pictos.js';
 
-const RAYON_PRISE = 50;
-const RAYON_SCEAU = 34;
-const ANCRE_MATHS_Y = 96;
+const pourCent = (valeur: number, total: number): string => `${((valeur / total) * 100).toFixed(3)}%`;
+const enStyle = (style: Readonly<Record<string, string>>): CSSProperties => style as CSSProperties;
+/** Un rond se place par son centre ; la feuille de style l'empêche de sortir de l'écran. */
+const ancre = ([x, y]: readonly [number, number]): CSSProperties =>
+  enStyle({ '--x': pourCent(x, 1200), '--y': pourCent(y, 800) });
+const CIBLE: CSSProperties = { minBlockSize: 'var(--cible-min)', minInlineSize: 'var(--cible-min)' };
+
+/** Ce que dit un rond au lecteur d'écran, dans les mots de la carte. */
+const ETAT_DIT: Readonly<Record<EtatAfficheRegion, string>> = { terminee: 'tout est réussi', ouverte: 'à jouer', voilee: 'bientôt' };
+
+/** Un morceau du monde qui reprend ses couleurs : une fenêtre ovale sur le même dessin. */
+function Tache({ lieu, part, depuis }: { readonly lieu: LieuCarte; readonly part: number; readonly depuis: number }): ReactElement {
+  const [cx, cy, rx, ry] = lieu.tache;
+  const cadre = useRef<HTMLDivElement>(null);
+  const [montree, fixerMontree] = useState(depuis);
+  useLayoutEffect(() => {
+    // Lire la taille fige l'étendue de départ : la couleur part de là au lieu d'apparaître d'un coup.
+    cadre.current?.getBoundingClientRect();
+    fixerMontree(part);
+  }, [part]);
+  return <div
+    ref={cadre}
+    className="carte-monde__tache"
+    data-revelation-region={String(lieu.code)}
+    data-revelation-pourcentage={part.toFixed(2)}
+    style={enStyle({
+      '--p': String(etendueDeCouleur(montree)),
+      left: pourCent(cx - rx, 1200), top: pourCent(cy - ry, 800), width: pourCent(2 * rx, 1200), height: pourCent(2 * ry, 800),
+      backgroundSize: `${pourCent(1200, 2 * rx)} ${pourCent(800, 2 * ry)}`,
+      backgroundPosition: `${pourCent(cx - rx, 1200 - 2 * rx)} ${pourCent(cy - ry, 800 - 2 * ry)}`
+    })}
+  />;
+}
 
 export interface ProprietesCarteMonde {
+  /** Vide tant que le monde n'est pas arrivé : la carte est alors un dessin gris, sans rond. */
   readonly regions: readonly EtatRegion[];
-  /** Les exercices réussis par ce profil : c'est eux que le cartouche compte (T59). */
-  readonly noeudsAcquis: ReadonlySet<string>;
-  readonly decorSvg?: string;
-  readonly animationsDesactivees: boolean;
-  readonly conclusionAccessible: boolean;
-  readonly surChoisirRegion: (code: CodeRegion) => void;
-  readonly surChoisirConclusion: () => void;
+  readonly memoire: MemoireCarte;
+  readonly choisie: CodeRegion | null;
+  readonly stadeGobi: StadeAffiche;
+  /** L'Éclat que l'enfant n'a pas encore posé : la Pierre et le lieu l'attendent. */
+  readonly eclatEnMain: CodeRegion | null;
+  /** L'Éclat qui vient d'être posé : il vole de son lieu jusqu'à la Pierre. */
+  readonly eclatPose: CodeRegion | null;
+  readonly entiere: boolean;
+  readonly surChoisir: (code: CodeRegion) => void;
+  readonly surPierre: () => void;
   readonly surAllerMaths?: (() => void) | undefined;
 }
 
-/** T68 : le rond jaune où l'on joue. Un triangle, et une onde qui appelle le doigt. */
-function SceauJouer({ x, y, calme }: { readonly x: number; readonly y: number; readonly calme: boolean }): ReactElement {
-  return <>
-    {calme ? null : <circle className="carte-sceau-onde" cx={x} cy={y} r={RAYON_SCEAU + 8} fill="none" stroke="var(--soleil)" strokeWidth={8} />}
-    <path data-sceau-jouer d="M-10,-16 L17,0 L-10,16 Z" transform={`translate(${String(x)} ${String(y)})`} fill="var(--trait)" stroke="var(--trait)" strokeWidth={5} strokeLinejoin="round" />
-  </>;
-}
-
-export function CarteMonde({
-  regions,
-  noeudsAcquis,
-  decorSvg,
-  animationsDesactivees,
-  conclusionAccessible,
-  surChoisirRegion,
-  surChoisirConclusion,
-  surAllerMaths
-}: ProprietesCarteMonde): ReactElement {
-  const support = useRef<HTMLDivElement>(null);
-  const [rayonPrise, fixerRayonPrise] = useState(RAYON_PRISE);
-  const [rasterIndisponible, fixerRasterIndisponible] = useState(false);
+export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, eclatPose, entiere, surChoisir, surPierre, surAllerMaths }: ProprietesCarteMonde): ReactElement {
   const parCode = new Map(regions.map((region) => [String(region.region), region]));
+  const lieux = LIEUX_CARTE.flatMap((lieu) => {
+    const region = parCode.get(String(lieu.code));
+    return region === undefined ? [] : [{ lieu, region, etat: etatAfficheRegion(region) }];
+  });
+  const partDe = (region: EtatRegion): number =>
+    region.region === eclatEnMain ? memoire.partsMontrees.get(String(region.region)) ?? 0 : region.pourcentageColorie;
+  useEffect(() => {
+    for (const { lieu, region } of lieux) memoire.partsMontrees.set(String(lieu.code), partDe(region));
+  });
+  const marche = lieux.find(({ lieu, etat }) => lieu.code === choisie && etat !== 'voilee')?.lieu;
 
-  useLayoutEffect(() => {
-    const svg = support.current?.querySelector('svg');
-    if (svg === undefined || svg === null) return undefined;
-    const mesurer = (): void => {
-      const matrice = svg.getScreenCTM();
-      const echelle = matrice === null ? 0 : Math.hypot(matrice.a, matrice.b);
-      if (echelle > 0) fixerRayonPrise(Math.max(RAYON_PRISE, 33 / echelle));
-    };
-    mesurer();
-    const observateur = new ResizeObserver(mesurer);
-    observateur.observe(svg);
-    return () => observateur.disconnect();
-  }, []);
-
-  return (
-    <div ref={support} className="carte-monde__parchemin" data-scene-adaptative="carte">
-      <Parchemin fond={rasterIndisponible ? (
-          decorSvg === undefined ? (
-            <text x="600" y="400" textAnchor="middle" fontSize="36" fill="var(--trait)">On déplie la carte…</text>
-          ) : (
-            <g data-decor="carte" data-format-decor="svg-repli" aria-hidden="true" dangerouslySetInnerHTML={{ __html: decorSvg }} />
-          )
-        ) : (
-          <CarteRasterProgression
-            source={urlAsset(RASTER_CARTE)}
-            avancements={ANCRES_CARTE.map(([region, x, y]) => ({
-              region,
-              ancre: [x, y] as const,
-              pourcentageColorie: parCode.get(String(region))?.pourcentageColorie ?? 0
-            }))}
-            conclusionActive={conclusionAccessible}
-            surErreur={() => fixerRasterIndisponible(true)}
-          />
-        )}>
-        {decorSvg === undefined ? null : <defs data-definitions-decor="carte" aria-hidden="true" dangerouslySetInnerHTML={{ __html: decorSvg }} />}
-        <CheminEncre
-          etapes={ANCRES_CARTE.map(([, x, y]) => [x, y] as const)}
-          parts={ANCRES_CARTE.slice(0, -1).map(([code]) => parCode.get(String(code))?.pourcentageColorie ?? 0)}
-          animationsDesactivees={animationsDesactivees}
-        />
-        {ANCRES_CARTE.map(([code, x, y, libelle]) => {
-          const region = parCode.get(String(code));
-          const etat = region === undefined ? 'voilee' : etatAfficheRegion(region);
-          const colorie = region?.pourcentageColorie ?? 0;
-          const total = region?.noeuds.length ?? 0;
-          const franchis = region === undefined ? 0 : nombreReussis(region, noeudsAcquis);
-          return (
-            <g key={String(code)} data-region={String(code)} data-region-etat={etat} data-ancre-raster={`${String(x)},${String(y)}`}>
-              <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
-                <circle cx={x} cy={y} r={RAYON_SCEAU + (etat === 'terminee' ? 9 : 0)} fill={etat === 'ouverte' ? 'var(--soleil)' : etat === 'voilee' ? 'var(--grisaille)' : 'var(--parchemin)'} fillOpacity={etat === 'terminee' ? 0.78 : 1} stroke={etat === 'terminee' ? 'var(--soleil)' : 'var(--trait)'} strokeWidth={etat === 'ouverte' ? 6 : 4} strokeDasharray={etat === 'voilee' ? '10 9' : undefined} />
-                {etat === 'voilee' ? [-13, 0, 13].map((dx) => <circle key={dx} cx={x + dx} cy={y} r={4} fill="var(--trait)" />) : null}
-                {etat === 'terminee' ? <path d="M0,-20 L6,-6 L20,-5 L9,4 L13,18 L0,10 L-13,18 L-9,4 L-20,-5 L-6,-6 Z" transform={`translate(${String(x)} ${String(y)})`} fill="var(--soleil)" stroke="var(--trait)" strokeWidth={4} /> : null}
-                {etat === 'ouverte' ? <circle data-jauge-restant={(1 - colorie).toFixed(2)} cx={x} cy={y} r={RAYON_SCEAU + 6} pathLength={1} fill="none" stroke="var(--parchemin)" strokeWidth={7} strokeLinecap="round" strokeDasharray={`${String(Math.max(0, 1 - colorie))} 1`} transform={`rotate(-90 ${String(x)} ${String(y)})`} /> : null}
-                {etat === 'ouverte' ? <SceauJouer x={x} y={y} calme={animationsDesactivees} /> : null}
-                <CartoucheRegion code={String(code)} x={x} y={y} libelle={libelle} franchis={franchis} total={total} terminee={etat === 'terminee'} fermee={etat === 'voilee'} />
-              </g>
-              <circle
-                cx={Math.max(rayonPrise, Math.min(x, 1200 - rayonPrise))}
-                cy={Math.max(rayonPrise, Math.min(y, 800 - rayonPrise))}
-                r={rayonPrise}
-                fill="var(--parchemin)"
-                fillOpacity={0}
-                role="button"
-                tabIndex={0}
-                aria-label={`${libelle} — ${etat}`}
-                style={{ cursor: 'pointer', pointerEvents: 'all' }}
-                onClick={() => surChoisirRegion(code)}
-                onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') surChoisirRegion(code); }}
-              />
-            </g>
-          );
+  return <section className="carte-monde" data-scene-adaptative="carte" aria-label="Carte du monde">
+    <div className="carte-monde__terre">
+      <div data-decor="carte" aria-hidden="true" className="carte-monde__peinture" style={enStyle({ '--image-monde': `url("${urlAsset(IMAGE_MONDE_COULEURS)}")` })}>
+        <div className="carte-monde__gris" data-carte-grisaille="totale" />
+        {lieux.map(({ lieu, region }) => partDe(region) <= 0 ? null : <Tache key={String(lieu.code)} lieu={lieu} part={partDe(region)}
+          depuis={memoire.partsMontrees.get(String(lieu.code)) ?? partDe(region)} />)}
+        {entiere && eclatEnMain === null ? <div className="carte-monde__tout" data-monde-en-couleurs="oui" /> : null}
+      </div>
+      <button type="button" className="carte-pierre" aria-label="La Pierre des Mots" data-pierre="carte"
+        {...(entiere ? { 'data-conclusion-centrale': 'pierre' } : {})}
+        style={{ ...CIBLE, ...ancre(PIERRE_CARTE.centre), inlineSize: pourCent(PIERRE_CARTE.taille[0], 1200), blockSize: pourCent(PIERRE_CARTE.taille[1], 800) }}
+        onClick={surPierre}>
+        {LIEUX_CARTE.map((lieu, rang) => {
+          const [x, y] = CREUX_PIERRE[rang]!;
+          const pose = parCode.get(String(lieu.code))?.eclatObtenuLe != null && lieu.code !== eclatEnMain;
+          return <span key={String(lieu.code)} className="carte-pierre__creux" data-creux={String(lieu.code)} data-pose={pose ? 'oui' : 'non'} data-vole={lieu.code === eclatPose ? 'oui' : 'non'}
+            style={enStyle({ left: `${String(50 + x * 0.5)}%`, top: `${String(50 + y * 0.72)}%`,
+              '--dx': String((lieu.rond[0] - PIERRE_CARTE.centre[0]) / 1200), '--dy': String((lieu.rond[1] - PIERRE_CARTE.centre[1]) / 800) })}>
+            {pose ? <img src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} /> : null}
+          </span>;
         })}
-        {conclusionAccessible ? (
-          <g data-conclusion-centrale-groupe="pierre">
-            <circle cx={ANCRE_CONCLUSION[0]} cy={ANCRE_CONCLUSION[1]} r={RAYON_SCEAU + 11} fill="var(--parchemin)" stroke="var(--soleil)" strokeWidth={7} />
-            <circle data-conclusion-centrale="pierre" data-ancre-raster="600,470" cx={ANCRE_CONCLUSION[0]} cy={ANCRE_CONCLUSION[1]} r={rayonPrise} fill="var(--parchemin)" fillOpacity={0} role="button" tabIndex={0} aria-label="La Pierre des Mots est entière" style={{ cursor: 'pointer' }} onClick={surChoisirConclusion} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') surChoisirConclusion(); }} />
-          </g>
-        ) : null}
-        {surAllerMaths === undefined ? null : <g data-destination="mathematiques">
-          <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
-            {/* Même gabarit que les cartouches des régions (18 déc. 2026) : même corps, même trait. */}
-            <circle cx={600} cy={ANCRE_MATHS_Y} r={RAYON_SCEAU} fill="var(--soleil)" stroke="var(--trait)" strokeWidth={6} />
-            <SceauJouer x={600} y={ANCRE_MATHS_Y} calme={animationsDesactivees} />
-            <rect x={482} y={140} width={LARGEUR_CARTOUCHE} height={96} rx={14} fill="var(--parchemin)" stroke="var(--trait)" strokeWidth={3} />
-            <text x={600} y={180} textAnchor="middle" fontSize={CORPS_NOM} fill="var(--trait)">La Vallée</text>
-            <text x={600} y={214} textAnchor="middle" fontSize={CORPS_NOM} fill="var(--trait)">des Nombres</text>
-          </g>
-          <rect x={438} y={ANCRE_MATHS_Y - RAYON_SCEAU - 10} width={324} height={Math.max(248 - ANCRE_MATHS_Y + RAYON_SCEAU, rayonPrise * 2)} rx={22}
-            fill="transparent" role="button" tabIndex={0} aria-label="Entrer dans la Vallée des Nombres" style={{ cursor: 'pointer' }}
-            onClick={surAllerMaths} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); surAllerMaths(); } }} />
-        </g>}
-      </Parchemin>
+      </button>
+      {lieux.map(({ lieu, etat }) => <div key={String(lieu.code)} className="carte-lieu" data-region={String(lieu.code)} data-region-etat={etat}
+        data-choisi={lieu.code === choisie ? 'oui' : 'non'} data-ancre-raster={lieu.rond.join(',')} style={ancre(lieu.rond)}>
+        <button type="button" className="carte-lieu__prise" style={CIBLE} aria-label={`${lieu.libelle}, ${ETAT_DIT[etat]}`} aria-pressed={lieu.code === choisie} onClick={() => surChoisir(lieu.code)}>
+          <span className="carte-lieu__rond">
+            {etat === 'terminee' ? <img src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} /> : etat === 'ouverte' ? <PictoJouer sceau /> : <PictoBientot />}
+          </span>
+          <span className="carte-lieu__nom">{lieu.libelle}{etat === 'voilee' ? <small data-region-bientot="oui">Bientôt</small> : null}</span>
+        </button>
+      </div>)}
+      {surAllerMaths === undefined ? null : <div className="carte-lieu" data-destination="mathematiques" data-region-etat="ouverte" style={ancre(VALLEE_CARTE)}>
+        <button type="button" className="carte-lieu__prise" style={CIBLE} data-depart="mathematiques" aria-label="Entrer dans la Vallée des Nombres" onClick={surAllerMaths}>
+          <span className="carte-lieu__rond" style={{ backgroundImage: `url("${urlAsset('assets/mathematiques/chemins/riviere.webp')}")`, backgroundSize: '260%', backgroundPosition: '50% 60%' }} />
+          <span className="carte-lieu__nom">La Vallée des Nombres</span>
+        </button>
+      </div>}
+      {marche === undefined ? null : <span className="carte-marcheur" data-cote={marche.rond[0] < 300 ? 'droite' : 'gauche'} style={ancre(marche.rond)} aria-hidden="true"><PortraitDeGobi stade={stadeGobi} /></span>}
     </div>
-  );
+  </section>;
 }

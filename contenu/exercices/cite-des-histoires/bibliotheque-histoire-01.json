@@ -42,7 +42,16 @@
           "motsCles": [
             "Gobi",
             "idée"
-          ]
+          ],
+          "aRelire": [
+            "Ce matin, Gobi a une idée : un bon pain pour Filou !"
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 24,
+            "bas": 97,
+            "largeur": 15
+          }
         },
         {
           "id": "c12",
@@ -56,6 +65,9 @@
           "reponse": "q12-a",
           "motsCles": [
             "bol"
+          ],
+          "aRelire": [
+            "Dans un grand bol, il y a de la farine et du sel."
           ]
         },
         {
@@ -71,6 +83,9 @@
           "motsCles": [
             "four",
             "chaud"
+          ],
+          "aRelire": [
+            "Le four est très chaud."
           ]
         },
         {
@@ -87,6 +102,9 @@
             "avant",
             "où",
             "pain"
+          ],
+          "aRelire": [
+            "Puis le pain est dans le four."
           ]
         },
         {
@@ -102,7 +120,16 @@
           "motsCles": [
             "où",
             "porte"
-          ]
+          ],
+          "aRelire": [
+            "Gobi porte le pain sur la table."
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/objet-pain.webp",
+            "x": 50,
+            "bas": 67,
+            "largeur": 13
+          }
         },
         {
           "id": "c16",
@@ -117,7 +144,16 @@
           "motsCles": [
             "pain",
             "pour"
-          ]
+          ],
+          "aRelire": [
+            "Ce matin, Gobi a une idée : un bon pain pour Filou !"
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/filou.png",
+            "x": 76,
+            "bas": 97,
+            "largeur": 13
+          }
         }
       ],
       "options": [

@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Sur un nénuphar, une grenouille verte écoute le gros canard.",
@@ -37,15 +37,30 @@
             "grenouille-5"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
-          ]
+            "phrase",
+            "cache",
+            "refais"
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/coffre/objets/nenuphar-marais.png",
+                "x": 480,
+                "y": 610,
+                "hauteur": 130
+              },
+              {
+                "asset": "assets/decoupes/grenouille.webp",
+                "x": 480,
+                "y": 560,
+                "hauteur": 110
+              }
+            ]
+          }
         },
         {
           "id": "c2",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que le poisson orange est sous le pont du lac ?",
@@ -58,15 +73,14 @@
             "poisson-6"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
+            "phrase",
+            "cache",
+            "refais"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Il y a un gros orage sur le lac ce soir !",
@@ -77,10 +91,9 @@
             "orage-4"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
+            "phrase",
+            "cache",
+            "refais"
           ]
         }
       ],
@@ -161,7 +174,8 @@
           "intrus": false
         }
       ],
-      "competence": "comp.phrase.completee"
+      "competence": "comp.phrase.completee",
+      "cacherLaPhrase": true
     }
   }
 }

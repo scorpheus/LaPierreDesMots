@@ -51,6 +51,23 @@ https://claude.ai/artifact/JbyCrAyQqK14CXxdMWyHTd.
 - [ ] `bouton-cite` : La Cité des Histoires
 - [ ] `bouton-vallee` : La Vallée des Nombres
 - [ ] `sceau-bientot` : Bientôt, région fermée
+- [ ] `luciole-jaune` : La luciole jaune
+- [ ] `cadeau` : Le cadeau
+- [ ] `abeille-fleur-rouge` : L’abeille sur la fleur rouge
+- [ ] `chat-gris-table` : Le chat gris sous la table
+- [ ] `gateau-fete` : Le gâteau de fête
+- [ ] `canard` : Le canard
+- [ ] `poisson-orange` : Le poisson orange
+- [ ] `orage` : L’orage
+- [ ] `enfant-ballon-rouge` : L’enfant au ballon rouge
+- [ ] `oncle-manteau` : L’oncle en manteau
+- [ ] `nid-feuilles` : Le nid de feuilles
+- [ ] `ours-hiver` : Les ours en hiver
+- [ ] `arbres-automne` : Les arbres d’automne
+- [ ] `noix-champignons` : Les noix et les champignons
+- [ ] `voiture-jaune-gare` : La voiture jaune et la gare
+- [ ] `cle-rouge` : La clé rouge
+- [ ] `filou-lunettes` : Filou avec ses lunettes
 
 ## La carte, l’histoire, le campement, le coffre (6)
 
@@ -368,4 +385,145 @@ Un petit bouton carré de la carte.
 
 ```text
 A small square button picture for a French reading game for a 7-year-old child: a soft fluffy grey-blue cloud of mist sleeping peacefully, with a very faint path disappearing into it. One single clear subject, large and centered, simple strong silhouette, easy to recognise at 48 pixels on a tablet, very simple soft background that fills the whole square. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm natural colours, cozy and kind, not shiny 3D, not flat vector, not photographic. Square format, 1 by 1. No text, no letters, no numbers, no logo, no signature, no frame, no border.
+```
+
+## Les phrases à refaire (17)
+
+Une fois détourées, elles vont dans `contenu/assets/decoupes/<nom>.webp` et se branchent par le champ `tableau` de leur phrase.
+Image à joindre pour `filou-lunettes` : `contenu/assets/compagnons/filou.png`.
+
+### La luciole jaune (`luciole-jaune`)
+
+Le dessin d’une phrase refaite, exercice E78.
+
+```text
+A small picture for a French reading game for a 7-year-old child: a small smiling firefly with a glowing yellow belly, dancing in the air. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### Le cadeau (`cadeau`)
+
+Le dessin d’une phrase refaite, exercice E78.
+
+```text
+A single object for a French reading game for a 7-year-old child: a wrapped gift box with a big red ribbon. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### L’abeille sur la fleur rouge (`abeille-fleur-rouge`)
+
+Le dessin d’une phrase refaite, exercice E103.
+
+```text
+A small picture for a French reading game for a 7-year-old child: a cheerful bee dancing just above one big red flower. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### Le chat gris sous la table (`chat-gris-table`)
+
+Le dessin d’une phrase refaite, exercice E103.
+
+```text
+A small picture for a French reading game for a 7-year-old child: a grey cat sitting under a small wooden table. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### Le gâteau de fête (`gateau-fete`)
+
+Le dessin d’une phrase refaite, exercice E103.
+
+```text
+A single object for a French reading game for a 7-year-old child: a big round birthday cake with candles, no number. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Le canard (`canard`)
+
+Le dessin d’une phrase refaite, exercice E85 et E112.
+
+```text
+A small picture for a French reading game for a 7-year-old child: a plump white duck swimming, seen from the side. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### Le poisson orange (`poisson-orange`)
+
+Le dessin d’une phrase refaite, exercice E85.
+
+```text
+A small picture for a French reading game for a 7-year-old child: an orange fish seen from the side. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### L’orage (`orage`)
+
+Le dessin d’une phrase refaite, exercice E85 et E117.
+
+```text
+A single object for a French reading game for a 7-year-old child: a big dark storm cloud with one yellow lightning bolt. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### L’enfant au ballon rouge (`enfant-ballon-rouge`)
+
+Le dessin d’une phrase refaite, exercice E112.
+
+```text
+A small picture for a French reading game for a 7-year-old child: a child holding one round red ball. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### L’oncle en manteau (`oncle-manteau`)
+
+Le dessin d’une phrase refaite, exercice E112.
+
+```text
+A small picture for a French reading game for a 7-year-old child: a kind man wearing a long winter coat and gloves. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### Le nid de feuilles (`nid-feuilles`)
+
+Le dessin d’une phrase refaite, exercice E90.
+
+```text
+A single object for a French reading game for a 7-year-old child: a cosy round nest made of dry leaves on the ground. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Les ours en hiver (`ours-hiver`)
+
+Le dessin d’une phrase refaite, exercice E90.
+
+```text
+A small picture for a French reading game for a 7-year-old child: two brown bears huddled together, shivering, with snow on their backs. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### Les arbres d’automne (`arbres-automne`)
+
+Le dessin d’une phrase refaite, exercice E90.
+
+```text
+A small picture for a French reading game for a 7-year-old child: three tall trees with red and yellow leaves. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### Les noix et les champignons (`noix-champignons`)
+
+Le dessin d’une phrase refaite, exercice E117.
+
+```text
+A small picture for a French reading game for a 7-year-old child: walnuts and small mushrooms half hidden under autumn leaves. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### La voiture jaune et la gare (`voiture-jaune-gare`)
+
+Le dessin d’une phrase refaite, exercice E125.
+
+```text
+A small picture for a French reading game for a 7-year-old child: a small yellow car parked in front of a little train station, no sign. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+### La clé rouge (`cle-rouge`)
+
+Le dessin d’une phrase refaite, exercice E125.
+
+```text
+A single object for a French reading game for a 7-year-old child: one big old-fashioned red key. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Filou avec ses lunettes (`filou-lunettes`)
+
+Le dessin d’une phrase refaite, exercice E125. Joins l’image de Filou à ta demande.
+
+```text
+A small picture for a French reading game for a 7-year-old child: the same fennec fox as the attached picture, now wearing round black glasses and reading a book. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
 ```

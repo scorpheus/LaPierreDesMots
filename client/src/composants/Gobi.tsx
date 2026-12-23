@@ -129,8 +129,6 @@ export interface ProprietesGobi {
   readonly animation?: EtatAnimationGobi;
   /** Taille du dessin, en pixels. 64 dans la bulle d'aide, davantage au campement. */
   readonly taille?: number;
-  /** Au campement, transforme le portrait en entrée explicite vers l'historique des stades. */
-  readonly surVoirEvolutions?: (() => void) | null;
 }
 
 /** Ce que Gobi dit quand personne ne lui a rien demandé. Aucun de ces textes n'est un reproche. */
@@ -250,8 +248,7 @@ export function Gobi({
   personnages = [],
   explication = null,
   animation: animationDemandee = 'repos',
-  taille = 64,
-  surVoirEvolutions = null
+  taille = 64
 }: ProprietesGobi): ReactElement {
   // ── R46 — LA RÉSOLUTION EST EXPLICITE, ET SES TROIS ISSUES SONT NOMMÉES ─────────────────
   //
@@ -330,18 +327,7 @@ export function Gobi({
           rayonnant au ventre. Le corps ne change pas de stade en stade — seule la parure
           pousse, et seul le geste change d'un état d'animation à l'autre. */}
       {compagnon === null ? (
-        surVoirEvolutions === null ? dessinDeGobi : (
-          <button
-            type="button"
-            className="cible gobi-evolutions-bouton"
-            data-ouvrir-evolutions-gobi="oui"
-            aria-label="Voir les évolutions de Gobi"
-            onClick={surVoirEvolutions}
-          >
-            {dessinDeGobi}
-            <span>Ses évolutions</span>
-          </button>
-        )
+        dessinDeGobi
       ) : (
         <span className="compagnon-portrait compagnon-portrait--aide" data-aideur={compagnon.code}>
           <img src={urlAsset(compagnon.asset)} alt="" draggable={false} />

@@ -73,6 +73,14 @@
   animation: pierre-derive-cible var(--derive-duree) ease-in-out var(--derive-delai) infinite;
 }
 
+/* T81 — la cible refusée se voit et se lit : cadre en pointillé, et elle cesse de bouger. */
+[data-moteur='attrape'] .attrape-cible[data-refusee='oui'] {
+  outline: 4px dashed #e8740c;
+  outline-offset: 3px;
+}
+
+[data-derive='oui']:has(> [data-refusee='oui']) { animation-play-state: paused; }
+
 /* ── Le pied : retour bienveillant (l'étape est dans la barre de consigne, T10) ──────────────────────────────────── */
 
 .attrape-controles {

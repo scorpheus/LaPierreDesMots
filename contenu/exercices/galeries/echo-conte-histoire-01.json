@@ -41,6 +41,9 @@
             "gobi",
             "trouve",
             "pot"
+          ],
+          "aRelire": [
+            "Il trouve un pot brun et un bol bleu."
           ]
         },
         {
@@ -57,7 +60,16 @@
             "où",
             "marche",
             "gobi"
-          ]
+          ],
+          "aRelire": [
+            "Gobi marche dans la grotte."
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 38,
+            "bas": 84,
+            "largeur": 15
+          }
         },
         {
           "id": "c2",
@@ -73,6 +85,9 @@
             "pot",
             "brun",
             "bleu"
+          ],
+          "aRelire": [
+            "Il trouve un pot brun et un bol bleu."
           ]
         },
         {
@@ -89,6 +104,9 @@
             "bol",
             "brun",
             "bleu"
+          ],
+          "aRelire": [
+            "Il trouve un pot brun et un bol bleu."
           ]
         },
         {
@@ -105,6 +123,9 @@
             "trouve",
             "bol",
             "balle"
+          ],
+          "aRelire": [
+            "Il trouve un pot brun et un bol bleu."
           ]
         },
         {
@@ -119,6 +140,9 @@
           "reponse": "q11-a",
           "motsCles": [
             "pot"
+          ],
+          "aRelire": [
+            "Dans le pot, il y a de la soupe !"
           ]
         },
         {
@@ -135,6 +159,9 @@
             "où",
             "porte",
             "pot"
+          ],
+          "aRelire": [
+            "Gobi porte le pot sur le feu."
           ]
         },
         {
@@ -150,6 +177,10 @@
           "motsCles": [
             "qui",
             "répète"
+          ],
+          "aRelire": [
+            "Une voix répète : « Bon ! Bon ! »",
+            "C’est l’écho de la grotte !"
           ]
         }
       ],

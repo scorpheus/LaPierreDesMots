@@ -50,12 +50,13 @@
  *   - **toute cible fait au moins 64 px** — la classe `.cible` le pose, jamais un nombre recopié.
  */
 
-import { MessageStable } from '../../composants/MessageStable.js';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 import type { ActionAttrape, ContenuAttrape, EtatAttrape } from '@pierre/partage';
+import { expliquerRefusAttrape } from '@pierre/partage';
 import { useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
@@ -83,16 +84,6 @@ import { TexteColore } from '../../lecture/TexteColore.js';
 
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
 const PERIODE_BATTEMENT_MS = 1000;
-
-/**
- * CE QUE LE REFUS DIT — jamais la cible attendue (v2 § 5.4, même discipline que `phrase`).
- */
-const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
-  'cible-intruse': 'Ce n’est pas la bonne cible à attraper.',
-  'cible-hors-consigne': 'Cette cible n’est pas demandée pour l’instant.',
-  'cible-deja-attrapee': 'Cette cible est déjà attrapée.',
-  'cible-inconnue': 'Ce n’est pas la bonne cible à attraper.',
-};
 
 /** Hachage pur et stable — aucun `Math.random`, aucun `Date.now` (règle non négociable). */
 function hacher(texte: string): number {
@@ -453,11 +444,7 @@ export function MoteurAttrape(
   );
 
   const etape = etat.etapes[etat.indexEtape];
-  const ciblesDeLEtape = useMemo(() => {
-    if (etape === undefined) return [];
-    const ids = new Set(etape.restantes);
-    return contenu.cibles.filter((cible) => ids.has(cible.id));
-  }, [contenu.cibles, etape]);
+  const regle = contenu.consignes[etat.indexEtape]?.texte ?? '';
 
   // --- la typographie de lecture ---------------------------------------------
   const reglages = useReglagesLecture();
@@ -599,8 +586,11 @@ export function MoteurAttrape(
 
   const etiquetteRefusee = etat.dernierRefus === null ? null : etat.dernierRefus.cible;
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
-  const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+  // T81 : la phrase parle du mot que l'enfant vient de toucher. Gobi la dit ; monté seul, le pied l'écrit.
+  const messageDeRefus = etat.dernierRefus === null ? '' : expliquerRefusAttrape({
+    contenu, indexEtape: etat.indexEtape, cible: etat.dernierRefus.cible, motif: etat.dernierRefus.motif,
+  });
+  const ditParGobi = useExplicationRefus(messageDeRefus === '' ? null : messageDeRefus, marqueRefusCourante);
 
   return (
     <DispositionMoteur
@@ -613,10 +603,10 @@ export function MoteurAttrape(
       regle={
         <RegleDuMoment
           moteur="attrape"
-          cle={etat.indexEtape}
-          texte={ciblesDeLEtape.length === 0
-            ? 'Cible suivante'
-            : `Attrape : ${ciblesDeLEtape.map((cible) => cible.libelle).join(' · ')}`}
+          // T80 : la phrase écrite pour l'exercice, plus la liste des réponses. Le cadre s'allume
+          // quand la règle change, pas quand une étape de même règle prend la suite.
+          cle={regle}
+          texte={regle}
           animationsDesactivees={animationsDesactivees}
         />
       }
@@ -768,7 +758,7 @@ export function MoteurAttrape(
               data-animations={animationsDesactivees ? 'calmes' : 'vives'}
               className="attrape-retour"
             >
-              <MessageStable messages={Object.values(MESSAGES_DE_REFUS)}>{messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus}</MessageStable>
+              {ditParGobi || messageDeRefus === '' ? (etat.aide?.texte ?? '') : messageDeRefus}
             </p>
 
             <p role="status" aria-live="polite" data-annonce="coloriage" className="attrape-annonce">

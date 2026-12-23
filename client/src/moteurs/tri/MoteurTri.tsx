@@ -24,8 +24,8 @@
  *   4. **le mot atterrit DANS le réceptacle** — chaque réceptacle réserve, dès le départ, une
  *      `Fente` (`../commun/fentes.js`, le module commun des fentes) par
  *      élément qui lui est destiné ; le vol vise le CENTRE MESURÉ de cette fente ;
- *   5. **le refus est une oscillation centrée** — porteur qui centre, bouton qui oscille,
- *      propriétés disjointes (R54) ;
+ *   5. **l'erreur se voit** (T81) — le mot va dans le panier choisi, ses lettres utiles
+ *      s'allument, Gobi dit quoi regarder, puis le mot revient (`mot-essaye.ts`) ;
  *   6. **un second chemin, le glisser** — `tri` a de VRAIES destinations (2-3 réceptacles),
  *      contrairement à `phrase` qui n'en a qu'une : le glisser y a donc un sens. Repris de
  *      `../place/MoteurPlace.js` : `PointerSensor`, `activationConstraint: { distance: 8 }`,
@@ -48,7 +48,7 @@
  *
  * TROIS INVARIANTS DE RENDU, inchangés et opposables :
  *   - aucun `data-etat="echec"` n'est émis ici, ni ailleurs (R14) ;
- *   - aucun rouge sur un refus : la cible oscille, elle ne se colore pas ;
+ *   - aucun rouge sur un refus : le mot essayé est bordé d'orange, puis il revient ;
  *   - toute cible fait au moins 64 px (`var(--cible-min)`).
  *
  * ── R49 — LA CONSIGNE N'EST PLUS RÉPÉTÉE ICI ──────────────────────────────────────────────────
@@ -67,7 +67,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { CSSProperties, ReactElement } from 'react';
 import { DndContext, PointerSensor, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
-import type { ActionTri, ContenuTri, EtatTri } from '@pierre/partage';
+import { expliquerRefusTri } from '@pierre/partage';
+import type { ActionTri, ContenuTri, EtatTri, ExplicationTri } from '@pierre/partage';
 
 import { SceneDecor } from '../../habillages/SceneDecor.js';
 import type { RegionAllumee } from '../../habillages/SceneDecor.js';
@@ -87,11 +88,15 @@ import type {
   TransformeDecor,
 } from '../../habillages/emplacements.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { MOTS_PAR_RANGEE_MAX, alignementTolere, plusGrandAlignement, semerEnQuinconce } from './semis.js';
 import { ZoneDeLecture, useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import type { ProprietesMoteur } from '../types.js';
 import { Fente, JetonEnVol, centreDuReceptacle } from '../commun/fentes.js';
 import type { VolDuJeton } from '../commun/fentes.js';
+import { LettresAllumees } from '../commun/lettres-allumees.js';
+import { useRefusNouveau } from '../commun/refus-nouveau.js';
+import { useMotEssaye } from './mot-essaye.js';
 import { decouperEnVagues, policesChargees, vagueDeLEtape } from '../commun/vagues.js';
 import './tri.css';
 import { ROLE_QUESTION, ROLE_REPONSE } from '../../activite/Question.js';
@@ -151,16 +156,8 @@ const ZOOM_DECOR_TRI = 1.2;
 
 const DUREE_VOL_MS = 320;
 
-/**
- * CE QUE LE REFUS DIT — jamais ce qui a raté, jamais le mot attendu (v2 § 5.4, R58).
- */
-const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
-  'mauvais-receptacle': 'On cherche un autre endroit pour ce mot.',
-  'element-hors-consigne': 'On garde ce mot pour une autre fois.',
-  'element-deja-range': 'Ce mot est déjà rangé.',
-  'element-inconnu': 'On cherche un mot à ranger.',
-  'receptacle-inconnu': 'On cherche un endroit où ranger.',
-};
+/** Plus long, le mot se lit dans le panier ; sa ligne de geste passerait sur deux lignes. */
+const LONGUEUR_CITABLE = 20;
 
 /** La boîte englobante d'un polygone, dans le repère où il est exprimé. */
 function bornesDuPolygone(
@@ -319,8 +316,8 @@ interface ProprietesElementFlottant {
   readonly emplacement: Emplacement | null;
   readonly saisi: boolean;
   readonly range: boolean;
-  readonly enRefus: boolean;
-  readonly marqueRefus: number;
+  /** Le mot est au panier de l'erreur, ou en chemin : sa place reste, vide (T81). */
+  readonly parti: boolean;
   readonly aidee: boolean;
   onTaper(element: ElementTri, evenement: { clientX: number; clientY: number }): void;
 }
@@ -342,8 +339,7 @@ function ElementFlottant({
   emplacement,
   saisi,
   range,
-  enRefus,
-  marqueRefus,
+  parti,
   aidee,
   onTaper,
 }: ProprietesElementFlottant): ReactElement {
@@ -352,7 +348,6 @@ function ElementFlottant({
 
   const classes = ['cible'];
   if (aidee) classes.push('aide-cible');
-  if (enRefus) classes.push('oscillation');
 
   const glisse =
     transform === null ? '' : ` translate3d(${String(transform.x)}px, ${String(transform.y)}px, 0)`;
@@ -360,8 +355,8 @@ function ElementFlottant({
   return (
     <span
       data-porte-element={element.id}
-      // Le porteur centre le mot sur son emplacement et porte le glisser ; l'oscillation du
-      // refus est sur le bouton, donc aucune image-clé ne lui reprend cette transformation (R54).
+      data-parti={parti ? 'oui' : 'non'}
+      // Le porteur centre le mot sur son emplacement et porte le glisser (R54).
       style={
         emplacement === null
           ? transform === null
@@ -376,7 +371,6 @@ function ElementFlottant({
     >
       <button
         ref={setNodeRef}
-        key={enRefus ? `${element.id}-${String(marqueRefus)}` : element.id}
         type="button"
         {...ROLE_REPONSE}
         className={classes.join(' ')}
@@ -416,6 +410,8 @@ interface ProprietesPanneauReceptacle {
   readonly attend: boolean;
   readonly couleur: string;
   readonly mesurerFente: (id: string) => Boite;
+  /** Le mot que l'enfant vient d'y mettre à tort, le temps de le regarder (T81). */
+  readonly essai: { readonly mot: string; readonly allumees: ExplicationTri['allumees'] } | null;
   onDeposer(evenement: { clientX: number; clientY: number }): void;
   brancherFente(id: string, noeud: HTMLElement | null): void;
 }
@@ -430,6 +426,7 @@ function PanneauReceptacle({
   aidee,
   couleur,
   mesurerFente,
+  essai,
   onDeposer,
   brancherFente,
 }: ProprietesPanneauReceptacle): ReactElement {
@@ -497,6 +494,12 @@ function PanneauReceptacle({
           />
         ))}
       </button>
+      {/* Posé par-dessus, hors du flux : ni le panier ni les mots ne bougent. */}
+      {essai === null ? null : (
+        <span className="tri-mot-essaye" data-mot-essaye="oui" aria-hidden="true">
+          <LettresAllumees mot={essai.mot} places={essai.allumees} />
+        </span>
+      )}
     </div>
   );
 }
@@ -980,14 +983,30 @@ export function MoteurTri(
     [contenu.receptacles],
   );
 
-  const elementRefuse = etat.dernierRefus === null ? null : etat.dernierRefus.element;
   // T42 : l'aide montre le mot ET son panier.
   const cibleAide = etat.aide?.cible ?? null;
   const panierAide = cibleAide === null ? null
     : (contenu.elements.find((e) => e.id === cibleAide)?.receptacleAttendu ?? null);
-  const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
-  const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+
+  // --- l'erreur se voit, Gobi dit quoi regarder (T81) -------------------------
+  const { refus, marque: marqueDuRefus } = useRefusNouveau(etat.dernierRefus);
+  const explication = refus === null ? null : expliquerRefusTri(etat);
+  const gobiParle = useExplicationRefus(explication?.texte ?? null, marqueDuRefus);
+  const deposeEnGlissant = useRef(false);
+  const essaye = useMotEssaye({
+    refus,
+    marque: marqueDuRefus,
+    racine,
+    texteDe: (id) => elementsParId.get(id)?.libelle ?? '',
+    dureeVolMs: DUREE_VOL_MS,
+    sansVol: animationsDesactivees,
+    glisse: deposeEnGlissant,
+  });
+  const motEssaye = essaye === null ? '' : (elementsParId.get(essaye.element)?.libelle ?? '');
+  const volMontre = essaye?.vol ?? vol;
+  /** Ce que la scène écrit elle-même : l'aide, ou le refus quand Gobi n'est pas là pour le dire. */
+  const messageDeScene =
+    explication === null ? (etat.aide === null ? '' : (etat.aide.texte ?? 'Gobi te guide.')) : gobiParle ? '' : explication.texte;
 
   /** Vise la fente de CET élément, dans SON réceptacle — quel que soit celui qu'on a tapé. Le
    * vol ne se joue que si `nbAcquis` grandit, donc un dépôt refusé ne consomme jamais la visée. */
@@ -1021,6 +1040,7 @@ export function MoteurTri(
     (receptacleId: string, evenement: { clientX: number; clientY: number }) => {
       if (etat.elementSaisi === null) return;
       viser(etat.elementSaisi);
+      deposeEnGlissant.current = false;
       jouer({ type: 'deposer', element: etat.elementSaisi, receptacle: receptacleId }, evenement);
     },
     [etat.elementSaisi, viser, jouer],
@@ -1043,6 +1063,7 @@ export function MoteurTri(
       const receptacleId = String(evenement.over.id);
       // Pas de vol ici : le glisser a déjà montré le trajet sous le doigt. Un second vol par-
       // dessus rejouerait le même trajet et paraîtrait faux.
+      deposeEnGlissant.current = true;
       emettre({ type: 'deposer', element: elementId, receptacle: receptacleId });
     },
     [emettre],
@@ -1098,8 +1119,7 @@ export function MoteurTri(
                     emplacement={modeGrille ? null : (emplacementParElement.get(element.id) ?? null)}
                     saisi={etat.elementSaisi === element.id}
                     range={etat.acquis[element.id] !== undefined}
-                    enRefus={!animationsDesactivees && elementRefuse === element.id}
-                    marqueRefus={marqueRefusCourante}
+                    parti={essaye?.element === element.id}
                     aidee={etat.aide?.cible === element.id}
                     onTaper={taperElement}
                   />
@@ -1122,6 +1142,9 @@ export function MoteurTri(
                     // les deux teintes neutres (`gris`, `blanc`) qui se confondraient avec le fond.
                     couleur={couleurDeRegion(habillage, rang)}
                     mesurerFente={modeGrille ? mesurerFenteEnGrille : mesurerFente}
+                    essai={essaye?.phase === 'panier' && essaye.receptacle === receptacle.id
+                      ? { mot: motEssaye, allumees: explication?.allumees ?? [] }
+                      : null}
                     onDeposer={(evenement) => {
                       deposerDans(receptacle.id, evenement);
                     }}
@@ -1133,19 +1156,17 @@ export function MoteurTri(
               </div>
             </div>
 
-            {/* Le mot qui traverse atterrit DANS la fente, jamais au-dessus. */}
-            {vol === null ? null : (
-              <div key={vol.marque} className="tri-vol">
-                <JetonEnVol vol={vol} dureeMs={DUREE_VOL_MS} />
+            {/* Le mot qui traverse atterrit DANS la fente ; mal rangé, il va au panier et revient. */}
+            {volMontre === null ? null : (
+              <div key={`${essaye === null ? 'range' : 'essai'}-${String(volMontre.marque)}`} className="tri-vol">
+                <JetonEnVol vol={volMontre} dureeMs={DUREE_VOL_MS} />
               </div>
             )}
 
             {/* Retour immédiat, posé sur l'image : il ne prend pas de hauteur à la scène, qui
                 « sautait » à chaque refus quand il vivait dans un pied. */}
-            {(messageDeRefus !== '' || etat.aide !== null) && (
-              <div className="tri-message" data-message-tri="visible">
-                {messageDeRefus !== '' ? messageDeRefus : (etat.aide?.texte ?? 'Gobi te guide.')}
-              </div>
+            {messageDeScene !== '' && (
+              <div className="tri-message" data-message-tri="visible">{messageDeScene}</div>
             )}
           </div>
         }
@@ -1165,18 +1186,20 @@ export function MoteurTri(
               aria-live="polite"
               {...ROLE_QUESTION}
             >
-              <TexteColore texte={etat.elementSaisi === null
-                ? 'Touche un mot pour le prendre.'
-                : 'Maintenant, touche l’endroit où il va.'} />
+              <TexteColore texte={etat.elementSaisi !== null
+                ? 'Maintenant, touche l’endroit où il va.'
+                : essaye !== null && motEssaye.length <= LONGUEUR_CITABLE
+                  ? `Regarde bien « ${motEssaye} ».`
+                  : 'Touche un mot pour le prendre.'} />
             </p>
             <div className="tri-annonce" data-plateau="messages">
               <p
                 role="status"
                 aria-live="polite"
-                data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
+                data-refus-texte={explication === null ? 'non' : 'oui'}
                 data-animations={animationsDesactivees ? 'calmes' : 'vives'}
               >
-                {messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus}
+                {messageDeScene}
               </p>
             </div>
           </>

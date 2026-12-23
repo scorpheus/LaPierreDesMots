@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les deux intrus portent le digramme jumeau `ou` : `loup` et `four`. Quatre consignes, cibles disjointes.",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les deux intrus portent le digramme jumeau `ou` : `loup` et `four`. Quatre consignes, cibles disjointes. T80 (23 déc. 2026, accord du parent) : toutes les étapes d’une même règle portent la même phrase, et toute cible qui y répond se prend dans l’ordre voulu par l’enfant.",
   "id": "marais-jumeau-poissons-attrape-02",
-  "version": 1,
+  "version": 2,
   "titre": "Les poissons du son de noir",
   "competences": [
     "gph.digramme.oi"
@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Attrape les poissons où tu entends le même son que dans « noir ».",
+          "texte": "Attrape les poissons avec le son oi comme dans « noir ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -33,14 +33,13 @@
           ],
           "motsCles": [
             "attrape",
-            "poisson",
             "son",
             "noir"
           ]
         },
         {
           "id": "c2",
-          "texte": "Attrape les autres poissons où tu entends le même son que dans « noir ».",
+          "texte": "Attrape les poissons avec le son oi comme dans « noir ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -49,14 +48,13 @@
           ],
           "motsCles": [
             "attrape",
-            "poisson",
             "son",
             "noir"
           ]
         },
         {
           "id": "c3",
-          "texte": "Attrape le poisson où tu lis poire.",
+          "texte": "Attrape les poissons avec le son oi comme dans « noir ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -64,13 +62,13 @@
           ],
           "motsCles": [
             "attrape",
-            "poisson",
-            "poire"
+            "son",
+            "noir"
           ]
         },
         {
           "id": "c4",
-          "texte": "Attrape le poisson où tu lis toit.",
+          "texte": "Attrape les poissons avec le son oi comme dans « noir ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -78,8 +76,8 @@
           ],
           "motsCles": [
             "attrape",
-            "poisson",
-            "toit"
+            "son",
+            "noir"
           ]
         }
       ],

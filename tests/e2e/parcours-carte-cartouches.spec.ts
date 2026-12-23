@@ -1,77 +1,63 @@
 import { expect, test } from './invariants.js';
 import { choisirLeProfil, preparer } from './qa-outils.js';
 
-for (const format of [{ width: 1536, height: 1200 }, { width: 360, height: 640 }]) {
-  test(`les six cartouches restent à l’intérieur du parchemin en ${format.width}×${format.height}`, async ({ page }) => {
-    await page.setViewportSize(format);
-    await preparer(page);
-    await choisirLeProfil(page);
-    const carte = page.locator('[data-parchemin] > svg');
-    await expect(carte.locator('[data-region] [data-cadre-cartouche]')).toHaveCount(6);
-    const coupes = await carte.evaluate((svg) => {
-      const contour = svg.querySelector<SVGPathElement>(':scope > path')!;
-      return [...svg.querySelectorAll<SVGRectElement>('[data-region] [data-cadre-cartouche]')].flatMap((cartouche) => {
-        const boite = cartouche.getBBox();
-        // Les deux traits sont centrés sur leur chemin : réserver leurs demi-épaisseurs.
-        const marge = (Number.parseFloat(getComputedStyle(contour).strokeWidth)
-          + Number.parseFloat(getComputedStyle(cartouche).strokeWidth)) / 2;
-        const coins = [
-          [boite.x - marge, boite.y - marge],
-          [boite.x + boite.width + marge, boite.y - marge],
-          [boite.x - marge, boite.y + boite.height + marge],
-          [boite.x + boite.width + marge, boite.y + boite.height + marge],
-        ];
-        return coins.every(([x, y]) => contour.isPointInFill(new DOMPoint(x, y)))
-          ? [] : [cartouche.closest('[data-region]')!.getAttribute('data-region')];
-      });
-    });
-    expect(coupes, 'le bord du papier ne doit recouvrir aucun cartouche').toEqual([]);
-  });
-}
-
 /*
  * 18 déc. 2026, le parent sur la carte du monde : « le texte n'est pas à la bonne taille, par
  * exemple "le marais jumeau", et on ne voit pas la progression, on voit à peine les chiffres ».
- * Mesuré sur l'ancien gabarit : « Le Marais Jumeau » dépassait son cadre de 196 px, et son cadre
- * recouvrait le chiffre des Galeries. Ce cas exige, dans les deux formats extrêmes : chaque nom et
- * chaque avancement DANS son cadre, aucun cadre sur un autre ni sur le sceau d'une autre région,
- * et un avancement d'au moins 16 px à l'écran.
+ * T70 (23 déc.) : les cartouches du SVG sont devenus un rond et un nom par lieu, posés sur le dessin
+ * peint, et l'avancement se lit dans la fiche. Ce que ce fichier exigeait reste exigé : chaque nom
+ * entier dans son cadre, aucun nom sur un autre ni sur le rond d'un autre lieu, rien hors de
+ * l'écran ni sous la fiche, et un avancement qui se lit sans effort.
  */
-for (const format of [{ width: 1536, height: 1200 }, { width: 800, height: 1100 }, { width: 1100, height: 700 }, { width: 360, height: 640 }]) {
-  test(`chaque nom et chaque avancement tiennent dans leur cartouche, sans chevauchement, en ${format.width}×${format.height}`, async ({ page }) => {
+const FORMATS = [
+  { width: 1536, height: 1200 }, { width: 800, height: 1100 }, { width: 720, height: 1017 },
+  { width: 1100, height: 700 }, { width: 1017, height: 640 }, { width: 360, height: 640 },
+];
+
+for (const format of FORMATS) {
+  test(`chaque lieu et son nom se lisent, sans chevauchement, en ${format.width}×${format.height}`, async ({ page }) => {
     await page.setViewportSize(format);
     await preparer(page);
     await choisirLeProfil(page);
-    const carte = page.locator('[data-parchemin] > svg');
-    await expect(carte.locator('[data-region] [data-cadre-cartouche]')).toHaveCount(6);
-    const mesure = await carte.evaluate((svg) => {
-      type Boite = { x: number; y: number; width: number; height: number };
-      const dedans = (a: Boite, b: Boite): boolean => a.x >= b.x - 0.5 && a.y >= b.y - 0.5
-        && a.x + a.width <= b.x + b.width + 0.5 && a.y + a.height <= b.y + b.height + 0.5;
-      const croise = (a: Boite, b: Boite): boolean => a.x < b.x + b.width && b.x < a.x + a.width
-        && a.y < b.y + b.height && b.y < a.y + a.height;
+    await expect(page.locator('.carte-lieu[data-region]')).toHaveCount(6);
+    await expect(page.locator('[data-vue-region]')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const mesure = await page.evaluate(() => {
       const defauts: string[] = [];
-      const cadres = [...svg.querySelectorAll<SVGGElement>('[data-cartouche-region]')].map((groupe) => {
-        const code = groupe.getAttribute('data-cartouche-region')!;
-        const cadre = groupe.querySelector<SVGRectElement>('[data-cadre-cartouche]')!.getBBox();
-        for (const [nom, element] of [['nom', groupe.querySelector('[data-nom-region]')], ['avancement', groupe.querySelector('[data-avancement-region]')]] as const) {
-          if (element !== null && !dedans((element as SVGGraphicsElement).getBBox(), cadre)) defauts.push(`${code} : ${nom} hors du cadre`);
-        }
-        return { code, cadre };
+      const croise = (a: DOMRect, b: DOMRect): boolean => a.left < b.right - 1 && b.left < a.right - 1
+        && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      const fiche = document.querySelector('[data-vue-region]')!.getBoundingClientRect();
+      const lieux = [...document.querySelectorAll<HTMLElement>('.carte-lieu')].map((lieu) => {
+        const nom = lieu.querySelector<HTMLElement>('.carte-lieu__nom')!;
+        const code = lieu.dataset['region'] ?? lieu.dataset['destination'] ?? '';
+        const visible = getComputedStyle(nom).display !== 'none';
+        if (visible && (nom.scrollWidth > nom.clientWidth + 1 || nom.scrollHeight > nom.clientHeight + 1)) defauts.push(`${code} : nom hors du cadre`);
+        return { code, rond: lieu.querySelector('.carte-lieu__rond')!.getBoundingClientRect(), nom: visible ? nom.getBoundingClientRect() : null,
+          police: visible ? Number.parseFloat(getComputedStyle(nom).fontSize) : null };
       });
-      for (const [i, a] of cadres.entries()) for (const b of cadres.slice(i + 1)) {
-        if (croise(a.cadre, b.cadre)) defauts.push(`${a.code} chevauche ${b.code}`);
+      for (const [i, a] of lieux.entries()) {
+        for (const boite of [a.rond, a.nom]) {
+          if (boite === null) continue;
+          if (boite.left < -1 || boite.top < -1 || boite.right > innerWidth + 1 || boite.bottom > innerHeight + 1) defauts.push(`${a.code} sort de l’écran`);
+          if (croise(boite, fiche)) defauts.push(`${a.code} passe sous la fiche`);
+        }
+        for (const b of lieux.slice(i + 1)) {
+          if (a.nom !== null && b.nom !== null && croise(a.nom, b.nom)) defauts.push(`${a.code} chevauche ${b.code}`);
+          if (a.nom !== null && croise(a.nom, b.rond)) defauts.push(`${a.code} recouvre le rond de ${b.code}`);
+          if (b.nom !== null && croise(b.nom, a.rond)) defauts.push(`${b.code} recouvre le rond de ${a.code}`);
+        }
       }
-      for (const sceau of svg.querySelectorAll<SVGGElement>('[data-region]')) {
-        const code = sceau.getAttribute('data-region')!;
-        const cercle = sceau.querySelector<SVGCircleElement>('circle')!.getBBox();
-        for (const c of cadres) if (c.code !== code && croise(c.cadre, cercle)) defauts.push(`${c.code} recouvre le sceau de ${code}`);
-      }
-      const chiffres = [...svg.querySelectorAll<SVGTextElement>('[data-avancement-region] text')]
-        .map((texte) => texte.getBoundingClientRect().height);
-      return { defauts, plusPetitChiffre: Math.min(...chiffres) };
+      return {
+        defauts,
+        nomsVisibles: lieux.filter(({ nom }) => nom !== null).length,
+        plusPetitNom: Math.min(...lieux.flatMap(({ police }) => police ?? [])),
+        avancement: Number.parseFloat(getComputedStyle(document.querySelector('[data-reste-a-faire]')!).fontSize),
+      };
     });
     expect(mesure.defauts).toEqual([]);
-    if (format.width >= 800) expect(mesure.plusPetitChiffre, 'l’avancement se lit sans effort').toBeGreaterThanOrEqual(16);
+    // Sur un téléphone, seul le lieu choisi dit son nom sur le dessin (T28) ; la fiche le redit.
+    expect(mesure.nomsVisibles).toBe(format.width < 600 ? 1 : 7);
+    expect(mesure.avancement, 'l’avancement se lit sans effort').toBeGreaterThanOrEqual(16);
+    if (format.width >= 600) expect(mesure.plusPetitNom).toBeGreaterThanOrEqual(16);
   });
 }

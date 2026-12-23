@@ -1,16 +1,11 @@
 /**
- * R11 mesurée de bout en bout, dans le vrai navigateur — annexe T § 4 (« R11 25 interactions au
- * campement : comptage DOM `[data-interaction="libre"]`, ≥ 10 animations uniques, ≥ 6 répliques,
- * niveau T3 »). Lot L2-F.
+ * LE CAMPEMENT DANS LE VRAI NAVIGATEUR — R11, R14, R16, et la maquette T70 (23 déc. 2026).
  *
- * Ce fichier est le SEUL des trois qui mesure R11 sur l'application entière : le référentiel
- * servi par le vrai serveur, le décor chargé par le réseau local, le monde lu par la route de
- * L2-H. `campement-audit.test.ts` prouve le fichier, `EcranCampement.test.tsx` prouve le
- * composant, celui-ci prouve l'écran que l'enfant touchera.
+ * Le référentiel est servi par le vrai serveur, le décor chargé par le réseau local, le monde lu par
+ * sa route. `campement-affordance.test.tsx` prouve les trente objets un par un ; ici on touche, au
+ * doigt, ceux que l'écran montre réellement, tablette debout puis couchée.
  *
- * Deux règles de l'annexe T § 6 gouvernent chaque ligne :
- *   • on attend un ÉTAT, jamais une durée — aucun `waitForTimeout` ici ;
- *   • on ne cible QUE les attributs `data-*` du contrat § 7.
+ * On attend un ÉTAT, jamais une durée, et on ne cible que des attributs `data-*`.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -30,6 +25,21 @@ const INSTANT = '2026-09-01T08:00:00Z';
 const R11_POINTS_MIN = 25;
 const R11_ANIMATIONS_UNIQUES_MIN = 10;
 const R11_REPLIQUES_MIN = 6;
+
+interface PointDuFichier {
+  readonly id: string;
+  readonly zone: readonly [number, number, number, number];
+  readonly reaction: string;
+  readonly animationUnique: boolean;
+}
+const POINTS = (JSON.parse(
+  readFileSync(fileURLToPath(new URL('contenu/monde/campement.json', RACINE)), 'utf8')
+) as { readonly points: readonly PointDuFichier[] }).points;
+
+const TABLETTES = [
+  { nom: 'tablette debout', width: 800, height: 1280 },
+  { nom: 'tablette couchée', width: 1280, height: 800 },
+] as const;
 
 interface CrochetsTest {
   chargerProfil(fixture: unknown): Promise<void>;
@@ -68,89 +78,87 @@ async function allerAuCampement(page: Page): Promise<void> {
 }
 
 test.describe('parcours campement — R11', () => {
-  test('le campement offre au moins 25 interactions gratuites, 10 animations, 6 répliques', async ({
+  test('toucher le dessin fait répondre l’objet sous le doigt, et n’ouvre jamais rien — R11, R14', async ({
     page
   }) => {
+    // Le fichier tient les trois chiffres de R11 ; les trois lieux qui ont un nom écrit s'ouvrent.
+    expect(POINTS.length).toBeGreaterThanOrEqual(R11_POINTS_MIN);
+    expect(POINTS.filter((point) => point.animationUnique).length).toBeGreaterThanOrEqual(R11_ANIMATIONS_UNIQUES_MIN);
+    expect(POINTS.filter((point) => point.reaction === 'replique').length).toBeGreaterThanOrEqual(R11_REPLIQUES_MIN);
+
     await preparer(page);
     await allerAuCampement(page);
-
-    const points = await page.locator('[data-interaction="libre"]').count();
-    const uniques = await page.locator('[data-animation-unique="oui"]').count();
-    const repliques = await page.locator('[data-replique="oui"]').count();
-
-    // Contrat de sortie de L2-F : les trois comptes sont IMPRIMÉS, pas seulement assertés.
-    console.log(
-      `[L2-F] E2E campement : points=${String(points)} animationsUniques=${String(uniques)} ` +
-        `repliques=${String(repliques)}`
-    );
-
-    expect(points).toBeGreaterThanOrEqual(R11_POINTS_MIN);
-    expect(uniques).toBeGreaterThanOrEqual(R11_ANIMATIONS_UNIQUES_MIN);
-    expect(repliques).toBeGreaterThanOrEqual(R11_REPLIQUES_MIN);
-  });
-
-  test('chaque point tapé réagit, et aucun ne peut être raté — R14, R16', async ({ page }) => {
-    await preparer(page);
-    await allerAuCampement(page);
-
-    const tousLesPoints = page.locator('[data-interaction="libre"]');
-    const points = page.locator(
-      '[data-interaction="libre"]:not([data-point="carte"]):not([data-point="coffre"]):not([data-point="chaudron"])'
-    );
-    const total = await points.count();
-    expect(total).toBe((await tousLesPoints.count()) - 3);
-
-    for (let rang = 0; rang < total; rang += 1) {
-      const point = points.nth(rang);
-
-      // R16 : au moins 64 × 64 px CSS réellement rendus, mesuré et non supposé.
-      const boite = await point.boundingBox();
-      expect(boite, 'chaque point doit avoir une boîte rendue').not.toBeNull();
-      expect(boite!.width).toBeGreaterThanOrEqual(64);
-      expect(boite!.height).toBeGreaterThanOrEqual(64);
-
-      await point.click();
-      await expect(point).toHaveAttribute('data-reaction', 'reagit');
-      // Jamais désactivé : on peut y revenir sans fin, sans coût.
-      await expect(point).toBeEnabled();
+    const vus = new Set<string>();
+    for (const format of TABLETTES) {
+      await page.setViewportSize({ width: format.width, height: format.height });
+      await expect(page.locator('[data-decor-campement]')).toBeVisible();
+      // Pour chaque objet du fichier : un endroit visible, qu'aucun bouton ni objet plus petit ne couvre.
+      const endroits = await page.evaluate((points) => {
+        const plan = document.querySelector<HTMLElement>('[data-interaction="libre"]')!;
+        const cadre = plan.getBoundingClientRect();
+        const trouve: { id: string; x: number; y: number }[] = [];
+        for (const { id, zone: [gauche, haut, largeur, hauteur] } of points) {
+          chercher: for (let j = 1; j < 12; j += 1) for (let i = 1; i < 12; i += 1) {
+            const dx = gauche + (largeur * i) / 12, dy = haut + (hauteur * j) / 12;
+            const dessus = points.filter(({ zone: [g, h, l, t] }) => dx >= g && dx <= g + l && dy >= h && dy <= h + t)
+              .sort((a, b) => a.zone[2] * a.zone[3] - b.zone[2] * b.zone[3])[0];
+            const x = cadre.left + (dx * cadre.width) / 1586, y = cadre.top + (dy * cadre.height) / 992;
+            const element = document.elementFromPoint(x, y);
+            if (dessus?.id !== id || element === null || !plan.contains(element) || element.closest('button') !== null) continue;
+            trouve.push({ id, x, y });
+            break chercher;
+          }
+        }
+        return trouve;
+      }, POINTS);
+      for (const { id, x, y } of endroits) {
+        await page.mouse.click(x, y);
+        await expect(page.locator('[data-effet-campement]')).toHaveAttribute('data-effet-campement', id);
+        vus.add(id);
+      }
+      console.log(`[T70] ${format.nom} : ${String(endroits.length)} objet(s) répondent au doigt`);
     }
-
-    // R14, la traduction mécanique : rien ne peut échouer au campement.
+    // Calculé sur la maquette : 26 objets se touchent sur l'une ou l'autre des deux tablettes. Les autres
+    // sont sous « Lire » et « Compter », et répondent sur un écran plus large.
+    expect(vus.size).toBeGreaterThanOrEqual(R11_POINTS_MIN);
+    await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
     expect(await page.locator('[data-etat="echec"]').count()).toBe(0);
   });
 
-  test('les objets utiles du dessin ouvrent réellement leur destination', async ({ page }) => {
+  test('les noms écrits ouvrent réellement leur destination', async ({ page }) => {
     await preparer(page);
     await allerAuCampement(page);
 
-    await page.locator('[data-point="carte"]').click();
+    await page.locator('[data-vers="carte"]').click();
     await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
 
     await page.locator('[data-vers="campement"]').click();
-    await page.locator('[data-point="coffre"]').click();
+    await page.locator('[data-vers="coffre"]').click();
     await expect(page.locator('[data-ecran="coffre"]')).toBeVisible();
 
     await page.locator('[data-vers="campement"]').click();
-    await page.locator('[data-point="chaudron"]').click();
+    await page.locator('[data-vers="jardin"]').click();
+    await expect(page.locator('[data-ecran="jardin"]')).toBeVisible();
+
+    await page.locator('[data-ecran="jardin"] [data-vers="campement"]').click();
+    await page.locator('[data-chaudron-entree="oui"]').click();
     await expect(page.locator('[data-ecran="chaudron"]')).toBeVisible();
     await expect(page.locator('[data-activite="libre"]')).toBeVisible();
   });
 
-  test('Gobi porte son stade au campement, et la jauge montre le vide restant', async ({
+  test('Gobi porte son stade au campement, et le coffre dit ce qui le fait grandir', async ({
     page
   }) => {
     await preparer(page);
     await allerAuCampement(page);
 
-    const gobi = page.locator('[data-stade-gobi]');
-    await expect(gobi.first()).toBeVisible();
     // Un profil neuf part de l'œuf. Le stade ne recule jamais ensuite (D28).
-    await expect(gobi.first()).toHaveAttribute('data-stade-gobi', 'oeuf');
+    const gobi = page.locator('[data-ouvrir-evolutions-gobi="oui"]');
+    await expect(gobi.locator('img')).toHaveAttribute('src', /assets\/gobi\/stades\/stade-1\.webp$/u);
+    await expect(page.locator('.campement-bulle')).toHaveText('Touche un nom pour y aller.');
 
-    const jauge = page.locator('[data-prochain-stade]');
-    await expect(jauge).toBeVisible();
-    const restantes = await jauge.getAttribute('data-formes-restantes');
-    expect(Number(restantes)).toBeGreaterThan(0);
+    await gobi.click();
+    await expect(page.locator('[data-tiroir="gobi"] h2')).toHaveText(/^Encore \d+ lettres? et Gobi grandit !$/u);
   });
 
   test('le coffre s’ouvre depuis le campement et n’enlève jamais rien', async ({ page }) => {
@@ -160,11 +168,14 @@ test.describe('parcours campement — R11', () => {
     await page.locator('[data-vers="coffre"]').click();
     await expect(page.locator('[data-ecran="coffre"]')).toBeVisible();
 
-    // Les trois collections sont TOUJOURS montrées, y compris en creux : rien n'est caché.
-    await expect(page.locator('[data-collection-titre="formes"]')).toBeVisible();
-    await expect(page.locator('[data-collection-titre="eclats"]')).toBeVisible();
-    await expect(page.locator('[data-collection-titre="objets"]')).toBeVisible();
-    expect(await page.locator('[data-collection="eclat"]').count()).toBe(6);
+    // Trois onglets, toujours là, et le vide y est montré : rien n'est caché.
+    await expect(page.locator('[data-onglet]')).toHaveCount(3);
+    await expect(page.locator('[data-case-etagere]')).toHaveCount(25);
+    await page.locator('[data-onglet="tresors"]').click();
+    await expect(page.locator('[data-collection="eclat"]')).toHaveCount(6);
+    await expect(page.locator('[data-collection="objet"]')).toHaveCount(6);
+    await page.locator('[data-onglet="gobi"]').click();
+    await expect(page.locator('[data-evolution-stade]')).toHaveCount(10);
 
     await page.locator('[data-vers="campement"]').click();
     await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
@@ -220,91 +231,64 @@ test.describe('parcours campement — R11', () => {
 });
 
 /**
- * ── T23 — LE CAMPEMENT RÉORGANISÉ AU FORMAT TABLETTE (18 déc. 2026) ──────────────────────────
+ * ── T23 PUIS T70 — LE CAMPEMENT REMPLIT LA TABLETTE ──────────────────────────────────────────
  *
- * Le parent, au banc de revue, tablette 800×1100 et 1100×700 : « organisation a revoir, il y a
- * des choses qui pourrait sans doute prendre moins de place » ; « reorganisation a faire pour ne
- * pas avoir de trou » ; « c'est peut-être écrit un poil trop gros » ; « la vallée des nombres,
- * ça rentre pas dans son cadre ».
+ * Le parent, au banc de revue du 18 déc. 2026 : « organisation a revoir, il y a des choses qui pourrait
+ * sans doute prendre moins de place » ; « reorganisation a faire pour ne pas avoir de trou » ; « c'est
+ * peut-être écrit un poil trop gros » ; « la vallée des nombres, ça rentre pas dans son cadre ».
  *
- * Mesuré avant (sonde `bac-a-sable/chantier-fr/campement/sonde.mjs`) : un trou de 348 × 378 px
- * sous l'étagère de maths en portrait, la scène centrée entre deux marges vides en paysage, le
- * nom « La Vallée des Nombres » sur trois lignes dans un bouton de 72 px, 1 069 px de défilement
- * en portrait et 1 350 px en paysage.
- *
- * Un TROU : un point du bloc scène + panneaux qui n'est couvert par aucun panneau, ni par
- * l'écart normal qui les sépare. Échantillonné tous les 8 px.
+ * La refonte T70 va plus loin que les bornes de T23 : plus de trou du tout, plus de défilement du tout.
  */
-const FORMATS_T23 = [
-  { nom: 'tablette portrait', width: 800, height: 1100, defilementMax: 600 },
-  { nom: 'tablette paysage', width: 1100, height: 700, defilementMax: 800 },
+const FORMATS_T70 = [
+  ...TABLETTES,
+  { nom: 'tablette debout avec navigateur', width: 800, height: 1100 },
+  { nom: 'tablette couchée avec navigateur', width: 1100, height: 700 },
 ] as const;
 
-test.describe('campement — T23, réorganisé au format tablette', () => {
-  for (const format of FORMATS_T23) {
-    test(`${format.nom} ${String(format.width)}×${String(format.height)} : sans trou, noms dans leur cadre, texte un cran plus petit`, async ({ page }) => {
+test.describe('campement — T70, plein écran', () => {
+  for (const format of FORMATS_T70) {
+    test(`${format.nom} ${String(format.width)}×${String(format.height)} : sans trou, sans défilement, noms dans leur cadre`, async ({ page }) => {
       await page.setViewportSize({ width: format.width, height: format.height });
       await preparer(page);
       await allerAuCampement(page);
-      await expect(page.locator('[data-compagnon]').first()).toBeVisible();
+      await expect(page.locator('[data-ouvrir-evolutions-gobi]')).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
 
       const mesure = await page.evaluate(() => {
         const main = document.querySelector<HTMLElement>('[data-ecran="campement"]')!;
-        const grille = main.querySelector<HTMLElement>('[data-campement-grille="oui"]')!;
-        const panneaux = [
-          main.querySelector<HTMLElement>('[data-scene="campement"]')!,
-          ...main.querySelectorAll<HTMLElement>('.campement-cote > *, .campement-sections > *'),
-        ].map((el) => el.getBoundingClientRect());
-        const ecart = Number.parseFloat(getComputedStyle(grille).rowGap) || 0;
-        const bloc = {
-          gauche: Math.min(...panneaux.map((b) => b.left)),
-          droite: Math.max(...panneaux.map((b) => b.right)),
-          haut: Math.min(...panneaux.map((b) => b.top)),
-          bas: Math.max(...panneaux.map((b) => b.bottom)),
-        };
-        const marge = ecart / 2 + 3;
+        const plan = main.querySelector<HTMLElement>('[data-interaction="libre"]')!.getBoundingClientRect();
+        const quai = main.querySelector<HTMLElement>('[data-campement-sorties="oui"]')!.getBoundingClientRect();
+        const dans = (b: DOMRect, x: number, y: number): boolean => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
         let trous = 0;
-        let points = 0;
-        for (let y = bloc.haut + 4; y < bloc.bas; y += 8) {
-          for (let x = bloc.gauche + 4; x < bloc.droite; x += 8) {
-            points += 1;
-            const couvert = panneaux.some((b) => x >= b.left - marge && x <= b.right + marge
-              && y >= b.top - marge && y <= b.bottom + marge);
-            if (!couvert) trous += 1;
-          }
+        for (let y = 2; y < innerHeight; y += 8) for (let x = 2; x < innerWidth; x += 8) {
+          if (!dans(plan, x, y) && !dans(quai, x, y)) trous += 1;
         }
-        // Les noms des sorties : dans leur bouton, sur deux lignes au plus.
-        const noms = [...main.querySelectorAll<HTMLElement>('[data-campement-sorties="oui"] .cible')].map((bouton) => {
-          const nom = bouton.querySelector<HTMLElement>('[data-action-campement-texte="nom"], .pastille-sortie__titre')!;
+        const boutons = [...main.querySelectorAll<HTMLElement>('button')].map((bouton) => {
           const b = bouton.getBoundingClientRect();
-          const plage = document.createRange();
-          plage.selectNodeContents(nom);
-          const lignes = new Set([...plage.getClientRects()].map((r) => Math.round(r.top))).size;
-          const t = plage.getBoundingClientRect();
-          const depasse = Math.max(b.left - t.left, t.right - b.right, b.top - t.top, t.bottom - b.bottom);
-          return { nom: nom.textContent ?? '', lignes, depasse: Math.round(depasse) };
+          const noms = [...bouton.querySelectorAll<HTMLElement>('b, .titre, small')].map((nom) => nom.getBoundingClientRect());
+          return {
+            nom: bouton.textContent ?? '', largeur: b.width, hauteur: b.height,
+            dehors: Math.max(0, -b.left, -b.top, b.right - innerWidth, b.bottom - innerHeight),
+            nomDehors: Math.max(0, ...noms.flatMap((n) => [-n.left, -n.top, n.right - innerWidth, n.bottom - innerHeight])),
+          };
         });
-        const corps = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lecture-corps')) || 24;
-        const textes = [...main.querySelectorAll<HTMLElement>('.campement-gobi-progression, [data-mur-message], [data-chaudron] > p')]
-          .map((el) => Number.parseFloat(getComputedStyle(el).fontSize) / corps);
         return {
-          partTrou: points === 0 ? 1 : trous / points,
-          noms,
-          plusGrandTexte: Math.max(0, ...textes),
-          defilement: Math.max(0, document.documentElement.scrollHeight - innerHeight)
-            + Math.max(0, grille.scrollHeight - grille.clientHeight),
+          trous, boutons,
+          petitesLignes: [...main.querySelectorAll<HTMLElement>('.campement-jeux small')]
+            .map((ligne) => Math.round(ligne.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(ligne).lineHeight))),
+          defilement: Math.max(document.documentElement.scrollHeight - innerHeight, main.scrollHeight - main.clientHeight),
         };
       });
 
-      console.log(`[T23] ${format.nom} : trous ${(mesure.partTrou * 100).toFixed(1)} %, défilement ${String(mesure.defilement)} px, noms ${JSON.stringify(mesure.noms)}`);
-      expect(mesure.partTrou, 'le bloc scène + panneaux ne laisse pas de trou').toBeLessThanOrEqual(0.02);
-      for (const nom of mesure.noms) {
-        expect(nom.depasse, `« ${nom.nom} » tient dans son bouton`).toBeLessThanOrEqual(0);
-        expect(nom.lignes, `« ${nom.nom} » tient sur deux lignes au plus`).toBeLessThanOrEqual(2);
+      expect(mesure.trous, 'le dessin et le quai couvrent tout l’écran').toBe(0);
+      expect(mesure.defilement, 'rien ne défile').toBeLessThanOrEqual(0);
+      expect(mesure.boutons.length).toBeGreaterThanOrEqual(8);
+      for (const bouton of mesure.boutons) {
+        expect(Math.min(bouton.largeur, bouton.hauteur), `« ${bouton.nom} » se touche au doigt (R16)`).toBeGreaterThanOrEqual(64);
+        expect(bouton.dehors, `« ${bouton.nom} » est entier à l’écran`).toBeLessThanOrEqual(1);
+        expect(bouton.nomDehors, `le nom « ${bouton.nom} » est entier à l’écran`).toBeLessThanOrEqual(1);
       }
-      expect(mesure.plusGrandTexte, 'les textes des panneaux sont un cran sous le corps de lecture').toBeLessThanOrEqual(0.85);
-      expect(mesure.defilement, 'le campement demande moins de défilement qu’avant (T23)').toBeLessThanOrEqual(format.defilementMax);
+      expect(mesure.petitesLignes, '« La Vallée des Nombres » tient sur une ligne').toEqual([1, 1]);
     });
   }
 });

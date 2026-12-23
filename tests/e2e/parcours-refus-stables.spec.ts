@@ -32,7 +32,11 @@ async function preparerRefus(page: Page, moteur: string): Promise<() => Promise<
   switch (moteur) {
     case 'attrape': case 'chrono': {
       const attribut = { attrape: 'data-cible', chrono: 'data-vignette' }[moteur]!;
-      const mauvaise = await prendreAutre(racine, attribut, moteur === 'attrape' ? restantes : restantes.slice(0, 1));
+      // T80 : un mot d'une étape suivante qui suit la même règle se prend aussi ; ce n'est pas un refus.
+      const etapes = (etat.etapes ?? []) as readonly { regle?: string; restantes: readonly string[] }[];
+      const regle = etapes[etat.indexEtape ?? 0]?.regle;
+      const memeRegle = etapes.filter((etape) => regle !== undefined && etape.regle === regle).flatMap((etape) => etape.restantes);
+      const mauvaise = await prendreAutre(racine, attribut, moteur === 'attrape' ? [...restantes, ...memeRegle] : restantes.slice(0, 1));
       return async () => toucherPrise(mauvaise);
     }
     case 'phrase': {
@@ -146,9 +150,12 @@ for (const format of FORMATS) for (const moteur of MOTEURS) {
       const refus = ((await etatDuJeu(page)).etatMoteur as { dernierRefus?: unknown }).dernierRefus;
       return typeof refus === 'object' && refus !== null;
     }, { message: 'le vrai geste doit être refusé par le moteur' }).toBe(true);
-    const annonce = moteur === 'tri' ? '[data-message-tri="visible"]'
-      : '[data-refus-texte="oui"], [data-rappel="oui"]';
-    await expect(racine.locator(annonce).first()).toBeVisible();
+    // T81 : l'erreur se voit, le mot est dans le panier choisi.
+    const annonce = moteur === 'tri' ? '[data-mot-essaye]'
+      : '[data-refus-texte="oui"], [data-rappel="oui"], [data-refusee="oui"], [data-essai="oui"], [data-mot-essaye]';
+    // Sans couleur choisie, rien ne se voit sur le dessin : c'est Gobi qui le dit.
+    if (moteur === 'colorie') await expect(page.locator('.gobi-bulle')).toHaveText('Choisis d’abord une couleur.');
+    else await expect(racine.locator(annonce).first()).toBeVisible();
     await attendreGeometrieStable(page);
     expect(await mesurer(racine), 'dessin et repères gardent leur taille et leur position au refus').toEqual(avant);
     expect(await gains(), 'une mauvaise réponse ne gagne rien et ne retire aucun acquis').toEqual(acquisAvant);

@@ -1,7 +1,7 @@
 {
-  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Syllabes fermées (sar, ser, car, mous), aucune syllabe en double.",
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. Syllabes fermées (sar, ser, car, mous), aucune syllabe en double. T80 (23 déc. 2026, accord du parent) : chaque consigne est une devinette : elle dit quel mot écrire, sans l’écrire.",
   "id": "galeries-stalagmites-mots-longs-assemble-01",
-  "version": 1,
+  "version": 2,
   "titre": "Les longs mots de la grotte",
   "competences": [
     "syl.cvc"
@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les syllabes pour écrire : sardine.",
+          "texte": "C’est un petit poisson dans une boîte.",
           "forme": "imperative",
           "audio": null,
           "mot": "sardine",
@@ -34,16 +34,14 @@
             "bloc-ne"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "petit",
+            "poisson",
+            "boîte"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les syllabes pour écrire : serpent.",
+          "texte": "Il est long et il n’a pas de pattes.",
           "forme": "imperative",
           "audio": null,
           "mot": "serpent",
@@ -52,16 +50,13 @@
             "bloc-pent"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "long",
+            "pattes"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les syllabes pour écrire : cartable.",
+          "texte": "Il porte tes livres et tes cahiers à l’école.",
           "forme": "imperative",
           "audio": null,
           "mot": "cartable",
@@ -71,16 +66,14 @@
             "bloc-ble"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "livres",
+            "cahiers",
+            "école"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les syllabes pour écrire : moustique.",
+          "texte": "Ce petit animal fait un gros bouton sur ton bras.",
           "forme": "imperative",
           "audio": null,
           "mot": "moustique",
@@ -90,11 +83,9 @@
             "bloc-que"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "petit",
+            "animal",
+            "bouton"
           ]
         }
       ],

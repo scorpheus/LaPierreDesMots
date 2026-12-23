@@ -273,7 +273,8 @@ function candidats(contenu: Record<string, unknown>, habillage: Habillage): read
   for (const calque of habillage.scene.calques) {
     for (const region of calque.regions) valeurs.add(region.id);
   }
-  return [...valeurs].filter((v) => v.length > 0 && v.length < 40);
+  // Les identifiants d'abord, les phrases ensuite : la sonde n'essaie que les premières chaînes (T82).
+  return [...valeurs].filter((v) => v.length > 0 && v.length < 40).sort((x, y) => Number(x.includes(' ')) - Number(y.includes(' ')));
 }
 
 /** Combinaisons bornées de valeurs pour les champs d'une action. */

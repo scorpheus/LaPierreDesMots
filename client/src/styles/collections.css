@@ -1,209 +1,187 @@
-
-
-.case-coffre > img,
-[data-case-etagere] > img {
-  object-fit: contain;
+/* Le coffre (T70). `--e` : un pixel de la maquette, 800 × 1280 debout et 1280 × 800 couchée. */
+.ecran-coffre {
+  --e: min(100vw / 800, 100dvh / 1280);
+  box-sizing: border-box;
+  block-size: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-rows: auto auto minmax(min-content, 1fr);
+  gap: calc(14 * var(--e));
+  padding: calc(16 * var(--e)) clamp(4px, calc(18 * var(--e)), 22px) calc(18 * var(--e));
+  color: var(--trait);
+  background: linear-gradient(#ffe9b0, var(--parchemin) 40%) center / cover;
+  font-family: var(--lecture-famille);
+  font-size: clamp(1.05rem, calc(28 * var(--e)), 2rem);
+  line-height: 1.3;
 }
-.coffre-en-tete-illustration {
-  padding: 0.35rem 0.65rem 0.35rem 1rem;
-  border: var(--epaisseur-trait) solid var(--trait);
-  border-radius: var(--rayon-carte);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--parchemin) 86%, var(--soleil)), var(--parchemin));
-  box-shadow: var(--ombre-bd);
-}
+.ecran-coffre :is(h1, h2, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+.ecran-coffre :is(h1, h2) { font: 600 clamp(1.35rem, calc(40 * var(--e)), 2.75rem) / 1.1 var(--font-titre); }
+.ecran-coffre img { display: block; pointer-events: none; object-fit: contain; }
 
-.coffre-en-tete-image {
-  display: block;
-  object-fit: contain;
-  filter: drop-shadow(0 0.35rem 0.35rem rgb(27 36 64 / 22%));
+.coffre-titre { display: flex; align-items: center; gap: calc(16 * var(--e)); }
+.coffre-titre h1 { flex: 1; font-size: clamp(1.4rem, calc(46 * var(--e)), 3rem); }
+.coffre-titre img { inline-size: clamp(3.25rem, calc(104 * var(--e)), 8rem); }
+.cible.coffre-retour {
+  gap: .35rem;
+  padding: .2rem clamp(.6rem, calc(20 * var(--e)), 1.4rem);
+  border-width: clamp(3px, calc(4 * var(--e)), 5px);
+  font: 600 clamp(1rem, calc(24 * var(--e)), 1.6rem) / 1.1 var(--font-titre);
 }
+.coffre-retour svg { flex: none; inline-size: 1.4em; fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 
-.collections-coffre {
-  flex: 1 1 0;
+.coffre-onglets { display: flex; gap: clamp(4px, calc(12 * var(--e)), 14px); }
+.cible.coffre-onglet {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: max(var(--cible-min), calc(88 * var(--e)));
+  gap: clamp(4px, calc(10 * var(--e)), 12px);
+  padding: 4px clamp(4px, calc(10 * var(--e)), 14px);
+  border-width: clamp(3px, calc(5 * var(--e)), 6px);
+  border-radius: clamp(14px, calc(24 * var(--e)), 28px);
+  background: #fff;
+  box-shadow: none;
+  font: 600 clamp(1.05rem, calc(30 * var(--e)), 2.1rem) / 1.05 var(--font-titre);
+}
+.coffre-onglet img { block-size: clamp(28px, calc(58 * var(--e)), 64px); inline-size: auto; }
+.coffre-onglet small { display: block; font: 400 clamp(.9rem, calc(21 * var(--e)), 1.45rem) / 1.1 var(--lecture-famille); white-space: nowrap; }
+.cible.coffre-onglet[aria-selected='true'] { background: var(--soleil); box-shadow: 0 clamp(4px, calc(7 * var(--e)), 8px) 0 var(--trait); }
+
+.coffre-tiroir {
+  min-inline-size: 0;
   min-block-size: 0;
+  box-sizing: border-box;
+  display: grid;
+  gap: clamp(6px, calc(14 * var(--e)), 16px);
+  padding: clamp(4px, calc(16 * var(--e)), 18px);
+  border: clamp(3px, calc(5 * var(--e)), 6px) solid var(--trait);
+  border-radius: clamp(16px, calc(30 * var(--e)), 34px);
+  background: #fffdf6;
+}
+.coffre-detail :is(p, .coffre-mot) { letter-spacing: var(--lecture-interlettrage); word-spacing: var(--lecture-espacement-mots); }
+.coffre-detail {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(22 * var(--e));
+  padding: calc(14 * var(--e)) calc(18 * var(--e));
+  border-radius: clamp(12px, calc(22 * var(--e)), 24px);
+  background: #ffefc4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ── Lettres ── */
+.coffre-tiroir--lettres { grid-template-rows: minmax(min-content, 1fr) clamp(7rem, calc(226 * var(--e)), 16rem); }
+.coffre-lettres {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(var(--cible-min), 1fr));
+  gap: clamp(4px, calc(9 * var(--e)), 10px);
+}
+.coffre-lettres > li { display: grid; min-block-size: 0; }
+/* `contain: size` : la case prend la taille de sa rangée, jamais l'inverse. */
+.cible:is(.coffre-lettre, .coffre-etagere) { contain: size; }
+.cible.coffre-lettre {
+  min-inline-size: 0;
+  min-block-size: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  border-width: clamp(3px, calc(4 * var(--e)), 5px);
+  border-radius: clamp(12px, calc(20 * var(--e)), 22px);
+  background: #eaf4ff;
+  box-shadow: none;
+  font: 700 clamp(1.25rem, calc(38 * var(--e)), 2.75rem) / 1 var(--lecture-famille);
+}
+.coffre-lettre img { flex: 0 1 52%; min-block-size: 0; max-inline-size: 80%; }
+.cible.coffre-lettre[data-etat-lettre='plus-tard'] { border-style: dashed; border-color: #8b8f98; background: #eceae3; color: #5b6472; }
+.coffre-lettre[data-etat-lettre='plus-tard'] img { filter: grayscale(1); opacity: .45; }
+.cible.coffre-lettre[data-etat-lettre='suivante'] { border-color: #d99a00; background: #fff3cf; }
+.coffre-lettre[data-etat-lettre='suivante'] img { filter: grayscale(1); opacity: .6; }
+.cible:is(.coffre-lettre, .coffre-etagere)[aria-pressed='true'] { outline: clamp(4px, calc(6 * var(--e)), 7px) solid var(--soleil); outline-offset: 0; }
+.cible:is(.coffre-lettre, .coffre-etagere, .coffre-onglet):focus-visible { outline: 5px solid #1465c0; outline-offset: 1px; }
+.coffre-tiroir--lettres .coffre-detail > img { flex: none; block-size: min(100%, calc(150 * var(--e))); inline-size: auto; }
+.coffre-mots { display: flex; flex-wrap: wrap; justify-content: center; gap: .15em .65em; font-size: clamp(1.4rem, calc(40 * var(--e)), 3rem); line-height: 1.45; }
+.coffre-mot, .coffre-lettre-citee { white-space: nowrap; }
+.coffre-mot u { color: #b3124f; font-weight: 700; text-decoration-thickness: .1em; text-underline-offset: .15em; }
+.coffre-grains { display: flex; flex: none; gap: clamp(5px, calc(9 * var(--e)), 10px); }
+.coffre-grains i { box-sizing: border-box; inline-size: clamp(18px, calc(30 * var(--e)), 34px); aspect-ratio: 1; border: clamp(3px, calc(4 * var(--e)), 5px) solid var(--trait); border-radius: 50%; background: #fff; }
+.coffre-grains i[data-plein='oui'] { background: var(--soleil); }
+
+/* ── Trésors ── */
+.coffre-tiroir--tresors { grid-template-rows: minmax(min-content, 1fr) minmax(min-content, calc(170 * var(--e))) auto; }
+.coffre-etageres {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 0.75rem;
+  grid-template-rows: repeat(3, minmax(6.5rem, 1fr));
+  gap: clamp(6px, calc(12 * var(--e)), 14px);
 }
-
-.coffre-collections-groupees {
-  flex: 1 1 0;
-  min-block-size: 0;
-  padding: 0.75rem;
-  overflow-y: auto;
-  background: color-mix(in srgb, var(--parchemin) 92%, var(--soleil));
-}
-
-.collection-coffre {
+.coffre-etageres > li { display: grid; min-block-size: 0; }
+.cible.coffre-etagere {
+  position: relative;
   min-inline-size: 0;
   min-block-size: 0;
-  padding: 0.65rem 0.85rem;
-  border: 0.12rem solid color-mix(in srgb, var(--trait) 34%, transparent);
-  border-radius: var(--rayon-carte);
-  background: var(--parchemin);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-width: clamp(3px, calc(5 * var(--e)), 6px);
+  border-radius: clamp(14px, calc(24 * var(--e)), 28px);
+  box-shadow: none;
 }
+.coffre-etagere-fond { position: absolute; inset: 0; background: center / cover; }
+.coffre-etagere[data-obtenue='non'] .coffre-etagere-fond { filter: grayscale(1) contrast(.75) brightness(1.15); }
+.coffre-etagere-pieces { position: relative; flex: 1; min-block-size: 0; display: flex; align-items: center; justify-content: center; gap: calc(14 * var(--e)); padding: 4px; }
+.coffre-etagere-pieces img { min-inline-size: 0; block-size: min(82%, calc(130 * var(--e) + 1rem)); inline-size: auto; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #fff); }
+.coffre-etagere-pieces img[data-obtenue='non'] { filter: brightness(0); opacity: .3; }
+.coffre-etagere b { position: relative; padding: .2em .1em .3em; border-block-start: 3px solid var(--trait); background: var(--parchemin); font: 600 clamp(1rem, calc(27 * var(--e)), 1.9rem) / 1.1 var(--font-titre); }
+.coffre-detail--tresor > p { flex: 0 1 auto; }
+.cible.coffre-aller { flex: none; min-block-size: max(var(--cible-min), calc(80 * var(--e))); font: 600 clamp(1.15rem, calc(32 * var(--e)), 2.2rem) / 1.1 var(--font-titre); }
 
-.collection-coffre--formes {
-  grid-column: 1 / -1;
-}
+/* Les trouvailles de l'ancienne Vallée : une rangée sous les trésors, pour qui en a déjà. */
+.coffre-maths:empty { display: none; }
+.coffre-maths .collection-maths { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: .35rem .7rem; border-width: 2px; }
+.coffre-maths .collection-maths-entete h2 { font-size: clamp(1rem, calc(24 * var(--e)), 1.6rem); }
+.coffre-maths :is(.collection-maths-surtitre, .collection-maths-mini-compteur, .collection-maths-liste small) { display: none; }
+.coffre-maths .collection-maths-liste { flex: 1 1 60%; display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin: 0; }
+.coffre-maths .collection-maths-liste > li { display: flex; gap: .25rem; min-block-size: 0; padding: 0 .4rem 0 0; border: 0; background: none; box-shadow: none; }
+.coffre-maths .collection-maths-liste strong { font-size: clamp(.85rem, calc(19 * var(--e)), 1.25rem); font-weight: 400; }
+.coffre-maths .collection-maths-dessin { flex: none; inline-size: 1.8rem; block-size: 1.8rem; }
 
-.collection-coffre .collection-progression {
-  margin-block-end: 0.45rem;
-}
+/* ── Gobi ── */
+.coffre-tiroir--gobi { align-content: center; justify-items: center; gap: calc(20 * var(--e)); text-align: center; }
+.coffre-gobi { block-size: clamp(9rem, calc(330 * var(--e)), 24rem); inline-size: auto; }
+.coffre-stades { inline-size: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(4px, calc(10 * var(--e)), 12px); }
+.coffre-stades > li { display: grid; place-items: center; padding: 4px; border: clamp(3px, calc(4 * var(--e)), 5px) solid transparent; border-radius: clamp(12px, calc(20 * var(--e)), 22px); }
+.coffre-stades img { block-size: clamp(3rem, calc(120 * var(--e)), 9rem); inline-size: auto; max-inline-size: 100%; }
+.coffre-stades > li[data-stade-acquis='non'] img { filter: brightness(0); opacity: .2; }
+.coffre-stades > li[data-stade-actuel='oui'] { border-color: var(--trait); background: var(--soleil); }
 
-.collection-coffre [data-etagere='oui'] > h2,
-.collection-coffre > .panneau-titre {
-  margin-block-end: 0.35rem !important;
-}
-
-.collection-coffre ul {
-  justify-content: center;
-}
-.case-coffre {
-  color: inherit;
-  border: var(--epaisseur-trait) solid transparent;
-  border-radius: var(--rayon-carte);
-  background: color-mix(in srgb, var(--parchemin) 88%, var(--grisaille));
-  box-shadow: 0 0.15rem 0 rgb(27 36 64 / 12%);
-  transition: transform 120ms ease, box-shadow 120ms ease;
-}
-
-.case-coffre[data-obtenue="oui"] {
-  border-color: var(--trait);
-  background: linear-gradient(145deg, var(--parchemin), color-mix(in srgb, var(--soleil) 26%, var(--parchemin)));
-}
-
-.case-coffre:hover,
-.case-coffre:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: var(--ombre-bd);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .case-coffre { transition: none; }
-}
-.collection-coffre--formes [data-etagere='oui'] ul {
-  box-sizing: border-box;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  flex-wrap: wrap !important;
-  justify-content: center;
-  gap: 0.25rem !important;
-}
-
-.collection-coffre--formes [data-etagere='oui'] {
-  inline-size: 100%;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-}
-
-.collection-coffre--formes [data-etagere='oui'] li {
-  flex: 0 0 auto;
-}
-
-@media (max-width: 1100px), (orientation: portrait) {
-
-  .coffre-collections-groupees {
-    flex: 0 0 auto;
-    overflow-y: visible;
-  }
-}
-
-@media (max-width: 1100px), (orientation: portrait) {
-
-  .collections-coffre {
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 auto;
-    min-block-size: auto;
-  }
-}
-.ecran-coffre {
-  box-sizing: border-box;
-  min-block-size: 100dvh;
-  padding: clamp(.75rem, 2vw, 1.5rem);
-  display: grid;
-  align-content: start;
-  gap: clamp(.75rem, 1.5vw, 1.25rem);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--soleil) 13%, var(--parchemin)), var(--parchemin));
-}
-
-.coffre-en-tete {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 1rem;
-}
-.coffre-surtitre { margin: 0 0 .2rem; color: color-mix(in srgb, var(--trait) 72%, var(--soleil)); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-.coffre-en-tete-texte > p:last-child { margin: .3rem 0 0; font-size: 1.15rem; }
-.coffre-titre { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
-.coffre-en-tete-illustration { padding: .35rem; border-radius: 50%; background: color-mix(in srgb, var(--soleil) 24%, var(--parchemin)); }
-.coffre-en-tete-image { display: block; inline-size: clamp(6rem, 12vw, 9.75rem); block-size: auto; filter: drop-shadow(0 .35rem .35rem rgb(27 36 64 / 22%)); }
-
-.coffre-collections-groupees { padding: clamp(.65rem, 1.5vw, 1.1rem); }
-.collections-coffre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.collection-coffre { min-inline-size: 0; padding: clamp(.7rem, 1.5vw, 1rem); border: var(--epaisseur-trait) solid color-mix(in srgb, var(--trait) 34%, transparent); border-radius: var(--rayon-carte); background: var(--parchemin); }
-.collection-coffre--formes { grid-column: 1 / -1; }
-.collection-coffre-titre { margin: 0 0 .35rem; font-size: 1.5rem; }
-.collection-progression { margin: 0 0 .65rem; }
-.collection-explication { inline-size: fit-content; margin: 0 0 .65rem; padding: .35rem .9rem; border: 2px solid var(--trait); border-radius: 1rem; background: var(--soleil); font-weight: 700; }
-.liste-cases-coffre { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 0; padding: 0; list-style: none; }
-.case-coffre-porte { display: contents; }
-.case-coffre { box-sizing: border-box; inline-size: 10rem; min-block-size: 11rem; flex-direction: column; gap: .35rem; color: inherit; border: var(--epaisseur-trait) solid transparent; border-radius: var(--rayon-carte); background: color-mix(in srgb, var(--parchemin) 88%, var(--grisaille)); box-shadow: 0 .15rem 0 rgb(27 36 64 / 12%); transition: transform 120ms ease, box-shadow 120ms ease; }
-.case-coffre--compacte { inline-size: 7.5rem; min-block-size: 8rem; }
-.case-coffre[data-obtenue="oui"] { border-color: var(--trait); background: linear-gradient(145deg, var(--parchemin), color-mix(in srgb, var(--soleil) 26%, var(--parchemin))); }
-.case-coffre:hover, .case-coffre:focus-visible { transform: translateY(-2px); box-shadow: var(--ombre-bd); }
-
-@media (max-width: 780px), (orientation: portrait) {
-  .coffre-en-tete { grid-template-columns: 1fr auto; }
-  .coffre-en-tete > [data-vers="campement"] { grid-column: 1 / -1; grid-row: 2; }
-  .collections-coffre { grid-template-columns: 1fr; }
-  .collection-coffre--formes { grid-column: auto; }
-}
-@media (prefers-reduced-motion: reduce) { .case-coffre { transition: none; } }
-
-/* Vue large : les quatre collections partagent l’espace sans ajouter une page sous
-   les trésors. Les cases restent toutes visibles, avec leurs noms et des prises ≥ 64 px. */
-@media (min-width: 1101px) and (orientation: landscape) {
-  .ecran-coffre { padding: 1rem; gap: .75rem; }
-  .coffre-en-tete-image { inline-size: 5rem; }
-  .coffre-titre { font-size: 2.25rem; }
-  .coffre-collections-groupees { padding: .65rem; }
-  .collections-coffre { gap: .65rem; grid-template-rows: auto; }
-  .collection-coffre { padding: .65rem; }
-  .collection-coffre--formes [data-case-etagere] {
-    inline-size: 9rem !important;
-    min-block-size: 9rem !important;
-  }
-  .case-coffre--compacte { inline-size: 7rem; min-block-size: 7rem; }
-}
-
-/* Tablette paysage : l’écran reste sur une vue. Les collections complètes vivent dans
-   le panneau qui peut défiler, sans rogner de cible ni retirer de cadeau. */
-@media (min-width: 781px) and (max-width: 1100px) and (orientation: landscape) {
+/* Couchée : le titre et les onglets à gauche, le tiroir à droite sur toute la hauteur. */
+@media (orientation: landscape) and (min-width: 800px) {
   .ecran-coffre {
-    block-size: 100dvh;
-    min-block-size: 0;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: .65rem;
+    --e: min(100vw / 1280, 100dvh / 800);
+    grid-template-columns: clamp(11rem, calc(270 * var(--e)), 19rem) minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr);
+    gap: calc(14 * var(--e)) calc(18 * var(--e));
   }
-
-  .coffre-en-tete { gap: .65rem; }
-  .coffre-en-tete-image { inline-size: 5.5rem; }
-  .coffre-titre { font-size: 2rem; }
-  .coffre-en-tete-texte > p:last-child { font-size: 1rem; }
-
-  .coffre-collections-groupees {
-    min-block-size: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: .65rem;
-  }
-
-  .collections-coffre { gap: .65rem; }
-  .collection-coffre { padding: .65rem; }
-  .collection-coffre-titre { font-size: 1.2rem; }
-  .collection-progression { margin-block-end: .35rem; }
-  .case-coffre--compacte { inline-size: 6.25rem; min-block-size: 6.8rem; }
+  .coffre-titre { flex-direction: column; align-items: flex-start; gap: calc(8 * var(--e)); }
+  .coffre-titre h1 { order: 2; align-self: center; }
+  .coffre-titre img { order: 1; align-self: center; inline-size: clamp(3rem, calc(130 * var(--e)), 10rem); }
+  .coffre-onglets { flex-direction: column; justify-content: flex-start; }
+  .cible.coffre-onglet { flex: none; justify-content: flex-start; min-block-size: max(var(--cible-min), calc(96 * var(--e))); text-align: start; }
+  .coffre-tiroir { grid-column: 2; grid-row: 1 / 3; }
+  .coffre-tiroir--lettres { grid-template-columns: minmax(0, 1fr) minmax(10rem, calc(316 * var(--e))); grid-template-rows: minmax(min-content, 1fr); }
+  .coffre-tiroir--lettres .coffre-detail { flex-direction: column; }
+  .coffre-tiroir--lettres .coffre-detail > img { block-size: calc(130 * var(--e)); }
+  .coffre-mots { flex-direction: column; align-items: center; }
+  .coffre-tiroir--tresors { grid-template-rows: minmax(min-content, 1fr) minmax(min-content, calc(128 * var(--e))) auto; }
+  .coffre-etageres { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(6.5rem, 1fr)); }
+  .coffre-gobi { block-size: clamp(6rem, calc(290 * var(--e)), 24rem); }
+  .coffre-stades { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: calc(6 * var(--e)); }
+  .coffre-stades img { block-size: clamp(2.5rem, calc(92 * var(--e)), 7rem); }
 }

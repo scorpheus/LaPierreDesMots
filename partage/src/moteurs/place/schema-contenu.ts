@@ -93,6 +93,8 @@ export const SCHEMA_CONTENU_PLACE: SchemaJson = {
           centroide: POINT,
           relation: { enum: [...RELATIONS] },
           ancre: { type: ['string', 'null'] },
+          pose: POINT,
+          cache: { type: 'number', minimum: 0, maximum: 0.6 },
         },
       },
     },

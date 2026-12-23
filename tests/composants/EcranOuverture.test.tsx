@@ -15,11 +15,14 @@
  * l'usage, ici, c'est un enfant de sept ans qui a cinq minutes (D46).
  *
  * Les données viennent du DISQUE, jamais d'une maquette : `contenu/monde/ouverture.json` réel,
- * validé par `sequenceDuDocument`. Un test qui inventerait ses cinq tableaux ne dirait rien du
- * fichier livré.
+ * validé par `sequenceDuDocument`. Un test qui inventerait ses scènes ne dirait rien du fichier livré.
+ *
+ * T70 (23 déc. 2026) : cinq pages à lire deviennent trois scènes où l'enfant touche (maquette
+ * « histoire », validée). Ce que ce fichier protégeait reste protégé : sortie à t = 0, aucune avance
+ * toute seule (R19), le retour en arrière, aucun état sans issue, C7.
  * ═══════════════════════════════════════════════════════════════════════════════════════════
  */
-import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -32,6 +35,7 @@ import { creerHaptiqueMuette } from '@client/gamefeel/haptique-navigateur';
 import { creerRetourSensoriel } from '@client/gamefeel/retour';
 
 import { lireJson, servicesDeTest } from '../configuration/preparation.js';
+import { exigerCibles64 } from './exigences-ecrans.js';
 
 const SEQUENCE = sequenceDuDocument(lireJson('contenu/monde/ouverture.json'));
 
@@ -65,8 +69,7 @@ function monter(proprietes: Parameters<typeof EcranOuverture>[0] = {}) {
  * Le réseau est coupé, et c'est le PIRE cas, pas une commodité.
  *
  * Un test composant qui appelle vraiment `fetch` teste le serveur. Ici on répond 404 à tout :
- * les décors SVG n'arrivent jamais. La séquence doit rester lisible et sortable malgré tout —
- * « le décor est optionnel, pas le récit ». Sans ce bouchon, la suite passerait aussi, mais en
+ * aucun décor n'arrive. La séquence doit rester lisible et sortable malgré tout. Sans ce bouchon, la suite passerait aussi, mais en
  * ne prouvant rien de cette propriété-là, et en semant des `ECONNREFUSED` dans le rapport.
  */
 beforeEach(() => {
@@ -92,7 +95,7 @@ describe('D35 — la séquence est passable au tap dès la première seconde', (
       .toBe('0');
   });
 
-  it('rend la main au premier tap sur « Passer l’histoire », depuis le PREMIER tableau', () => {
+  it('rend la main au premier tap sur « Passer l’histoire », depuis la PREMIÈRE scène', () => {
     const fins: boolean[] = [];
     monter({ sequence: SEQUENCE, surFin: (passee) => fins.push(passee) });
 
@@ -111,236 +114,193 @@ describe('D35 — la séquence est passable au tap dès la première seconde', (
   });
 });
 
-describe('la séquence se déroule, et se termine sur un geste de l’enfant', () => {
-  it('essaie d’abord chacun des cinq tableaux raster 3:2 correspondant au récit', () => {
-    monter({ sequence: SEQUENCE });
+/** Le même texte qu'à l'écran : l'espace qui précède « ! ? : » ne se coupe pas. */
+const lie = (texte: string): string => texte.replace(/ (?=[!?:;»])/gu, '\u00A0');
+const ecran = (): Element => document.querySelector('[data-ecran="ouverture"]')!;
+const scene = (): string | null => ecran().getAttribute('data-tableau-courant');
+const phrase = (): string | null => document.querySelector('[data-texte-tableau]')?.textContent ?? null;
+const suite = (): HTMLElement | null => document.querySelector('[data-suite="ouverture"]');
+const toucher = (quoi: 'pierre' | 'gobi'): void => { fireEvent.click(document.querySelector(`[data-toucher="${quoi}"]`)!); };
+const syllabe = (rang: number): void => { fireEvent.click(document.querySelector(`[data-syllabe-a-poser="${String(rang)}"]`)!); };
 
-    for (const [rang, tableau] of SEQUENCE.tableaux.entries()) {
-      const image = document.querySelector<HTMLImageElement>(
-        `[data-decor-raster="${tableau.code}"]`
-      );
-      expect(image, `${tableau.code} doit être prêt à recevoir sa belle illustration raster`)
-        .not.toBeNull();
-      expect(image?.getAttribute('src')).toBe(
-        `/api/contenu/assets/assets/ouverture/${tableau.code}.png`
-      );
-      expect(image?.getAttribute('alt')).toBe(`Image ${String(rang + 1)} sur 5`);
-      expect(image?.getAttribute('data-format-decor')).toBe('raster');
-      if (rang < SEQUENCE.tableaux.length - 1) {
-        fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-      }
-    }
-  });
+function reparerLesMots(): void {
+  for (const mot of SEQUENCE.tableaux[1]!.mots) {
+    expect(document.querySelector('[data-mot-a-reparer]')?.getAttribute('data-mot-a-reparer')).toBe(mot.mot);
+    mot.syllabes.forEach((_, rang) => syllabe(rang));
+    fireEvent.click(suite()!);
+  }
+}
 
-  it('retombe sur le SVG déclaré si le raster validé n’est pas encore livré', async () => {
-    const fetchSimule = vi.mocked(fetch);
-    fetchSimule.mockResolvedValueOnce(
-      new Response('<svg viewBox="0 0 1200 800"><path data-repli="oui" /></svg>', {
-        status: 200,
-        headers: { 'Content-Type': 'image/svg+xml' }
-      })
-    );
-    monter({ sequence: SEQUENCE });
-
-    const image = document.querySelector<HTMLImageElement>('[data-decor-raster="pierre"]');
-    expect(image).not.toBeNull();
-    fireEvent.error(image!);
-
-    await waitFor(() => {
-      expect(document.querySelector('[data-decor-svg="pierre"] [data-repli="oui"]')).not.toBeNull();
-    });
-    expect(fetchSimule).toHaveBeenCalledWith(
-      '/api/contenu/assets/habillages/ouverture/pierre.svg',
-      { headers: { Accept: 'image/svg+xml' } }
-    );
-  });
-
-  it('reste lisible, accessible et avançable si le raster ET son SVG de repli manquent', async () => {
-    monter({ sequence: SEQUENCE });
-
-    const image = document.querySelector<HTMLImageElement>('[data-decor-raster="pierre"]');
-    expect(image).not.toBeNull();
-    fireEvent.error(image!);
-
-    await waitFor(() => {
-      const repli = document.querySelector('[data-decor-svg="pierre"]');
-      expect(repli).not.toBeNull();
-      expect(repli?.getAttribute('role')).toBe('img');
-      expect(repli?.getAttribute('aria-label')).toBe('Image 1 sur 5');
-    });
-    expect(document.querySelector('[data-texte-tableau="pierre"]')?.textContent).toBe(
-      SEQUENCE.tableaux[0]?.texte,
-    );
-    fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-    expect(document.querySelector('[data-ecran="ouverture"]')?.getAttribute('data-tableau-courant'))
-      .toBe('grisaille');
-  });
-
-  it('avance tableau par tableau, dans l’ordre du récit', () => {
-    monter({ sequence: SEQUENCE });
-    const ecran = (): Element => document.querySelector('[data-ecran="ouverture"]')!;
-
-    for (const attendu of ORDRE_TABLEAUX) {
-      expect(ecran().getAttribute('data-tableau-courant')).toBe(attendu);
-      fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-    }
-  });
-
-  it('sur le dernier tableau, la prise principale FAIT SORTIR et la séquence est « vue »', () => {
+describe('l’histoire se fait en trois scènes, et chaque scène attend le doigt', () => {
+  it('se déroule dans l’ordre du récit, et la fin fait partir jouer', () => {
     const fins: boolean[] = [];
     monter({ sequence: SEQUENCE, surFin: (passee) => fins.push(passee) });
-
-    for (let rang = 0; rang < ORDRE_TABLEAUX.length; rang += 1) {
-      fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-    }
+    const vues: (string | null)[] = [scene()];
+    toucher('pierre');
+    fireEvent.click(suite()!);
+    vues.push(scene());
+    reparerLesMots();
+    fireEvent.click(suite()!);
+    vues.push(scene());
+    toucher('gobi');
+    expect(fins, 'saluer Gobi ne fait pas encore partir').toEqual([]);
+    fireEvent.click(suite()!);
+    expect(vues).toEqual([...ORDRE_TABLEAUX]);
     // `false` : l'enfant a vu le récit en entier, il ne l'a pas sauté.
     expect(fins).toEqual([false]);
   });
 
-  it('affiche les cinq textes du fichier livré, entiers', () => {
+  it('affiche les phrases du fichier livré, entières, avant et après chaque geste', () => {
     monter({ sequence: SEQUENCE });
-    for (const tableau of SEQUENCE.tableaux) {
-      const rendu = document.querySelector(`[data-texte-tableau="${tableau.code}"]`);
-      if (rendu !== null) {
-        expect(rendu.textContent).toBe(tableau.texte);
-      }
-      fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-    }
+    const [pierre, mots, gobi] = SEQUENCE.tableaux;
+    expect(phrase()).toBe(lie(pierre!.texte));
+    expect(document.querySelector('[data-geste-tableau="pierre"]')?.textContent).toBe(lie(pierre!.geste));
+    expect(suite(), 'rien à passer tant que la Pierre n’est pas touchée').toBeNull();
+    toucher('pierre');
+    expect(phrase()).toBe(lie(pierre!.apres));
+    fireEvent.click(suite()!);
+    expect(phrase()).toBe(lie(mots!.texte));
+    reparerLesMots();
+    expect(phrase()).toBe(lie(mots!.apres));
+    fireEvent.click(suite()!);
+    expect(phrase()).toBe(lie(gobi!.texte));
+    toucher('gobi');
+    expect(phrase()).toBe(lie(gobi!.apres));
+    expect(suite()?.textContent).toBe(lie(gobi!.suite));
+  });
+
+  it('la Pierre touchée se brise : les couleurs partent, les Éclats s’envolent', () => {
+    monter({ sequence: SEQUENCE });
+    const couleurs = (): string | null => document.querySelector('.ouverture-toile--pierre .ouverture-couleurs')!.getAttribute('data-visible');
+    expect([couleurs(), document.querySelectorAll('.ouverture-pierre__eclat').length]).toEqual(['oui', 6]);
+    toucher('pierre');
+    expect(couleurs()).toBe('non');
+    expect(document.querySelector('[data-brisee]')?.getAttribute('data-brisee')).toBe('oui');
+    expect(document.querySelector('[data-toucher="pierre"]')).toBeNull();
+  });
+
+  it('un mot réparé rend ses couleurs à son morceau de dessin, et à lui seul', () => {
+    monter({ sequence: SEQUENCE });
+    toucher('pierre');
+    fireEvent.click(suite()!);
+    const colores = (): string[] => [...document.querySelectorAll('[data-morceau][data-visible="oui"]')].map((zone) => zone.getAttribute('data-morceau')!);
+    expect(colores()).toEqual([]);
+    syllabe(0);
+    expect(colores()).toEqual([]);
+    syllabe(1);
+    expect(colores()).toEqual(['arbre']);
+    expect(phrase()).toBe(lie('C’est l’arbre ! Regarde, ses couleurs reviennent.'));
+  });
+
+  it('une syllabe posée trop tôt ne compte pas contre l’enfant : on lui dit quoi regarder', () => {
+    monter({ sequence: SEQUENCE });
+    toucher('pierre');
+    fireEvent.click(suite()!);
+    syllabe(1);
+    expect(document.querySelector('[data-geste-tableau="mots"]')?.textContent).toBe(SEQUENCE.tableaux[1]!.geste);
+    expect(document.querySelectorAll('[data-case="posee"]')).toHaveLength(0);
+    expect(document.querySelectorAll('[data-etat="echec"]')).toHaveLength(0);
+    syllabe(0);
+    expect(document.querySelector('[data-geste-tableau="mots"]')).toBeNull();
+    expect(document.querySelectorAll('[data-case="posee"]')).toHaveLength(1);
+  });
+
+  it('la bonne syllabe n’est pas toujours du même côté', () => {
+    expect(new Set(SEQUENCE.tableaux[1]!.mots.map((mot) => mot.ordre[0])).size).toBe(2);
   });
 });
 
 describe('l’histoire attend le lecteur — R19', () => {
-  /**
-   * ⚠ CE CAS EST RETOURNÉ, ET C'EST UNE DÉCISION DU PÈRE, PAS UNE RÉGRESSION.
-   *
-   * Il exigeait l'inverse : « enchaîne tout seul après `dureeMs` tant que l'enfant n'a rien
-   * touché ». C'était le comportement, et c'était le défaut, trouvé en jouant :
-   *
-   *     « il faut enlever le chronomètre parce qu'on n'a pas le temps de lire, ça passe
-   *       directement. On peut changer de panneau que si on a cliqué. »
-   *
-   * Mesuré sur `contenu/monde/ouverture.json` : 6000 · 6000 · 6000 · 6000 · 5000 ms. **Six
-   * secondes par panneau pour un enfant qui déchiffre** (D14).
-   *
-   * Le minuteur portait pourtant trois garde-fous justes — il n'enchaînait pas le dernier
-   * tableau, il s'arrêtait au premier geste, « animations calmes » le coupait. Ils ne
-   * suffisaient pas, et la raison mérite d'être retenue : **l'enfant qui LIT ne fait aucun
-   * geste**, donc aucun garde-fou ne se déclenche — et c'est exactement lui qu'on protégeait.
-   *
-   * Même raisonnement que R11 sur l'éclair : une durée n'a de sens que si l'on a fini de lire,
-   * et seul le lecteur sait quand.
+  /*
+   * « il faut enlever le chronomètre parce qu'on n'a pas le temps de lire, ça passe directement. On
+   *   peut changer de panneau que si on a cliqué. » L'enfant qui LIT ne fait aucun geste : aucun
+   * garde-fou d'un minuteur ne le protège. Il n'y a donc pas de minuteur.
    */
-  it('LE DÉFAUT CORRIGÉ — rien ne bouge tant que l’enfant n’a pas tapé, même très longtemps', () => {
-    vi.useFakeTimers();
-    monter({ sequence: SEQUENCE });
-    const ecran = (): Element => document.querySelector('[data-ecran="ouverture"]')!;
-
-    expect(ecran().getAttribute('data-tableau-courant')).toBe('pierre');
-    act(() => {
-      // Vingt fois la durée déclarée du premier tableau. Un enfant lent doit pouvoir relire.
-      vi.advanceTimersByTime(SEQUENCE.tableaux[0]!.dureeMs * 20);
-    });
-    expect(
-      ecran().getAttribute('data-tableau-courant'),
-      'la phrase est partie sous les yeux de l’enfant'
-    ).toBe('pierre');
-  });
-
-  it('et il avance dès qu’il tape — la porte n’est pas condamnée', () => {
-    // Retirer le minuteur ne doit pas bloquer le récit : le CONTRÔLE POSITIF de la règle
-    // ci-dessus. Sans lui, un écran figé passerait le premier cas sans rien prouver.
-    monter({ sequence: SEQUENCE });
-    const ecran = (): Element => document.querySelector('[data-ecran="ouverture"]')!;
-    fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-    expect(ecran().getAttribute('data-tableau-courant')).toBe('grisaille');
-  });
-
-  it('« ← Revoir » ramène au tableau précédent, et n’existe pas sur le premier', () => {
-    // Demandé avec R19 : « il faudrait un tout petit bouton pour faire revenir en arrière au
-    // cas où ». Absent au premier tableau — un bouton qui ne mène nulle part est un bouton qui
-    // ment, et un enfant qui le trouve inerte cesse d'essayer les autres.
-    monter({ sequence: SEQUENCE });
-    const retour = (): Element | null => document.querySelector('[data-retour="ouverture"]');
-    const ecran = (): Element => document.querySelector('[data-ecran="ouverture"]')!;
-
-    expect(retour(), 'un retour au premier tableau ne mènerait nulle part').toBeNull();
-    fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-    expect(ecran().getAttribute('data-tableau-courant')).toBe('grisaille');
-
-    expect(retour()).not.toBeNull();
-    fireEvent.click(retour()!);
-    expect(ecran().getAttribute('data-tableau-courant')).toBe('pierre');
-  });
-
-  it('SE TAIT DÉFINITIVEMENT dès que l’enfant a touché quoi que ce soit', () => {
-    vi.useFakeTimers();
-    monter({ sequence: SEQUENCE });
-    const ecran = (): Element => document.querySelector('[data-ecran="ouverture"]')!;
-
-    // Un tap : l'enfant prend la main. La phrase ne doit plus jamais partir sous ses yeux.
-    fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-    expect(ecran().getAttribute('data-tableau-courant')).toBe('grisaille');
-
-    act(() => {
-      vi.advanceTimersByTime(120_000);
-    });
-    expect(ecran().getAttribute('data-tableau-courant')).toBe('grisaille');
-  });
-
-  it('ne termine JAMAIS la séquence toute seule — le dernier tableau attend', () => {
+  it('rien ne bouge tant que l’enfant n’a pas touché, même très longtemps, avant comme après un geste', () => {
     vi.useFakeTimers();
     const fins: boolean[] = [];
     monter({ sequence: SEQUENCE, surFin: (passee) => fins.push(passee) });
-
-    act(() => {
-      // Bien au-delà de la somme des cinq durées.
-      vi.advanceTimersByTime(600_000);
-    });
+    act(() => { vi.advanceTimersByTime(600_000); });
+    expect([scene(), phrase()]).toEqual(['pierre', lie(SEQUENCE.tableaux[0]!.texte)]);
+    toucher('pierre');
+    act(() => { vi.advanceTimersByTime(600_000); });
+    expect([scene(), phrase()]).toEqual(['pierre', lie(SEQUENCE.tableaux[0]!.apres)]);
     expect(fins).toEqual([]);
+  });
+
+  it('le petit bouton de retour ramène à la scène d’avant, et n’existe pas sur la première', () => {
+    monter({ sequence: SEQUENCE });
+    const retour = (): Element | null => document.querySelector('[data-retour="ouverture"]');
+    expect(retour(), 'un retour à la première scène ne mènerait nulle part').toBeNull();
+    toucher('pierre');
+    fireEvent.click(suite()!);
+    expect(scene()).toBe('mots');
+    fireEvent.click(retour()!);
+    expect(scene()).toBe('pierre');
+    expect(document.querySelector('[data-toucher="pierre"]'), 'la scène se rejoue').not.toBeNull();
   });
 });
 
 describe('AUCUN ÉTAT SANS ISSUE — la règle dure du projet', () => {
   it('sans séquence chargée, l’écran reste utilisable et la sortie fonctionne', () => {
     const fins: boolean[] = [];
-    // `sequence: null` explicite : le réseau n'a rien rendu. Aucun `fetch` n'est simulé — c'est
-    // volontaire, on veut le pire cas.
     monter({ sequence: null, surFin: (passee) => fins.push(passee) });
-
-    const principale = document.querySelector('[data-suite="ouverture"]');
-    expect(principale).not.toBeNull();
-    fireEvent.click(principale!);
+    expect(suite()).not.toBeNull();
+    fireEvent.click(suite()!);
     expect(fins).toEqual([false]);
   });
 
-  it('est rejouable : un second montage repart du premier tableau', () => {
-    const premier = monter({ sequence: SEQUENCE });
-    fireEvent.click(document.querySelector('[data-suite="ouverture"]')!);
-    expect(document.querySelector('[data-ecran="ouverture"]')?.getAttribute('data-tableau-courant'))
-      .toBe('grisaille');
-    premier.unmount();
-
+  it('la sortie reste là dans les trois scènes', () => {
     monter({ sequence: SEQUENCE });
-    expect(document.querySelector('[data-ecran="ouverture"]')?.getAttribute('data-tableau-courant'))
-      .toBe('pierre');
+    const passer = (): Element | null => document.querySelector('[data-passer="ouverture"]');
+    expect(passer()).not.toBeNull();
+    toucher('pierre');
+    fireEvent.click(suite()!);
+    expect(passer()).not.toBeNull();
+    reparerLesMots();
+    fireEvent.click(suite()!);
+    expect(scene()).toBe('gobi');
+    expect(passer()).not.toBeNull();
+  });
+
+  it('est rejouable : un second montage repart de la première scène', () => {
+    const premier = monter({ sequence: SEQUENCE });
+    toucher('pierre');
+    fireEvent.click(suite()!);
+    expect(scene()).toBe('mots');
+    premier.unmount();
+    monter({ sequence: SEQUENCE });
+    expect(scene()).toBe('pierre');
+  });
+
+  it('toutes les cibles déclarent leurs 64 px (R16)', () => {
+    monter({ sequence: SEQUENCE });
+    expect(document.querySelectorAll('button').length, 'la première scène a des boutons').toBeGreaterThan(0);
+    exigerCibles64('ouverture · pierre', document.body);
+    toucher('pierre');
+    fireEvent.click(suite()!);
+    expect(scene(), 'la seconde mesure porte bien sur la scène suivante').toBe('mots');
+    expect(document.querySelectorAll('button').length, 'la deuxième scène a des boutons').toBeGreaterThan(0);
+    exigerCibles64('ouverture · mots', document.body);
   });
 });
 
 describe('C7 — le récit lui-même dit ce que l’enfant peut rendre', () => {
-  it('aucun des cinq tableaux livrés n’énonce une perte laissée sans geste', () => {
-    for (const tableau of SEQUENCE.tableaux) {
-      const faute = enonceUnePerte(tableau.texte);
-      expect(faute, `« ${tableau.texte} » → ${String(faute?.remede)}`).toBeNull();
-    }
+  it('aucune phrase n’énonce une perte sans ce que l’enfant peut faire, dit aussitôt après', () => {
+    // « Crac ! La Pierre s’est brisée… » (maquette validée) constate la perte : c'est la prémisse du
+    // monde. Elle n'est recevable que parce que la scène suivante dit « Toi, tu sais lire ».
+    SEQUENCE.tableaux.forEach((tableau, rang) => {
+      const ensuite = SEQUENCE.tableaux[rang + 1]?.texte ?? '';
+      for (const lue of [tableau.texte, tableau.geste, `${tableau.apres} ${tableau.suite} ${ensuite}`]) {
+        const faute = enonceUnePerte(lue);
+        expect(faute, `« ${lue} » → ${String(faute?.remede)}`).toBeNull();
+      }
+    });
   });
 
-  it('les tableaux qui posent la perte portent AUSSI le pouvoir d’agir', () => {
-    // La preuve que le récit fait bien le retournement de D35, et n'a pas simplement évité le
-    // sujet : « la Pierre s'est brisée », « perd ses couleurs », « en gris » sont bien là.
-    const recit = SEQUENCE.tableaux.map((tableau) => tableau.texte).join(' ');
-    expect(recit).toMatch(/brisée/u);
-    expect(recit).toMatch(/perd ses couleurs/u);
-    expect(recit).toMatch(/en gris/u);
-    // Et chacun de ces trois tableaux passe quand même C7, ce que le cas précédent a prouvé.
+  it('le récit pose bien la perte, puis le pouvoir de lire', () => {
+    const recit = SEQUENCE.tableaux.flatMap((tableau) => [tableau.texte, tableau.apres]).join(' ');
+    expect(recit).toMatch(/brisée[\s\S]*tu sais lire/u);
+    expect(recit).toMatch(/les couleurs aussi[\s\S]*c’est ton pouvoir/u);
   });
 });

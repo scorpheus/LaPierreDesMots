@@ -45,6 +45,7 @@
 import { MessageStable } from '../../composants/MessageStable.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
+import { expliquerRefusPhrase } from '@pierre/partage';
 import type { ActionPhrase, ContenuPhrase, EtatPhrase, Habillage } from '@pierre/partage';
 
 import { SceneDecor } from '../../habillages/SceneDecor.js';
@@ -60,9 +61,12 @@ import type {
 } from '../../habillages/emplacements.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { ZoneDeLecture, useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import type { ProprietesMoteur } from '../types.js';
 import { Fente, JetonEnVol, centreDuReceptacle, decalageEntre } from '../commun/fentes.js';
+import { BoutonJaiLu, DUREE_ESSAI_MS, DUREE_REGARD_MS, PlaceDeLaPhrase, TableauDansLeDecor } from './PhraseCachee.js';
+import type { MomentDePhrase } from './PhraseCachee.js';
 import './phrase.css';
 import { CibleDeDepot, ZoneDeGlisser, useJetonGlissable } from '../commun/glisser.js';
 import type { VolDuJeton } from '../commun/fentes.js';
@@ -139,6 +143,29 @@ const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
   'case-occupee': 'Cette place est déjà prise.',
   'etiquette-inconnue': 'On cherche le mot qui vient à cette place-là.',
 };
+
+/** Ce que Gobi dit si l'enfant demande l'aide pendant qu'il lit : il n'y a encore aucun mot à prendre. */
+const AIDE_PENDANT_LA_LECTURE = 'Lis tout, puis touche « J’ai lu ».';
+
+/** T81 — la dernière pose refusée : le mot reste dans la case où l'enfant l'a mis, le temps de voir. */
+interface EssaiDePose {
+  readonly cle: string;
+  readonly rang: number;
+  readonly explication: string;
+  /** Vrai tant que le mot est montré dans la case ; il revient ensuite dans la réserve. */
+  readonly dansLaCase: boolean;
+  readonly marque: number;
+}
+
+/** T83 — la phrase vient d'être finie : on la regarde avant de passer à la suivante. */
+interface RegardSurLaPhrase {
+  readonly rang: number;
+  /**
+   * La toute dernière pose de l'exercice, gardée le temps du regard : l'émettre ouvre aussitôt
+   * l'écran « Bravo », et l'enfant ne verrait jamais sa dernière phrase.
+   */
+  readonly dernierePose: { readonly cle: string; readonly case: number } | null;
+}
 
 interface PlanDeConsigne {
   readonly id: string;
@@ -268,10 +295,13 @@ function EtiquetteSaisissable({
 function CasePhrase({
   rang,
   surToucher,
+  essai,
   children,
 }: {
   readonly rang: number;
   readonly surToucher: (rang: number) => void;
+  /** Le mot refusé, montré par-dessus la case. Il ne la remplit pas : rien ne bouge autour. */
+  readonly essai: string | null;
   readonly children: ReactElement;
 }): ReactElement {
   return (
@@ -287,6 +317,11 @@ function CasePhrase({
           }}
         >
           {children}
+          {essai === null ? null : (
+            <span className="phrase-essai" data-mot-essaye="oui">
+              <TexteColore texte={essai} />
+            </span>
+          )}
         </span>
       )}
     </CibleDeDepot>
@@ -396,6 +431,40 @@ export function MoteurPhrase(
     },
     [emettre, noter],
   );
+
+  // --- lire, cacher, refaire, voir (T83) -------------------------------------
+  const aCacher = contenu.cacherLaPhrase === true;
+  const [regard, fixerRegard] = useState<RegardSurLaPhrase | null>(null);
+  const [rangLu, fixerRangLu] = useState<number | null>(null);
+  const [essai, fixerEssai] = useState<EssaiDePose | null>(null);
+  const marqueEssai = useRef(0);
+  /** L'étape montrée : celle qu'on vient de finir tant qu'on la regarde, sinon celle du moteur. */
+  const rangMontre = regard?.rang ?? etat.indexEtape;
+  const moment: MomentDePhrase = regard !== null ? 'regarder' : rangLu === etat.indexEtape ? 'refaire' : 'lire';
+  /** Les mots et les cases se touchent : toujours, sauf pendant la lecture et le regard. */
+  const motsCaches = aCacher && moment === 'lire';
+
+  useEffect(() => {
+    if (regard === null) return undefined;
+    const minuterie = setTimeout(() => {
+      const derniere = regard.dernierePose;
+      if (derniere !== null) emettre({ type: 'placer', etiquette: derniere.cle, case: derniere.case });
+      fixerRegard(null);
+    }, DUREE_REGARD_MS);
+    return () => {
+      clearTimeout(minuterie);
+    };
+  }, [regard, emettre]);
+
+  useEffect(() => {
+    if (essai === null || !essai.dansLaCase) return undefined;
+    const minuterie = setTimeout(() => {
+      fixerEssai((courant) => (courant?.marque === essai.marque ? { ...courant, dansLaCase: false } : courant));
+    }, DUREE_ESSAI_MS);
+    return () => {
+      clearTimeout(minuterie);
+    };
+  }, [essai]);
 
   // --- la mesure du cadre ---------------------------------------------------
   //
@@ -524,7 +593,7 @@ export function MoteurPhrase(
     [habillage, etat.etapes, etat.indexEtape, regions, cadreJeu, bornes, mesurer],
   );
 
-  const planCourant = plans[etat.indexEtape] ?? plans[plans.length - 1] ?? null;
+  const planCourant = plans[rangMontre] ?? plans[plans.length - 1] ?? null;
 
   const centroideParRegion = useMemo(
     () => new Map(regions.map((r) => [r.id, r.centroide] as const)),
@@ -573,7 +642,7 @@ export function MoteurPhrase(
     if (nouvelle !== undefined) fixerDerniere(nouvelle);
   }, [empreinteAllumees, allumees]);
 
-  const etape = etat.etapes[etat.indexEtape];
+  const etape = etat.etapes[rangMontre];
 
   /**
    * CE QUE L'AIDE DÉSIGNE — R53, et la cause n'est PAS celle qu'on croyait.
@@ -624,7 +693,7 @@ export function MoteurPhrase(
     etat.dernierRefus === null ? null : etat.dernierRefus.etiquette;
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
 
-  const consigne = contenu.consignes[etat.indexEtape] ?? null;
+  const consigne = contenu.consignes[rangMontre] ?? null;
   const ordre = consigne === null ? [] : consigne.ordre;
   // Le mot attendu dans chaque case. L'état le porte (`solution`) : deux mots identiques
   // (« la … la ») peuvent y avoir échangé leur case — le contenu ne le sait pas.
@@ -635,8 +704,16 @@ export function MoteurPhrase(
   // qui se construit n'est plus un texte à part, elle EST la ligne de fentes.
   const restants = solution.filter((id) => etat.acquis[id] === undefined);
 
+  /** Rangé pour l'œil : acquis, ou posé à l'instant sur la dernière case (voir `RegardSurLaPhrase`). */
+  const estPlacee = (cle: string): boolean => etat.acquis[cle] !== undefined || regard?.dernierePose?.cle === cle;
+
+  // T81 — Gobi parle du mot que l'enfant vient de poser ; pendant la lecture, l'aide dit de lire.
+  const explication = motsCaches ? (aideReclamee ? AIDE_PENDANT_LA_LECTURE : null) : (essai?.explication ?? null);
+  const gobiParle = useExplicationRefus(explication, essai?.marque ?? 0);
+
   const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+    aCacher ? (gobiParle ? '' : (explication ?? ''))
+      : etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
 
   /**
    * Vise la case où ce mot ira, AVANT d'émettre l'action : la case touchée (T21). Si la pose
@@ -670,16 +747,38 @@ export function MoteurPhrase(
     (cle: string, rang: number) => {
       const emplacement = planCourant?.resultat.emplacements.find((e: { cle: string }) => e.cle === cle);
       if (emplacement === undefined) return;
+      if (regard !== null || motsCaches) return;
       const mot = etiquetteParId.get(cle)?.mot ?? '';
       fixerVol(null);
       viser(emplacement, mot, rang);
       // Rien ne se perd (R14) : refusé ou accepté, le mot n'est plus tenu.
       fixerPris(null);
+      if (aCacher) {
+        const refus = expliquerRefusPhrase(etat, cle, rang);
+        marqueEssai.current += 1;
+        fixerEssai(refus === null ? null
+          : { cle, rang, explication: refus, dansLaCase: true, marque: marqueEssai.current });
+        if (restants.length === 1 && solution[rang] === cle) {
+          const finale = etat.indexEtape === etat.etapes.length - 1;
+          fixerRegard({ rang: etat.indexEtape, dernierePose: finale ? { cle, case: rang } : null });
+          if (finale) {
+            // Le geste répond tout de suite ; la pose elle-même part après le regard.
+            noter({ clientX: emplacement.x, clientY: emplacement.y });
+            void services.retour.depotCorrect({ origine: origine.current, serie: serie.current + 1 });
+            if (volVise.current !== null && !animationsDesactivees) {
+              marqueVol.current += 1;
+              fixerVol({ ...volVise.current, marque: marqueVol.current });
+            }
+            volVise.current = null;
+            return;
+          }
+        }
+      }
       jouer({ type: 'placer', etiquette: cle, case: rang }, { clientX: emplacement.x, clientY: emplacement.y });
     },
     // `viser` est une fonction de rendu, pas un `useCallback` : la lister ici la rendrait
     // instable à chaque image. Ce qu'elle lit sont des `ref`, jamais du state.
-    [etiquetteParId, planCourant, jouer],
+    [etiquetteParId, planCourant, jouer, regard, motsCaches, aCacher, etat, restants, solution, noter, services, animationsDesactivees],
   );
 
   /** Toucher une case : pose le mot tenu, s'il y en a un. Sans mot pris, rien ne se passe. */
@@ -693,6 +792,8 @@ export function MoteurPhrase(
 
   /** Toucher un mot le prend (ou le repose s'il l'était) — aucun verdict, aucune action. */
   const toucherUneEtiquette = useCallback((cle: string) => {
+    // L'enfant reprend : le mot essayé est de retour, et Gobi a fini de parler de lui.
+    fixerEssai(null);
     fixerPris((courant) => (courant === cle ? null : cle));
   }, []);
 
@@ -707,12 +808,24 @@ export function MoteurPhrase(
     [poserDansLaCase],
   );
 
+  const phraseModele = (
+    <ZoneDeLecture
+      question
+      texte={consigne === null ? '' : consigne.phrase}
+      motsCles={consigne === null ? [] : consigne.motsCles}
+      etiquette={
+        consigne === null ? 'La phrase à composer.' : `La phrase à lire : ${consigne.phrase}`
+      }
+    />
+  );
+
   return (
     <ZoneDeGlisser surDepot={(jeton, cible) => { deposerLEtiquette(jeton, cible); }}>
       <DispositionMoteur
         moteur="phrase"
         disposition="empilee"
         data-habillage={habillage.id}
+        data-moment={aCacher ? moment : undefined}
         data-termine={etat.termineMs === null ? 'non' : 'oui'}
         data-aide={etat.niveauAide}
         data-etape={etape === undefined ? '' : etape.identifiant}
@@ -729,19 +842,25 @@ export function MoteurPhrase(
                 {/* T10 — le repère commun, affiché sous la consigne de l'écran. */}
                 <RepereEtape
                   moteur="phrase"
-                  rang={etat.indexEtape + 1}
+                  rang={rangMontre + 1}
                   total={etat.etapes.length}
                   animationsDesactivees={animationsDesactivees}
                 />
                 {/* T19 : la phrase modèle est ce qu'on DEMANDE de reconstruire. */}
-                <ZoneDeLecture
-                  question
-                  texte={consigne === null ? '' : consigne.phrase}
-                  motsCles={consigne === null ? [] : consigne.motsCles}
-                  etiquette={
-                    consigne === null ? 'La phrase à composer.' : `La phrase à lire : ${consigne.phrase}`
-                  }
-                />
+                {aCacher ? (
+                  <PlaceDeLaPhrase
+                    moment={moment}
+                    avecTableau={consigne?.tableau !== undefined}
+                    animationsDesactivees={animationsDesactivees}
+                    surRevoir={() => {
+                      fixerPris(null);
+                      fixerEssai(null);
+                      fixerRangLu(null);
+                    }}
+                  >
+                    {phraseModele}
+                  </PlaceDeLaPhrase>
+                ) : phraseModele}
               </div>
 
               {/* Le décor est le fond. Il couvre cette zone, et les emplacements dérivés se
@@ -755,6 +874,9 @@ export function MoteurPhrase(
                   animationsDesactivees={animationsDesactivees}
                   ajustement="contenir"
                 />
+                {regard === null || consigne?.tableau === undefined ? null : (
+                  <TableauDansLeDecor tableau={consigne.tableau} animationsDesactivees={animationsDesactivees} />
+                )}
               </div>
             </div>
 
@@ -768,15 +890,23 @@ export function MoteurPhrase(
         }
         reserve={
           <div className="phrase-reserve" data-plateau="phrase">
+            {motsCaches ? (
+              <BoutonJaiLu
+                designe={aideReclamee}
+                surLu={() => {
+                  fixerRangLu(etat.indexEtape);
+                }}
+              />
+            ) : null}
             {/* Les mots à prendre. La couche ne prend pas le doigt : seules les pastilles le
                 prennent. */}
-            <div className="phrase-mots" data-plateau="etiquettes">
+            <div className="phrase-mots" data-plateau="etiquettes" style={motsCaches ? { visibility: 'hidden' } : undefined}>
               {planCourant === null
                 ? null
                 : planCourant.resultat.emplacements.map((emplacement) => {
                     const etiquette = etiquetteParId.get(emplacement.cle);
                     if (etiquette === undefined) return null;
-                    const placee = etat.acquis[emplacement.cle] !== undefined;
+                    const placee = estPlacee(emplacement.cle);
 
                     // R50 — seuls les mots de la consigne courante. Un mot rangé quitte les mots
                     // pour rejoindre la phrase ; il reste dans le DOM, `hidden` : le réducteur
@@ -800,6 +930,8 @@ export function MoteurPhrase(
                         className="phrase-porteur"
                         data-porte-etiquette={emplacement.cle}
                         hidden={placee}
+                        // Pendant l'essai, le mot est dans la case : sa place l'attend dans la réserve.
+                        style={essai?.dansLaCase === true && essai.cle === emplacement.cle ? { visibility: 'hidden' } : undefined}
                       >
                         <EtiquetteSaisissable
                           key={
@@ -834,11 +966,13 @@ export function MoteurPhrase(
               className="phrase-fentes"
               data-fentes="phrase"
               data-restantes={String(restants.length)}
+              style={motsCaches ? { visibility: 'hidden' } : undefined}
             >
               {solution.map((id, rang) => {
-                const placee = etat.acquis[id] !== undefined;
+                const placee = estPlacee(id);
+                const essaye = essai?.dansLaCase === true && essai.rang === rang ? etiquetteParId.get(essai.cle) : undefined;
                 return (
-                  <CasePhrase key={rang} rang={rang} surToucher={toucherUneCase}>
+                  <CasePhrase key={rang} rang={rang} surToucher={toucherUneCase} essai={essaye?.mot ?? null}>
                     <Fente
                       cle={id}
                       texte={placee ? (etiquetteParId.get(id)?.mot ?? '') : null}
@@ -866,7 +1000,7 @@ export function MoteurPhrase(
               data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
               data-animations={animationsDesactivees ? 'calmes' : 'vives'}
             >
-              <MessageStable messages={Object.values(MESSAGES_DE_REFUS)}>{messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus}</MessageStable>
+              <MessageStable messages={aCacher ? [] : Object.values(MESSAGES_DE_REFUS)}>{messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus}</MessageStable>
             </p>
 
             {/* Ce que le décor ne dit pas aux lecteurs d'écran, le moteur le dit en clair. */}

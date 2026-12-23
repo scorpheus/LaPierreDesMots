@@ -153,7 +153,36 @@
           "paire": "paire-gauche"
         }
       ],
-      "competence": "comp.inference"
+      "competence": "comp.inference",
+      "lien": {
+        "sorte": "contraire",
+        "phrases": [
+          {
+            "paire": "paire-chaud",
+            "phrase": "Le feu est chaud, la neige est froide."
+          },
+          {
+            "paire": "paire-jour",
+            "phrase": "Le soleil le jour, la lune la nuit."
+          },
+          {
+            "paire": "paire-haut",
+            "phrase": "Le toit est en haut, le sol est en bas."
+          },
+          {
+            "paire": "paire-devant",
+            "phrase": "Le nez est devant, le dos est derrière."
+          },
+          {
+            "paire": "paire-petit",
+            "phrase": "La souris est petite, l’ours est grand."
+          },
+          {
+            "paire": "paire-gauche",
+            "phrase": "Une main à gauche, une main à droite."
+          }
+        ]
+      }
     }
   }
 }

@@ -24,6 +24,18 @@ export interface OptionHistoire {
   readonly confusionAvec: string | null;
 }
 
+/**
+ * Le dessin qui se pose dans le décor quand la réponse est trouvée (T82). Places en pour cent de
+ * l'image du décor : `x` le milieu du dessin, `bas` ses pieds, `largeur` sa largeur. Le même dessin
+ * posé une seconde fois change de place, il ne se dédouble pas.
+ */
+export interface DessinHistoire {
+  readonly asset: CheminAsset;
+  readonly x: number;
+  readonly bas: number;
+  readonly largeur: number;
+}
+
 export interface QuestionHistoire {
   readonly id: IdConsigne;
   readonly texte: string;
@@ -32,6 +44,9 @@ export interface QuestionHistoire {
   readonly options: readonly IdOptionHistoire[];
   readonly reponse: IdOptionHistoire;
   readonly motsCles: readonly string[];
+  /** T82 : la ou les phrases du récit à relire après une erreur, mot pour mot. */
+  readonly aRelire?: readonly string[];
+  readonly dessin?: DessinHistoire;
 }
 
 export interface ContenuHistoire {

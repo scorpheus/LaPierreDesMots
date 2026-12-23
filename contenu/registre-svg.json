@@ -90,6 +90,18 @@
       "consommateur": "contenu/exercices/clairiere/ecole-02-place.json",
       "symbole": "assets/objets/parapluie.svg",
       "raison": "Même statut que `soleil.svg` ; sa forme creuse a déjà passé le contrôle de fuite corrigé et l’asset est désormais servi par la même `reserve[]`."
+    },
+    {
+      "fichier": "assets/decors/monde-couleurs.webp",
+      "consommateur": "client/src/monde/images-monde.ts",
+      "symbole": "IMAGE_MONDE_COULEURS",
+      "raison": "La carte peinte en couleurs, sur la carte du monde et dans l’histoire du début. Le chemin vit dans une seule constante : l’image définitive ne change que cette ligne."
+    },
+    {
+      "fichier": "assets/ouverture/noms.png",
+      "consommateur": "client/src/monde/images-monde.ts",
+      "symbole": "IMAGE_TROIS_MOTS",
+      "raison": "L’arbre, l’oiseau et la maison de la deuxième scène de l’histoire, en attendant l’image « trois-mots »."
     }
   ],
   "archives": [
@@ -396,6 +408,36 @@
       "remplacePar": "habillages/cite-des-histoires/fresque-murale.svg",
       "raison": "Source de la reprise locale du 5 septembre 2026, conservée après intégration. Le contrôle structurel reste actif.",
       "decision": "Demande parent du 5 septembre 2026 : finaliser les six coloriages pour essai sur le site local."
+    },
+    {
+      "fichier": "habillages/ouverture/pierre.svg",
+      "remplacePar": "assets/decors/monde-couleurs.webp",
+      "raison": "Dessin d’un des cinq tableaux de l’ancienne ouverture. Depuis T70, l’histoire se joue en trois scènes, sur les images peintes.",
+      "decision": "demande parent T70, 23 déc. 2026 : maquettes de la carte et de l’histoire validées (« Oui », « À changer : rien »)"
+    },
+    {
+      "fichier": "habillages/ouverture/grisaille.svg",
+      "remplacePar": "assets/decors/monde-couleurs.webp",
+      "raison": "Dessin d’un des cinq tableaux de l’ancienne ouverture. Depuis T70, l’histoire se joue en trois scènes, sur les images peintes.",
+      "decision": "demande parent T70, 23 déc. 2026 : maquettes de la carte et de l’histoire validées (« Oui », « À changer : rien »)"
+    },
+    {
+      "fichier": "habillages/ouverture/noms.svg",
+      "remplacePar": "assets/ouverture/noms.png",
+      "raison": "Dessin d’un des cinq tableaux de l’ancienne ouverture. Depuis T70, l’histoire se joue en trois scènes, sur les images peintes.",
+      "decision": "demande parent T70, 23 déc. 2026 : maquettes de la carte et de l’histoire validées (« Oui », « À changer : rien »)"
+    },
+    {
+      "fichier": "habillages/ouverture/habitants.svg",
+      "remplacePar": "assets/campement/campement-v6.png",
+      "raison": "Dessin d’un des cinq tableaux de l’ancienne ouverture. Depuis T70, l’histoire se joue en trois scènes, sur les images peintes.",
+      "decision": "demande parent T70, 23 déc. 2026 : maquettes de la carte et de l’histoire validées (« Oui », « À changer : rien »)"
+    },
+    {
+      "fichier": "habillages/ouverture/appel.svg",
+      "remplacePar": "assets/campement/campement-v6.png",
+      "raison": "Dessin d’un des cinq tableaux de l’ancienne ouverture. Depuis T70, l’histoire se joue en trois scènes, sur les images peintes.",
+      "decision": "demande parent T70, 23 déc. 2026 : maquettes de la carte et de l’histoire validées (« Oui », « À changer : rien »)"
     }
   ]
 }

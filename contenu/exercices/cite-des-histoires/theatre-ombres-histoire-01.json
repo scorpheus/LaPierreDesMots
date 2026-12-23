@@ -42,7 +42,16 @@
           "motsCles": [
             "Gobi",
             "cour"
-          ]
+          ],
+          "aRelire": [
+            "Gobi joue avec Plume dans la cour."
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 38,
+            "bas": 70,
+            "largeur": 13
+          }
         },
         {
           "id": "c2",
@@ -57,6 +66,9 @@
           "motsCles": [
             "où",
             "ballon"
+          ],
+          "aRelire": [
+            "Le ballon tombe dans un trou."
           ]
         },
         {
@@ -72,6 +84,9 @@
           "motsCles": [
             "montre",
             "Plume"
+          ],
+          "aRelire": [
+            "Gobi montre le trou à Plume."
           ]
         },
         {
@@ -87,7 +102,16 @@
           "motsCles": [
             "qui",
             "cour"
-          ]
+          ],
+          "aRelire": [
+            "Puis Filou entre dans la cour."
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/filou.png",
+            "x": 80,
+            "bas": 95,
+            "largeur": 13
+          }
         },
         {
           "id": "c5",
@@ -101,7 +125,17 @@
           "motsCles": [
             "Gobi",
             "ballon"
-          ]
+          ],
+          "aRelire": [
+            "Gobi joue avec Plume dans la cour.",
+            "Ils ont un ballon."
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/plume.png",
+            "x": 58,
+            "bas": 70,
+            "largeur": 11
+          }
         }
       ],
       "options": [

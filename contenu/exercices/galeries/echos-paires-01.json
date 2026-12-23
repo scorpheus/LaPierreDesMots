@@ -40,7 +40,10 @@
         { "id": "mot-bol", "libelle": "bol", "face": "mot", "asset": null, "paire": "paire-bol" },
         { "id": "mot-pot", "libelle": "pot", "face": "mot", "asset": null, "paire": "paire-bol" }
       ],
-      "competence": "gph.miroir.haut-bas"
+      "competence": "gph.miroir.haut-bas",
+      "lien": {
+        "sorte": "lettre"
+      }
     }
   }
 }

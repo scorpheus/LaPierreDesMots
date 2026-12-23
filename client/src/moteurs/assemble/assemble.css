@@ -82,8 +82,16 @@
   border-radius: var(--rayon-carte);
 }
 
+/* Le début déjà écrit (T80) : une place tenue, la même que les autres, qui ne se touche pas. */
+.assemble-debut {
+  block-size: auto;
+  min-block-size: 64px;
+  padding-inline: 0.75rem;
+}
+
 /* Une case : reçoit le toucher et le dépôt. Le liseré n'apparaît que pendant le survol du glisser. */
 .assemble-case {
+  position: relative;
   display: inline-flex;
   border-radius: var(--rayon-carte);
 }
@@ -98,6 +106,33 @@
   outline: 4px solid var(--soleil);
   outline-offset: 3px;
 }
+
+/* T81 — le bloc refusé, posé par-dessus la case choisie : immobile, le temps d'être lu. */
+.assemble-essai {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 100%;
+  padding-inline: 0.6rem;
+  border: 4px solid #e8740c;
+  border-radius: var(--rayon-carte);
+  background-color: #ffe3c7;
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps);
+  letter-spacing: var(--lecture-interlettrage);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Sa place l'attend parmi les autres ; le toucher là le reprend tout de suite. */
+.assemble-blocs .cible.assemble-bloc-essaye { opacity: 0.35; }
 
 /* Texte à déchiffrer : police et corps de lecture du profil, aucune animation. */
 .assemble-refus {

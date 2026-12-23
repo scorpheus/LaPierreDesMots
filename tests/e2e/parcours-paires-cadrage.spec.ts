@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { expect, test } from './invariants.js';
-import { appliquerReglagesLectureReels, choisirLeProfil, etatDuJeu, noeudsDuMoteurBalayes, ouvrirVueRegion } from './qa-outils.js';
+import { appliquerReglagesLectureReels, choisirLeProfil, etatDuJeu, noeudsDuMoteurBalayes, ouvrirVueRegion, partirDuLieu } from './qa-outils.js';
 import type { PlanSortie, EtatPaires } from '@pierre/partage';
 import { attendreGeometrieStable } from '../qualite/aides-composition.js';
 
@@ -26,21 +26,24 @@ for (const format of formats) for (const fiche of fiches) {
     });
     // T45 (19 déc. 2026) : une sortie reste dans sa région. La fixture range donc le plateau demandé
     // parmi les exercices de la Clairière, au lieu de l'imposer depuis une autre région.
+    let totalClairiere = 0;
     await page.route('**/api/profils/*/monde', async (route) => {
       const reponse = await route.fetch();
       const monde = await reponse.json() as { carte: { regions: { region: string; noeuds: string[] }[] } };
       for (const region of monde.carte.regions) {
         region.noeuds = region.noeuds.filter((noeud) => noeud !== fiche.id);
-        if (region.region === 'clairiere') region.noeuds.push(fiche.id);
+        if (region.region !== 'clairiere') continue;
+        region.noeuds.push(fiche.id);
+        totalClairiere = region.noeuds.length;
       }
       await route.fulfill({ response: reponse, json: monde });
     });
     await choisirLeProfil(page, 'PairesCadrees');
     const vue = await ouvrirVueRegion(page, 'clairiere');
     // Le monde gardé en mémoire peut précéder la fixture : on part quand l'exercice est dans la région.
-    await expect(vue.locator(`[data-lieu="${fiche.id}"]`)).toHaveCount(1);
-    await vue.locator('[data-depart="clairiere"]').click();
-    await page.locator('[data-confirmer-depart]').click();
+    // T70 : couchée, la fiche ne liste pas ses exercices ; le total du départ (« rang/total ») le dit.
+    await expect.poll(async () => totalClairiere > 0 && await vue.locator('[data-depart="clairiere"]').getAttribute('data-etape') === `1/${String(totalClairiere)}`).toBe(true);
+    await partirDuLieu(vue, 'clairiere');
     await expect(page.locator('[data-ecran="noeud"]')).toHaveAttribute('data-test-pret', 'oui');
     await expect(page.locator('[data-progression-sortie]')).toContainText('Exercice 1 sur');
     // T47 : la consigne dit la RÈGLE des paires, jamais le seul « Trouve les paires. ».

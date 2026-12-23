@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Le soir, une luciole jaune danse sur la branche de l’arbre.",
@@ -37,15 +37,14 @@
             "luciole-5"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
+            "phrase",
+            "cache",
+            "refais"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que Plume a un cadeau pour la fête de Gobi ?",
@@ -57,15 +56,24 @@
             "cadeau-5"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
-          ]
+            "phrase",
+            "cache",
+            "refais"
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/compagnons/plume.png",
+                "x": 480,
+                "y": 560,
+                "hauteur": 200
+              }
+            ]
+          }
         },
         {
           "id": "c3",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Ce soir, le ciel est plein de belles étoiles !",
@@ -76,11 +84,34 @@
             "ciel-4"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
-          ]
+            "phrase",
+            "cache",
+            "refais"
+          ],
+          "tableau": {
+            "nuit": true,
+            "dessins": [
+              {
+                "asset": "assets/decoupes/etoiles.webp",
+                "x": 330,
+                "y": 160,
+                "hauteur": 120
+              },
+              {
+                "asset": "assets/decoupes/etoiles.webp",
+                "x": 640,
+                "y": 160,
+                "hauteur": 120,
+                "miroir": true
+              },
+              {
+                "asset": "assets/decoupes/etoiles.webp",
+                "x": 480,
+                "y": 430,
+                "hauteur": 120
+              }
+            ]
+          }
         }
       ],
       "etiquettes": [
@@ -155,7 +186,8 @@
           "intrus": false
         }
       ],
-      "competence": "comp.phrase.completee"
+      "competence": "comp.phrase.completee",
+      "cacherLaPhrase": true
     }
   }
 }

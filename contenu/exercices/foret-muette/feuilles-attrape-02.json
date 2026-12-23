@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les deux intrus sont les SINGULIERS de deux mots qui tombent au pluriel : `chat` et `fleur`. Sans eux il n’y aurait rien à lire, on attraperait tout. Cinq consignes, cibles disjointes.",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les deux intrus sont les SINGULIERS de deux mots qui tombent au pluriel : `chat` et `fleur`. Sans eux il n’y aurait rien à lire, on attraperait tout. Cinq consignes, cibles disjointes. T80 (23 déc. 2026, accord du parent) : toutes les étapes d’une même règle portent la même phrase, et toute cible qui y répond se prend dans l’ordre voulu par l’enfant.",
   "id": "foret-muette-feuilles-attrape-02",
-  "version": 1,
+  "version": 2,
   "titre": "Les feuilles qui ont un s",
   "competences": [
     "enc.pluriel.s"
@@ -33,13 +33,13 @@
           ],
           "motsCles": [
             "attrape",
-            "mot",
+            "mots",
             "ont"
           ]
         },
         {
           "id": "c2",
-          "texte": "Attrape aussi les mots qui ont un s.",
+          "texte": "Attrape les mots qui ont un s.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -48,13 +48,13 @@
           ],
           "motsCles": [
             "attrape",
-            "mot",
+            "mots",
             "ont"
           ]
         },
         {
           "id": "c3",
-          "texte": "Attrape les mots « amis » et « feuilles ».",
+          "texte": "Attrape les mots qui ont un s.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -63,13 +63,13 @@
           ],
           "motsCles": [
             "attrape",
-            "ami",
-            "feuille"
+            "mots",
+            "ont"
           ]
         },
         {
           "id": "c4",
-          "texte": "Attrape le mot mots.",
+          "texte": "Attrape les mots qui ont un s.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -77,12 +77,13 @@
           ],
           "motsCles": [
             "attrape",
-            "mot"
+            "mots",
+            "ont"
           ]
         },
         {
           "id": "c5",
-          "texte": "Attrape le mot arbres.",
+          "texte": "Attrape les mots qui ont un s.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -90,7 +91,8 @@
           ],
           "motsCles": [
             "attrape",
-            "arbre"
+            "mots",
+            "ont"
           ]
         }
       ],

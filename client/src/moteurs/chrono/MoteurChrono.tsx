@@ -37,6 +37,7 @@
 import { MessageStable } from '../../composants/MessageStable.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
+import { expliquerRefusChrono } from '@pierre/partage';
 import type { ActionChrono, ContenuChrono, EtatChrono, Habillage } from '@pierre/partage';
 
 import { urlAsset } from '../../api/client.js';
@@ -53,12 +54,14 @@ import type {
 } from '../../habillages/emplacements.js';
 import { useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import type { ProprietesMoteur } from '../types.js';
 // LE MODULE COMMUN des fentes et du vol (`commun/fentes.tsx`). Ne rien recopier.
 import { JetonEnVol, centreDuReceptacle } from '../commun/fentes.js';
 import { CibleDeDepot, ZoneDeGlisser, useJetonGlissable } from '../commun/glisser.js';
 import type { VolDuJeton } from '../commun/fentes.js';
+import { useRefusNouveau } from '../commun/refus-nouveau.js';
 
 import {
   choisirDispositionChrono,
@@ -144,14 +147,8 @@ export function alignerEmplacementsChrono(
 /** Durée du vol de la vignette vers sa fente — identique à `phrase`. */
 const DUREE_VOL_MS = 320;
 
-/**
- * CE QUE LE REFUS DIT — et il ne dit JAMAIS ce qui a raté (même loi que R58 sur `phrase`).
- */
-const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
-  'vignette-hors-ordre': 'On cherche l’image qui vient à ce moment-là.',
-  'vignette-deja-numerotee': 'Cette image est déjà rangée dans l’histoire.',
-  'vignette-inconnue': 'On cherche l’image qui vient à ce moment-là.',
-};
+/** La place d'une explication, quand le moteur est monté seul et l'écrit lui-même (T81). */
+const RESERVE_DU_REFUS = ['Le soir vient après. Avant cela, il y a une autre phrase.'];
 
 interface PlanDeConsigne {
   readonly id: string;
@@ -219,6 +216,7 @@ function VignetteSaisissable({
   numero,
   region,
   placee,
+  refusee,
   surTap,
 }: {
   readonly cle: string;
@@ -228,6 +226,8 @@ function VignetteSaisissable({
   readonly numero: number | string;
   readonly region: string;
   readonly placee: boolean;
+  /** La carte que l'enfant vient de toucher trop tôt : bordée d'orange jusqu'au geste suivant (T81). */
+  readonly refusee: boolean;
   readonly surTap: (evenement: { clientX: number; clientY: number }) => void;
 }): ReactElement {
   const prise = useJetonGlissable(cle, placee);
@@ -244,6 +244,7 @@ function VignetteSaisissable({
       data-pose={placee ? 'oui' : 'non'}
       data-glisse={prise.enVol ? 'oui' : 'non'}
       data-region-visee={region}
+      data-refusee={refusee ? 'oui' : 'non'}
       hidden={placee}
       // Seul le style du glisser reste en ligne : sa translation suit le doigt.
       style={prise.style}
@@ -663,8 +664,10 @@ export function MoteurChrono(
         : { disposition, frise, largeurCarte, filet });
   }, [cadre.largeur, cadre.hauteur, reglages, empreinteLegendes, ordre.length, policesChargees, restants.length, boiteFente, hauteurPlateau]);
 
-  const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+  // --- l'erreur se voit, Gobi dit ce qui vient avant (T81) --------------------
+  const { refus, marque: marqueDuRefus } = useRefusNouveau(etat.dernierRefus);
+  const explication = refus === null ? null : expliquerRefusChrono(contenu, etat);
+  const gobiParle = useExplicationRefus(explication, marqueDuRefus);
 
   /** Vise la fente où cette vignette ira, AVANT d'émettre l'action. */
   const viser = (cle: string, libelle: string): void => {
@@ -707,7 +710,7 @@ export function MoteurChrono(
   );
 
   const messageAffiche =
-    messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus;
+    explication === null ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : gobiParle ? '' : explication;
 
   return (
     <ZoneDeGlisser surDepot={(jeton) => { deposerLaVignette(jeton); }}>
@@ -805,6 +808,7 @@ export function MoteurChrono(
                           numero={etat.acquis[emplacement.cle] ?? ''}
                           region={emplacement.region ?? ''}
                           placee={placee}
+                          refusee={refus?.vignette === emplacement.cle}
                           surTap={(evenement) => {
                             fixerVol(null);
                             viser(emplacement.cle, vignette.libelle);
@@ -862,15 +866,15 @@ export function MoteurChrono(
         }
         pied={
           <>
-            {/* CE QUE LE REFUS DIT — jamais ce qui a raté, jamais quelle vignette est attendue. */}
+            {/* Vide quand Gobi parle ; la place reste, rien ne bouge. */}
             <p
               role="status"
               aria-live="polite"
-              data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
+              data-refus-texte={explication === null ? 'non' : 'oui'}
               data-animations={animationsDesactivees ? 'calmes' : 'vives'}
               className="chrono-retour"
             >
-              <MessageStable messages={Object.values(MESSAGES_DE_REFUS)}>{messageAffiche}</MessageStable>
+              <MessageStable messages={gobiParle ? [] : RESERVE_DU_REFUS}>{messageAffiche}</MessageStable>
             </p>
 
             <p role="status" aria-live="polite" data-annonce="coloriage" className="chrono-annonce">

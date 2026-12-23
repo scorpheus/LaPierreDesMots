@@ -88,16 +88,17 @@ describe('assemble, les intrus', () => {
   const avecIntrus = de('assemble').filter(([, e]) => questions(e, 1).some((q) => q.affiche.length > q.solution.length));
   it('cinq exercices en montrent', () => { expect(avecIntrus).toHaveLength(5); });
   it.each(avecIntrus)('%s : l’intrus n’est pas toujours le dernier', (_id, exercice) => {
-    let vus = 0; let derniers = 0;
+    let vus = 0; let derniers = 0; let part = 0;
     for (let graine = 1; graine <= 300; graine += 1) {
       for (const { affiche, solution } of questions(exercice, graine)) {
         if (affiche.length === solution.length) continue;
         vus += 1;
+        part += 1 - solution.length / affiche.length;
         if (!solution.includes(affiche[affiche.length - 1] ?? '')) derniers += 1;
       }
     }
-    expect(derniers / vus).toBeGreaterThan(0.15);
-    expect(derniers / vus).toBeLessThan(0.55);
+    // La part normale dépend du nombre d'intrus : un sur trois d'habitude, deux sur trois au choix de fin (T80).
+    expect(Math.abs(derniers / vus - part / vus)).toBeLessThan(0.15);
   });
 });
 

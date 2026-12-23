@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Nœud d'entrée du Volcan (M2). LES QUATRE INTRUS SONT DES SOSIES SONORES — moto, vélo, photo, dos finissent par le même son que bateau et ne s’écrivent pas de la même façon. Sans eux, l’oreille suffirait et la graphie ne serait jamais lue ; avec eux, seule la LECTURE tranche. C'est aussi pour cela que la consigne NOMME les mots au lieu de nommer le son : un exercice sur `eau` qui dirait « le son de veau » demanderait à l’oreille ce que seul l’œil peut voir.",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Nœud d'entrée du Volcan (M2). LES QUATRE INTRUS SONT DES SOSIES SONORES — moto, vélo, photo, dos finissent par le même son que bateau et ne s’écrivent pas de la même façon. Sans eux, l’oreille suffirait et la graphie ne serait jamais lue ; avec eux, seule la LECTURE tranche. C'est aussi pour cela que la consigne NOMME les mots au lieu de nommer le son : un exercice sur `eau` qui dirait « le son de veau » demanderait à l’oreille ce que seul l’œil peut voir. T80 (23 déc. 2026, accord du parent) : toutes les étapes d’une même règle portent la même phrase, et toute cible qui y répond se prend dans l’ordre voulu par l’enfant.",
   "id": "volcan-etoiles-filantes-attrape-01",
-  "version": 1,
+  "version": 2,
   "titre": "Les étoiles qui portent bateau",
   "competences": [
     "gph.rare.eau"
@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Attrape les mots bateau et gâteau.",
+          "texte": "Attrape les mots qui finissent par « eau ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -34,13 +34,13 @@
           ],
           "motsCles": [
             "attrape",
-            "bateau",
-            "gâteau"
+            "mots",
+            "eau"
           ]
         },
         {
           "id": "c2",
-          "texte": "Attrape les mots chapeau et cadeau.",
+          "texte": "Attrape les mots qui finissent par « eau ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -49,13 +49,13 @@
           ],
           "motsCles": [
             "attrape",
-            "chapeau",
-            "cadeau"
+            "mots",
+            "eau"
           ]
         },
         {
           "id": "c3",
-          "texte": "Attrape les mots seau et veau.",
+          "texte": "Attrape les mots qui finissent par « eau ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -64,13 +64,13 @@
           ],
           "motsCles": [
             "attrape",
-            "seau",
-            "veau"
+            "mots",
+            "eau"
           ]
         },
         {
           "id": "c4",
-          "texte": "Attrape les mots drapeau et rideau.",
+          "texte": "Attrape les mots qui finissent par « eau ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -79,8 +79,8 @@
           ],
           "motsCles": [
             "attrape",
-            "drapeau",
-            "rideau"
+            "mots",
+            "eau"
           ]
         }
       ],

@@ -19,15 +19,16 @@
 import { MessageStable } from '../../composants/MessageStable.js';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
-import { DndContext, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
-import { tirerReserve } from '@pierre/partage';
+import { DndContext, PointerSensor, pointerWithin, rectIntersection, useSensor, useSensors } from '@dnd-kit/core';
+import type { CollisionDetection, DragEndEvent, DragStartEvent } from '@dnd-kit/core';
+import { expliquerRefusPlace, lieuDeZone, tirerReserve } from '@pierre/partage';
 import type { ActionPlace, ContenuPlace, EtatPlace, Point } from '@pierre/partage';
 import type { ProprietesMoteur } from '../types.js';
 import { ScenePlace } from './ScenePlace.js';
 import { Reserve } from './Reserve.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import './place.css';
 import { urlAsset } from '../../api/client.js';
@@ -85,27 +86,17 @@ function extraireCorpsSvg(texte: string): string | null {
     .replace(/javascript:/gi, '');
 }
 
-const RELATIONS: Readonly<Record<string, string>> = {
-  dans: 'dans',
-  sur: 'sur',
-  sous: 'sous',
-  'a-cote-de': 'à côté de',
-  devant: 'devant',
-  derriere: 'derrière',
-  entre: 'entre',
-  'au-dessus': 'au-dessus de',
-  'en-dessous': 'en dessous de',
-};
+/** Le temps où un dessin mal placé reste à l'endroit choisi, avant de revenir dans la réserve. */
+const DUREE_ESSAI_MS = 2600;
 
-/**
- * La règle du moment, en une phrase. Le libellé d'une zone porte parfois déjà sa relation
- * (« à côté du banc ») : elle ne se répète pas.
- */
-function phraseDeCible(objet: string, relation: string, zone: string): string {
-  const mots = RELATIONS[relation] ?? relation;
-  const lieu = zone.startsWith(mots.replace(/ de$/u, ' d')) ? zone : `${mots} ${zone}`;
-  return `Place ${objet} ${lieu}.`;
-}
+/** Le temps de voir le dernier dessin posé avant l'écran « Bravo » (exercices à dessins détourés). */
+const DUREE_DERNIER_REGARD_MS = 1600;
+
+/** Six endroits proches : c'est le doigt qui désigne, pas la surface recouverte par le dessin tenu. */
+const sousLeDoigt: CollisionDetection = (arguments_) => {
+  const touchees = pointerWithin(arguments_);
+  return touchees.length > 0 ? touchees : rectIntersection(arguments_);
+};
 
 export function MoteurPlace(
   proprietes: ProprietesMoteur<ContenuPlace, EtatPlace, ActionPlace>,
@@ -159,7 +150,7 @@ export function MoteurPlace(
     : contenu.zones.find((zone) => zone.id === depotCourant.zone);
   const cibleCourante = elementCible === undefined || zoneCible === undefined
     ? 'Étape terminée'
-    : phraseDeCible(elementCible.libelle, zoneCible.relation, zoneCible.libelle);
+    : `Place ${elementCible.libelle} ${lieuDeZone(zoneCible)}.`;
 
   // La réserve peut contenir des dessins supplémentaires pour inviter à lire chaque carte,
   // mais seuls les éléments cités par une consigne sont attendus. Cette distinction doit être
@@ -195,6 +186,7 @@ export function MoteurPlace(
   }, [etat, etatConsigne, emettre, services]);
 
   // --- ce que la démonstration désigne -------------------------------------
+  const demonstration = etat.aide !== null && etat.aide.niveau === 'demonstration';
   const zoneEnDemonstration =
     etat.aide !== null && etat.aide.niveau === 'demonstration' ? etat.aide.cible : null;
 
@@ -205,11 +197,63 @@ export function MoteurPlace(
     [emettre],
   );
 
+  // --- l'erreur se voit (T81, T84) -----------------------------------------
+  // Le dessin reste à l'endroit choisi, Gobi lit ce que l'enfant a fait, puis le dessin revient.
+  // Rien n'entre dans l'état : le refus y est déjà, avec le dessin et la zone.
+  const refus = etat.dernierRefus;
+  const refusConnu = useRef(refus);
+  const [marqueEssai, fixerMarqueEssai] = useState(0);
+  const [essaiVisible, fixerEssaiVisible] = useState(false);
+  const texteDuRefus = expliquerRefusPlace(contenu, refus);
+  useLayoutEffect(() => {
+    if (refusConnu.current === refus) return undefined;
+    refusConnu.current = refus;
+    if (expliquerRefusPlace(contenu, refus) === null) {
+      fixerEssaiVisible(false);
+      return undefined;
+    }
+    fixerMarqueEssai((marque) => marque + 1);
+    fixerEssaiVisible(true);
+    return undefined;
+  }, [refus, contenu]);
+  useEffect(() => {
+    if (!essaiVisible) return undefined;
+    const minuterie = setTimeout(() => { fixerEssaiVisible(false); }, DUREE_ESSAI_MS);
+    return () => { clearTimeout(minuterie); };
+  }, [essaiVisible, marqueEssai]);
+  const essai = !essaiVisible || refus === null || refus.element === null || refus.zone === null
+    ? null : { element: refus.element, zone: refus.zone };
+  // `marqueEssai` à zéro : le refus vient d'une partie reprise, l'enfant n'a encore rien fait ici.
+  const explication = marqueEssai === 0 ? null : texteDuRefus;
+  const gobiParle = useExplicationRefus(explication, marqueEssai);
+
+  // --- le dernier dessin se voit avant « Bravo » ----------------------------
+  const detoures = contenu.zones.some((zone) => zone.pose !== undefined);
+  const [derniere, fixerDerniere] = useState<{ readonly element: string; readonly zone: string; readonly point: Point } | null>(null);
+  useEffect(() => {
+    if (derniere === null) return undefined;
+    const minuterie = setTimeout(() => {
+      emettre({ type: 'deposer', point: derniere.point });
+      fixerDerniere(null);
+    }, DUREE_DERNIER_REGARD_MS);
+    return () => { clearTimeout(minuterie); };
+  }, [derniere, emettre]);
+  const places = derniere === null ? etat.places : { ...etat.places, [derniere.element]: derniere.zone };
+
   const deposer = useCallback(
     (point: Point) => {
+      if (derniere !== null) return;
+      const attendu = etatConsigne?.depotsRestants.length === 1 ? etatConsigne.depotsRestants[0] : undefined;
+      const vise = contenu.zones.find((zone) => zone.id === attendu?.zone);
+      if (detoures && etat.indexConsigne === etat.consignes.length - 1 && attendu !== undefined
+        && etat.elementSaisi === attendu.element && vise?.centroide === point) {
+        void services.retour.depotCorrect({ origine: [0, 0], serie: etat.consignes.length });
+        fixerDerniere({ element: attendu.element, zone: attendu.zone, point });
+        return;
+      }
       emettre({ type: 'deposer', point });
     },
-    [emettre],
+    [emettre, derniere, detoures, contenu, etat, etatConsigne, services],
   );
 
   // --- le chemin dnd-kit ---------------------------------------------------
@@ -246,6 +290,10 @@ export function MoteurPlace(
     },
     [centroides, deposer, emettre],
   );
+
+  // L'aide montre d'abord QUEL dessin, puis, une fois en main, OÙ : une seule chose à la fois.
+  const elementMontre = detoures && demonstration && etat.elementSaisi !== depotCourant?.element
+    ? (depotCourant?.element ?? null) : null;
 
   // Le seul message de refus qui mérite un mot : l'enfant n'a pas pris d'objet. Ce n'est pas
   // une erreur — `REFUS_PLACE_COMPTE_ERREUR` le dit — donc pas un reproche.
@@ -290,7 +338,7 @@ export function MoteurPlace(
   }, []);
 
   return (
-    <DndContext sensors={capteurs} onDragStart={auDebutDuGlisse} onDragEnd={auBoutDuGlisse}>
+    <DndContext sensors={capteurs} collisionDetection={detoures ? sousLeDoigt : rectIntersection} onDragStart={auDebutDuGlisse} onDragEnd={auBoutDuGlisse}>
       <DispositionMoteur
         moteur="place"
         disposition={dispositionReserve}
@@ -301,9 +349,10 @@ export function MoteurPlace(
           <ScenePlace
             contenu={contenu}
             habillage={habillage}
-            places={etat.places}
+            places={places}
             elementSaisi={etat.elementSaisi}
-            zoneEnDemonstration={zoneEnDemonstration}
+            essai={essai}
+            zoneEnDemonstration={elementMontre === null ? zoneEnDemonstration : null}
             zoneEnRefus={etat.dernierRefus === null ? null : etat.dernierRefus.zone}
             marqueRefus={etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs}
             animationsDesactivees={animationsDesactivees}
@@ -332,8 +381,10 @@ export function MoteurPlace(
             <Reserve
               elements={reserveMelangee}
               elementsAttendus={elementsAttendus}
-              places={etat.places}
+              places={places}
               elementSaisi={etat.elementSaisi}
+              elementEssaye={essai?.element ?? null}
+              elementMontre={elementMontre}
               animationsDesactivees={animationsDesactivees}
               onSaisir={saisir}
             />
@@ -341,7 +392,7 @@ export function MoteurPlace(
         }
         pied={
           <p role="status" aria-live="polite" data-rappel={rappel === '' ? 'non' : 'oui'}>
-            <MessageStable messages={[messageRappel]}>{rappel}</MessageStable>
+            <MessageStable messages={[messageRappel]}>{gobiParle ? rappel : (explication ?? rappel)}</MessageStable>
           </p>
         }
       />

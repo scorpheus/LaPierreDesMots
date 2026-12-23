@@ -126,6 +126,9 @@
   box-shadow: 0 0 0 6px var(--lagon), 0 0 0 10px var(--parchemin), var(--ombre-bd);
 }
 
+/* T81 : la case jaune qui ne suit pas la règle. Orange, jamais rouge ; aucune taille ne change. */
+.chemin__case[data-refusee='oui'] { box-shadow: 0 0 0 5px #e8740c, var(--ombre-bd); }
+
 .chemin__coche {
   position: absolute;
   inset-inline-end: 0.2rem;

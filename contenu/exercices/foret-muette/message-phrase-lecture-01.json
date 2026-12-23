@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Sous le sapin, deux renards ont un nid de feuilles.",
@@ -36,15 +36,37 @@
             "renards-4"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
-          ]
+            "phrase",
+            "cache",
+            "refais"
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/sapin.webp",
+                "x": 560,
+                "y": 560,
+                "hauteur": 360
+              },
+              {
+                "asset": "assets/decoupes/renard.webp",
+                "x": 450,
+                "y": 590,
+                "hauteur": 130
+              },
+              {
+                "asset": "assets/decoupes/renard.webp",
+                "x": 670,
+                "y": 590,
+                "hauteur": 130,
+                "miroir": true
+              }
+            ]
+          }
         },
         {
           "id": "c2",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que les ours ont froid dans la forêt en hiver ?",
@@ -56,15 +78,31 @@
             "ours-5"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
-          ]
+            "phrase",
+            "cache",
+            "refais"
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/ours.webp",
+                "x": 440,
+                "y": 580,
+                "hauteur": 170
+              },
+              {
+                "asset": "assets/decoupes/ours.webp",
+                "x": 680,
+                "y": 580,
+                "hauteur": 170,
+                "miroir": true
+              }
+            ]
+          }
         },
         {
           "id": "c3",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Les grands arbres de la forêt sont rouges et jaunes !",
@@ -75,10 +113,9 @@
             "arbres-4"
           ],
           "motsCles": [
-            "range",
-            "mots",
-            "ordre",
-            "phrase"
+            "phrase",
+            "cache",
+            "refais"
           ]
         }
       ],
@@ -149,7 +186,8 @@
           "intrus": false
         }
       ],
-      "competence": "comp.phrase.completee"
+      "competence": "comp.phrase.completee",
+      "cacherLaPhrase": true
     }
   }
 }

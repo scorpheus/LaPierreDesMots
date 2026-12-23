@@ -217,17 +217,13 @@ describe('MoteurColorie — rendu', () => {
     const progression = document.querySelector('[data-repere-etape="colorie"]');
     expect(progression?.textContent).toContain(`Étape 1 sur ${String(contenu.consignes.length)}`);
 
-    const regionAttendue = habillage.scene.calques
-      .filter((calque) => calque.role === 'coloriable')
-      .flatMap((calque) => calque.regions)
-      .find((region) => region.id === premiereCible.region);
+    // T80 (23 déc. 2026) : la règle dit la phrase écrite pour l'exercice, avec sa pastille de couleur.
+    const phrase = contenu.consignes[0]?.texte ?? '';
     const cible = document.querySelector('[data-cible-colorie]');
     expect(cible).not.toBeNull();
-    expect(cible?.textContent).toContain(regionAttendue?.libelle ?? premiereCible.region);
-    expect(cible?.textContent).toContain(premiereCible.couleur);
-    expect(cible?.getAttribute('aria-label')).toBe(
-      `Cible : ${regionAttendue?.libelle ?? premiereCible.region}, en ${premiereCible.couleur}`
-    );
+    expect(cible?.textContent?.replace(/[\u00a0\u202f]/gu, ' ')).toContain(phrase);
+    expect(phrase).toContain(premiereCible.couleur);
+    expect(cible?.getAttribute('aria-label')).toBe(phrase);
   });
 
   it('rend une région par région coloriable de l’habillage, toutes non peintes', async () => {

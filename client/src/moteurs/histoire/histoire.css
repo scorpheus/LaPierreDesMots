@@ -228,3 +228,39 @@
   .histoire__grille[data-recit-cache='oui'] .histoire__options { grid-row: 2; align-self: center; }
   .histoire__grille[data-recit-cache='oui'] .histoire__decor { grid-row: 2; }
 }
+
+/* ── La phrase à relire (T82, 23 déc. 2026) ───────────────────────────────────────────────
+   Un fond et un trait dessous, posés sur les mots eux-mêmes : ni marge ni bord, le texte ne bouge
+   pas d'un pixel. Pas de transition non plus : le texte ne s'anime jamais (v2 § 9.3). */
+.histoire__recit [data-a-relire='oui'] {
+  background-color: #ffe08a;
+  box-shadow: 0 3px 0 #e79a00;
+}
+
+/* ── Les dessins des bonnes réponses ──────────────────────────────────────────────────────
+   Le cadre intérieur a la forme de l'image du décor (1536 × 1024) et la même place qu'elle. */
+.histoire__dessins {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.histoire__dessins-cadre {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: min(100cqi, 150cqb);
+  aspect-ratio: 3 / 2;
+}
+
+.histoire__dessins-cadre > img { position: absolute; transform: translateX(-50%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .histoire__dessins-cadre > img[data-animations='vives'] { animation: histoire-dessin 450ms ease-out both; }
+}
+
+@keyframes histoire-dessin {
+  from { opacity: 0; transform: translate(-50%, -12%); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

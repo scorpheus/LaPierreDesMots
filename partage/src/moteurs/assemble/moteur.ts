@@ -36,7 +36,7 @@ import type {
   ResumeTentative,
 } from '../types.js';
 import { SCHEMA_CONTENU_ASSEMBLE } from './schema-contenu.js';
-import { evaluerAssemble, modeReponseAssemble } from './validation.js';
+import { evaluerAssemble, modeReponseAssemble, modeReponseChoixDeFin } from './validation.js';
 import type { DecisionAssemble } from './validation.js';
 import type {
   ActionAssemble,
@@ -235,10 +235,12 @@ export const moteurAssemble: Moteur<ContenuAssemble, EtatAssemble, ActionAssembl
         premiereActionMs: null,
         derniereActionMs: instant,
         instantIndiceMs: null,
-        modeReponse: modeReponseAssemble(entree.contenu),
-        // `'ordre'` : `p_devinette = 1/n!` se calcule depuis ce nombre (D13). Le schéma
-        // impose `minItems: 2`, donc jamais de valeur dégénérée.
-        nbElements: etape.solution.length,
+        modeReponse: etape.solution.length === 1
+          ? modeReponseChoixDeFin(blocsOfferts(blocsMelanges, etape.solution).length)
+          : modeReponseAssemble(entree.contenu),
+        // `'ordre'` : `p_devinette = 1/n!` se calcule depuis ce nombre (D13). Un seul bloc après un
+        // début écrit est un choix : sa valeur est tabulée, il n'y a pas de nombre à donner.
+        nbElements: etape.solution.length === 1 ? null : etape.solution.length,
         confusion: null,
         solution: [...etape.solution],
       }),

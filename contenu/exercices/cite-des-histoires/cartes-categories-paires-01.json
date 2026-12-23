@@ -152,7 +152,36 @@
           "paire": "paire-fruit"
         }
       ],
-      "competence": "comp.inference"
+      "competence": "comp.inference",
+      "lien": {
+        "sorte": "groupe",
+        "phrases": [
+          {
+            "paire": "paire-fleur",
+            "phrase": "La rose est une fleur."
+          },
+          {
+            "paire": "paire-habit",
+            "phrase": "La robe est un habit."
+          },
+          {
+            "paire": "paire-arbre",
+            "phrase": "Le sapin est un arbre."
+          },
+          {
+            "paire": "paire-oiseau",
+            "phrase": "Le hibou est un oiseau."
+          },
+          {
+            "paire": "paire-poisson",
+            "phrase": "Le requin est un poisson."
+          },
+          {
+            "paire": "paire-fruit",
+            "phrase": "La poire est un fruit."
+          }
+        ]
+      }
     }
   }
 }

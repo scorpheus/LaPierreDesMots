@@ -39,6 +39,9 @@
           "motsCles": [
             "est",
             "souris"
+          ],
+          "aRelire": [
+            "Sous un champignon, elle trouve une souris."
           ]
         },
         {
@@ -55,6 +58,9 @@
             "souris",
             "froid",
             "car"
+          ],
+          "aRelire": [
+            "Le champignon est trop petit, et la souris a froid."
           ]
         },
         {
@@ -73,7 +79,16 @@
             "plume",
             "entre",
             "deux"
-          ]
+          ],
+          "aRelire": [
+            "Elle place le parapluie entre deux branches."
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/plume.png",
+            "x": 74,
+            "bas": 90,
+            "largeur": 12
+          }
         },
         {
           "id": "c4",
@@ -90,6 +105,10 @@
             "abri",
             "souris",
             "est"
+          ],
+          "aRelire": [
+            "Le parapluie est un toit !",
+            "Enfin, la souris a un grand abri."
           ]
         },
         {
@@ -107,6 +126,9 @@
             "pour",
             "plume",
             "est"
+          ],
+          "aRelire": [
+            "Elle a un cadeau pour Plume : une noix."
           ]
         }
       ],

@@ -757,15 +757,67 @@ export async function choisirLeProfil(page: Page, prenom?: string): Promise<void
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
 }
 
-/** La carte ouvre d'abord le lieu choisi ; son départ est dans cette vue, jamais sur le décor. */
+/**
+ * Un lieu fini pendant la session donne un Éclat, que l'enfant pose lui-même (T70). Le geste passe
+ * avant tout le reste de la carte ; ce qui est posé ne se redemande pas.
+ */
+export async function poserLesEclats(page: Page, codes: readonly string[]): Promise<void> {
+  for (const code of codes) {
+    await page.locator(`[data-fete-eclat="${code}"] [data-poser-eclat="${code}"]`).click();
+    await expect(page.locator(`[data-fete-eclat="${code}"]`)).toHaveCount(0);
+  }
+  await expect(page.locator('[data-fete-eclat]')).toHaveCount(0);
+}
+
+/** Toucher un lieu de la carte montre sa fiche (T70) ; son départ est dans cette fiche. */
 export async function ouvrirVueRegion(page: Page, region: string): Promise<Locator> {
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
-  const prise = page.locator(`[data-region="${region}"] [role="button"]`);
+  const prise = page.locator(`[data-region="${region}"] button`);
   await expect(prise, `la carte doit offrir une prise pour ${region}`).toHaveCount(1);
   await prise.click();
   const vue = page.locator(`[data-vue-region="${region}"]`);
-  await expect(vue, `le lieu ${region} doit s’ouvrir avant son départ`).toBeVisible();
+  await expect(vue, `la fiche du lieu ${region} doit s’afficher avant son départ`).toBeVisible();
   return vue;
+}
+
+type Toucher = (prise: Locator) => Promise<void>;
+const cliquer: Toucher = (prise) => prise.click();
+
+/**
+ * Le geste de l'enfant depuis la fiche d'un lieu (T70) : « Jouer » fait jouer, en un appui. Dans un lieu
+ * fini, « Rejouer » montre d'abord les exercices, et « Jouer » est dans cette feuille.
+ */
+export async function partirDuLieu(vue: Locator, region: string, toucher: Toucher = cliquer): Promise<void> {
+  const depart = vue.locator(`[data-depart="${region}"]:enabled`);
+  const rejouer = vue.locator(`[data-rejouer="${region}"]:enabled`);
+  // Les deux boutons attendent la progression du profil : on attend un état, jamais une durée.
+  await expect(depart.or(rejouer), `le lieu ${region} doit proposer de jouer`).toHaveCount(1);
+  if (await rejouer.count() === 1) await toucher(rejouer);
+  await toucher(depart);
+}
+
+/** Les ronds des exercices : dans la fiche sur la tablette debout, dans la feuille « Mes étoiles » ailleurs. */
+export async function montrerLesExercices(vue: Locator, toucher: Toucher = cliquer): Promise<void> {
+  if (await vue.getAttribute('data-pierres') !== 'panneau') return;
+  await toucher(vue.locator('[data-mes-etoiles]'));
+  await expect(vue.locator('[data-pierres-du-lieu]')).toBeVisible();
+}
+
+/** « Qui vient avec toi ? » : le portrait à côté de « Jouer ». L'ami choisi le reste. */
+export async function choisirLAmi(page: Page, code: string, toucher: Toucher = cliquer): Promise<void> {
+  await toucher(page.locator('[data-ouvrir-compagnon]'));
+  const ami = page.locator(`[data-choix-compagnon] [data-choisir-compagnon="${code}"]`);
+  await toucher(ami);
+  await expect(ami).toHaveAttribute('aria-pressed', 'true');
+  await toucher(page.locator('[data-choix-compagnon] [data-fermer-panneau]'));
+  await expect(page.locator('[data-choix-compagnon]')).toHaveCount(0);
+}
+
+/** L'histoire du début se rejoue depuis la Pierre de la carte (T70). */
+export async function revoirLHistoire(page: Page): Promise<void> {
+  await page.locator('[data-pierre="carte"]').click();
+  await page.locator('[data-panneau-pierre] [data-vers="ouverture"]').click();
+  await expect(page.locator('[data-ecran="ouverture"]')).toBeVisible();
 }
 
 /** Le profil ouvre la carte ; les accès du campement passent donc par son retour explicite. */
@@ -1009,20 +1061,18 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
       await choisirLeProfil(page);
       // Depuis le 30 oct., l'histoire se rejoue depuis la carte seule (contrat du socle § 12).
       await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
-      await page.locator('[data-vers="ouverture"]').click();
+      await revoirLHistoire(page);
       // ── ON ATTEND QUE LE RÉCIT SOIT ARRIVÉ, PAS SEULEMENT QUE L'ÉCRAN SOIT MONTÉ.
       //
       // `data-ecran="ouverture"` devient visible avant que `contenu/monde/ouverture.json` ne
-      // soit chargé ; tant qu'il ne l'est pas, `tableaux` est vide, `dernier` vaut vrai et
-      // l'écran n'offre plus qu'UNE prise — le bouton « Passer l'histoire » n'est rendu que
-      // sur les tableaux non finaux. L'audit des sorties tombait alors sur un écran qui n'a
+      // soit chargé ; tant qu'il ne l'est pas, l'écran n'offre qu'UNE prise, « On y va ! ». L'audit des sorties tombait alors sur un écran qui n'a
       // pas fini d'arriver, et l'accusait d'être une impasse. Mesuré une fois sur six
       // campagnes, sortie citée (`bac-a-sable/p1-parallelisme/traque.ndjson`) :
       //
       //     ouverture : 1 éléments interactifs, aucun ne mène ailleurs.
       //
       // `data-tableau-courant` vaut littéralement `aucun` tant que la séquence n'est pas là
-      // (`EcranOuverture.tsx:138`) : l'écran publie donc déjà l'état qu'il faut attendre. On
+      // (`EcranOuverture.tsx`) : l'écran publie donc déjà l'état qu'il faut attendre. On
       // attend un ÉTAT, jamais une durée (annexe T § 6), et aucune assertion n'est touchée —
       // l'audit juge ensuite exactement ce qu'il jugeait, sur un écran complet.
       await expect(

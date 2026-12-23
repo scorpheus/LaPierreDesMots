@@ -138,6 +138,10 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
     case 'chemin': await toucher('data-case', attendu); return;
     case 'chrono': await toucher('data-vignette', attendu); return;
     case 'phrase': {
+      // T83 : les longues phrases se lisent d'abord ; les mots n'arrivent qu'après « J'ai lu ».
+      await expect(racine.locator('[data-moment-phrase="regarder"]')).toHaveCount(0);
+      const lue = racine.locator('[data-action="phrase-lue"]');
+      if (await lue.isVisible()) await toucherPrise(lue);
       // T21 (18 déc. 2026) : phrase se joue comme assemble — toucher le mot le PREND, toucher sa case le pose.
       await toucher('data-etiquette', attendu);
       const rang = (etat.etapes?.[etat.indexEtape ?? 0] as { solution?: string[] } | undefined)?.solution?.indexOf(attendu!) ?? -1;

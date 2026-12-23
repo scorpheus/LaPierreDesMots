@@ -1,0 +1,7 @@
+/* Les lettres qui comptent, après une erreur (T81). Aucune taille ne change : le mot garde sa boîte. */
+.lettre-allumee {
+  border-radius: 0.2em;
+  background-color: #ffe08a;
+  box-shadow: 0 3px 0 #e79a00;
+  font-weight: inherit;
+}

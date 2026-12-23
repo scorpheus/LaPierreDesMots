@@ -153,6 +153,16 @@
 /* Rangé : il ne s'efface jamais (R14), il se calme. */
 [data-moteur='tri'] [data-element][data-range='oui'] { opacity: 0.55; }
 
+/* T81 : le mot est au panier de l'erreur. Sa place l'attend, vide ; elle garde sa taille et se touche. */
+[data-moteur='tri'] [data-porte-element][data-parti='oui'] > [data-element] {
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+
+[data-porte-element][data-parti='oui'] > [data-element] * { visibility: hidden; }
+
 /* ── Les réceptacles ────────────────────────────────────────────────────────────────────── */
 
 /* Le panneau EST la grotte : son cadre porte la couleur, le critère en est l'en-tête, et le
@@ -228,6 +238,32 @@
   content: '';
   position: absolute;
   inset: calc(-1 * var(--epaisseur-trait));
+}
+
+/* T81 : le mot mal rangé se lit dans le panier choisi, bordé d'orange (jamais de rouge). Hors du flux :
+   il ne change la taille de rien, et le toucher traverse jusqu'au panier. */
+.tri-mot-essaye {
+  position: absolute;
+  inset-block-end: 0.25rem;
+  inset-inline-start: 50%;
+  z-index: 2;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 0.5rem);
+  max-block-size: calc(100% - 0.5rem);
+  padding: 0.15rem 0.8rem;
+  overflow: hidden;
+  transform: translateX(-50%);
+  border: 4px solid #e8740c;
+  border-radius: var(--rayon-carte);
+  background-color: #ffe3c7;
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps, 1.5rem);
+  letter-spacing: var(--lecture-interlettrage, normal);
+  word-spacing: var(--lecture-espacement-mots, normal);
+  line-height: var(--lecture-interligne, 1.4);
+  text-align: center;
+  pointer-events: none;
 }
 
 /* ── Retours ────────────────────────────────────────────────────────────────────────────── */

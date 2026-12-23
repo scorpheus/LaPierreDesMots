@@ -180,7 +180,8 @@ describe('la sonde d’invariant ne dérive pas de la carte du monde', () => {
    */
   const ecran = lireTexte('client/src/ecrans/EcranCarte.tsx');
   const carteMonde = lireTexte('client/src/monde/carte/CarteMonde.tsx');
-  const vueRegion = lireTexte('client/src/monde/carte/VueRegion.tsx');
+  const ficheLieu = lireTexte('client/src/monde/carte/FicheLieu.tsx');
+  const pierresDuLieu = lireTexte('client/src/monde/carte/PierresDuLieu.tsx');
 
   it('la carte tire encore ses régions tapables de `regionsOuvertes`', () => {
     expect(ecran).toContain('regionsOuvertes(monde.carte)');
@@ -218,9 +219,10 @@ describe('la sonde d’invariant ne dérive pas de la carte du monde', () => {
   });
 
   it('une région voilée reste consultable, mais ses lieux et son départ restent gardés', () => {
-    expect(carteMonde).toContain('onClick={() => surChoisirRegion(code)}');
-    expect(vueRegion).toContain('estAcquis && jouable');
-    expect(vueRegion).toContain('jouable && noeud !== null');
+    expect(carteMonde).toContain('onClick={() => surChoisir(lieu.code)}');
+    expect(pierresDuLieu).toContain('acquis && jouable');
+    expect(ficheLieu).toContain('const aJouer = jouable && region.noeuds.length > 0;');
+    expect(ficheLieu).toContain('!aJouer ? dAbord === null');
   });
 });
 

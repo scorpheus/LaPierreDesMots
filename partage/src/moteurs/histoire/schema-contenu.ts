@@ -17,6 +17,7 @@ const ID_CONSIGNE = { type: 'string', pattern: '^c[0-9]+$' } as const;
 const LIBELLE = { type: 'string', minLength: 1, maxLength: 80 } as const;
 const TEXTE = { type: 'string', minLength: 3, maxLength: 200 } as const;
 const MOTS_CLES = { type: 'array', minItems: 1, items: { type: 'string', minLength: 2 } } as const;
+const POUR_CENT = { type: 'number', minimum: 0, maximum: 100 } as const;
 
 export const SCHEMA_CONTENU_HISTOIRE: SchemaJson = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -44,6 +45,20 @@ export const SCHEMA_CONTENU_HISTOIRE: SchemaJson = {
           options: { type: 'array', minItems: 2, maxItems: 4, uniqueItems: true, items: ID },
           reponse: ID,
           motsCles: MOTS_CLES,
+          // T82 : une phrase du récit à relire, deux quand il en faut deux. Facultatif ; que chaque
+          // phrase existe mot pour mot dans le récit est vérifié par `histoire-explication.test.ts`.
+          aRelire: { type: 'array', minItems: 1, maxItems: 2, uniqueItems: true, items: TEXTE },
+          dessin: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['asset', 'x', 'bas', 'largeur'],
+            properties: {
+              asset: { type: 'string', pattern: '^assets/.+\\.(png|webp)$' },
+              x: POUR_CENT,
+              bas: POUR_CENT,
+              largeur: { type: 'number', minimum: 4, maximum: 50 },
+            },
+          },
         },
       },
     },

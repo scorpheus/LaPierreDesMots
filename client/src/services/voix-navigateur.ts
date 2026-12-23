@@ -12,8 +12,8 @@
 //      `aUnClip` vaut toujours `false`, donc D42 masque tous les boutons, donc rien ne ment.
 //      Il joue quand même un chemin d'asset si on lui en donne un — c'est le comportement de
 //      la v1, conservé pour qu'un clip posé à la main reste jouable.
-//   2. **L'adaptateur `direTexte`.** Trois composants du campement l'appellent
-//      (`Chaudron`, `MurDesNoms`, `PointLibre`). Il traverse désormais l'interface PUBLIQUE
+//   2. **L'adaptateur `direTexte`.** La scène du campement l'appelle
+//      (`SceneCampement`, pour les répliques des objets peints). Il traverse désormais l'interface PUBLIQUE
 //      de `FournisseurVoix` au lieu de la contourner.
 //
 // LES DEUX TRANSTYPAGES AVEUGLES ONT DISPARU. Ils portaient le commentaire « le contrat gèle
@@ -75,8 +75,8 @@ export function creerVoixNavigateur(): FournisseurVoix {
  *
  * Le troisième paramètre était un `CheminAsset` en v1 ; c'est désormais une `CleAudio`. Les
  * deux sont des alias de `string`, donc **aucun appelant ne casse à la compilation** — et
- * c'est voulu : `Chaudron`, `MurDesNoms` et `PointLibre` appartiennent à N6, qui recâblera
- * `campement.json` sur les clés du manifeste (§ 4.6). D'ici là ils passent un chemin qu'aucun
+ * c'est voulu : `campement.json` n'est pas recâblé sur les clés du manifeste (§ 4.6), donc
+ * `SceneCampement` passe un chemin qu'aucun
  * clip ne sert, `clipDe` rend `null`, et le campement reste silencieux — exactement comme
  * aujourd'hui. Aucune régression, et le jour où N6 recâble, rien d'autre ne bouge.
  */

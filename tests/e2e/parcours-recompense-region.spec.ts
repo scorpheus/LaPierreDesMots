@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 
 import { expect, test } from './invariants.js';
-import { appliquerReglagesLectureReels, choisirLeProfil, jouerJusquALaRecompense, ouvrirVueRegion } from './qa-outils.js';
+import { appliquerReglagesLectureReels, choisirLeProfil, choisirLAmi, jouerJusquALaRecompense, ouvrirVueRegion, partirDuLieu, poserLesEclats } from './qa-outils.js';
 import { attendreGeometrieStable } from '../qualite/aides-composition.js';
 
 const REGIONS = (JSON.parse(readFileSync('contenu/monde/regions.json', 'utf8')) as {
@@ -63,10 +63,10 @@ for (const [largeur, hauteur] of [[800, 1100], [1100, 700]] as const) {
     await appliquerReglagesLectureReels(page, prenom);
     await presqueFinirLaClairiere(page, prenom, '');
     await choisirLeProfil(page, prenom);
+    await poserLesEclats(page, ['clairiere']);
     const vue = await ouvrirVueRegion(page, 'galeries');
-    await vue.locator('[data-depart="galeries"]').click();
-    await page.locator('[data-choisir-compagnon="filou"]').click();
-    await page.locator('[data-confirmer-depart]').click();
+    await choisirLAmi(page, 'filou');
+    await partirDuLieu(vue, 'galeries');
     await expect(page.locator('[data-ecran="noeud"]')).toHaveAttribute('data-test-pret', 'oui');
     const portrait = page.locator('.gobi .compagnon-portrait--aide[data-aideur="filou"]');
     await expect(portrait).toBeVisible();

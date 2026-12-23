@@ -77,6 +77,12 @@
   pointer-events: none;
 }
 
+/* T81 : la lettre essayée est dans le mot. Orange, jamais rouge ; le cadre ne bouge pas. */
+.grave-mot-central[data-essai='oui'] {
+  border-color: #e8740c;
+  background: #ffe3c7;
+}
+
 .grave-bande {
   position: absolute;
   inset-inline: 0;

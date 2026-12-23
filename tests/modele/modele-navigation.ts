@@ -397,20 +397,20 @@ export const TRANSITIONS: readonly TransitionModele[] = [
   {
     depuis: 'carte',
     vers: 'ouverture',
-    prise: { selecteur: '[data-vers="ouverture"]' },
-    motif: 'D35 — le récit est REJOUABLE, son entrée est en haut de la carte'
+    prise: null,
+    motif: 'D35 — le récit est REJOUABLE : on touche la Pierre, puis « Revoir l’histoire » (T70)'
   },
   {
     depuis: 'carte',
     vers: 'profils',
-    prise: { selecteur: 'button', libelle: 'Changer de joueur' },
-    motif: 'deux frères partagent la tablette'
+    prise: { selecteur: 'button[aria-label="Changer de joueur"]' },
+    motif: 'deux frères partagent la tablette (le bouton porte le prénom de l’enfant)'
   },
   {
     depuis: 'carte',
     vers: 'noeud',
-    prise: null,
-    motif: 'choisir une région, puis confirmer la bande avant le premier nœud'
+    prise: { selecteur: '[data-depart][data-etape]' },
+    motif: 'T70 — « Jouer » fait jouer : un seul appui, avec l’ami déjà choisi'
   },
 
   // ── depuis le campement ───────────────────────────────────────────────────────────────
@@ -427,12 +427,11 @@ export const TRANSITIONS: readonly TransitionModele[] = [
     motif: 'le coffre aux collections'
   },
   {
-    // La pastille de sortie est POSÉE PARTOUT où l'enfant peut vouloir repartir : l'écran
-    // d'accueil et le campement. D46 — « aucun écran intermédiaire obligatoire, nulle part ».
+    // T70 — « Lire » mène à la carte, sur le lieu dont il porte le nom : la sortie part de là.
     depuis: 'campement',
-    vers: 'noeud',
-    prise: { selecteur: '[data-pastille-sortie]' },
-    motif: 'D46 — repartir en sortie depuis le campement, sans repasser par la carte'
+    vers: 'profils',
+    prise: { selecteur: '[data-changer-joueur="oui"]' },
+    motif: 'T70 — le prénom de l’enfant ramène au choix du joueur, et de là à l’espace parent'
   },
   {
     depuis: 'campement',
@@ -466,12 +465,6 @@ export const TRANSITIONS: readonly TransitionModele[] = [
     prise: { selecteur: '[data-vers="carte"]' },
     motif: 'T48 — les graines se gagnent en jouant : la carte est à un tap'
   },
-  {
-    depuis: 'campement',
-    vers: 'code-parent',
-    prise: { selecteur: '[data-acces-parent="oui"]' },
-    motif: 'la porte parent reste discrète dans le lieu de vie de l’enfant'
-  },
 
   // ── depuis le coffre ──────────────────────────────────────────────────────────────────
   {
@@ -484,9 +477,9 @@ export const TRANSITIONS: readonly TransitionModele[] = [
   // ── depuis la séquence d'ouverture ────────────────────────────────────────────────────
   {
     depuis: 'ouverture',
-    vers: 'campement',
+    vers: 'carte',
     prise: { selecteur: '[data-passer="ouverture"]' },
-    motif: 'la sortie immédiate rejoint le campement, entrée habituelle après le récit'
+    motif: 'T70 — l’histoire finit sur la carte, devant la Clairière ; la sauter y mène aussi'
   },
   /**
    * R19 — LES DEUX PRISES DU RÉCIT, déclarées depuis que le minuteur a été retiré.
@@ -497,8 +490,8 @@ export const TRANSITIONS: readonly TransitionModele[] = [
    * devenus inatteignables d'un coup — ce que ce fichier a signalé immédiatement, et c'est
    * exactement son travail.
    *
-   * Les deux prises restent sur `ouverture` : le récit se parcourt tableau par tableau, et
-   * seule la dernière page fait sortir. Une transition sur soi-même n'est pas un artifice —
+   * Les deux prises restent sur `ouverture` : le récit se parcourt scène par scène, et
+   * seule la dernière fait sortir. Une transition sur soi-même n'est pas un artifice —
    * c'est ce qu'est un livre qu'on feuillette.
    */
   {
@@ -509,7 +502,8 @@ export const TRANSITIONS: readonly TransitionModele[] = [
     horsPorteeExplorateur: {
       motif:
         'L’explorateur compare des ÉCRANS ; une transition sur soi-même ne change pas d’écran, ' +
-        'donc il ne peut ni la distinguer d’un tap sans effet, ni voir que le TABLEAU a changé.',
+        'donc il ne peut ni la distinguer d’un tap sans effet, ni voir que la SCÈNE a changé. ' +
+        'Depuis T70, elle n’apparaît d’ailleurs qu’une fois la Pierre touchée.',
       verifiePar: ['tests/composants/EcranOuverture.test.tsx']
     }
   },
@@ -579,20 +573,19 @@ export const TRANSITIONS: readonly TransitionModele[] = [
 /**
  * Les recettes composites : ce qu'un seul tap ne franchit pas.
  *
- * Une recette franchit les étapes d'un départ depuis la carte ; les autres ouvrent la porte
+ * Une recette rouvre l'histoire depuis la Pierre de la carte ; les autres ouvrent la porte
  * parent et sa galerie. Les taps individuels ne suffisent pas à en vérifier la destination.
  */
 export const RECETTES: readonly RecetteModele[] = [
   {
-    nom: 'choisir sa bande et partir',
+    nom: 'toucher la Pierre et revoir l’histoire',
     depuis: 'carte',
-    vers: 'noeud',
+    vers: 'ouverture',
     gestes: [
-      { selecteur: '[data-depart][data-etape]' },
-      { selecteur: '[data-depart][data-etape]' },
-      { selecteur: '[data-confirmer-depart]' }
+      { selecteur: '[data-pierre="carte"]' },
+      { selecteur: '[data-vers="ouverture"]' }
     ],
-    motif: 'v2 § 4.3 — avant une sortie, l’enfant choisit qui l’accompagne'
+    motif: 'D35 — le récit est rejouable, depuis la Pierre dont il parle (T70)'
   },
   {
     nom: 'poser le code du foyer et entrer',

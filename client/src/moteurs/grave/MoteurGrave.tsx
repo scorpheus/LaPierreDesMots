@@ -31,20 +31,23 @@
  *
  * TROIS INVARIANTS DE RENDU, inchangés et opposables :
  *   - **aucun `data-etat="echec"` n'est émis ici, ni ailleurs** (R14) ;
- *   - **aucun rouge sur un refus** : la touche oscille, elle ne se colore pas ;
+ *   - **aucun rouge sur un refus** : la touche oscille, la lettre se pose un instant, bordée d'orange (T81) ;
  *   - **toute cible fait au moins 64 px** — la classe `.cible` le pose, jamais un nombre recopié.
  */
 
 import { MessageStable } from '../../composants/MessageStable.js';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { ReactElement } from 'react';
+import { expliquerRefusGrave } from '@pierre/partage';
 import type { ActionGrave, ContenuGrave, EtatGrave } from '@pierre/partage';
 
 import { SceneDecor } from '../../habillages/SceneDecor.js';
 import { ZoneDeLecture, useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { CibleDeDepot, ZoneDeGlisser, useJetonGlissable } from '../commun/glisser.js';
+import { useRefusNouveau, useUnInstant } from '../commun/refus-nouveau.js';
 import type { ProprietesMoteur } from '../types.js';
 import {
   cadreJeuEtBornes,
@@ -64,16 +67,11 @@ const TAILLE_DECOR_MIN = 96;
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
 const PERIODE_BATTEMENT_MS = 1000;
 
-/**
- * CE QUE LE REFUS DIT — jamais le graphème attendu, sans quoi le refus deviendrait une aide
- * gratuite et il n'y aurait plus rien à déchiffrer. Même discipline que `MESSAGES_DE_REFUS` de
- * `phrase` : sans « tu », sans « non », sans « erreur ».
- */
-const MESSAGES_DE_REFUS: Readonly<Record<string, string>> = {
-  'lettre-fausse': 'On cherche une autre lettre pour cette case-là.',
-  'trous-remplis': 'Ce mot est déjà complet.',
-  'lettre-hors-clavier': 'Cette lettre-là n’est pas sur le clavier.',
-};
+/** Le temps de lire le mot tel que l'enfant l'a écrit (T81). */
+const DUREE_ESSAI_MS = 2400;
+
+/** La place d'une explication, quand le moteur est monté seul et l'écrit lui-même (T81). */
+const RESERVE_DU_REFUS = ['Cela fait « drapot ». En haut, regarde la fin du mot.'];
 
 export function MoteurGrave(
   proprietes: ProprietesMoteur<ContenuGrave, EtatGrave, ActionGrave>,
@@ -179,8 +177,18 @@ export function MoteurGrave(
 
   const lettreRefusee = etat.dernierRefus === null ? null : etat.dernierRefus.lettre;
   const marqueRefusCourante = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
-  const messageDeRefus =
-    etat.dernierRefus === null ? '' : (MESSAGES_DE_REFUS[etat.dernierRefus.motif] ?? '');
+
+  // --- l'erreur se voit, Gobi dit quoi regarder (T81) -------------------------
+  // La lettre se pose dans son trou, le temps de lire le mot obtenu ; puis le trou revient.
+  const { refus, marque: marqueDuRefus } = useRefusNouveau(etat.dernierRefus);
+  const explication = refus === null ? null : expliquerRefusGrave(contenu, etat);
+  const gobiParle = useExplicationRefus(explication?.texte ?? null, marqueDuRefus);
+  const lettreALire = useUnInstant(explication === null || explication.trou === null ? 0 : marqueDuRefus, DUREE_ESSAI_MS);
+  const essai = lettreALire && refus !== null && explication !== null ? { trou: explication.trou, lettre: refus.lettre ?? '' } : null;
+  const trouEssaye = essai?.trou ?? null;
+  const lettreEssayee = essai?.lettre ?? '';
+  const messageAffiche =
+    explication === null ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : gobiParle ? '' : explication.texte;
 
   // Un trou peut porter tout un groupe (« eau », « ill »), pas seulement un caractère.
   // Sauter sa longueur évite « bat_au » avant réponse et « bateauau » après réponse.
@@ -192,12 +200,12 @@ export function MoteurGrave(
     for (const trou of [...consigne.trous].sort((a, b) => a.position - b.position)) {
       const longueur = [...trou.attendu].length;
       morceaux.push(caracteres.slice(position, trou.position).join(''));
-      morceaux.push(etat.acquis[trou.id] ?? '_'.repeat(longueur));
+      morceaux.push(etat.acquis[trou.id] ?? (trou.id === trouEssaye ? lettreEssayee : '_'.repeat(longueur)));
       position = trou.position + longueur;
     }
     morceaux.push(caracteres.slice(position).join(''));
     return morceaux.join('');
-  }, [consigne, etat.acquis]);
+  }, [consigne, etat.acquis, trouEssaye, lettreEssayee]);
 
   const scene = (
     <div className="grave-scene">
@@ -244,6 +252,7 @@ export function MoteurGrave(
         <CibleDeDepot id={ZONE_DU_MOT}>
           {(accueil) => (
             <div ref={accueil.brancher} data-mot-central="oui" data-corps-minimal="48"
+              data-essai={essai === null ? 'non' : 'oui'}
               data-survolee={accueil.survolee ? 'oui' : 'non'} className="grave-mot-central">
               <ZoneDeLecture
                 texte={motAffiche}
@@ -262,11 +271,11 @@ export function MoteurGrave(
           <p
             role="status"
             aria-live="polite"
-            data-refus-texte={messageDeRefus === '' ? 'non' : 'oui'}
+            data-refus-texte={explication === null ? 'non' : 'oui'}
             data-animations={animationsDesactivees ? 'calmes' : 'vives'}
             className="grave-refus"
           >
-            <MessageStable messages={Object.values(MESSAGES_DE_REFUS)}><TexteColore texte={messageDeRefus === '' ? (etat.aide === null ? '' : (etat.aide.texte ?? '')) : messageDeRefus} /></MessageStable>
+            <MessageStable messages={gobiParle ? [] : RESERVE_DU_REFUS}><TexteColore texte={messageAffiche} /></MessageStable>
           </p>
 
           <p role="status" aria-live="polite" data-annonce="coloriage" className="grave-annonce">

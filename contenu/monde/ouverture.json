@@ -1,41 +1,35 @@
 {
-  "$commentaire": "La séquence d'ouverture — D35, lot N4. Elle répond mot pour mot au constat du père : « je n'ai pas compris la phrase “le monde t'attend en gris”, c'est pas joyeux pour l'instant, mais il manque la séquence d'intro sûrement ». Les cinq tableaux racontent le MÊME fait que cette phrase, retourné de l'absence vers le pouvoir d'agir : la Pierre s'est brisée, ce qui n'a plus de nom perd ses couleurs, et TOI tu sais lire. Réécrits le 23 déc. 2026 (T66) : ce sont les MOTS qui ont disparu, pas les noms, et les cinq phrases racontent une seule histoire. Chaque `texte` est relu par `enonceUnePerte` (convention C7) : les tableaux 1 et 2 énoncent bien une perte — c'est la prémisse du monde — mais chacun porte, dans la même phrase, le geste que l'enfant peut faire. Un tableau qui perdrait sa seconde moitié ferait échouer `tests/unitaires/ton-sans-perte.test.ts`, et c'est le but. Vocabulaire tenu au déchiffrage de D14 : phrases courtes, mots outils fréquents, aucune subordonnée empilée.",
+  "$commentaire": "L’histoire du début (T70, 23 déc. 2026 ; maquette « histoire » validée par le parent, « À changer : rien »). Trois scènes où l’enfant touche : la Pierre se brise sous son doigt, il répare trois mots et les couleurs reviennent, il dit bonjour à Gobi et part à la Clairière. Elle répond toujours au constat de D35, « je n’ai pas compris la phrase “le monde t’attend en gris” » : la perte (« Crac ! ») ouvre tout de suite sur ce que l’enfant peut faire. `texte` se lit en arrivant, `geste` dit quoi toucher, `apres` se lit une fois le geste fait, `suite` est le bouton. `ordre` est l’ordre d’affichage des syllabes : il change d’un mot à l’autre pour que la bonne ne soit pas toujours du même côté. Mots relus au lexique CE1 ou validés dans la maquette.",
   "passableDesMs": 0,
   "tableaux": [
     {
       "code": "pierre",
-      "texte": "La Pierre des Mots gardait tous les mots du monde. Un jour, elle s’est brisée et les mots se sont envolés. Toi, tu peux les retrouver.",
-      "cleAudio": "ouverture/pierre",
-      "dureeMs": 6000,
-      "asset": "habillages/ouverture/pierre.svg"
+      "texte": "Voici la Pierre des Mots. Elle garde tous les mots du monde.",
+      "geste": "Touche la Pierre.",
+      "apres": "Crac ! La Pierre s’est brisée. Les mots sont partis, et les couleurs aussi.",
+      "suite": "Que faire ?",
+      "cleAudio": "ouverture/pierre"
     },
     {
-      "code": "grisaille",
-      "texte": "Sans ses mots, le monde perd ses couleurs. Il t’attend en gris, mais tu peux le rallumer !",
-      "cleAudio": "ouverture/grisaille",
-      "dureeMs": 6000,
-      "asset": "habillages/ouverture/grisaille.svg"
+      "code": "mots",
+      "texte": "Toi, tu sais lire. Répare les mots !",
+      "geste": "Lis le début du mot d’abord.",
+      "apres": "Trois mots sont revenus, et les couleurs aussi. Tu sais lire : c’est ton pouvoir !",
+      "suite": "Et après ?",
+      "cleAudio": "ouverture/mots",
+      "mots": [
+        { "mot": "arbre", "avecArticle": "l’arbre", "syllabes": ["ar", "bre"], "ordre": [1, 0] },
+        { "mot": "oiseau", "avecArticle": "l’oiseau", "syllabes": ["oi", "seau"], "ordre": [0, 1] },
+        { "mot": "maison", "avecArticle": "la maison", "syllabes": ["mai", "son"], "ordre": [1, 0] }
+      ]
     },
     {
-      "code": "noms",
-      "texte": "Tu sais lire, et c’est ton pouvoir ! Chaque mot que tu lis revient dans la Pierre et rend sa couleur à un morceau du monde.",
-      "cleAudio": "ouverture/noms",
-      "dureeMs": 6000,
-      "asset": "habillages/ouverture/noms.svg"
-    },
-    {
-      "code": "habitants",
-      "texte": "Gobi, Filou, Bulle, Roc et Plume vivent ici. Ils t’attendent pour chercher les mots avec toi.",
-      "cleAudio": "ouverture/habitants",
-      "dureeMs": 6000,
-      "asset": "habillages/ouverture/habitants.svg"
-    },
-    {
-      "code": "appel",
-      "texte": "Viens ! On commence par la Clairière. Lis tes premiers mots et regarde les couleurs revenir.",
-      "cleAudio": "ouverture/appel",
-      "dureeMs": 5000,
-      "asset": "habillages/ouverture/appel.svg"
+      "code": "gobi",
+      "texte": "Voici Gobi. Il cherche les mots, lui aussi.",
+      "geste": "Touche Gobi pour lui dire bonjour.",
+      "apres": "Quand tu lis, il grandit. Viens, la Clairière t’attend !",
+      "suite": "On y va !",
+      "cleAudio": "ouverture/gobi"
     }
   ]
 }

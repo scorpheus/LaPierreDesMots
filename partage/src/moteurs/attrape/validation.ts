@@ -68,6 +68,32 @@ const REFUS = (
   acquis: null,
 });
 
+/**
+ * Une cible qui répond à la règle affichée se prend, même si le contenu l'avait rangée dans une
+ * étape suivante — T80. « Attrape les lucioles des verbes » tient sur trois étapes : toucher
+ * « lire » dès la première est une bonne lecture, le refuser serait dire le contraire de l'écran.
+ * La cible change d'étape avec la dernière attendue (la première est celle que l'aide désigne) ;
+ * les étapes gardent leur nombre de cibles. Rend l'état tel quel quand il n'y a rien à échanger.
+ */
+export function echangerMemeRegle(etat: EtatAttrape, cible: IdCibleAttrape): EtatAttrape {
+  const courante = etat.etapes[etat.indexEtape];
+  if (courante?.regle === undefined || courante.restantes.includes(cible)) return etat;
+  const plusLoin = etat.etapes.findIndex((etape, i) =>
+    i > etat.indexEtape && etape.regle === courante.regle && etape.restantes.includes(cible));
+  const cedee = courante.restantes[courante.restantes.length - 1];
+  if (plusLoin < 0 || cedee === undefined) return etat;
+  const remplacer = (ids: readonly IdCibleAttrape[], sortante: IdCibleAttrape, entrante: IdCibleAttrape) =>
+    ids.map((id) => (id === sortante ? entrante : id));
+  return {
+    ...etat,
+    etapes: etat.etapes.map((etape, i) => {
+      if (i === etat.indexEtape) return { ...etape, restantes: remplacer(etape.restantes, cedee, cible) };
+      if (i === plusLoin) return { ...etape, restantes: remplacer(etape.restantes, cible, cedee) };
+      return etape;
+    }),
+  };
+}
+
 /** Ne lit QUE l'état : celui-ci embarque le catalogue des cibles (voir `EtatAttrape`). */
 export function evaluerAttrape(etat: EtatAttrape, cible: IdCibleAttrape): DecisionAttrape {
   const etape = etat.etapes[etat.indexEtape];

@@ -34,14 +34,13 @@ const chemin = (relatif) => join(RACINE, relatif.replaceAll('/', '\\'));
 const exercice = JSON.parse(readFileSync(chemin('contenu/exercices/clairiere/ecole-02-place.json'), 'utf8'));
 const monde = JSON.parse(readFileSync(chemin('contenu/monde/compagnons.json'), 'utf8'));
 const svgScene = readFileSync(chemin('contenu/habillages/clairiere/ecole-place.svg'), 'utf8');
-const sourceCompagnon = readFileSync(chemin('client/src/composants/Compagnon.tsx'), 'utf8');
 const sourceSpriteCompagnon = readFileSync(chemin('client/src/composants/SpriteCompagnon.tsx'), 'utf8');
 const sourceGobi = readFileSync(chemin('client/src/composants/Gobi.tsx'), 'utf8');
 const sourceReserve = readFileSync(chemin('client/src/moteurs/place/Reserve.tsx'), 'utf8');
 const sourceAide = readFileSync(chemin('client/src/composants/aide-de-gobi.ts'), 'utf8');
 const sourceNoeud = readFileSync(chemin('client/src/ecrans/EcranNoeud.tsx'), 'utf8');
 const sourceRaster = readFileSync(chemin('client/src/moteurs/libre/SceneRasterIndexee.tsx'), 'utf8');
-const sourceCarte = readFileSync(chemin('client/src/ecrans/EcranCarte.tsx'), 'utf8');
+const sourceCarte = readFileSync(chemin('client/src/monde/carte/CarteMonde.tsx'), 'utf8');
 const sourcePlace = readFileSync(chemin('client/src/moteurs/place/MoteurPlace.tsx'), 'utf8');
 const sourceTri = readFileSync(chemin('partage/src/moteurs/tri/moteur.ts'), 'utf8');
 const sourceRetour = readFileSync(chemin('client/src/gamefeel/retour.ts'), 'utf8');
@@ -431,7 +430,6 @@ verifier(
   () => {
     // Le portrait canonique est maintenant délégué à SpriteCompagnon : suivre les deux
     // maillons, sans exiger que l'URL soit construite dans l'ancien composant hôte.
-    exiger(sourceCompagnon.includes('<SpriteCompagnon') && sourceCompagnon.includes('assetStatique={String(compagnon.asset)}'), 'portrait déclaré non transmis au composant de rendu');
     exiger(sourceSpriteCompagnon.includes('src={urlAsset(assetStatique)}'), 'portrait compagnon non résolu via urlAsset');
     exiger(sourceSpriteCompagnon.includes('data-portrait-compagnon'), 'portrait compagnon sans marqueur DOM');
     exiger(codeGobi.includes('data-dessin-gobi-raster'), 'Gobi ne monte pas le raster validé');
@@ -461,8 +459,8 @@ verifier(
 verifier(
   'carte : l’asset de scène est réellement résolu',
   () => {
-    exiger(sourceCarte.includes('urlAsset(SVG_CARTE)'), 'EcranCarte ne passe plus par urlAsset');
-    exiger(existsSync(chemin('contenu/habillages/carte/carte-monde-v3.svg')), 'carte-monde-v3.svg absent du dépôt');
+    exiger(sourceCarte.includes('urlAsset(IMAGE_MONDE_COULEURS)'), 'CarteMonde ne passe plus par urlAsset');
+    exiger(existsSync(chemin('contenu/assets/decors/monde-couleurs.webp')), 'monde-couleurs.webp absent du dépôt');
     return true;
   },
   'la carte ne doit pas afficher seulement son décor SVG de repli',
@@ -477,7 +475,7 @@ async function verifierHttp() {
     ['assets/gobi/stades/stade-1.webp', 'image/webp'],
     ['assets/objets/oiseau.svg', 'image/svg+xml'],
     ['assets/decors/ecole.png', 'image/png'],
-    ['habillages/carte/carte-monde-v3.svg', 'image/svg+xml'],
+    ['assets/decors/monde-couleurs.webp', 'image/webp'],
     ['habillages/campement/chaudron-fond.png', 'image/png'],
     ['habillages/campement/chaudron-trait.png', 'image/png'],
     ['habillages/campement/chaudron-masque.png', 'image/png'],

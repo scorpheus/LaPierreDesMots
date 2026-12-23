@@ -39,6 +39,10 @@
           "motsCles": [
             "elles",
             "sol"
+          ],
+          "aRelire": [
+            "Les feuilles sont rouges, jaunes et marron.",
+            "Elles sont sur le sol, sous les arbres."
           ]
         },
         {
@@ -55,6 +59,9 @@
             "hibou",
             "froid",
             "car"
+          ],
+          "aRelire": [
+            "Il est tombé de son nid."
           ]
         },
         {
@@ -70,7 +77,17 @@
           "motsCles": [
             "porte",
             "hibou"
-          ]
+          ],
+          "aRelire": [
+            "Roc est très grand.",
+            "Il porte le hibou dans le nid, avec sa mère."
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/roc.png",
+            "x": 80,
+            "bas": 92,
+            "largeur": 14
+          }
         },
         {
           "id": "c4",
@@ -86,7 +103,17 @@
             "Filou",
             "Roc",
             "car"
-          ]
+          ],
+          "aRelire": [
+            "Le nid est très haut, sur une branche.",
+            "Filou est trop petit."
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/filou.png",
+            "x": 66,
+            "bas": 92,
+            "largeur": 11
+          }
         },
         {
           "id": "c5",
@@ -102,6 +129,9 @@
             "où",
             "hibou",
             "soir"
+          ],
+          "aRelire": [
+            "Il porte le hibou dans le nid, avec sa mère."
           ]
         }
       ],

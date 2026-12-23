@@ -22,6 +22,27 @@ export interface EtiquettePhrase {
   readonly intrus: boolean;
 }
 
+/** Un dessin posé dans le décor quand la phrase est finie. Repère 960 × 640, celui de l'illustration. */
+export interface DessinDePhrase {
+  readonly asset: CheminAsset;
+  /** Le milieu du bas du dessin : là où il touche le sol. */
+  readonly x: number;
+  readonly y: number;
+  readonly hauteur: number;
+  /** Retourné de gauche à droite. */
+  readonly miroir?: boolean;
+}
+
+/**
+ * Ce que dit la phrase, montré dans le décor (T83). Absent quand les images n'existent pas : une
+ * image qui montrerait autre chose que la phrase tromperait plus qu'elle n'aiderait.
+ */
+export interface TableauDePhrase {
+  readonly dessins: readonly DessinDePhrase[];
+  /** Le décor passe à la nuit : la phrase dit « la nuit » ou « ce soir ». */
+  readonly nuit?: boolean;
+}
+
 export interface ConsignePhrase {
   readonly id: IdConsigne;
   readonly texte: string;
@@ -32,12 +53,19 @@ export interface ConsignePhrase {
   /** Les étiquettes **dans l'ordre**. */
   readonly ordre: readonly IdEtiquette[];
   readonly motsCles: readonly string[];
+  readonly tableau?: TableauDePhrase;
 }
 
 export interface ContenuPhrase {
   readonly consignes: readonly ConsignePhrase[];
   readonly etiquettes: readonly EtiquettePhrase[];
   readonly competence: string;
+  /**
+   * T83 (parent, 23 déc. 2026) : l'enfant lit la phrase, la cache avec « J'ai lu », la refait, peut
+   * la revoir sans rien perdre, puis la regarde finie. Absent : la phrase modèle reste affichée.
+   * C'est une affaire d'écran : ni l'état, ni le journal, ni le verdict n'en dépendent.
+   */
+  readonly cacherLaPhrase?: boolean;
 }
 
 export type MotifRefusPhrase =

@@ -39,6 +39,10 @@
           "motsCles": [
             "elle",
             "noire"
+          ],
+          "aRelire": [
+            "Gobi et Bulle sont dans une grotte.",
+            "Elle est noire et froide."
           ]
         },
         {
@@ -54,6 +58,9 @@
           "motsCles": [
             "qui",
             "corde"
+          ],
+          "aRelire": [
+            "Bulle a une corde dans son sac."
           ]
         },
         {
@@ -70,6 +77,9 @@
             "grotte",
             "noire",
             "car"
+          ],
+          "aRelire": [
+            "Puis la lampe ne marche plus."
           ]
         },
         {
@@ -85,6 +95,9 @@
           "motsCles": [
             "plein",
             "lumière"
+          ],
+          "aRelire": [
+            "Alors Bulle touche le cristal : il est plein de lumière bleue."
           ]
         },
         {
@@ -99,6 +112,10 @@
           "reponse": "q5-a",
           "motsCles": [
             "sortie"
+          ],
+          "aRelire": [
+            "Alors Bulle touche le cristal : il est plein de lumière bleue.",
+            "Avec cette lumière, Gobi trouve la sortie."
           ]
         }
       ],

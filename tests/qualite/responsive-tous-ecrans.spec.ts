@@ -453,45 +453,50 @@ test.describe('responsive — la coque ne garde pas les proportions tablette sur
         const mesure = await page.evaluate((ecran) => {
           const selecteurEntete =
             ecran === 'profils' ? '.entete-profils' :
-            ecran === 'carte' ? '.entete-carte' : '.campement-entete';
+            ecran === 'carte' ? '.entete-carte' : '.campement-joueur';
           const entete = document.querySelector<HTMLElement>(selecteurEntete);
-          const tailles = [...(entete?.querySelectorAll<HTMLElement>('button, h1') ?? [])]
+          const tailles = [entete, ...(entete?.querySelectorAll<HTMLElement>('button, h1') ?? [])]
+            .filter((element) => element !== null)
             .map((element) => Number.parseFloat(getComputedStyle(element).fontSize));
           return {
             hauteurEntete: entete?.getBoundingClientRect().height ?? 0,
             plusGrandePolice: Math.max(0, ...tailles),
             campement: ecran === 'campement' ? (() => {
               const scene = document.querySelector<HTMLElement>('[data-scene="campement"]');
-              const grille = document.querySelector<HTMLElement>('[data-campement-grille="oui"]');
+              // T70 : la scène est une fenêtre sur le dessin, qui garde, lui, le rapport du PNG.
+              const plan = scene?.querySelector<HTMLElement>('[data-interaction="libre"]')?.getBoundingClientRect();
+              const main = document.querySelector<HTMLElement>('[data-ecran="campement"]');
               const boite = scene?.getBoundingClientRect();
               return {
                 largeurScene: boite?.width ?? 0,
                 basScene: boite?.bottom ?? 0,
-                rapportScene: boite === undefined || boite.height === 0 ? 0 : boite.width / boite.height,
+                rapportScene: plan === undefined || plan.height === 0 ? 0 : plan.width / plan.height,
                 debordementHorizontal:
-                  grille === null ? 0 : Math.max(0, grille.scrollWidth - grille.clientWidth),
+                  main === null ? Number.POSITIVE_INFINITY : Math.max(0, main.scrollWidth - main.clientWidth),
               };
             })() : null,
             carte: ecran === 'carte' ? (() => {
               const scene = document.querySelector<HTMLElement>('[data-scene-adaptative="carte"]');
-              const legende = document.querySelector<HTMLElement>('.carte-monde__legende');
-              const titreLegende = legende?.querySelector<HTMLElement>('h2');
+              // T70 : la légende est devenue la fiche du lieu choisi, posée sous la carte ou sur son bas.
+              const fiche = document.querySelector<HTMLElement>('[data-vue-region]');
+              const titreFiche = fiche?.querySelector<HTMLElement>('h2');
               const boiteScene = scene?.getBoundingClientRect();
-              const boiteLegende = legende?.getBoundingClientRect();
-              const hauteursDeparts = [...(legende?.querySelectorAll<HTMLElement>('[data-depart]') ?? [])]
+              const boiteFiche = fiche?.getBoundingClientRect();
+              const hauteursDeparts = [...(fiche?.querySelectorAll<HTMLElement>('[data-depart]') ?? [])]
                 .map((depart) => depart.getBoundingClientRect().height);
               return {
                 partCarte: (boiteScene?.width ?? 0) / innerWidth,
-                sousScrollLegende: legende === null
+                fichePresente: fiche !== null,
+                sousScrollFiche: fiche === null
                   ? 0
-                  : Math.max(0, legende.scrollHeight - legende.clientHeight),
-                corpsTitreLegende: titreLegende === null
+                  : Math.max(0, fiche.scrollHeight - fiche.clientHeight),
+                corpsTitreFiche: titreFiche == null
                   ? 0
-                  : Number.parseFloat(getComputedStyle(titreLegende).fontSize),
-                espaceAvantLegende:
-                  boiteScene === undefined || boiteLegende === undefined
+                  : Number.parseFloat(getComputedStyle(titreFiche).fontSize),
+                espaceAvantFiche:
+                  boiteScene === undefined || boiteFiche === undefined
                     ? 0
-                    : Math.max(0, boiteLegende.top - boiteScene.bottom),
+                    : Math.max(0, boiteFiche.top - boiteScene.bottom),
                 plusGrandDepart: Math.max(0, ...hauteursDeparts),
               };
             })() : null,
@@ -533,9 +538,10 @@ test.describe('responsive — la coque ne garde pas les proportions tablette sur
         }
 
         if (mesure.carte !== null) {
+          expect(mesure.carte.fichePresente, `${recette.nom} : la fiche du lieu est mesurée`).toBe(true);
           expect(
-            mesure.carte.sousScrollLegende,
-            `${recette.nom} : la légende ne doit pas capturer le scroll de la page`,
+            mesure.carte.sousScrollFiche,
+            `${recette.nom} : la fiche ne défile pas`,
           ).toBe(0);
           if (format.largeur > format.hauteur) {
             expect(
@@ -544,12 +550,14 @@ test.describe('responsive — la coque ne garde pas les proportions tablette sur
             ).toBeGreaterThanOrEqual(0.5);
           }
           expect(
-            mesure.carte.corpsTitreLegende,
-            `${recette.nom} : « Où veux-tu aller ? » ne doit pas dominer la carte`,
-          ).toBeLessThanOrEqual(compact ? 20 : 28);
+            mesure.carte.corpsTitreFiche,
+            // T70 : ce titre est le nom du lieu, le mot à lire de la fiche (40 px dans la maquette
+            // validée), et non plus la question « Où veux-tu aller ? » qui se plaçait entre deux listes.
+            `${recette.nom} : le nom du lieu garde la taille de la maquette`,
+          ).toBeLessThanOrEqual(compact ? 36 : 48);
           expect(
-            mesure.carte.espaceAvantLegende,
-            `${recette.nom} : aucun grand vide ne doit séparer la carte de sa légende`,
+            mesure.carte.espaceAvantFiche,
+            `${recette.nom} : aucun grand vide ne doit séparer la carte de sa fiche`,
           ).toBeLessThanOrEqual(32);
           if (format.largeur > format.hauteur && format.hauteur <= 520) {
             expect(
@@ -899,7 +907,7 @@ test('photo tablette — la commande de lecture ne masque pas le décor', async 
   expect(mesure.recouvrementHorizontal, 'statut et commande doivent rester disjoints').toBe(0);
 });
 
-test('tablette paysage — le coffre confie le défilement à son écran, pas à ses collections', async ({ page }) => {
+test('tablette paysage — le coffre tient dans l’écran, onglet par onglet', async ({ page }) => {
   const recette = recettesDEcrans().find((candidate) => candidate.attendu === 'coffre');
   if (recette === undefined) throw new Error('Recette du coffre absente');
 
@@ -907,11 +915,13 @@ test('tablette paysage — le coffre confie le défilement à son écran, pas à
   await recette.aller(page);
   await expect(page.locator('[data-ecran="coffre"]')).toBeVisible();
 
-  const sousScrolls = await page.locator('.collections-coffre, .collection-coffre').evaluateAll(
-    (elements) => elements.map((element) => {
-      const noeud = element as HTMLElement;
-      return Math.max(0, noeud.scrollHeight - noeud.clientHeight);
-    }),
-  );
-  expect(Math.max(0, ...sousScrolls)).toBe(0);
+  // T70 : trois onglets, et aucun ne défile, ni en lui-même ni par son écran.
+  for (const onglet of ['lettres', 'tresors', 'gobi']) {
+    await page.locator(`[data-onglet="${onglet}"]`).click();
+    const tiroir = page.locator(`[data-tiroir="${onglet}"]`);
+    await expect(tiroir).toBeVisible();
+    const defilements = await tiroir.evaluate((element) =>
+      [element, element.closest<HTMLElement>('[data-ecran]')!].map((noeud) => Math.max(0, noeud.scrollHeight - noeud.clientHeight)));
+    expect(defilements, onglet).toEqual([0, 0]);
+  }
 });

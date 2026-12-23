@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les deux intrus — lune, robe — ne portent AUCUN des trois sons demandés : sans eux, attraper tout serait juste. Six consignes, douze cibles, disjointes deux à deux. `phoque` est là exprès à côté de `coq` : deux graphies, un seul son final, et rien que la lecture pour les séparer.",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les deux intrus — lune, robe — ne portent AUCUN des trois sons demandés : sans eux, attraper tout serait juste. Six consignes, douze cibles, disjointes deux à deux. T80 (23 déc. 2026, accord du parent) : toutes les étapes d’une même règle portent la même phrase, et toute cible qui y répond se prend dans l’ordre voulu par l’enfant. « phoque » devient « phrase » : phoque finit par le son de coq, il répondait aussi à cette règle-là.",
   "id": "volcan-etoiles-filantes-attrape-02",
-  "version": 1,
+  "version": 2,
   "titre": "Les étoiles du chat et du coq",
   "competences": [
     "gph.rare.ch-qu",
@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Attrape les mots où tu entends le même son que dans « chat ».",
+          "texte": "Attrape le son ch comme dans « chat ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -34,14 +34,13 @@
           ],
           "motsCles": [
             "attrape",
-            "mot",
             "son",
             "chat"
           ]
         },
         {
           "id": "c2",
-          "texte": "Attrape les autres mots où tu entends le même son que dans « chat ».",
+          "texte": "Attrape le son ch comme dans « chat ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -50,14 +49,13 @@
           ],
           "motsCles": [
             "attrape",
-            "mot",
             "son",
             "chat"
           ]
         },
         {
           "id": "c3",
-          "texte": "Attrape les mots où tu entends le même son que dans « coq ».",
+          "texte": "Attrape le son c comme dans « coq ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -66,14 +64,13 @@
           ],
           "motsCles": [
             "attrape",
-            "mot",
             "son",
             "coq"
           ]
         },
         {
           "id": "c4",
-          "texte": "Attrape les autres mots où tu entends le même son que dans « coq ».",
+          "texte": "Attrape le son c comme dans « coq ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -82,14 +79,13 @@
           ],
           "motsCles": [
             "attrape",
-            "mot",
             "son",
             "coq"
           ]
         },
         {
           "id": "c5",
-          "texte": "Attrape les mots où tu entends le même son que dans « photo ».",
+          "texte": "Attrape le son f comme dans « photo ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -98,23 +94,21 @@
           ],
           "motsCles": [
             "attrape",
-            "mot",
             "son",
             "photo"
           ]
         },
         {
           "id": "c6",
-          "texte": "Attrape les autres mots où tu entends le même son que dans « photo ».",
+          "texte": "Attrape le son f comme dans « photo ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
-            "etoile-phoque",
+            "etoile-phrase",
             "etoile-elephant"
           ],
           "motsCles": [
             "attrape",
-            "mot",
             "son",
             "photo"
           ]
@@ -272,8 +266,8 @@
           "confusionAvec": null
         },
         {
-          "id": "etoile-phoque",
-          "libelle": "phoque",
+          "id": "etoile-phrase",
+          "libelle": "phrase",
           "bonne": true,
           "asset": null,
           "depart": [
@@ -284,7 +278,7 @@
             150,
             150
           ],
-          "confusionAvec": "coq"
+          "confusionAvec": null
         },
         {
           "id": "etoile-elephant",

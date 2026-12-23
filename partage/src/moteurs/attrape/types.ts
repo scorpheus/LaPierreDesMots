@@ -89,6 +89,11 @@ export interface EtatEtapeAttrape {
    */
   readonly nbElements: number | null;
   readonly confusion: ConfusionObservee | null;
+  /**
+   * La règle de l'étape : le texte de sa consigne (T80). Deux étapes de même règle échangent leurs
+   * cibles, voir `echangerMemeRegle`. Absent d'une partie enregistrée avant le 23 déc. 2026.
+   */
+  readonly regle?: string;
 }
 
 /**

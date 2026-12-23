@@ -1,10 +1,10 @@
 /**
- * « Avec qui pars-tu ? » tient dans l'écran avec les six compagnons ralliés (T27, 18 déc. 2026 :
+ * « Qui vient avec toi ? » (T70 ; avant : « Avec qui pars-tu ? ») tient dans l'écran avec les six compagnons ralliés (T27, 18 déc. 2026 :
  * Nénu et Braise rejoignent la bande, sept tuiles avec Gobi).
  *
  * Règle du parent n° 1 (`Docs/regles-du-parent-exercices.md`, T24) : « tout devrait rentrer dans
- * la page sans avoir a scroller ». Le choix du compagnon est la porte de chaque sortie : si
- * « Partir à l'aventure » sort de l'écran, l'enfant ne part plus sans qu'on l'aide.
+ * la page sans avoir a scroller ». Le choix du compagnon s'ouvre par le portrait, à côté de « Jouer » :
+ * si « C'est bon » sort de l'écran, l'enfant reste dans la feuille.
  *
  * Le profil rallie les six compagnons par la vraie API de test (`__test.chargerProfil`, toutes
  * les sorties de progression jouées à trois étoiles), comme `scripts/revue/semer.mjs` : ce sont
@@ -60,8 +60,8 @@ interface Mesure {
 
 async function mesurer(page: Page): Promise<Mesure> {
   return page.evaluate(() => {
-    const carte = document.querySelector<HTMLElement>('.choix-compagnon__carte')!;
-    const partir = document.querySelector<HTMLElement>('[data-confirmer-depart]')!.getBoundingClientRect();
+    const carte = document.querySelector<HTMLElement>('[data-choix-compagnon] .carte-feuille')!;
+    const partir = document.querySelector<HTMLElement>('[data-choix-compagnon] [data-fermer-panneau]')!.getBoundingClientRect();
     return {
       fenetre: { largeur: window.innerWidth, hauteur: window.innerHeight },
       defilementCarte: carte.scrollHeight - carte.clientHeight,
@@ -82,13 +82,13 @@ async function mesurer(page: Page): Promise<Mesure> {
   });
 }
 
-test('« Avec qui pars-tu ? » : sept tuiles et « Partir » tiennent dans l’écran, sans défiler', async ({ page }) => {
+test('« Qui vient avec toi ? » : sept tuiles et « C’est bon » tiennent dans l’écran, sans défiler', async ({ page }) => {
   await page.setViewportSize({ width: FORMATS[0].width, height: FORMATS[0].height });
   await rallierLaBande(page);
   await choisirLeProfil(page, PRENOM);
   const vue = await ouvrirVueRegion(page, REGION);
-  await vue.locator(`[data-depart="${REGION}"]`).click();
-  const dialogue = page.locator(`[data-choix-compagnon="${REGION}"]`);
+  await vue.locator('[data-ouvrir-compagnon]').click();
+  const dialogue = page.locator('[data-choix-compagnon]');
   await expect(dialogue).toBeVisible();
   // Six compagnons ralliés par le jeu, plus Gobi.
   await expect(page.locator('[data-choisir-compagnon]')).toHaveCount(7);
@@ -114,8 +114,8 @@ test('« Avec qui pars-tu ? » : sept tuiles et « Partir » tiennent dans l’�
     expect(m.defilementCarte, `${format.nom} : la fenêtre du choix ne doit pas défiler`).toBeLessThanOrEqual(1);
     expect(m.carte.haut, `${format.nom} : la fenêtre du choix commence dans l’écran`).toBeGreaterThanOrEqual(0);
     expect(m.carte.bas, `${format.nom} : la fenêtre du choix finit dans l’écran`).toBeLessThanOrEqual(m.fenetre.hauteur);
-    expect(m.partir.haut, `${format.nom} : « Partir » visible en haut`).toBeGreaterThanOrEqual(0);
-    expect(m.partir.bas, `${format.nom} : « Partir » visible en bas`).toBeLessThanOrEqual(m.fenetre.hauteur);
+    expect(m.partir.haut, `${format.nom} : « C’est bon » visible en haut`).toBeGreaterThanOrEqual(0);
+    expect(m.partir.bas, `${format.nom} : « C’est bon » visible en bas`).toBeLessThanOrEqual(m.fenetre.hauteur);
     expect(m.partir.gauche).toBeGreaterThanOrEqual(0);
     expect(m.partir.droite).toBeLessThanOrEqual(m.fenetre.largeur);
     for (const tuile of m.tuiles) {
@@ -128,11 +128,11 @@ test('« Avec qui pars-tu ? » : sept tuiles et « Partir » tiennent dans l’�
       expect(tuile.hauteur, `${format.nom} : tuile ${tuile.code} assez haute`).toBeGreaterThanOrEqual(64);
       expect(tuile.texteRogne, `${format.nom} : le texte de la tuile ${tuile.code} n’est jamais rogné`).toBe(false);
     }
-    // Aucune tuile ne chevauche le bouton « Partir ».
+    // Aucune tuile ne chevauche le bouton « C’est bon ».
     for (const tuile of m.tuiles) {
       const chevauche = tuile.bas > m.partir.haut + 1 && tuile.haut < m.partir.bas - 1
         && tuile.droite > m.partir.gauche + 1 && tuile.gauche < m.partir.droite - 1;
-      expect(chevauche, `${format.nom} : la tuile ${tuile.code} ne cache pas « Partir »`).toBe(false);
+      expect(chevauche, `${format.nom} : la tuile ${tuile.code} ne cache pas « C’est bon »`).toBe(false);
     }
   }
 });

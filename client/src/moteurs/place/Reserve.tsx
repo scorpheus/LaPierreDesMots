@@ -36,6 +36,10 @@ export interface ProprietesReserve {
   readonly places: Readonly<Record<string, string>>;
   readonly elementSaisi: IdElement | null;
   readonly animationsDesactivees: boolean;
+  /** Le dessin montré au mauvais endroit en ce moment : il n'est pas aussi dans la réserve. */
+  readonly elementEssaye: IdElement | null;
+  /** L'aide demandée entoure ce dessin de bleu (T42). */
+  readonly elementMontre: IdElement | null;
   onSaisir(element: IdElement): void;
 }
 
@@ -44,6 +48,8 @@ function Jeton(proprietes: {
   readonly roleAttendu: 'a-placer' | 'amusant';
   readonly place: boolean;
   readonly saisi: boolean;
+  readonly essaye: boolean;
+  readonly montre: boolean;
   readonly animationsDesactivees: boolean;
   onSaisir(element: IdElement): void;
 }): ReactElement {
@@ -84,7 +90,8 @@ function Jeton(proprietes: {
       // Le même libellé pour tous : rien ne désigne l'intrus, c'est à l'enfant de le trouver
       // (retour du parent, tableau E04).
       aria-label={element.libelle}
-      className="place-jeton"
+      data-essaye={proprietes.essaye ? 'oui' : 'non'}
+      className={proprietes.montre ? 'place-jeton aide-cible' : 'place-jeton'}
       style={deplacement === undefined ? undefined : { transform: deplacement }}
     >
       <img
@@ -122,6 +129,8 @@ export function Reserve(proprietes: ProprietesReserve): ReactElement {
           roleAttendu={elementsAttendus.has(element.id) ? 'a-placer' : 'amusant'}
           place={Object.prototype.hasOwnProperty.call(places, element.id)}
           saisi={elementSaisi === element.id}
+          essaye={proprietes.elementEssaye === element.id}
+          montre={proprietes.elementMontre === element.id}
           animationsDesactivees={animationsDesactivees}
           onSaisir={onSaisir}
         />

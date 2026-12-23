@@ -158,7 +158,10 @@
           "paire": "paire-souris"
         }
       ],
-      "competence": "gph.confusion.sourde-sonore"
+      "competence": "gph.confusion.sourde-sonore",
+      "lien": {
+        "sorte": "rime"
+      }
     }
   }
 }

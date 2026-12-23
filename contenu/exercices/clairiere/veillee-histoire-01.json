@@ -38,6 +38,9 @@
           "motsCles": [
             "où",
             "gobi"
+          ],
+          "aRelire": [
+            "Le soir, Gobi est dans la cabane."
           ]
         },
         {
@@ -53,6 +56,9 @@
             "feu",
             "rouge",
             "bleu"
+          ],
+          "aRelire": [
+            "Le feu est rouge et chaud."
           ]
         },
         {
@@ -67,7 +73,16 @@
           "motsCles": [
             "qui",
             "porte"
-          ]
+          ],
+          "aRelire": [
+            "Un petit lapin est devant la porte."
+          ],
+          "dessin": {
+            "asset": "assets/histoire/lapin.webp",
+            "x": 70,
+            "bas": 57,
+            "largeur": 9
+          }
         },
         {
           "id": "c12",
@@ -82,7 +97,16 @@
             "où",
             "joue",
             "lapin"
-          ]
+          ],
+          "aRelire": [
+            "Il joue sur le tapis."
+          ],
+          "dessin": {
+            "asset": "assets/histoire/lapin.webp",
+            "x": 71,
+            "bas": 88,
+            "largeur": 12
+          }
         },
         {
           "id": "c13",
@@ -96,7 +120,16 @@
           "motsCles": [
             "qui",
             "lit"
-          ]
+          ],
+          "aRelire": [
+            "Puis Gobi lit une histoire, et le lapin écoute."
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 42,
+            "bas": 86,
+            "largeur": 16
+          }
         }
       ],
       "options": [

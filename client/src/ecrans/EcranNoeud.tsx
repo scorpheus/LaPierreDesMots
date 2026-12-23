@@ -101,6 +101,8 @@ function texteCadreDeConsigne(moteur: string, exercice: string, texteDetaille: s
   if (moteur === 'chrono' && /phrases/u.test(texteDetaille)) return 'Range les phrases dans l’ordre de l’histoire.';
   // T59 : on range des phrases entières dans certains paniers, pas des mots.
   if (moteur === 'tri' && /phrases/u.test(texteDetaille)) return 'Range chaque phrase dans le bon panier.';
+  // T83 : ces phrases-là se lisent, se cachent, puis se refont.
+  if (moteur === 'phrase' && /cache/u.test(texteDetaille)) return texteDetaille;
   const cadre = cadres[moteur];
   if (cadre !== undefined) return cadre;
   if (moteur !== 'eclair') return texteDetaille;
@@ -640,7 +642,8 @@ export function EcranNoeud(): ReactElement {
         }}
         aideResolue={aideDeGobi}
         compagnon={compagnonAide}
-        personnages={personnages}
+        // T81 : pendant l'explication, la bulle garde sa place pour la phrase (elle était coupée debout).
+        personnages={explication === null ? personnages : []}
         explication={explication}
         stade={requeteMonde.data?.gobi.stade ?? null}
       />

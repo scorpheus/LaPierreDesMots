@@ -21,9 +21,9 @@ for (const format of [
     // Contrat assemble-pose-par-case : toucher prend le bloc, la case le pose et c'est elle qui juge.
     await moteur.locator('[data-bloc="bloc-din"]').click();
     await moteur.locator('[data-case="0"]').click();
-    await expect(moteur.locator('[data-refus-texte="oui"] [data-message-refus="oui"]')).toHaveText(
-      'On cherche la syllabe qui vient à cette place-là.',
-    );
+    // T81 : Gobi le dit, et parle de la syllabe posée.
+    await expect(page.locator('aside.gobi')).toHaveAttribute('data-gobi-dit', 'erreur');
+    await expect(page.locator('.gobi-bulle')).toContainText('phrase jaune');
     await attendreGeometrieStable(page);
     expect(await mesurer(), 'le décor garde son échelle et sa position après le refus').toEqual(avant);
     await expect(moteur.locator('[data-fentes="mot"]')).toHaveAttribute('data-restantes', '2');
@@ -32,7 +32,7 @@ for (const format of [
     await expect(moteur.locator('[data-fentes="mot"]')).toHaveAttribute('data-restantes', '1');
     await expect(moteur.locator('[data-bloc="bloc-jar"]')).toBeHidden();
     await expect(moteur.locator('[data-bloc="bloc-din"]')).toBeVisible();
-    await expect(moteur.locator('[data-refus-texte="non"]')).toBeVisible();
+    await expect(moteur.locator('[data-refus-texte="non"]')).toBeAttached();
     await attendreGeometrieStable(page);
     expect(await mesurer(), 'la reprise ne redimensionne pas le décor').toEqual(avant);
   });

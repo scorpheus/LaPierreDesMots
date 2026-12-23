@@ -23,6 +23,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from './invariants.js';
+import { revoirLHistoire } from './qa-outils.js';
 
 import type { Page } from '@playwright/test';
 
@@ -33,7 +34,28 @@ const fixtureProfil = JSON.parse(
 
 const sequence = JSON.parse(
   readFileSync(fileURLToPath(new URL('contenu/monde/ouverture.json', RACINE)), 'utf8')
-) as { readonly tableaux: readonly { readonly code: string; readonly texte: string }[] };
+) as { readonly tableaux: readonly { readonly code: string; readonly texte: string; readonly mots?: readonly { readonly syllabes: readonly string[] }[] }[]
+};
+
+/** Les trois scènes, au doigt : la Pierre, les trois mots, Gobi (T70). Rend la main sur la carte. */
+async function vivreLHistoire(page: Page): Promise<void> {
+  const ecran = page.locator('[data-ecran="ouverture"]');
+  const suite = page.locator('[data-suite="ouverture"]');
+  const [pierre, mots, gobi] = sequence.tableaux;
+  await expect(ecran).toHaveAttribute('data-tableau-courant', pierre!.code);
+  await page.locator('[data-toucher="pierre"]').click();
+  await suite.click();
+  await expect(ecran).toHaveAttribute('data-tableau-courant', mots!.code);
+  for (const mot of mots!.mots!) {
+    for (const rang of mot.syllabes.keys()) await page.locator(`[data-syllabe-a-poser="${String(rang)}"]`).click();
+    await suite.click();
+  }
+  await suite.click();
+  await expect(ecran).toHaveAttribute('data-tableau-courant', gobi!.code);
+  await page.locator('[data-toucher="gobi"]').click();
+  await suite.click();
+  await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
+}
 
 const GRAINE = Number(process.env['ATELIER_GRAINE'] ?? 20260801);
 const INSTANT = '2026-09-01T08:00:00Z';
@@ -102,36 +124,36 @@ test.describe('la séquence d’ouverture', () => {
     await expect(page.locator('[data-ecran="ouverture"]')).toHaveCount(0);
   });
 
-  test('T64 — un joueur tout neuf commence par l’histoire, puis arrive au campement', async ({ page }) => {
+  test('T64 — un joueur tout neuf commence par l’histoire, puis arrive sur la carte, devant la Clairière', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Créer un nouveau joueur' }).click();
     await page.getByLabel('Ton prénom').fill('Neuf');
     await page.getByRole('button', { name: 'C’est parti' }).click();
-    for (const tableau of sequence.tableaux) {
-      await expect(page.locator('[data-ecran="ouverture"]')).toHaveAttribute('data-tableau-courant', tableau.code);
-      await page.locator('[data-suite="ouverture"]').click();
-    }
-    await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-    // T65 : le mur vide n'invite pas à toucher ce qui n'y est pas.
-    await expect(page.locator('[data-mur-message]')).toHaveAttribute('data-mur-message', 'vide');
+    await vivreLHistoire(page);
+    // T70 : le premier lieu est choisi d'avance, « Jouer » est à un appui.
+    await expect(page.locator('[data-vue-region="clairiere"] [data-depart="clairiere"]')).toBeEnabled();
+    await page.locator('[data-vers="campement"]').click();
+    // T65, puis T70 : à qui n'a encore rien gagné, le campement dit quoi toucher.
+    await expect(page.locator('.campement-bulle')).toHaveText('Touche un nom pour y aller.');
   });
 
-  test('D35 — elle est trouvable depuis la carte, en un tap, et nommée', async ({ page }) => {
+  test('D35 — elle est trouvable depuis la carte, sur la Pierre dont elle parle, et nommée', async ({ page }) => {
     await preparer(page);
     await allerALaCarte(page);
 
+    await page.getByRole('button', { name: 'La Pierre des Mots' }).click();
     const entree = page.locator('[data-vers="ouverture"]');
-    await expect(entree).toBeVisible();
+    await expect(entree).toHaveText('Revoir l’histoire');
     await entree.click();
     await expect(page.locator('[data-ecran="ouverture"]')).toBeVisible();
   });
 
-  test('elle commence par le premier tableau du récit et porte son texte entier', async ({
+  test('elle commence par la première scène du récit et porte son texte entier', async ({
     page
   }) => {
     await preparer(page);
     await allerALaCarte(page);
-    await page.locator('[data-vers="ouverture"]').click();
+    await revoirLHistoire(page);
 
     const ecran = page.locator('[data-ecran="ouverture"]');
     await expect(ecran).toHaveAttribute('data-tableau-courant', sequence.tableaux[0]!.code);
@@ -145,7 +167,7 @@ test.describe('la séquence d’ouverture', () => {
   }) => {
     await preparer(page);
     await allerALaCarte(page);
-    await page.locator('[data-vers="ouverture"]').click();
+    await revoirLHistoire(page);
 
     const ouverture = page.locator('[data-ecran="ouverture"]');
     await expect(ouverture).toBeVisible();
@@ -155,26 +177,17 @@ test.describe('la séquence d’ouverture', () => {
 
     await page.locator('[data-passer="ouverture"]').click();
     // Elle rend la main sur le monde, jamais sur un écran vide.
-    await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-    await page.locator('[data-vers="carte"]').click();
     await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
   });
 
-  test('VUE EN ENTIER — les cinq tableaux s’enchaînent au tap, puis rendent la main', async ({
+  test('VUE EN ENTIER — les trois scènes se font au doigt, puis rendent la main', async ({
     page
   }) => {
     await preparer(page);
     await allerALaCarte(page);
-    await page.locator('[data-vers="ouverture"]').click();
+    await revoirLHistoire(page);
 
-    const ouverture = page.locator('[data-ecran="ouverture"]');
-    for (const tableau of sequence.tableaux) {
-      await expect(ouverture).toHaveAttribute('data-tableau-courant', tableau.code);
-      await page.locator('[data-suite="ouverture"]').click();
-    }
-    await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-    await page.locator('[data-vers="carte"]').click();
-    await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
+    await vivreLHistoire(page);
   });
 
   test('REJOUABLE — on y revient, et elle repart du début', async ({ page }) => {
@@ -182,14 +195,12 @@ test.describe('la séquence d’ouverture', () => {
     await allerALaCarte(page);
 
     for (let passage = 1; passage <= 3; passage += 1) {
-      await page.locator('[data-vers="ouverture"]').click();
+      await revoirLHistoire(page);
       await expect(page.locator('[data-ecran="ouverture"]')).toHaveAttribute(
         'data-tableau-courant',
         sequence.tableaux[0]!.code
       );
       await page.locator('[data-passer="ouverture"]').click();
-      await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-      await page.locator('[data-vers="carte"]').click();
       await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
     }
   });
@@ -231,13 +242,8 @@ test.describe('la séquence d’ouverture', () => {
     expect(avant).toMatchObject({ vue: false, nbRejeux: 0 });
 
     // Premier passage : l'enfant regarde le récit en entier.
-    await page.locator('[data-vers="ouverture"]').click();
-    for (let rang = 0; rang < sequence.tableaux.length; rang += 1) {
-      await page.locator('[data-suite="ouverture"]').click();
-    }
-    await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-    await page.locator('[data-vers="carte"]').click();
-    await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
+    await revoirLHistoire(page);
+    await vivreLHistoire(page);
 
     await expect
       .poll(async () => (await request.get(`/api/profils/${profil}/ouverture`)).json())
@@ -245,10 +251,8 @@ test.describe('la séquence d’ouverture', () => {
 
     // Second passage : il le saute. « L'a-t-il vue ? » reste OUI — un acquis n'est jamais
     // repris, et c'est ce que le parent lira.
-    await page.locator('[data-vers="ouverture"]').click();
+    await revoirLHistoire(page);
     await page.locator('[data-passer="ouverture"]').click();
-    await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-    await page.locator('[data-vers="carte"]').click();
     await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
 
     await expect
@@ -257,22 +261,20 @@ test.describe('la séquence d’ouverture', () => {
   });
 
   test('AUCUN ÉTAT SANS ISSUE — même décors coupés, la séquence se quitte', async ({ page }) => {
-    // Les SVG de l'ouverture ne répondent plus. Le récit doit rester lisible et sortable :
+    // Les dessins de l'ouverture ne répondent plus. Le récit doit rester lisible et sortable :
     // « le décor est optionnel, pas le récit ». C'est le scénario d'un asset non déployé —
     // exactement l'état du dépôt tant que N7 n'a pas rendu le graphisme définitif.
-    await page.route('**/api/contenu/assets/habillages/ouverture/**', (route) =>
+    await page.route(/\/assets\/(?:ouverture\/|decors\/monde-couleurs|decors\/pierre-brisee)/u, (route) =>
       route.fulfill({ status: 404, body: '' })
     );
 
     await preparer(page);
     await allerALaCarte(page);
-    await page.locator('[data-vers="ouverture"]').click();
+    await revoirLHistoire(page);
 
     await expect(page.locator('[data-ecran="ouverture"]')).toBeVisible();
     await expect(page.locator(`[data-texte-tableau="${sequence.tableaux[0]!.code}"]`)).toBeVisible();
     await page.locator('[data-passer="ouverture"]').click();
-    await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-    await page.locator('[data-vers="carte"]').click();
     await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
   });
 });

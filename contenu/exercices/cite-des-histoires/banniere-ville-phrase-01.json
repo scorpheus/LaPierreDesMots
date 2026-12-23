@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Dans la ville, une voiture jaune est devant la gare.",
@@ -35,16 +35,14 @@
             "voiture-4"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
+            "phrase",
+            "cache",
+            "refais"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Qui a la clé rouge de la grande porte du château ?",
@@ -55,16 +53,14 @@
             "cle-4"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
+            "phrase",
+            "cache",
+            "refais"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les mots dans l’ordre de la phrase.",
+          "texte": "Lis la phrase, cache-la, puis refais-la.",
           "forme": "imperative",
           "audio": null,
           "phrase": "Pour lire, mon ami Filou a des lunettes rondes et noires !",
@@ -75,11 +71,9 @@
             "lunettes-4"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
-            "dans",
-            "ordre"
+            "phrase",
+            "cache",
+            "refais"
           ]
         }
       ],
@@ -145,7 +139,8 @@
           "intrus": false
         }
       ],
-      "competence": "comp.phrase.completee"
+      "competence": "comp.phrase.completee",
+      "cacherLaPhrase": true
     }
   }
 }

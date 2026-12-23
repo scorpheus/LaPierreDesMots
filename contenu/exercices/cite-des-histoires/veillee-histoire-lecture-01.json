@@ -39,7 +39,17 @@
           "motsCles": [
             "elle",
             "lit"
-          ]
+          ],
+          "aRelire": [
+            "Plume a un livre.",
+            "Elle ne lit pas : la page est trop noire."
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/plume.png",
+            "x": 58,
+            "bas": 70,
+            "largeur": 11
+          }
         },
         {
           "id": "c2",
@@ -54,6 +64,9 @@
           "motsCles": [
             "lit",
             "car"
+          ],
+          "aRelire": [
+            "Elle ne lit pas : la page est trop noire."
           ]
         },
         {
@@ -69,6 +82,10 @@
           "motsCles": [
             "porte",
             "main"
+          ],
+          "aRelire": [
+            "Alors Gobi trouve une luciole sous une feuille.",
+            "Il la porte dans sa main."
           ]
         },
         {
@@ -84,6 +101,9 @@
           "motsCles": [
             "page",
             "jaune"
+          ],
+          "aRelire": [
+            "La luciole danse sur le livre."
           ]
         },
         {
@@ -99,7 +119,17 @@
           "motsCles": [
             "qui",
             "rêve"
-          ]
+          ],
+          "aRelire": [
+            "Gobi range le livre dans son sac.",
+            "La nuit, dans son lit, il a un rêve de lucioles."
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 38,
+            "bas": 70,
+            "largeur": 13
+          }
         }
       ],
       "options": [

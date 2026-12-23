@@ -2,12 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pierre:schemas/ouverture",
   "title": "Sequence d ouverture",
-  "description": "La sequence d ouverture de D35. Forme derivee de SequenceOuverture et TableauOuverture (contrat de finition v3 § 5.8, lot N4). Elle porte le sens de tout le mecanisme de recoloration : sans elle, le gris est une tristesse ; avec elle, c est un travail qui attend l enfant. Chaque `texte` traverse `enonceUnePerte` (convention C7) et `tests/unitaires/ton-sans-perte.test.ts` echoue si l un d eux enonce ce qui manque au lieu de ce que l enfant peut rendre.",
+  "description": "La sequence d ouverture (T70). Elle porte le sens de tout le mecanisme de recoloration : sans elle, le gris est une tristesse ; avec elle, c est un travail qui attend l enfant. Trois scenes ou l enfant touche. Forme lue par `sequenceDuDocument`.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["tableaux", "passableDesMs"],
+  "required": [
+    "tableaux",
+    "passableDesMs"
+  ],
   "properties": {
-    "$commentaire": { "type": "string" },
+    "$commentaire": {
+      "type": "string"
+    },
     "passableDesMs": {
       "type": "integer",
       "const": 0,
@@ -15,40 +20,131 @@
     },
     "tableaux": {
       "type": "array",
-      "minItems": 5,
-      "maxItems": 5,
-      "description": "Les cinq tableaux de D35, dans l ordre du recit : la Pierre, la Grisaille, les noms, les habitants, l appel.",
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Les trois scenes, dans l ordre du recit : la Pierre, les mots a reparer, Gobi.",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["code", "texte", "cleAudio", "dureeMs", "asset"],
+        "required": [
+          "code",
+          "texte",
+          "geste",
+          "apres",
+          "suite",
+          "cleAudio"
+        ],
         "properties": {
           "code": {
             "type": "string",
-            "enum": ["pierre", "grisaille", "noms", "habitants", "appel"]
+            "enum": [
+              "pierre",
+              "mots",
+              "gobi"
+            ]
           },
           "texte": {
             "type": "string",
-            "minLength": 10,
-            "maxLength": 220,
-            "description": "Lu par l enfant ET dit a voix haute. Une seule idee par tableau : l enfant dechiffre encore (D14)."
+            "minLength": 4,
+            "maxLength": 160,
+            "description": "Lu par l enfant en arrivant. Une seule idee : l enfant dechiffre encore (D14)."
+          },
+          "geste": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 160,
+            "description": "Ce qu il faut toucher. Pour les mots : ce qu il faut regarder apres une syllabe mal choisie."
+          },
+          "apres": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 160,
+            "description": "Lu une fois le geste fait."
+          },
+          "suite": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 160,
+            "description": "Le bouton qui mene a la scene suivante."
           },
           "cleAudio": {
             "type": "string",
             "pattern": "^ouverture/[a-z0-9]+(-[a-z0-9]+)*$",
-            "description": "Cle du manifeste de N2, jamais un chemin de fichier. `ouverture/<codeTableau>` (contrat v3 § 5.4). Tant que le clip n existe pas, D42 masque le bouton ecouter et le tableau reste lisible."
+            "description": "Cle du manifeste de voix, jamais un chemin de fichier."
           },
-          "dureeMs": {
-            "type": "integer",
-            "minimum": 1500,
-            "maximum": 12000,
-            "description": "Duree d affichage AUTOMATIQUE, jamais une attente imposee : un tap passe a la suite a n importe quel instant, et un second tap quitte la sequence entiere."
-          },
-          "asset": {
-            "type": "string",
-            "pattern": "^habillages/ouverture/[a-z0-9-]+\\.svg$"
+          "mots": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Scene des mots seulement : les trois sujets du dessin, de gauche a droite.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mot",
+                "avecArticle",
+                "syllabes",
+                "ordre"
+              ],
+              "properties": {
+                "mot": {
+                  "type": "string",
+                  "enum": [
+                    "arbre",
+                    "oiseau",
+                    "maison"
+                  ]
+                },
+                "avecArticle": {
+                  "type": "string",
+                  "minLength": 3
+                },
+                "syllabes": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "ordre": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "description": "Ordre d affichage des syllabes."
+                }
+              }
+            }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "code": {
+                  "const": "mots"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "mots"
+              ]
+            },
+            "else": {
+              "properties": {
+                "mots": false
+              }
+            }
+          }
+        ]
       }
     }
   }

@@ -9,14 +9,14 @@
  * de R14, et l'assertion centrale de `tests/e2e/cassecou.spec.ts`.
  */
 
-import { MessageStable } from '../../composants/MessageStable.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import type { CouleurColoriage, IdRegionSvg } from '@pierre/partage';
-import { DELAIS_AIDE } from '@pierre/partage';
+import { DELAIS_AIDE, expliquerRefusColorie } from '@pierre/partage';
 import type { ActionColorie, ContenuColorie, EtatColorie } from '@pierre/partage';
 import type { ProprietesMoteur } from '../types.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
+import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { CadreColoriage } from './CadreColoriage.js';
 import { nuancierDansLOrdreCommun } from './nuancier.js';
@@ -27,6 +27,9 @@ import { reecrireLiensAssetsDuSvg } from '../../habillages/chargeur.js';
 
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
 const PERIODE_BATTEMENT_MS = 1000;
+
+/** T81 — le temps pendant lequel la couleur refusée reste visible sur la partie touchée. */
+const DUREE_ESSAI_MS = 2400;
 
 /**
  * Le SVG d'habillage est un asset local du dépôt, servi par `urlAsset()` (`GET
@@ -113,23 +116,8 @@ export function MoteurColorie(
     return cible === undefined ? null : cible.couleur;
   }, [regionEnDemonstration, etatConsigne]);
 
-  /**
-   * La barre haute de `EcranNoeud` porte la règle générale. Ici, juste au-dessus du
-   * nuancier, on montre la cible concrète de l'étape : le libellé de l'habillage est
-   * compréhensible par l'enfant (« le toit de l'école »), contrairement à son identifiant.
-   */
-  const cibleCourante = useMemo(() => {
-    const cible = etatConsigne?.ciblesRestantes[0];
-    if (cible === undefined) return null;
-    const region = habillage.scene.calques
-      .filter((calque) => calque.role === 'coloriable')
-      .flatMap((calque) => calque.regions)
-      .find((entree) => entree.id === cible.region);
-    return {
-      libelle: region?.libelle ?? cible.region,
-      couleur: cible.couleur
-    };
-  }, [etatConsigne, habillage.scene.calques]);
+  /** La couleur que montre la pastille, à côté de la phrase : celle du prochain coloriage. */
+  const prochaineCouleur = etatConsigne?.ciblesRestantes[0]?.couleur ?? null;
 
   const peindre = useCallback(
     (region: IdRegionSvg) => {
@@ -145,13 +133,38 @@ export function MoteurColorie(
     [emettre]
   );
 
-  // Le seul message de refus qui mérite un mot : l'enfant n'a pas pris son pinceau.
-  // Ce n'est pas une erreur — `REFUS_COMPTE_ERREUR` le dit — donc pas un reproche.
-  const messageRappel = 'Choisis d’abord une couleur.';
-  const rappel =
-    etat.dernierRefus !== null && etat.dernierRefus.motif === 'aucune-couleur-choisie'
-      ? messageRappel
-      : '';
+  // T81 — chaque refus a sa phrase, sur la couleur mise ou la partie touchée. Gobi la dit ; monté
+  // seul, le moteur l'écrit dans son pied.
+  const refus = etat.dernierRefus;
+  const rappel = useMemo(() => {
+    if (refus === null) return '';
+    const region = habillage.scene.calques
+      .filter((calque) => calque.role === 'coloriable')
+      .flatMap((calque) => calque.regions)
+      .find((entree) => entree.id === refus.region);
+    return expliquerRefusColorie({ refus, libelleRegion: region?.libelle ?? null });
+  }, [refus, habillage.scene.calques]);
+  const ditParGobi = useExplicationRefus(rappel === '' ? null : rappel, refus?.instantMs ?? 0);
+
+  /** La couleur refusée se voit sur le dessin, puis s'en va. Rien n'est peint pour de bon. */
+  const [essaiVisible, fixerEssaiVisible] = useState(false);
+  useEffect(() => {
+    const montrer = refus !== null && refus.motif === 'couleur-fausse';
+    fixerEssaiVisible(montrer);
+    if (!montrer) return undefined;
+    const minuterie = setTimeout(() => {
+      fixerEssaiVisible(false);
+    }, DUREE_ESSAI_MS);
+    return () => {
+      clearTimeout(minuterie);
+    };
+  }, [refus]);
+  const essai = useMemo(
+    () => (essaiVisible && refus !== null && refus.couleur !== null
+      ? { region: refus.region, couleur: refus.couleur }
+      : null),
+    [essaiVisible, refus]
+  );
 
   const nombreRegionsAttendues = useMemo(
     () => new Set(contenu.consignes.flatMap((consigne) => consigne.cibles.map((cible) => cible.region))).size,
@@ -171,6 +184,7 @@ export function MoteurColorie(
               remplissages={etat.remplissages}
               regionEnDemonstration={regionEnDemonstration}
               regionEnRefus={etat.dernierRefus === null ? null : etat.dernierRefus.region}
+              essai={essai}
               marqueRefus={etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs}
               animationsDesactivees={animationsDesactivees}
               nombreRegionsAttendues={nombreRegionsAttendues}
@@ -199,7 +213,7 @@ export function MoteurColorie(
           couleurChoisie={etat.couleurChoisie}
           niveauAide={etatConsigne === undefined ? 'aucune' : etatConsigne.niveauAide}
           couleurEnDemonstration={couleurEnDemonstration}
-          cibleCourante={cibleCourante}
+          prochaineCouleur={prochaineCouleur}
           animationsDesactivees={animationsDesactivees}
           onChoisir={choisir}
         />
@@ -207,7 +221,7 @@ export function MoteurColorie(
       }
       pied={
         <p role="status" aria-live="polite" data-rappel={rappel === '' ? 'non' : 'oui'}>
-          <MessageStable messages={[messageRappel]}>{rappel}</MessageStable>
+          {ditParGobi ? '' : rappel}
         </p>
       }
     />

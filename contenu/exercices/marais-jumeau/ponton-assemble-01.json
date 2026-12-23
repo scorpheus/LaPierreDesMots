@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les sept blocs utiles sont deux à deux distincts : `partage/src/moteurs/assemble/validation.ts:53` refuse en `bloc-deja-pose` un bloc réemployé, motif qui ne compte pas d'erreur et ne libère rien — l'exercice deviendrait interminable. Les deux intrus `pon` et `tan` sont les JUMEAUX des syllabes justes, jamais des syllabes au hasard. ÉCART CONNU ET SIGNALÉ À L’ORCHESTRATEUR : `scripts/valider-brouillons.mjs` audite `blocs.libelle` comme du VOCABULAIRE, alors qu'une syllabe n'est pas un mot — il refuse déjà les huit blocs de `galeries/stalagmites-assemble-01.json`. Le script sait pourtant faire la différence : sa branche phonologie lit `natureDesFormes`. La branche exercice n’a pas d’équivalent, et aucun lot du plan ne possède ce fichier. Consigné en question ouverte.",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les sept blocs utiles sont deux à deux distincts : `partage/src/moteurs/assemble/validation.ts:53` refuse en `bloc-deja-pose` un bloc réemployé, motif qui ne compte pas d'erreur et ne libère rien — l'exercice deviendrait interminable. Les deux intrus `pon` et `tan` sont les JUMEAUX des syllabes justes, jamais des syllabes au hasard. ÉCART CONNU ET SIGNALÉ À L’ORCHESTRATEUR : `scripts/valider-brouillons.mjs` audite `blocs.libelle` comme du VOCABULAIRE, alors qu'une syllabe n'est pas un mot — il refuse déjà les huit blocs de `galeries/stalagmites-assemble-01.json`. Le script sait pourtant faire la différence : sa branche phonologie lit `natureDesFormes`. La branche exercice n’a pas d’équivalent, et aucun lot du plan ne possède ce fichier. Consigné en question ouverte. T80 (23 déc. 2026, accord du parent) : chaque consigne est une devinette : elle dit quel mot écrire, sans l’écrire.",
   "id": "marais-jumeau-ponton-assemble-01",
-  "version": 1,
+  "version": 2,
   "titre": "Les planches du ponton",
   "competences": [
     "gph.nasale.on",
@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les syllabes pour écrire : lapin.",
+          "texte": "Il a de longues oreilles et une petite queue.",
           "forme": "imperative",
           "audio": null,
           "mot": "lapin",
@@ -34,14 +34,14 @@
             "bloc-pin"
           ],
           "motsCles": [
-            "range",
-            "syllabe",
-            "lapin"
+            "longues",
+            "oreilles",
+            "queue"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les syllabes pour écrire : matin.",
+          "texte": "C’est le début du jour, avant midi.",
           "forme": "imperative",
           "audio": null,
           "mot": "matin",
@@ -50,14 +50,14 @@
             "bloc-tin"
           ],
           "motsCles": [
-            "range",
-            "syllabe",
-            "matin"
+            "début",
+            "jour",
+            "midi"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les syllabes pour écrire : jardin.",
+          "texte": "Ici, il y a des salades et des carottes.",
           "forme": "imperative",
           "audio": null,
           "mot": "jardin",
@@ -66,14 +66,13 @@
             "bloc-din"
           ],
           "motsCles": [
-            "range",
-            "syllabe",
-            "jardin"
+            "salades",
+            "carottes"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les syllabes pour écrire : citron.",
+          "texte": "C’est un fruit jaune. Il est bon en sirop.",
           "forme": "imperative",
           "audio": null,
           "mot": "citron",
@@ -82,9 +81,9 @@
             "bloc-tron"
           ],
           "motsCles": [
-            "range",
-            "syllabe",
-            "citron"
+            "fruit",
+            "jaune",
+            "sirop"
           ]
         }
       ],

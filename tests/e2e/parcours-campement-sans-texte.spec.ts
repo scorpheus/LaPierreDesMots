@@ -1,20 +1,11 @@
 /**
  * R18 au campement — **« ça se comprend sans qu'un adulte explique quoi que ce soit »**, et
- * ici : sans qu'une ligne de texte soit lue. Lot N6, contrat de finition v3 § 4.6.
+ * ici : sans qu'une ligne de texte soit lue. Lot N6, revu par la refonte T70 (23 déc. 2026).
  *
- * ─────────────────────────────────────────────────────────────────────────────────────────
- * LE FAIT QUI COMMANDE CE FICHIER : « Le père n'a pas compris le campement. »
- *
- * Ce n'est pas une opinion sur le décor, c'est un défaut d'interface — et un défaut
- * d'interface se mesure. La mesure retenue est la plus dure que je puisse écrire sans devenir
- * subjective : **on masque tout le texte de la page, et on vérifie qu'il reste, pour chaque
- * destination, un pictogramme visible d'au moins 24 px.** Une barre de trois mots posés côte à
- * côte — ce qu'était le campement avant N6 — tombe à zéro pictogramme et échoue ici.
- *
- * Ce que ce test NE prétend pas prouver : que le campement est joli, ni qu'il est amusant.
- * Il prouve qu'aucune de ses sorties ne dépend de la lecture. C'est exactement R18, et c'est
- * le seul aspect de « le père n'a pas compris » qui soit mécanique.
- * ─────────────────────────────────────────────────────────────────────────────────────────
+ * « Le père n'a pas compris le campement. » La réponse du lot N6 était un pictogramme par sortie. Celle
+ * de T70, validée par le parent sur maquette, est l'objet lui-même : la carte, le coffre, le chaudron et
+ * le jardin SONT dessinés, et chacun se touche en entier. On masque donc les noms, et on vérifie que
+ * chaque lieu garde son dessin visible, et que toucher ce dessin y mène.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -30,8 +21,8 @@ const fixtureProfil = JSON.parse(
 const GRAINE = Number(process.env['ATELIER_GRAINE'] ?? 20260801);
 const INSTANT = '2026-09-01T08:00:00Z';
 
-/** Côté minimal d'un pictogramme pour qu'il tienne lieu de mot, en px CSS. */
-const PICTOGRAMME_MIN_PX = 24;
+/** Côté minimal d'un dessin pour qu'il tienne lieu de mot, en px CSS. */
+const DESSIN_MIN_PX = 24;
 
 interface CrochetsTest {
   chargerProfil(fixture: unknown): Promise<void>;
@@ -80,27 +71,23 @@ async function allerAuCampement(page: Page): Promise<void> {
 }
 
 test.describe('R18 — le campement se comprend sans lire', () => {
-  test('le portrait détouré de Gobi ouvre son parcours sans révéler les stades futurs', async ({
-    page
-  }) => {
+  test('Gobi ouvre le coffre sur ses dix stades, ceux qui viennent en ombre', async ({ page }) => {
     await preparer(page);
     await allerAuCampement(page);
 
-    const entree = page.locator('[data-ouvrir-evolutions-gobi="oui"]');
-    await expect(entree).toBeVisible();
-    await expect(entree).toContainText('Ses évolutions');
-    await entree.click();
+    await page.locator('[data-ouvrir-evolutions-gobi="oui"]').click();
+    const tiroir = page.locator('[data-ecran="coffre"] [data-tiroir="gobi"]');
+    await expect(tiroir).toBeVisible();
+    await expect(tiroir.locator('[data-evolution-stade]')).toHaveCount(10);
+    // Un stade à venir se montre en ombre : sa forme, jamais ses couleurs.
+    const futurs = await tiroir.locator('[data-stade-acquis="non"] img')
+      .evaluateAll((images) => images.map((image) => getComputedStyle(image).filter));
+    expect(futurs).toHaveLength(9);
+    for (const filtre of futurs) expect(filtre).toMatch(/brightness\(0\)|grayscale\(1\)|saturate\(0\)/u);
 
-    const galerie = page.locator('[data-galerie-evolutions-gobi="oui"]');
-    await expect(galerie).toBeVisible();
-    await expect(galerie.locator('[data-evolution-stade]')).toHaveCount(10);
-    await expect(galerie.locator('[data-stade-acquis="non"] img')).toHaveCount(0);
-    await expect(galerie.locator('[data-stade-acquis="non"] [data-gobi-contour="oui"]').first())
-      .toBeVisible();
-
-    // Le profil neuf possède l'Œuf : son raster est visible, mais son ancien carré clair ne
-    // doit plus exister. On lit le vrai pixel décodé par Chromium, pas un attribut déclaratif.
-    const alphaCoin = await galerie.locator('[data-stade-acquis="oui"] img').first().evaluate(
+    // Le profil neuf possède l'Œuf : son raster est visible, et son ancien carré clair n'existe plus.
+    // On lit le vrai pixel décodé par Chromium, pas un attribut déclaratif.
+    const alphaCoin = await tiroir.locator('[data-stade-acquis="oui"] img').first().evaluate(
       async (image) => {
         const element = image as HTMLImageElement;
         if (!element.complete) await element.decode();
@@ -112,184 +99,76 @@ test.describe('R18 — le campement se comprend sans lire', () => {
       }
     );
     expect(alphaCoin, 'le coin du Gobi porte encore son fond carré').toBe(0);
-    if (process.env['PIERRE_CAPTURE_GOBI'] === '1') {
-      await page.screenshot({
-        path: 'bac-a-sable/progression-gobi/galerie-1920x1200.png',
-        fullPage: false,
-      });
-    }
   });
 
-  test('une forme grise du coffre reste visible mais ne peut pas ouvrir sa couleur', async ({
-    page
-  }) => {
+  test('une lettre à venir se touche, dit qu’elle viendra, et ne montre pas ses couleurs', async ({ page }) => {
     await preparer(page);
     await allerAuCoffre(page);
 
-    const future = page.locator('[data-case-etagere][data-obtenue="non"]').first();
+    const future = page.locator('[data-case-etagere][data-etat-lettre="plus-tard"]').first();
     await expect(future).toBeVisible();
-    await expect(future).toHaveAttribute('data-consultable', 'non');
+    const lettre = await future.getAttribute('data-case-etagere');
     await future.click();
-    await expect(page.locator('[data-fiche-case]')).toHaveCount(0);
-    if (process.env['PIERRE_CAPTURE_GOBI'] === '1') {
-      await page.screenshot({
-        path: 'bac-a-sable/progression-gobi/coffre-groupe-1920x1200.png',
-        fullPage: false,
+    const detail = page.locator('[data-detail-lettre]');
+    await expect(detail).toHaveAttribute('data-detail-lettre', String(lettre));
+    await expect(detail).toContainText('arrive plus tard');
+    await expect(detail.locator('img, [data-mot-de-lettre]')).toHaveCount(0);
+  });
+
+  test('chaque lieu garde son dessin quand les noms s’effacent, et le dessin y mène', async ({ page }) => {
+    await preparer(page);
+    await allerAuCampement(page);
+    // On efface les noms, comme pour un enfant qui ne déchiffre pas encore.
+    await page.addStyleTag({ content: '[data-interaction="libre"] button :is(b, .titre) { visibility: hidden !important; }' });
+
+    for (const [porte, ecran] of [
+      ['[data-vers="carte"]', 'carte'], ['[data-vers="coffre"]', 'coffre'],
+      ['[data-chaudron-entree="oui"]', 'chaudron'], ['[data-vers="jardin"]', 'jardin'],
+    ] as const) {
+      const bouton = page.locator(`[data-ecran="campement"] ${porte}`);
+      // Le dessin : ce qui reste du bouton au-dessus de son nom.
+      const dessin = await bouton.evaluate((element) => {
+        const b = element.getBoundingClientRect();
+        const nom = element.querySelector('b, .titre')!.getBoundingClientRect();
+        return { x: b.left + b.width / 2, y: b.top + (nom.top - b.top) / 2, largeur: b.width, hauteur: nom.top - b.top };
       });
+      expect(Math.min(dessin.largeur, dessin.hauteur), `${ecran} : le nom cache son dessin`).toBeGreaterThanOrEqual(DESSIN_MIN_PX);
+      await page.mouse.click(dessin.x, dessin.y);
+      await expect(page.locator(`[data-ecran="${ecran}"]`)).toBeVisible();
+      await page.locator(`[data-ecran="${ecran}"] [data-vers="campement"]`).first().click();
+      await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
     }
   });
 
-  test('chaque destination porte un pictogramme, et il survit à l’effacement du texte', async ({
-    page
-  }) => {
+  test('chaque bouton porte un nom accessible, et aucun ne ressemble à un autre', async ({ page }) => {
     await preparer(page);
     await allerAuCampement(page);
-
-    // On efface le texte comme le ferait un enfant qui ne déchiffre pas : la couleur du texte
-    // devient transparente PARTOUT. Les pictogrammes, eux, sont des glyphes rendus dans un
-    // `aria-hidden` dont on force la couleur — donc ils restent, et eux seuls.
-    await page.addStyleTag({
-      content: `
-        [data-ecran="campement"] * { color: transparent !important; }
-        [data-ecran="campement"] [data-pictogramme] > *,
-        [data-ecran="campement"] [data-pictogramme] { color: #000 !important; }
-      `
-    });
-
-    const sorties = page.locator('[data-campement-sorties="oui"] .cible');
-    const nbSorties = await sorties.count();
-    expect(nbSorties, 'le campement doit offrir au moins la carte et le coffre').toBeGreaterThanOrEqual(2);
-
-    const sansPictogramme: string[] = [];
-    for (let rang = 0; rang < nbSorties; rang += 1) {
-      const sortie = sorties.nth(rang);
-      const marque = await sortie.getAttribute('data-pictogramme');
-      const nom = (await sortie.getAttribute('aria-label')) ?? `sortie ${String(rang)}`;
-      if (marque === null || marque === '') {
-        sansPictogramme.push(nom);
-        continue;
-      }
-      // Le glyphe est-il RENDU, et assez gros pour tenir lieu de mot ?
-      const glyphe = sortie.locator('[aria-hidden="true"]').first();
-      const boite = await glyphe.boundingBox();
-      if (boite === null || boite.width < PICTOGRAMME_MIN_PX || boite.height < PICTOGRAMME_MIN_PX) {
-        sansPictogramme.push(`${nom} (glyphe trop petit)`);
-      }
-    }
-
-    console.log(
-      `[N6] R18 campement : ${String(nbSorties)} sortie(s), ` +
-        `${String(nbSorties - sansPictogramme.length)} avec pictogramme rendu ≥ ` +
-        `${String(PICTOGRAMME_MIN_PX)} px`
-    );
-    expect(sansPictogramme).toEqual([]);
+    const noms = await page.locator('[data-ecran="campement"] button')
+      .evaluateAll((boutons) => boutons.map((bouton) => (bouton.getAttribute('aria-label') ?? bouton.textContent ?? '').trim()));
+    expect(noms.length).toBeGreaterThanOrEqual(8);
+    expect(noms).not.toContain('');
+    expect(new Set(noms).size).toBe(noms.length);
   });
 
-  test('chaque destination porte un nom accessible — le pictogramme ne remplace pas l’a11y', async ({
-    page
-  }) => {
-    await preparer(page);
-    await allerAuCampement(page);
-
-    const sorties = page.locator('[data-campement-sorties="oui"] .cible');
-    const nb = await sorties.count();
-    const anonymes: number[] = [];
-    for (let rang = 0; rang < nb; rang += 1) {
-      const nom = await sorties.nth(rang).getAttribute('aria-label');
-      if (nom === null || nom.trim() === '') {
-        anonymes.push(rang);
-      }
-    }
-    expect(anonymes).toEqual([]);
-  });
-
-  test('les pictogrammes sont TOUS différents — deux sorties identiques n’aident personne', async ({
-    page
-  }) => {
-    await preparer(page);
-    await allerAuCampement(page);
-
-    // Le GLYPHE seul, pas le libellé du bouton : c'est lui qui doit distinguer les sorties
-    // quand on ne lit pas. Comparer le texte entier ferait passer trois boutons au même
-    // pictogramme, du seul fait que leurs mots diffèrent — l'assertion serait creuse.
-    const marques = await page
-      .locator('[data-campement-sorties="oui"] [data-pictogramme] [aria-hidden="true"]')
-      .evaluateAll((noeuds) =>
-        noeuds.map((noeud) => (noeud.textContent ?? '').trim()).filter((texte) => texte !== '')
-      );
-
-    console.log(`[N6] pictogrammes de sortie : ${marques.join(' ')}`);
-    expect(marques.length).toBeGreaterThanOrEqual(2);
-    expect(new Set(marques).size).toBe(marques.length);
-  });
-
-  /**
-   * ── LE RELEVÉ SE PREND D'UN SEUL COUP. Corrigé par le lot P3, et c'est une MESURE. ────────
-   *
-   * Ce cas lisait ses quatre nombres en quatre allers-retours vers le navigateur : trois
-   * `getAttribute` puis un `count()`. Quatre lectures, donc potentiellement quatre rendus
-   * différents — et l'assertion `obtenues + vides === total` ne comparait alors plus les
-   * chiffres d'une étagère, mais ceux de deux étagères successives.
-   *
-   * Ce n'est pas une crainte théorique. Journal de `npm run verifier`, sortie citée :
-   *
-   *     [N6] étagère au campement : total=0 obtenues=0 vides=25 rendues=25
-   *
-   * `Etagere.tsx:110` pose `const vides = etagere.nbTotal - etagere.nbObtenues`. Le triplet
-   * `total=0, obtenues=0, vides=25` est donc **arithmétiquement impossible dans un rendu** :
-   * 0 − 0 ne vaut pas 25. Aucun rendu du composant n'a jamais produit ces trois valeurs
-   * ensemble ; les lectures ont enjambé le re-rendu qui suit l'arrivée de
-   * `monde/gobi-stades.json` (`useCatalogueFormes`, requête distincte du reste de l'écran).
-   * Le parallélisme n'a rien créé : il a ralenti ce téléchargement, donc élargi une fenêtre
-   * qui existait déjà.
-   *
-   * Deux changements, et AUCUNE assertion n'est retirée ni assouplie :
-   *   • on attend un ÉTAT — l'étagère a annoncé un total — jamais une durée (annexe T § 6) ;
-   *   • le relevé est ATOMIQUE, une seule évaluation dans la page. Les quatre assertions
-   *     d'origine portent donc enfin sur le composant, et non sur l'ordonnanceur.
-   * Une assertion est AJOUTÉE (le total annoncé n'est jamais nul), et elle garde justement le
-   * défaut que `useCatalogueFormes` documente : deux formes de données sous une même clé de
-   * cache rendaient une étagère à ZÉRO case.
-   */
+  /** Le relevé se prend d'un seul coup (lot P3) : quatre lectures pouvaient enjamber un re-rendu. */
   test('l’étagère montre ses cases VIDES — c’est ce qui donne envie de revenir (D44)', async ({
     page
   }) => {
     await preparer(page);
     await allerAuCoffre(page);
 
-    const etagere = page.locator('[data-ecran="coffre"] [data-etagere="oui"]');
-    await expect(etagere).toBeVisible();
-
-    /** Les quatre nombres, pris sur LE MÊME rendu. */
-    const relever = async (): Promise<{
-      total: number;
-      obtenues: number;
-      vides: number;
-      rendues: number;
-    }> =>
-      etagere.evaluate((section) => ({
-        total: Number(section.getAttribute('data-cases-total')),
-        obtenues: Number(section.getAttribute('data-cases-obtenues')),
-        vides: Number(section.getAttribute('data-cases-vides')),
-        rendues: section.querySelectorAll('[data-case-etagere]').length
+    const relever = async (): Promise<{ total: number; obtenues: number; rendues: number; vides: number }> =>
+      page.locator('[data-ecran="coffre"] [data-cases-total]').evaluate((liste) => ({
+        total: Number(liste.getAttribute('data-cases-total')),
+        obtenues: Number(liste.getAttribute('data-cases-obtenues')),
+        rendues: liste.querySelectorAll('[data-case-etagere]').length,
+        vides: liste.querySelectorAll('[data-obtenue="non"]').length
       }));
+    await expect.poll(async () => (await relever()).total, {
+      message: 'l’étagère n’a jamais annoncé de total : `monde/gobi-stades.json` n’a pas répondu, ou il ne déclare aucune forme.'
+    }).toBeGreaterThan(0);
 
-    await expect
-      .poll(async () => (await relever()).total, {
-        message:
-          'l’étagère n’a jamais annoncé de total : `monde/gobi-stades.json` n’a pas répondu, ou ' +
-          'il ne déclare aucune forme. C’est exactement le défaut consigné dans `Etagere.tsx` — ' +
-          'deux formes de données sous une même clé de cache — et il rend une étagère à ZÉRO case.'
-      })
-      .toBeGreaterThan(0);
-
-    const { total, obtenues, vides, rendues } = await relever();
-
-    console.log(
-      `[N6] étagère au campement : total=${String(total)} obtenues=${String(obtenues)} ` +
-        `vides=${String(vides)} rendues=${String(rendues)}`
-    );
-
+    const { total, obtenues, rendues, vides } = await relever();
     // La propriété qui fait tout : aucune case n'est absente de la liste.
     expect(rendues).toBe(total);
     expect(obtenues + vides).toBe(total);

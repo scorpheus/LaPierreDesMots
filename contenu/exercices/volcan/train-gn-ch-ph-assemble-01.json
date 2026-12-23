@@ -1,7 +1,7 @@
 {
-  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. L'intrus « fin » s'entend comme « phin » : c'est l'écriture qui compte.",
+  "$commentaire": "Écrit le 19 déc. 2026 à la demande du parent : « on va même rajouter des exercices. Donc un peu partout, où on peut. Il y a des exercices qui n'ont pas forcément besoin de dessin » (T59). Aucun dessin nouveau, mots du lexique CE1 déclaré. À relire par le parent. L'intrus « fin » s'entend comme « phin » : c'est l'écriture qui compte. T80 (23 déc. 2026, accord du parent) : chaque consigne est une devinette : elle dit quel mot écrire, sans l’écrire.",
   "id": "volcan-train-gn-ch-ph-assemble-01",
-  "version": 1,
+  "version": 2,
   "titre": "Le train de l’agneau",
   "competences": [
     "gph.rare.gn",
@@ -26,7 +26,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les syllabes pour écrire : agneau.",
+          "texte": "C’est le petit du mouton.",
           "forme": "imperative",
           "audio": null,
           "mot": "agneau",
@@ -35,16 +35,13 @@
             "bloc-gneau"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "petit",
+            "mouton"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les syllabes pour écrire : chemin.",
+          "texte": "Tu le suis dans la forêt.",
           "forme": "imperative",
           "audio": null,
           "mot": "chemin",
@@ -53,16 +50,13 @@
             "bloc-min"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "suis",
+            "forêt"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les syllabes pour écrire : signe.",
+          "texte": "Tu en fais un à ton ami, avec la main.",
           "forme": "imperative",
           "audio": null,
           "mot": "signe",
@@ -71,16 +65,13 @@
             "bloc-gne"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "ami",
+            "main"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les syllabes pour écrire : cochon.",
+          "texte": "Il est gros et rose. Sa queue est petite.",
           "forme": "imperative",
           "audio": null,
           "mot": "cochon",
@@ -89,16 +80,14 @@
             "bloc-chon"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "gros",
+            "rose",
+            "queue"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les syllabes pour écrire : dauphin.",
+          "texte": "Il joue dans la mer. Ce n’est pas un poisson.",
           "forme": "imperative",
           "audio": null,
           "mot": "dauphin",
@@ -107,11 +96,9 @@
             "bloc-phin"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "syllabes",
-            "pour",
-            "écrire"
+            "joue",
+            "mer",
+            "poisson"
           ]
         }
       ],

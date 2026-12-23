@@ -40,6 +40,9 @@
             "est",
             "chat",
             "noir"
+          ],
+          "aRelire": [
+            "Un petit chat noir est sur le toit de la cabane."
           ]
         },
         {
@@ -56,6 +59,9 @@
             "chat",
             "peur",
             "car"
+          ],
+          "aRelire": [
+            "Il a peur : le toit est trop haut !"
           ]
         },
         {
@@ -74,6 +80,9 @@
             "gobi",
             "dans",
             "jardin"
+          ],
+          "aRelire": [
+            "Dans le jardin, il trouve une grande branche."
           ]
         },
         {
@@ -89,6 +98,9 @@
           "motsCles": [
             "marche",
             "chat"
+          ],
+          "aRelire": [
+            "Le chat marche sur la branche."
           ]
         },
         {
@@ -105,6 +117,9 @@
             "soir",
             "est",
             "chat"
+          ],
+          "aRelire": [
+            "Le soir, le chat est sur le lit de Gobi."
           ]
         }
       ],

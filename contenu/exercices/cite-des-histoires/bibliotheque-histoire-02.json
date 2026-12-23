@@ -44,7 +44,16 @@
           "motsCles": [
             "qui",
             "mot"
-          ]
+          ],
+          "aRelire": [
+            "Le matin, Gobi trouve un mot sur la table : « À midi, sous le gros arbre ! »"
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 24,
+            "bas": 97,
+            "largeur": 15
+          }
         },
         {
           "id": "c3",
@@ -59,6 +68,9 @@
           "motsCles": [
             "où",
             "mot"
+          ],
+          "aRelire": [
+            "Le matin, Gobi trouve un mot sur la table : « À midi, sous le gros arbre ! »"
           ]
         },
         {
@@ -73,6 +85,9 @@
           "reponse": "q11-a",
           "motsCles": [
             "dessin"
+          ],
+          "aRelire": [
+            "Sur le mot, il y a un petit dessin : une plume bleue."
           ]
         },
         {
@@ -87,7 +102,17 @@
           "reponse": "q12-a",
           "motsCles": [
             "mot"
-          ]
+          ],
+          "aRelire": [
+            "Sur le mot, il y a un petit dessin : une plume bleue.",
+            "Plume est là, avec un gâteau."
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/plume.png",
+            "x": 76,
+            "bas": 97,
+            "largeur": 13
+          }
         },
         {
           "id": "c13",
@@ -102,6 +127,9 @@
           "motsCles": [
             "Plume",
             "car"
+          ],
+          "aRelire": [
+            "Sur le mot, il y a un petit dessin : une plume bleue."
           ]
         },
         {
@@ -117,6 +145,9 @@
           "motsCles": [
             "où",
             "midi"
+          ],
+          "aRelire": [
+            "À midi, les deux amis sont sous le gros arbre."
           ]
         },
         {
@@ -132,6 +163,9 @@
           "motsCles": [
             "fête",
             "Plume"
+          ],
+          "aRelire": [
+            "Plume est là, avec un gâteau."
           ]
         }
       ],

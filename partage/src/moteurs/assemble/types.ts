@@ -31,6 +31,11 @@ export interface ConsigneAssemble {
   readonly audio: CheminAsset | null;
   /** Le mot à former. Sert à l'aide vocale et au libellé a11y. */
   readonly mot: string;
+  /**
+   * T80 — le début du mot, déjà écrit : l'enfant ne choisit que la fin (« chev » puis « aux »).
+   * `mot` vaut alors `debut` suivi des blocs de `solution`, qui peut n'en compter qu'un.
+   */
+  readonly debut?: string;
   /** Les blocs **dans l'ordre**. C'est la solution, et l'ordre en fait partie. */
   readonly solution: readonly IdBloc[];
   readonly motsCles: readonly string[];

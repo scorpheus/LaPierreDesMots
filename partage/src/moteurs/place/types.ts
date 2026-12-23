@@ -58,6 +58,13 @@ export interface ZoneCible {
   readonly relation: RelationSpatiale;
   /** L'ancre de la relation : « à côté **du banc** ». `null` pour « dans le ciel ». */
   readonly ancre: string | null;
+  /**
+   * Où le dessin touche le décor : le milieu de son bas (T84). Présent, le dessin est détouré et se
+   * pose sans cadre, et la zone se montre par un rond. Absent (E04) : carte encadrée au centroïde.
+   */
+  readonly pose?: Point;
+  /** La part du bas du dessin que le décor cache : dans l'eau, dans la boîte. De 0 à 0,6. */
+  readonly cache?: number;
 }
 
 export interface DepotAttendu {

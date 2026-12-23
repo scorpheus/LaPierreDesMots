@@ -1,6 +1,6 @@
 /** La progression d'une vraie sortie compte les exercices joués, même après retour et relance. */
 import { test, expect } from './invariants.js';
-import { appliquerReglagesLectureReels, choisirLeProfil, etatDuJeu, noeudsLivres, ouvrirVueRegion } from './qa-outils.js';
+import { appliquerReglagesLectureReels, choisirLeProfil, etatDuJeu, noeudsLivres, choisirLAmi, ouvrirVueRegion, partirDuLieu } from './qa-outils.js';
 import { jalonDom, jouerProchainGesteDom, lireEtatDom, toucherPrise } from './gestes-dom.js';
 import type { Page } from '@playwright/test';
 import type { EtatMonde } from '@pierre/partage/monde';
@@ -42,10 +42,8 @@ async function fermerCelebrationSiPresente(page: Page): Promise<void> {
 async function partirDepuisCarte(page: Page): Promise<void> {
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
   const vue = await ouvrirVueRegion(page, REGION);
-  await toucherPrise(vue.locator(`[data-depart="${REGION}"]`));
-  await expect(page.locator(`[data-choix-compagnon="${REGION}"]`)).toBeVisible();
-  await toucherPrise(page.locator('[data-choisir-compagnon="gobi"]'));
-  await toucherPrise(page.locator('[data-confirmer-depart]'));
+  await choisirLAmi(page, 'gobi', toucherPrise);
+  await partirDuLieu(vue, REGION, toucherPrise);
   await expect(page.locator('[data-ecran="noeud"]')).toHaveAttribute('data-test-pret', 'oui');
   await expect(page.locator('[data-progression-sortie]')).toContainText('Exercice 1 sur');
 }
@@ -104,11 +102,11 @@ test('deux exercices réels, retour carte et relance : deux acquis exacts et un 
     if (rang === 1) await toucherPrise(page.locator('[data-action="exercice-suivant"]'));
   }
   await toucherPrise(page.locator('[data-action="voir-carte"]'));
-  await expect(page.locator('[data-prochain-deblocage]')).toContainText(`Il reste ${TOTAL_REGION - 2} exercices`);
+  await expect(await ouvrirVueRegion(page, REGION).then((vue) => vue.locator('[data-reste-a-faire]'))).toContainText(`${TOTAL_REGION - 2} exercices`);
   await verifierProgression(page, profil!, joues);
   await page.reload();
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
-  await expect(page.locator('[data-prochain-deblocage]')).toContainText(`Il reste ${TOTAL_REGION - 2} exercices`);
+  await expect(await ouvrirVueRegion(page, REGION).then((vue) => vue.locator('[data-reste-a-faire]'))).toContainText(`${TOTAL_REGION - 2} exercices`);
   await verifierProgression(page, profil!, joues);
   await partirDepuisCarte(page);
   const nouveau = await page.locator('[data-ecran="noeud"]').getAttribute('data-noeud');

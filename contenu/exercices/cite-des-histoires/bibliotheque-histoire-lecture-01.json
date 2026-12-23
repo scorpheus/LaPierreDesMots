@@ -39,6 +39,9 @@
           "motsCles": [
             "où",
             "page"
+          ],
+          "aRelire": [
+            "Sur le sol, il y a une page."
           ]
         },
         {
@@ -54,6 +57,9 @@
           "motsCles": [
             "page",
             "livre"
+          ],
+          "aRelire": [
+            "Gobi range la page dans le livre de mer."
           ]
         },
         {
@@ -70,6 +76,9 @@
             "mer",
             "page",
             "car"
+          ],
+          "aRelire": [
+            "Sur la page, il y a un phoque, un requin et une vague."
           ]
         },
         {
@@ -85,6 +94,10 @@
           "motsCles": [
             "elle",
             "sac"
+          ],
+          "aRelire": [
+            "Puis une dame entre dans la salle.",
+            "Elle a un sac plein de livres."
           ]
         },
         {
@@ -100,7 +113,16 @@
           "motsCles": [
             "cadeau",
             "car"
-          ]
+          ],
+          "aRelire": [
+            "Gobi range les livres avec elle, et Filou aussi."
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 24,
+            "bas": 97,
+            "largeur": 15
+          }
         }
       ],
       "options": [

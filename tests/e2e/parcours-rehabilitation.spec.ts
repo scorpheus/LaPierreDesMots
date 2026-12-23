@@ -3,7 +3,7 @@ import type { Locator, Page, Response } from '@playwright/test';
 import { allumerLaVoix } from './voix-allumee.js';
 import type { EtatMonde, ReponseTentative } from '@pierre/partage';
 import { expect, test } from './invariants.js';
-import { CIBLE_MINIMALE_PX, appliquerReglagesLectureReels, etatDuJeu, noeudsLivres } from './qa-outils.js';
+import { CIBLE_MINIMALE_PX, appliquerReglagesLectureReels, choisirLAmi, etatDuJeu, montrerLesExercices, noeudsLivres, partirDuLieu } from './qa-outils.js';
 import { jalonDom, jouerProchainGesteDom, lireEtatDom, toucherPrise } from './gestes-dom.js';
 
 test.use({ isMobile: true, hasTouch: true });
@@ -111,21 +111,16 @@ async function ouvrirRegionDepuisCampement(page: Page): Promise<Locator> {
   await toucherPrise(campement.locator('[data-vers="carte"]'));
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
   await verifierScene(page.locator('[data-scene-adaptative="carte"]'));
-  await toucherPrise(page.locator(`[data-region="${REGION}"] [role="button"]`));
+  await toucherPrise(page.locator(`[data-region="${REGION}"] button`));
   const region = page.locator(`[data-vue-region="${REGION}"]`);
   await expect(region).toBeVisible();
-  await verifierScene(region.locator(`[data-region-scene="${REGION}"]`));
+  await verifierScene(region);
   return region;
 }
 
 async function partirDeRegion(page: Page, region: Locator): Promise<void> {
-  await toucherPrise(region.locator(`[data-depart="${REGION}"]`));
-  const choix = page.locator('[data-choix-compagnon]');
-  await expect(choix).toBeVisible();
-  await toucherPrise(choix.locator('[data-choisir-compagnon="gobi"]'));
-  await expect(choix.locator('[data-choisir-compagnon="gobi"]')).toHaveAttribute('aria-pressed', 'true');
-  await toucherPrise(choix.locator('[data-confirmer-depart]'));
-  await expect(choix).toHaveCount(0);
+  await choisirLAmi(page, 'gobi', toucherPrise);
+  await partirDuLieu(region, REGION, toucherPrise);
   await expect(page.locator('[data-ecran="noeud"]')).toHaveAttribute('data-test-pret', 'oui');
 }
 
@@ -215,6 +210,7 @@ test('tablette : rechargement, même profil, revisite réellement jouée et aucu
   await toucherPrise(page.locator('[data-ecran="carte"] [data-vers="campement"]'));
   await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
   const region = await ouvrirRegionDepuisCampement(page);
+  await montrerLesExercices(region, toucherPrise);
   await expect(region.locator(`[data-lieu="${noeud}"]`)).toHaveAttribute('data-etat-lieu', 'acquis');
   await toucherPrise(region.locator(`[data-revisiter="${noeud}"]`));
   await expect(page.locator('[data-ecran="noeud"]')).toHaveAttribute('data-noeud', noeud);
@@ -227,7 +223,7 @@ test('tablette : rechargement, même profil, revisite réellement jouée et aucu
 
   await toucherPrise(page.locator('[data-action="voir-carte"]'));
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
-  await toucherPrise(page.locator(`[data-region="${REGION}"] [role="button"]`));
+  await toucherPrise(page.locator(`[data-region="${REGION}"] button`));
   await partirDeRegion(page, page.locator(`[data-vue-region="${REGION}"]`));
   await expect(page.locator('[data-ecran="noeud"]')).not.toHaveAttribute('data-noeud', noeud);
   await verifierAcquis(page, profil, [noeud]);

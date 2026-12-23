@@ -1,71 +1,60 @@
-// La séquence d'ouverture — D35, lot N4.
+// L'histoire du début (T70) : trois scènes où l'enfant touche, et qui finit sur la carte.
 //
-// « Sans le récit qui la précède, "le monde t'attend en gris" énonce une PERTE. Avec lui, elle
-// énonce une MISSION. C'est exactement le même fait, retourné de l'absence vers le pouvoir
-// d'agir. » Cet écran est ce récit.
+// Quatre règles tiennent toujours :
+//  1. PASSABLE DÈS LE PREMIER RENDU (D35, point 3) : la sortie est dans le DOM à t = 0.
+//  2. AUCUN ÉTAT SANS ISSUE : séquence absente, illisible ou en chemin, une prise fait sortir.
+//  3. RIEN N'AVANCE TOUT SEUL (R19) : ni minuteur, ni enchaînement. Seul le lecteur sait quand il a lu.
+//  4. L'écran ne sait pas si c'est une première ou une relecture : il joue, puis rend la main.
 //
-// ══════════════════════════════════════════════════════════════════════════════════════════
-// QUATRE RÈGLES, ET LA PREMIÈRE EST LA PLUS IMPORTANTE
-//
-//  1. **PASSABLE AU TAP DÈS LA PREMIÈRE SECONDE** (D35, point 3). La prise de sortie est dans
-//     le DOM au PREMIER RENDU — `passableDesMs` vaut 0 et le mot « dès » est pris au pied de
-//     la lettre. Pas de délai de grâce, pas de bouton qui apparaît au bout de trois secondes,
-//     pas de première image non interruptible. `tests/composants/EcranOuverture.test.tsx`
-//     l'assert à `t = 0` ms, horloge figée, avant tout `act` supplémentaire.
-//
-//  2. **AUCUN ÉTAT SANS ISSUE** (la règle dure du projet, le pire bug possible ici). La sortie
-//     existe dans TOUTES les branches : séquence chargée, séquence en cours de chargement,
-//     séquence introuvable, décor manquant. Le père a rencontré une impasse une fois ; aucun
-//     écran neuf n'a le droit d'en réintroduire une.
-//
-//  3. **Le décor s'agite, le texte jamais** (v2 § 9.3). Porté par `TableauOuverture`.
-//
-//  4. **Rejouable, sans compteur ni condition.** L'écran ne connaît aucun « déjà vu » : il
-//     joue, il rend la main. C'est l'appelant qui sait si c'est une première ou un rejeu, et
-//     c'est la seule disposition qui rende la séquence rejouable depuis le campement (D35,
-//     point 3) sans qu'elle ait à interroger quoi que ce soit.
-// ══════════════════════════════════════════════════════════════════════════════════════════
+// Le décor bouge, le texte jamais : les phrases sont posées sur le parchemin, sous le dessin.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ReactElement } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 import { PASSABLE_DES_MS, sequenceDuDocument } from '@pierre/partage/ouverture';
-import type { SequenceOuverture } from '@pierre/partage/ouverture';
+import type { MotAReparer, SequenceOuverture, TableauOuverture } from '@pierre/partage/ouverture';
 
-import { urlAsset } from '../api/client.js';
-import { useEtatJeu } from '../etat/services.js';
+import { lireMonde, urlAsset } from '../api/client.js';
+import { PortraitDeGobi } from '../composants/Gobi.js';
+import { useEtatJeu, useServices } from '../etat/services.js';
+import { TexteColore } from '../lecture/TexteColore.js';
+import { CREUX_PIERRE, LIEUX_CARTE, PIERRE_CARTE } from '../monde/carte/modele.js';
+import { eclatDeRegion } from '../monde/eclats.js';
+import { IMAGE_MONDE_COULEURS, IMAGE_PIERRE_BRISEE, IMAGE_TROIS_MOTS } from '../monde/images-monde.js';
 import '../styles/ouverture.css';
-import { TableauOuverture } from '../monde/TableauOuverture.js';
 
 /** Le document de contenu, relatif à `contenu/`. */
 const CHEMIN_SEQUENCE = 'monde/ouverture.json';
+const FOND_CAMPEMENT = 'assets/campement/campement-v6.png';
+
+const image = (chemin: string): string => `url("${urlAsset(chemin)}")`;
+const enStyle = (style: Readonly<Record<string, string>>): CSSProperties => style as CSSProperties;
+
+/** Le morceau du dessin de chaque mot : où regarder, de 0 à 1, et la fenêtre qui reprend ses couleurs. */
+const MORCEAU: Readonly<Record<MotAReparer['mot'], Readonly<{ readonly regard: number; readonly fenetre: string }>>> = {
+  arbre: { regard: 0.2, fenetre: 'radial-gradient(ellipse 40% 72% at 14% 34%, #000 70%, transparent 100%)' },
+  oiseau: { regard: 0.62, fenetre: 'radial-gradient(ellipse 24% 46% at 62% 12%, #000 62%, transparent 100%)' },
+  maison: { regard: 0.84, fenetre: 'radial-gradient(ellipse 34% 62% at 90% 38%, #000 70%, transparent 100%)' }
+};
 
 export interface ProprietesEcranOuverture {
-  /**
-   * La séquence. Injectée par les tests ; chargée depuis `contenu/monde/ouverture.json` sinon.
-   * `null` explicite = « pas encore là », et l'écran reste utilisable (règle 2).
-   */
+  /** Injectée par les tests ; chargée depuis `contenu/monde/ouverture.json` sinon. */
   readonly sequence?: SequenceOuverture | null;
-  /**
-   * Rend la main. `passee` vaut `true` quand l'enfant a sauté le récit — l'information sert au
-   * PARENT (« a-t-il vu l'histoire ? »), jamais à l'enfant, et ne change rien pour lui.
-   */
+  /** Rend la main. `passee` : l'enfant a sauté le récit. L'information sert au parent seulement. */
   readonly surFin?: (passee: boolean) => void;
 }
 
-export function EcranOuverture({
-  sequence: sequenceInjectee = null,
-  surFin
-}: ProprietesEcranOuverture = {}): ReactElement {
-  const animationsDesactivees = useEtatJeu((etat) => etat.animationsDesactivees);
+interface ProprietesScene {
+  readonly tableau: TableauOuverture;
+  readonly rang: number;
+  readonly surSuite: () => void;
+}
 
+export function EcranOuverture({ sequence: sequenceInjectee = null, surFin }: ProprietesEcranOuverture = {}): ReactElement {
+  const animationsDesactivees = useEtatJeu((etat) => etat.animationsDesactivees);
   const [sequence, fixerSequence] = useState<SequenceOuverture | null>(sequenceInjectee);
   const [indice, fixerIndice] = useState(0);
-  /** Passé à `true` au premier geste : l'enfant a pris la main, l'automate se tait pour de bon. */
-  // `pilotageEnfant` a été RETIRÉ avec le minuteur (R19). Il n'existait que pour arrêter
-  // l'enchaînement automatique au premier geste de l'enfant ; sans minuteur, il ne répond plus
-  // à aucune question. Un drapeau que plus personne ne lit est un drapeau qui finit par mentir
-  // — et le linter l'a dit avant moi.
-  /** Garde-fou : `surFin` n'est appelé qu'une fois, même si deux gestes se croisent. */
+  /** `surFin` n'est appelé qu'une fois, même si deux gestes se croisent. */
   const termine = useRef(false);
 
   useEffect(() => {
@@ -76,171 +65,156 @@ export function EcranOuverture({
     let vivant = true;
     void fetch(urlAsset(CHEMIN_SEQUENCE), { headers: { Accept: 'application/json' } })
       .then(async (reponse) => (reponse.ok ? sequenceDuDocument(await reponse.json()) : null))
-      // Une séquence illisible ne bloque rien : l'écran garde sa sortie et rend la main d'un
-      // tap. Un récit manquant est une déception ; un écran figé est une impasse.
+      // Un récit manquant est une déception ; un écran figé serait une impasse.
       .catch(() => null)
-      .then((lue) => {
-        if (vivant) {
-          fixerSequence(lue);
-        }
-      });
-    return () => {
-      vivant = false;
-    };
+      .then((lue) => { if (vivant) fixerSequence(lue); });
+    return () => { vivant = false; };
   }, [sequenceInjectee]);
 
   const tableaux = sequence?.tableaux ?? [];
-  const dernier = tableaux.length === 0 || indice >= tableaux.length - 1;
   const tableau = tableaux[indice] ?? null;
-
-  const finir = useCallback(
-    (passee: boolean): void => {
-      if (termine.current) {
-        return;
-      }
-      termine.current = true;
-      surFin?.(passee);
-    },
-    [surFin]
-  );
-
-  const avancer = useCallback((): void => {
-    if (dernier) {
-      finir(false);
-      return;
-    }
-    fixerIndice((precedent) => precedent + 1);
-  }, [dernier, finir]);
-
-  /**
-   * ══════════════════════════════════════════════════════════════════════════════════════════
-   * R19 — L'ENCHAÎNEMENT AUTOMATIQUE EST RETIRÉ. On avance au tap, jamais au chronomètre.
-   *
-   * Le père, en jouant : « dans l'histoire de la pierre, il faut enlever le chronomètre parce
-   * qu'on n'a pas le temps de lire, ça passe directement. On peut changer de panneau que si on
-   * a cliqué. »
-   *
-   * Mesuré sur `contenu/monde/ouverture.json`, durées déclarées :
-   *
-   *     6000 · 6000 · 6000 · 6000 · 5000 ms
-   *
-   * **Six secondes par panneau pour un enfant qui déchiffre** (D14). Le minuteur portait
-   * pourtant trois garde-fous justes — il n'enchaînait pas le dernier tableau, il s'arrêtait au
-   * premier geste, et « animations calmes » le coupait. Ils ne suffisaient pas : l'enfant qui
-   * lit ne fait AUCUN geste, donc aucun garde-fou ne se déclenche, et c'est très exactement lui
-   * qu'on voulait protéger.
-   *
-   * C'est le même raisonnement que R11 sur l'éclair, au même endroit : **une durée n'a de sens
-   * que si l'on a fini de lire**, et seul le lecteur sait quand. `dureeMs` reste dans les
-   * données — elle décrit le rythme voulu du récit, et servira à une lecture à voix haute — mais
-   * elle ne pousse plus personne.
-   * ══════════════════════════════════════════════════════════════════════════════════════════
-   */
+  const finir = useCallback((passee: boolean): void => {
+    if (termine.current) return;
+    termine.current = true;
+    surFin?.(passee);
+  }, [surFin]);
+  const suite = (): void => { if (indice >= tableaux.length - 1) finir(false); else fixerIndice(indice + 1); };
+  const scene = tableau === null ? null : { tableau, rang: indice, surSuite: suite };
 
   return (
     <main
       data-ecran="ouverture"
       data-passable-des-ms={String(PASSABLE_DES_MS)}
       data-tableau-courant={tableau === null ? 'aucun' : tableau.code}
+      data-calme={animationsDesactivees ? 'oui' : 'non'}
       className="ecran-ouverture"
     >
-      <h1 className="titre ouverture-titre">
-        La Pierre des Mots
-      </h1>
-
-      {tableau === null ? (
-        // Ni écran vide, ni écran d'erreur : on dit ce qui se passe et la porte reste ouverte.
-        <p className="ouverture-attente">
-          L’histoire arrive. Tu peux déjà partir jouer.
-        </p>
-      ) : (
-        <TableauOuverture
-          tableau={tableau}
-          rang={indice + 1}
-          total={tableaux.length}
-          animationsDesactivees={animationsDesactivees}
-        />
-      )}
-
-      <div className="ouverture-actions">
-        {/*
-          LA PRISE PRINCIPALE. Présente au premier rendu, quelle que soit la branche — y
-          compris quand la séquence n'est pas encore là. C'est elle qui fait de `t = 0` une
-          propriété vérifiable et non une intention.
-        */}
-        <button
-          type="button"
-          className="cible cible-appel ouverture-action-principale"
-          data-suite="ouverture"
-          aria-label={dernier ? 'Partir jouer' : 'Voir la suite de l’histoire'}
-          onClick={avancer}
-        >
-          {dernier ? 'On y va !' : 'Et après ?'}
-        </button>
-
-        {/*
-          R19 — LE RETOUR EN ARRIÈRE, « un tout petit bouton pour revenir en arrière au cas où ».
-
-          Discret et SECONDAIRE : il ne concurrence pas la prise principale. Absent sur le
-          premier tableau, parce qu'un bouton qui ne mène nulle part est un bouton qui ment —
-          et parce qu'un enfant qui le trouve inerte cesse d'essayer les autres.
-
-          Il marque aussi le pilotage par l'enfant : à partir du moment où il revient en
-          arrière, c'est lui qui mène le récit.
-        */}
-        {indice === 0 ? null : (
-          <button
-            type="button"
-            className="cible cible-secondaire"
-            data-retour="ouverture"
-            aria-label="Revoir le tableau précédent"
-            onClick={() => {
-              fixerIndice((precedent) => Math.max(0, precedent - 1));
-            }}
-          >
-            ← Revoir
-          </button>
-        )}
-
-        {/*
-          LA SORTIE IMMÉDIATE. Elle saute tout le récit, sans condition, sans confirmation,
-          sans « es-tu sûr ? ». D46 : aucun écran intermédiaire obligatoire, nulle part.
-          Elle disparaît sur le dernier tableau — là, la prise principale fait déjà sortir, et
-          deux boutons qui font la même chose ne feraient qu'un choix de plus à trancher.
-        */}
-        {dernier ? null : (
-          <button
-            type="button"
-            className="cible cible-secondaire"
-            data-passer="ouverture"
-            aria-label="Passer l’histoire et partir jouer"
-            onClick={() => {
-              finir(true);
-            }}
-          >
-            Passer l’histoire
-          </button>
-        )}
+      <h1 className="ouverture-titre">La Pierre des Mots</h1>
+      {scene === null ? <>
+        <div className="ouverture-toile" />
+        <section className="ouverture-recit">
+          <p>L’histoire arrive. Tu peux déjà partir jouer.</p>
+          <button type="button" className="cible ouverture-bt" data-suite="ouverture" onClick={() => finir(false)}>On y va&nbsp;!</button>
+        </section>
+      </> : scene.tableau.code === 'pierre' ? <ScenePierre key="pierre" {...scene} />
+        : scene.tableau.code === 'mots' ? <SceneMots key="mots" {...scene} />
+          : <SceneGobi key="gobi" {...scene} />}
+      <div className="ouverture-haut">
+        {indice === 0 || tableau === null ? <span /> : <button type="button" className="cible ouverture-bt ouverture-bt--petit" data-retour="ouverture" aria-label="Revoir le tableau précédent" onClick={() => fixerIndice(indice - 1)}>
+          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M24 7 11 20l13 13" fill="none" stroke="var(--trait)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>}
+        {tableau === null ? null : <button type="button" className="cible ouverture-bt ouverture-bt--petit" data-passer="ouverture" aria-label="Passer l’histoire et partir jouer" onClick={() => finir(true)}>Passer</button>}
       </div>
-
-      {/*
-        Le repère de progression. Des points, jamais un pourcentage ni « 2/5 » : ce n'est pas
-        un exercice, rien n'y est évalué, et un compteur inviterait à « finir » un récit.
-      */}
-      {tableaux.length === 0 ? null : (
-        <div
-          data-progression-ouverture={String(indice + 1)}
-          aria-hidden="true"
-          className="ouverture-progression"
-        >
-          {tableaux.map((entree, rang) => (
-            <span
-              key={entree.code}
-              className={rang <= indice ? 'ouverture-point ouverture-point--actif' : 'ouverture-point'}
-            />
-          ))}
-        </div>
-      )}
     </main>
   );
+}
+
+/** Le bandeau de lecture : parchemin, Andika, rien n'y bouge. Un lecteur d'écran entend chaque nouvelle phrase. */
+function Recit({ tableau, rang, texte, geste = null, surSuite = null, libelleSuite = tableau.suite, children }: {
+  readonly tableau: TableauOuverture;
+  readonly rang: number;
+  readonly texte: string | null;
+  readonly geste?: string | null;
+  readonly surSuite?: (() => void) | null;
+  readonly libelleSuite?: string;
+  readonly children?: ReactNode;
+}): ReactElement {
+  return <section className="ouverture-recit" data-lecture="oui">
+    <div aria-live="polite" className="ouverture-recit__phrases">
+      {texte === null ? null : <p data-texte-tableau={tableau.code}><TexteColore texte={texte} /></p>}
+      {geste === null ? null : <p className="ouverture-recit__geste" data-geste-tableau={tableau.code}><TexteColore texte={geste} /></p>}
+    </div>
+    {children}
+    {surSuite === null ? null : <button type="button" className="cible ouverture-bt" data-suite="ouverture" onClick={surSuite}>{libelleSuite.replace(/ (?=[!?])/gu, '\u00A0')}</button>}
+    <div className="ouverture-points" data-progression-ouverture={String(rang + 1)} aria-hidden="true">{[0, 1, 2].map((point) => <i key={point} data-passe={point <= rang ? 'oui' : 'non'} />)}</div>
+  </section>;
+}
+
+/** 1. La Pierre se brise sous le doigt : les couleurs s'en vont, les Éclats s'envolent. */
+function ScenePierre({ tableau, rang, surSuite }: ProprietesScene): ReactElement {
+  const { retour } = useServices();
+  const [brisee, fixerBrisee] = useState(false);
+  const deLaCarte = IMAGE_PIERRE_BRISEE === IMAGE_MONDE_COULEURS;
+  return <>
+    <div className="ouverture-toile ouverture-toile--pierre" data-brisee={brisee ? 'oui' : 'non'}>
+      <div className="ouverture-pierre__image" data-cadre={deLaCarte ? 'carte' : 'plein'} data-gris="oui" style={{ backgroundImage: image(IMAGE_PIERRE_BRISEE) }} />
+      <div className="ouverture-pierre__image ouverture-couleurs" data-cadre="carte" data-visible={brisee ? 'non' : 'oui'} style={{ backgroundImage: image(IMAGE_MONDE_COULEURS) }} />
+      <div className="ouverture-pierre__prise">
+        {LIEUX_CARTE.map((lieu, creux) => <img key={String(lieu.code)} src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} className="ouverture-pierre__eclat"
+          style={enStyle({
+            left: `${String(50 + CREUX_PIERRE[creux]![0] * 0.5)}%`, top: `${String(50 + CREUX_PIERRE[creux]![1] * 0.66)}%`,
+            '--dx': String((lieu.rond[0] - PIERRE_CARTE.centre[0]) * 1.7), '--dy': String((lieu.rond[1] - PIERRE_CARTE.centre[1]) * 1.7)
+          })} />)}
+        {brisee ? null : <button type="button" className="ouverture-toucher" style={{ minBlockSize: 'var(--cible-min)' }} data-toucher="pierre" aria-label="Toucher la Pierre"
+          onClick={() => { fixerBrisee(true); void retour.palierFranchi('rare'); }} />}
+      </div>
+    </div>
+    <Recit tableau={tableau} rang={rang} texte={brisee ? tableau.apres : tableau.texte} geste={brisee ? null : tableau.geste} surSuite={brisee ? surSuite : null} />
+  </>;
+}
+
+/** 2. Trois mots en morceaux : l'enfant les répare, et chaque dessin reprend ses couleurs. */
+function SceneMots({ tableau, rang, surSuite }: ProprietesScene): ReactElement {
+  const { retour } = useServices();
+  const [rangMot, fixerRangMot] = useState(0);
+  const [posees, fixerPosees] = useState(0);
+  const [aRevoir, fixerARevoir] = useState(false);
+  const mot = tableau.mots[rangMot] ?? null;
+  const repare = mot !== null && posees === mot.syllabes.length;
+  const dernier = rangMot === tableau.mots.length - 1;
+  const poser = (syllabe: number, bouton: HTMLElement): void => {
+    if (mot === null) return;
+    fixerARevoir(syllabe !== posees);
+    if (syllabe !== posees) { void retour.depotRefuse(); return; }
+    fixerPosees(posees + 1);
+    const { left, top, width, height } = bouton.getBoundingClientRect();
+    void retour.depotCorrect({ origine: [left + width / 2, top + height / 2], serie: 0 });
+    if (posees + 1 === mot.syllabes.length) void retour.palierFranchi('etoile');
+  };
+  return <>
+    <div className="ouverture-toile">
+      <div className="ouverture-plan" style={enStyle({ '--regard': String(mot === null ? 0.5 : MORCEAU[mot.mot].regard) })}>
+        <div className="ouverture-plan__image" data-gris="oui" style={{ backgroundImage: image(IMAGE_TROIS_MOTS) }} />
+        {tableau.mots.map((entree, index) => <div key={entree.mot} className="ouverture-plan__image ouverture-couleurs" data-morceau={entree.mot}
+          data-visible={index < rangMot || (index === rangMot && repare) ? 'oui' : 'non'} style={{ backgroundImage: image(IMAGE_TROIS_MOTS), maskImage: MORCEAU[entree.mot].fenetre }} />)}
+        <div className="ouverture-plan__image ouverture-couleurs" data-visible={mot === null ? 'oui' : 'non'} style={{ backgroundImage: image(IMAGE_TROIS_MOTS) }} />
+      </div>
+    </div>
+    {mot === null ? <Recit tableau={tableau} rang={rang} texte={tableau.apres} surSuite={surSuite} />
+      : repare ? <Recit tableau={tableau} rang={rang} texte={`C’est ${mot.avecArticle} ! Regarde, ses couleurs reviennent.`}
+        surSuite={() => { fixerRangMot(rangMot + 1); fixerPosees(0); fixerARevoir(false); }} libelleSuite={dernier ? 'Regarde !' : 'Encore un mot'} />
+        : <Recit tableau={tableau} rang={rang} texte={aRevoir ? null : rangMot === 0 ? tableau.texte : 'Répare encore ce mot.'} geste={aRevoir ? tableau.geste : null}>
+          <div className="ouverture-atelier" data-mot-a-reparer={mot.mot}>
+            <div className="ouverture-syllabes" aria-hidden="true">{mot.syllabes.map((syllabe, index) => <span key={syllabe} className="ouverture-case" data-case={index < posees ? 'posee' : index === posees ? 'ici' : 'apres'}>{index < posees ? syllabe : ''}</span>)}</div>
+            <div className="ouverture-syllabes">{mot.ordre.map((syllabe) => <button key={`${mot.mot}-${String(syllabe)}`} type="button" className="cible ouverture-tuile" data-syllabe-a-poser={String(syllabe)}
+              data-posee={syllabe < posees ? 'oui' : 'non'} disabled={syllabe < posees} onClick={(evenement) => poser(syllabe, evenement.currentTarget)}>{mot.syllabes[syllabe]}</button>)}</div>
+          </div>
+        </Recit>}
+  </>;
+}
+
+/** 3. Gobi, tel qu'il est aujourd'hui dans la partie de l'enfant. On lui dit bonjour, et on y va. */
+function SceneGobi({ tableau, rang, surSuite }: ProprietesScene): ReactElement {
+  const { retour } = useServices();
+  const profil = useEtatJeu((etat) => etat.profil);
+  const monde = useQuery({
+    queryKey: ['monde', profil === null ? null : String(profil.id)],
+    queryFn: () => {
+      if (profil === null) throw new Error('Monde demandé sans profil choisi.');
+      return lireMonde(profil.id);
+    },
+    enabled: profil !== null
+  });
+  const [bonjours, fixerBonjours] = useState(0);
+  const salue = bonjours > 0;
+  return <>
+    <div className="ouverture-toile" data-scene-gobi="oui">
+      <div className="ouverture-campement" style={{ backgroundImage: image(FOND_CAMPEMENT) }} />
+      <button type="button" className="ouverture-gobi" style={{ minBlockSize: 'var(--cible-min)' }} data-toucher="gobi" aria-label="Toucher Gobi"
+        onClick={() => { fixerBonjours(bonjours + 1); void retour.palierFranchi('etoile'); }}>
+        <span key={bonjours} className="ouverture-gobi__dessin" data-saute={salue ? 'oui' : 'non'}><PortraitDeGobi stade={monde.data?.gobi.stade ?? (monde.isFetching ? null : 'oeuf')} /></span>
+      </button>
+    </div>
+    <Recit tableau={tableau} rang={rang} texte={salue ? tableau.apres : tableau.texte} geste={salue ? null : tableau.geste} surSuite={salue ? surSuite : null} />
+  </>;
 }

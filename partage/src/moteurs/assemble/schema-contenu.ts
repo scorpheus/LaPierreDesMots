@@ -38,9 +38,13 @@ export const SCHEMA_CONTENU_ASSEMBLE: SchemaJson = {
           forme: { enum: ['imperative', 'affirmative'] },
           audio: { type: ['string', 'null'] },
           mot: { type: 'string', minLength: 2, maxLength: 24 },
-          solution: { type: 'array', minItems: 2, maxItems: 6, uniqueItems: true, items: ID },
+          debut: { type: 'string', minLength: 1, maxLength: 16 },
+          solution: { type: 'array', minItems: 1, maxItems: 6, uniqueItems: true, items: ID },
           motsCles: MOTS_CLES,
         },
+        // Sans début déjà écrit, un seul bloc ne serait plus un mot à assembler.
+        if: { not: { required: ['debut'] } },
+        then: { properties: { solution: { type: 'array', minItems: 2 } } },
       },
     },
     blocs: {

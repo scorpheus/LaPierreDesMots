@@ -138,3 +138,104 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ── T83 : lire, cacher, refaire, puis voir ─────────────────────────────────────────────── */
+
+/* La phrase, « Refais la phrase. » et « Regarde ta phrase. » partagent une place : rien ne bouge. */
+.phrase-pile {
+  display: grid;
+  max-inline-size: 100%;
+}
+
+/* La phrase à lire ne touche pas le bord de son cadre. */
+.phrase-pile .ligne-lecture { padding-inline: 0.75rem; }
+
+.phrase-pile > * {
+  grid-area: 1 / 1;
+  place-self: center;
+  max-inline-size: 100%;
+}
+
+.phrase-pile__refaire {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+}
+
+.phrase-bouton.cible {
+  font-size: var(--socle-texte-interface);
+  font-weight: 700;
+}
+
+/* Le bouton « J'ai lu » occupe la place des mots, qui gardent la leur dessous. */
+.phrase-reserve { position: relative; }
+
+.phrase-lue {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+
+.phrase-bouton--lu.cible {
+  min-inline-size: 11rem;
+  background-color: var(--soleil);
+  font-size: 1.5rem;
+}
+
+/* Le mot essayé se voit dans la case, sans la remplir ni l'agrandir. Orange : jamais de rouge (R14). */
+.phrase-case { position: relative; }
+
+.phrase-essai {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 100%;
+  padding-inline: 0.75rem;
+  transform: translateX(-50%);
+  border: 4px solid #e8740c;
+  border-radius: var(--rayon-carte);
+  background-color: #ffe3c7;
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps, 1.5rem);
+  letter-spacing: var(--lecture-interlettrage, normal);
+  word-spacing: var(--lecture-espacement-mots, normal);
+  line-height: var(--lecture-interligne, 1.4);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.phrase-tableau {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.phrase-tableau__nuit {
+  fill: #14204f;
+  opacity: 0.62;
+}
+
+.phrase-tableau__dessin { transform-box: fill-box; transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .phrase-tableau[data-animations='vives'] .phrase-tableau__dessin {
+    animation: phrase-dessin-nait 500ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+}
+
+@keyframes phrase-dessin-nait {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
