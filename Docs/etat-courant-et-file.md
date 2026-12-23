@@ -5,6 +5,17 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 
 ## Décision et demande active
 
+**23 décembre (soir) — carte, histoire, campement et coffre refaits, et le français qui explique.** Maquettes
+validées par le parent (T70, T80 à T85 du [tableau des retours](tableau-retours.md)). **Publié** en mode « retours en
+direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, vérifiée sur le vrai site, sauvegarde ancienne reprise sans perte.
+Contrôlé : 3 868 tests Vitest, 423 mises en page de tablette, environ 690 parcours sur le nouveau client.
+Reste à faire :
+- `npm run verifier` complet en fin de séance, puis l'essai du parent sur la tablette ;
+- T84 : six exercices à placer en brouillon, à ajouter après l'accord du parent sur leurs phrases ;
+- 55 images à faire avec Gemini, prompts et noms dans [prompts-images-gemini.md](prompts-images-gemini.md) ;
+- `main` non poussé : références visuelles et une phrase attendent le parent, et les nouveaux écrans changent aussi
+  les références de la carte.
+
 **23 décembre — la Vallée des Nombres refaite en six chemins.** Maquette validée par le parent, puis « Et bien
 go » : rivière, marché, horloge, jardin, moulin, chantier, six pierres chacun, dans le cadre des exercices de
 français. Choix, suivi et limites : [construction des chemins](chemins-maths-construction-2026-12-23.md).
