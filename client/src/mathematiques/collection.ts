@@ -25,7 +25,7 @@ const OBJETS: Readonly<Record<LieuMaths, readonly [string, CollectibleMaths['for
   marche: ['Panier à nombres', 'panier'], chantier: ['Brique à signes', 'brique'], horloge: ['Aiguille dorée', 'aiguille'],
 };
 
-/** Les treize emplacements promis : deux par lieu et la lanterne de la fête. */
+/** Les treize trouvailles de l'ancienne Vallée : elles ne se gagnent plus, mais restent à qui les a. */
 export const COLLECTIBLES_MATHS: readonly CollectibleMaths[] = [
   ...LIEUX.flatMap((lieu) => {
     const [nomSouvenir, formeSouvenir] = SOUVENIRS[lieu];
@@ -40,7 +40,3 @@ export const COLLECTIBLES_MATHS: readonly CollectibleMaths[] = [
   { cadeauId: 'maths-souvenir-fete', lieu: 'fete', categorie: 'fete', nom: 'Lanterne de fête',
     provenance: 'Les trois défis finaux de la Vallée.', forme: 'lanterne' },
 ];
-
-export function nomCadeauMaths(cadeauId: string): string {
-  return COLLECTIBLES_MATHS.find((piece) => piece.cadeauId === cadeauId)?.nom ?? 'Un souvenir du projet';
-}

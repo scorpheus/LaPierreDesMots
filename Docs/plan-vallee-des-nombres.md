@@ -1,5 +1,8 @@
 # La Vallée des Nombres — plan de réalisation
 
+> **Historique.** Cette première version a été supprimée le 23 décembre 2026 à la demande du parent, et remplacée
+> par les six chemins : [construction des chemins](chemins-maths-construction-2026-12-23.md).
+
 Date : 27 septembre 2026. Statut : six lieux, 18 familles, 18 projets et fête intégrés ; qualification suspendue à la demande du parent pour aujourd'hui.
 Le parent a validé le gameplay et demandé un plan complet, réalisé ensuite par l'orchestrateur
 et des sous-agents dont le modèle et l'effort sont adaptés au travail et à son coût.

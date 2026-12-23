@@ -457,6 +457,13 @@ export function MoteurPhrase(
     [etiquetteParId, reglages],
   );
 
+  // La place d'un mot, jamais plus large que la scène : l'estimation, large exprès, dépassait un
+  // téléphone tenu droit (376 px pour 360, « sur la fleur rouge »).
+  const placeReservee = (cle: string): Boite => {
+    const boite = mesurer(cle);
+    return { ...boite, largeur: Math.min(boite.largeur, Math.max(CIBLE_MIN, cadre.largeur - 2 * MARGE)) };
+  };
+
   // --- la dérivation --------------------------------------------------------
   const regions = useMemo(() => regionsColoriables(habillage), [habillage]);
 
@@ -835,7 +842,7 @@ export function MoteurPhrase(
                     <Fente
                       cle={id}
                       texte={placee ? (etiquetteParId.get(id)?.mot ?? '') : null}
-                      boite={mesurer(id)}
+                      boite={placeReservee(id)}
                       prochaine={!placee && cibleDeLAide === id}
                       // C'est ce nœud que `viser` mesure au moment de la pose.
                       brancher={(noeud) => {

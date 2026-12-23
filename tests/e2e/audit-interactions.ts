@@ -25,7 +25,8 @@ function fenetreRecompenseAttendue(cible: string): FenetreRecompenseAttendue | n
   }
   const annonce = reperes.find(([nom]) => nom === 'aria-label')?.[1] ?? texte;
   const region = /^Une nouvelle région s’ouvre : (.+) !$/.exec(annonce)?.[1];
-  return region === undefined ? null : { titre: region, contenu: 'carte-monde' };
+  // L'annonce dit « la Cité… » au milieu de sa phrase ; la fenêtre porte le nom en titre, avec sa majuscule.
+  return region === undefined ? null : { titre: `${region.charAt(0).toUpperCase()}${region.slice(1)}`, contenu: 'carte-monde' };
 }
 
 /**

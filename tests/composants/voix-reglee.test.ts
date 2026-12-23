@@ -20,7 +20,6 @@ function voixEspionne(): FournisseurVoix & { readonly dits: DemandeVoix[] } {
     dits,
     disponible: true,
     dire: vi.fn(async (demande: DemandeVoix) => { dits.push(demande); }),
-    direSequence: vi.fn(async (demandes: readonly DemandeVoix[]) => { dits.push(...demandes); }),
     taire: vi.fn(),
     aUnClip: (cle: CleAudio | null) => cle === CLE
   };
@@ -40,7 +39,6 @@ describe('la voix suit le réglage du foyer', () => {
     const voix = voixEspionne();
     const reglee = brancherReglageVoix(voix, () => false);
     await reglee.dire({ texte: 'Bonjour', cle: CLE });
-    await reglee.direSequence?.([{ texte: 'Cinq plus sept.', cle: CLE }]);
     expect(voix.dits).toEqual([]);
     expect(reglee.aUnClip(CLE)).toBe(false);
   });

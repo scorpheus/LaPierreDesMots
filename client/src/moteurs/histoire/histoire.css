@@ -74,7 +74,8 @@
   line-height: 1;
 }
 
-.histoire__lecture { font-weight: 700; }
+/* La règle du moment serre ses lignes ; une question se déchiffre, elle garde l'interligne du profil. */
+.histoire__lecture { font-weight: 700; line-height: var(--lecture-interligne); }
 
 /* Les réponses : le texte à déchiffrer prend le réglage de lecture du profil. */
 .histoire__option {
@@ -131,6 +132,12 @@
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr);
   column-gap: var(--socle-espace);
+}
+
+/* Une seule page : pas de colonne de flèches, donc pas d'écart. Sinon le texte se rend plus étroit
+   que sa mesure et prend une ligne de trop (mesuré : 5 px cachés, galeries-10 en 800×1100). */
+.histoire__recit[data-recit-long='oui']:has(> .histoire__pages[data-seule='oui']) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* La page est mesurée pour tenir : le défilement n'est qu'un filet, jamais attendu. */

@@ -41,9 +41,10 @@ for (const [largeur, hauteur] of [[800, 1100], [720, 1017], [1100, 700], [1366, 
       const ecran = page.locator('[data-ecran="recompense"]');
       await expect(ecran).toHaveAttribute('data-tentative-envoyee', 'oui');
       if (fin) {
-        // Le quinzième exercice fait aussi grandir Gobi : sa fête passe devant, un tap la referme.
-        await page.locator('[data-evolution-gobi="oui"]').click();
+        // Depuis les 20 exercices de la Clairière (19 déc. 2026), le dernier ne fait plus grandir Gobi :
+        // aucune fête ne passe devant les cadeaux.
         await expect(page.locator('[data-victoire-region="oui"]')).toBeVisible();
+        await expect(page.locator('[data-evolution-gobi="oui"]')).toHaveCount(0);
         await expect(page.locator('[data-compagnon-rallie], [data-objet-rapporte], [data-nouvelle-region]')).toHaveCount(3);
       }
       await attendreGeometrieStable(page);

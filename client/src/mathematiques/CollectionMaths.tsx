@@ -6,7 +6,6 @@ import { apiMathematiques } from '../api/client.js';
 import './collection-maths.css';
 
 import { COLLECTIBLES_MATHS, type CollectibleMaths } from './collection.js';
-export { COLLECTIBLES_MATHS } from './collection.js';
 type CategorieCollection = CollectibleMaths['categorie'];
 
 export interface ProprietesCollectionMaths {
@@ -41,6 +40,7 @@ function recompenseParId(recompenses: EtatMaths['recompenses']): ReadonlyMap<str
   return new Map<string, CategorieCollection>(recompenses.map((recompense) => [recompense.cadeauId, recompense.categorie] as const));
 }
 
+/** Les trouvailles déjà gagnées dans l'ancienne Vallée. Qui n'en a aucune ne voit rien. */
 export function CollectionMaths({ profilId, emplacement, api = apiMathematiques }: ProprietesCollectionMaths): ReactElement | null {
   const dernierEtat = useRef<{ profilId: string; etat: EtatMaths } | null>(null);
   const requete = useQuery({
@@ -57,30 +57,23 @@ export function CollectionMaths({ profilId, emplacement, api = apiMathematiques 
   });
   const etat = requete.data ?? (dernierEtat.current?.profilId === profilId ? dernierEtat.current.etat : null);
   const cadeaux = recompenseParId(etat?.recompenses ?? []);
-  const estObtenu = (piece: CollectibleMaths): boolean => cadeaux.get(piece.cadeauId) === piece.categorie;
-  const pieces = emplacement === 'coffre'
-    ? COLLECTIBLES_MATHS
-    : COLLECTIBLES_MATHS.filter((piece) => piece.categorie === 'objet' && estObtenu(piece));
-  const obtenus = pieces.filter(estObtenu).length;
+  const pieces = COLLECTIBLES_MATHS.filter((piece) => cadeaux.get(piece.cadeauId) === piece.categorie
+    && (emplacement === 'coffre' || piece.categorie === 'objet'));
+  if (pieces.length === 0 && !requete.isError) return null;
 
   return <section className={`collection-maths collection-maths--${emplacement}`} data-testid={`collection-maths-${emplacement}`}
-    data-chargement={requete.isPending && etat === null ? 'en-cours' : 'termine'} aria-label={emplacement === 'coffre' ? 'Les trouvailles de maths' : 'L’étagère de maths'}>
+    aria-label={emplacement === 'coffre' ? 'Les trouvailles de maths' : 'L’étagère de maths'}>
     <header className="collection-maths-entete">
       <div><p className="collection-maths-surtitre">La Vallée des Nombres</p>
-        <h2>{emplacement === 'coffre' ? `Les trouvailles de maths — ${obtenus} sur ${pieces.length}` : 'L’étagère de maths'}</h2></div>
-      {emplacement === 'campement' ? <span aria-hidden="true" className="collection-maths-mini-compteur">{obtenus}</span> : null}
+        <h2>{emplacement === 'coffre' ? 'Les trouvailles de maths' : 'L’étagère de maths'}</h2></div>
+      <span aria-hidden="true" className="collection-maths-mini-compteur">{pieces.length}</span>
     </header>
-    {requete.isPending && etat === null ? <p role="status">Les trouvailles arrivent…</p> : null}
     {requete.isError ? <p role="status">{etat === null ? 'La collection attend. Réessaie un peu plus tard.' : 'La collection reste visible. Elle se mettra à jour plus tard.'}</p> : null}
-    {emplacement === 'campement' && pieces.length === 0 && etat !== null ? <p className="collection-maths-vide">Tes objets de maths viendront ici après un troisième projet.</p> : null}
     {pieces.length > 0 ? <ul className="collection-maths-liste">
-      {pieces.map((piece) => {
-        const obtenu = estObtenu(piece);
-        return <li key={piece.cadeauId} data-collection-maths-piece={piece.cadeauId} data-obtenu={obtenu ? 'oui' : 'non'}>
-          <DessinCollectible forme={piece.forme} />
-          <div><strong>{piece.nom}</strong><small>{obtenu ? piece.provenance : emplacement === 'coffre' ? piece.provenance : ''}</small></div>
-        </li>;
-      })}
+      {pieces.map((piece) => <li key={piece.cadeauId} data-collection-maths-piece={piece.cadeauId}>
+        <DessinCollectible forme={piece.forme} />
+        <div><strong>{piece.nom}</strong><small>{piece.provenance}</small></div>
+      </li>)}
     </ul> : null}
   </section>;
 }

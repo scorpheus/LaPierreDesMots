@@ -12,18 +12,24 @@ phrases, `jeu.js` l'enchaînement).
   `EnteteActivite`, `RepereEtape`, `RegleDuMoment`, `CadreSceneActivite`, `Gobi`.
 - **Journal** : migration 016, une ligne par pierre finie, jamais modifiée. Étoiles et pierres ouvertes se
   recalculent depuis lui. Il suit `generation_maths` : la remise à zéro des maths l'efface comme le reste.
-- **L'ancienne Vallée** (ateliers, projets, souvenirs à gagner, niveaux) n'est plus servie à l'enfant. Son
-  code reste, joué par ses parcours dans la seule construction de test (`tests/e2e/ancienne-vallee.ts`,
-  `AncienneVallee` dans `client/src/routeur.tsx`), et ne part pas dans le jeu publié. **La supprimer est une
-  décision du parent.** Les cadeaux déjà gagnés restent au coffre et au campement, mais ne se gagnent plus.
+- **L'ancienne Vallée est supprimée** (parent, 23 déc. : « Il faudra nettoyer le vieux code dans ce cas, pas
+  besoin de garder des choses inutiles, ça va nous embrouiller »). Sont partis : écrans, ateliers, moteurs,
+  projets, niveaux, huit routes, leurs tests et leurs scripts (77 fichiers, relisibles au commit `6ef5826`).
+  **Restent** : les tables et migrations, la remise à zéro, la lecture des réussites passées (carnet parent,
+  `client/src/parent/anciennes-activites-maths.ts`) et des trouvailles gagnées (coffre, campement). Qui n'en a
+  aucune ne voit plus de cases vides. Restent aussi `ponts-des-rives-v1.png`, source du décor de la rivière au
+  verrou des images, et `contenu/brouillons/mathematiques/`.
+- **Nombres fixes** : 144 calculs (6 chemins × 6 pierres × 4), mêmes nombres à chaque partie. L'ancienne Vallée
+  les tirait au hasard. Question du parent, 23 déc. : « les additions ou ce genre de choses peuvent être
+  automatiquement aléatoire non ? » Proposé : bornes déclarées par pierre, tirage par `Alea`. Pas fait.
 - **Retour de la Vallée** : vers la carte (maquette validée), et non plus vers le campement. Une lecture
   suspendue reprend depuis la carte.
-- **Carnet parent** : un tableau des six chemins (pierres finies, étoiles). Les anciennes observations restent
-  dessous, mais leur bouton « Travailler ceci » n'a plus d'effet sur ce que joue l'enfant.
+- **Carnet parent** : un tableau des six chemins (pierres finies, étoiles), puis les réussites d'avant, s'il y
+  en a. Le téléchargement JSON porte les deux. Le bouton « Travailler ceci » est retiré.
 - **Mots** : `MOTS_DES_CHEMINS_MATHS` (`scripts/generer-phonologie.mjs`), exactement ceux des phrases vues dans
   la maquette. Les deux messages de panne n'y sont pas.
 - **Limite connue** : quitter une pierre en cours perd ses calculs du moment. Une pierre finie ne se perd jamais.
-- Rien n'est publié sur la tablette sans l'accord explicite du parent.
+- **Publication** : demandée par le parent le 23 déc. (« Je testerais sur le git publish »).
 
 ## Suivi
 
@@ -34,5 +40,6 @@ phrases, `jeu.js` l'enchaînement).
 - [x] 5. Scènes du marché, de l'horloge, du jardin, du moulin, du chantier
 - [x] 6. Décors et objets rangés, inscrits au verrou des images
 - [x] 7. Mots des maths ajoutés à la liste CE1, phrases contrôlées
-- [~] 8. Bascule de l'accueil (faite), parcours navigateur, vérification complète
-- [ ] 9. Publication sur la tablette, seulement avec l'accord du parent
+- [x] 8. Bascule de l'accueil, ancienne Vallée supprimée
+- [~] 9. Vérification complète, puis publication sur GitHub Pages
+- [ ] 10. Essai du parent sur le site, retours

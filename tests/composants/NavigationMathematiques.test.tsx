@@ -5,7 +5,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Exercice, Noeud, Profil, SeuilsCascade } from '@pierre/partage';
 import type { RapportReinitialisation } from '@pierre/partage/parent';
-import { CATALOGUE_MATHS, type EtatMaths, type ResultatApiMaths } from '@pierre/partage/mathematiques';
+import { type EtatMaths, type ResultatApiMaths } from '@pierre/partage/mathematiques';
 import { Application } from '@client/Application';
 import { creerMagasin } from '@client/etat/magasin';
 import { memoriserProfil, oublierProfil } from '@client/etat/profil-memorise';
@@ -97,10 +97,7 @@ beforeEach(() => {
   installerContenu();
   api.lireProfil.mockReset().mockResolvedValue(profil);
   const carnetVide: ResultatApiMaths<EtatMaths> = { ok: true, valeur: {
-    generationMaths: 0, reprise: null, projetSuspendu: null,
-    progression: [], projets: [], recompenses: [], tentatives: [],
-    preferencesNiveaux: Object.fromEntries(CATALOGUE_MATHS.map((famille) => [famille.id,
-      { niveau: 'decouverte', revision: 0 }])) as EtatMaths['preferencesNiveaux'],
+    generationMaths: 0, recompenses: [], tentatives: [],
   } };
   api.lireEtatMaths.mockReset().mockResolvedValue(carnetVide);
   api.lireChemins.mockReset().mockResolvedValue({ ok: true, valeur: { generationMaths: 0, pierres: [] } });

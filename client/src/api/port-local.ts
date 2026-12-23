@@ -246,13 +246,7 @@ function construireCandidats(
 // ══════════════════════════════════════════════════════════════════════════════════════════
 
 export const portLocal: PortApi = {
-  mathematiques: {
-    ...creerApiMathematiques(garantirBase, horloge),
-    lireBilanParent: (profil) => {
-      exigerJeton();
-      return creerApiMathematiques(garantirBase, horloge).lireBilanParent(profil);
-    },
-  },
+  mathematiques: creerApiMathematiques(garantirBase, horloge),
   repriseLecture: {
     lire: async (profil) => lireRepriseLecture(await garantirBase(), profil),
     ecrire: async (instantane, revision) => ecrireRepriseLecture(await garantirBase(), horloge, instantane, revision),

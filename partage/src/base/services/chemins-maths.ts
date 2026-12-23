@@ -37,15 +37,14 @@ export async function finirPierreMaths(base: Base, horloge: Horloge, demande: Fi
   }
   return base.transaction(async (transaction) => {
     if (await generationDe(transaction, profilId) !== generationMaths) {
-      throw new ErreurMathematiques('conflit', 'Cette pierre appartient à une ancienne génération maths.',
-        undefined, 'generation-maths-perimee');
+      throw new ErreurMathematiques('conflit', 'Cette pierre appartient à une ancienne génération maths.');
     }
     const deja = await transaction.uneLigne<{ readonly chemin: string; readonly rang: number }>(
       'SELECT chemin, rang FROM pierres_chemins_maths WHERE profil_id = ? AND generation_maths = ? AND cle_geste = ?',
       [profilId, generationMaths, cleGeste]);
     if (deja) {
       if (deja.chemin !== chemin || Number(deja.rang) !== rang) {
-        throw new ErreurMathematiques('conflit', 'La clé désigne une autre pierre.', undefined, 'cle-reutilisee');
+        throw new ErreurMathematiques('conflit', 'La clé désigne une autre pierre.');
       }
       return { generationMaths, pierres: await pierresFinies(transaction, profilId, generationMaths) };
     }

@@ -103,22 +103,13 @@ async function demanderMaths<T>(chemin: string, options?: RequestInit): Promise<
     throw cause;
   }
 }
-const cheminPartieMaths = (id: string): string => `/api/mathematiques/parties/${encodeURIComponent(id)}`;
 const cheminRepriseLecture = (id: string): string => `/api/profils/${encodeURIComponent(id)}/reprise-lecture`;
 
 export const portHttp: PortApi = {
   mathematiques: {
     lireEtat: (profil) => demanderMaths(`/api/mathematiques/etat?profilId=${encodeURIComponent(profil)}`),
-    choisirNiveau: (commande) => demanderMaths('/api/mathematiques/niveaux', { method: 'PUT', body: JSON.stringify(commande) }),
     lireChemins: (profil) => demanderMaths(`/api/mathematiques/chemins?profilId=${encodeURIComponent(profil)}`),
     finirPierre: (commande) => demanderMaths('/api/mathematiques/chemins', corpsJson(commande)),
-    creerPartie: (commande) => demanderMaths('/api/mathematiques/parties', corpsJson(commande)),
-    creerProjet: (commande) => demanderMaths('/api/mathematiques/projets', corpsJson(commande)),
-    lirePartie: (profil, instance) => demanderMaths(`${cheminPartieMaths(instance)}?profilId=${encodeURIComponent(profil)}`),
-    manipuler: (commande) => demanderMaths(`${cheminPartieMaths(commande.instanceId)}/actions`, corpsJson(commande)),
-    pause: (commande) => demanderMaths(`${cheminPartieMaths(commande.instanceId)}/pause`, corpsJson(commande)),
-    terminer: (commande) => demanderMaths(`${cheminPartieMaths(commande.instanceId)}/terminer`, corpsJson(commande)),
-    lireBilanParent: (profil) => demanderMaths(`/api/parent/${encodeURIComponent(profil)}/mathematiques`, { headers: entetesParent() }),
   },
   repriseLecture: {
     lire: (profil) => demander(cheminRepriseLecture(profil)),

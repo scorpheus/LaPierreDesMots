@@ -1,6 +1,7 @@
 /** Recette du livrable React/SQLite : report, refus multi-onglets et mise à jour par geste. */
 /* global document, MutationObserver, caches, innerWidth, innerHeight */
 import { horloge } from '@pierre/partage';
+import { CHEMINS, prochainGeste } from '@pierre/partage/mathematiques';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -100,7 +101,7 @@ async function lireSauvegarde(page) {
       ['actions_maths', 'instance_id, revision_apres'], ['tentatives_maths', 'id'],
       ['progression_maths', 'famille, niveau, projet_id'],
       ['progression_projets_maths', 'projet_id'], ['recompenses_maths', 'projet_id'],
-      ['preferences_niveaux_maths', 'famille'],
+      ['preferences_niveaux_maths', 'famille'], ['pierres_chemins_maths', 'chemin, rang, cle_geste'],
     ]) tables[table] = await base.lignes(`SELECT * FROM ${table} WHERE profil_id = ? ORDER BY ${ordre}`, [profil.id]);
     return { profil, joueurMemorise: localStorage.getItem('pierre.joueur'), tables };
   }, { moduleUrl: urlAdaptateur, nom: prenom });
@@ -120,107 +121,37 @@ async function attendreImages(page) {
   });
 }
 
-async function demarrerEtInterromprePonts(page) {
+/** Finit la première pierre de la rivière au doigt, puis revient au campement. */
+async function finirUnePierre(page) {
+  await page.locator('[data-vers="campement"]').click();
+  await page.locator('[data-vers="mathematiques"]').click();
+  await page.locator('.chemin-porte[data-chemin="riviere"]').click();
+  await page.locator('.chemin-pierre[data-rang="0"]').click();
+  const ecran = page.locator('[data-vue-maths="pierre"]');
+  const { exercices } = CHEMINS.find((chemin) => chemin.code === 'riviere').pierres[0];
+  for (const [index, exercice] of exercices.entries()) {
+    await expect(ecran).toHaveAttribute('data-index', String(index));
+    for (let poses = []; await ecran.getAttribute('data-reussi') === 'non';) {
+      const geste = prochainGeste(exercice, poses);
+      poses = [...poses, geste];
+      await ecran.locator(`[data-valeur="${geste}"]`).first().click();
+      await expect(ecran).toHaveAttribute('data-poses', poses.join('-'));
+    }
+  }
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect.poll(async () => (await lireSauvegarde(page)).tables.pierres_chemins_maths
+    .map(({ chemin, rang, etoiles }) => ({ chemin, rang, etoiles }))).toEqual([{ chemin: 'riviere', rang: 0, etoiles: 3 }]);
+  await page.locator('[data-vers="vallee"]').click();
+  await page.locator('[data-vers="carte"]').click();
   await page.locator('[data-vers="campement"]').click();
   await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-  await page.locator('[data-vers="mathematiques"]').click();
-  await expect(page.getByTestId('lieux-maths')).toBeVisible();
-  await page.getByTestId('lieu-ponts').click();
-  const preference = page.getByRole('group', { name: 'Niveau de Planches à mesurer' });
-  await preference.getByRole('button', { name: 'Explorer' }).click();
-  await expect(page.locator('[data-ecran="mathematiques"]')).toHaveAttribute('aria-busy', 'false');
-  await expect(preference.getByRole('button', { name: 'Explorer' })).toHaveAttribute('aria-pressed', 'true');
-  const preferenceSauvee = await lireSauvegarde(page);
-  assert.deepEqual(preferenceSauvee.tables.preferences_niveaux_maths.map(({ famille, niveau, revision }) => ({ famille, niveau, revision })),
-    [{ famille: 'MAT-PON-01', niveau: 'exploration', revision: 1 }], 'Le choix Explorer reçoit un ACK durable.');
-
-  const niveaux = page.locator('.maths-projet .maths-niveaux');
-  await expect(niveaux).toHaveCount(3);
-  for (let rang = 0; rang < 3; rang += 1) {
-    const decouverte = niveaux.nth(rang).getByRole('button', { name: 'Découvrir' });
-    await decouverte.click();
-    await expect(decouverte).toHaveAttribute('aria-pressed', 'true');
-  }
-  await page.getByRole('button', { name: 'Commencer La première traversée' }).click();
-  await expect(page.getByTestId('scene-ponts')).toHaveAttribute('data-famille', 'MAT-PON-01');
-
-  let etat = await lireSauvegarde(page);
-  const instances = etat.tables.instances_maths.filter((instance) => instance.projet_id === 'MAT-PON-P01');
-  assert.equal(instances.length, 3, 'PON-P01 fige ses trois instances au démarrage.');
-  const repriseActive = etat.tables.reprises_maths.find((ligne) => ligne.statut === 'active');
-  assert.ok(repriseActive, 'La première étape du projet est active.');
-  const instanceActive = instances.find((instance) => instance.id === repriseActive.instance_id);
-  assert.ok(instanceActive, 'La reprise active appartient au plan PON-P01.');
-  assert.equal(instanceActive.projet_etape, 0, 'La reprise active est l’étape 1 du plan.');
-  assert.equal(instanceActive.famille, 'MAT-PON-01');
-  assert.equal(instanceActive.niveau, 'decouverte', 'Le niveau du projet reste Découverte.');
-  const instanceId = instanceActive.id;
-  let reprise = repriseActive;
-  assert.ok(reprise, 'La première étape active est sauvegardée.');
-
-  const groupeZero = page.getByRole('group', { name: 'Place le zéro de la règle' });
-  const choixZero = groupeZero.getByRole('button').first();
-  const zero = await choixZero.innerText();
-  const revisionAvantZero = reprise.revision;
-  await choixZero.click();
-  await expect(page.locator('.ponts-mesure-regle')).toHaveAttribute('data-zero-pose', zero);
-  await expect.poll(async () => {
-    etat = await lireSauvegarde(page);
-    reprise = etat.tables.reprises_maths.find((ligne) => ligne.instance_id === instanceId);
-    const actions = etat.tables.actions_maths.filter((ligne) => ligne.instance_id === instanceId);
-    return { revision: reprise?.revision, action: actions.at(-1)?.type_action, nombreActions: actions.length };
-  }).toEqual({ revision: revisionAvantZero + 1, action: 'manipulation', nombreActions: 1 });
-
-  const longueur = page.getByRole('group', { name: 'Quelle longueur lis-tu ?' });
-  const revisionZero = reprise.revision;
-  await longueur.getByRole('button', { name: 'Ajouter un centimètre' }).click();
-  await expect(longueur.locator('output')).toHaveText('1 cm');
-  await expect.poll(async () => {
-    etat = await lireSauvegarde(page);
-    reprise = etat.tables.reprises_maths.find((ligne) => ligne.instance_id === instanceId);
-    return { revision: reprise?.revision, actions: etat.tables.actions_maths.filter((ligne) => ligne.instance_id === instanceId).length };
-  }).toEqual({ revision: revisionZero + 1, actions: 2 });
-
-  const revisionAvantPause = reprise.revision;
-  await page.getByRole('button', { name: 'Mettre la partie en pause' }).click();
-  await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
-  await expect.poll(async () => {
-    etat = await lireSauvegarde(page);
-    reprise = etat.tables.reprises_maths.find((ligne) => ligne.instance_id === instanceId);
-    return { revision: reprise?.revision, statut: reprise?.statut,
-      action: etat.tables.actions_maths.filter((ligne) => ligne.instance_id === instanceId).at(-1)?.type_action };
-  }).toEqual({ revision: revisionAvantPause + 1, statut: 'suspendue', action: 'pause' });
-  return { instanceId, niveau: instanceActive.niveau, zero, longueurLue: 1 };
 }
 
-async function reprendreEtContinuerPonts(page, instanceId, zero) {
+async function verifierPierreRetrouvee(page) {
   await page.locator('[data-vers="mathematiques"]').click();
-  await expect(page.getByTestId('scene-ponts')).toHaveAttribute('data-famille', 'MAT-PON-01');
-  const etat = await lireSauvegarde(page);
-  const instance = etat.tables.instances_maths.find((ligne) => ligne.id === instanceId);
-  const reprise = etat.tables.reprises_maths.find((ligne) => ligne.instance_id === instanceId);
-  assert.ok(instance && reprise, 'La même instance inachevée est rouverte depuis le campement.');
-  assert.equal(instance.projet_id, 'MAT-PON-P01');
-  assert.equal(instance.projet_etape, 0);
-  assert.equal(instance.famille, 'MAT-PON-01');
-  assert.equal(instance.niveau, 'decouverte');
-  // Ouvrir la scène relit la reprise ; le premier geste acquitté la réactive.
-  assert.equal(reprise.statut, 'suspendue');
-  await expect(page.locator('.ponts-mesure-regle')).toHaveAttribute('data-zero-pose', zero);
-  const longueur = page.getByRole('group', { name: 'Quelle longueur lis-tu ?' });
-  await expect(longueur.locator('output')).toHaveText('1 cm');
-
-  await longueur.getByRole('button', { name: 'Ajouter un centimètre' }).click();
-  await expect(longueur.locator('output')).toHaveText('2 cm');
-  await expect.poll(async () => {
-    const apres = await lireSauvegarde(page);
-    const repriseApres = apres.tables.reprises_maths.find((ligne) => ligne.instance_id === instanceId);
-    const actions = apres.tables.actions_maths.filter((ligne) => ligne.instance_id === instanceId);
-    return { revision: repriseApres?.revision, statut: repriseApres?.statut, actions: actions.length,
-      derniereAction: actions.at(-1)?.type_action };
-  }).toEqual({ revision: reprise.revision + 1, statut: 'active', actions: etat.tables.actions_maths.filter((ligne) => ligne.instance_id === instanceId).length + 1,
-    derniereAction: 'manipulation' });
-  return { instanceId, revisionAvantReprise: reprise.revision, longueurApresGeste: 2 };
+  await page.locator('.chemin-porte[data-chemin="riviere"]').click();
+  await expect(page.locator('.chemin-pierre[data-rang="0"]')).toHaveAttribute('data-etat', 'finie');
+  await expect(page.locator('.chemin-pierre[data-rang="1"]')).toBeEnabled();
 }
 
 let contexte;
@@ -274,18 +205,13 @@ try {
   assert.equal(avantLecture.joueurMemorise, avantLecture.profil.id);
   enregistrer('avant-lecture.json', avantLecture);
 
-  etape = 'projet maths interrompu';
-  const partieMaths = await demarrerEtInterromprePonts(page);
+  etape = 'une pierre des chemins maths';
+  await finirUnePierre(page);
   const avant = await lireSauvegarde(page);
   assert.deepEqual(avant.tables.tentatives, avantLecture.tables.tentatives, 'Le jeu de maths conserve la lecture faite.');
   assert.deepEqual(avant.tables.progression_noeud, avantLecture.tables.progression_noeud);
   assert.deepEqual(avant.tables.progression_cascade, avantLecture.tables.progression_cascade);
   assert.deepEqual(avant.tables.reprises_lecture, avantLecture.tables.reprises_lecture);
-  assert.equal(avant.tables.instances_maths.length, 3, 'Le plan entier est figé avant sa première étape.');
-  assert.equal(avant.tables.actions_maths.filter((action) => action.instance_id === partieMaths.instanceId).length, 3);
-  assert.equal(avant.tables.reprises_maths.find((reprise) => reprise.instance_id === partieMaths.instanceId)?.statut, 'suspendue');
-  assert.deepEqual(avant.tables.preferences_niveaux_maths.map(({ famille, niveau, revision }) => ({ famille, niveau, revision })),
-    [{ famille: 'MAT-PON-01', niveau: 'exploration', revision: 1 }]);
   enregistrer('avant.json', avant);
   await attendreImages(page);
   await page.screenshot({ path: path.join(sortie, 'avant.png'), fullPage: true });
@@ -367,8 +293,8 @@ try {
   assert.ok(!cachesApres.includes(`pierre-des-mots-pwa-noyau-${ancienne}`));
   await attendreImages(page);
   await page.screenshot({ path: path.join(sortie, 'hors-connexion.png'), fullPage: true });
-  etape = 'reprise réelle du projet après mise à jour';
-  const repriseApresMiseAJour = await reprendreEtContinuerPonts(page, partieMaths.instanceId, partieMaths.zero);
+  etape = 'pierre finie retrouvée après mise à jour';
+  await verifierPierreRetrouvee(page);
   await page.screenshot({ path: path.join(sortie, 'reprise-maths-hors-connexion.png'), fullPage: true });
   assert.deepEqual(erreurs, [], 'Aucune erreur de page.');
   assert.deepEqual(requetesApi, [], 'La PWA ne doit pas appeler un serveur API.');
@@ -381,10 +307,8 @@ try {
     modalNatifObserve: apresClic.dialogues.at(-1), rechargementsParClic: 1,
     notificationTabletteEtTelephone: true, boutonsActionnesAuDoigt: true,
     journalProfilAcquisEtRecompensesIdentiques: true, repriseCampementHorsConnexion: true,
-    repriseMathsHorsConnexion: true,
-    mathsInterrompuEtRepris: partieMaths, repriseApresMiseAJour,
-    preferencesNiveauxMaths: avant.tables.preferences_niveaux_maths,
-    nombreTablesMaths: 9, nombreTablesMetierComparees: 11, repriseLectureComparee: true,
+    pierreMathsRetrouveeHorsConnexion: true,
+    nombreTablesMaths: 10, nombreTablesMetierComparees: 11, repriseLectureComparee: true,
     limites: 'Même build React et même schéma SQL ; seule VERSION du worker diffère. Aucune migration de schéma ni tablette familiale qualifiée.',
   };
   enregistrer('rapport.json', rapport);

@@ -7,15 +7,13 @@
 .collection-maths-mini-compteur { display: grid; place-items: center; min-inline-size: 2rem; min-block-size: 2rem; border-radius: 50%; background: #f3c76d; font-weight: 800; }
 .collection-maths-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .6rem; margin: .75rem 0 0; padding: 0; list-style: none; }
 .collection-maths-liste > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: center; gap: .55rem; min-block-size: 4.75rem; padding: .45rem; border: 1px solid color-mix(in srgb, var(--trait, #24444a) 28%, transparent); border-radius: .75rem; background: #fffdf4; }
-.collection-maths-liste > li[data-obtenu='oui'] { background: linear-gradient(140deg, #fffdf4, #f8e4a8); box-shadow: 0 .12rem 0 rgb(36 68 74 / 14%); }
-.collection-maths-liste > li[data-obtenu='non'] .collection-maths-dessin { color: #8a8b85; filter: saturate(0); opacity: .64; }
+.collection-maths-liste > li { background: linear-gradient(140deg, #fffdf4, #f8e4a8); box-shadow: 0 .12rem 0 rgb(36 68 74 / 14%); }
 .collection-maths-liste strong, .collection-maths-liste small { display: block; }
 .collection-maths-liste small { margin-top: .2rem; color: #595b53; font-size: .8rem; line-height: 1.2; }
 .collection-maths-dessin { inline-size: 2.75rem; block-size: 2.75rem; color: #b57034; }
 .collection-maths--campement .collection-maths-liste { grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr)); }
 .collection-maths--campement .collection-maths-liste > li { grid-template-columns: 2.6rem minmax(0, 1fr); min-block-size: 4.2rem; }
 .collection-maths--campement .collection-maths-dessin { inline-size: 2.35rem; block-size: 2.35rem; }
-.collection-maths-vide { margin: .55rem 0 0; color: #5d654e; }
 @media (max-width: 520px) { .collection-maths-liste { grid-template-columns: 1fr 1fr; } .collection-maths-liste > li { grid-template-columns: 2.5rem minmax(0, 1fr); } }
 
 @media (min-width: 1101px) and (orientation: landscape) {

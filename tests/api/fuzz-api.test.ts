@@ -39,7 +39,6 @@ import { createHash } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { ENTETE_JETON_PARENT } from '@partage/parent/types';
-import { estInstancePont, temoinsPont } from '@partage/mathematiques/index';
 import type { Exercice, Habillage, Noeud } from '@pierre/partage';
 import type { InstantaneRepriseLecture } from '@partage/reprise-lecture/index';
 
@@ -110,8 +109,6 @@ export function analyserArbreDeRoutes(arbre: string): readonly RouteDeclaree[] {
 interface Contexte {
   readonly profil: string;
   readonly jeton: string;
-  partieMathsId?: string;
-  revisionMaths?: number;
 }
 
 interface Descripteur {
@@ -144,7 +141,6 @@ function cleIdempotence(profil: string, noeud: string, demarreLe: string, graine
 let contexte: ApplicationDeTest;
 let jetonParent = '';
 let profilId = '';
-let ordrePartieMaths = 0;
 
 async function injecter(options: {
   methode: string;
@@ -226,34 +222,6 @@ function urlAvecQuery(d: Descripteur, c: Contexte, params = d.params(c)): string
   const chemin = urlDepuis(d.motif, params);
   const query = d.query?.(c);
   return query === undefined ? chemin : `${chemin}?${new URLSearchParams(query).toString()}`;
-}
-
-async function preparerPartieMaths(c: Contexte, resoudre = false): Promise<void> {
-  ordrePartieMaths += 1;
-  const reponse = await injecter({ methode: 'POST', url: '/api/mathematiques/parties', corps: {
-    profilId: c.profil, generationMaths: 0, famille: 'MAT-PON-03', niveau: 'decouverte',
-    graine: 100 + ordrePartieMaths, cleGeste: `fuzz-partie-${String(ordrePartieMaths)}`,
-  } });
-  if (reponse.statusCode !== 200) throw new Error(`Préparation maths refusée : ${reponse.body}`);
-  const partie = reponse.json() as { valeur: { reprise: { instance: unknown; revision: number } } };
-  const reprise = partie.valeur.reprise;
-  if (!estInstancePont(reprise.instance) || reprise.instance.famille !== 'MAT-PON-03') {
-    throw new Error('Le nominal maths exige une instance de tablier conservée.');
-  }
-  c.partieMathsId = reprise.instance.id;
-  c.revisionMaths = reprise.revision;
-  if (!resoudre) return;
-  const temoin = temoinsPont(reprise.instance)[0];
-  if (temoin === undefined) throw new Error('Le tablier nominal n’a pas de solution.');
-  for (const [objetId, position] of Object.entries(temoin.placements)) {
-    const action = await injecter({ methode: 'POST', url: `/api/mathematiques/parties/${reprise.instance.id}/actions`, corps: {
-      profilId: c.profil, generationMaths: 0, instanceId: reprise.instance.id,
-      revisionAttendue: c.revisionMaths, cleGeste: `fuzz-resoudre-${String(ordrePartieMaths)}-${objetId}`,
-      geste: { type: 'placer-piece', objetId, position: Number(position) },
-    } });
-    if (action.statusCode !== 200) throw new Error(`Résolution du nominal maths refusée : ${action.body}`);
-    c.revisionMaths = (action.json() as { valeur: { reprise: { revision: number } } }).valeur.reprise.revision;
-  }
 }
 
 function instantaneLecture(c: Contexte): InstantaneRepriseLecture {
@@ -379,55 +347,6 @@ const DESCRIPTEURS: readonly Descripteur[] = [
     statutNominal: 200
   },
   {
-    methode: 'PUT', motif: '/api/mathematiques/niveaux',
-    params: () => ({}),
-    corps: (c) => ({ profilId: c.profil, generationMaths: 0, famille: 'MAT-PON-03',
-      niveau: 'exploration', revisionAttendue: 0, cleGeste: 'fuzz-niveau-nominal' }),
-    statutNominal: 200
-  },
-  {
-    methode: 'GET', motif: '/api/mathematiques/parties/:id',
-    params: (c) => ({ id: c.partieMathsId ?? '' }), query: (c) => ({ profilId: c.profil }),
-    avant: (c) => preparerPartieMaths(c), statutNominal: 200
-  },
-  {
-    methode: 'POST', motif: '/api/mathematiques/parties',
-    params: () => ({}),
-    corps: (c) => ({ profilId: c.profil, generationMaths: 0, famille: 'MAT-PON-03',
-      niveau: 'decouverte', graine: 81, cleGeste: 'fuzz-creation-nominale' }),
-    statutNominal: 200
-  },
-  {
-    methode: 'POST', motif: '/api/mathematiques/projets',
-    params: () => ({}),
-    corps: (c) => ({ profilId: c.profil, generationMaths: 0, projetId: 'MAT-PON-P01',
-      niveaux: ['decouverte', 'decouverte', 'decouverte'], graine: 82, cleGeste: 'fuzz-projet-nominal' }),
-    statutNominal: 200
-  },
-  {
-    methode: 'POST', motif: '/api/mathematiques/parties/:id/actions',
-    params: (c) => ({ id: c.partieMathsId ?? '' }),
-    corps: (c) => ({ profilId: c.profil, generationMaths: 0, instanceId: c.partieMathsId,
-      revisionAttendue: c.revisionMaths, cleGeste: `fuzz-action-${c.partieMathsId}`,
-      geste: { type: 'placer-piece', objetId: 'module-a', position: 0 } }),
-    avant: (c) => preparerPartieMaths(c), statutNominal: 200
-  },
-  {
-    methode: 'POST', motif: '/api/mathematiques/parties/:id/pause',
-    params: (c) => ({ id: c.partieMathsId ?? '' }),
-    corps: (c) => ({ profilId: c.profil, generationMaths: 0, instanceId: c.partieMathsId,
-      revisionAttendue: c.revisionMaths, cleGeste: `fuzz-pause-${c.partieMathsId}` }),
-    avant: (c) => preparerPartieMaths(c), statutNominal: 200
-  },
-  {
-    methode: 'POST', motif: '/api/mathematiques/parties/:id/terminer',
-    params: (c) => ({ id: c.partieMathsId ?? '' }),
-    corps: (c) => ({ profilId: c.profil, generationMaths: 0, instanceId: c.partieMathsId,
-      revisionAttendue: c.revisionMaths, cleGeste: `fuzz-fin-${c.partieMathsId}`,
-      reponse: { famille: 'MAT-PON-03', valeur: {} } }),
-    avant: (c) => preparerPartieMaths(c, true), statutNominal: 200
-  },
-  {
     methode: 'POST',
     motif: '/api/profils/:id/sortie',
     params: (c) => ({ id: c.profil }),
@@ -503,11 +422,6 @@ const DESCRIPTEURS: readonly Descripteur[] = [
     params: (c) => ({ profil: c.profil }),
     entetes: (c) => ({ [ENTETE_JETON_PARENT]: c.jeton }),
     statutNominal: 200
-  },
-  {
-    methode: 'GET', motif: '/api/parent/:profil/mathematiques',
-    params: (c) => ({ profil: c.profil }),
-    entetes: (c) => ({ [ENTETE_JETON_PARENT]: c.jeton }), statutNominal: 200
   },
   {
     methode: 'GET',
@@ -871,7 +785,8 @@ describe('inventaire des routes — il vient du routeur, pas d’une liste écri
     expect(nonDecrites, 'des routes échappent au fuzzer').toEqual([]);
     expect(fantomes, 'le fuzzer décrit des routes qui n’existent plus').toEqual([]);
     // Plancher : sans lui, un `printRoutes` vide rendrait ce cas vert par vacuité.
-    expect(chezFastify.size, 'l’application doit déclarer au moins 40 routes').toBeGreaterThanOrEqual(40);
+    // 37 = le compte exact au 23 déc. 2026, après le retrait des huit routes de l’ancienne Vallée (plancher 40 pour 45 routes avant).
+    expect(chezFastify.size, 'l’application doit déclarer au moins 37 routes').toBeGreaterThanOrEqual(37);
   });
 });
 

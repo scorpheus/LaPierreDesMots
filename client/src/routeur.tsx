@@ -36,14 +36,6 @@ const EcranChaudron = lazy(async () => ({ default: (await chargerEcranChaudron()
 const EcranDashboard = lazy(async () => ({ default: (await import('./ecrans/EcranDashboard.js')).EcranDashboard }));
 const EcranGalerieParent = lazy(async () => ({ default: (await import('./ecrans/EcranGalerieParent.js')).EcranGalerieParent }));
 const ParcoursChemins = lazy(async () => ({ default: (await import('./mathematiques/chemins/ParcoursChemins.js')).ParcoursChemins }));
-/**
- * L'ANCIENNE VALLÉE (ateliers, projets, souvenirs), remplacée par les six chemins le 23 déc. 2026.
- * Le parent n'a pas encore dit s'il la garde : elle reste jouée par ses parcours, dans la seule
- * construction de test. `MODE` est un littéral au build, donc rien d'elle ne part dans le jeu publié.
- */
-const AncienneVallee = import.meta.env.MODE === 'test'
-  ? lazy(async () => ({ default: (await import('./mathematiques/EcranMathematiques.js')).EcranMathematiques }))
-  : null;
 const VisiteDesEcrans = lazy(async () => ({ default: (await import('./parent/VisiteDesEcrans.js')).VisiteDesEcrans }));
 
 // Le banc parent local ne fait pas partie du premier chargement du jeu.
@@ -764,11 +756,6 @@ function HoteMathematiques(): ReactElement {
   const magasin = useMagasin();
   const profil = useEtatJeu((etat) => etat.profil);
   if (profil === null) return <RacineOuProfils />;
-  if (AncienneVallee !== null && window.localStorage.getItem('pierre.essai.ancienne-vallee') === 'oui') {
-    return <Suspense fallback={<EcranChargement />}><AncienneVallee profil={profil}
-      surRetour={() => { magasin.getState().naviguer('campement'); }}
-      surReprendreLecture={() => { magasin.getState().naviguer('carte'); }} /></Suspense>;
-  }
   return <Suspense fallback={<EcranChargement />}><ParcoursChemins key={String(profil.id)} profil={profil}
     surRetour={() => { magasin.getState().naviguer('carte'); }} /></Suspense>;
 }

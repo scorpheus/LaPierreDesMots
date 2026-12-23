@@ -415,6 +415,29 @@
   .ecran-recompense .jauge-palier { padding: 8px; }
 }
 
+/* Téléphone : l'image à côté de sa phrase, pour que « On y va ! » reste dans le premier écran. */
+@media (max-width: 700px) {
+  .ecran-recompense:not([data-fin-region='oui']) .recompense-region-acquis__carte { grid-template: auto / auto minmax(0, 1fr); padding-block: 8px; }
+  .ecran-recompense:not([data-fin-region='oui']) .recompense-region-acquis__carte > :is(img, svg) { inline-size: 88px; block-size: 66px; }
+}
+
+/* Téléphone couché : la carte à côté du bilan, il n'y a pas la hauteur de l'un sous l'autre. */
+@media (orientation: landscape) and (max-width: 700px) {
+  .ecran-recompense:not([data-fin-region='oui']):has(> .recompense-region-acquis) { grid-template-columns: minmax(0, 1fr) 200px; gap: 10px; padding-block-start: 10px; }
+  .ecran-recompense:not([data-fin-region='oui']):has(> .recompense-region-acquis) > :not(.recompense-scene, .recompense-region-acquis) { grid-column: 1 / -1; }
+  .ecran-recompense:not([data-fin-region='oui']) .recompense-region-acquis__carte { grid-template: auto auto / minmax(0, 1fr); }
+}
+
+/* Une région s'ouvre sur un exercice ordinaire : le bilan entier reste dans le même écran. */
+@media (min-width: 701px) {
+  .ecran-recompense:not([data-fin-region='oui']) .recompense-region-acquis__carte { gap: 8px; padding-block: 10px; }
+  .ecran-recompense:not([data-fin-region='oui']) .recompense-region-acquis__carte > :is(img, svg) { block-size: clamp(72px, 12dvh, 220px); }
+}
+@media (orientation: landscape) and (min-width: 701px) {
+  .ecran-recompense:not([data-fin-region='oui']) .recompense-region-acquis__carte { grid-template: auto / auto minmax(0, 1fr); }
+  .ecran-recompense:not([data-fin-region='oui']) .recompense-region-acquis__carte > :is(img, svg) { inline-size: clamp(72px, 11vw, 130px); }
+}
+
 /* Fin de région (T33) : trois cadeaux, les boutons et les gains dans UN écran, sans défiler. */
 @media (min-width: 701px) {
   .ecran-recompense[data-fin-region='oui'] { gap: 12px; padding-block: 14px; }

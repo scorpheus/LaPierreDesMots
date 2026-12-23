@@ -17,11 +17,6 @@ export function brancherReglageVoix<V extends FournisseurVoix>(voix: V, voixPerm
       if (propriete === 'dire') {
         return (demande: DemandeVoix): Promise<void> => (voixPermise() ? cible.dire(demande) : Promise.resolve());
       }
-      if (propriete === 'direSequence' && cible.direSequence !== undefined) {
-        const sequence = cible.direSequence.bind(cible);
-        return (demandes: readonly DemandeVoix[]): Promise<void> =>
-          (voixPermise() ? sequence(demandes) : Promise.resolve());
-      }
       if (propriete === 'aUnClip') {
         return (cle: Parameters<FournisseurVoix['aUnClip']>[0]): boolean => voixPermise() && cible.aUnClip(cle);
       }

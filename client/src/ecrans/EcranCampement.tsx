@@ -23,7 +23,7 @@ import { campementDuDocument, prochainStade, stadesDuDocument } from "@pierre/pa
 // `DocumentCampement` et `StadeGobi` viennent du SOUS-CHEMIN : le barillet racine ne réexporte
 // que les seize types du § 4.5 (convention C1), et `DocumentCampement` n'en fait pas partie.
 import type { DocumentCampement, StadeGobi } from "@pierre/partage/monde";
-import { apiMathematiques, lireMonde, lirePaquetNoeud, noterVisitePointCampement, urlAsset } from "../api/client.js";
+import { lireMonde, lirePaquetNoeud, noterVisitePointCampement, urlAsset } from "../api/client.js";
 import { Compagnon } from "../composants/Compagnon.js";
 import { GalerieEvolutionsGobi } from "../composants/GalerieEvolutionsGobi.js";
 import { Gobi } from "../composants/Gobi.js";
@@ -110,17 +110,6 @@ export function EcranCampement({
 }: ProprietesEcranCampement = {}): ReactElement {
   const magasin = useMagasin();
   const profil = useEtatJeu((etat) => etat.profil);
-  const carnetMaths = useQuery({
-    queryKey: ['mathematiques', profil === null ? null : String(profil.id)],
-    queryFn: async () => {
-      const resultat = await apiMathematiques.lireEtat(String(profil!.id));
-      if (!resultat.ok) throw new Error('Le carnet maths attend.');
-      return resultat.valeur;
-    },
-    enabled: profil !== null && surAllerMaths !== undefined,
-    refetchOnMount: 'always',
-  });
-  const repriseMaths = carnetMaths.data?.reprise !== null && carnetMaths.data?.reprise !== undefined;
   const animationsDesactivees = useEtatJeu((etat) => etat.animationsDesactivees);
   const [objetAnime, fixerObjetAnime] = useState<{
     readonly id: string;
@@ -295,10 +284,10 @@ export function EcranCampement({
 
         {/* D46 : le campement n'est JAMAIS sur le chemin obligatoire. On en repart en un tap. */}
         {surAllerMaths === undefined ? null : <button type="button" className="cible action-campement" data-vers="mathematiques"
-          data-pictogramme="mathematiques" aria-label={repriseMaths ? 'La Vallée des Nombres — reprendre les maths' : 'La Vallée des Nombres'} onClick={surAllerMaths}>
+          data-pictogramme="mathematiques" aria-label="La Vallée des Nombres" onClick={surAllerMaths}>
           <span aria-hidden="true" className="action-campement-vignette">🧮</span>
-          <span data-action-campement-texte="nom">{repriseMaths ? 'Reprendre les maths' : 'La Vallée des Nombres'}</span>
-          <span data-action-campement-texte="detail">{repriseMaths ? 'Retrouver ma partie' : 'Jouer avec les maths'}</span>
+          <span data-action-campement-texte="nom">La Vallée des Nombres</span>
+          <span data-action-campement-texte="detail">Jouer avec les maths</span>
         </button>}
         {surReprendreLecture === undefined ? null : <button type="button" className="cible action-campement" data-vers="reprise-lecture"
           data-pictogramme="reprise-lecture" aria-label="Reprendre la lecture" onClick={surReprendreLecture}>

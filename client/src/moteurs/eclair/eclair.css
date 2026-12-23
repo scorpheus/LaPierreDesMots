@@ -257,7 +257,9 @@
 /* Petit écran (la page défile) : le flux prend sa hauteur naturelle et la zone le suit ; aucune
    option ne défile sous le bord de la zone, qui la rognerait (`MoteurEclair`, clé « libre »). */
 @media (max-width: 600px), (max-height: 500px) {
-  .eclair-zone:has(> .eclair-options--flux) { min-block-size: 55svh; }
+  /* `auto`, pas les 100 % d'une scène qui dépend elle-même de la zone : le navigateur gardait parfois
+     l'ancienne hauteur, et les réponses restaient cachées (mesuré : 198 px pour 278, 1 essai sur 6). */
+  .eclair-zone:has(> .eclair-options--flux) { block-size: auto; min-block-size: 55svh; }
 
   .eclair-options--flux {
     position: relative;

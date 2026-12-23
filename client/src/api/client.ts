@@ -69,17 +69,8 @@ const erreurMathsIndeterminee = (cause: unknown): boolean =>
 const optionsMaths = { nonConfirmee: statutMathsIndetermine, erreurIndeterminee: erreurMathsIndeterminee };
 export const apiMathematiques: PortApi['mathematiques'] = {
   lireEtat: (profil) => port.mathematiques.lireEtat(profil),
-  choisirNiveau: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`,
-    () => port.mathematiques.choisirNiveau(commande), optionsMaths),
-  lirePartie: (profil, instance) => port.mathematiques.lirePartie(profil, instance),
-  lireBilanParent: (profil) => port.mathematiques.lireBilanParent(profil),
   lireChemins: (profil) => port.mathematiques.lireChemins(profil),
   finirPierre: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.finirPierre(commande), optionsMaths),
-  creerPartie: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.creerPartie(commande), optionsMaths),
-  creerProjet: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.creerProjet(commande), optionsMaths),
-  manipuler: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.manipuler(commande), optionsMaths),
-  pause: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.pause(commande), optionsMaths),
-  terminer: (commande) => activites.ecrire(`maths:${commande.profilId}:${commande.cleGeste}`, () => port.mathematiques.terminer(commande), optionsMaths),
 };
 
 export const lireProfil: PortApi['lireProfil'] = async (id) => {

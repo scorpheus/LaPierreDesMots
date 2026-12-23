@@ -8,7 +8,8 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 **23 décembre — la Vallée des Nombres refaite en six chemins.** Maquette validée par le parent, puis « Et bien
 go » : rivière, marché, horloge, jardin, moulin, chantier, six pierres chacun, dans le cadre des exercices de
 français. Choix, suivi et limites : [construction des chemins](chemins-maths-construction-2026-12-23.md).
-Pas publié sur la tablette. À décider par le parent : le sort de l'ancienne Vallée.
+L'ancienne Vallée est supprimée à sa demande, réussites et trouvailles passées gardées. À décider par le parent : des
+nombres tirés au hasard à chaque partie (ils sont fixes aujourd'hui).
 
 **30 octobre (suite) — décisions du parent sur la densité, implantées.** Découper d'abord, défiler
 en filet déclaré, ne jamais rogner (contrat du socle § 12 et § 12.1) : vagues en tri et paires,
@@ -216,8 +217,7 @@ source `0477867`, `gh-pages` `74dc513f`, action Pages `34854401493` réussie ; v
 
 | Lot | État | Prochain résultat |
 |---|---|---|
-| Vallée des Nombres | Suspendu pour aujourd'hui à la demande du parent ; code intégré et deux recettes PWA vertes | À la reprise : corriger les deux inventaires de tests v14 (sept échecs), finir la qualification, traiter les visas des cinq décors et des trois références. Voix reportées. Aucun commit ni déploiement autorisé. |
-| Voix de la Vallée | Reporté à la demande du parent le 26 septembre | Corriger silences/raccords et fluidité des phrases ; nouvelle écoute et visa avant intégration. Conserver les brouillons actuels comme référence du défaut. |
+| Vallée des Nombres | Refaite en six chemins le 23 décembre, première version (ateliers, projets) supprimée | Essai du parent sur le site, puis ses retours. Décision : nombres au hasard ou fixes. |
 | R0 — référence conservée | Référence vérifiée, intégration Git à clore | 16 fichiers locaux copiés avec SHA-256, diff binaire et HEAD conservés ; assets et données en place. |
 | R1 — référence visuelle interne | Revue navigateur effectuée, intégration finale | Campement, monde, région, activité et récompense revus ; 12 formats d'en-têtes passent. |
 | R2 — tranche complète | Parcours téléphone et tablette réussis | Vraie réussite, rechargement du même profil, revisite sans crédit supplémentaire et abandon vérifiés. |

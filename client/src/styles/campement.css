@@ -168,6 +168,9 @@
   gap: var(--campement-ecart);
 }
 
+/* L'étagère de maths ne paraît que chez qui a gagné ses objets : sans elle, sa rangée disparaît. */
+.campement-sections:not(:has(> .collection-maths)) { grid-template-areas: "mur chaudron" "bande bande"; }
+
 .campement-sections > [data-mur-des-noms] { grid-area: mur; }
 .campement-sections > [data-chaudron] { grid-area: chaudron; }
 .campement-sections > .collection-maths { grid-area: maths; }
@@ -292,4 +295,5 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "mur" "chaudron" "maths" "bande";
   }
+  .campement-sections:not(:has(> .collection-maths)) { grid-template-areas: "mur" "chaudron" "bande"; }
 }
