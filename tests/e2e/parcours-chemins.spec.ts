@@ -38,6 +38,11 @@ async function mesurer(page: Page, defile: boolean): Promise<readonly string[]> 
         if (e instanceof HTMLButtonElement && Math.min(r.width, r.height) < 64) defauts.push(`petit : ${nom} ${r.width.toFixed(0)}×${r.height.toFixed(0)}`);
       }
     }
+    // Le nombre écrit sur une caisse tient dans la caisse, avec de l'air de chaque côté (parent, 23 déc. 2026).
+    for (const caisse of document.querySelectorAll('[data-caisse]')) {
+      const bois = caisse.querySelector('rect')!.getBoundingClientRect(), texte = caisse.querySelector('text')!.getBoundingClientRect(), air = bois.width * 0.1;
+      if (texte.left < bois.left + air || texte.right > bois.right - air) defauts.push('le nombre déborde de sa caisse');
+    }
     // Une image encore en route garde sa place : sinon le bouton bouge sous le doigt.
     for (const image of document.querySelectorAll<HTMLImageElement>('.chemin-tuile > img')) if (image.getBoundingClientRect().height < 16) defauts.push(`image sans place réservée : ${image.src.split('/').pop() ?? ''}`);
     return defauts;

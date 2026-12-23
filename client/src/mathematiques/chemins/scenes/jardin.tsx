@@ -3,14 +3,16 @@ import type { ReactElement } from 'react';
 import { chiffresDe } from '@pierre/partage/mathematiques';
 import { BLEU, BLEU_CLAIR, Boite, Cellules, Dessin, Etiquette, Image, JAUNE, OR, PARCHEMIN, PECHE, Panneau, PlaceVide, Sac, TIRET, TRAIT, Touchable, Txt, VERT, dernier, imageChemin, serie, useEtroit, type ProprietesScene } from '../dessins.js';
 
+const PAR_RANG = 7;
 export function SceneGraines({ e, poses, aide }: ProprietesScene<'graines'>): ReactElement {
-  const pas = Math.min(74, 500 / Math.max(1, e.dizaines));
+  // Au-delà de sept caisses, une seconde rangée : le 10 garde sa taille et tient dans sa caisse (parent, 23 déc.).
+  const rangs = e.dizaines > PAR_RANG ? 2 : 1, h = rangs === 1 ? 62 : 46;
   const total = (y: number, n: number): ReactElement | null => (aide === 0 ? null : <Txt x={626} y={y} t={50}>{n}</Txt>);
   return (
     <Dessin l={700} h={440} nom="Des sacs, des caisses et des graines">
       <Panneau h={440} />
       {serie(e.centaines, (i) => <g key={i}><Sac x={80 + i * 112} y={76} t={2.3} /><Txt x={80 + i * 112} y={88} t={36}>100</Txt></g>)}{total(80, e.centaines * 100)}
-      {serie(e.dizaines, (i) => <g key={i} transform={`translate(${String(50 + i * pas)} 194)`}><rect x={-pas / 2 + 4} y="-34" width={pas - 8} height="64" rx="6" fill="#c98f52" stroke={TRAIT} strokeWidth="4" /><Txt x={0} y={0} t={Math.min(34, pas * 0.62)}>10</Txt></g>)}{total(194, e.dizaines * 10)}
+      {serie(e.dizaines, (i) => <g key={i} data-caisse transform={`translate(${String(50 + (i % PAR_RANG) * 74)} ${String(rangs === 1 ? 194 : 167 + Math.floor(i / PAR_RANG) * 52)})`}><rect x="-33" y={-h / 2} width="66" height={h} rx="6" fill="#c98f52" stroke={TRAIT} strokeWidth="4" /><Txt x={0} y={2} t={36}>10</Txt></g>)}{total(194, e.dizaines * 10)}
       {serie(e.unites, (i) => <ellipse key={i} cx={56 + i * 52} cy="278" rx="14" ry="21" fill="#6d4a2a" stroke={TRAIT} strokeWidth="4" transform={`rotate(18 ${String(56 + i * 52)} 278)`} />)}{total(278, e.unites)}
       <Cellules x={260} y={372} taille={chiffresDe(e.centaines * 100 + e.dizaines * 10 + e.unites).length} poses={poses} />
     </Dessin>
