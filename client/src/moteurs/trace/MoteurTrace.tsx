@@ -428,6 +428,7 @@ export function MoteurTrace(
   return (
     <DispositionMoteur
       moteur="trace"
+      hauteurPetitEcran="contenu"
       data-habillage={habillage.id}
       data-axe={axe}
       data-termine={etat.termineMs === null ? 'non' : 'oui'}

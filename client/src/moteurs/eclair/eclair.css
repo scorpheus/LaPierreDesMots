@@ -90,6 +90,12 @@
   filter: drop-shadow(0 0 0.8rem #ffe45c);
 }
 [data-disposition='etroite'] .eclair-luciole { inset-inline-start: min(var(--lumiere-x) + 19cqi, 94cqi); }
+/* Petit écran : assez grande pour être reconnue, elle vole sous le mot éclairé, entre deux rangées. */
+[data-petit='oui'] .eclair-luciole {
+  inset-inline-start: clamp(50px, var(--lumiere-x), 100cqi - 50px);
+  inset-block-start: min(var(--lumiere-y) + 88px, 100cqb - 53px);
+  inline-size: 96px;
+}
 .eclair-luciole img { display: block; inline-size: 100%; animation: eclair-vole 1.6s ease-in-out infinite; }
 @keyframes eclair-vole { 50% { translate: 0 -14%; rotate: 6deg; } }
 

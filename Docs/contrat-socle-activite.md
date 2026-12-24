@@ -69,12 +69,12 @@ l'étape en cours, pas sur la page.
 | S1 | **Ce qu'il faut regarder et ce qu'il faut toucher pour l'étape en cours tiennent ensemble à l'écran** : consigne, scène utile, pièces ou choix, bouton d'action | rien de tout cela hors écran à l'ouverture de l'étape |
 | S2 | Défilement de page **seulement s'il y a besoin** | **0 px** aux formats tablette et PC du § 2 ; toléré sur téléphone, avec une disposition adaptée (scène puis choix, empilés) |
 | S3 | Cibles tactiles | ≥ 64 px (R16, inchangé) |
-| S4 | Images de contenu | côté ≥ 96 px (proposé) |
+| S4 | Images de contenu | côté ≥ 96 px (proposé) ; sauf, sur tablette et PC, le lapin, le hibou et le renard du tri et la luciole d'« éclair », qui sont du décor (décision du parent, 24 déc. 2026) |
 | S5 | Gobi visible, lisible, **au stade du profil** | dessin ≥ 96 px (proposé), `data-stade-gobi` = stade du monde |
 | S6 | Compagnon de la sortie affiché | `data-compagnon` = compagnon de la sortie |
 | S7 | Consigne écoutable | un `[data-clip]` non nul |
 | S8 | Aucun chevauchement entre éléments interactifs | 0 (zones SVG à colorier exclues) |
-| S9 | Styles de texte | ≤ 3 par activité : lecture (réglage du profil), consigne, interface |
+| S9 | Styles de texte | ≤ 3 par activité : lecture (réglage du profil), consigne, interface ; les lettres à graver ne comptent pas (décision du parent, 24 déc. 2026) |
 
 Les règles valent pour tous les formats du § 2. Sur téléphone, S1 se limite à la consigne, au
 choix en cours et au bouton d'action.

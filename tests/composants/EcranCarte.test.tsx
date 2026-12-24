@@ -572,6 +572,7 @@ describe('la Pierre porte les Éclats (T70)', () => {
     expect(document.querySelector('[data-conclusion-centrale]')).toBeNull();
     fireEvent.click(document.querySelector('[data-pierre="carte"]')!);
     expect(document.querySelector('[data-panneau-pierre]')?.textContent).toContain('Elle a 1 Éclat sur 6.');
+    expect(document.querySelector('[data-revoir-fete]')).toBeNull();
     fireEvent.click(document.querySelector('[data-vers="ouverture"]')!);
     expect(ouverture).toHaveLength(1);
   });
@@ -590,6 +591,12 @@ describe('la Pierre porte les Éclats (T70)', () => {
     expect(poses()).toHaveLength(6);
     fireEvent.click(pierre!);
     expect(document.querySelector('[data-conclusion-pierre]')?.textContent).toContain('Elle est entière');
+    // La fête se revoit autant qu'on veut, et rien n'est regagné : les six Éclats restent posés.
+    fireEvent.click(document.querySelector('[data-revoir-fete]')!);
+    expect(document.querySelector('[data-conclusion-pierre]')).toBeNull();
+    fireEvent.click(document.querySelector('[data-fete-finale] [data-poser-eclat]')!);
+    expect(document.querySelector('[data-fete-finale]')).toBeNull();
+    expect(poses()).toHaveLength(6);
   });
 });
 

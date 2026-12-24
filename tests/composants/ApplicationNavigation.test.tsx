@@ -1,11 +1,12 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Exercice, Noeud, Profil, SeuilsCascade } from '@pierre/partage';
+import type { AudioMuet, Exercice, Noeud, Profil, SeuilsCascade } from '@pierre/partage';
 import { Application } from '@client/Application';
 import { creerMagasin } from '@client/etat/magasin';
 import type { DepotRepriseLecture } from '@client/etat/reprise-lecture-depot';
 import { lireProfilMemorise, memoriserProfil, oublierProfil } from '@client/etat/profil-memorise';
+import { ecrireReglagesFoyer, oublierReglagesFoyer } from '@client/parent/reglages-foyer';
 import { ErreurReseau, fermerZoneParent, poserJetonParent } from '@client/api/commun';
 import { creerHaptiqueMuette } from '@client/gamefeel/haptique-navigateur';
 import { creerRetourSensoriel } from '@client/gamefeel/retour';
@@ -121,7 +122,7 @@ function monter(chemin: string, souvenir = true, depot?: DepotRepriseLecture) {
   const file = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   files.push(file);
   render(<Application magasin={magasin} services={services} fileDAttente={file} />);
-  return { magasin, cascadeInitiale };
+  return { magasin, cascadeInitiale, audio: base.audio };
 }
 
 function urlActuelle(): string {
@@ -146,6 +147,19 @@ afterEach(() => {
   fermerZoneParent();
   window.history.replaceState(null, '', '/');
   vi.restoreAllMocks();
+});
+
+describe('le volume des sons du jeu', () => {
+  it('suit le curseur de la zone parent, sans rechargement', async () => {
+    oublierReglagesFoyer();
+    const { audio } = monter('/debug/recompenses');
+    await screen.findByTestId('debug');
+    const volumes = (audio as AudioMuet).volumes;
+    expect(volumes.get('effets')).toBe(0.8);
+    act(() => { ecrireReglagesFoyer({ volumeEffets: 0.25 }); });
+    expect(volumes.get('effets')).toBe(0.25);
+    act(() => { ecrireReglagesFoyer({ volumeEffets: 0.8 }); });
+  });
 });
 
 describe('restauration du joueur et de sa destination', () => {

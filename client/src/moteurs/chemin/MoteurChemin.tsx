@@ -23,13 +23,15 @@ import { urlAsset } from '../../api/client.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
 import type { RegionAllumee } from '../../habillages/SceneDecor.js';
 import { TexteColore } from '../../lecture/TexteColore.js';
+import { useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { LieuDuJeu, Place } from '../../scene-jeu/LieuDuJeu.js';
 import type { PointDuLieu } from '../../scene-jeu/LieuDuJeu.js';
+import { LARGEUR_MAX_CADRE_PLEIN, usePetitEcran } from '../../scene-jeu/petit-ecran.js';
 import type { ProprietesMoteur } from '../types.js';
-import { regionsColoriables, useDerniereAllumee } from '../commun/mise-en-scene.js';
+import { regionsColoriables, useDerniereAllumee, useMesureCadre } from '../commun/mise-en-scene.js';
 import { DUREE_ERREUR_MS, useRefusNouveau, useUnInstant } from '../commun/refus-nouveau.js';
-import { Fils, TraverseeDessinee } from './Fils.js';
-import { colonneDuSaut, lieuDuChemin, placesDuSaut } from './lieux.js';
+import { Fils, TraverseeDessinee, lianePendue, lianeTendue } from './Fils.js';
+import { colonneDuSaut, descente, largeurDuMot, lieuDuChemin, placesDuSaut } from './lieux.js';
 import './chemin.css';
 
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
@@ -163,16 +165,29 @@ export function MoteurChemin(
   const ici = vue.visitees.at(-1) ?? depart;
   const nbSauts = colonnes.length;
 
+  // Petit écran : les mots se suivent de haut en bas, une rangée par saut (`descente`).
+  const petit = usePetitEcran();
+  const { racine, cadre } = useMesureCadre(0);
+  const reglages = useReglagesLecture();
+  const rangees = useMemo(() => (!petit || enPhrases ? null : descente(
+    colonnes.map((colonne) => colonne.map((id) => largeurDuMot(libelles.get(id) ?? '', reglages))),
+    Math.min(cadre.largeur, LARGEUR_MAX_CADRE_PLEIN), lieu.sauteur.largeurPetitEcran,
+  )), [petit, enPhrases, colonnes, libelles, reglages, cadre.largeur, lieu]);
+
   /** Où se pose un mot ; une phrase, elle, prend sa place sur le pont une fois trouvée. */
   const placeDuMot = (saut: number, id: string): PointDuLieu => {
     if (enPhrases) return [colonneDuSaut(lieu, saut, nbSauts), lieu.rangees[0]];
     const colonne = colonnes[saut] ?? [];
+    if (rangees !== null) return rangees.sauts[saut]?.[colonne.indexOf(id)]?.point ?? rangees.depart;
     return placesDuSaut(lieu, saut, nbSauts, colonne.length)[colonne.indexOf(id)] ?? lieu.depart;
   };
   const etapes = vue.visitees.slice(1).map((id, saut) => placeDuMot(saut, id));
+  const { depart: auDepart, maison } = rangees ?? lieu;
   /** Le sauteur a les pieds sur le haut du mot : le mot reste lisible sous lui. */
-  const pied = ([x, y]: PointDuLieu): PointDuLieu => [x, y - (enPhrases ? 0 : 5)];
-  const sauteurEn = rentre ? lieu.maison : faits === 0 ? lieu.depart : pied(etapes.at(-1) ?? lieu.depart);
+  const pied = ([x, y]: PointDuLieu): PointDuLieu => [x, y - (enPhrases && !petit ? 0 : 5)];
+  const dernierMot = colonnes[faits - 1]?.indexOf(ici) ?? -1;
+  const sauteurEn = rentre ? maison : faits === 0 ? auDepart
+    : rangees?.aCote[faits - 1]?.[dernierMot] ?? pied(etapes.at(-1) ?? auDepart);
   const choix = arrive ? [] : colonnes[faits] ?? [];
   /** Le milieu des livres proposés, pour que les fils y descendent. */
   const viseeDuLivre = (rang: number): PointDuLieu => [((rang + 0.5) * 100) / Math.max(1, choix.length), 76];
@@ -212,7 +227,7 @@ export function MoteurChemin(
     );
   };
   const mots = enPhrases ? null : colonnes.flatMap((colonne, saut) => {
-    const places = placesDuSaut(lieu, saut, nbSauts, colonne.length);
+    const places = rangees?.sauts[saut]?.map(({ point }) => point) ?? placesDuSaut(lieu, saut, nbSauts, colonne.length);
     return colonne.map((id, rang) => {
       const visitee = vue.visitees[saut + 1] === id;
       const statut = visitee ? (id === ici ? 'actuelle' : 'parcourue') : !arrive && saut === faits ? 'possible' : saut > faits ? 'libre' : null;
@@ -220,7 +235,8 @@ export function MoteurChemin(
       const muet = statut === null || (statut === 'libre' && montres.has(id));
       if (statut === 'libre') montres.add(id);
       return (
-        <Place key={`${String(vue.indexEtape)}-${String(saut)}-${id}`} point={places[rang] ?? lieu.depart} className="chemin__place">
+        <Place key={`${String(vue.indexEtape)}-${String(saut)}-${id}`} point={places[rang] ?? lieu.depart} className="chemin__place"
+          {...(rangees === null ? {} : { largeur: `${String(rangees.sauts[saut]?.[rang]?.largeur ?? 0)}px` })}>
           {muet
             ? <span className="chemin__case" data-passe={statut === null ? 'oui' : 'non'}><TexteColore texte={libelles.get(id) ?? ''} /></span>
             : bouton(id, statut)}
@@ -262,17 +278,18 @@ export function MoteurChemin(
   );
 
   const scene = (
-    <div className="chemin" data-appui={lieu.appui} data-phrases={enPhrases ? 'oui' : 'non'} data-animations={animationsDesactivees ? 'calmes' : 'vives'}>
+    <div className="chemin" data-appui={lieu.appui} data-phrases={enPhrases ? 'oui' : 'non'} data-rangees={rangees === null ? undefined : 'oui'} data-animations={animationsDesactivees ? 'calmes' : 'vives'}>
       <div className="chemin__plateau" data-plateau="cases" data-finale={etat.termineMs === null ? undefined : rentre ? 'vue' : 'en-cours'}>
-        <div className="chemin__dessin">
-          <SceneDecor habillage={habillage} allumees={allumees} derniere={null} animationsDesactivees={animationsDesactivees} ajustement="contenir" />
-          <LieuDuJeu secousse={erreur} animationsDesactivees={animationsDesactivees}>
-            {lieu.traversee === undefined ? null : <TraverseeDessinee />}
+        <div ref={racine} className="chemin__dessin" style={rangees === null ? undefined : { blockSize: rangees.hauteur }}>
+          <SceneDecor habillage={habillage} allumees={allumees} derniere={null} animationsDesactivees={animationsDesactivees} ajustement={rangees === null ? 'contenir' : 'couvrir'} />
+          <LieuDuJeu secousse={erreur} plein={rangees !== null} animationsDesactivees={animationsDesactivees}>
+            {lieu.traversee === undefined ? null : <TraverseeDessinee couchee={rangees !== null} />}
             <Fils
-              lianes={lieu.appui === 'liane' ? colonnes.map((colonne, saut) => ({
-                x: colonneDuSaut(lieu, saut, nbSauts), bas: placesDuSaut(lieu, saut, nbSauts, colonne.length).at(-1)?.[1] ?? 0,
-              })) : []}
-              fait={[lieu.depart, ...etapes, ...(rentre ? [lieu.maison] : [])]}
+              lianes={lieu.appui !== 'liane' ? [] : colonnes.map((colonne, saut) => (rangees === null
+                ? lianePendue(colonneDuSaut(lieu, saut, nbSauts), placesDuSaut(lieu, saut, nbSauts, colonne.length).at(-1)?.[1] ?? 0)
+                : lianeTendue(rangees.sauts[saut]?.[0]?.point[1] ?? 0)))}
+              descend={rangees !== null}
+              fait={[auDepart, ...etapes, ...(rentre ? [maison] : [])]}
               // Du cœur du sauteur, pas de ses pieds : le fil se voit partir de lui.
               depuis={[sauteurEn[0], sauteurEn[1] - 9]}
               vers={choix.map((id, rang) => (enPhrases ? viseeDuLivre(rang) : placeDuMot(faits, id)))}
@@ -281,13 +298,13 @@ export function MoteurChemin(
               <Place key={vue.visitees[saut + 1]} point={point} className="chemin__livre-pose" data-livre-pose="oui">{String(saut + 1)}</Place>
             )) : null}
             {mots}
-            <Place point={[Math.max(11.5, lieu.depart[0]), lieu.depart[1] + 7]} className="chemin__place">
+            <Place point={rangees?.etiquettes.depart ?? [Math.max(11.5, lieu.depart[0]), lieu.depart[1] + 7]} className="chemin__place">
               {bouton(depart, ici === depart ? 'actuelle' : 'parcourue')}
             </Place>
-            <Place point={[lieu.maison[0], lieu.maison[1] - 4]} className="chemin__anneau" data-arrivee={rentre ? 'oui' : 'non'} />
-            <Place point={[Math.min(88.5, lieu.maison[0]), lieu.maison[1] + 7]} className="chemin__maison">Maison</Place>
+            <Place point={[maison[0], rangees?.etiquettes.maison[1] ?? maison[1] - 4]} className="chemin__anneau" data-arrivee={rentre ? 'oui' : 'non'} />
+            <Place point={rangees?.etiquettes.maison ?? [Math.min(88.5, lieu.maison[0]), lieu.maison[1] + 7]} className="chemin__maison">Maison</Place>
             {/* Une seule image, qui glisse d'un mot à l'autre ; elle repart du bord à chaque étape. */}
-            <Place key={vue.indexEtape} point={sauteurEn} largeur={lieu.sauteur.largeur} ancre="pied" className="chemin__sauteur" data-pion-marqueur="oui">
+            <Place key={vue.indexEtape} point={sauteurEn} largeur={petit ? `${String(lieu.sauteur.largeurPetitEcran)}px` : lieu.sauteur.largeur} ancre="pied" className="chemin__sauteur" data-pion-marqueur="oui">
               <img key={rentre ? 'maison' : ici} className={ici === depart ? undefined : 'lieu-hop'}
                 src={urlAsset(lieu.sauteur.image)} alt="" aria-hidden="true" draggable={false} />
             </Place>

@@ -31,7 +31,8 @@ import { DUREE_ERREUR_MS, useRefusNouveau, useUnInstant } from '../commun/refus-
 import type { ProprietesMoteur } from '../types.js';
 import { DessinDuMot, Souvenirs, aUnDessin, usePrechargerDessins } from '../../scene-jeu/DessinDuMot.js';
 import { MotATrous } from './MotATrous.js';
-import { lieuGrave } from './lieux.js';
+import { PLACES_PETIT_ECRAN, lieuGrave } from './lieux.js';
+import { usePetitEcran } from '../../scene-jeu/petit-ecran.js';
 import { useRegionsRallumees, useReussite } from '../../scene-jeu/reussite.js';
 import './grave.css';
 
@@ -80,6 +81,8 @@ export function MoteurGrave(
   }, [emettre]);
 
   const lieu = lieuGrave(String(habillage.id));
+  const petit = usePetitEcran();
+  const places = petit ? PLACES_PETIT_ECRAN : lieu;
   const { rang: rangMontre, enCours } = useReussite(etat.indexEtape, etat.termineMs !== null, animationsDesactivees);
   const consigne = contenu.consignes[rangMontre] ?? null;
   const etape = etat.etapes[rangMontre];
@@ -131,11 +134,11 @@ export function MoteurGrave(
   const scene = (
     <div className="grave-scene" data-zone-jeu="grave" data-matiere={lieu.matiere} data-reussite={enCours ? 'oui' : 'non'}>
       <SceneDecor habillage={habillage} allumees={allumees} derniere={derniere}
-        animationsDesactivees={animationsDesactivees} ajustement="contenir" />
-      <LieuDuJeu secousse={marque} animationsDesactivees={animationsDesactivees}>
+        animationsDesactivees={animationsDesactivees} ajustement={petit ? 'couvrir' : 'contenir'} />
+      <LieuDuJeu secousse={marque} plein={petit} animationsDesactivees={animationsDesactivees}>
         <Souvenirs mots={contenu.consignes.slice(0, rangMontre).map((c) => c.mot)} places={lieu.souvenirs} largeur={LARGEUR_SOUVENIR} />
         {/* Le socle et ce qui y dort. Une clé par mot : le suivant ne se « rendort » pas sous les yeux. */}
-        <Place key={mot} point={lieu.socle} largeur={lieu.largeur} ancre="pied" ordre={2} className="grave-socle"
+        <Place key={mot} point={places.socle} largeur={places.largeur} ancre="pied" ordre={2} className="grave-socle"
           data-dormeur={aUnDessin(mot) ? 'dessin' : 'pierre-fermee'} data-reveille={enCours ? 'oui' : 'non'}>
           <span className={enCours ? 'grave-dormeur lieu-hop' : 'grave-dormeur'}>
             {aUnDessin(mot) ? <DessinDuMot mot={mot} vivant={enCours} />
@@ -143,7 +146,7 @@ export function MoteurGrave(
           </span>
         </Place>
         {/* Le mot reçoit la lettre tirée ; elle va dans le premier trou vide, comme une lettre touchée. */}
-        <Place point={lieu.mot} ordre={3}>
+        <Place point={places.mot} ordre={3}>
           <CibleDeDepot id={ZONE_DU_MOT}>
             {(accueil) => (
               <div ref={accueil.brancher} className="grave-dalle" data-mot-central="oui" data-corps-minimal="48" role="group"
@@ -156,7 +159,7 @@ export function MoteurGrave(
             )}
           </CibleDeDepot>
         </Place>
-        <Place point={lieu.lettres} ordre={4}>
+        <Place point={places.lettres} ordre={4}>
           <div data-plateau="clavier" className="grave-clavier">
             {(etape?.ordreClavier ?? contenu.clavier).map((cle) => (
               <LettreSaisissable key={cle} cle={cle} essayee={essai?.lettre === cle}

@@ -15,6 +15,7 @@ import { ErreurReseau, lireProfil, reprendreTentativesEnAttente } from './api/cl
 import { lireProfilMemorise, oublierProfil } from './etat/profil-memorise.js';
 import type { IdProfil } from '@pierre/partage';
 import { FournisseurReglagesDuProfil } from './lecture/reglages-du-profil.js';
+import { useReglagesFoyer } from './parent/reglages-foyer.js';
 import { Routeur } from './routeur.js';
 import { protegerChangementEcran } from './interaction/proteger-changement-ecran.js';
 import { rendreToucherIndulgent } from './interaction/toucher-indulgent.js';
@@ -114,6 +115,10 @@ export function Application({
   const [contexte] = useState<ContexteJeu>(() => ({ magasin, services }));
   const [erreurRestauration, fixerErreurRestauration] = useState<string | null>(null);
   const [numeroEssai, fixerNumeroEssai] = useState(0);
+  // « Volume des sons du jeu », dans la zone parent : le curseur n'était relié à rien (T12).
+  const { volumeEffets } = useReglagesFoyer();
+  useEffect(() => { services.audio.reglerVolume('effets', volumeEffets); }, [services, volumeEffets]);
+
   useEffect(() => protegerChangementEcran(document), []);
   useEffect(() => rendreToucherIndulgent(document), []);
 

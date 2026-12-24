@@ -19,8 +19,8 @@ const PORTEE = 15;
 /** Combien de temps l'éclair du nuage reste dessiné. La lumière, elle, reste. */
 const DUREE_ECLAIR_MS = 420;
 
-/** Distance entre deux points du dessin, en pour cent de sa largeur (il fait 3:2). */
-const distance = (a: PointDuLieu, b: PointDuLieu): number => Math.hypot(a[0] - b[0], (a[1] - b[1]) / 1.5);
+/** Distance entre deux points de la nuit, en pour cent de sa largeur. `ratio` : sa largeur sur sa hauteur. */
+const distance = (a: PointDuLieu, b: PointDuLieu, ratio: number): number => Math.hypot(a[0] - b[0], (a[1] - b[1]) / ratio);
 
 export interface MotDansLeNoir {
   readonly id: string;
@@ -29,10 +29,12 @@ export interface MotDansLeNoir {
 }
 
 export function LumiereDansLaNuit({
-  mots, disposition, source, jour, trouve, refuse, fautif, montre, animationsDesactivees, surGeste, surEclairage, surChoix,
+  mots, disposition, ratio = 1.5, source, jour, trouve, refuse, fautif, montre, animationsDesactivees, surGeste, surEclairage, surChoix,
 }: {
   readonly mots: readonly MotDansLeNoir[];
   readonly disposition: DispositionDuNoir;
+  /** La largeur de la nuit sur sa hauteur : 3:2 comme l'illustration, sauf sur petit écran. */
+  readonly ratio?: number;
   readonly source: SourceDeLumiere;
   /** Le mot est trouvé : la nuit se lève, plus rien ne se touche. */
   readonly jour: boolean;
@@ -62,7 +64,7 @@ export function LumiereDansLaNuit({
     let choisi: string | null = null;
     let record = PORTEE;
     mots.forEach((mot, i) => {
-      const d = distance(disposition.mots[i] ?? [0, 0], point);
+      const d = distance(disposition.mots[i] ?? [0, 0], point, ratio);
       if (d < record) { record = d; choisi = mot.id; }
     });
     return choisi;
@@ -194,7 +196,7 @@ export function LumiereDansLaNuit({
       </div>
 
       <div className="eclair-noir" aria-hidden="true" />
-      {source === 'lampe' && disposition.source !== undefined ? <LampeDeRoc place={disposition.source} vers={point} /> : null}
+      {source === 'lampe' && disposition.source !== undefined ? <LampeDeRoc place={disposition.source} vers={point} ratio={ratio} /> : null}
       {source === 'luciole' ? (
         <div className="eclair-luciole" aria-hidden="true">
           <img src={urlAsset('assets/decoupes/luciole-jaune.webp')} alt="" draggable={false} />
@@ -221,13 +223,14 @@ export function LumiereDansLaNuit({
 }
 
 /** Roc, sa lanterne (dessin simple : aucune image du dépôt ne la montre) et le rayon jusqu'au rond de lumière. */
-function LampeDeRoc({ place, vers }: {
+function LampeDeRoc({ place, vers, ratio }: {
   readonly place: { readonly point: PointDuLieu; readonly largeur: number };
   readonly vers: PointDuLieu;
+  readonly ratio: number;
 }): ReactElement {
-  const lanterne: PointDuLieu = [place.point[0] + place.largeur * 0.55, place.point[1] - place.largeur * 0.95];
+  const lanterne: PointDuLieu = [place.point[0] + place.largeur * 0.55, place.point[1] - (place.largeur * 0.95 * ratio) / 1.5];
   const dx = vers[0] - lanterne[0];
-  const dy = (vers[1] - lanterne[1]) / 1.5;
+  const dy = (vers[1] - lanterne[1]) / ratio;
   const style = {
     insetInlineStart: `${String(lanterne[0])}%`, insetBlockStart: `${String(lanterne[1])}%`,
     inlineSize: `${String(Math.hypot(dx, dy))}cqi`, rotate: `${String((Math.atan2(dy, dx) * 180) / Math.PI)}deg`,

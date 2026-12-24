@@ -179,7 +179,8 @@ test.describe('le décor v2 arrive entier jusqu’à l’enfant', () => {
   test('la carte du monde : six lieux, six paysages différents', async ({ page }) => {
     await preparer(page);
     await ouvrirLaCarte(page);
-    await expect(page.locator('[data-region-etat]')).toHaveCount(6);
+    await expect(page.locator('[data-region][data-region-etat]')).toHaveCount(6);
+    await expect(page.locator('[data-destination="mathematiques"][data-region-etat="ouverte"]')).toHaveCount(1);
     // La v1 dessinait six hexagones réguliers translatés : une légende obligatoire, c'est-à-dire du
     // texte à déchiffrer. Depuis T70 la carte est peinte ; ce qui distingue un lieu d'un autre est le
     // paysage de sa fiche. On les touche tous : six images, toutes servies, toutes différentes.

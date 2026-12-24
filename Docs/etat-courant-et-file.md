@@ -28,10 +28,20 @@ Reste à faire :
   sous le panneau de Gobi sur téléphone, les mots des sauts, des wagons et des livres suivent la taille de lecture, les
   grenouilles, le nid et les vignettes à placer font 96 px. Dans les tests : le crochet `graine` était inerte depuis
   toujours (il crée maintenant un générateur neuf), 131 exercices au lieu de 125, balayages découpés en lots.
-  **À décider par le parent** (`tests/qualite/socle-activite.spec.ts`, S4 et S9) : lapin, hibou, renard, luciole et Roc
-  ont moins de 96 px de large, les lettres à graver ajoutent une ou deux tailles de texte ; sur téléphone, s'y ajoutent
-  les personnages, l'orage, les vignettes de trace, bille et phrase, et les mots des sauts et des wagons.
-  Reste : une vérification complète neuve, et les références visuelles à valider avant de pousser `main`.
+  En ligne : `812aa5e`, version `3f7414cf76599387`, le 24 décembre, contrôlée sur le vrai site. Décision du parent le
+  même soir (« je prend tes recommandations ») : lapin, hibou, renard et luciole gardent leur taille sur tablette et
+  PC, les lettres à graver ne comptent pas dans les styles de texte (contrat du socle, S4 et S9). Roc agrandi.
+  **Finir tous les chantiers** (« bien fini tout les chantiers, et tu peux utiliser des sous agents ») :
+  - [x] règle des tailles adaptée, Roc à 96 px au moins sur tablette et PC (pas encore en ligne) ;
+  - [~] vérification complète neuve ;
+  - [x] dessins et mots trop petits sur téléphone : tri, éclair, chemin, trace, grave, phrase, assemble ;
+  - [x] inventaire du tableau : T07, T08, T13, T17 et T54 étaient faits ; volumes de la zone parent reliés (T12) et fête
+    finale à revoir depuis la Pierre (T54), corrigés ; 21 demandes d'images ajoutées ;
+  - [x] accord du parent du 25 décembre (« Oui tu peux changer ») : cinq phrases de E70, « chaise » et « phrase » dans E52,
+    sept images de référence du test visuel remplacées par le jeu actuel ;
+  - [ ] à proposer plus tard : cartes illustrées de E23 (dessins de bain, boule, pot), point 7 de T78 ;
+  - [x] planche avant / après des références visuelles, validée par le parent ;
+  - [ ] publication, puis `main` poussé une fois les références validées.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :

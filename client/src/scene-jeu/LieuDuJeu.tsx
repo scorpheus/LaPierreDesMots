@@ -15,16 +15,18 @@ import './scene-jeu.css';
 /** Un point de l'illustration, en pour cent de sa largeur et de sa hauteur. */
 export type PointDuLieu = readonly [x: number, y: number];
 
-export function LieuDuJeu({ children, secousse = 0, animationsDesactivees }: {
+export function LieuDuJeu({ children, secousse = 0, plein = false, animationsDesactivees }: {
   readonly children: ReactNode;
   /** Le rang de la dernière erreur : le lieu secoue une fois, « tutut » (T89). Zéro : jamais. */
   readonly secousse?: number;
+  /** Petit écran : le calque prend toute la hauteur de la scène, au-delà de l'illustration. */
+  readonly plein?: boolean;
   readonly animationsDesactivees: boolean;
 }): ReactElement {
   return (
     <div className="lieu-du-jeu" data-lieu-du-jeu="oui">
       {/* Deux noms qui alternent relancent l'animation sans remonter ce que l'enfant tient. */}
-      <div className="lieu-du-jeu__cadre"
+      <div className="lieu-du-jeu__cadre" data-plein={plein ? 'oui' : undefined}
         data-secousse={secousse === 0 || animationsDesactivees ? 'non' : secousse % 2 === 0 ? 'paire' : 'impaire'}>
         {children}
       </div>
@@ -35,8 +37,8 @@ export function LieuDuJeu({ children, secousse = 0, animationsDesactivees }: {
 /** Pose son contenu sur le dessin. `ancre` : ce qui touche le point, le milieu ou le pied (un animal, un objet). */
 export function Place({ point, largeur, ancre = 'milieu', ordre, className, children, ...donnees }: {
   readonly point: PointDuLieu;
-  /** En pour cent de la largeur du lieu. Sans elle, le contenu garde sa taille. */
-  readonly largeur?: number;
+  /** En pour cent de la largeur du lieu, ou une longueur CSS. Sans elle, le contenu garde sa taille. */
+  readonly largeur?: number | string;
   readonly ancre?: 'milieu' | 'pied';
   readonly ordre?: number;
   readonly className?: string;
@@ -45,7 +47,7 @@ export function Place({ point, largeur, ancre = 'milieu', ordre, className, chil
   const style: CSSProperties = {
     insetInlineStart: `${String(point[0])}%`,
     insetBlockStart: `${String(point[1])}%`,
-    ...(largeur === undefined ? {} : { inlineSize: `${String(largeur)}%` }),
+    ...(largeur === undefined ? {} : { inlineSize: typeof largeur === 'number' ? `${String(largeur)}%` : largeur }),
     ...(ordre === undefined ? {} : { zIndex: ordre }),
   };
   return (

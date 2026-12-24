@@ -1,5 +1,5 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 2, fiche 15, « LE GRAND SPECTACLE DES COULEURS ». CORRIGÉ PRODUIT : la fiche affirme « Le renard porte un costume rouge » — d’où son habit rouge ici, et d’où la fausseté de son affirmation 2 (« Le renard porte un costume bleu »), qui arrivait à `reponseAttendue: null` ; et « Le hibou dit : Bravo à tous », d’où le hibou. C’EST LE NŒUD D’INFÉRENCE DE LA RÉGION, et c'est mécanique : AUCUN des dix mots à ranger ne nomme son animal. « Il a un bec », « Il a une grande queue », « Il est dans le nid » — la réponse ne se lit pas, elle se déduit. Dix éléments, cinq consignes, tous disjoints (`element-deja-range` ne libère rien).",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Phrases revues avec l'accord du parent (E70, 25 décembre 2026) : cinq phrases ne disaient pas de qui l'on parle, ou citaient une histoire absente du jeu. Chacune se décide maintenant sans rien savoir d'autre. C’EST LE NŒUD D’INFÉRENCE DE LA RÉGION, et c'est mécanique : AUCUN des dix mots à ranger ne nomme son animal. « Il a un bec », « Il a une grande queue », « Il est dans le nid » — la réponse ne se lit pas, elle se déduit. Dix éléments, cinq consignes, tous disjoints (`element-deja-range` ne libère rien).",
   "id": "cite-des-histoires-rayonnages-tri-01",
   "version": 1,
   "titre": "Les mots du renard et du hibou",
@@ -34,7 +34,7 @@
           "forme": "imperative",
           "audio": null,
           "aRanger": [
-            "mot-habit",
+            "mot-sous-terre",
             "mot-brun"
           ],
           "motsCles": [
@@ -49,7 +49,7 @@
           "forme": "imperative",
           "audio": null,
           "aRanger": [
-            "mot-foret",
+            "mot-petits",
             "mot-queue"
           ],
           "motsCles": [
@@ -64,8 +64,8 @@
           "forme": "imperative",
           "audio": null,
           "aRanger": [
-            "mot-arbre",
-            "mot-gris"
+            "mot-dans-arbre",
+            "mot-oiseau"
           ],
           "motsCles": [
             "renard",
@@ -79,7 +79,7 @@
           "forme": "imperative",
           "audio": null,
           "aRanger": [
-            "mot-nuit",
+            "mot-deux-pattes",
             "mot-bec"
           ],
           "motsCles": [
@@ -154,8 +154,8 @@
       ],
       "elements": [
         {
-          "id": "mot-habit",
-          "libelle": "Il porte un habit rouge.",
+          "id": "mot-sous-terre",
+          "libelle": "Sa maison est sous la terre.",
           "asset": null,
           "receptacleAttendu": "rayon-gauche",
           "confusionAvec": null
@@ -168,8 +168,8 @@
           "confusionAvec": null
         },
         {
-          "id": "mot-foret",
-          "libelle": "Il marche dans la forêt.",
+          "id": "mot-petits",
+          "libelle": "Ses petits ont quatre pattes.",
           "asset": null,
           "receptacleAttendu": "rayon-gauche",
           "confusionAvec": null
@@ -189,22 +189,22 @@
           "confusionAvec": null
         },
         {
-          "id": "mot-arbre",
-          "libelle": "Il est sur l'arbre.",
+          "id": "mot-dans-arbre",
+          "libelle": "Sa maison est dans un arbre.",
           "asset": null,
           "receptacleAttendu": "rayon-droite",
           "confusionAvec": null
         },
         {
-          "id": "mot-gris",
-          "libelle": "Il a un habit gris.",
+          "id": "mot-oiseau",
+          "libelle": "C'est un oiseau.",
           "asset": null,
           "receptacleAttendu": "rayon-droite",
           "confusionAvec": null
         },
         {
-          "id": "mot-nuit",
-          "libelle": "Il est dans la nuit.",
+          "id": "mot-deux-pattes",
+          "libelle": "Il a deux pattes.",
           "asset": null,
           "receptacleAttendu": "rayon-droite",
           "confusionAvec": null

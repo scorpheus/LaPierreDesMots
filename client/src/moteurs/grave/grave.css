@@ -143,14 +143,8 @@
   .grave-scene .souvenir-du-mot { display: none; }
 }
 
-/* Téléphone debout : la scène a la hauteur de l'illustration. */
-@media (max-width: 600px) and (orientation: portrait) {
-  .disposition-moteur[data-moteur='grave'] { grid-template-rows: auto auto auto !important; align-content: start; }
-  .disposition-moteur[data-moteur='grave'] > .disposition-moteur__scene { block-size: auto; aspect-ratio: 3 / 2; }
-}
-
-/* Téléphone couché : le dessin, le mot (48 px) et les lettres (64 px) tiennent dans 250 px, pas dans moins. */
-@media (max-height: 500px) and (orientation: landscape) {
+/* Petit écran : la scène a la hauteur du dessin (124 px), du mot (48 px) et des lettres (64 px) : voir PLACES_PETIT_ECRAN. */
+@media (max-width: 600px), (max-height: 500px) {
   .disposition-moteur[data-moteur='grave'] { grid-template-rows: auto auto auto !important; align-content: start; block-size: auto; }
-  .disposition-moteur[data-moteur='grave'] > .disposition-moteur__scene { block-size: 250px; }
+  .disposition-moteur[data-moteur='grave'] > .disposition-moteur__scene { block-size: 300px; }
 }

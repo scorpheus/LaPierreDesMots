@@ -1,6 +1,6 @@
 /* Moteur `chemin` — « On saute jusqu'à la maison » (T88). La disposition vient du socle, les places de lieux.ts. */
 
-.chemin { position: relative; inline-size: 100%; block-size: 100%; min-block-size: 0; }
+.chemin { position: relative; inline-size: 100%; block-size: 100%; min-block-size: 0; --chemin-phrase: max(18px, calc(var(--lecture-corps) * 0.8)); }
 
 .chemin__plateau {
   position: relative;
@@ -136,14 +136,16 @@
   gap: 0.8rem;
 }
 .chemin__livres .chemin__case {
+  /* Retour du parent du 18 déc. (E69, « des textes trop gros ») : une phrase s'écrit plus petit que le corps
+     de lecture, et elle suit quand même son réglage. */
   inline-size: 100%;
   min-block-size: 76px;
   padding: 0.15rem 0.5rem 0.2rem 0.9rem;
   border-radius: 6px 12px 12px 6px;
   /* La tranche bleue du livre, à gauche, et son épaisseur dessous. */
   box-shadow: inset 9px 0 0 #3b5f9a, 0 7px 0 #8a7a5c, 0 7px 0 3px var(--trait);
-  font-size: max(18px, min(var(--lecture-corps), 4.4cqi));
-  font-weight: 500;
+  font-size: var(--chemin-phrase);
+  font-weight: 400;
   line-height: 1.2;
   white-space: normal;
   text-wrap: balance;
@@ -167,8 +169,14 @@
 
 .chemin__regle { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 1rem; }
 .chemin__regle.regle-du-moment[data-theme-role='question'] { line-height: 1.25; }
-/* La phrase de départ se lit au corps de lecture : la règle, plus grande, reste la première chose lue. */
-.chemin__position { font-size: var(--lecture-corps); font-weight: 400; }
+/* La phrase de départ se lit comme celles des livres : la règle, plus grande, reste la première chose lue. */
+.chemin__position { font-size: var(--chemin-phrase); font-weight: 400; }
+/* Trois tailles de texte au plus (S9) : le titre du haut et la bulle du compagnon prennent celle des phrases.
+   La règle reste grande (T30). */
+[data-ecran='noeud']:has(.chemin[data-phrases='oui']) {
+  [data-theme-role='question']:not(.regle-du-moment, .repere-etape) { --question-corps: max(18px, calc(var(--lecture-corps) * 0.8)); }
+  .zone-lecture:not([data-theme-role='question']) { font-size: max(18px, calc(var(--lecture-corps) * 0.8)); }
+}
 /* T30, T41 : ce que l'on cherche se voit avant d'être lu. Jamais du bleu : c'est celui de l'aide. */
 .chemin__regle [data-grapheme-repere] {
   display: inline-block;
@@ -183,16 +191,16 @@
 @media (max-width: 600px), (max-height: 500px) {
   .chemin__plateau { block-size: auto; container-type: inline-size; }
   .chemin__dessin { position: relative; inset: auto; aspect-ratio: 3 / 2; }
-  /* Quatre mots de 64 px l'un sous l'autre : à 360 px de large, 3 / 2 ne donnait que 221 px de haut. */
-  .chemin:not([data-phrases='oui']) .chemin__dessin { aspect-ratio: auto; block-size: max(300px, 66.7cqi); }
-  /* Le jeu prend toute cette hauteur, au-delà de l'image : sinon les mots se marchent dessus. */
-  .chemin:not([data-phrases='oui']) .lieu-du-jeu__cadre { aspect-ratio: auto; inline-size: 100cqi; block-size: 100cqb; }
-  .chemin__livres { position: static; translate: none; inline-size: auto; padding: 0.6rem 0.4rem 0.9rem; }
-}
-@media (max-width: 600px) {
-  /* Deux mots longs côte à côte (« feuilles », « montagne ») : le mot touche presque le bord de sa pierre. */
-  .chemin__plateau .chemin__place .chemin__case { min-inline-size: 64px; padding-inline: 0; border-width: 3px; letter-spacing: 0; }
-  .chemin__livres { grid-template-columns: 1fr; }
+  /* Une rangée par saut : la hauteur vient des mots (`descente`, lieux.ts), bien au-delà de l'illustration. */
+  .chemin[data-rangees='oui'] .chemin__dessin { aspect-ratio: auto; }
+  .chemin__livres { position: static; translate: none; inline-size: auto; grid-template-columns: 1fr; padding: 0.6rem 0.4rem 0.9rem; }
+  /* Le corps de lecture du profil et le texte d'interface, comme partout. */
+  .chemin__case { font-size: var(--lecture-corps); }
+  .chemin__depart, .chemin__maison, .chemin__livre-pose { font-size: var(--socle-texte-interface); }
+  .chemin[data-rangees='oui'] .chemin__case { inline-size: 100%; min-inline-size: 64px; min-block-size: 64px; padding-inline: 0; }
+  .chemin[data-rangees='oui'] .chemin__anneau { inline-size: 104px; block-size: 92px; }
+  /* Le mot laissé de côté rend sa place : le sauteur s'y tient, à côté du mot atteint. */
+  .chemin[data-rangees='oui'] .chemin__case[data-passe='oui'] { visibility: hidden; }
   /* Les livres sont l'un sous l'autre, hors du dessin : un fil n'y mènerait nulle part. */
   .chemin[data-phrases='oui'] [data-trait-actif] { display: none; }
 }

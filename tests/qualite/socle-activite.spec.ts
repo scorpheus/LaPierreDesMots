@@ -36,6 +36,16 @@ const SEUILS = {
   stylesDeTexte: 3,
 } as const;
 
+/**
+ * Décision du parent, 24 déc. 2026 (« je prend tes recommandations ») : liste FERMÉE. Ces personnages
+ * habillent le lieu, l'enfant n'a rien à y lire. Une image qui sert à répondre n'entre jamais ici, et le
+ * téléphone garde la règle entière.
+ */
+const DECOR_S4 = ['lapin', 'hibou', 'renard'].map((nom) => `.tri-dessin--bete img[src$="/${nom}.webp"]`)
+  .concat('.eclair-luciole img[src$="/luciole-jaune.webp"]').join(', ');
+/** Même décision : les lettres à graver sont l'objet du jeu, plus grandes que le texte à lire. */
+const LETTRES_S9 = '.grave-dalle, .grave-lettre';
+
 const NOEUDS = noeudsLivres();
 const MOTEURS = [...new Set(NOEUDS.map((n) => n.moteur))].sort();
 
@@ -53,7 +63,7 @@ interface Releve {
 }
 
 /** Relevé fait dans la page : aucune dépendance au moteur, seulement au DOM rendu. */
-function relever(arg: { selecteur: string; seuils: typeof SEUILS }): Releve {
+function relever(arg: { selecteur: string; seuils: typeof SEUILS; decor: string | null; lettres: string }): Releve {
   const { selecteur, seuils } = arg;
   const racine = document.querySelector('[data-ecran="noeud"]')!;
   const vw = innerWidth;
@@ -134,6 +144,7 @@ function relever(arg: { selecteur: string; seuils: typeof SEUILS }): Releve {
 
   const imagesPetites = [...racine.querySelectorAll('img, [role="img"], svg image')]
     .filter((e) => e.closest('[data-stade-gobi], [data-compagnon]') === null)
+    .filter((e) => arg.decor === null || !e.matches(arg.decor))
     .map((e) => ({ e, r: boite(e) }))
     .filter((x): x is { e: Element; r: DOMRect } => x.r !== null)
     .filter(({ r }) => Math.min(r.width, r.height) < seuils.image - 0.5)
@@ -153,6 +164,7 @@ function relever(arg: { selecteur: string; seuils: typeof SEUILS }): Releve {
 
   const styles = new Map<string, string>();
   [...racine.querySelectorAll('*')]
+    .filter((e) => e.closest(arg.lettres) === null)
     // Un pictogramme seul (📍, ←) n'est pas un style de texte : on ne compte que lettres et chiffres.
     .filter((e) => !(e instanceof SVGElement) && [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && /[\p{L}\p{N}]/u.test(n.textContent ?? '')))
     .filter((e) => { const r = boite(e); return r !== null && aLEcran(e, r); })
@@ -202,7 +214,7 @@ for (const format of FORMATS) {
         await page.evaluate(async () => document.fonts.ready);
         await deuxImages(page);
         await deuxImages(page);
-        const r = await page.evaluate(relever, { selecteur: SELECTEUR_INTERACTIF, seuils: SEUILS });
+        const r = await page.evaluate(relever, { selecteur: SELECTEUR_INTERACTIF, seuils: SEUILS, decor: format.grand ? DECOR_S4 : null, lettres: LETTRES_S9 });
 
         const n = (regle: string, detail: string): void => { ecarts.push(`${noeud.id} · ${regle} · ${detail}`); };
         if (format.grand) {

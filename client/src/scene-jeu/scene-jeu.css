@@ -20,6 +20,9 @@
   container: lieu / size;
 }
 
+/* Petit écran : toute la hauteur de la scène. La largeur maximale est aussi dans petit-ecran.ts. */
+.lieu-du-jeu__cadre[data-plein='oui'] { inline-size: min(100cqi, 440px); block-size: 100cqb; aspect-ratio: auto; }
+
 .place-du-lieu {
   position: absolute;
   transform: translate(-50%, -50%);

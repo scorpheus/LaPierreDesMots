@@ -75,16 +75,17 @@ async function ouvrirLaCarte(page: Page): Promise<void> {
   await expect(campement).toBeVisible();
   await campement.locator('[data-vers="carte"]').click();
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
-  // La carte est prête quand ses six régions portent leur état — jamais après une durée.
-  await expect(page.locator('[data-region-etat]')).toHaveCount(6);
+  // La carte est prête quand ses six régions et la vallée des maths portent leur état — jamais après une durée.
+  await expect(page.locator('[data-region][data-region-etat]')).toHaveCount(6);
+  await expect(page.locator('[data-destination="mathematiques"][data-region-etat="ouverte"]')).toHaveCount(1);
 }
 
 /** Compte les régions dans chacun des trois états d'affichage. */
 async function comptes(page: Page): Promise<Record<string, number>> {
   return {
-    voilee: await page.locator('[data-region-etat="voilee"]').count(),
-    ouverte: await page.locator('[data-region-etat="ouverte"]').count(),
-    terminee: await page.locator('[data-region-etat="terminee"]').count()
+    voilee: await page.locator('[data-region][data-region-etat="voilee"]').count(),
+    ouverte: await page.locator('[data-region][data-region-etat="ouverte"]').count(),
+    terminee: await page.locator('[data-region][data-region-etat="terminee"]').count()
   };
 }
 

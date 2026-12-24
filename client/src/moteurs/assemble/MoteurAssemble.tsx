@@ -42,8 +42,8 @@ const PREFIXE_CASE = 'case:';
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
 const PERIODE_BATTEMENT_MS = 1000;
 
-/** Les largeurs, en pour cent du lieu : la chose qui apparaît, puis la même gardée dans le décor. */
-const LARGEUR_CHOSE = 19;
+/** Les largeurs, en pour cent du lieu : la chose qui apparaît (jamais sous 100 px), puis la même gardée dans le décor. */
+const LARGEUR_CHOSE = 'max(19%, 100px)';
 const LARGEUR_SOUVENIR = 9;
 
 /** La région que rallume le début déjà écrit d'un mot (T80), en plus de celles de ses syllabes. */

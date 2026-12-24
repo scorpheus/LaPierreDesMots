@@ -25,6 +25,7 @@ import { useDroppable } from '@dnd-kit/core';
 // tout passe par le barillet, et le barillet n'accueille que des TYPES (C1). Ces cinq
 // symboles y sont déclarés par L2-D au § 4.7 ; aucune valeur n'est importée d'ici, donc
 // aucun octet n'entre dans le bundle par cette ligne.
+import { lieuDeZone } from '@pierre/partage';
 import type { ContenuPlace, ElementPlacable, Habillage, Point, ZoneCible } from '@pierre/partage';
 import { urlAsset } from '../../api/client.js';
 
@@ -187,7 +188,8 @@ function Zone(proprietes: {
       data-refus={enRefus ? String(marqueRefus) : undefined}
       role="button"
       tabIndex={0}
-      aria-label={zone.libelle}
+      // « dans le panier vert » et « devant le panier vert » sont deux endroits : le nom les distingue.
+      aria-label={lieuDeZone(zone)}
       onClick={taper}
       onKeyDown={auClavier}
     >

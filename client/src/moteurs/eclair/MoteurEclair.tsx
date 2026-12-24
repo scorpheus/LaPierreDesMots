@@ -26,6 +26,7 @@ import { CadreQuestion } from '../../activite/Question.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
 import { LieuDuJeu } from '../../scene-jeu/LieuDuJeu.js';
+import { LARGEUR_MAX_CADRE_PLEIN, usePetitEcran } from '../../scene-jeu/petit-ecran.js';
 import type { ProprietesMoteur } from '../types.js';
 import {
   CIBLE_MIN,
@@ -41,7 +42,7 @@ import { LettresAllumees } from '../commun/lettres-allumees.js';
 import { DUREE_ERREUR_MS, useRefusNouveau, useUnInstant } from '../commun/refus-nouveau.js';
 import { LumiereDansLaNuit } from './LumiereDansLaNuit.js';
 import type { MotDansLeNoir } from './LumiereDansLaNuit.js';
-import { lieuEclair } from './lieux.js';
+import { HAUTEUR_PETIT_ECRAN, lieuEclair } from './lieux.js';
 import { motsDansLeNoir } from './mots-dans-le-noir.js';
 
 import './eclair.css';
@@ -126,7 +127,9 @@ export function MoteurEclair(
     const dessin = Math.min(cadre.largeur, 1.5 * cadre.hauteur);
     return dessin < DESSIN_LARGE_PX || plusLarge > PART_D_UN_MOT * dessin;
   }, [contenu.options, reglages, cadre.largeur, cadre.hauteur]);
-  const disposition = etroit ? lieu.etroit : lieu.large;
+  const petit = usePetitEcran();
+  const disposition = petit ? lieu.petit : etroit ? lieu.etroit : lieu.large;
+  const ratio = petit ? Math.min(cadre.largeur, LARGEUR_MAX_CADRE_PLEIN) / HAUTEUR_PETIT_ECRAN : 1.5;
   const tousLesMots = useMemo(
     () => motsDansLeNoir(contenu, etat, disposition.mots.length),
     // Les étapes changent à chaque battement ; l'ordre tiré, lui, est fixé à la création.
@@ -193,6 +196,7 @@ export function MoteurEclair(
   return (
     <DispositionMoteur
       moteur="eclair"
+      hauteurPetitEcran="contenu"
       data-habillage={habillage.id}
       data-termine={etat.termineMs === null ? 'non' : 'oui'}
       data-aide={etat.niveauAide}
@@ -211,21 +215,23 @@ export function MoteurEclair(
         </CadreQuestion>
       )}
       scene={
-        <div ref={racine} className="eclair-zone" data-disposition={etroit ? 'etroite' : 'large'}>
+        <div ref={racine} className="eclair-zone" data-disposition={etroit || petit ? 'etroite' : 'large'}
+          data-petit={petit ? 'oui' : 'non'} style={petit ? { blockSize: HAUTEUR_PETIT_ECRAN } : undefined}>
           <div className="eclair-calque">
             <SceneDecor
               habillage={habillage}
               allumees={allumees}
               derniere={derniere}
               animationsDesactivees={animationsDesactivees}
-              ajustement="contenir"
+              ajustement={petit ? 'couvrir' : 'contenir'}
             />
           </div>
-          <LieuDuJeu secousse={marque} animationsDesactivees={animationsDesactivees}>
+          <LieuDuJeu secousse={marque} plein={petit} animationsDesactivees={animationsDesactivees}>
             <LumiereDansLaNuit
               key={indexVu}
               mots={mots}
               disposition={disposition}
+              ratio={ratio}
               source={lieu.source}
               jour={trouve !== null}
               trouve={trouve}

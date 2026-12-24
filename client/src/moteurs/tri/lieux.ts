@@ -9,10 +9,10 @@ import type { PointDuLieu } from '../../scene-jeu/LieuDuJeu.js';
 
 /** Ce que le dessin met à cette place. */
 export type DessinDuReceveur =
-  /** Un animal du dépôt. Il grossit à chaque mot juste (`GROSSIT`) : repu, il tient encore sous sa règle. `miroir` : il regarde le mot. */
-  | { readonly type: 'bete'; readonly image: string; readonly largeur: number; readonly miroir?: true }
+  /** Un animal du dépôt, à la largeur donnée (pour cent, ou longueur CSS sur petit écran). Il grossit à chaque mot juste (`GROSSIT`) : repu, il tient encore sous sa règle. `miroir` : il regarde le mot. */
+  | { readonly type: 'bete'; readonly image: string; readonly largeur: number | string; readonly miroir?: true }
   /** Un wagon dessiné en SVG : ceux de l'illustration sont trop petits pour trois règles. */
-  | { readonly type: 'wagon'; readonly largeur: number }
+  | { readonly type: 'wagon'; readonly largeur: number | string }
   /** Le panier ou l'étagère est déjà dans l'illustration : rien à ajouter. */
   | { readonly type: 'dessine' };
 
@@ -23,6 +23,8 @@ export interface Receveur {
   readonly bas: number;
   /** Où finit la règle écrite, juste au-dessus du dessin. */
   readonly basDeLaRegle: number;
+  /** La règle est à droite du dessin et non au-dessus : le haut du receveur, et où commence la règle. */
+  readonly regleACote?: { readonly haut: number; readonly gauche: number };
   /** Le milieu du pied du dessin. */
   readonly pied: PointDuLieu;
   /** Là où le mot disparaît : une bouche, un panier, une étagère. */
@@ -43,6 +45,16 @@ export interface LieuDuTri {
   readonly mot: PointDuLieu;
   /** Les receveurs quand il y en a deux, puis quand il y en a trois. */
   readonly receveurs: { readonly 2: readonly Receveur[]; readonly 3: readonly Receveur[] };
+  /** Petit écran, où une illustration de 240 px de haut rend les bêtes minuscules et les trois règles illisibles. */
+  readonly petit?: { readonly 2?: PlacesPetitEcran; readonly 3?: PlacesPetitEcran };
+}
+
+/** Des places en pour cent de la scène entière (476 px de haut), au-delà de l'illustration. */
+export interface PlacesPetitEcran {
+  readonly mot: PointDuLieu;
+  readonly receveurs: readonly Receveur[];
+  /** Ce point de l'illustration (en pour cent de sa hauteur) vient sous les pieds des receveurs. Sans lui, elle reste au milieu. */
+  readonly sol?: number;
 }
 
 const grille = (xs: readonly number[], ys: readonly number[]): readonly PointDuLieu[] =>
@@ -51,7 +63,7 @@ const grille = (xs: readonly number[], ys: readonly number[]): readonly PointDuL
 const DEUX = [[1, 48], [52, 99]] as const;
 const TROIS = [[0.5, 33], [33.5, 66.5], [67, 99.5]] as const;
 
-const bete = (image: string, largeur: number, pied: PointDuLieu, colonne: Receveur['colonne'], bas: number, basDeLaRegle: number,
+const bete = (image: string, largeur: number | string, pied: PointDuLieu, colonne: Receveur['colonne'], bas: number, basDeLaRegle: number,
   bouche: PointDuLieu, miroir?: true): Receveur => ({
   colonne, bas, basDeLaRegle, pied, bouche, places: [],
   dessin: { type: 'bete', image, largeur, ...(miroir === undefined ? {} : { miroir }) },
@@ -74,6 +86,32 @@ const wagon = (x: number, largeur: number, colonne: Receveur['colonne'], basDeLa
     [x, haut - 8],
   ],
 });
+
+// ── Petit écran ────────────────────────────────────────────────────────────────────────────────────
+
+const PIED_PETIT_ECRAN = 79;
+/** Deux bêtes de front : la règle au-dessus de chacune, et le mot sous elles. */
+const deuxBetes = (sol: number, gauche: readonly [image: string, largeur: string], droite: readonly [image: string, largeur: string], miroir?: true): PlacesPetitEcran => ({
+  sol, mot: [50, 80.5],
+  receveurs: [
+    bete(...gauche, [25, PIED_PETIT_ECRAN], DEUX[0], 79.5, 39.8, [25, 62], miroir),
+    bete(...droite, [75, PIED_PETIT_ECRAN], DEUX[1], 79.5, 39.8, [75, 62]),
+  ],
+});
+
+/** Trois wagons l'un sous l'autre, chacun avec sa règle à droite, au corps de lecture. */
+const troisWagons: PlacesPetitEcran = {
+  mot: [50, 81.5],
+  receveurs: [0, 1, 2].map((rang): Receveur => {
+    const haut = 0.8 + rang * 26.2;
+    const pied = haut + 25;
+    return {
+      colonne: [1, 99], bas: haut + 25.2, basDeLaRegle: pied, regleACote: { haut, gauche: 39 },
+      pied: [19.5, pied], bouche: [19.5, pied - 11], dessin: { type: 'wagon', largeur: '124px' },
+      places: [...grille([11, 16.7, 22.3, 28], [pied - 12.5]), ...grille([14, 19.5, 25], [pied - 17]), [19.5, pied - 21.5]],
+    };
+  }),
+};
 
 /** Quatre livres par planche, à droite de l'échelle. */
 const etagere = (xs: readonly number[], colonne: Receveur['colonne'], x: number): Receveur => ({
@@ -99,6 +137,7 @@ const LIEUX: Readonly<Record<string, LieuDuTri>> = {
   // Une grenouille sur chaque grande feuille de nénuphar.
   'marais.grenouilles': {
     ...REPLI,
+    petit: { 2: deuxBetes(65.5, [GRENOUILLE, '136px'], [GRENOUILLE, '136px'], true) },
     mot: [39, 77],
     receveurs: {
       2: [
@@ -111,6 +150,7 @@ const LIEUX: Readonly<Record<string, LieuDuTri>> = {
   // Un animal sur chaque souche.
   'foret.souche': {
     ...REPLI,
+    petit: { 2: deuxBetes(66, [`${DECOUPES}lapin.webp`, '97px'], [`${DECOUPES}hibou.webp`, '100px']) },
     mot: [48, 80],
     receveurs: {
       2: [
@@ -131,6 +171,7 @@ const LIEUX: Readonly<Record<string, LieuDuTri>> = {
   // Trois grottes dessinées : la grande, celle du milieu, la petite. Une bête devant chacune.
   'galeries.grottes': {
     ...REPLI,
+    petit: { 2: deuxBetes(69, [`${DECOUPES}ours.webp`, '106px'], [`${DECOUPES}renard.webp`, '97px']) },
     mot: [45, 78],
     receveurs: {
       2: [
@@ -147,6 +188,7 @@ const LIEUX: Readonly<Record<string, LieuDuTri>> = {
   'volcan.wagons': {
     gain: 'caisse',
     depart: true,
+    petit: { 3: troisWagons },
     mot: [50, 82.5],
     receveurs: {
       2: [wagon(23, 35, DEUX[0], 39, 50), wagon(74, 35, DEUX[1], 39, 50)],
@@ -168,7 +210,9 @@ export function lieuDuTri(habillage: string): LieuDuTri {
   return LIEUX[habillage] ?? REPLI;
 }
 
-/** Les receveurs d'un exercice : le contenu en donne deux ou trois (`SCHEMA_CONTENU_TRI`). */
-export function receveursDuLieu(lieu: LieuDuTri, nombre: number): readonly Receveur[] {
-  return nombre >= 3 ? lieu.receveurs[3] : lieu.receveurs[2];
+/** Les places d'un exercice : le contenu donne deux ou trois receveurs (`SCHEMA_CONTENU_TRI`). */
+export function placesDuTri(lieu: LieuDuTri, nombre: number, petitEcran: boolean): PlacesPetitEcran & { readonly plein: boolean } {
+  const combien = nombre >= 3 ? 3 : 2;
+  const petit = petitEcran ? lieu.petit?.[combien] : undefined;
+  return petit === undefined ? { mot: lieu.mot, receveurs: lieu.receveurs[combien], plein: false } : { ...petit, plein: true };
 }

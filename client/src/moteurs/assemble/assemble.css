@@ -259,6 +259,13 @@ span.assemble-case { cursor: default; }
   white-space: nowrap;
 }
 
+/* Petit écran : le corps de lecture du profil, comme les syllabes de la réserve. */
+@media (max-width: 600px), (max-height: 500px) {
+  .assemble-case { font-size: var(--lecture-corps); }
+  /* Un pluriel se dessine deux fois : chaque dessin garde sa taille. */
+  .place-du-lieu.assemble-chose:has([data-fois='2']) { inline-size: 180px !important; }
+}
+
 /* Téléphone debout : la scène a la hauteur de l'illustration, la réserve suit juste dessous. */
 @media (max-width: 600px) and (orientation: portrait) {
   .disposition-moteur[data-moteur='assemble'] { grid-template-rows: auto auto auto auto !important; align-content: start; }

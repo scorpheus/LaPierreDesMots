@@ -152,7 +152,8 @@ function selonLaRegle(mot: string, choisi: string, attendu: string, criteres: re
   if (choisi === 'les mots de couleur') return dire(`Relis « ${mot} ». Ce n’est pas une couleur.`);
   if (choisi === 'les autres mots' && attendu === 'les mots de couleur') return dire(`Relis « ${mot} ». C’est une couleur.`);
   const personnage = /^les mots du (.+)$/u.exec(choisi)?.[1];
-  if (personnage !== undefined) return dire(`Relis : « ${mot} » Est-ce bien le ${personnage} ?`);
+  // Une phrase entière tient dans la bulle (60 signes) à condition de ne rien dire d'autre.
+  if (personnage !== undefined) return dire(`« ${mot} » Est-ce bien le ${personnage} ?`);
 
   // La nature du mot.
   if (choisi.startsWith('les noms propres')) return dire(`Regarde le début de « ${mot} ». Il n’y a pas de majuscule.`, [[0, 1]]);

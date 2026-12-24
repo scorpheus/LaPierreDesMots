@@ -26,13 +26,14 @@ import { couleurDeRegion, regionsColoriables } from '../../habillages/emplacemen
 import { TexteColore } from '../../lecture/TexteColore.js';
 import { ZoneDeLecture } from '../../lecture/ZoneDeLecture.js';
 import { LieuDuJeu, Place } from '../../scene-jeu/LieuDuJeu.js';
+import { usePetitEcran } from '../../scene-jeu/petit-ecran.js';
 import type { PointDuLieu } from '../../scene-jeu/LieuDuJeu.js';
 import { CibleDeDepot, ZoneDeGlisser, useJetonGlissable } from '../commun/glisser.js';
 import { LettresAllumees } from '../commun/lettres-allumees.js';
 import { DUREE_ERREUR_MS, useRefusNouveau, useUnInstant } from '../commun/refus-nouveau.js';
 import type { ProprietesMoteur } from '../types.js';
 import { Caisse, Fruit, LivreRange, Wagon } from './dessins.js';
-import { lieuDuTri, receveursDuLieu } from './lieux.js';
+import { lieuDuTri, placesDuTri } from './lieux.js';
 import type { LieuDuTri, Receveur } from './lieux.js';
 import './tri.css';
 
@@ -136,6 +137,9 @@ function MotQuiArrive({ element, saisi, aide, livre, essaye, explication, onPren
 
 // ------------------------------------------------------------------ ce qui reçoit
 
+const grossie = (largeur: number | string, fois: number): number | string =>
+  typeof largeur === 'number' ? largeur * fois : `calc(${largeur} * ${String(fois)})`;
+
 /** Le dessin du receveur, et ce que l'enfant y a déjà mis. */
 function DessinReceveur({ receveur, gain, recus, attendus, venuIci, non, ordre }: {
   readonly receveur: Receveur;
@@ -159,7 +163,7 @@ function DessinReceveur({ receveur, gain, recus, attendus, venuIci, non, ordre }
         </Place>
       ))}
       {dessin.type === 'dessine' ? null : (
-        <Place point={pied} ancre="pied" largeur={dessin.largeur * (dessin.type === 'bete' ? 1 + (GROSSIT * recus) / Math.max(1, attendus) : 1)}
+        <Place point={pied} ancre="pied" largeur={grossie(dessin.largeur, dessin.type === 'bete' ? 1 + (GROSSIT * recus) / Math.max(1, attendus) : 1)}
           className={`tri-dessin tri-dessin--${dessin.type}`}>
           <span key={venuIci} className={miam}>
             {dessin.type === 'wagon' ? <Wagon /> : (
@@ -183,7 +187,11 @@ function PanneauReceveur({ receptacle, receveur, motsDistinctifs, aide, saisi, r
   onRecevoir(point: PointEcran): void;
 }): ReactElement {
   const [gauche, droite] = receveur.colonne;
+  const aCote = receveur.regleACote;
   const style = {
+    ...(aCote === undefined ? {} : {
+      insetBlockStart: `${String(aCote.haut)}%`, '--tri-regle': `${String((100 * (aCote.gauche - gauche)) / (droite - gauche))}%`,
+    }),
     insetInlineStart: `${String(gauche)}%`,
     inlineSize: `${String(droite - gauche)}%`,
     insetBlockEnd: `${String(100 - receveur.bas)}%`,
@@ -194,7 +202,7 @@ function PanneauReceveur({ receptacle, receveur, motsDistinctifs, aide, saisi, r
     <CibleDeDepot id={receptacle.id}>
       {({ brancher, survolee }) => (
         // Le receveur ENTIER reçoit, règle comprise (parent, 19 déc. 2026) : la prise du bouton le recouvre.
-        <div ref={brancher} className={aide ? 'tri-panneau aide-cible' : 'tri-panneau'} style={style}
+        <div ref={brancher} className={aide ? 'tri-panneau aide-cible' : 'tri-panneau'} style={style} data-regle-a-cote={aCote === undefined ? undefined : 'oui'}
           data-survol={survolee ? 'oui' : 'non'} data-regle={receptacle.critere.length <= REGLE_COURTE ? 'courte' : 'longue'}>
           {/* Hors du bouton : `ZoneDeLecture` peut monter le sien (guide de ligne). T19 : c'est ce qu'on DEMANDE. */}
           <ZoneDeLecture question texte={receptacle.critere} motsCles={motsDistinctifs} />
@@ -226,7 +234,7 @@ export function MoteurTri({
   }, [emettre]);
 
   const lieu = lieuDuTri(String(habillage.id));
-  const receveurs = receveursDuLieu(lieu, contenu.receptacles.length);
+  const { mot: lieuDuMot, receveurs, sol, plein } = placesDuTri(lieu, contenu.receptacles.length, usePetitEcran());
   const elements = useMemo(() => new Map(contenu.elements.map((e) => [e.id, e] as const)), [contenu]);
   const distinctifs = useMemo(() => motsQuiDistinguent(contenu.receptacles.map((r) => r.critere)), [contenu]);
 
@@ -306,10 +314,13 @@ export function MoteurTri({
             texte={contenu.consignes[etat.indexEtape]?.texte ?? ''} />
         }
         scene={
-          <div className="tri-cadre" data-animations={animationsDesactivees ? 'calmes' : 'vives'} data-receveurs={String(ordre.length)}>
-            <SceneDecor habillage={habillage} allumees={allumees} derniere={null}
-              animationsDesactivees={animationsDesactivees} ajustement="contenir" />
-            <LieuDuJeu secousse={refus === null ? 0 : marque} animationsDesactivees={animationsDesactivees}>
+          <div className="tri-cadre" data-animations={animationsDesactivees ? 'calmes' : 'vives'} data-receveurs={String(ordre.length)}
+            data-plein={plein ? 'oui' : undefined}>
+            <div className="tri-decor" data-sol={sol === undefined ? undefined : 'oui'} style={{ '--sol': sol } as CSSProperties}>
+              <SceneDecor habillage={habillage} allumees={allumees} derniere={null}
+                animationsDesactivees={animationsDesactivees} ajustement={plein && sol === undefined ? 'couvrir' : 'contenir'} />
+            </div>
+            <LieuDuJeu plein={plein} secousse={refus === null ? 0 : marque} animationsDesactivees={animationsDesactivees}>
               <div className="tri-dessins" data-fin={!fini ? 'non' : lieu.depart === true ? 'depart' : 'joie'} aria-hidden="true">
                 {ordre.map(({ rang, receptacle, receveur }) => {
                   const recus = Object.values(etat.acquis).filter((r) => r === receptacle.id).length;
@@ -336,11 +347,11 @@ export function MoteurTri({
               <div className="tri-mots" data-plateau="elements" aria-live="polite"
                 data-refus-texte={explication === null ? 'non' : 'oui'}>
                 {mot === undefined ? null : (
-                  <Place key={mot.id} point={lieu.mot} className="tri-arrivee" data-porte-element={mot.id}>
+                  <Place key={mot.id} point={lieuDuMot} className="tri-arrivee" data-porte-element={mot.id}>
                     <span
                       className={animationsDesactivees || range.marque === 0 ? 'tri-voyage' : 'tri-voyage lieu-nait'}
                       data-voyage={!enErreur || animationsDesactivees ? 'non' : `${glisse ? 'retour' : 'aller-retour'}-${pair(marque)}`}
-                      style={chemin(lieu.mot, boucheDe(refus?.receptacle))}
+                      style={chemin(lieuDuMot, boucheDe(refus?.receptacle))}
                     >
                       <MotQuiArrive element={mot} saisi={etat.elementSaisi === mot.id} aide={cibleAide === mot.id}
                         livre={lieu.motEnLivre === true} essaye={enErreur} explication={explication}
@@ -349,9 +360,9 @@ export function MoteurTri({
                   </Place>
                 )}
                 {avale === null ? null : (
-                  <Place key={`avale-${avale.element}`} point={lieu.mot} className="tri-arrivee tri-arrivee--avale">
+                  <Place key={`avale-${avale.element}`} point={lieuDuMot} className="tri-arrivee tri-arrivee--avale">
                     <span className="tri-voyage" data-voyage={glisse ? 'avale-ici' : 'avale'} aria-hidden="true"
-                      data-vol-du-mot={avale.element} style={chemin(lieu.mot, boucheDe(avale.receptacle))}>
+                      data-vol-du-mot={avale.element} style={chemin(lieuDuMot, boucheDe(avale.receptacle))}>
                       <span className="cible tri-mot" data-livre={lieu.motEnLivre === true ? 'oui' : 'non'}>
                         <TexteColore texte={elements.get(avale.element)?.libelle ?? ''} />
                       </span>

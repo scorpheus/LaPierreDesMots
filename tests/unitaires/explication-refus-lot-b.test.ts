@@ -60,7 +60,7 @@ const SONS: Readonly<Record<string, string>> = {
   dent: 'd a~', vent: 'v a~', grand: 'g r a~', orange: 'o r a~ Z', viande: 'v j a~ d',
   loup: 'l u', jour: 'Z u r', boule: 'b u l', four: 'f u r', cour: 'k u r', poule: 'p u l', tour: 't u r', route: 'r u t',
   roi: 'r w a', soir: 's w a r', noix: 'n w a', toit: 't w a', poire: 'p w a r',
-  cheval: 'S @ v a l', bouche: 'b u S', mouche: 'm u S', vache: 'v a S',
+  cheval: 'S @ v a l', chaise: 'S E z', phrase: 'f r a z', bouche: 'b u S', mouche: 'm u S', vache: 'v a S',
   phare: 'f a r', dauphin: 'd o f e~', phoque: 'f o k', téléphone: 't e l e f o n', éléphant: 'e l e f a~',
   quille: 'k i j', queue: 'k 2', musique: 'm y z i k', quatre: 'k a t r',
   bille: 'b i j', famille: 'f a m i j', vanille: 'v a n i j', chenille: 'S @ n i j',

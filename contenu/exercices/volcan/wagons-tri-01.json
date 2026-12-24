@@ -32,7 +32,7 @@
           "audio": null,
           "aRanger": [
             "mot-cheval",
-            "mot-cochon"
+            "mot-chaise"
           ],
           "motsCles": [
             "son",
@@ -106,7 +106,7 @@
           "forme": "imperative",
           "audio": null,
           "aRanger": [
-            "mot-phoque",
+            "mot-phrase",
             "mot-telephone"
           ],
           "motsCles": [
@@ -211,8 +211,8 @@
           "confusionAvec": null
         },
         {
-          "id": "mot-cochon",
-          "libelle": "cochon",
+          "id": "mot-chaise",
+          "libelle": "chaise",
           "asset": null,
           "receptacleAttendu": "wagon-gauche",
           "confusionAvec": null
@@ -281,8 +281,8 @@
           "confusionAvec": null
         },
         {
-          "id": "mot-phoque",
-          "libelle": "phoque",
+          "id": "mot-phrase",
+          "libelle": "phrase",
           "asset": null,
           "receptacleAttendu": "wagon-milieu",
           "confusionAvec": "coq"

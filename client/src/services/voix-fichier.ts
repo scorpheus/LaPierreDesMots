@@ -66,7 +66,7 @@ export function renduDemande(demande: DemandeVoix): RenduVoix {
 
 export interface OptionsVoixFichier {
   /** Volume de 0 à 1. Le réglage foyer « volume voix » y arrive par la coquille. */
-  readonly volume?: number;
+  readonly volume?: number | (() => number);
   /** Injecté par les tests ; `undefined` = `new Audio(...)` du navigateur. */
   readonly creerLecteur?: (source: string) => HTMLAudioElement;
 }
@@ -75,7 +75,11 @@ export function creerVoixFichier(options: OptionsVoixFichier = {}): VoixFichier 
   let manifeste: ManifesteVoix = MANIFESTE_VIDE;
   let lecteur: HTMLAudioElement | null = null;
   let appels = 0;
-  const volume = Math.min(1, Math.max(0, options.volume ?? 1));
+  /** Relu à chaque clip : le parent bouge le curseur, la phrase suivante l'entend. */
+  const volume = (): number => {
+    const voulu = typeof options.volume === 'function' ? options.volume() : options.volume ?? 1;
+    return Math.min(1, Math.max(0, voulu));
+  };
 
   function taire(): void {
     if (lecteur !== null) {
@@ -114,7 +118,7 @@ export function creerVoixFichier(options: OptionsVoixFichier = {}): VoixFichier 
     const audio =
       options.creerLecteur === undefined ? new Audio(source) : options.creerLecteur(source);
     audio.preload = 'auto';
-    audio.volume = volume;
+    audio.volume = volume();
     lecteur = audio;
 
     try {

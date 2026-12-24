@@ -127,9 +127,27 @@
   font-weight: 700;
 }
 
-/* Téléphone debout : la lettre garde la place, les dessins se font petits. */
-@container scene (max-width: 30rem) {
-  .trace-scene { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 1fr); gap: 0.35rem; padding: 0.35rem; }
-  .trace-reveil > img { padding: 0.15rem; }
-  .trace-reveil__mot { padding: 0 0.2rem; font-size: 0.95rem; }
+/* Petit écran : l'ardoise prend la largeur, les deux dessins passent dessous, assez grands pour être reconnus.
+   La place du mot qui vient avec le dessin est gardée : l'ardoise ne bouge pas quand il se réveille. */
+@media (max-width: 600px), (max-height: 500px) {
+  .trace-scene {
+    grid-template: auto 300px auto / repeat(2, minmax(0, 1fr));
+    block-size: auto;
+    gap: 0.35rem;
+    padding: 0.35rem;
+  }
+  .trace-cible { grid-area: 1 / 1 / 2 / 3; }
+  /* Une marge de chaque côté : le doigt y fait défiler la page sans tracer. */
+  .trace-ardoise { grid-area: 2 / 1 / 3 / 3; justify-self: center; inline-size: min(100% - 2.5rem, 22rem); }
+  .trace-reveil {
+    grid-row: 3;
+    grid-template: 1fr 2.4rem / auto 104px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem 0.4rem;
+  }
+  .trace-reveil[data-cote='debut'] { grid-column: 1; }
+  .trace-reveil[data-cote='fin'] { grid-column: 2; }
+  .trace-reveil > img { inline-size: 104px; padding: 0.15rem; }
+  .trace-reveil__mot { grid-column: 1 / -1; font-size: var(--lecture-corps); }
 }

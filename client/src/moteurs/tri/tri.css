@@ -16,6 +16,12 @@
 /* Petit écran : la page défile, la scène prend la hauteur qu'il faut aux règles écrites. */
 @media (max-width: 720px) { .tri-cadre { min-block-size: 27rem; } }
 @media (max-height: 500px) and (orientation: landscape) { .tri-cadre { min-block-size: 27rem; } }
+/* Les places de `lieux.ts` (petit écran) sont faites pour cette hauteur : une règle de quatre lignes, une bête repue, le mot. */
+.tri-cadre[data-plein='oui'] { min-block-size: 476px; }
+
+.tri-decor { position: absolute; inset: 0; container-type: size; }
+/* Petit écran : l'illustration glisse pour que son sol (`--sol`) soit sous les pieds des bêtes, à 79 %. */
+.tri-decor[data-sol='oui'] :is([data-decor-raster], [data-decor-svg]) { translate: 0 calc(29cqb + (50 - var(--sol)) * 0.6667cqi); }
 
 .tri-dessins, .tri-receveurs, .tri-mots { position: absolute; inset: 0; pointer-events: none; }
 .tri-receveurs { z-index: 2; }
@@ -62,6 +68,10 @@
 }
 .tri-panneau::after { content: ''; flex: none; block-size: var(--tri-dessin); }
 .tri-panneau.aide-cible { outline-offset: -2px; }
+
+/* La règle à droite du dessin, sur toute la hauteur du receveur. */
+.tri-panneau[data-regle-a-cote='oui'] { justify-content: center; padding-inline-start: var(--tri-regle); }
+.tri-panneau[data-regle-a-cote='oui']::after { content: none; }
 
 [data-moteur='tri'] .tri-panneau > .zone-lecture {
   max-inline-size: 100%;
@@ -167,13 +177,13 @@
 /* `ZoneDeLecture` pose le corps et l'interligne du profil en ligne : seul `!important` les borne ici.
    Avec deux receveurs, la règle garde toujours le corps du profil. */
 @container lieu (max-width: 42rem) {
-  .tri-cadre[data-receveurs='3'] .tri-panneau > .zone-lecture { font-size: min(var(--lecture-corps), 4.4cqi) !important; }
+  .tri-cadre[data-receveurs='3']:not([data-plein='oui']) .tri-panneau > .zone-lecture { font-size: min(var(--lecture-corps), 4.4cqi) !important; }
 }
 @container lieu (max-width: 34rem) {
   [data-moteur='tri'] .tri-panneau > .zone-lecture { padding-inline: 0.3rem; line-height: min(var(--lecture-interligne), 1.35) !important; }
   /* Trop étroit pour s'écarter de sa colonne : la règle courte y reste, au milieu. */
   [data-moteur='tri'] .tri-panneau[data-regle='courte'] > .zone-lecture { align-self: center; margin-inline-start: 0; max-inline-size: 100%; translate: none; }
-  .tri-cadre[data-receveurs='3'] .tri-panneau > .zone-lecture { font-size: min(var(--lecture-corps), 4cqi) !important; padding-inline: 1px; }
+  .tri-cadre[data-receveurs='3']:not([data-plein='oui']) .tri-panneau > .zone-lecture { font-size: min(var(--lecture-corps), 4cqi) !important; padding-inline: 1px; }
 }
 
 /* Monté seul (galerie), sans Gobi pour parler. */

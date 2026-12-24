@@ -97,7 +97,7 @@ export function creerServicesParDefaut(graine = resoudreGraineParDefaut()): Serv
   // ─────────────────────────────────────────────────────────────────────────────────────
   // La parole suit le réglage du foyer, éteinte par défaut (décision du parent du 9 oct. 2026,
   // `services/voix-reglee.ts`). Lu à chaque appel : la bascule agit sans rechargement.
-  const voix = brancherReglageVoix(creerVoixFichier(), () => lireReglagesFoyer().boutonEcouter);
+  const voix = brancherReglageVoix(creerVoixFichier({ volume: () => lireReglagesFoyer().volumeVoix }), () => lireReglagesFoyer().boutonEcouter);
   void voix.recupererManifeste();
 
   return {

@@ -29,15 +29,19 @@
   }
 }
 
-/* Téléphone couché : les mots restent à côté du dessin qu'ils changent. */
+/* Téléphone couché : à côté des mots, le dessin ne faisait que 63 px de haut. Il passe au-dessus d'eux, à une
+   hauteur qui laisse voir la première rangée de mots en même temps que lui. */
 @media (max-height: 500px) and (orientation: landscape) {
   .disposition-moteur[data-moteur='phrase'][data-disposition-socle='auto']:has(> .disposition-moteur__regle):has(> .disposition-moteur__reserve) {
-    grid-template-areas: 'regle regle' 'scene reserve' 'pied reserve';
-    grid-template-columns: minmax(0, 1fr) minmax(min-content, 40%);
-    grid-template-rows: auto auto auto;
+    grid-template-areas: 'regle' 'scene' 'reserve' 'pied';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
   }
 
-  .disposition-moteur[data-moteur='phrase'] > .disposition-moteur__scene { align-self: center; }
+  .disposition-moteur[data-moteur='phrase'] > .disposition-moteur__scene {
+    justify-self: center;
+    inline-size: min(100%, 330px);
+  }
 }
 
 /* ── La phrase, au-dessus du dessin (R60) ───────────────────────────────────────────────── */

@@ -49,7 +49,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths 
   const idProfil = profil === null ? null : String(profil.id);
   const memoire = useMemo(() => memoireDeCarte(magasin, idProfil ?? ''), [idProfil, magasin]);
   const [lieuChoisi, fixerLieuChoisi] = useState<CodeRegion | null>(null);
-  const [panneau, fixerPanneau] = useState<'compagnon' | 'pierre' | null>(null);
+  const [panneau, fixerPanneau] = useState<'compagnon' | 'pierre' | 'fete' | null>(null);
   const [compagnonVoulu, fixerCompagnonVoulu] = useState<string | null>(() => (idProfil === null ? null : lireCompagnonMemorise(idProfil)));
   const [enDepart, fixerEnDepart] = useState<Depart | null>(null);
   const [departRefuse, fixerDepartRefuse] = useState<Depart | null>(null);
@@ -229,10 +229,14 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths 
       {panneau !== 'pierre' ? null : <PanneauCarte titre="La Pierre des Mots" surFermer={() => fixerPanneau(null)} repere={{ 'data-panneau-pierre': 'oui', ...(entiere ? { 'data-conclusion-pierre': 'oui' } : {}) }}>
         <p data-eclats-poses={String(nbEclats)}>{entiere ? 'Elle est entière\u00A0!' : `Elle a ${String(nbEclats)} Éclat${nbEclats > 1 ? 's' : ''} sur ${String(LIEUX_CARTE.length)}. Finis un lieu pour en gagner un.`}</p>
         <div className="carte-feuille__rang">
+          {/* La fin se revoit depuis la Pierre (décision du 4 sept. 2026) : fermer le jeu juste avant la perdait. */}
+          {!entiere ? null : <button type="button" className="cible carte-bt carte-bt--or" data-revoir-fete="oui" onClick={() => fixerPanneau('fete')}>Revoir la fête</button>}
           {surVoirOuverture === undefined ? null : <button type="button" className="cible carte-bt" data-vers="ouverture" onClick={() => quitter(surVoirOuverture)}>Revoir l’histoire</button>}
           <button type="button" className="cible carte-bt" data-fermer-panneau="oui" onClick={() => fixerPanneau(null)}>Fermer</button>
         </div>
       </PanneauCarte>}
+      {panneau !== 'fete' || lieuEnMain !== null ? null
+        : <FeteFinale prenom={profil === null ? 'toi' : String(profil.prenom)} calme={animationsDesactivees} surFermer={() => fixerPanneau(null)} />}
       {lieuEnMain === null ? null : entiere
         ? <FeteFinale prenom={profil === null ? 'toi' : String(profil.prenom)} calme={animationsDesactivees} surFermer={() => poserEclat(nouveaux)} />
         : <FeteEclat key={String(lieuEnMain.code)} lieu={lieuEnMain} ami={ami === null ? null : { libelle: ami.libelle, asset: String(ami.asset) }} ouvert={nouveaux.length > 1 ? null : ouvert} calme={animationsDesactivees} surPoser={() => poserEclat([lieuEnMain.code])} />}

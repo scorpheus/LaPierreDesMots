@@ -43,6 +43,14 @@ const LIEUX: Readonly<Record<string, LieuGrave>> = {
   },
 };
 
+/**
+ * Petit écran : sur une illustration de 240 px de haut, le dessin n'en faisait que 65. La scène en prend 300
+ * (grave.css) : le dessin, le mot et les lettres s'y suivent au milieu, sans se toucher.
+ */
+export const PLACES_PETIT_ECRAN = { socle: [50, 42.5], largeur: '124px', mot: [50, 54.5], lettres: [50, 81.5] } as const satisfies {
+  readonly socle: PointDuLieu; readonly largeur: string; readonly mot: PointDuLieu; readonly lettres: PointDuLieu;
+};
+
 const REPLI: LieuGrave = {
   socle: [50, 43], largeur: 18, mot: [50, 57], lettres: [50, 86], matiere: 'pierre',
   souvenirs: [[10, 46], [90, 46], [20, 46], [80, 46], [10, 70], [90, 70]],
