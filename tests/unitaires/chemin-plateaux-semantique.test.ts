@@ -108,7 +108,7 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de trou',
-    texte: 'Saute sur les mots avec le son de « trou ».',
+    texte: 'Saute sur les mots avec le même son que dans « trou ».',
     regle: { repere: { mot: 'trou', groupe: 'ou' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'boule', classe: 'depart' },
@@ -120,7 +120,7 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de noir',
-    texte: 'Saute sur les mots avec le son de « noir ».',
+    texte: 'Saute sur les mots avec le même son que dans « noir ».',
     regle: { repere: { mot: 'noir', groupe: 'oi' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'roi', classe: 'depart' },
@@ -132,7 +132,7 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de main',
-    texte: 'Saute sur les mots avec le son de « main ».',
+    texte: 'Saute sur les mots avec le même son que dans « main ».',
     regle: { repere: { mot: 'main', groupe: 'ain' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'lapin', classe: 'depart' },
@@ -144,7 +144,7 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de pont',
-    texte: 'Saute sur les mots avec le son de « pont ».',
+    texte: 'Saute sur les mots avec le même son que dans « pont ».',
     regle: { repere: { mot: 'pont', groupe: 'on' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'ballon', classe: 'depart' },
@@ -156,7 +156,7 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de fille, avec exception ville',
-    texte: 'Saute sur les mots avec le son de « fille ».',
+    texte: 'Saute sur les mots avec le même son que dans « fille ».',
     regle: { repere: { mot: 'fille', groupe: 'ill' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'fille', classe: 'depart' },
@@ -168,7 +168,7 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'absence du son de fille',
-    texte: 'Saute sur les mots sans le son de « fille ».',
+    texte: "Saute sur les mots où tu n'entends pas le même son que dans « fille ».",
     regle: { repere: { mot: 'fille', groupe: 'ill' }, inverse: true },
     mots: [
       { id: 'depart', libelle: 'balle', classe: 'depart' },
@@ -180,7 +180,7 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de montagne',
-    texte: 'Saute sur les mots avec le son de « montagne ».',
+    texte: 'Saute sur les mots avec le même son que dans « montagne ».',
     regle: { repere: { mot: 'montagne', groupe: 'gn' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'montagne', classe: 'depart' },
@@ -278,7 +278,7 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
   it('reconnaît ville comme conforme à la règle négative du son de fille', () => {
     const contenu = contenuDe({
       nom: 'ville sans le son de fille',
-      texte: 'Saute sur les mots sans le son de « fille ».',
+      texte: "Saute sur les mots où tu n'entends pas le même son que dans « fille ».",
       mots: [
         { id: 'depart', libelle: 'balle', classe: 'depart' },
         { id: 'cible-1', libelle: 'salle', classe: 'cible' },
@@ -320,7 +320,7 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
   it('ne déduit jamais qu’un mot phonétique inconnu satisfait une règle négative', () => {
     const contenu = contenuDe({
       nom: 'mot inconnu en négation phonétique',
-      texte: 'Saute sur les mots sans le son de « fille ».',
+      texte: "Saute sur les mots où tu n'entends pas le même son que dans « fille ».",
       mots: [
         { id: 'depart', libelle: 'balle', classe: 'depart' },
         { id: 'cible-1', libelle: 'salle', classe: 'cible' },

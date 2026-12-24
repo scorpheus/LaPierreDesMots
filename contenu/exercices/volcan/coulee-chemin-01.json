@@ -26,7 +26,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Saute sur les mots avec le son de « fille ».",
+          "texte": "Saute sur les mots avec le même son que dans « fille ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-fille",
@@ -44,7 +44,7 @@
         },
         {
           "id": "c2",
-          "texte": "Saute sur les mots sans le son de « fille ».",
+          "texte": "Saute sur les mots où tu n'entends pas le même son que dans « fille ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-balle",
@@ -63,7 +63,7 @@
         },
         {
           "id": "c3",
-          "texte": "Saute sur les mots avec le son de « montagne ».",
+          "texte": "Saute sur les mots avec le même son que dans « montagne ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-montagne",

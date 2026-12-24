@@ -26,7 +26,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Saute sur les mots avec le son de « main ».",
+          "texte": "Saute sur les mots avec le même son que dans « main ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-lapin",
@@ -44,7 +44,7 @@
         },
         {
           "id": "c2",
-          "texte": "Saute sur les mots avec le son de « pont ».",
+          "texte": "Saute sur les mots avec le même son que dans « pont ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-ballon",
@@ -62,7 +62,7 @@
         },
         {
           "id": "c3",
-          "texte": "Saute sur les mots avec le son de « main ».",
+          "texte": "Saute sur les mots avec le même son que dans « main ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-pain",

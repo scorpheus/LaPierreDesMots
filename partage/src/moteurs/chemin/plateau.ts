@@ -96,13 +96,13 @@ const CRITERES_PAR_TEXTE: ReadonlyMap<string, CriterePlateau> = new Map<string, 
   ...['a', 'i', 'o', 'u', 's', 'b', 'd'].map((lettre) =>
     [`Saute sur les mots avec la lettre ${lettre}.`, critereLettre(lettre, false)] as const),
   ['Saute sur les mots sans la lettre s.', critereLettre('s', true)],
-  ['Saute sur les mots avec le son de « trou ».', critereSon({ mot: 'trou', groupe: 'ou' }, false, MARAIS_OU, MARAIS_OI)],
-  ['Saute sur les mots avec le son de « noir ».', critereSon({ mot: 'noir', groupe: 'oi' }, false, MARAIS_OI, MARAIS_OU)],
-  ['Saute sur les mots avec le son de « main ».', critereSon({ mot: 'main', groupe: 'ain' }, false, MARAIS_IN, MARAIS_ON)],
-  ['Saute sur les mots avec le son de « pont ».', critereSon({ mot: 'pont', groupe: 'on' }, false, MARAIS_ON, MARAIS_IN)],
-  ['Saute sur les mots avec le son de « fille ».', critereSon({ mot: 'fille', groupe: 'ill' }, false, VOLCAN_ILL, [...VOLCAN_SANS_ILL, 'ville'])],
-  ['Saute sur les mots sans le son de « fille ».', critereSon({ mot: 'fille', groupe: 'ill' }, true, [...VOLCAN_SANS_ILL, 'ville'], VOLCAN_ILL)],
-  ['Saute sur les mots avec le son de « montagne ».', critereSon({ mot: 'montagne', groupe: 'gn' }, false, VOLCAN_GN, [...VOLCAN_ILL, ...VOLCAN_L, 'ville'])],
+  ['Saute sur les mots avec le même son que dans « trou ».', critereSon({ mot: 'trou', groupe: 'ou' }, false, MARAIS_OU, MARAIS_OI)],
+  ['Saute sur les mots avec le même son que dans « noir ».', critereSon({ mot: 'noir', groupe: 'oi' }, false, MARAIS_OI, MARAIS_OU)],
+  ['Saute sur les mots avec le même son que dans « main ».', critereSon({ mot: 'main', groupe: 'ain' }, false, MARAIS_IN, MARAIS_ON)],
+  ['Saute sur les mots avec le même son que dans « pont ».', critereSon({ mot: 'pont', groupe: 'on' }, false, MARAIS_ON, MARAIS_IN)],
+  ['Saute sur les mots avec le même son que dans « fille ».', critereSon({ mot: 'fille', groupe: 'ill' }, false, VOLCAN_ILL, [...VOLCAN_SANS_ILL, 'ville'])],
+  ["Saute sur les mots où tu n'entends pas le même son que dans « fille ».", critereSon({ mot: 'fille', groupe: 'ill' }, true, [...VOLCAN_SANS_ILL, 'ville'], VOLCAN_ILL)],
+  ['Saute sur les mots avec le même son que dans « montagne ».', critereSon({ mot: 'montagne', groupe: 'gn' }, false, VOLCAN_GN, [...VOLCAN_ILL, ...VOLCAN_L, 'ville'])],
 ]);
 
 function repli(contenu: ContenuChemin): PlateauCheminPrepare {

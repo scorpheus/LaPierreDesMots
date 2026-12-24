@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Saute sur les mots avec le son de « trou ».",
+          "texte": "Saute sur les mots avec le même son que dans « trou ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-boule",
@@ -43,7 +43,7 @@
         },
         {
           "id": "c2",
-          "texte": "Saute sur les mots avec le son de « noir ».",
+          "texte": "Saute sur les mots avec le même son que dans « noir ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-roi",
@@ -61,7 +61,7 @@
         },
         {
           "id": "c3",
-          "texte": "Saute sur les mots avec le son de « trou ».",
+          "texte": "Saute sur les mots avec le même son que dans « trou ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-four",

@@ -188,7 +188,7 @@ test('T41 — chemin des sons : le son cherché est dans sa vignette', async ({ 
   await page.setViewportSize({ width: 800, height: 1100 });
   await appliquerReglagesLectureReels(page, 'Son');
   await entrerDansLeNoeud(page, 'marais-jumeau-04', 'Son');
-  await expect(page.locator('[data-regle-courte]')).toHaveText(/^Saute sur les mots avec le son de «\s*trou\s*»\.$/u);
+  await expect(page.locator('[data-regle-courte]')).toHaveText(/^Saute sur les mots avec le même son que dans «\s*trou\s*»\.$/u);
   const vignette = page.locator('[data-grapheme-repere]');
   await expect(vignette).toHaveText('ou');
   await expect(vignette).toHaveCSS('border-top-width', '3px');
