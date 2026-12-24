@@ -1,299 +1,204 @@
+/*
+ * L'accueil « Qui joue ? » (T90, 24 décembre 2026) : la première chose qu'on voit du jeu.
+ * Le monde illustré en fond, un compagnon par joueur, un seul bouton jaune par carte.
+ */
+.ecran-profils {
+  --portrait: clamp(7.5rem, 23vmin, 19rem);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: clamp(0.75rem, 2.5vmin, 2rem);
+  min-block-size: 100dvh;
+  padding: clamp(0.75rem, 2.5vmin, 2rem);
+}
 
+/* Fixe : avec beaucoup de joueurs la page défile, pas le paysage. */
+.ecran-profils::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(255 246 227 / 12%), rgb(255 246 227 / 34%)), var(--monde) 50% 45% / cover #a9c08a;
+}
+
+.entete-profils {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.6rem clamp(1.25rem, 5vmin, 3rem) 0.75rem;
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--parchemin);
+  box-shadow: var(--ombre-bd);
+  text-align: center;
+}
+.entete-profils > :is(h1, p) { margin: 0; }
+.entete-profils > h1 { font-size: clamp(2rem, 6vmin, 3.6rem); line-height: 1.05; }
+.entete-profils__surtitre { font-family: var(--font-titre); font-size: clamp(0.95rem, 2.4vmin, 1.3rem); font-weight: 600; }
 
 .liste-profils {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
   justify-content: center;
-  align-items: start;
+  align-content: safe center;
+  gap: clamp(1.25rem, 3vmin, 3rem) clamp(0.9rem, 2.4vmin, 2.25rem);
   inline-size: 100%;
-  max-inline-size: 76rem;
-  margin-inline: auto;
 }
+.liste-profils[hidden] { display: none; }
 
+/* ── Un joueur ── */
 .ensemble-profil {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: 17rem minmax(var(--cible-min), auto);
-  gap: 0.75rem;
-  min-inline-size: 0;
-  padding: 0.65rem;
-  border: 3px solid color-mix(in srgb, var(--profil-accent, var(--lagon)) 34%, var(--trait));
-  border-radius: 2rem;
-  background: color-mix(in srgb, var(--profil-accent, var(--lagon)) 9%, #fffef9);
-  box-shadow: 0 0.55rem 0 color-mix(in srgb, var(--profil-accent, var(--lagon)) 26%, var(--trait));
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-rows: 1fr auto;
+  gap: 0.6rem;
+  inline-size: min(100%, max(15.2rem, var(--portrait) * 1.42));
+}
+.ensemble-profil > .carte-profil { grid-column: 1 / -1; }
+
+.carte-profil {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: stretch;
+  gap: 0;
+  inline-size: 100%;
+  padding: 0 0.9rem 0.9rem;
+  background: var(--parchemin);
 }
 
+/* Le compagnon dépasse de son médaillon : il est là, pas dans une image. */
+:is(.carte-profil__paysage, .nouveau-profil__paysage) {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  inline-size: var(--portrait);
+  block-size: var(--portrait);
+  margin-block-start: 0.9rem;
+}
+:is(.carte-profil__paysage, .nouveau-profil__paysage)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 32%, #fffdf2, color-mix(in srgb, var(--profil-accent, var(--soleil)) 52%, #fffdf2) 78%);
+}
 .portrait-profil {
-  position: absolute;
-  inset-block-end: 0.7rem;
-  inset-inline-start: 50%;
-  inline-size: 8.4rem;
-  block-size: 9.2rem;
-  transform: translateX(-50%);
+  position: relative;
+  max-inline-size: 92%;
+  block-size: calc(var(--portrait) * 1.02);
+  object-fit: contain;
+  filter: drop-shadow(0 0.3rem 0.15rem rgb(27 36 64 / 28%));
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
+.carte-profil:is(:hover, :focus-visible) .portrait-profil { transform: translateY(-4%) scale(1.04); }
 
-.portrait-profil__cou {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: 50%;
-  inline-size: 6.8rem;
-  block-size: 4.2rem;
-  border: 3px solid var(--trait);
-  border-radius: 50% 50% 18% 18%;
-  background: var(--profil-accent);
-  transform: translateX(-50%);
-}
-
-.portrait-profil__visage,
-.portrait-profil__oreille {
-  background: var(--profil-peau);
-}
-
-.portrait-profil__visage {
-  position: absolute;
-  inset-block-start: 0.9rem;
-  inset-inline-start: 50%;
-  inline-size: 6.6rem;
-  block-size: 6.9rem;
-  overflow: hidden;
-  border: 3px solid var(--trait);
-  border-radius: 46% 46% 48% 48%;
-  transform: translateX(-50%);
-}
-
-.portrait-profil__oreille {
-  position: absolute;
-  inset-block-start: 2.3rem;
-  inline-size: 1.35rem;
-  block-size: 2rem;
-  border: 3px solid var(--trait);
-  border-radius: 50%;
-}
-
-.portrait-profil__oreille--gauche { inset-inline-start: 0.45rem; }
-.portrait-profil__oreille--droite { inset-inline-end: 0.45rem; }
-
-.portrait-profil__cheveux {
-  position: absolute;
-  inset: -0.8rem -0.25rem auto;
-  block-size: 3.25rem;
-  border-block-end: 3px solid var(--trait);
-  border-radius: 42% 55% 35% 38%;
-  background: var(--profil-cheveux);
-  transform: rotate(-3deg);
-}
-
-.portrait-profil__oeil {
-  position: absolute;
-  inset-block-start: 3.3rem;
-  inline-size: 0.6rem;
-  aspect-ratio: 1;
-  border: 2px solid var(--trait);
-  border-radius: 50%;
-  background: var(--profil-yeux);
-}
-
-.portrait-profil__oeil--gauche { inset-inline-start: 1.45rem; }
-.portrait-profil__oeil--droit { inset-inline-end: 1.45rem; }
-
-.portrait-profil__sourire {
-  position: absolute;
-  inset-block-start: 4.85rem;
-  inset-inline-start: 50%;
-  inline-size: 1.5rem;
-  block-size: 0.75rem;
-  border-block-end: 3px solid var(--trait);
-  border-radius: 0 0 50% 50%;
-  transform: translateX(-50%);
-}
-
-.portrait-profil__initiale {
-  position: absolute;
-  inset-inline-end: -0.25rem;
-  inset-block-end: 0.15rem;
+.carte-profil__texte { display: grid; align-content: space-between; justify-items: center; gap: 0.5rem; inline-size: 100%; padding-block-start: 0.35rem; }
+.carte-profil__prenom { overflow-wrap: anywhere; font-size: clamp(1.7rem, 4.6vmin, 2.7rem); line-height: 1.15; }
+.carte-profil__appel {
   display: grid;
   place-items: center;
-  inline-size: 2.7rem;
-  aspect-ratio: 1;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 3.4rem;
+  padding: 0.35rem 0.75rem;
   border: 3px solid var(--trait);
-  border-radius: 50%;
-  background: #fffdf5;
-  color: var(--trait);
+  border-radius: 1.1rem;
+  background: var(--soleil);
   font-family: var(--font-titre);
-  font-size: 1.45rem;
-  font-weight: 700;
-}
-
-.ensemble-profil > [data-pastille-sortie],
-.profil-action {
-  min-inline-size: 0;
-  min-block-size: 4.7rem;
-  padding: 0.55rem;
-  gap: 0.25rem;
-  border-width: 3px;
-  font-size: 0.95rem;
+  font-size: clamp(1.15rem, 2.6vmin, 1.5rem);
+  font-weight: 600;
   line-height: 1.1;
 }
 
-.ensemble-profil > [data-pastille-sortie] .titre {
-  font-size: 1.05rem;
-}
-
-.profil-action--lecture {
-  flex-direction: column;
+/* Les deux entrées secondaires, plus discrètes que « Continuer l'aventure ». */
+.ensemble-profil > [data-pastille-sortie],
+.profil-action {
+  flex-direction: row;
+  gap: 0.35rem;
   inline-size: 100%;
-  background: #fffdf5;
-}
-
-.profil-action__pictogramme {
+  min-inline-size: 0;
+  padding: 0.35rem 0.3rem;
+  letter-spacing: 0;
+  border-width: 3px;
+  background: var(--parchemin);
   font-family: var(--font-titre);
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1;
+  font-size: clamp(1.05rem, 1.9vmin, 1.4rem);
+  font-weight: 600;
+  line-height: 1.1;
 }
+.ensemble-profil > [data-pastille-sortie] .titre { font-size: inherit; }
+.ensemble-profil > [role='alert'] { grid-column: 1 / -1; margin: 0; padding: 0.4rem 0.7rem; border-radius: 1rem; background: var(--parchemin); }
+.profil-action__pictogramme { font-family: var(--font-titre); font-size: 1.35rem; font-weight: 700; line-height: 1; }
 
-.ensemble-profil--nouveau {
-  --profil-accent: var(--soleil);
-  display: block;
-}
-
-.nouveau-profil__ciel {
-  position: relative;
-  display: grid;
-  place-items: center;
-  align-self: stretch;
-  background:
-    radial-gradient(circle at 16% 78%, #a7cf96 0 3.5rem, transparent 3.55rem),
-    radial-gradient(circle at 88% 86%, #71ab82 0 4.6rem, transparent 4.65rem),
-    #d7edf0;
-}
-
+/* ── Nouveau joueur : la même carte, en pointillé ── */
+.ensemble-profil--nouveau { grid-template-rows: 1fr; }
+.carte-profil--nouveau { border-style: dashed; background: color-mix(in srgb, var(--parchemin) 90%, transparent); }
+.carte-profil--nouveau .portrait-profil { inline-size: var(--portrait); max-inline-size: none; block-size: var(--portrait); border: var(--epaisseur-trait) solid var(--trait); border-radius: 50%; object-fit: cover; box-sizing: border-box; filter: none; }
 .nouveau-profil__plus {
+  position: absolute;
+  inset: auto -0.4rem 0 auto;
   display: grid;
   place-items: center;
-  inline-size: 6.5rem;
+  inline-size: calc(var(--portrait) * 0.34);
   aspect-ratio: 1;
-  border: 4px solid var(--trait);
+  border: var(--epaisseur-trait) solid var(--trait);
   border-radius: 50%;
-  background: var(--soleil);
-  box-shadow: 0.35rem 0.4rem 0 var(--trait);
+  background: var(--menthe);
   font-family: var(--font-titre);
-  font-size: 4.5rem;
+  font-size: calc(var(--portrait) * 0.26);
+  font-weight: 700;
   line-height: 1;
 }
+.carte-profil--nouveau .carte-profil__prenom { font-size: clamp(1.45rem, 3.6vmin, 2.4rem); }
+.carte-profil--nouveau .carte-profil__appel { font-size: clamp(1.05rem, 2.2vmin, 1.4rem); background: var(--parchemin); }
 
-@media (max-width: 600px) {
-
-  .liste-profils {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 900px), (orientation: portrait) {
-
-  .liste-profils {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: 1rem;
-  }
-}
-
-.ensemble-profil > .carte-profil {
-  grid-column: 1 / -1;
-}
-
-.carte-profil {
-  position: relative;
+/* ── Le prénom d'un nouveau joueur ── */
+.creation-profil {
+  grid-row: 2;
+  align-self: center;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 0;
-  inline-size: 100%;
-  block-size: 17rem;
-  padding: 0;
-  overflow: hidden;
-  border-color: color-mix(in srgb, var(--profil-accent, var(--lagon)) 38%, var(--trait));
-  background: #fdfcf5;
+  gap: 1rem;
+  inline-size: min(100%, 26rem);
+  padding: 1.25rem;
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--parchemin);
+  box-shadow: var(--ombre-bd);
 }
+.creation-profil-label { font-family: var(--font-titre); font-size: 1.7rem; font-weight: 600; text-align: center; }
+.creation-profil-champ { box-sizing: border-box; inline-size: 100%; min-block-size: var(--cible-min); padding-inline: 1rem; border: var(--epaisseur-trait) solid var(--trait); border-radius: 1.1rem; background: #fff; color: var(--trait); font-family: var(--font-lecture); font-size: 1.6rem; text-align: center; }
+.creation-profil-erreur { margin: 0; }
 
-.carte-profil__paysage {
-  position: relative;
-  align-self: stretch;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, #bee3eb 0 67%, #e7f2d6 67% 100%);
-}
+.ecran-profils > :is([role='status'], [role='alert'], p) { position: fixed; inset: auto auto 1rem 50%; z-index: 2; margin: 0; padding: 0.6rem 1.2rem; translate: -50% 0; border: 3px solid var(--trait); border-radius: 1.2rem; background: var(--parchemin); }
+.ecran-profils > .zone-lecture:not(.creation-profil) { grid-row: 2; align-self: center; border-radius: var(--rayon-carte); }
 
-.carte-profil__soleil {
-  position: absolute;
-  inset-block-start: 1.1rem;
-  inset-inline-end: 1.35rem;
-  inline-size: 3.2rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #ffd65a;
-  box-shadow: 0 0 0 0.45rem rgb(255 246 193 / 55%);
-}
+.pied-profils { grid-row: 3; justify-self: end; }
+.pied-profils > .cible { padding: 0.35rem 1rem; border-width: 3px; font-size: 1rem; }
 
-.carte-profil__colline {
-  position: absolute;
-  inset-block-end: -2.5rem;
-  border-radius: 50% 50% 0 0;
+/* Téléphone couché, ou peu de hauteur : l'invitation et le nom du jeu laissent la place aux joueurs. */
+@media (max-height: 760px), (max-width: 620px) {
+  .entete-profils > p { display: none; }
 }
-
-.carte-profil__colline--loin {
-  inset-inline: -18% 32%;
-  block-size: 7.6rem;
-  background: #8fbd83;
-  transform: rotate(5deg);
+/* Tablette debout : deux rangées de deux joueurs tiennent sans défiler. */
+@media (orientation: portrait) and (min-width: 621px) { .ecran-profils { --portrait: clamp(7.5rem, 20vmin, 19rem); } }
+@media (max-height: 520px) {
+  .entete-profils__surtitre { display: none; }
+  .entete-profils { padding-block: 0.2rem 0.3rem; }
 }
-
-.carte-profil__colline--pres {
-  inset-inline: 25% -18%;
-  block-size: 6.3rem;
-  background: #5e9e72;
-  transform: rotate(-4deg);
+/* Téléphone debout : le compagnon à gauche, le prénom et le bouton à droite. */
+@media (max-width: 620px) {
+  .ecran-profils { --portrait: 6.6rem; }
+  .ensemble-profil { inline-size: 100%; }
+  .carte-profil { grid-template: auto / auto minmax(0, 1fr); align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; }
+  :is(.carte-profil__paysage, .nouveau-profil__paysage) { margin: 0; }
+  .carte-profil__prenom { font-size: 1.6rem; }
+  .carte-profil__texte { align-content: center; padding: 0; }
 }
-
-.carte-profil__texte {
-  display: grid;
-  justify-items: center;
-  gap: 0.05rem;
-  padding: 0.65rem 1rem 0.8rem;
-  border-block-start: 3px solid color-mix(in srgb, var(--trait) 30%, transparent);
-  background: #fffdf5;
-}
-
-.carte-profil__prenom {
-  font-size: 1.65rem;
-  line-height: 1.15;
-}
-
-.carte-profil__appel {
-  color: var(--texte-secondaire);
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
-.carte-profil--nouveau {
-  grid-template-rows: minmax(0, 1fr) auto auto;
-  align-content: stretch;
-  block-size: 22.45rem;
-  border-style: dashed;
-  background: #fffdf5;
-}
-.ecran-profils { box-sizing: border-box; min-block-size: 100dvh; padding: clamp(1rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: clamp(1rem, 2.5vw, 2rem); background: radial-gradient(circle at 15% 8%, color-mix(in srgb, var(--lagon) 20%, transparent), transparent 32rem), var(--parchemin); }
-.entete-profils { max-inline-size: 52rem; }
-.entete-profils > :is(h1, p) { margin-block: 0; }
-.entete-profils > h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
-.entete-profils > p { margin-block-start: .3rem; }
-.liste-profils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; align-items: stretch; }
-.ensemble-profil { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: .65rem; }
-.ensemble-profil > .carte-profil { inline-size: 100%; }
-.creation-profil { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem; border: var(--epaisseur-trait) solid var(--trait); border-radius: var(--rayon-carte); }
-.creation-profil-label { font-size: 1.25rem; }
-.creation-profil-champ { min-block-size: var(--cible-min); font-family: var(--font-lecture); font-size: 1.5rem; padding-inline: 1rem; border: var(--epaisseur-trait) solid var(--trait); border-radius: var(--rayon-carte); background: var(--parchemin); color: var(--trait); }
-.creation-profil-erreur { flex-basis: 100%; margin: 0; }
-.pied-profils { margin-block-start: auto; padding-block-start: 1rem; }
-@media (max-width: 620px) { .ecran-profils { padding: 1rem; } .creation-profil > * { inline-size: 100%; } .creation-profil-champ { box-sizing: border-box; } }
-@media (max-width: 900px), (max-height: 520px) { .entete-profils > .entete-profils__surtitre { font-size: .8rem; } .entete-profils > h1 { font-size: 2rem; } .entete-profils > p { display: none; } }
+@media (prefers-reduced-motion: reduce) { .portrait-profil { transition: none; } }

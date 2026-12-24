@@ -22,64 +22,48 @@
 // Ce que la porte n'est PAS : un cadenas, un avertissement, un écran d'échec. Elle ne bloque
 // rien pour l'enfant — le code protège le dashboard, pas le jeu (R14).
 // ─────────────────────────────────────────────────────────────────────────────────────────
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import type { CSSProperties, FormEvent, ReactElement } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CreationProfil, Profil } from '@pierre/partage';
-import { creerProfil, listerProfils } from '../api/client.js';
+import { creerProfil, listerProfils, urlAsset } from '../api/client.js';
 import { useMagasin } from '../etat/services.js';
 import { PastilleSortie } from '../monde/PastilleSortie.js';
 import { EcranReglagesLecture } from './EcranReglagesLecture.js';
 import '../styles/profils.css';
 
-/** Les couleurs d'avatar, prises au nuancier. Aucune ne signifie « raté ». */
-const TEINTES_AVATAR = [
-  'var(--nuancier-bleu)',
-  'var(--nuancier-vert)',
-  'var(--nuancier-orange)',
-  'var(--nuancier-violet)',
-  'var(--nuancier-rose)',
-  'var(--nuancier-jaune)'
+/**
+ * Un compagnon du jeu par joueur, avec sa couleur de fond (T90, 24 décembre 2026). Le portrait en
+ * formes montrait la même tête à tout le monde : l'enfant se reconnaît à son animal et à son prénom.
+ */
+const COMPAGNONS = [
+  ['plume', 'var(--nuancier-bleu)'],
+  ['filou', 'var(--nuancier-jaune)'],
+  ['nenu', 'var(--nuancier-vert)'],
+  ['braise', 'var(--nuancier-orange)'],
+  ['roc', 'var(--nuancier-violet)'],
+  ['bulle', 'var(--nuancier-rose)']
 ] as const;
 
-/**
- * Teinte de carte dérivée du prénom, sans aléatoire : deux lancements montrent les mêmes
- * couleurs (déterminisme, annexe T § 2). `Alea` n'a rien à faire ici — ce n'est pas un tirage.
- */
-function teinteDuPrenom(prenom: string): string {
-  let somme = 0;
-  for (let index = 0; index < prenom.length; index += 1) {
-    somme = (somme + prenom.charCodeAt(index) * (index + 1)) % 997;
-  }
-  return TEINTES_AVATAR[somme % TEINTES_AVATAR.length] ?? TEINTES_AVATAR[0];
-}
-
-function initiale(prenom: string): string {
-  return prenom.trim().slice(0, 1).toLocaleUpperCase('fr-FR') || '?';
-}
-
-/** Une donnée d'avatar ancienne ou incomplète ne doit jamais casser le portrait d'entrée. */
-function couleurAvatar(valeur: string | undefined, repli: string): string {
-  return valeur !== undefined && /^#[0-9a-f]{6}$/iu.test(valeur) ? valeur : repli;
+/** Dans l'ordre d'arrivée des joueurs : deux enfants n'ont pas le même animal, et chacun garde le sien. */
+function compagnonsParProfil(profils: readonly Profil[]): ReadonlyMap<string, readonly [string, string]> {
+  const parAnciennete = [...profils].sort((a, b) =>
+    String(a.creeLe).localeCompare(String(b.creeLe)) || String(a.id).localeCompare(String(b.id)));
+  return new Map(parAnciennete.map((profil, rang) =>
+    [String(profil.id), COMPAGNONS[rang % COMPAGNONS.length] ?? COMPAGNONS[0]] as const));
 }
 
 interface ProprietesCarteProfil {
   readonly profil: Profil;
+  readonly compagnon: readonly [nom: string, teinte: string];
   readonly surChoix: (profil: Profil) => void;
   readonly surReglages: (profil: Profil) => void;
 }
 
-function CarteProfil({ profil, surChoix, surReglages }: ProprietesCarteProfil): ReactElement {
+function CarteProfil({ profil, compagnon, surChoix, surReglages }: ProprietesCarteProfil): ReactElement {
   const prenom = String(profil.prenom);
-  const variablesPortrait = {
-    '--profil-accent': teinteDuPrenom(prenom),
-    '--profil-peau': couleurAvatar(profil.avatar?.peau, '#efbd91'),
-    '--profil-cheveux': couleurAvatar(profil.avatar?.cheveux, '#7a5230'),
-    '--profil-yeux': couleurAvatar(profil.avatar?.yeux, '#315f8a')
-  } as CSSProperties;
-
   return (
-    <div className="ensemble-profil" style={variablesPortrait}>
+    <div className="ensemble-profil" style={{ '--profil-accent': compagnon[1] } as CSSProperties}>
     <button
       type="button"
       className="cible carte-profil"
@@ -99,21 +83,8 @@ function CarteProfil({ profil, surChoix, surReglages }: ProprietesCarteProfil): 
       aria-label={`Jouer avec le profil de ${prenom}`}
     >
       <span className="carte-profil__paysage" aria-hidden="true">
-        <span className="carte-profil__soleil" />
-        <span className="carte-profil__colline carte-profil__colline--loin" />
-        <span className="carte-profil__colline carte-profil__colline--pres" />
-        <span className="portrait-profil" data-portrait-profil={String(profil.id)}>
-          <span className="portrait-profil__cou" />
-          <span className="portrait-profil__oreille portrait-profil__oreille--gauche" />
-          <span className="portrait-profil__oreille portrait-profil__oreille--droite" />
-          <span className="portrait-profil__visage">
-            <span className="portrait-profil__cheveux" />
-            <span className="portrait-profil__oeil portrait-profil__oeil--gauche" />
-            <span className="portrait-profil__oeil portrait-profil__oeil--droit" />
-            <span className="portrait-profil__sourire" />
-          </span>
-          <span className="portrait-profil__initiale">{initiale(prenom)}</span>
-        </span>
+        <img className="portrait-profil" data-portrait-profil={String(profil.id)} alt="" draggable={false}
+          src={urlAsset(`assets/compagnons/${compagnon[0]}.png`)} />
       </span>
       <span className="carte-profil__texte">
         <span className="titre carte-profil__prenom">{prenom}</span>
@@ -133,7 +104,7 @@ function CarteProfil({ profil, surChoix, surReglages }: ProprietesCarteProfil): 
         UN tap depuis l'ouverture suffit à être dans un exercice. Arbitrage consigné dans
         `Docs/questions-en-attente.md`. */}
     <PastilleSortie profil={profil} style={{ inlineSize: '100%' }}>
-      <span className="profil-action__pictogramme" aria-hidden="true">↗</span>
+      <span className="profil-action__pictogramme" aria-hidden="true">🥾</span>
       <span className="titre">Partir en sortie</span>
     </PastilleSortie>
 
@@ -239,6 +210,7 @@ export function EcranProfils({ surAccesParent, surNouveauJoueur }: ProprietesEcr
   );
 
   const liste = profils.data ?? [];
+  const compagnons = useMemo(() => compagnonsParProfil(profils.data ?? []), [profils.data]);
 
   // Les réglages remplacent la liste plutôt que de s'ouvrir par-dessus : une couche modale
   // demande de savoir comment en sortir, et ce n'est pas acquis à 7 ans. Un seul écran à la
@@ -255,7 +227,8 @@ export function EcranProfils({ surAccesParent, surNouveauJoueur }: ProprietesEcr
   }
 
   return (
-    <main data-ecran="profils" className="ecran-profils">
+    <main data-ecran="profils" className="ecran-profils"
+      style={{ '--monde': `url("${urlAsset('assets/decors/monde-couleurs.webp')}")` } as CSSProperties}>
       <header className="entete-profils">
         <span className="entete-profils__surtitre">La Pierre des Mots</span>
         <h1 className="titre">Qui joue&nbsp;?</h1>
@@ -275,11 +248,13 @@ export function EcranProfils({ surAccesParent, surNouveauJoueur }: ProprietesEcr
         </div>
       ) : null}
 
-      <div className="liste-profils">
+      {/* Le prénom se tape à la place des cartes : rien ne défile, rien ne se touche derrière. */}
+      <div className="liste-profils" hidden={creationOuverte}>
         {liste.map((profil) => (
           <CarteProfil
             key={String(profil.id)}
             profil={profil}
+            compagnon={compagnons.get(String(profil.id)) ?? COMPAGNONS[0]}
             surChoix={choisir}
             surReglages={fixerReglagesPour}
           />
@@ -292,11 +267,14 @@ export function EcranProfils({ surAccesParent, surNouveauJoueur }: ProprietesEcr
             onClick={() => fixerCreationOuverte(true)}
             aria-label="Créer un nouveau joueur"
           >
-            <span className="nouveau-profil__ciel" aria-hidden="true">
+            <span className="nouveau-profil__paysage" aria-hidden="true">
+              <img className="portrait-profil" alt="" draggable={false} src={urlAsset('assets/boutons/joueurs.webp')} />
               <span className="nouveau-profil__plus">+</span>
             </span>
-            <span className="titre carte-profil__prenom">Nouveau joueur</span>
-            <span className="carte-profil__appel">Commencer une aventure</span>
+            <span className="carte-profil__texte">
+              <span className="titre carte-profil__prenom">Nouveau joueur</span>
+              <span className="carte-profil__appel">Commencer une aventure</span>
+            </span>
           </button>
         </div>
       </div>

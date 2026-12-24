@@ -24,7 +24,7 @@
  */
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { mondeDeTest, profilDeTest } from './donnees-ecrans.js';
 
@@ -85,6 +85,7 @@ vi.mock('@client/api/client', async (importOriginal) => {
 });
 
 const { EcranProfils } = await import('@client/ecrans/EcranProfils');
+const { prechargerEcranNoeud } = await import('@client/ecrans/EcranNoeudDiffere');
 const { creerMagasin } = await import('@client/etat/magasin');
 const { FournisseurJeu } = await import('@client/etat/services');
 const { creerHaptiqueMuette } = await import('@client/gamefeel/haptique-navigateur');
@@ -147,6 +148,10 @@ async function monterEtAttendre(): Promise<Monte> {
   return monte;
 }
 
+// La pastille attend le module de l'exercice avant de partir. Son PREMIER import dépasse la seconde de
+// `waitFor` sur une machine chargée (rouge une fois sur deux le 24 décembre) : il se fait ici, une fois.
+beforeAll(async () => { await prechargerEcranNoeud(); }, 60_000);
+
 beforeEach(() => {
   creations.length = 0;
   demandesDeSortie.length = 0;
@@ -178,6 +183,9 @@ describe('la carte de profil RÉPOND au tap (M25)', () => {
       PROFILS.length
     );
     expect(document.querySelectorAll('.carte-profil__paysage')).toHaveLength(PROFILS.length);
+    // T90 : un compagnon par joueur, et jamais le même pour deux enfants.
+    const animaux = [...portraits].map((portrait) => portrait.getAttribute('src'));
+    expect(new Set(animaux).size).toBe(PROFILS.length);
     expect(document.querySelector('[data-profil="prf-1"] .carte-profil__appel')?.textContent).toBe(
       'Continuer l’aventure'
     );
