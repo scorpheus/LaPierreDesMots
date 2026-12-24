@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="La grande salle, à toi de placer">
+  <title>La grande salle, à toi de placer</title>
+  <desc>L’illustration cite-cartes, et les 5 endroits où l’enfant peut poser un dessin.</desc>
+  <g id="calque-fond">
+    <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,640 L0,640 Z"/>
+    <image data-fond-illustre="cite-cartes" href="/api/contenu/assets/assets/decors/exercices/cite-cartes.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
+    <path id="sur-table" class="zone" data-region-svg="sur-table" fill="none" fill-rule="evenodd" d="M420,310 L540,310 L540,430 L420,430 Z"/>
+    <path id="sous-table" class="zone" data-region-svg="sous-table" fill="none" fill-rule="evenodd" d="M290,452.5 L410,452.5 L410,572.5 L290,572.5 Z"/>
+    <path id="devant-table" class="zone" data-region-svg="devant-table" fill="none" fill-rule="evenodd" d="M560,518 L680,518 L680,638 L560,638 Z"/>
+    <path id="sur-livres" class="zone" data-region-svg="sur-livres" fill="none" fill-rule="evenodd" d="M10,337 L130,337 L130,457 L10,457 Z"/>
+    <path id="a-cote-plante" class="zone" data-region-svg="a-cote-plante" fill="none" fill-rule="evenodd" d="M825,360 L945,360 L945,480 L825,480 Z"/>
+  </g>
+  <g id="calque-trait" fill="none" stroke="#1B2440" stroke-width="4" opacity="0" aria-hidden="true">
+    <path class="trait" d="M0,640 L960,640"/>
+  </g>
+</svg>

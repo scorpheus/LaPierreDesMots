@@ -1,0 +1,303 @@
+{
+  "$commentaire": "T84, 23 décembre 2026. À VALIDER PAR LE PARENT avant d’être joué. Un exercice « placer » par région : il faut lire le petit mot (sur, dans, devant, à côté) pour choisir l’endroit.",
+  "id": "marais-jumeau-ponton-place-01",
+  "version": 1,
+  "titre": "Au bord du lac",
+  "competences": [
+    "comp.consigne.simple"
+  ],
+  "difficulte": 2,
+  "jeu": {
+    "moteur": "place",
+    "habillage": "marais.ponton-place",
+    "noeud": "marais-jumeau-44",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Place la grenouille sur le pont.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "grenouille",
+              "zone": "sur-pont"
+            }
+          ],
+          "motsCles": [
+            "grenouille",
+            "pont"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Place la vache devant le pont.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "vache",
+              "zone": "devant-pont"
+            }
+          ],
+          "motsCles": [
+            "vache",
+            "pont"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Place le lapin dans le bateau.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "lapin",
+              "zone": "dans-bateau"
+            }
+          ],
+          "motsCles": [
+            "lapin",
+            "bateau"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Place le cochon dans le lac.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "cochon",
+              "zone": "dans-lac"
+            }
+          ],
+          "motsCles": [
+            "cochon",
+            "lac"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "sur-pont",
+          "libelle": "le pont",
+          "polygone": [
+            [
+              405,
+              305.0
+            ],
+            [
+              525,
+              305.0
+            ],
+            [
+              525,
+              425.0
+            ],
+            [
+              405,
+              425.0
+            ]
+          ],
+          "centroide": [
+            465,
+            365.0
+          ],
+          "relation": "sur",
+          "ancre": "le pont",
+          "pose": [
+            465,
+            415
+          ]
+        },
+        {
+          "id": "devant-pont",
+          "libelle": "le pont",
+          "polygone": [
+            [
+              405,
+              493.0
+            ],
+            [
+              525,
+              493.0
+            ],
+            [
+              525,
+              613.0
+            ],
+            [
+              405,
+              613.0
+            ]
+          ],
+          "centroide": [
+            465,
+            553.0
+          ],
+          "relation": "devant",
+          "ancre": "le pont",
+          "pose": [
+            465,
+            618
+          ]
+        },
+        {
+          "id": "dans-bateau",
+          "libelle": "le bateau",
+          "polygone": [
+            [
+              715,
+              346.2
+            ],
+            [
+              835,
+              346.2
+            ],
+            [
+              835,
+              466.2
+            ],
+            [
+              715,
+              466.2
+            ]
+          ],
+          "centroide": [
+            775,
+            406.2
+          ],
+          "relation": "dans",
+          "ancre": "le bateau",
+          "pose": [
+            775,
+            455
+          ],
+          "cache": 0.25
+        },
+        {
+          "id": "devant-bateau",
+          "libelle": "le bateau",
+          "polygone": [
+            [
+              730,
+              510.0
+            ],
+            [
+              850,
+              510.0
+            ],
+            [
+              850,
+              630.0
+            ],
+            [
+              730,
+              630.0
+            ]
+          ],
+          "centroide": [
+            790,
+            570.0
+          ],
+          "relation": "devant",
+          "ancre": "le bateau",
+          "pose": [
+            790,
+            625
+          ]
+        },
+        {
+          "id": "dans-lac",
+          "libelle": "le lac",
+          "polygone": [
+            [
+              550,
+              186.5
+            ],
+            [
+              670,
+              186.5
+            ],
+            [
+              670,
+              306.5
+            ],
+            [
+              550,
+              306.5
+            ]
+          ],
+          "centroide": [
+            610,
+            246.5
+          ],
+          "relation": "dans",
+          "ancre": "le lac",
+          "pose": [
+            610,
+            285
+          ],
+          "cache": 0.3
+        }
+      ],
+      "reserve": [
+        {
+          "id": "grenouille",
+          "libelle": "la grenouille",
+          "asset": "assets/decoupes/grenouille.webp",
+          "taille": [
+            130,
+            100
+          ]
+        },
+        {
+          "id": "vache",
+          "libelle": "la vache",
+          "asset": "assets/decoupes/vache.webp",
+          "taille": [
+            150,
+            130
+          ]
+        },
+        {
+          "id": "lapin",
+          "libelle": "le lapin",
+          "asset": "assets/decoupes/lapin.webp",
+          "taille": [
+            110,
+            130
+          ]
+        },
+        {
+          "id": "cochon",
+          "libelle": "le cochon",
+          "asset": "assets/decoupes/cochon.webp",
+          "taille": [
+            130,
+            110
+          ]
+        },
+        {
+          "id": "cheval",
+          "libelle": "le cheval",
+          "asset": "assets/decoupes/cheval.webp",
+          "taille": [
+            150,
+            140
+          ]
+        }
+      ]
+    }
+  }
+}

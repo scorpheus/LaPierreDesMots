@@ -1,0 +1,99 @@
+{
+  "id": "galeries.echo-conte-place",
+  "moteurs": [
+    "place"
+  ],
+  "libelle": "La grotte, à toi de placer",
+  "region": "galeries",
+  "scene": {
+    "fichier": "habillages/galeries/echo-conte-place.svg",
+    "viewBox": "0 0 960 640",
+    "calques": [
+      {
+        "id": "calque-fond",
+        "role": "fond",
+        "regions": []
+      },
+      {
+        "id": "calque-zones",
+        "role": "coloriable",
+        "regions": [
+          {
+            "id": "sur-banc",
+            "libelle": "sur le banc",
+            "centroide": [
+              210,
+              237.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "devant-banc",
+            "libelle": "devant le banc",
+            "centroide": [
+              210,
+              385.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "a-cote-lampe",
+            "libelle": "à côté de la lampe",
+            "centroide": [
+              700,
+              383.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "dans-eau",
+            "libelle": "dans l’eau",
+            "centroide": [
+              730,
+              522.5
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "a-cote-eau",
+            "libelle": "à côté de l’eau",
+            "centroide": [
+              440,
+              545.0
+            ],
+            "surface": 14400
+          }
+        ]
+      },
+      {
+        "id": "calque-trait",
+        "role": "trait",
+        "regions": []
+      }
+    ]
+  },
+  "palette": {
+    "jetons": {},
+    "nuancier": [
+      "rouge",
+      "orange",
+      "jaune",
+      "vert",
+      "bleu",
+      "violet",
+      "rose",
+      "brun"
+    ]
+  },
+  "timings": {
+    "appuiMs": 60,
+    "relachementMs": 120,
+    "refusMs": 180,
+    "recolorationMs": 900,
+    "interEtoilesMs": 180
+  },
+  "sons": {
+    "ambiance": null,
+    "effets": {}
+  }
+}

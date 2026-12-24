@@ -1,0 +1,302 @@
+{
+  "$commentaire": "T84, 23 décembre 2026. À VALIDER PAR LE PARENT avant d’être joué. Un exercice « placer » par région : il faut lire le petit mot (sur, dans, devant, à côté) pour choisir l’endroit.",
+  "id": "foret-muette-pas-japonais-place-01",
+  "version": 1,
+  "titre": "Les amis de la forêt",
+  "competences": [
+    "comp.consigne.simple"
+  ],
+  "difficulte": 2,
+  "jeu": {
+    "moteur": "place",
+    "habillage": "foret.pas-japonais-place",
+    "noeud": "foret-muette-44",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Place le lapin devant le tronc.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "lapin",
+              "zone": "devant-tronc"
+            }
+          ],
+          "motsCles": [
+            "lapin",
+            "tronc"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Place la grenouille sur la pierre.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "grenouille",
+              "zone": "sur-pierre"
+            }
+          ],
+          "motsCles": [
+            "grenouille",
+            "pierre"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Place le renard à côté du champignon.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "renard",
+              "zone": "a-cote-champignon"
+            }
+          ],
+          "motsCles": [
+            "renard",
+            "champignon"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Place le hibou sur le tronc.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "hibou",
+              "zone": "sur-tronc"
+            }
+          ],
+          "motsCles": [
+            "hibou",
+            "tronc"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "sur-tronc",
+          "libelle": "le tronc",
+          "polygone": [
+            [
+              800,
+              360.0
+            ],
+            [
+              920,
+              360.0
+            ],
+            [
+              920,
+              480.0
+            ],
+            [
+              800,
+              480.0
+            ]
+          ],
+          "centroide": [
+            860,
+            420.0
+          ],
+          "relation": "sur",
+          "ancre": "le tronc",
+          "pose": [
+            860,
+            480
+          ]
+        },
+        {
+          "id": "devant-tronc",
+          "libelle": "le tronc",
+          "polygone": [
+            [
+              655,
+              509.0
+            ],
+            [
+              775,
+              509.0
+            ],
+            [
+              775,
+              629.0
+            ],
+            [
+              655,
+              629.0
+            ]
+          ],
+          "centroide": [
+            715,
+            569.0
+          ],
+          "relation": "devant",
+          "ancre": "le tronc",
+          "pose": [
+            715,
+            634
+          ]
+        },
+        {
+          "id": "sur-pierre",
+          "libelle": "la pierre",
+          "polygone": [
+            [
+              435,
+              298.0
+            ],
+            [
+              555,
+              298.0
+            ],
+            [
+              555,
+              418.0
+            ],
+            [
+              435,
+              418.0
+            ]
+          ],
+          "centroide": [
+            495,
+            358.0
+          ],
+          "relation": "sur",
+          "ancre": "la pierre",
+          "pose": [
+            495,
+            408
+          ]
+        },
+        {
+          "id": "a-cote-champignon",
+          "libelle": "à côté du champignon",
+          "polygone": [
+            [
+              145,
+              445.0
+            ],
+            [
+              265,
+              445.0
+            ],
+            [
+              265,
+              565.0
+            ],
+            [
+              145,
+              565.0
+            ]
+          ],
+          "centroide": [
+            205,
+            505.0
+          ],
+          "relation": "a-cote-de",
+          "ancre": "le champignon",
+          "pose": [
+            205,
+            570
+          ]
+        },
+        {
+          "id": "dans-eau",
+          "libelle": "l’eau",
+          "polygone": [
+            [
+              220,
+              219.5
+            ],
+            [
+              340,
+              219.5
+            ],
+            [
+              340,
+              339.5
+            ],
+            [
+              220,
+              339.5
+            ]
+          ],
+          "centroide": [
+            280,
+            279.5
+          ],
+          "relation": "dans",
+          "ancre": "l’eau",
+          "pose": [
+            280,
+            318
+          ],
+          "cache": 0.3
+        }
+      ],
+      "reserve": [
+        {
+          "id": "lapin",
+          "libelle": "le lapin",
+          "asset": "assets/decoupes/lapin.webp",
+          "taille": [
+            110,
+            130
+          ]
+        },
+        {
+          "id": "grenouille",
+          "libelle": "la grenouille",
+          "asset": "assets/decoupes/grenouille.webp",
+          "taille": [
+            130,
+            100
+          ]
+        },
+        {
+          "id": "renard",
+          "libelle": "le renard",
+          "asset": "assets/decoupes/renard.webp",
+          "taille": [
+            110,
+            130
+          ]
+        },
+        {
+          "id": "hibou",
+          "libelle": "le hibou",
+          "asset": "assets/decoupes/hibou.webp",
+          "taille": [
+            100,
+            120
+          ]
+        },
+        {
+          "id": "oiseau",
+          "libelle": "l’oiseau",
+          "asset": "assets/decoupes/oiseau.webp",
+          "taille": [
+            100,
+            90
+          ]
+        }
+      ]
+    }
+  }
+}

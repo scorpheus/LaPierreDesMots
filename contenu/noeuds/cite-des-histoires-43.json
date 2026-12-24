@@ -1,0 +1,10 @@
+{
+  "id": "cite-des-histoires-43",
+  "region": "cite-des-histoires",
+  "ordre": 26,
+  "exercice": "cite-des-histoires-cartes-place-01",
+  "prerequis": [
+    "cite-des-histoires-42"
+  ],
+  "temps": "maitrise"
+}

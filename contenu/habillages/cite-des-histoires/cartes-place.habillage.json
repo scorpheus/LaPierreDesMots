@@ -1,0 +1,99 @@
+{
+  "id": "cite.cartes-place",
+  "moteurs": [
+    "place"
+  ],
+  "libelle": "La grande salle, à toi de placer",
+  "region": "cite-des-histoires",
+  "scene": {
+    "fichier": "habillages/cite-des-histoires/cartes-place.svg",
+    "viewBox": "0 0 960 640",
+    "calques": [
+      {
+        "id": "calque-fond",
+        "role": "fond",
+        "regions": []
+      },
+      {
+        "id": "calque-zones",
+        "role": "coloriable",
+        "regions": [
+          {
+            "id": "sur-table",
+            "libelle": "sur la table",
+            "centroide": [
+              480,
+              370.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "sous-table",
+            "libelle": "sous la table",
+            "centroide": [
+              350,
+              512.5
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "devant-table",
+            "libelle": "devant la table",
+            "centroide": [
+              620,
+              578
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "sur-livres",
+            "libelle": "sur les livres",
+            "centroide": [
+              70,
+              397.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "a-cote-plante",
+            "libelle": "à côté de la plante",
+            "centroide": [
+              885,
+              420.0
+            ],
+            "surface": 14400
+          }
+        ]
+      },
+      {
+        "id": "calque-trait",
+        "role": "trait",
+        "regions": []
+      }
+    ]
+  },
+  "palette": {
+    "jetons": {},
+    "nuancier": [
+      "rouge",
+      "orange",
+      "jaune",
+      "vert",
+      "bleu",
+      "violet",
+      "rose",
+      "brun"
+    ]
+  },
+  "timings": {
+    "appuiMs": 60,
+    "relachementMs": 120,
+    "refusMs": 180,
+    "recolorationMs": 900,
+    "interEtoilesMs": 180
+  },
+  "sons": {
+    "ambiance": null,
+    "effets": {}
+  }
+}

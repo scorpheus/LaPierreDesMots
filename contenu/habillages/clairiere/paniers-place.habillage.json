@@ -1,0 +1,108 @@
+{
+  "id": "clairiere.paniers-place",
+  "moteurs": [
+    "place"
+  ],
+  "libelle": "Les paniers dans l’herbe, à toi de placer",
+  "region": "clairiere",
+  "scene": {
+    "fichier": "habillages/clairiere/paniers-place.svg",
+    "viewBox": "0 0 960 640",
+    "calques": [
+      {
+        "id": "calque-fond",
+        "role": "fond",
+        "regions": []
+      },
+      {
+        "id": "calque-zones",
+        "role": "coloriable",
+        "regions": [
+          {
+            "id": "dans-panier-vert",
+            "libelle": "dans le panier vert",
+            "centroide": [
+              135,
+              363.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "devant-panier-vert",
+            "libelle": "devant le panier vert",
+            "centroide": [
+              135,
+              573.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "dans-bol",
+            "libelle": "dans le bol",
+            "centroide": [
+              652,
+              467.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "dans-panier-bleu",
+            "libelle": "dans le panier bleu",
+            "centroide": [
+              825,
+              366.2
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "devant-panier-bleu",
+            "libelle": "devant le panier bleu",
+            "centroide": [
+              825,
+              563.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "sur-herbe",
+            "libelle": "sur l’herbe",
+            "centroide": [
+              480,
+              330.0
+            ],
+            "surface": 14400
+          }
+        ]
+      },
+      {
+        "id": "calque-trait",
+        "role": "trait",
+        "regions": []
+      }
+    ]
+  },
+  "palette": {
+    "jetons": {},
+    "nuancier": [
+      "rouge",
+      "orange",
+      "jaune",
+      "vert",
+      "bleu",
+      "violet",
+      "rose",
+      "brun"
+    ]
+  },
+  "timings": {
+    "appuiMs": 60,
+    "relachementMs": 120,
+    "refusMs": 180,
+    "recolorationMs": 900,
+    "interEtoilesMs": 180
+  },
+  "sons": {
+    "ambiance": null,
+    "effets": {}
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "$commentaire": "T84, 23 décembre 2026. À VALIDER PAR LE PARENT avant d’être joué. Un exercice « placer » par région : il faut lire le petit mot (sur, dans, devant, à côté) pour choisir l’endroit.",
+  "id": "clairiere-paniers-place-01",
+  "version": 1,
+  "titre": "Les paniers dans l’herbe",
+  "competences": [
+    "comp.consigne.simple"
+  ],
+  "difficulte": 2,
+  "jeu": {
+    "moteur": "place",
+    "habillage": "clairiere.paniers-place",
+    "noeud": "clairiere-45",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Place la carotte dans le panier vert.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "carotte",
+              "zone": "dans-panier-vert"
+            }
+          ],
+          "motsCles": [
+            "carotte",
+            "panier"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Place le lapin devant le panier bleu.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "lapin",
+              "zone": "devant-panier-bleu"
+            }
+          ],
+          "motsCles": [
+            "lapin",
+            "panier"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Place le citron dans le bol.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "citron",
+              "zone": "dans-bol"
+            }
+          ],
+          "motsCles": [
+            "citron",
+            "bol"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Place le cochon sur l’herbe.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "cochon",
+              "zone": "sur-herbe"
+            }
+          ],
+          "motsCles": [
+            "cochon",
+            "herbe"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "dans-panier-vert",
+          "libelle": "le panier vert",
+          "polygone": [
+            [
+              75,
+              303.0
+            ],
+            [
+              195,
+              303.0
+            ],
+            [
+              195,
+              423.0
+            ],
+            [
+              75,
+              423.0
+            ]
+          ],
+          "centroide": [
+            135,
+            363.0
+          ],
+          "relation": "dans",
+          "ancre": "le panier vert",
+          "pose": [
+            135,
+            402
+          ],
+          "cache": 0.35
+        },
+        {
+          "id": "devant-panier-vert",
+          "libelle": "le panier vert",
+          "polygone": [
+            [
+              75,
+              513.0
+            ],
+            [
+              195,
+              513.0
+            ],
+            [
+              195,
+              633.0
+            ],
+            [
+              75,
+              633.0
+            ]
+          ],
+          "centroide": [
+            135,
+            573.0
+          ],
+          "relation": "devant",
+          "ancre": "le panier vert",
+          "pose": [
+            135,
+            628
+          ]
+        },
+        {
+          "id": "dans-bol",
+          "libelle": "le bol",
+          "polygone": [
+            [
+              592,
+              407.0
+            ],
+            [
+              712,
+              407.0
+            ],
+            [
+              712,
+              527.0
+            ],
+            [
+              592,
+              527.0
+            ]
+          ],
+          "centroide": [
+            652,
+            467.0
+          ],
+          "relation": "dans",
+          "ancre": "le bol",
+          "pose": [
+            652,
+            502
+          ],
+          "cache": 0.3
+        },
+        {
+          "id": "dans-panier-bleu",
+          "libelle": "le panier bleu",
+          "polygone": [
+            [
+              765,
+              306.2
+            ],
+            [
+              885,
+              306.2
+            ],
+            [
+              885,
+              426.2
+            ],
+            [
+              765,
+              426.2
+            ]
+          ],
+          "centroide": [
+            825,
+            366.2
+          ],
+          "relation": "dans",
+          "ancre": "le panier bleu",
+          "pose": [
+            825,
+            402
+          ],
+          "cache": 0.35
+        },
+        {
+          "id": "devant-panier-bleu",
+          "libelle": "le panier bleu",
+          "polygone": [
+            [
+              765,
+              503.0
+            ],
+            [
+              885,
+              503.0
+            ],
+            [
+              885,
+              623.0
+            ],
+            [
+              765,
+              623.0
+            ]
+          ],
+          "centroide": [
+            825,
+            563.0
+          ],
+          "relation": "devant",
+          "ancre": "le panier bleu",
+          "pose": [
+            825,
+            628
+          ]
+        },
+        {
+          "id": "sur-herbe",
+          "libelle": "l’herbe",
+          "polygone": [
+            [
+              420,
+              270.0
+            ],
+            [
+              540,
+              270.0
+            ],
+            [
+              540,
+              390.0
+            ],
+            [
+              420,
+              390.0
+            ]
+          ],
+          "centroide": [
+            480,
+            330.0
+          ],
+          "relation": "sur",
+          "ancre": "l’herbe",
+          "pose": [
+            480,
+            385
+          ]
+        }
+      ],
+      "reserve": [
+        {
+          "id": "carotte",
+          "libelle": "la carotte",
+          "asset": "assets/decoupes/carotte.webp",
+          "taille": [
+            100,
+            120
+          ]
+        },
+        {
+          "id": "lapin",
+          "libelle": "le lapin",
+          "asset": "assets/decoupes/lapin.webp",
+          "taille": [
+            110,
+            130
+          ]
+        },
+        {
+          "id": "citron",
+          "libelle": "le citron",
+          "asset": "assets/decoupes/citron.webp",
+          "taille": [
+            100,
+            100
+          ]
+        },
+        {
+          "id": "cochon",
+          "libelle": "le cochon",
+          "asset": "assets/decoupes/cochon.webp",
+          "taille": [
+            140,
+            110
+          ]
+        },
+        {
+          "id": "tomate",
+          "libelle": "la tomate",
+          "asset": "assets/decoupes/tomate.webp",
+          "taille": [
+            100,
+            100
+          ]
+        }
+      ]
+    }
+  }
+}

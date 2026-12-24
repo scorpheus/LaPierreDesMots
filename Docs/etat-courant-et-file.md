@@ -11,7 +11,8 @@ direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, vérifiée sur le vrai
 Contrôlé : 3 868 tests Vitest, 423 mises en page de tablette, environ 690 parcours sur le nouveau client.
 Reste à faire :
 - `npm run verifier` complet en fin de séance, puis l'essai du parent sur la tablette ;
-- T84 : six exercices à placer en brouillon, à ajouter après l'accord du parent sur leurs phrases ;
+- T84 : les six exercices à placer sont dans le jeu depuis le 24 décembre (« Oui ajoute »), un à la fin de chaque
+  région, 132 exercices en tout. Une région déjà finie garde son Éclat et propose ce nouvel exercice ;
 - 55 images à faire avec Gemini, prompts et noms dans [prompts-images-gemini.md](prompts-images-gemini.md) ;
 - `main` non poussé : références visuelles et une phrase attendent le parent, et les nouveaux écrans changent aussi
   les références de la carte.

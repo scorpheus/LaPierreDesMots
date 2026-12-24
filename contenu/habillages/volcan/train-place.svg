@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="Le train du volcan, à toi de placer">
+  <title>Le train du volcan, à toi de placer</title>
+  <desc>L’illustration volcan-train, et les 5 endroits où l’enfant peut poser un dessin.</desc>
+  <g id="calque-fond">
+    <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,640 L0,640 Z"/>
+    <image data-fond-illustre="volcan-train" href="/api/contenu/assets/assets/decors/exercices/volcan-train.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
+    <path id="sur-train" class="zone" data-region-svg="sur-train" fill="none" fill-rule="evenodd" d="M580,196 L700,196 L700,316 L580,316 Z"/>
+    <path id="devant-train" class="zone" data-region-svg="devant-train" fill="none" fill-rule="evenodd" d="M430,305 L550,305 L550,425 L430,425 Z"/>
+    <path id="dans-wagon" class="zone" data-region-svg="dans-wagon" fill="none" fill-rule="evenodd" d="M722,228.2 L842,228.2 L842,348.2 L722,348.2 Z"/>
+    <path id="sur-montagne" class="zone" data-region-svg="sur-montagne" fill="none" fill-rule="evenodd" d="M340,195 L460,195 L460,315 L340,315 Z"/>
+    <path id="a-cote-montagne" class="zone" data-region-svg="a-cote-montagne" fill="none" fill-rule="evenodd" d="M215,280 L335,280 L335,400 L215,400 Z"/>
+  </g>
+  <g id="calque-trait" fill="none" stroke="#1B2440" stroke-width="4" opacity="0" aria-hidden="true">
+    <path class="trait" d="M0,640 L960,640"/>
+  </g>
+</svg>

@@ -1,0 +1,301 @@
+{
+  "$commentaire": "T84, 23 décembre 2026. À VALIDER PAR LE PARENT avant d’être joué. Un exercice « placer » par région : il faut lire le petit mot (sur, dans, devant, à côté) pour choisir l’endroit.",
+  "id": "cite-des-histoires-cartes-place-01",
+  "version": 1,
+  "titre": "Range la grande salle",
+  "competences": [
+    "comp.consigne.simple"
+  ],
+  "difficulte": 2,
+  "jeu": {
+    "moteur": "place",
+    "habillage": "cite.cartes-place",
+    "noeud": "cite-des-histoires-43",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Place le pain sur la table.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "pain",
+              "zone": "sur-table"
+            }
+          ],
+          "motsCles": [
+            "pain",
+            "table"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Place le lapin sous la table.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "lapin",
+              "zone": "sous-table"
+            }
+          ],
+          "motsCles": [
+            "lapin",
+            "table"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Place le cartable à côté de la plante.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "cartable",
+              "zone": "a-cote-plante"
+            }
+          ],
+          "motsCles": [
+            "cartable",
+            "plante"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Place l’oiseau sur les livres.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "oiseau",
+              "zone": "sur-livres"
+            }
+          ],
+          "motsCles": [
+            "oiseau",
+            "livres"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "sur-table",
+          "libelle": "la table",
+          "polygone": [
+            [
+              420,
+              310.0
+            ],
+            [
+              540,
+              310.0
+            ],
+            [
+              540,
+              430.0
+            ],
+            [
+              420,
+              430.0
+            ]
+          ],
+          "centroide": [
+            480,
+            370.0
+          ],
+          "relation": "sur",
+          "ancre": "la table",
+          "pose": [
+            480,
+            415
+          ]
+        },
+        {
+          "id": "sous-table",
+          "libelle": "la table",
+          "polygone": [
+            [
+              290,
+              452.5
+            ],
+            [
+              410,
+              452.5
+            ],
+            [
+              410,
+              572.5
+            ],
+            [
+              290,
+              572.5
+            ]
+          ],
+          "centroide": [
+            350,
+            512.5
+          ],
+          "relation": "sous",
+          "ancre": "la table",
+          "pose": [
+            350,
+            565
+          ]
+        },
+        {
+          "id": "devant-table",
+          "libelle": "la table",
+          "polygone": [
+            [
+              560,
+              518
+            ],
+            [
+              680,
+              518
+            ],
+            [
+              680,
+              638
+            ],
+            [
+              560,
+              638
+            ]
+          ],
+          "centroide": [
+            620,
+            578
+          ],
+          "relation": "devant",
+          "ancre": "la table",
+          "pose": [
+            620,
+            634
+          ]
+        },
+        {
+          "id": "sur-livres",
+          "libelle": "les livres",
+          "polygone": [
+            [
+              10,
+              337.0
+            ],
+            [
+              130,
+              337.0
+            ],
+            [
+              130,
+              457.0
+            ],
+            [
+              10,
+              457.0
+            ]
+          ],
+          "centroide": [
+            70,
+            397.0
+          ],
+          "relation": "sur",
+          "ancre": "les livres",
+          "pose": [
+            70,
+            442
+          ]
+        },
+        {
+          "id": "a-cote-plante",
+          "libelle": "à côté de la plante",
+          "polygone": [
+            [
+              825,
+              360.0
+            ],
+            [
+              945,
+              360.0
+            ],
+            [
+              945,
+              480.0
+            ],
+            [
+              825,
+              480.0
+            ]
+          ],
+          "centroide": [
+            885,
+            420.0
+          ],
+          "relation": "a-cote-de",
+          "ancre": "la plante",
+          "pose": [
+            885,
+            475
+          ]
+        }
+      ],
+      "reserve": [
+        {
+          "id": "pain",
+          "libelle": "le pain",
+          "asset": "assets/decoupes/pain.webp",
+          "taille": [
+            130,
+            90
+          ]
+        },
+        {
+          "id": "lapin",
+          "libelle": "le lapin",
+          "asset": "assets/decoupes/lapin.webp",
+          "taille": [
+            95,
+            105
+          ]
+        },
+        {
+          "id": "cartable",
+          "libelle": "le cartable",
+          "asset": "assets/decoupes/cartable.webp",
+          "taille": [
+            120,
+            110
+          ]
+        },
+        {
+          "id": "oiseau",
+          "libelle": "l’oiseau",
+          "asset": "assets/decoupes/oiseau.webp",
+          "taille": [
+            100,
+            90
+          ]
+        },
+        {
+          "id": "carotte",
+          "libelle": "la carotte",
+          "asset": "assets/decoupes/carotte.webp",
+          "taille": [
+            90,
+            110
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -248,11 +248,11 @@ describe('chemin', () => {
 describe('chaque partie a sa disposition, et une seule', () => {
   const MELANGES = de('phrase', 'chrono', 'assemble', 'histoire', 'grave', 'paires', 'tri', 'chemin');
 
-  it('la population est complète : 97 exercices sur les 126 livrés', () => {
-    // Les 29 autres : place 1, colorie 8 (`melange-ordres-de-plateau.test.ts`), attrape 8
+  it('la population est complète : 97 exercices sur les 132 livrés', () => {
+    // Les 35 autres : place 7, colorie 8 (`melange-ordres-de-plateau.test.ts`), attrape 8
     // (`MoteurAttrapeMelange.test.tsx`), éclair 9
     // (`eclair-ordre-options.test.ts`), tracé 2 et coloriage libre 1, où il n'y a rien à mélanger.
-    expect(EXERCICES).toHaveLength(126);
+    expect(EXERCICES).toHaveLength(132);
     expect(MELANGES).toHaveLength(97);
   });
 

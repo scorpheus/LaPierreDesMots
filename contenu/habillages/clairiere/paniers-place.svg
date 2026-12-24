@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="Les paniers dans l’herbe, à toi de placer">
+  <title>Les paniers dans l’herbe, à toi de placer</title>
+  <desc>L’illustration clairiere-paniers, et les 6 endroits où l’enfant peut poser un dessin.</desc>
+  <g id="calque-fond">
+    <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,640 L0,640 Z"/>
+    <image data-fond-illustre="clairiere-paniers" href="/api/contenu/assets/assets/decors/exercices/clairiere-paniers.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
+    <path id="dans-panier-vert" class="zone" data-region-svg="dans-panier-vert" fill="none" fill-rule="evenodd" d="M75,303 L195,303 L195,423 L75,423 Z"/>
+    <path id="devant-panier-vert" class="zone" data-region-svg="devant-panier-vert" fill="none" fill-rule="evenodd" d="M75,513 L195,513 L195,633 L75,633 Z"/>
+    <path id="dans-bol" class="zone" data-region-svg="dans-bol" fill="none" fill-rule="evenodd" d="M592,407 L712,407 L712,527 L592,527 Z"/>
+    <path id="dans-panier-bleu" class="zone" data-region-svg="dans-panier-bleu" fill="none" fill-rule="evenodd" d="M765,306.2 L885,306.2 L885,426.2 L765,426.2 Z"/>
+    <path id="devant-panier-bleu" class="zone" data-region-svg="devant-panier-bleu" fill="none" fill-rule="evenodd" d="M765,503 L885,503 L885,623 L765,623 Z"/>
+    <path id="sur-herbe" class="zone" data-region-svg="sur-herbe" fill="none" fill-rule="evenodd" d="M420,270 L540,270 L540,390 L420,390 Z"/>
+  </g>
+  <g id="calque-trait" fill="none" stroke="#1B2440" stroke-width="4" opacity="0" aria-hidden="true">
+    <path class="trait" d="M0,640 L960,640"/>
+  </g>
+</svg>

@@ -1,0 +1,302 @@
+{
+  "$commentaire": "T84, 23 décembre 2026. À VALIDER PAR LE PARENT avant d’être joué. Un exercice « placer » par région : il faut lire le petit mot (sur, dans, devant, à côté) pour choisir l’endroit.",
+  "id": "volcan-train-place-01",
+  "version": 1,
+  "titre": "Le petit train du volcan",
+  "competences": [
+    "comp.consigne.simple"
+  ],
+  "difficulte": 2,
+  "jeu": {
+    "moteur": "place",
+    "habillage": "volcan.train-place",
+    "noeud": "volcan-44",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Place le cheval devant le train.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "cheval",
+              "zone": "devant-train"
+            }
+          ],
+          "motsCles": [
+            "cheval",
+            "train"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Place la vache à côté de la petite montagne.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "vache",
+              "zone": "a-cote-montagne"
+            }
+          ],
+          "motsCles": [
+            "vache",
+            "petite"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Place le cochon dans le wagon rouge.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "cochon",
+              "zone": "dans-wagon"
+            }
+          ],
+          "motsCles": [
+            "cochon",
+            "wagon"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Place l’oiseau sur le train.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "oiseau",
+              "zone": "sur-train"
+            }
+          ],
+          "motsCles": [
+            "oiseau",
+            "train"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "sur-train",
+          "libelle": "le train",
+          "polygone": [
+            [
+              580,
+              196.0
+            ],
+            [
+              700,
+              196.0
+            ],
+            [
+              700,
+              316.0
+            ],
+            [
+              580,
+              316.0
+            ]
+          ],
+          "centroide": [
+            640,
+            256.0
+          ],
+          "relation": "sur",
+          "ancre": "le train",
+          "pose": [
+            640,
+            301
+          ]
+        },
+        {
+          "id": "devant-train",
+          "libelle": "le train",
+          "polygone": [
+            [
+              430,
+              305.0
+            ],
+            [
+              550,
+              305.0
+            ],
+            [
+              550,
+              425.0
+            ],
+            [
+              430,
+              425.0
+            ]
+          ],
+          "centroide": [
+            490,
+            365.0
+          ],
+          "relation": "devant",
+          "ancre": "le train",
+          "pose": [
+            490,
+            425
+          ]
+        },
+        {
+          "id": "dans-wagon",
+          "libelle": "le wagon rouge",
+          "polygone": [
+            [
+              722,
+              228.2
+            ],
+            [
+              842,
+              228.2
+            ],
+            [
+              842,
+              348.2
+            ],
+            [
+              722,
+              348.2
+            ]
+          ],
+          "centroide": [
+            782,
+            288.2
+          ],
+          "relation": "dans",
+          "ancre": "le wagon rouge",
+          "pose": [
+            782,
+            322
+          ],
+          "cache": 0.25
+        },
+        {
+          "id": "sur-montagne",
+          "libelle": "la petite montagne",
+          "polygone": [
+            [
+              340,
+              195.0
+            ],
+            [
+              460,
+              195.0
+            ],
+            [
+              460,
+              315.0
+            ],
+            [
+              340,
+              315.0
+            ]
+          ],
+          "centroide": [
+            400,
+            255.0
+          ],
+          "relation": "sur",
+          "ancre": "la petite montagne",
+          "pose": [
+            400,
+            310
+          ]
+        },
+        {
+          "id": "a-cote-montagne",
+          "libelle": "à côté de la petite montagne",
+          "polygone": [
+            [
+              215,
+              280.0
+            ],
+            [
+              335,
+              280.0
+            ],
+            [
+              335,
+              400.0
+            ],
+            [
+              215,
+              400.0
+            ]
+          ],
+          "centroide": [
+            275,
+            340.0
+          ],
+          "relation": "a-cote-de",
+          "ancre": "la petite montagne",
+          "pose": [
+            275,
+            400
+          ]
+        }
+      ],
+      "reserve": [
+        {
+          "id": "cheval",
+          "libelle": "le cheval",
+          "asset": "assets/decoupes/cheval.webp",
+          "taille": [
+            130,
+            120
+          ]
+        },
+        {
+          "id": "vache",
+          "libelle": "la vache",
+          "asset": "assets/decoupes/vache.webp",
+          "taille": [
+            140,
+            120
+          ]
+        },
+        {
+          "id": "cochon",
+          "libelle": "le cochon",
+          "asset": "assets/decoupes/cochon.webp",
+          "taille": [
+            110,
+            90
+          ]
+        },
+        {
+          "id": "oiseau",
+          "libelle": "l’oiseau",
+          "asset": "assets/decoupes/oiseau.webp",
+          "taille": [
+            100,
+            90
+          ]
+        },
+        {
+          "id": "lapin",
+          "libelle": "le lapin",
+          "asset": "assets/decoupes/lapin.webp",
+          "taille": [
+            90,
+            110
+          ]
+        }
+      ]
+    }
+  }
+}

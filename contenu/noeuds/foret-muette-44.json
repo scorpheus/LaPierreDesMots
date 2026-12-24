@@ -1,0 +1,10 @@
+{
+  "id": "foret-muette-44",
+  "region": "foret-muette",
+  "ordre": 21,
+  "exercice": "foret-muette-pas-japonais-place-01",
+  "prerequis": [
+    "foret-muette-43"
+  ],
+  "temps": "maitrise"
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="Le bord du lac, à toi de placer">
+  <title>Le bord du lac, à toi de placer</title>
+  <desc>L’illustration marais-ponton, et les 5 endroits où l’enfant peut poser un dessin.</desc>
+  <g id="calque-fond">
+    <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,640 L0,640 Z"/>
+    <image data-fond-illustre="marais-ponton" href="/api/contenu/assets/assets/decors/exercices/marais-ponton.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
+    <path id="sur-pont" class="zone" data-region-svg="sur-pont" fill="none" fill-rule="evenodd" d="M405,305 L525,305 L525,425 L405,425 Z"/>
+    <path id="devant-pont" class="zone" data-region-svg="devant-pont" fill="none" fill-rule="evenodd" d="M405,493 L525,493 L525,613 L405,613 Z"/>
+    <path id="dans-bateau" class="zone" data-region-svg="dans-bateau" fill="none" fill-rule="evenodd" d="M715,346.2 L835,346.2 L835,466.2 L715,466.2 Z"/>
+    <path id="devant-bateau" class="zone" data-region-svg="devant-bateau" fill="none" fill-rule="evenodd" d="M730,510 L850,510 L850,630 L730,630 Z"/>
+    <path id="dans-lac" class="zone" data-region-svg="dans-lac" fill="none" fill-rule="evenodd" d="M550,186.5 L670,186.5 L670,306.5 L550,306.5 Z"/>
+  </g>
+  <g id="calque-trait" fill="none" stroke="#1B2440" stroke-width="4" opacity="0" aria-hidden="true">
+    <path class="trait" d="M0,640 L960,640"/>
+  </g>
+</svg>

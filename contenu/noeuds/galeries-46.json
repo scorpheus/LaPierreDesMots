@@ -1,0 +1,10 @@
+{
+  "id": "galeries-46",
+  "region": "galeries",
+  "ordre": 22,
+  "exercice": "galeries-echo-conte-place-01",
+  "prerequis": [
+    "galeries-45"
+  ],
+  "temps": "maitrise"
+}

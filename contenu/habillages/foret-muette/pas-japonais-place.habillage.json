@@ -1,0 +1,99 @@
+{
+  "id": "foret.pas-japonais-place",
+  "moteurs": [
+    "place"
+  ],
+  "libelle": "Le chemin de pierres, à toi de placer",
+  "region": "foret-muette",
+  "scene": {
+    "fichier": "habillages/foret-muette/pas-japonais-place.svg",
+    "viewBox": "0 0 960 640",
+    "calques": [
+      {
+        "id": "calque-fond",
+        "role": "fond",
+        "regions": []
+      },
+      {
+        "id": "calque-zones",
+        "role": "coloriable",
+        "regions": [
+          {
+            "id": "sur-tronc",
+            "libelle": "sur le tronc",
+            "centroide": [
+              860,
+              420.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "devant-tronc",
+            "libelle": "devant le tronc",
+            "centroide": [
+              715,
+              569.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "sur-pierre",
+            "libelle": "sur la pierre",
+            "centroide": [
+              495,
+              358.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "a-cote-champignon",
+            "libelle": "à côté du champignon",
+            "centroide": [
+              205,
+              505.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "dans-eau",
+            "libelle": "dans l’eau",
+            "centroide": [
+              280,
+              279.5
+            ],
+            "surface": 14400
+          }
+        ]
+      },
+      {
+        "id": "calque-trait",
+        "role": "trait",
+        "regions": []
+      }
+    ]
+  },
+  "palette": {
+    "jetons": {},
+    "nuancier": [
+      "rouge",
+      "orange",
+      "jaune",
+      "vert",
+      "bleu",
+      "violet",
+      "rose",
+      "brun"
+    ]
+  },
+  "timings": {
+    "appuiMs": 60,
+    "relachementMs": 120,
+    "refusMs": 180,
+    "recolorationMs": 900,
+    "interEtoilesMs": 180
+  },
+  "sons": {
+    "ambiance": null,
+    "effets": {}
+  }
+}

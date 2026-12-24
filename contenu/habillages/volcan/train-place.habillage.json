@@ -1,0 +1,99 @@
+{
+  "id": "volcan.train-place",
+  "moteurs": [
+    "place"
+  ],
+  "libelle": "Le train du volcan, à toi de placer",
+  "region": "volcan",
+  "scene": {
+    "fichier": "habillages/volcan/train-place.svg",
+    "viewBox": "0 0 960 640",
+    "calques": [
+      {
+        "id": "calque-fond",
+        "role": "fond",
+        "regions": []
+      },
+      {
+        "id": "calque-zones",
+        "role": "coloriable",
+        "regions": [
+          {
+            "id": "sur-train",
+            "libelle": "sur le train",
+            "centroide": [
+              640,
+              256.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "devant-train",
+            "libelle": "devant le train",
+            "centroide": [
+              490,
+              365.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "dans-wagon",
+            "libelle": "dans le wagon rouge",
+            "centroide": [
+              782,
+              288.2
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "sur-montagne",
+            "libelle": "sur la petite montagne",
+            "centroide": [
+              400,
+              255.0
+            ],
+            "surface": 14400
+          },
+          {
+            "id": "a-cote-montagne",
+            "libelle": "à côté de la petite montagne",
+            "centroide": [
+              275,
+              340.0
+            ],
+            "surface": 14400
+          }
+        ]
+      },
+      {
+        "id": "calque-trait",
+        "role": "trait",
+        "regions": []
+      }
+    ]
+  },
+  "palette": {
+    "jetons": {},
+    "nuancier": [
+      "rouge",
+      "orange",
+      "jaune",
+      "vert",
+      "bleu",
+      "violet",
+      "rose",
+      "brun"
+    ]
+  },
+  "timings": {
+    "appuiMs": 60,
+    "relachementMs": 120,
+    "refusMs": 180,
+    "recolorationMs": 900,
+    "interEtoilesMs": 180
+  },
+  "sons": {
+    "ambiance": null,
+    "effets": {}
+  }
+}

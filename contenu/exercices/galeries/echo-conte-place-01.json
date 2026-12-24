@@ -1,0 +1,302 @@
+{
+  "$commentaire": "T84, 23 décembre 2026. À VALIDER PAR LE PARENT avant d’être joué. Un exercice « placer » par région : il faut lire le petit mot (sur, dans, devant, à côté) pour choisir l’endroit.",
+  "id": "galeries-echo-conte-place-01",
+  "version": 1,
+  "titre": "Les amis dans la grotte",
+  "competences": [
+    "comp.consigne.simple"
+  ],
+  "difficulte": 2,
+  "jeu": {
+    "moteur": "place",
+    "habillage": "galeries.echo-conte-place",
+    "noeud": "galeries-46",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Place le hibou sur le banc.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "hibou",
+              "zone": "sur-banc"
+            }
+          ],
+          "motsCles": [
+            "hibou",
+            "banc"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Place l’ours devant le banc.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "ours",
+              "zone": "devant-banc"
+            }
+          ],
+          "motsCles": [
+            "ours",
+            "banc"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Place la grenouille dans l’eau.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "grenouille",
+              "zone": "dans-eau"
+            }
+          ],
+          "motsCles": [
+            "grenouille",
+            "eau"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Place le lapin à côté de la lampe.",
+          "forme": "imperative",
+          "audio": null,
+          "depots": [
+            {
+              "element": "lapin",
+              "zone": "a-cote-lampe"
+            }
+          ],
+          "motsCles": [
+            "lapin",
+            "lampe"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "sur-banc",
+          "libelle": "le banc",
+          "polygone": [
+            [
+              150,
+              177.0
+            ],
+            [
+              270,
+              177.0
+            ],
+            [
+              270,
+              297.0
+            ],
+            [
+              150,
+              297.0
+            ]
+          ],
+          "centroide": [
+            210,
+            237.0
+          ],
+          "relation": "sur",
+          "ancre": "le banc",
+          "pose": [
+            210,
+            297
+          ]
+        },
+        {
+          "id": "devant-banc",
+          "libelle": "le banc",
+          "polygone": [
+            [
+              150,
+              325.0
+            ],
+            [
+              270,
+              325.0
+            ],
+            [
+              270,
+              445.0
+            ],
+            [
+              150,
+              445.0
+            ]
+          ],
+          "centroide": [
+            210,
+            385.0
+          ],
+          "relation": "devant",
+          "ancre": "le banc",
+          "pose": [
+            210,
+            450
+          ]
+        },
+        {
+          "id": "a-cote-lampe",
+          "libelle": "à côté de la lampe",
+          "polygone": [
+            [
+              640,
+              323.0
+            ],
+            [
+              760,
+              323.0
+            ],
+            [
+              760,
+              443.0
+            ],
+            [
+              640,
+              443.0
+            ]
+          ],
+          "centroide": [
+            700,
+            383.0
+          ],
+          "relation": "a-cote-de",
+          "ancre": "la lampe",
+          "pose": [
+            700,
+            448
+          ]
+        },
+        {
+          "id": "dans-eau",
+          "libelle": "l’eau",
+          "polygone": [
+            [
+              670,
+              462.5
+            ],
+            [
+              790,
+              462.5
+            ],
+            [
+              790,
+              582.5
+            ],
+            [
+              670,
+              582.5
+            ]
+          ],
+          "centroide": [
+            730,
+            522.5
+          ],
+          "relation": "dans",
+          "ancre": "l’eau",
+          "pose": [
+            730,
+            560
+          ],
+          "cache": 0.25
+        },
+        {
+          "id": "a-cote-eau",
+          "libelle": "à côté de l’eau",
+          "polygone": [
+            [
+              380,
+              485.0
+            ],
+            [
+              500,
+              485.0
+            ],
+            [
+              500,
+              605.0
+            ],
+            [
+              380,
+              605.0
+            ]
+          ],
+          "centroide": [
+            440,
+            545.0
+          ],
+          "relation": "a-cote-de",
+          "ancre": "l’eau",
+          "pose": [
+            440,
+            600
+          ]
+        }
+      ],
+      "reserve": [
+        {
+          "id": "hibou",
+          "libelle": "le hibou",
+          "asset": "assets/decoupes/hibou.webp",
+          "taille": [
+            100,
+            120
+          ]
+        },
+        {
+          "id": "ours",
+          "libelle": "l’ours",
+          "asset": "assets/decoupes/ours.webp",
+          "taille": [
+            130,
+            130
+          ]
+        },
+        {
+          "id": "grenouille",
+          "libelle": "la grenouille",
+          "asset": "assets/decoupes/grenouille.webp",
+          "taille": [
+            130,
+            100
+          ]
+        },
+        {
+          "id": "lapin",
+          "libelle": "le lapin",
+          "asset": "assets/decoupes/lapin.webp",
+          "taille": [
+            110,
+            130
+          ]
+        },
+        {
+          "id": "renard",
+          "libelle": "le renard",
+          "asset": "assets/decoupes/renard.webp",
+          "taille": [
+            110,
+            130
+          ]
+        }
+      ]
+    }
+  }
+}

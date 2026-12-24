@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="La grotte, à toi de placer">
+  <title>La grotte, à toi de placer</title>
+  <desc>L’illustration galeries-echo-conte, et les 5 endroits où l’enfant peut poser un dessin.</desc>
+  <g id="calque-fond">
+    <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,640 L0,640 Z"/>
+    <image data-fond-illustre="galeries-echo-conte" href="/api/contenu/assets/assets/decors/exercices/galeries-echo-conte.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
+    <path id="sur-banc" class="zone" data-region-svg="sur-banc" fill="none" fill-rule="evenodd" d="M150,177 L270,177 L270,297 L150,297 Z"/>
+    <path id="devant-banc" class="zone" data-region-svg="devant-banc" fill="none" fill-rule="evenodd" d="M150,325 L270,325 L270,445 L150,445 Z"/>
+    <path id="a-cote-lampe" class="zone" data-region-svg="a-cote-lampe" fill="none" fill-rule="evenodd" d="M640,323 L760,323 L760,443 L640,443 Z"/>
+    <path id="dans-eau" class="zone" data-region-svg="dans-eau" fill="none" fill-rule="evenodd" d="M670,462.5 L790,462.5 L790,582.5 L670,582.5 Z"/>
+    <path id="a-cote-eau" class="zone" data-region-svg="a-cote-eau" fill="none" fill-rule="evenodd" d="M380,485 L500,485 L500,605 L380,605 Z"/>
+  </g>
+  <g id="calque-trait" fill="none" stroke="#1B2440" stroke-width="4" opacity="0" aria-hidden="true">
+    <path class="trait" d="M0,640 L960,640"/>
+  </g>
+</svg>

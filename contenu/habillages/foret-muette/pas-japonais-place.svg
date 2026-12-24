@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="Le chemin de pierres, à toi de placer">
+  <title>Le chemin de pierres, à toi de placer</title>
+  <desc>L’illustration foret-pas-japonais, et les 5 endroits où l’enfant peut poser un dessin.</desc>
+  <g id="calque-fond">
+    <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,640 L0,640 Z"/>
+    <image data-fond-illustre="foret-pas-japonais" href="/api/contenu/assets/assets/decors/exercices/foret-pas-japonais.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
+    <path id="sur-tronc" class="zone" data-region-svg="sur-tronc" fill="none" fill-rule="evenodd" d="M800,360 L920,360 L920,480 L800,480 Z"/>
+    <path id="devant-tronc" class="zone" data-region-svg="devant-tronc" fill="none" fill-rule="evenodd" d="M655,509 L775,509 L775,629 L655,629 Z"/>
+    <path id="sur-pierre" class="zone" data-region-svg="sur-pierre" fill="none" fill-rule="evenodd" d="M435,298 L555,298 L555,418 L435,418 Z"/>
+    <path id="a-cote-champignon" class="zone" data-region-svg="a-cote-champignon" fill="none" fill-rule="evenodd" d="M145,445 L265,445 L265,565 L145,565 Z"/>
+    <path id="dans-eau" class="zone" data-region-svg="dans-eau" fill="none" fill-rule="evenodd" d="M220,219.5 L340,219.5 L340,339.5 L220,339.5 Z"/>
+  </g>
+  <g id="calque-trait" fill="none" stroke="#1B2440" stroke-width="4" opacity="0" aria-hidden="true">
+    <path class="trait" d="M0,640 L960,640"/>
+  </g>
+</svg>

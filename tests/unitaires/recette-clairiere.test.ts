@@ -54,8 +54,9 @@ describe('recette rapide de la Clairière', () => {
 
   // 12 nœuds jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 4 (« Ajouter, garder »).
   // clairiere-20 est parti à la Cité le même jour (« met les dans la cité ») : 15.
-  it('couvre exactement les vingt nœuds, et une voix qui existe dit le bon texte', () => {
-    expect(exercices).toHaveLength(20);
+  // Le 24 déc. 2026, « Oui ajoute » du parent : un exercice « placer » de plus (T84), 21.
+  it('couvre exactement les vingt et un nœuds, et une voix qui existe dit le bon texte', () => {
+    expect(exercices).toHaveLength(21);
     const identifiants = new Set<string>();
     for (const exercice of exercices) {
       expect(identifiants.has(exercice.id), `${exercice.id} est dupliqué`).toBe(false);
