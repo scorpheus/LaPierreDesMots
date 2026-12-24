@@ -54,14 +54,14 @@
   min-block-size: var(--socle-cible);
   min-inline-size: var(--socle-cible);
   padding: 0.7rem 1.25rem;
-  border: 3px solid var(--trait, #1b2440);
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fff8d8 0%, #ffd86b 100%);
-  box-shadow: 0 5px 0 var(--trait, #1b2440), 0 9px 20px rgb(27 36 64 / 22%);
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--soleil);
+  box-shadow: var(--ombre-bd);
   color: var(--trait, #1b2440);
   font-family: var(--font-interface);
   font-size: var(--socle-texte-interface);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   cursor: pointer;
   pointer-events: auto;
@@ -75,7 +75,7 @@
 
 .commande-eclair:active {
   translate: 0 3px;
-  box-shadow: 0 2px 0 var(--trait, #1b2440), 0 5px 12px rgb(27 36 64 / 18%);
+  box-shadow: var(--ombre-bd-appui);
 }
 
 .commande-eclair-libelle-court { display: none; }

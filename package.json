@@ -30,7 +30,6 @@
     "qa:pwa": "node scripts/qa/recette-pwa-complete.mjs",
     "qa:apk": "node scripts/qa/recette-apk.mjs",
     "ingerer": "node scripts/ingerer.mjs",
-    "campement:dessiner": "node scripts/recomposer-campement.mjs",
     "coloriage:chaudron": "node scripts/coloriages/publier-chaudron.mjs",
     "profil:reinitialiser": "node scripts/reinitialiser-profil.mjs",
     "profil:recalculer": "node scripts/recalculer-projections.mjs",

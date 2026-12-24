@@ -93,7 +93,7 @@ export function TableauDansLeDecor({ tableau, animationsDesactivees }: {
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
-      {tableau.nuit === true ? <rect className="phrase-tableau__nuit" width={960} height={640} /> : null}
+      {tableau.nuit === true ? <rect className="phrase-tableau__nuit" x={-2000} y={-2000} width={4960} height={4640} /> : null}
       {tableau.dessins.map((dessin, rang) => (
         // La boîte est deux fois plus large que haute : le dessin garde ses proportions, calé en bas.
         <g key={rang} transform={`translate(${String(dessin.x)} ${String(dessin.y)}) scale(${dessin.miroir === true ? '-1' : '1'} 1)`}>

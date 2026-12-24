@@ -31,6 +31,7 @@ import { FenetreRecompense } from '../composants/FenetreRecompense.js';
 import { PortraitDeGobi } from '../composants/Gobi.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
 import { DessinButin } from '../monde/Butin.js';
+import { IMAGE_MONDE_COULEURS } from '../monde/images-monde.js';
 import { useEtatJeu, useMagasin, useServices } from '../etat/services.js';
 import { regionDansLaPhrase, regionRallumee } from '../monde/nom-region.js';
 import { noeudSuivant, repriseDeRegion } from '../monde/reprise.js';
@@ -653,7 +654,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
             <CadeauRegion
               titre={nomsRegionsOuvertes.join(', ')}
               regions={nomsRegionsOuvertes.join('|')}
-              illustration={<img src={urlAsset('assets/decors/carte-six-regions.png')}
+              illustration={<img src={urlAsset(IMAGE_MONDE_COULEURS)}
                 alt="La carte du monde" draggable={false} />}
               annonce={nomsRegionsOuvertes.length === 1
                 ? `Une nouvelle région s’ouvre : ${regionDansLaPhrase(nomsRegionsOuvertes[0] ?? '')} !`

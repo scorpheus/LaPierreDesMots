@@ -27,11 +27,8 @@ export interface ProprietesEcranCoffre {
   readonly surRetour?: () => void;
 }
 
-/**
- * Le fond du coffre. L'image « coffre-dedans » de `Docs/prompts-images-gemini.md` se pose en
- * remplaçant ce seul `null` par son chemin, par exemple `assets/coffre/coffre-dedans.webp`.
- */
-const FOND_COFFRE: string | null = null;
+/** Le dedans du coffre : ses bords de bois restent entiers sur tous les écrans (`border-image`). */
+const FOND_COFFRE = 'assets/coffre/coffre-dedans.webp';
 
 export function EcranCoffre({ monde: mondeInjecte = null, surRetour }: ProprietesEcranCoffre = {}): ReactElement {
   const magasin = useMagasin();
@@ -73,7 +70,7 @@ export function EcranCoffre({ monde: mondeInjecte = null, surRetour }: Propriete
 
   return (
     <main data-ecran="coffre" className="ecran-coffre"
-      style={FOND_COFFRE === null ? undefined : { backgroundImage: `url("${urlAsset(FOND_COFFRE)}")` }}>
+      style={{ borderImageSource: `url("${urlAsset(FOND_COFFRE)}")` }}>
       <header className="coffre-titre">
         <button type="button" className="cible coffre-retour" data-vers="campement" aria-label="Revenir au campement" onClick={surRetour}>
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M24 7 11 20l13 13" /></svg>

@@ -1,7 +1,7 @@
 {
   "$commentaire": "Campement V6 validé : fond raster 1586 × 992 sans feu ni papillon immobiles, trente zones tactiles calées et deux sprites séparés.",
   "scene": {
-    "fichier": "assets/campement/campement-v6.png",
+    "fichier": "assets/campement/campement-couche.webp",
     "viewBox": "0 0 1586 992"
   },
   "coloriageLibre": "galeries-12",
@@ -12,12 +12,8 @@
       "reaction": "replique",
       "animationUnique": true,
       "replique": "campement/tente",
-      "zone": [
-        600,
-        40,
-        620,
-        500
-      ]
+      "zone": [600, 40, 620, 500],
+      "zoneDebout": [250, 200, 690, 500]
     },
     {
       "id": "feu",
@@ -25,12 +21,8 @@
       "reaction": "replique",
       "animationUnique": true,
       "replique": "campement/feu",
-      "zone": [
-        670,
-        500,
-        250,
-        255
-      ]
+      "zone": [670, 500, 250, 255],
+      "zoneDebout": [510, 975, 255, 130]
     },
     {
       "id": "carte",
@@ -38,12 +30,8 @@
       "reaction": "replique",
       "animationUnique": true,
       "replique": "campement/carte",
-      "zone": [
-        75,
-        295,
-        355,
-        235
-      ]
+      "zone": [110, 330, 290, 235],
+      "zoneDebout": [30, 680, 310, 180]
     },
     {
       "id": "coffre",
@@ -51,12 +39,8 @@
       "reaction": "replique",
       "animationUnique": true,
       "replique": "campement/coffre",
-      "zone": [
-        125,
-        475,
-        275,
-        190
-      ]
+      "zone": [190, 505, 210, 165],
+      "zoneDebout": [125, 865, 200, 165]
     },
     {
       "id": "mur-des-noms",
@@ -64,12 +48,7 @@
       "reaction": "replique",
       "animationUnique": true,
       "replique": "campement/mur-des-noms",
-      "zone": [
-        0,
-        520,
-        170,
-        320
-      ]
+      "zone": [0, 520, 170, 320]
     },
     {
       "id": "chaudron",
@@ -77,12 +56,8 @@
       "reaction": "replique",
       "animationUnique": true,
       "replique": "campement/chaudron",
-      "zone": [
-        380,
-        420,
-        190,
-        190
-      ]
+      "zone": [405, 445, 170, 145],
+      "zoneDebout": [750, 725, 190, 190]
     },
     {
       "id": "lunette",
@@ -90,12 +65,7 @@
       "reaction": "replique",
       "animationUnique": true,
       "replique": "campement/lunette",
-      "zone": [
-        1110,
-        215,
-        255,
-        310
-      ]
+      "zone": [1120, 260, 180, 250]
     },
     {
       "id": "hamac-de-gobi",
@@ -103,12 +73,7 @@
       "reaction": "animation",
       "animationUnique": true,
       "replique": null,
-      "zone": [
-        1250,
-        170,
-        330,
-        300
-      ]
+      "zone": [1255, 255, 230, 215]
     },
     {
       "id": "banniere",
@@ -116,12 +81,8 @@
       "reaction": "animation",
       "animationUnique": true,
       "replique": null,
-      "zone": [
-        650,
-        60,
-        320,
-        130
-      ]
+      "zone": [1100, 140, 430, 120],
+      "zoneDebout": [300, 30, 400, 110]
     },
     {
       "id": "carillon",
@@ -129,12 +90,8 @@
       "reaction": "son",
       "animationUnique": true,
       "replique": null,
-      "zone": [
-        980,
-        100,
-        140,
-        290
-      ]
+      "zone": [965, 240, 70, 165],
+      "zoneDebout": [620, 430, 80, 150]
     },
     {
       "id": "marmite",
@@ -142,12 +99,7 @@
       "reaction": "son",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        1260,
-        455,
-        170,
-        170
-      ]
+      "zone": [1265, 490, 130, 130]
     },
     {
       "id": "tas-de-bois",
@@ -155,12 +107,8 @@
       "reaction": "son",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        1070,
-        430,
-        220,
-        150
-      ]
+      "zone": [1085, 455, 165, 120],
+      "zoneDebout": [740, 545, 80, 145]
     },
     {
       "id": "seau",
@@ -168,12 +116,7 @@
       "reaction": "son",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        570,
-        410,
-        135,
-        165
-      ]
+      "zone": [590, 460, 85, 80]
     },
     {
       "id": "lanterne",
@@ -181,12 +124,8 @@
       "reaction": "animation",
       "animationUnique": true,
       "replique": null,
-      "zone": [
-        1335,
-        650,
-        170,
-        300
-      ]
+      "zone": [1265, 650, 100, 165],
+      "zoneDebout": [535, 545, 70, 75]
     },
     {
       "id": "corde-a-linge",
@@ -194,12 +133,8 @@
       "reaction": "animation",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        130,
-        130,
-        540,
-        250
-      ]
+      "zone": [170, 205, 540, 150],
+      "zoneDebout": [105, 320, 300, 105]
     },
     {
       "id": "tabouret",
@@ -207,12 +142,7 @@
       "reaction": "son",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        430,
-        550,
-        190,
-        190
-      ]
+      "zone": [430, 600, 160, 135]
     },
     {
       "id": "panier-de-pommes",
@@ -220,12 +150,7 @@
       "reaction": "replique",
       "animationUnique": false,
       "replique": "campement/panier-de-pommes",
-      "zone": [
-        1060,
-        630,
-        275,
-        220
-      ]
+      "zone": [1085, 675, 185, 135]
     },
     {
       "id": "sac-de-graines",
@@ -233,12 +158,7 @@
       "reaction": "son",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        910,
-        340,
-        170,
-        160
-      ]
+      "zone": [910, 340, 170, 160]
     },
     {
       "id": "bocal-de-lucioles",
@@ -246,12 +166,7 @@
       "reaction": "animation",
       "animationUnique": true,
       "replique": null,
-      "zone": [
-        1440,
-        700,
-        140,
-        285
-      ]
+      "zone": [1455, 760, 120, 180]
     },
     {
       "id": "livre-ouvert",
@@ -259,12 +174,8 @@
       "reaction": "replique",
       "animationUnique": false,
       "replique": "campement/livre-ouvert",
-      "zone": [
-        500,
-        680,
-        330,
-        210
-      ]
+      "zone": [545, 705, 250, 110],
+      "zoneDebout": [615, 565, 95, 70]
     },
     {
       "id": "plume-et-encrier",
@@ -272,12 +183,7 @@
       "reaction": "son",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        760,
-        660,
-        190,
-        220
-      ]
+      "zone": [800, 705, 155, 115]
     },
     {
       "id": "galets-empiles",
@@ -285,12 +191,7 @@
       "reaction": "son",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        830,
-        805,
-        150,
-        175
-      ]
+      "zone": [830, 805, 150, 175]
     },
     {
       "id": "champignon",
@@ -298,12 +199,7 @@
       "reaction": "animation",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        250,
-        690,
-        160,
-        230
-      ]
+      "zone": [250, 690, 160, 230]
     },
     {
       "id": "buisson",
@@ -311,12 +207,8 @@
       "reaction": "animation",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        0,
-        730,
-        270,
-        260
-      ]
+      "zone": [0, 730, 270, 260],
+      "zoneDebout": [110, 500, 170, 110]
     },
     {
       "id": "fleur-bleue",
@@ -324,12 +216,8 @@
       "reaction": "animation",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        1320,
-        560,
-        180,
-        220
-      ]
+      "zone": [1400, 640, 100, 150],
+      "zoneDebout": [285, 335, 64, 80]
     },
     {
       "id": "papillon",
@@ -337,12 +225,8 @@
       "reaction": "animation",
       "animationUnique": true,
       "replique": null,
-      "zone": [
-        170,
-        835,
-        150,
-        130
-      ]
+      "zone": [485, 325, 120, 115],
+      "zoneDebout": [810, 375, 115, 115]
     },
     {
       "id": "escargot",
@@ -350,12 +234,7 @@
       "reaction": "animation",
       "animationUnique": false,
       "replique": null,
-      "zone": [
-        1010,
-        830,
-        160,
-        140
-      ]
+      "zone": [1010, 830, 160, 140]
     },
     {
       "id": "grenouille",
@@ -363,12 +242,7 @@
       "reaction": "replique",
       "animationUnique": false,
       "replique": "campement/grenouille",
-      "zone": [
-        1200,
-        730,
-        120,
-        120
-      ]
+      "zone": [1195, 740, 115, 110]
     },
     {
       "id": "pierre-gravee",
@@ -376,12 +250,8 @@
       "reaction": "replique",
       "animationUnique": false,
       "replique": "campement/pierre-gravee",
-      "zone": [
-        390,
-        820,
-        260,
-        170
-      ]
+      "zone": [390, 820, 260, 170],
+      "zoneDebout": [370, 690, 160, 80]
     },
     {
       "id": "etoile-filante",
@@ -389,49 +259,45 @@
       "reaction": "animation",
       "animationUnique": true,
       "replique": null,
-      "zone": [
-        275,
-        520,
-        120,
-        110
-      ]
+      "zone": [301, 592, 68, 68],
+      "zoneDebout": [228, 936, 68, 68]
     }
   ],
   "objets": [
     {
       "code": "fanion-clairiere",
       "libelle": "le fanion de la Clairière",
-      "asset": "assets/campement/campement-v6.png",
+      "asset": "assets/coffre/objets/fanion-clairiere.png",
       "region": "clairiere"
     },
     {
       "code": "geode-galeries",
       "libelle": "la géode des Galeries",
-      "asset": "assets/campement/campement-v6.png",
+      "asset": "assets/coffre/objets/geode-galeries.png",
       "region": "galeries"
     },
     {
       "code": "nenuphar-marais",
       "libelle": "le nénuphar du Marais Jumeau",
-      "asset": "assets/campement/campement-v6.png",
+      "asset": "assets/coffre/objets/nenuphar-marais.png",
       "region": "marais-jumeau"
     },
     {
       "code": "feuille-foret",
       "libelle": "la feuille de la Forêt Muette",
-      "asset": "assets/campement/campement-v6.png",
+      "asset": "assets/coffre/objets/feuille-foret.png",
       "region": "foret-muette"
     },
     {
       "code": "braise-volcan",
       "libelle": "la braise du Volcan",
-      "asset": "assets/campement/campement-v6.png",
+      "asset": "assets/coffre/objets/braise-volcan.png",
       "region": "volcan"
     },
     {
       "code": "livre-cite",
       "libelle": "le livre de la Cité des Histoires",
-      "asset": "assets/campement/campement-v6.png",
+      "asset": "assets/coffre/objets/livre-cite.png",
       "region": "cite-des-histoires"
     }
   ]

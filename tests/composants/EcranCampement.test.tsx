@@ -154,10 +154,10 @@ describe('T48 — l’entrée du jardin', () => {
     expect(screen.getByRole('button', { name: 'Le jardin, une plante est mûre, une plante a soif' })).toBeDefined();
   });
 
-  it('ne signale rien quand rien n’attend, et le potager reste posé sur le dessin', () => {
+  it('ne signale rien quand rien n’attend, et le potager peint garde son nom', () => {
     monter({ jardin: VIDE });
     expect(document.querySelector('[data-signe]')).toBeNull();
-    expect(document.querySelector('[data-potager]')).not.toBeNull();
+    expect(screen.getByRole('button', { name: 'Le jardin' })).toBeDefined();
   });
 });
 

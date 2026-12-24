@@ -1,7 +1,7 @@
 // Le campement (T70, maquette validée par le parent le 23 déc. 2026) : le dessin remplit l'écran, un nom
 // écrit dit où aller, et deux gros boutons font jouer. Rien ne s'y rate, rien ne s'y compte (R14).
 import { useState } from 'react';
-import type { CSSProperties, ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { Compagnon, EtatMonde } from '@pierre/partage';
 import type { EtatJardin } from '@pierre/partage/jardin';
@@ -18,7 +18,8 @@ import { dessinDuButin } from '../monde/Butin.js';
 import { PANCARTES, PLACE_AMI, PLACE_GOBI, PLACE_OBJET } from '../monde/campement/decor.js';
 import type { Pancarte } from '../monde/campement/decor.js';
 import { FicheAmi } from '../monde/campement/FicheAmi.js';
-import { SceneCampement, mesures, mesuresDePlace } from '../monde/campement/SceneCampement.js';
+import { SceneCampement } from '../monde/campement/SceneCampement.js';
+import { mesuresDePancarte, mesuresDePlace } from '../monde/campement/mesures.js';
 import { memoireDeCarte } from '../monde/carte/memoire-carte.js';
 import { LIEUX_CARTE } from '../monde/carte/modele.js';
 import { useDocumentGobi } from '../monde/coffre/document-gobi.js';
@@ -51,10 +52,9 @@ function Panneau({ pancarte, nom, marques, surAller }: {
   readonly marques: Readonly<Record<`data-${string}`, string>>;
   readonly surAller: () => void;
 }): ReactElement {
-  const [x, y, l, h] = pancarte.zone;
   return (
     <button type="button" className="cible campement-porte" {...marques} onClick={surAller}
-      style={mesures({ x, y, l, h, nom: pancarte.nom })}>
+      style={mesuresDePancarte(pancarte)}>
       <b>{nom}</b>
     </button>
   );
@@ -166,7 +166,7 @@ export function EcranCampement({
         <button type="button" className="cible campement-ami campement-ami--gobi" data-ouvrir-evolutions-gobi="oui"
           data-avec={monde !== null && avec === null ? 'oui' : 'non'}
           onClick={() => { demanderOnglet('gobi'); surAllerCoffre?.(); }}
-          style={{ ...mesures({ xd: PLACE_GOBI.debout[0], yd: PLACE_GOBI.debout[1], xc: PLACE_GOBI.couche[0], yc: PLACE_GOBI.couche[1], hd: PLACE_GOBI.hauteurs[0], hc: PLACE_GOBI.hauteurs[1] }) } as CSSProperties}>
+          style={mesuresDePlace(PLACE_GOBI)}>
           <PortraitDeGobi stade={monde?.gobi.stade ?? null} />
           <b>Gobi</b>
         </button>

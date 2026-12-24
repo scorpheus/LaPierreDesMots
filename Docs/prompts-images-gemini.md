@@ -4,70 +4,75 @@ Le parent, le 23 décembre 2026 : « Je ferais les images avec Gemini un autre j
 prompt et les noms des images ». Ce fichier les garde. La même liste se copie et se coche sur une page privée :
 https://claude.ai/artifact/JbyCrAyQqK14CXxdMWyHTd.
 
+**24 décembre 2026 : les 55 images sont reçues et dans le jeu.** Originaux dans
+`contenu/brouillons/images-gemini/` (hors de git), versions du jeu fabriquées par
+`scripts/images/preparer-images-gemini.py`, qu'on relance avec le nom d'une image pour la remplacer. La
+Pierre avait huit creux pour six Éclats : le script en efface deux.
+
 - Une image reçue se range dans `contenu/brouillons/images-gemini/<nom>.jpeg`, avec le nom exact donné ici.
 - Aucune ne bloque : le jeu marche sans elles.
-- Images à joindre quand c’est indiqué : la carte actuelle (`carte-six-regions.png`) et le campement actuel
-  (`campement-v6.png`), tous deux dans `contenu/assets/`.
+- Images à joindre quand c’est indiqué : la carte actuelle (`carte-six-regions.png`) et le campement d'avant
+  (`campement-v6.png`), tous deux dans `production/archives/`.
 - Jardin : une planche de trois âges se coupe en trois images, `-1`, `-2` et `-3`, à inscrire dans
   `client/src/jardin/images.ts`. Les huit plantes se remplacent ensemble.
 
 ## Liste des noms
 
-- [ ] `monde-couleurs` : Le monde en couleurs
-- [ ] `pierre-brisee` : La Pierre brisée
-- [ ] `trois-mots` : Le pays des trois mots
-- [ ] `campement-couche` : Le campement, tablette couchée
-- [ ] `campement-debout` : Le campement, tablette debout
-- [ ] `coffre-dedans` : Le dedans du coffre
-- [ ] `jardin-campement` : Le décor
-- [ ] `jardin-radis` : Radis : trois âges
-- [ ] `jardin-tulipe` : Tulipe : trois âges
-- [ ] `jardin-carotte` : Carotte : trois âges
-- [ ] `jardin-marguerite` : Marguerite : trois âges
-- [ ] `jardin-salade` : Salade : trois âges
-- [ ] `jardin-tournesol` : Tournesol : trois âges
-- [ ] `jardin-tomate` : Tomate : trois âges
-- [ ] `jardin-citrouille` : Citrouille : trois âges
-- [ ] `objet-radis` : Radis : récolte
-- [ ] `objet-tulipe` : Tulipe : récolte
-- [ ] `objet-carotte` : Carotte : récolte
-- [ ] `objet-marguerite` : Marguerite : récolte
-- [ ] `objet-salade` : Salade : récolte
-- [ ] `objet-tournesol` : Tournesol : récolte
-- [ ] `objet-tomate` : Tomate : récolte
-- [ ] `objet-citrouille` : Citrouille : récolte
-- [ ] `jardin-outil-becher` : La bêche
-- [ ] `jardin-outil-planter` : Le sachet de graines
-- [ ] `jardin-outil-arroser` : L’arrosoir
-- [ ] `jardin-outil-recolter` : Le panier
-- [ ] `bouton-campement` : Le campement
-- [ ] `bouton-histoire` : L’histoire
-- [ ] `bouton-joueurs` : Changer de joueur
-- [ ] `bouton-clairiere` : La Clairière
-- [ ] `bouton-galeries` : Les Galeries
-- [ ] `bouton-marais` : Le Marais Jumeau
-- [ ] `bouton-foret` : La Forêt Muette
-- [ ] `bouton-volcan` : Le Volcan
-- [ ] `bouton-cite` : La Cité des Histoires
-- [ ] `bouton-vallee` : La Vallée des Nombres
-- [ ] `sceau-bientot` : Bientôt, région fermée
-- [ ] `luciole-jaune` : La luciole jaune
-- [ ] `cadeau` : Le cadeau
-- [ ] `abeille-fleur-rouge` : L’abeille sur la fleur rouge
-- [ ] `chat-gris-table` : Le chat gris sous la table
-- [ ] `gateau-fete` : Le gâteau de fête
-- [ ] `canard` : Le canard
-- [ ] `poisson-orange` : Le poisson orange
-- [ ] `orage` : L’orage
-- [ ] `enfant-ballon-rouge` : L’enfant au ballon rouge
-- [ ] `oncle-manteau` : L’oncle en manteau
-- [ ] `nid-feuilles` : Le nid de feuilles
-- [ ] `ours-hiver` : Les ours en hiver
-- [ ] `arbres-automne` : Les arbres d’automne
-- [ ] `noix-champignons` : Les noix et les champignons
-- [ ] `voiture-jaune-gare` : La voiture jaune et la gare
-- [ ] `cle-rouge` : La clé rouge
-- [ ] `filou-lunettes` : Filou avec ses lunettes
+- [x] `monde-couleurs` : Le monde en couleurs
+- [x] `pierre-brisee` : La Pierre brisée
+- [x] `trois-mots` : Le pays des trois mots
+- [x] `campement-couche` : Le campement, tablette couchée
+- [x] `campement-debout` : Le campement, tablette debout
+- [x] `coffre-dedans` : Le dedans du coffre
+- [x] `jardin-campement` : Le décor
+- [x] `jardin-radis` : Radis : trois âges
+- [x] `jardin-tulipe` : Tulipe : trois âges
+- [x] `jardin-carotte` : Carotte : trois âges
+- [x] `jardin-marguerite` : Marguerite : trois âges
+- [x] `jardin-salade` : Salade : trois âges
+- [x] `jardin-tournesol` : Tournesol : trois âges
+- [x] `jardin-tomate` : Tomate : trois âges
+- [x] `jardin-citrouille` : Citrouille : trois âges
+- [x] `objet-radis` : Radis : récolte
+- [x] `objet-tulipe` : Tulipe : récolte
+- [x] `objet-carotte` : Carotte : récolte
+- [x] `objet-marguerite` : Marguerite : récolte
+- [x] `objet-salade` : Salade : récolte
+- [x] `objet-tournesol` : Tournesol : récolte
+- [x] `objet-tomate` : Tomate : récolte
+- [x] `objet-citrouille` : Citrouille : récolte
+- [x] `jardin-outil-becher` : La bêche
+- [x] `jardin-outil-planter` : Le sachet de graines
+- [x] `jardin-outil-arroser` : L’arrosoir
+- [x] `jardin-outil-recolter` : Le panier
+- [x] `bouton-campement` : Le campement
+- [x] `bouton-histoire` : L’histoire
+- [x] `bouton-joueurs` : Changer de joueur
+- [x] `bouton-clairiere` : La Clairière
+- [x] `bouton-galeries` : Les Galeries
+- [x] `bouton-marais` : Le Marais Jumeau
+- [x] `bouton-foret` : La Forêt Muette
+- [x] `bouton-volcan` : Le Volcan
+- [x] `bouton-cite` : La Cité des Histoires
+- [x] `bouton-vallee` : La Vallée des Nombres
+- [x] `sceau-bientot` : Bientôt, région fermée
+- [x] `luciole-jaune` : La luciole jaune
+- [x] `cadeau` : Le cadeau
+- [x] `abeille-fleur-rouge` : L’abeille sur la fleur rouge
+- [x] `chat-gris-table` : Le chat gris sous la table
+- [x] `gateau-fete` : Le gâteau de fête
+- [x] `canard` : Le canard
+- [x] `poisson-orange` : Le poisson orange
+- [x] `orage` : L’orage
+- [x] `enfant-ballon-rouge` : L’enfant au ballon rouge
+- [x] `oncle-manteau` : L’oncle en manteau
+- [x] `nid-feuilles` : Le nid de feuilles
+- [x] `ours-hiver` : Les ours en hiver
+- [x] `arbres-automne` : Les arbres d’automne
+- [x] `noix-champignons` : Les noix et les champignons
+- [x] `voiture-jaune-gare` : La voiture jaune et la gare
+- [x] `cle-rouge` : La clé rouge
+- [x] `filou-lunettes` : Filou avec ses lunettes
 
 ## La carte, l’histoire, le campement, le coffre (6)
 
@@ -526,4 +531,27 @@ Le dessin d’une phrase refaite, exercice E125. Joins l’image de Filou à ta 
 
 ```text
 A small picture for a French reading game for a 7-year-old child: the same fennec fox as the attached picture, now wearing round black glasses and reading a book. The subject is centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery. Square format, 1 by 1.
+```
+
+## En plus, si tu veux (3)
+
+Trois objets de E04 sont coloriés sur l’ancien trait. Le jeu marche avec. Une image reçue sous le même nom les
+remplace dans `contenu/assets/decoupes/`.
+
+### Le soleil (`soleil`)
+
+```text
+A single object for a French reading game for a 7-year-old child: a big round yellow sun with orange rays, with no face. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Le ballon (`ballon`)
+
+```text
+A single object for a French reading game for a 7-year-old child: one red and yellow play ball. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+### Le parapluie (`parapluie`)
+
+```text
+A single object for a French reading game for a 7-year-old child: one open red umbrella with a curved brown wooden handle. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
 ```

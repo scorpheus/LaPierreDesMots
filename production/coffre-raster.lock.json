@@ -2,7 +2,7 @@
   "$commentaire": "Verrou de la collection raster du coffre. Les 37 fichiers ont été générés indépendamment depuis la référence campement V6, puis détourés et normalisés en PNG RGBA 256 × 256.",
   "generation": {
     "outil": "générateur d’images intégré à Codex",
-    "source": "contenu/assets/campement/campement-v6.png",
+    "source": "production/archives/campement-v6.png",
     "workflow": null,
     "checkpoint": null,
     "graine": null,

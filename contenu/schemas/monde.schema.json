@@ -118,6 +118,18 @@
                   { "type": "number", "minimum": 64 },
                   { "type": "number", "minimum": 64 }
                 ]
+              },
+              "zoneDebout": {
+                "description": "La meme boite dans `campement-debout`, 1000 x 1600. Absente si l objet n y est pas peint. Les deux dernieres sont bornees a 64 : R16, aucune cible sous 64 px.",
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "prefixItems": [
+                  { "type": "number" },
+                  { "type": "number" },
+                  { "type": "number", "minimum": 64 },
+                  { "type": "number", "minimum": 64 }
+                ]
               }
             }
           }

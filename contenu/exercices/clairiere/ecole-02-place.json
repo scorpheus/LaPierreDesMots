@@ -84,31 +84,31 @@
         {
           "id": "soleil",
           "libelle": "un soleil",
-          "asset": "assets/objets/soleil.svg",
+          "asset": "assets/decoupes/soleil.webp",
           "taille": [90, 90]
         },
         {
           "id": "ballon",
           "libelle": "un ballon",
-          "asset": "assets/objets/ballon.svg",
+          "asset": "assets/decoupes/ballon.webp",
           "taille": [80, 80]
         },
         {
           "id": "oiseau",
           "libelle": "un oiseau",
-          "asset": "assets/objets/oiseau.svg",
+          "asset": "assets/decoupes/oiseau.webp",
           "taille": [80, 70]
         },
         {
           "id": "poisson",
           "libelle": "un poisson",
-          "asset": "assets/objets/poisson.svg",
+          "asset": "assets/decoupes/poisson-orange.webp",
           "taille": [80, 60]
         },
         {
           "id": "parapluie",
           "libelle": "un parapluie",
-          "asset": "assets/objets/parapluie.svg",
+          "asset": "assets/decoupes/parapluie.webp",
           "taille": [80, 90]
         }
       ]

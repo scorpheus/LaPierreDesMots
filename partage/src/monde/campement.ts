@@ -102,7 +102,8 @@ export function pointsDuDocument(document: unknown): readonly PointInteraction[]
       reaction: reaction as CodeReaction,
       animationUnique: champs['animationUnique'] === true,
       replique: typeof replique === 'string' && replique !== '' ? (replique as CheminAsset) : null,
-      zone: zoneDe(champs['zone'], id)
+      zone: zoneDe(champs['zone'], id),
+      ...(champs['zoneDebout'] === undefined ? {} : { zoneDebout: zoneDe(champs['zoneDebout'], id) })
     };
   });
 }

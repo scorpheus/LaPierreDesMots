@@ -48,6 +48,8 @@
   max-block-size: 100%;
   min-block-size: var(--socle-image-min);
   object-fit: contain;
+  /* Le papier blanc du dessin prend la couleur de la carte. */
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 

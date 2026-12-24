@@ -8,9 +8,11 @@
   display: grid;
   grid-template-rows: auto auto minmax(min-content, 1fr);
   gap: calc(14 * var(--e));
-  padding: calc(16 * var(--e)) clamp(4px, calc(18 * var(--e)), 22px) calc(18 * var(--e));
+  padding: calc(24 * var(--e)) max(6px, calc(26 * var(--e))) calc(26 * var(--e));
   color: var(--trait);
-  background: linear-gradient(#ffe9b0, var(--parchemin) 40%) center / cover;
+  background: var(--parchemin);
+  border: 0 solid transparent;
+  border-image: none 170 fill / calc(26 * var(--e)) stretch;
   font-family: var(--lecture-famille);
   font-size: clamp(1.05rem, calc(28 * var(--e)), 2rem);
   line-height: 1.3;

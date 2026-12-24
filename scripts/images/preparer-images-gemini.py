@@ -1,0 +1,204 @@
+# -*- coding: utf-8 -*-
+"""Des images peintes reçues aux images du jeu (24 déc. 2026).
+
+Entrée : `contenu/brouillons/images-gemini/<nom>.jpeg` (noms et prompts : `Docs/prompts-images-gemini.md`).
+Sortie : `contenu/assets/…` en WebP. Relancer après avoir remplacé une image :
+
+    .venv/Scripts/python.exe scripts/images/preparer-images-gemini.py [nom …]
+"""
+import sys
+from collections import deque
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+RACINE = Path(__file__).resolve().parents[2]
+SOURCE = RACINE / 'contenu' / 'brouillons' / 'images-gemini'
+ASSETS = RACINE / 'contenu' / 'assets'
+
+# Le peintre a creusé huit places dans la Pierre ; l'histoire a six Éclats. Celles du haut et du bas
+# s'effacent, et les six qui restent sont celles du jeu. Centre et demi-diagonale, en pixels de l'image.
+CREUX_EN_TROP = {
+    'monde-couleurs': [((1246, 788), 27, 25), ((1247, 1055), 29, 30)],
+    'pierre-brisee': [((1028, 571), 66, 66), ((1028, 1347), 72, 80)],
+}
+PLEINES = {
+    'monde-couleurs': ('decors/monde-couleurs.webp', (2400, 1600)),
+    'pierre-brisee': ('decors/pierre-brisee.webp', (1536, 1536)),
+    'trois-mots': ('ouverture/trois-mots.webp', (1998, 1332)),
+    'campement-couche': ('campement/campement-couche.webp', (2048, 1280)),
+    'campement-debout': ('campement/campement-debout.webp', (1280, 2048)),
+    'coffre-dedans': ('coffre/coffre-dedans.webp', (1536, 1536)),
+    'jardin-campement': ('jardin/jardin-campement.webp', (2496, 1664)),
+}
+BOUTONS = ('campement', 'histoire', 'joueurs', 'clairiere', 'galeries', 'marais', 'foret', 'volcan', 'cite', 'vallee')
+PLANTES = ('radis', 'tulipe', 'carotte', 'marguerite', 'salade', 'tournesol', 'tomate', 'citrouille')
+OUTILS = ('becher', 'planter', 'arroser', 'recolter')
+PHRASES = ('luciole-jaune', 'cadeau', 'abeille-fleur-rouge', 'chat-gris-table', 'gateau-fete', 'canard', 'poisson-orange',
+           'orage', 'enfant-ballon-rouge', 'oncle-manteau', 'nid-feuilles', 'ours-hiver', 'arbres-automne',
+           'noix-champignons', 'voiture-jaune-gare', 'cle-rouge', 'filou-lunettes')
+# On voit le fond à travers : l'anse, l'anneau de la clé, les pieds de la table.
+AJOURES = {'jardin-outil-arroser', 'jardin-outil-recolter', 'cle-rouge', 'chat-gris-table', 'jardin-tomate', 'arbres-automne',
+           'jardin-tulipe', 'jardin-carotte', 'jardin-citrouille', 'jardin-tournesol', 'objet-carotte', 'jardin-radis',
+           'objet-tulipe', 'objet-tournesol', 'objet-tomate', 'noix-champignons', 'nid-feuilles', 'voiture-jaune-gare'}
+
+
+def lire(nom: str) -> Image.Image:
+    return Image.open(SOURCE / f'{nom}.jpeg').convert('RGB')
+
+
+def ecrire(image: Image.Image, chemin: str, qualite: int = 86) -> None:
+    cible = ASSETS / chemin
+    cible.parent.mkdir(parents=True, exist_ok=True)
+    image.save(cible, 'WEBP', quality=qualite, method=6)
+    print(f'{chemin:48s} {image.size} {cible.stat().st_size // 1024} Ko')
+
+
+def effacer_creux(image: Image.Image, centre, dx: int, dy: int) -> Image.Image:
+    """La couleur de la pierre autour du creux coule dedans, avec le grain du papier d'à côté."""
+    x, y = centre
+    m = 14
+    boite = (x - dx - m, y - dy - m, x + dx + m, y + dy + m)
+    zone = np.asarray(image.crop(boite), dtype=np.float32)
+    h, l = zone.shape[:2]
+    dessin = Image.new('L', (l, h), 0)
+    ImageDraw.Draw(dessin).polygon([(l // 2, m), (l - m, h // 2), (l // 2, h - m), (m, h // 2)], fill=255)
+    dedans = np.asarray(dessin) > 0
+    plein = zone.copy()
+    plein[dedans] = zone[~dedans].mean(axis=0)
+    for _ in range(4000):
+        p = np.pad(plein, ((1, 1), (1, 1), (0, 0)), mode='edge')
+        moyenne = (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) / 4
+        plein[dedans] = moyenne[dedans]
+    cote = np.asarray(image.crop((boite[0] - l, boite[1], boite[0], boite[3])), dtype=np.float32)
+    flou = np.asarray(image.crop((boite[0] - l, boite[1], boite[0], boite[3])).filter(ImageFilter.GaussianBlur(5)), dtype=np.float32)
+    plein[dedans] += np.clip(cote - flou, -10, 10)[dedans]
+    image.paste(Image.fromarray(np.clip(plein, 0, 255).astype(np.uint8)), boite[:2])
+    return image
+
+
+def composantes(masque: np.ndarray):
+    """Les taches d'un masque, voisines par les côtés."""
+    vu = np.zeros_like(masque)
+    h, l = masque.shape
+    for y0, x0 in zip(*np.nonzero(masque)):
+        if vu[y0, x0]:
+            continue
+        file, points, bord = deque([(y0, x0)]), [], False
+        vu[y0, x0] = True
+        while file:
+            y, x = file.popleft()
+            points.append((y, x))
+            bord = bord or y in (0, h - 1) or x in (0, l - 1)
+            for v, u in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= v < h and 0 <= u < l and masque[v, u] and not vu[v, u]:
+                    vu[v, u] = True
+                    file.append((v, u))
+        yield points, bord
+
+
+def detourer(image: Image.Image, ajoure: bool) -> Image.Image:
+    """Le blanc du papier devient transparent ; un blanc entouré d'encre reste peint, sauf dans un objet ajouré."""
+    pixels = np.asarray(image, dtype=np.float32)
+    clair = pixels.min(axis=2)
+    blanc = clair >= 246
+    fond = np.zeros_like(blanc)
+    for points, bord in composantes(blanc):
+        if bord or (ajoure and len(points) > 5):
+            ys, xs = zip(*points)
+            fond[list(ys), list(xs)] = True
+    # Les miettes du JPEG, seules sur le papier, partent avec lui.
+    for points, _ in composantes(~fond):
+        if len(points) < 40:
+            ys, xs = zip(*points)
+            fond[list(ys), list(xs)] = True
+    pres = np.asarray(Image.fromarray((fond * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
+    alpha = np.where(fond, 0.0, 1.0)
+    lisiere = pres & ~fond
+    alpha[lisiere] = np.clip((255 - clair[lisiere]) / 70, 0.02, 1)
+    a = np.maximum(alpha, 0.02)[..., None]
+    couleur = np.where(lisiere[..., None], np.clip((pixels - 255 * (1 - a)) / a, 0, 255), pixels)
+    return Image.fromarray(np.dstack([couleur, alpha * 255]).astype(np.uint8), 'RGBA')
+
+
+def serrer(image: Image.Image, marge: int = 6) -> Image.Image:
+    g, h, d, b = image.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
+    return image.crop((max(0, g - marge), max(0, h - marge), min(image.width, d + marge), min(image.height, b + marge)))
+
+
+def objet(nom: str, cote: int) -> Image.Image:
+    grand = lire(nom)
+    grand.thumbnail((1024, 1024), Image.LANCZOS)
+    image = serrer(detourer(grand, nom in AJOURES))
+    image.thumbnail((cote, cote), Image.LANCZOS)
+    return image
+
+
+def au_carre(image: Image.Image) -> Image.Image:
+    cote = max(image.size)
+    carre = Image.new('RGBA', (cote, cote), (0, 0, 0, 0))
+    carre.paste(image, ((cote - image.width) // 2, (cote - image.height) // 2))
+    return carre
+
+
+def trois_ages(plante: str) -> None:
+    """La planche se coupe au milieu des deux grands vides. Même échelle et même sol pour les trois âges."""
+    grand = lire(f'jardin-{plante}').resize((1728, 576), Image.LANCZOS)
+    planche = detourer(grand, f'jardin-{plante}' in AJOURES)
+    alpha = np.asarray(planche.getchannel('A')) > 24
+    vides = ~alpha.any(axis=0)
+    coupes = []
+    for debut, fin in ((300, 860), (900, 1440)):
+        meilleur, depart = (0, 0), None
+        for x in range(debut, fin + 1):
+            if x < fin and vides[x]:
+                depart = x if depart is None else depart
+            elif depart is not None:
+                if x - depart > meilleur[0]:
+                    meilleur = (x - depart, (x + depart) // 2)
+                depart = None
+        assert meilleur[0] > 12, (plante, debut, meilleur)
+        coupes.append(meilleur[1])
+    morceaux = [planche.crop((g, 0, d, planche.height)) for g, d in zip([0, *coupes], [*coupes, planche.width])]
+    boites = [m.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox() for m in morceaux]
+    haut, bas = min(b[1] for b in boites), max(b[3] for b in boites)
+    largeur = max(b[2] - b[0] for b in boites) + 8
+    for rang, (morceau, (g, _, d, b)) in enumerate(zip(morceaux, boites), start=1):
+        toile = Image.new('RGBA', (largeur, bas - haut + 4), (0, 0, 0, 0))
+        toile.paste(morceau.crop((g, haut, d, b)), ((largeur - (d - g)) // 2, toile.height - (b - haut)))
+        ecrire(toile, f'jardin/{plante}-{rang}.webp')
+
+
+def main(voulus) -> None:
+    voulu = lambda nom: not voulus or nom in voulus
+    for nom, (chemin, taille) in PLEINES.items():
+        if voulu(nom):
+            image = lire(nom)
+            for creux in CREUX_EN_TROP.get(nom, []):
+                image = effacer_creux(image, *creux)
+            ecrire(image.resize(taille, Image.LANCZOS), chemin, 84)
+    for nom in BOUTONS:
+        if voulu(f'bouton-{nom}'):
+            ecrire(lire(f'bouton-{nom}').resize((256, 256), Image.LANCZOS), f'boutons/{nom}.webp')
+    if voulu('sceau-bientot'):
+        ecrire(lire('sceau-bientot').resize((256, 256), Image.LANCZOS), 'boutons/bientot.webp')
+    for nom in PLANTES:
+        if voulu(f'jardin-{nom}'):
+            trois_ages(nom)
+        if voulu(f'objet-{nom}'):
+            ecrire(au_carre(objet(f'objet-{nom}', 320)), f'jardin/objet-{nom}.webp')
+    for nom in OUTILS:
+        if voulu(f'jardin-outil-{nom}'):
+            ecrire(au_carre(objet(f'jardin-outil-{nom}', 320)), f'jardin/outil-{nom}.webp')
+    for nom in PHRASES:
+        if voulu(nom):
+            ecrire(objet(nom, 520), f'decoupes/{nom}.webp')
+
+
+if __name__ == '__main__':
+    # Une image par fil d'exécution : tout se refait en moins d'une minute.
+    noms = sys.argv[1:] or [p.stem for p in SOURCE.glob('*.jpeg')]
+    with ProcessPoolExecutor(max_workers=8) as fils:
+        list(fils.map(main, [{nom} for nom in noms]))

@@ -5,10 +5,12 @@ description: Publier ou animer le campement illustré sans désaligner ses zones
 
 # Dessiner le campement
 
-Le SVG de `production/archives/` est un blockout historique, pas une source graphique. La source
-validée est désormais le V6 sans objets mobiles, publié dans
-`contenu/assets/campement/campement-v6.png`. La commande `npm run campement:dessiner` contrôle
-ses dimensions et le référentiel ; la provenance reproductible vit dans `production/assets.lock.json`.
+Le campement a deux dessins peints par le parent (24 décembre 2026) : `campement-couche.webp`, repère
+1586 × 992, dès que l'écran est au moins aussi large que haut, et `campement-debout.webp`, repère
+1000 × 1600, sinon. Les originaux sont dans `contenu/brouillons/images-gemini/`, et
+`scripts/images/preparer-images-gemini.py` en fait les versions du jeu. Les anciens dessins (V6, blockout
+SVG) sont dans `production/archives/`. Les noms, les amis et les objets rapportés sont placés dans
+`client/src/monde/campement/decor.ts`, avec une place par format.
 
 Les objets peints restent dans l’image. L’interactivité vient de boutons HTML transparents décrits
 par `contenu/monde/campement.json`; la vie ambiante vient de calques raster/DOM indépendants. Ne
@@ -16,10 +18,10 @@ jamais tenter de convertir à nouveau toute la scène en SVG pour la rendre inte
 
 ## Procédure
 
-1. Pour déplacer une prise, mesurer la boîte de l’objet dans l’image native 1586 × 992 et modifier
-   uniquement sa `zone` dans `contenu/monde/campement.json`.
-2. Pour changer le décor, faire valider le brouillon par le parent, remplacer l’asset V6 puis
-   exécuter `npm run campement:dessiner`.
+1. Pour déplacer une prise, mesurer la boîte de l’objet dans chaque dessin et modifier `zone` (couché) et
+   `zoneDebout` (debout, absente si l'objet n'y est pas peint) dans `contenu/monde/campement.json`.
+2. Pour changer le décor, faire valider le brouillon par le parent, remplacer l'original puis relancer
+   `scripts/images/preparer-images-gemini.py` avec le nom de l'image.
 3. Pour ajouter un sprite, produire une ligne ou une grille sur fond uni, puis passer par le
    pipeline déterministe de `scripts/sprites/` : extraction, alpha, normalisation, contact sheet et
    rapport QA. Le générateur ne décide jamais de la géométrie finale de la planche. Avant toute
@@ -32,13 +34,13 @@ jamais tenter de convertir à nouveau toute la scène en SVG pour la rendre inte
    npm run test:contenu
    ```
 
-5. Construire le client de test et contrôler le campement à 1920×1200 CSS, format horizontal
-   16:10 de la tablette cible.
+5. Construire le client de test et lancer `parcours-campement` : il touche les objets sur la tablette
+   debout puis couchée, 25 au moins doivent répondre.
 6. Toucher au moins un objet décoratif et les dessins de la carte, du coffre et du chaudron.
 
 ## Invariants fragiles
 
-- Le `viewBox` JSON correspond exactement aux dimensions natives du PNG de production.
+- Le `viewBox` JSON est le repère couché ; les images ont le même rapport, en plus fin.
 - Chaque zone reste entièrement comprise dans l’image et recouvre un objet reconnaissable.
 - Les sprites de production ont huit cellules régulières, un fond transparent et un rapport QA;
   ne jamais servir directement une planche brute issue du générateur.

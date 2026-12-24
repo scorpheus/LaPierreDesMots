@@ -29,6 +29,7 @@ const R11_REPLIQUES_MIN = 6;
 interface PointDuFichier {
   readonly id: string;
   readonly zone: readonly [number, number, number, number];
+  readonly zoneDebout?: readonly [number, number, number, number];
   readonly reaction: string;
   readonly animationUnique: boolean;
 }
@@ -37,8 +38,8 @@ const POINTS = (JSON.parse(
 ) as { readonly points: readonly PointDuFichier[] }).points;
 
 const TABLETTES = [
-  { nom: 'tablette debout', width: 800, height: 1280 },
-  { nom: 'tablette couchée', width: 1280, height: 800 },
+  { nom: 'tablette debout', width: 800, height: 1280, dessin: [1000, 1600] },
+  { nom: 'tablette couchée', width: 1280, height: 800, dessin: [1586, 992] },
 ] as const;
 
 interface CrochetsTest {
@@ -92,8 +93,17 @@ test.describe('parcours campement — R11', () => {
     for (const format of TABLETTES) {
       await page.setViewportSize({ width: format.width, height: format.height });
       await expect(page.locator('[data-decor-campement]')).toBeVisible();
+      // L'écran a fini de tourner : le bon dessin est posé, à son échelle.
+      await expect.poll(() => page.locator('[data-interaction="libre"]').evaluate((plan) => {
+        const { width, height } = plan.getBoundingClientRect();
+        return [window.innerWidth, Math.round((width / height) * 100)];
+      })).toEqual([format.width, Math.round((format.dessin[0] / format.dessin[1]) * 100)]);
       // Pour chaque objet du fichier : un endroit visible, qu'aucun bouton ni objet plus petit ne couvre.
-      const endroits = await page.evaluate((points) => {
+      const points = POINTS.flatMap(({ id, zone, zoneDebout }) => {
+        const prise = format.width < format.height ? zoneDebout : zone;
+        return prise === undefined ? [] : [{ id, zone: prise }];
+      });
+      const endroits = await page.evaluate(({ points, dessin }) => {
         const plan = document.querySelector<HTMLElement>('[data-interaction="libre"]')!;
         const cadre = plan.getBoundingClientRect();
         const trouve: { id: string; x: number; y: number }[] = [];
@@ -102,7 +112,7 @@ test.describe('parcours campement — R11', () => {
             const dx = gauche + (largeur * i) / 12, dy = haut + (hauteur * j) / 12;
             const dessus = points.filter(({ zone: [g, h, l, t] }) => dx >= g && dx <= g + l && dy >= h && dy <= h + t)
               .sort((a, b) => a.zone[2] * a.zone[3] - b.zone[2] * b.zone[3])[0];
-            const x = cadre.left + (dx * cadre.width) / 1586, y = cadre.top + (dy * cadre.height) / 992;
+            const x = cadre.left + (dx * cadre.width) / dessin[0], y = cadre.top + (dy * cadre.height) / dessin[1];
             const element = document.elementFromPoint(x, y);
             if (dessus?.id !== id || element === null || !plan.contains(element) || element.closest('button') !== null) continue;
             trouve.push({ id, x, y });
@@ -110,7 +120,7 @@ test.describe('parcours campement — R11', () => {
           }
         }
         return trouve;
-      }, POINTS);
+      }, { points, dessin: format.dessin });
       for (const { id, x, y } of endroits) {
         await page.mouse.click(x, y);
         await expect(page.locator('[data-effet-campement]')).toHaveAttribute('data-effet-campement', id);
@@ -118,8 +128,8 @@ test.describe('parcours campement — R11', () => {
       }
       console.log(`[T70] ${format.nom} : ${String(endroits.length)} objet(s) répondent au doigt`);
     }
-    // Calculé sur la maquette : 26 objets se touchent sur l'une ou l'autre des deux tablettes. Les autres
-    // sont sous « Lire » et « Compter », et répondent sur un écran plus large.
+    // Mesuré le 24 déc. 2026 : 25 objets se touchent sur l'une ou l'autre des deux tablettes. Les autres sont
+    // sous un nom ou sous « Lire » et « Compter », ou répondent sur un écran plus large.
     expect(vus.size).toBeGreaterThanOrEqual(R11_POINTS_MIN);
     await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
     expect(await page.locator('[data-etat="echec"]').count()).toBe(0);

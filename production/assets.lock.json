@@ -20,7 +20,7 @@
           1254
         ],
         "prompt": "À partir du campement V6 comme référence de style uniquement : coffre au trésor ouvert en bois peint bleu, contours bleu nuit doux, ferrures dorées mates, rempli de cristaux colorés, cartes illustrées et petits souvenirs d'aventure. Illustration jeunesse éditoriale française pour enfant de 7 ans, formes organiques précises, textures mates discrètes, lumière naturelle fraîche, couleurs franches sans dominante jaune, objet détouré centré, fond uni neutre sans texte. Éviter peinture à l'huile, aquarelle floue, 3D plastique, patchs de couleur, halo, vignettage et détails adultes.",
-        "source": "contenu/assets/campement/campement-v6.png",
+        "source": "production/archives/campement-v6.png",
         "retouche": "Le générateur ayant peint un damier au lieu d'un alpha, une seconde édition ciblée a conservé l'objet puis ffmpeg a converti le fond neutre en vrai canal alpha."
       },
       "qc": {
@@ -34,7 +34,7 @@
     },
     {
       "id": "decor.carte-six-regions.v1",
-      "fichier": "contenu/assets/decors/carte-six-regions.png",
+      "fichier": "production/archives/carte-six-regions.png",
       "empreinte": "sha256:621CD0C38814F0AE190B6C4C2DA7FCC0B82131AB63F9AA9D93882E0450B41E27",
       "generation": {
         "outil": "image_gen intégré",
@@ -198,7 +198,7 @@
     },
     {
       "id": "campement.decor.v6",
-      "fichier": "contenu/assets/campement/campement-v6.png",
+      "fichier": "production/archives/campement-v6.png",
       "empreinte": "sha256:0576BD91208F2080244116D4FCD44A20CAB0713597C880DEA54672946292CCBB",
       "generation": {
         "outil": "générateur d’images intégré à Codex",
@@ -1232,7 +1232,7 @@
           1024
         ],
         "prompt": "Use case: illustration-story. Create one new wide landscape 1536x1024 painted game environment asset for the French children's adventure La Pierre des Mots. Reference image 1 (campement-v6) is STYLE ONLY: same hand-painted storybook gouache appearance, gentle light, organic tree shapes, textured wood, muted forest green, warm ochre and slate blue. This is a NEW location, Les Ponts des Rives, in the Vallée des Nombres. Foreground and middle-ground: a calm turquoise river dividing two broad low grassy banks, a straight HORIZONTAL gap between the banks across the middle of the frame. Flat top-down-oblique readable space to construct a small wooden bridge across this gap later with separately rendered game pieces. The gap must be EMPTY: no bridge, no plank extending across it. Left bank with a small carpenter's workbench and neatly stacked unmarked planks near lower left; right bank with a short path leading to a tiny distant village and a subtle unlit lantern. A soft wooded valley and distant watermill in the background. Edge foliage frames scene, foreground bottom center has uncluttered warm stone work area. Inviting, peaceful, adventure atmosphere matching the supplied world. This is the background asset only: no characters, no words, letters, symbols, digits, rulers, math answers, UI panels, watermark, or border. No photorealism, no vector clipart. Keep the middle work area quiet and legible for gameplay overlays.",
-        "source": "contenu/assets/campement/campement-v6.png"
+        "source": "production/archives/campement-v6.png"
       },
       "qc": {
         "technique": "PNG 1536 × 1024, empreinte du fichier conservée",

@@ -43,6 +43,7 @@ import type { Habillage } from '@pierre/partage';
 import { urlAsset } from '../api/client.js';
 import { chargerSceneHabillage } from './chargeur.js';
 import { lireViewBox } from './emplacements.js';
+import { MargeFloue } from './MargeFloue.js';
 
 /** Une région rallumée : son identifiant SVG, sa couleur, et d'où part le balayage. */
 export interface RegionAllumee {
@@ -133,6 +134,7 @@ export function SceneDecor({
 }: ProprietesSceneDecor): ReactElement | null {
   const [corps, fixerCorps] = useState<string | null>(null);
   const [rasterDisponible, fixerRasterDisponible] = useState<boolean | null>(null);
+  const [imageChargee, fixerImageChargee] = useState<HTMLImageElement | null>(null);
 
   const cheminRaster = useMemo(
     () => cheminRasterDuScene(String(habillage.scene.fichier)),
@@ -238,6 +240,9 @@ export function SceneDecor({
       }}
     >
       <style>{regles}</style>
+      {imageChargee === null || rasterDisponible !== true || ajustement !== 'contenir'
+        ? null
+        : <MargeFloue image={imageChargee} grisaille={grisailleRaster} />}
       {urlRaster === null ? null : (
         <img
           src={urlRaster}
@@ -245,7 +250,10 @@ export function SceneDecor({
           aria-hidden="true"
           data-decor-raster={String(habillage.id)}
           draggable={false}
-          onLoad={() => fixerRasterDisponible(true)}
+          onLoad={(evenement) => {
+            fixerImageChargee(evenement.currentTarget);
+            fixerRasterDisponible(true);
+          }}
           onError={() => fixerRasterDisponible(false)}
           style={{
             position: 'absolute',

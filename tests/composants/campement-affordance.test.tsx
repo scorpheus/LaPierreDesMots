@@ -145,7 +145,9 @@ describe('toucher le dessin n’ouvre rien et ne rate rien (R14)', () => {
 
   it('le décor validé et ses deux objets animés restent en place', () => {
     monter();
-    expect(document.querySelector('[data-decor-campement="v6-raster"]')?.getAttribute('src')).toContain('assets/campement/campement-v6.png');
+    const dessin = document.querySelector('[data-decor-campement="peint"]')!.closest('picture')!.outerHTML;
+    expect(dessin).toContain('assets/campement/campement-couche.webp');
+    expect(dessin).toContain('assets/campement/campement-debout.webp');
     expect([...document.querySelectorAll('[data-sprite-campement]')].map((sprite) => sprite.getAttribute('data-sprite-campement'))).toEqual(['feu', 'papillon']);
   });
 });

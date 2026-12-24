@@ -25,10 +25,8 @@
 
 /* ── Le paysage ── */
 .jardin-decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.jardin-decor__image { position: absolute; inset: 0; background-position: 50% 60%; background-size: cover; background-repeat: no-repeat; }
-.jardin-pelouse { position: absolute; inset: 31% 0 0; }
-.jardin-pelouse > svg { display: block; inline-size: 100%; block-size: 100%; }
-.jardin-touffe { position: absolute; inline-size: clamp(34px, 6vmin, 64px); transform-origin: 50% 100%; }
+/* La pelouse du dessin commence à 53 % de sa hauteur ; elle doit passer sous les six bacs. */
+.jardin-decor__image { --herbe: 31dvh; --dessin: max(147dvh, 66.67vw); position: absolute; inset: calc(var(--herbe) - .53 * var(--dessin)) 0 auto; block-size: var(--dessin); background: 50% 0 / auto 100% no-repeat; }
 
 .jardin-nuage { position: absolute; inline-size: clamp(90px, 14vw, 190px); aspect-ratio: 3; border-radius: 999px; background: rgb(255 255 255 / 72%); filter: blur(5px); }
 .jardin-nuage::before { content: ''; position: absolute; inset: -55% 30% 35% 22%; border-radius: 50%; background: inherit; }
@@ -157,14 +155,11 @@ li.jardin-espece { background: #fff; }
 
 /* ── Debout : trois rangées de deux ── */
 @media (orientation: portrait) {
-  .jardin-decor__image { inset-block-end: 40%; background-position: 50% 0; }
-  .jardin-pelouse { inset-block-start: 23%; }
+  .jardin-decor__image { --herbe: 24dvh; --dessin: 162dvh; }
   .jardin-parcelles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
-  .jardin-decor__image { inset-block-end: 25%; }
-  .jardin-pelouse { inset-block-start: 31%; }
   .jardin-especes { gap: 8px; }
   .jardin-especes[data-nombre='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jardin-especes:not([data-nombre='4']) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -182,7 +177,7 @@ li.jardin-espece { background: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .ecran-jardin[data-animations='vives'] {
     .jardin-vent { transform-origin: 50% 100%; animation: jardin-vent 3.6s ease-in-out infinite; }
-    .jardin-touffe:nth-of-type(2n) .jardin-vent, .jardin-parcelle:nth-child(2n) .jardin-vent { animation-delay: -1.7s; animation-duration: 4.3s; }
+    .jardin-parcelle:nth-child(2n) .jardin-vent { animation-delay: -1.7s; animation-duration: 4.3s; }
     .jardin-plante { animation: jardin-vent 4.2s ease-in-out infinite; }
     .jardin-parcelle:nth-child(2n) .jardin-plante { animation-delay: -1.9s; }
     .jardin-plante--soif { animation: none; }

@@ -45,20 +45,26 @@
               {
                 "asset": "assets/decoupes/sapin.webp",
                 "x": 560,
-                "y": 560,
-                "hauteur": 360
+                "y": 540,
+                "hauteur": 330
               },
               {
-                "asset": "assets/decoupes/renard.webp",
-                "x": 450,
-                "y": 590,
+                "asset": "assets/decoupes/nid-feuilles.webp",
+                "x": 560,
+                "y": 620,
                 "hauteur": 130
               },
               {
                 "asset": "assets/decoupes/renard.webp",
-                "x": 670,
-                "y": 590,
-                "hauteur": 130,
+                "x": 390,
+                "y": 600,
+                "hauteur": 140
+              },
+              {
+                "asset": "assets/decoupes/renard.webp",
+                "x": 730,
+                "y": 600,
+                "hauteur": 140,
                 "miroir": true
               }
             ]
@@ -85,17 +91,10 @@
           "tableau": {
             "dessins": [
               {
-                "asset": "assets/decoupes/ours.webp",
-                "x": 440,
-                "y": 580,
-                "hauteur": 170
-              },
-              {
-                "asset": "assets/decoupes/ours.webp",
-                "x": 680,
-                "y": 580,
-                "hauteur": 170,
-                "miroir": true
+                "asset": "assets/decoupes/ours-hiver.webp",
+                "x": 480,
+                "y": 600,
+                "hauteur": 320
               }
             ]
           }
@@ -116,7 +115,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/arbres-automne.webp",
+                "x": 480,
+                "y": 610,
+                "hauteur": 430
+              }
+            ]
+          }
         }
       ],
       "etiquettes": [

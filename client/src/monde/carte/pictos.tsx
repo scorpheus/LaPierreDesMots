@@ -9,12 +9,6 @@ export function PictoJouer({ sceau = false }: { readonly sceau?: boolean }): Rea
   </svg>;
 }
 
-export function PictoBientot(): ReactElement {
-  return <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <g fill="var(--trait)"><circle cx="8" cy="20" r="4" /><circle cx="20" cy="20" r="4" /><circle cx="32" cy="20" r="4" /></g>
-  </svg>;
-}
-
 /** Trois étoiles : pleines si gagnées, en creux sinon. Jamais un reproche. */
 export function TroisEtoiles({ nombre }: { readonly nombre: number }): ReactElement {
   return <svg className="pas-lieu__etoiles" viewBox="0 0 60 20" aria-hidden="true" focusable="false">
@@ -25,13 +19,5 @@ export function TroisEtoiles({ nombre }: { readonly nombre: number }): ReactElem
       fill={rang < nombre ? 'var(--trait)' : 'var(--parchemin)'}
       stroke="var(--trait)" strokeWidth={1.5} strokeLinejoin="round"
     />)}
-  </svg>;
-}
-
-/** Deux joueurs : le bouton qui rend la main à un autre enfant (T67). */
-export function PictoJoueurs(): ReactElement {
-  return <svg aria-hidden="true" className="carte-bt__image" viewBox="0 0 48 48" focusable="false">
-    <rect width="48" height="48" fill="var(--lagon)" />
-    <g fill="var(--parchemin)" stroke="var(--trait)" strokeWidth="2.5"><path d="M20 48c0-11 5-16 12-16s12 5 12 16Z" /><circle cx="32" cy="22" r="8" /><path fill="var(--soleil)" d="M3 48c0-11 5-16 12-16s12 5 12 16Z" /><circle cx="15" cy="22" r="8" /></g>
   </svg>;
 }

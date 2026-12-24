@@ -527,8 +527,8 @@ test.describe('responsive — la coque ne garde pas les proportions tablette sur
           ).toBeLessThanOrEqual(format.largeur);
           expect(
             mesure.campement.rapportScene,
-            `${recette.nom} : la scène et ses zones tactiles doivent garder le rapport du PNG`,
-          ).toBeCloseTo(1586 / 992, 2);
+            `${recette.nom} : la scène et ses zones tactiles doivent garder le rapport du dessin`,
+          ).toBeCloseTo(format.largeur < format.hauteur ? 1000 / 1600 : 1586 / 992, 2);
           if (format.largeur > format.hauteur && format.hauteur <= 520) {
             expect(
               mesure.campement.basScene,

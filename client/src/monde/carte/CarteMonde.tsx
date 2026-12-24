@@ -7,11 +7,11 @@ import { urlAsset } from '../../api/client.js';
 import { PortraitDeGobi } from '../../composants/Gobi.js';
 import type { StadeAffiche } from '../../composants/Gobi.js';
 import { eclatDeRegion } from '../eclats.js';
-import { IMAGE_MONDE_COULEURS } from '../images-monde.js';
+import { IMAGE_MONDE_COULEURS, imageBouton } from '../images-monde.js';
 import type { MemoireCarte } from './memoire-carte.js';
 import { CREUX_PIERRE, LIEUX_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
 import type { LieuCarte } from './modele.js';
-import { PictoBientot, PictoJouer } from './pictos.js';
+import { PictoJouer } from './pictos.js';
 
 const pourCent = (valeur: number, total: number): string => `${((valeur / total) * 100).toFixed(3)}%`;
 const enStyle = (style: Readonly<Record<string, string>>): CSSProperties => style as CSSProperties;
@@ -92,7 +92,7 @@ export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, 
           const [x, y] = CREUX_PIERRE[rang]!;
           const pose = parCode.get(String(lieu.code))?.eclatObtenuLe != null && lieu.code !== eclatEnMain;
           return <span key={String(lieu.code)} className="carte-pierre__creux" data-creux={String(lieu.code)} data-pose={pose ? 'oui' : 'non'} data-vole={lieu.code === eclatPose ? 'oui' : 'non'}
-            style={enStyle({ left: `${String(50 + x * 0.5)}%`, top: `${String(50 + y * 0.72)}%`,
+            style={enStyle({ left: pourCent(PIERRE_CARTE.taille[0] / 2 + x, PIERRE_CARTE.taille[0]), top: pourCent(PIERRE_CARTE.taille[1] / 2 + y, PIERRE_CARTE.taille[1]),
               '--dx': String((lieu.rond[0] - PIERRE_CARTE.centre[0]) / 1200), '--dy': String((lieu.rond[1] - PIERRE_CARTE.centre[1]) / 800) })}>
             {pose ? <img src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} /> : null}
           </span>;
@@ -101,15 +101,15 @@ export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, 
       {lieux.map(({ lieu, etat }) => <div key={String(lieu.code)} className="carte-lieu" data-region={String(lieu.code)} data-region-etat={etat}
         data-choisi={lieu.code === choisie ? 'oui' : 'non'} data-ancre-raster={lieu.rond.join(',')} style={ancre(lieu.rond)}>
         <button type="button" className="carte-lieu__prise" style={CIBLE} aria-label={`${lieu.libelle}, ${ETAT_DIT[etat]}`} aria-pressed={lieu.code === choisie} onClick={() => surChoisir(lieu.code)}>
-          <span className="carte-lieu__rond">
-            {etat === 'terminee' ? <img src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} /> : etat === 'ouverte' ? <PictoJouer sceau /> : <PictoBientot />}
+          <span className="carte-lieu__rond" {...(etat === 'terminee' ? {} : { style: { backgroundImage: `url("${urlAsset(etat === 'ouverte' ? lieu.bouton : imageBouton('bientot'))}")` } })}>
+            {etat === 'terminee' ? <img src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} /> : etat === 'ouverte' ? <PictoJouer sceau /> : null}
           </span>
           <span className="carte-lieu__nom">{lieu.libelle}{etat === 'voilee' ? <small data-region-bientot="oui">Bientôt</small> : null}</span>
         </button>
       </div>)}
       {surAllerMaths === undefined ? null : <div className="carte-lieu" data-destination="mathematiques" data-region-etat="ouverte" style={ancre(VALLEE_CARTE)}>
         <button type="button" className="carte-lieu__prise" style={CIBLE} data-depart="mathematiques" aria-label="Entrer dans la Vallée des Nombres" onClick={surAllerMaths}>
-          <span className="carte-lieu__rond" style={{ backgroundImage: `url("${urlAsset('assets/mathematiques/chemins/riviere.webp')}")`, backgroundSize: '260%', backgroundPosition: '50% 60%' }} />
+          <span className="carte-lieu__rond" style={{ backgroundImage: `url("${urlAsset(imageBouton('vallee'))}")` }} />
           <span className="carte-lieu__nom">La Vallée des Nombres</span>
         </button>
       </div>}

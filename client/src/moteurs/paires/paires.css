@@ -102,6 +102,8 @@
   block-size: var(--paires-image, var(--socle-image-min));
   object-fit: contain;
   border-radius: 1rem;
+  /* Le papier blanc du dessin prend la couleur de la carte. */
+  mix-blend-mode: multiply;
 }
 
 /* ── Le pied : rappel bienveillant (le compteur est dans le repère commun, T10) ─────────────────────────────────────── */

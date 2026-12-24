@@ -17,9 +17,11 @@
   min-inline-size: 64px;
   min-block-size: 64px;
   padding: 0.45rem 0.85rem;
-  border: 2px solid var(--trait, #1B2440);
-  border-radius: 0.75rem;
+  border: var(--epaisseur-trait) solid var(--trait, #1B2440);
+  border-radius: var(--rayon-carte);
   background: var(--parchemin, #FFF6E3);
+  box-shadow: var(--ombre-bd);
+  margin-block-end: 5px;
   color: var(--trait, #1B2440);
   font-family: var(--font-interface);
   font-size: var(--socle-texte-interface, 1.125rem);
@@ -46,6 +48,9 @@
   inline-size: 100%;
   block-size: 100%;
 }
+
+/* Le dessin a les coins ronds des autres scènes. */
+.pierre-scene > [data-calque='habillage'] { clip-path: inset(0 round 24px) view-box; }
 
 /* Loupe : l'enfant a demandé à voir en grand, la fenêtre défile sous son doigt. */
 .pierre-cadre-coloriage[data-loupe='oui'] .pierre-cadre-coloriage__fenetre {

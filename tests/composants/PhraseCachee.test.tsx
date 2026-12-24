@@ -146,11 +146,16 @@ describe('T83 — la phrase se lit, se cache, se refait', () => {
   });
 
   it('la dernière phrase se regarde aussi : l’exercice ne finit qu’après', () => {
-    const racine = monter();
-    for (const consigne of FORET.consignes) {
+    // La dernière phrase, ici, n'a pas de dessin.
+    const sansDessin: ContenuPhrase = { ...FORET, consignes: FORET.consignes.map((consigne, rang) => {
+      const { tableau, ...reste } = consigne;
+      return rang === FORET.consignes.length - 1 || tableau === undefined ? reste : { ...reste, tableau };
+    }) };
+    const racine = monter(sansDessin);
+    for (const consigne of sansDessin.consignes) {
       toucher(racine, '[data-action="phrase-lue"]');
       consigne.ordre.forEach((id, rang) => { poser(racine, id, rang); });
-      if (consigne === FORET.consignes.at(-1)) {
+      if (consigne === sansDessin.consignes.at(-1)) {
         expect(etatCourant.termineMs).toBeNull();
         expect(moment(racine)).toBe('regarder');
         expect(un(racine, '[data-fentes="phrase"]').textContent).toContain('rouges et jaunes');

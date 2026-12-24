@@ -76,9 +76,9 @@
   min-inline-size: var(--socle-cible, 64px);
   min-block-size: var(--socle-cible, 64px);
   padding: 0.15rem 0.2rem;
-  border: 1.5px solid var(--trait, #1B2440);
+  border: 2px solid var(--trait, #1B2440);
   border-radius: 1rem;
-  background: var(--jeton, #FFFFFF);
+  background: var(--parchemin);
   color: var(--trait, #1B2440);
   font-family: var(--font-interface);
   font-size: var(--socle-texte-interface);
@@ -112,6 +112,9 @@
   font-size: var(--socle-texte-interface);
   text-align: center;
 }
+
+/* Le décor a les coins ronds des autres scènes. */
+.place-scene > [data-decor] { clip-path: inset(0 round 24px) view-box; }
 
 /* ── T84 : les endroits se montrent tous, le dessin essayé se voit ──────────────────────── */
 

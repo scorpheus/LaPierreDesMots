@@ -38,7 +38,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/voiture-jaune-gare.webp",
+                "x": 480,
+                "y": 600,
+                "hauteur": 360
+              }
+            ]
+          }
         },
         {
           "id": "c2",
@@ -56,7 +66,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/cle-rouge.webp",
+                "x": 480,
+                "y": 540,
+                "hauteur": 240
+              }
+            ]
+          }
         },
         {
           "id": "c3",
@@ -74,7 +94,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/filou-lunettes.webp",
+                "x": 480,
+                "y": 610,
+                "hauteur": 400
+              }
+            ]
+          }
         }
       ],
       "etiquettes": [

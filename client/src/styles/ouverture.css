@@ -36,9 +36,11 @@
 /* ── 1. La Pierre, vue de près dans le dessin de la carte ── */
 .ouverture-toile--pierre { --l: max(2100 * var(--u), 112dvh); --cy: 34.4dvh; }
 .ouverture-pierre__image { position: absolute; background-repeat: no-repeat; }
-.ouverture-pierre__image[data-cadre='carte'] { inline-size: var(--l); block-size: calc(var(--l) * 2 / 3); inset: calc(var(--cy) - var(--l) * .375) auto auto calc(50% - var(--l) * .4975); background-size: 100% 100%; }
-.ouverture-pierre__image[data-cadre='plein'] { inset: 0; background-position: center; background-size: cover; }
-.ouverture-pierre__prise { position: absolute; inset: var(--cy) auto auto 50%; inline-size: calc(var(--l) * .25); block-size: calc(var(--l) * .165); transform: translate(-50%, -50%); }
+/* `modele.ts` : la Pierre est en (596, 444) d'un dessin de 1200 × 800, et mesure 280 × 190. */
+.ouverture-pierre__image[data-cadre='carte'] { inline-size: var(--l); block-size: calc(var(--l) * 2 / 3); inset: calc(var(--cy) - var(--l) * .37) auto auto calc(50% - var(--l) * .4967); background-size: 100% 100%; }
+/* La Pierre fendue recouvre celle du monde, à la même taille ; son herbe se fond dans le gris. */
+.ouverture-pierre__image[data-cadre='pierre'] { --c: calc(var(--l) * .307); inline-size: var(--c); block-size: var(--c); inset: calc(var(--cy) - var(--c) * .455) auto auto calc(50% - var(--c) * .505); background-size: 100% 100%; mask-image: radial-gradient(ellipse 50% 46% at 50% 50%, #000 80%, transparent 100%); filter: grayscale(.55) brightness(1.05); }
+.ouverture-pierre__prise { position: absolute; inset: var(--cy) auto auto 50%; inline-size: calc(var(--l) * .2333); block-size: calc(var(--l) * .1583); transform: translate(-50%, -50%); }
 .ouverture-toucher { position: absolute; inset: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
 .ouverture-toucher::after { content: ''; position: absolute; inset: -3%; border: max(12 * var(--u), 5px) solid var(--soleil); border-radius: 50%; animation: ouverture-onde 1.7s ease-out infinite; }
 @keyframes ouverture-onde { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
@@ -59,7 +61,7 @@
 .ouverture-case[data-case='ici'] { border-color: #e79a00; border-style: solid; background: #fff3cf; }
 
 /* ── 3. Gobi, au campement ── */
-.ouverture-campement { position: absolute; inset: 0; background-position: 52% 50%; background-size: cover; }
+.ouverture-campement { position: absolute; inset: 0; background: var(--debout) 50% 78% / cover; }
 .ouverture-gobi { position: absolute; inset: 66% auto auto 50%; inline-size: min(430 * var(--u), 60cqh); padding: 0; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
 .ouverture-gobi__dessin { display: block; }
 .ouverture-gobi__dessin > img { display: block; inline-size: 100%; }
@@ -69,6 +71,7 @@
 @media (min-aspect-ratio: 6/5) {
   .ecran-ouverture { --u: min(100vw / 1280, 100dvh / 800); }
   .ouverture-toile { grid-area: 1 / 1 / 3 / 2; margin: 0; }
+  .ouverture-campement { background: var(--couche) 52% 50% / cover; }
   .ouverture-toile--pierre { --l: max(2350 * var(--u), 225dvh, 104vw); --cy: 37.5dvh; }
   .ouverture-recit { gap: max(14 * var(--u), .4rem); min-block-size: calc(214 * var(--u)); margin: 0 calc(90 * var(--u)) calc(28 * var(--u)); padding: max(16 * var(--u), .5rem) calc(34 * var(--u)) max(18 * var(--u), .5rem); border: max(6 * var(--u), 4px) solid var(--trait); border-radius: calc(34 * var(--u)); box-shadow: 0 calc(10 * var(--u)) 0 var(--trait); }
   .ouverture-recit p { font-size: max(31 * var(--u), 1.1rem); }

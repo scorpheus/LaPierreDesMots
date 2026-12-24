@@ -1,4 +1,5 @@
 import type { CodeRegion, EtatRegion, IdNoeud } from '@pierre/partage';
+import { imageBouton } from '../images-monde.js';
 
 /** Un lieu de la carte peinte. Les mesures sont dans le repère du dessin, 1200 × 800. */
 export interface LieuCarte {
@@ -10,28 +11,30 @@ export interface LieuCarte {
   readonly tache: readonly [number, number, number, number];
   /** Phrase de fête (T40 : l'accord suit le nom du lieu). */
   readonly rendu: string;
+  /** Le dessin de son rond. */
+  readonly bouton: string;
   /** L'objet que le lieu fini donne au campement. */
   readonly objet: Readonly<{ readonly asset: string; readonly nom: string }>;
 }
 
-const lieu = (code: string, libelle: string, rond: LieuCarte['rond'], tache: LieuCarte['tache'], rendu: string, objet: string, nom: string): LieuCarte =>
-  ({ code: code as CodeRegion, libelle, rond, tache, rendu, objet: { asset: `assets/coffre/objets/${objet}.png`, nom } });
+const lieu = (code: string, libelle: string, rond: LieuCarte['rond'], tache: LieuCarte['tache'], rendu: string, objet: string, nom: string, bouton = code): LieuCarte =>
+  ({ code: code as CodeRegion, libelle, rond, tache, rendu, bouton: imageBouton(bouton), objet: { asset: `assets/coffre/objets/${objet}.png`, nom } });
 
 /** Dans l'ordre de la progression, qui est aussi celui des creux de la Pierre. */
 export const LIEUX_CARTE: readonly LieuCarte[] = [
   lieu('clairiere', 'La Clairière', [600, 572], [600, 500, 430, 310], 'La Clairière a retrouvé ses couleurs !', 'fanion-clairiere', 'le fanion'),
   lieu('galeries', 'Les Galeries', [1030, 552], [1030, 570, 330, 230], 'Les Galeries ont retrouvé leurs couleurs !', 'geode-galeries', 'la géode'),
-  lieu('marais-jumeau', 'Le Marais Jumeau', [1040, 344], [1040, 345, 330, 190], 'Le Marais Jumeau a retrouvé ses couleurs !', 'nenuphar-marais', 'le nénuphar'),
-  lieu('foret-muette', 'La Forêt Muette', [960, 128], [950, 110, 400, 210], 'La Forêt Muette a retrouvé ses couleurs !', 'feuille-foret', 'la feuille'),
+  lieu('marais-jumeau', 'Le Marais Jumeau', [1040, 344], [1040, 345, 330, 190], 'Le Marais Jumeau a retrouvé ses couleurs !', 'nenuphar-marais', 'le nénuphar', 'marais'),
+  lieu('foret-muette', 'La Forêt Muette', [960, 128], [950, 110, 400, 210], 'La Forêt Muette a retrouvé ses couleurs !', 'feuille-foret', 'la feuille', 'foret'),
   lieu('volcan', 'Le Volcan', [160, 572], [160, 610, 370, 250], 'Le Volcan a retrouvé ses couleurs !', 'braise-volcan', 'la braise'),
-  lieu('cite-des-histoires', 'La Cité des Histoires', [145, 330], [130, 330, 380, 230], 'La Cité des Histoires a retrouvé ses couleurs !', 'livre-cite', 'le livre')
+  lieu('cite-des-histoires', 'La Cité des Histoires', [145, 330], [130, 330, 380, 230], 'La Cité des Histoires a retrouvé ses couleurs !', 'livre-cite', 'le livre', 'cite')
 ];
 
 /** La Pierre au centre du dessin : centre, puis taille. */
-export const PIERRE_CARTE = { centre: [597, 450], taille: [290, 190] } as const;
-/** Ses six creux, un par lieu, comptés depuis son centre. */
-export const CREUX_PIERRE: readonly (readonly [number, number])[] = [[-30, -44], [30, -44], [62, 0], [30, 44], [-30, 44], [-62, 0]];
-export const VALLEE_CARTE = [590, 112] as const;
+export const PIERRE_CARTE = { centre: [596, 444], taille: [280, 190] } as const;
+/** Ses six creux peints, un par lieu, en points du dessin comptés depuis son centre. */
+export const CREUX_PIERRE: readonly (readonly [number, number])[] = [[-70, -48], [72, -48], [107, 0], [76, 46], [-72, 46], [-110, 0]];
+export const VALLEE_CARTE = [600, 178] as const;
 
 /** Ce qu'il faut savoir d'un lieu pour en parler et y partir. */
 export interface DestinationRegion {

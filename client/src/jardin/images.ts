@@ -1,25 +1,17 @@
 /**
- * Les images peintes du jardin (prompts : bac-a-sable/jardin-2026-12-23/prompts-gemini.md).
- * Tout est dessiné en SVG tant qu'une image manque : inscrire son fichier ici suffit à la montrer.
+ * Les images peintes du jardin, reçues le 24 déc. 2026 (prompts : `Docs/prompts-images-gemini.md`).
+ * `scripts/images/preparer-images-gemini.py` les détoure et coupe chaque planche en trois âges.
  */
 import type { CodeEspece } from '@pierre/partage/jardin';
 
 export type CodeOutil = 'becher' | 'planter' | 'arroser' | 'recolter';
 
-export interface ImagesEspece {
-  /** Les stades 1, 2 et 3, chacun posé au sol en bas de l'image, centré. */
-  readonly stades?: readonly [string, string, string];
-  /** Ce qu'on met dans le panier : le choix des graines et la récolte. */
-  readonly recolte?: string;
-}
+/** Les stades 1, 2 et 3 : posés au sol en bas de l'image, centrés, à la même échelle. */
+export const imageStade = (espece: CodeEspece, stade: 1 | 2 | 3): string => `assets/jardin/${espece}-${String(stade)}.webp`;
 
-/**
- * Exemple : `carotte: { recolte: 'assets/mathematiques/chemins/objet-carotte.webp' }`. Cette image existe,
- * comme celles de la salade et de la tomate ; elles attendent les cinq autres, pour un panier d'un seul style.
- */
-export const IMAGES_ESPECES: Readonly<Partial<Record<CodeEspece, ImagesEspece>>> = {};
+/** Ce qu'on met dans le panier : le choix des graines et la récolte. */
+export const imageRecolte = (espece: CodeEspece): string => `assets/jardin/objet-${espece}.webp`;
 
-export const IMAGES_OUTILS: Readonly<Partial<Record<CodeOutil, string>>> = {};
+export const imageOutil = (code: CodeOutil): string => `assets/jardin/outil-${code}.webp`;
 
-/** `pelouse` : le jeu peint son herbe sur le bas de l'image. À couper quand le décor aura un sol calme. */
-export const DECOR_JARDIN = { image: 'assets/mathematiques/chemins/jardin.webp', pelouse: true } as const;
+export const DECOR_JARDIN = 'assets/jardin/jardin-campement.webp';

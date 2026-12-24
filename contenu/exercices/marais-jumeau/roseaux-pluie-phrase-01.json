@@ -39,7 +39,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/canard.webp",
+                "x": 480,
+                "y": 590,
+                "hauteur": 280
+              }
+            ]
+          }
         },
         {
           "id": "c2",
@@ -57,7 +67,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/enfant-ballon-rouge.webp",
+                "x": 480,
+                "y": 610,
+                "hauteur": 400
+              }
+            ]
+          }
         },
         {
           "id": "c3",
@@ -75,7 +95,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/oncle-manteau.webp",
+                "x": 480,
+                "y": 610,
+                "hauteur": 420
+              }
+            ]
+          }
         }
       ],
       "etiquettes": [

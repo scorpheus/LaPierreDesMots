@@ -62,34 +62,34 @@
       "raison": "Même statut que `filou.svg` : choisi par le père le même jour, même graine par compagnon (g1001), colorisation et verrou encore à faire."
     },
     {
-      "fichier": "assets/objets/soleil.svg",
+      "fichier": "assets/decoupes/soleil.webp",
       "consommateur": "contenu/exercices/clairiere/ecole-02-place.json",
-      "symbole": "assets/objets/soleil.svg",
-      "raison": "L'exercice livré `clairiere-ecole-02-place` réclame ce dessin par `reserve[].asset`. Le parent a jugé les dessins d’exercice simples mais fonctionnels le 2 septembre 2026 ; la promotion rend enfin vrai le chemin déjà livré, en attendant les variantes raster illustrées."
+      "symbole": "assets/decoupes/soleil.webp",
+      "raison": "Dessin en couleur de la réserve de « Place chaque dessin » (cour de l’école), au même style que les autres exercices."
     },
     {
-      "fichier": "assets/objets/ballon.svg",
+      "fichier": "assets/decoupes/ballon.webp",
       "consommateur": "contenu/exercices/clairiere/ecole-02-place.json",
-      "symbole": "assets/objets/ballon.svg",
-      "raison": "Même statut que `soleil.svg` : asset simple validé comme fonctionnel et désormais servi par la même `reserve[]`."
+      "symbole": "assets/decoupes/ballon.webp",
+      "raison": "Dessin en couleur de la réserve de « Place chaque dessin » (cour de l’école), au même style que les autres exercices."
     },
     {
-      "fichier": "assets/objets/oiseau.svg",
+      "fichier": "assets/decoupes/oiseau.webp",
       "consommateur": "contenu/exercices/clairiere/ecole-02-place.json",
-      "symbole": "assets/objets/oiseau.svg",
-      "raison": "Même statut que `soleil.svg` : asset simple validé comme fonctionnel et désormais servi par la même `reserve[]`."
+      "symbole": "assets/decoupes/oiseau.webp",
+      "raison": "Dessin en couleur de la réserve de « Place chaque dessin » (cour de l’école), au même style que les autres exercices."
     },
     {
-      "fichier": "assets/objets/poisson.svg",
+      "fichier": "assets/decoupes/poisson-orange.webp",
       "consommateur": "contenu/exercices/clairiere/ecole-02-place.json",
-      "symbole": "assets/objets/poisson.svg",
-      "raison": "Même statut que `soleil.svg` : asset simple validé comme fonctionnel et désormais servi par la même `reserve[]`."
+      "symbole": "assets/decoupes/poisson-orange.webp",
+      "raison": "Dessin en couleur de la réserve de « Place chaque dessin » (cour de l’école), au même style que les autres exercices."
     },
     {
-      "fichier": "assets/objets/parapluie.svg",
+      "fichier": "assets/decoupes/parapluie.webp",
       "consommateur": "contenu/exercices/clairiere/ecole-02-place.json",
-      "symbole": "assets/objets/parapluie.svg",
-      "raison": "Même statut que `soleil.svg` ; sa forme creuse a déjà passé le contrôle de fuite corrigé et l’asset est désormais servi par la même `reserve[]`."
+      "symbole": "assets/decoupes/parapluie.webp",
+      "raison": "Dessin en couleur de la réserve de « Place chaque dessin » (cour de l’école), au même style que les autres exercices."
     },
     {
       "fichier": "assets/decors/monde-couleurs.webp",
@@ -257,31 +257,31 @@
     },
     {
       "fichier": "brouillons/assets/objets/soleil.svg",
-      "remplacePar": "assets/objets/soleil.svg",
+      "remplacePar": "assets/decoupes/soleil.webp",
       "raison": "Source conservée après promotion octet pour octet vers le chemin réellement servi par l’exercice.",
       "decision": "validation parent du dessin simple comme fonctionnel, 2026-09-02"
     },
     {
       "fichier": "brouillons/assets/objets/ballon.svg",
-      "remplacePar": "assets/objets/ballon.svg",
+      "remplacePar": "assets/decoupes/ballon.webp",
       "raison": "Source conservée après promotion octet pour octet vers le chemin réellement servi par l’exercice.",
       "decision": "validation parent du dessin simple comme fonctionnel, 2026-09-02"
     },
     {
       "fichier": "brouillons/assets/objets/oiseau.svg",
-      "remplacePar": "assets/objets/oiseau.svg",
+      "remplacePar": "assets/decoupes/oiseau.webp",
       "raison": "Source conservée après promotion octet pour octet vers le chemin réellement servi par l’exercice.",
       "decision": "validation parent du dessin simple comme fonctionnel, 2026-09-02"
     },
     {
       "fichier": "brouillons/assets/objets/poisson.svg",
-      "remplacePar": "assets/objets/poisson.svg",
+      "remplacePar": "assets/decoupes/poisson-orange.webp",
       "raison": "Source conservée après promotion octet pour octet vers le chemin réellement servi par l’exercice.",
       "decision": "validation parent du dessin simple comme fonctionnel, 2026-09-02"
     },
     {
       "fichier": "brouillons/assets/objets/parapluie.svg",
-      "remplacePar": "assets/objets/parapluie.svg",
+      "remplacePar": "assets/decoupes/parapluie.webp",
       "raison": "Source conservée après promotion octet pour octet vers le chemin réellement servi par l’exercice.",
       "decision": "validation parent du dessin simple comme fonctionnel, 2026-09-02"
     },
@@ -372,7 +372,7 @@
     },
     {
       "fichier": "habillages/campement/campement.svg",
-      "remplacePar": "assets/campement/campement-v6.png",
+      "remplacePar": "assets/campement/campement-couche.webp",
       "raison": "Blockout vectoriel du campement, remplacé par l’illustration raster V5 explicitement retenue par le parent. Le SVG avait servi quand aucun générateur d’image n’était disponible ; il reste sur disque comme trace des trente objets et de leurs identifiants historiques, mais l’écran sert désormais l’image validée et superpose ses zones tactiles et ses calques animés dans le DOM.",
       "decision": "validation parent du campement V5 et abandon explicite du blockout vectoriel, 2026-09-02",
       "encoreLuPar": [
@@ -429,15 +429,45 @@
     },
     {
       "fichier": "habillages/ouverture/habitants.svg",
-      "remplacePar": "assets/campement/campement-v6.png",
+      "remplacePar": "assets/campement/campement-couche.webp",
       "raison": "Dessin d’un des cinq tableaux de l’ancienne ouverture. Depuis T70, l’histoire se joue en trois scènes, sur les images peintes.",
       "decision": "demande parent T70, 23 déc. 2026 : maquettes de la carte et de l’histoire validées (« Oui », « À changer : rien »)"
     },
     {
       "fichier": "habillages/ouverture/appel.svg",
-      "remplacePar": "assets/campement/campement-v6.png",
+      "remplacePar": "assets/campement/campement-couche.webp",
       "raison": "Dessin d’un des cinq tableaux de l’ancienne ouverture. Depuis T70, l’histoire se joue en trois scènes, sur les images peintes.",
       "decision": "demande parent T70, 23 déc. 2026 : maquettes de la carte et de l’histoire validées (« Oui », « À changer : rien »)"
+    },
+    {
+      "fichier": "assets/objets/soleil.svg",
+      "remplacePar": "assets/decoupes/soleil.webp",
+      "raison": "Dessin au trait noir, remplacé par le même objet en couleur pour que tous les exercices aient le même style.",
+      "decision": "demande du parent, 24 déc. 2026 : « finir d’harmoniser tous les exercices du jeu »"
+    },
+    {
+      "fichier": "assets/objets/ballon.svg",
+      "remplacePar": "assets/decoupes/ballon.webp",
+      "raison": "Dessin au trait noir, remplacé par le même objet en couleur pour que tous les exercices aient le même style.",
+      "decision": "demande du parent, 24 déc. 2026 : « finir d’harmoniser tous les exercices du jeu »"
+    },
+    {
+      "fichier": "assets/objets/oiseau.svg",
+      "remplacePar": "assets/decoupes/oiseau.webp",
+      "raison": "Dessin au trait noir, remplacé par le même objet en couleur pour que tous les exercices aient le même style.",
+      "decision": "demande du parent, 24 déc. 2026 : « finir d’harmoniser tous les exercices du jeu »"
+    },
+    {
+      "fichier": "assets/objets/poisson.svg",
+      "remplacePar": "assets/decoupes/poisson-orange.webp",
+      "raison": "Dessin au trait noir, remplacé par le même objet en couleur pour que tous les exercices aient le même style.",
+      "decision": "demande du parent, 24 déc. 2026 : « finir d’harmoniser tous les exercices du jeu »"
+    },
+    {
+      "fichier": "assets/objets/parapluie.svg",
+      "remplacePar": "assets/decoupes/parapluie.webp",
+      "raison": "Dessin au trait noir, remplacé par le même objet en couleur pour que tous les exercices aient le même style.",
+      "decision": "demande du parent, 24 déc. 2026 : « finir d’harmoniser tous les exercices du jeu »"
     }
   ]
 }

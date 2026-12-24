@@ -30,6 +30,8 @@
   flex: 1 1 0;
   inline-size: 100%;
   min-block-size: 0;
+  overflow: hidden;
+  border-radius: var(--rayon-carte);
 }
 
 /* Scène trop basse pour un décor lisible (≥ 96 px) : on le retire plutôt que de l'écraser. */
@@ -219,6 +221,7 @@
   z-index: 1;
   inline-size: 100%;
   block-size: 100%;
+  overflow: visible;
   pointer-events: none;
 }
 

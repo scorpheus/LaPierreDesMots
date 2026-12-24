@@ -45,15 +45,21 @@
             "dessins": [
               {
                 "asset": "assets/coffre/objets/nenuphar-marais.png",
-                "x": 480,
+                "x": 320,
                 "y": 610,
                 "hauteur": 130
               },
               {
                 "asset": "assets/decoupes/grenouille.webp",
-                "x": 480,
+                "x": 320,
                 "y": 560,
                 "hauteur": 110
+              },
+              {
+                "asset": "assets/decoupes/canard.webp",
+                "x": 650,
+                "y": 610,
+                "hauteur": 210
               }
             ]
           }
@@ -76,7 +82,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/poisson-orange.webp",
+                "x": 480,
+                "y": 560,
+                "hauteur": 240
+              }
+            ]
+          }
         },
         {
           "id": "c3",
@@ -94,7 +110,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/orage.webp",
+                "x": 480,
+                "y": 470,
+                "hauteur": 320
+              }
+            ]
+          }
         }
       ],
       "etiquettes": [

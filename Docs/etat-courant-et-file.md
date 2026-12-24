@@ -1,9 +1,16 @@
 # État courant et file de travail
 
-Mise à jour : 23 décembre 2026. Cette page porte uniquement l'état actif.
+Mise à jour : 24 décembre 2026. Cette page porte uniquement l'état actif.
 Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilitation-site.md).
 
 ## Décision et demande active
+
+**24 décembre — les 55 images du parent dans le jeu, et les exercices au même style (T86).** Originaux dans
+`contenu/brouillons/images-gemini/` (hors de git, une seule copie), versions du jeu fabriquées par
+`scripts/images/preparer-images-gemini.py`. Décor d'exercice : image entière, et la même, floue, dans les marges
+(`client/src/habillages/MargeFloue.tsx`). Campement : deux dessins, chacun avec ses places
+(`client/src/monde/campement/decor.ts`) et ses zones tactiles (`zone`, `zoneDebout`). Facultatif : trois images de
+plus (soleil, ballon, parapluie), prompts à la fin de [prompts-images-gemini.md](prompts-images-gemini.md).
 
 **23 décembre (soir) — carte, histoire, campement et coffre refaits, et le français qui explique.** Maquettes
 validées par le parent (T70, T80 à T85 du [tableau des retours](tableau-retours.md)). **Publié** en mode « retours en
@@ -13,9 +20,8 @@ Reste à faire :
 - `npm run verifier` complet en fin de séance, puis l'essai du parent sur la tablette ;
 - T84 : les six exercices à placer sont dans le jeu depuis le 24 décembre (« Oui ajoute »), un à la fin de chaque
   région, 132 exercices en tout. Une région déjà finie garde son Éclat et propose ce nouvel exercice ;
-- 55 images à faire avec Gemini, prompts et noms dans [prompts-images-gemini.md](prompts-images-gemini.md) ;
 - `main` non poussé : références visuelles et une phrase attendent le parent, et les nouveaux écrans changent aussi
-  les références de la carte.
+  les références de la carte et du campement.
 
 **23 décembre — la Vallée des Nombres refaite en six chemins.** Maquette validée par le parent, puis « Et bien
 go » : rivière, marché, horloge, jardin, moulin, chantier, six pierres chacun, dans le cadre des exercices de

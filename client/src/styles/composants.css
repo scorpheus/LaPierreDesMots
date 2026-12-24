@@ -334,14 +334,20 @@
 }
 
 .campement-sprite--papillon {
-  inset-inline-start: 15.9%;
-  inset-block-start: 80.5%;
+  inset-inline-start: 31%;
+  inset-block-start: 33.3%;
   inline-size: 6.8%;
   aspect-ratio: 1;
   animation:
     pierre-campement-sprite-8 720ms steps(1) infinite alternate,
     pierre-campement-papillon-vol 8s ease-in-out infinite;
   filter: drop-shadow(0 3px 2px rgb(16 32 46 / 25%));
+}
+
+/* Dans le dessin debout, le foyer et les buissons sont ailleurs. */
+@media (max-aspect-ratio: 0.9999) {
+  .campement-sprite--feu { inset: 57.2% auto auto 56%; inline-size: 15.6%; }
+  .campement-sprite--papillon { inset: 24% auto auto 82%; inline-size: 9.5%; }
 }
 
 .campement-ambiant--calme .campement-sprite {

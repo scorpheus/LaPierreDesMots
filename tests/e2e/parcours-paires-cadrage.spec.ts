@@ -38,9 +38,13 @@ for (const format of formats) for (const fiche of fiches) {
       }
       await route.fulfill({ response: reponse, json: monde });
     });
+    // La préparation a déjà lu le monde, et le jeu le garde trente secondes : on repart d'une page neuve,
+    // pour que le campement et la carte lisent la fixture.
+    await page.goto('/');
+    await expect(page.locator('[data-ecran="profils"]')).toBeVisible();
     await choisirLeProfil(page, 'PairesCadrees');
     const vue = await ouvrirVueRegion(page, 'clairiere');
-    // Le monde gardé en mémoire peut précéder la fixture : on part quand l'exercice est dans la région.
+    // On part quand l'exercice est dans la région.
     // T70 : couchée, la fiche ne liste pas ses exercices ; le total du départ (« rang/total ») le dit.
     await expect.poll(async () => totalClairiere > 0 && await vue.locator('[data-depart="clairiere"]').getAttribute('data-etape') === `1/${String(totalClairiere)}`).toBe(true);
     await partirDuLieu(vue, 'clairiere');

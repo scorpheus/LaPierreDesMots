@@ -40,7 +40,18 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "nuit": true,
+            "dessins": [
+              {
+                "asset": "assets/decoupes/luciole-jaune.webp",
+                "x": 480,
+                "y": 500,
+                "hauteur": 290
+              }
+            ]
+          }
         },
         {
           "id": "c2",
@@ -64,8 +75,14 @@
             "dessins": [
               {
                 "asset": "assets/compagnons/plume.png",
-                "x": 480,
-                "y": 560,
+                "x": 350,
+                "y": 590,
+                "hauteur": 220
+              },
+              {
+                "asset": "assets/decoupes/cadeau.webp",
+                "x": 620,
+                "y": 590,
                 "hauteur": 200
               }
             ]

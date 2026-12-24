@@ -120,7 +120,7 @@ describe('assets raster du mode autonome', () => {
   it('embarque les PNG de production, comme ceux des tableaux d’ouverture', () => {
     // Asset réel et déjà validé : il prouve le glob PNG sans introduire de faux tableau
     // d'ouverture dans la production avant la validation parentale.
-    expect(urlAssetAutonome('assets/campement/campement-v6.png')).not.toBeNull();
+    expect(urlAssetAutonome('assets/campement/animations/feu.png')).not.toBeNull();
   });
 
   it('embarque chaque visuel de production, quelle que soit sa famille', () => {

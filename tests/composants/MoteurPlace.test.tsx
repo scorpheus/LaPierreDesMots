@@ -227,7 +227,7 @@ describe('MoteurPlace — bonne réponse, mauvaise, aide, double-tap', () => {
       document
         .querySelector('[data-pose="soleil"] image[data-dessin-pose="soleil"]')
         ?.getAttribute('href'),
-    ).toBe('/api/contenu/assets/assets/objets/soleil.svg');
+    ).toBe('/api/contenu/assets/assets/decoupes/soleil.webp');
     // Passage automatique à la consigne suivante : il n'existe ni « valider » ni « suivant ».
     expect(racine().getAttribute('data-consigne')).toBe('c2');
   });

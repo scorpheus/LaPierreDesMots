@@ -39,7 +39,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/abeille-fleur-rouge.webp",
+                "x": 480,
+                "y": 600,
+                "hauteur": 400
+              }
+            ]
+          }
         },
         {
           "id": "c2",
@@ -58,7 +68,17 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/decoupes/chat-gris-table.webp",
+                "x": 480,
+                "y": 600,
+                "hauteur": 340
+              }
+            ]
+          }
         },
         {
           "id": "c3",
@@ -76,7 +96,23 @@
             "phrase",
             "cache",
             "refais"
-          ]
+          ],
+          "tableau": {
+            "dessins": [
+              {
+                "asset": "assets/compagnons/filou.png",
+                "x": 330,
+                "y": 600,
+                "hauteur": 230
+              },
+              {
+                "asset": "assets/decoupes/gateau-fete.webp",
+                "x": 610,
+                "y": 600,
+                "hauteur": 240
+              }
+            ]
+          }
         }
       ],
       "etiquettes": [

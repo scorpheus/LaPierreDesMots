@@ -1,13 +1,17 @@
 /* Le campement (T70) : le dessin remplit l'écran, les noms disent où aller, deux gros boutons au quai.
  *
- * `--u` vaut un point du dessin (1586 × 992) et `--e` un pixel de la maquette (800 × 1280 debout).
- * Le composant donne les places en points du dessin ; seule cette feuille connaît l'échelle.
+ * `--u` vaut un point du dessin affiché (1000 × 1600 debout, 1586 × 992 sinon), `--n` la taille des noms,
+ * `--e` un pixel de la maquette (800 × 1280 debout). Le composant donne les places dans les deux dessins ;
+ * seule cette feuille connaît l'échelle et choisit.
  */
 .campement-page {
   --e: min(100vw / 800, 100dvh / 1280);
   --quai: max(11rem, 21dvh);
   --recouvre: calc(29 * var(--e));
-  --u: max(100vw / 1586, min((100dvh - var(--quai) + var(--recouvre)) / 992, 100vw / 762));
+  --scene: calc(100dvh - var(--quai) + var(--recouvre));
+  /* Tout ce qui se touche tient entre les fanions (75) et le pied du potager (1380). */
+  --u: max(100vw / 1000, var(--scene) / 1320);
+  --n: calc(1.28 * var(--u));
   position: relative;
   box-sizing: border-box;
   block-size: 100dvh;
@@ -23,16 +27,15 @@
   position: relative;
   flex: none;
   inline-size: 100%;
-  block-size: min(calc(992 * var(--u)), calc(100dvh - var(--quai) + var(--recouvre)));
+  block-size: var(--scene);
   overflow: hidden;
 }
-/* Debout, on voit la carte, le coffre, le feu et la tente : le côté droit du dessin attend. */
 .campement-plan {
   position: absolute;
-  inset-block-end: 0;
-  left: clamp(100vw - 1586 * var(--u), 50vw - 449.6 * var(--u), 0px);
-  inline-size: calc(1586 * var(--u));
-  block-size: calc(992 * var(--u));
+  inset-block-end: calc(-215 * var(--u));
+  left: calc(50vw - 500 * var(--u));
+  inline-size: calc(1000 * var(--u));
+  block-size: calc(1600 * var(--u));
 }
 /* La flamme et le papillon restent dans le dessin : jamais devant un nom ni devant un ami. */
 .campement-plan > .campement-ambiant { z-index: 0; }
@@ -57,11 +60,11 @@
 }
 .campement-plan .cible:active { transform: none; }
 .campement-plan .cible:focus-visible { outline: 5px solid #1465c0; outline-offset: 2px; }
-.campement-porte {
-  left: calc(var(--x) * var(--u));
-  top: calc(var(--y) * var(--u));
-  inline-size: calc(var(--l) * var(--u));
-  block-size: calc(var(--h) * var(--u));
+:is(.campement-porte, .campement-plan .cible.campement-jardin) {
+  left: calc(var(--xd) * var(--u));
+  top: calc(var(--yd) * var(--u));
+  inline-size: calc(var(--ld) * var(--u));
+  block-size: calc(var(--hd) * var(--u));
 }
 .campement-plan .cible:is(.campement-porte, .campement-jardin) { border-radius: calc(30 * var(--u)); }
 .campement-plan .cible:is(.campement-porte, .campement-jardin):active { background: #ffe48a66; }
@@ -71,63 +74,29 @@
   left: 50%;
   transform: translateX(-50%);
   padding: .2em .65em .3em;
-  border: clamp(3px, calc(5 * var(--u)), 6px) solid var(--trait);
+  border: clamp(3px, calc(5 * var(--n)), 6px) solid var(--trait);
   border-radius: .7em;
   background: var(--parchemin);
-  box-shadow: 0 clamp(3px, calc(6 * var(--u)), 7px) 0 var(--trait);
-  font: 600 max(1.05rem, calc(30 * var(--u))) / 1 var(--font-titre);
+  box-shadow: 0 clamp(3px, calc(6 * var(--n)), 7px) 0 var(--trait);
+  font: 600 max(1.05rem, calc(30 * var(--n))) / 1 var(--font-titre);
   white-space: nowrap;
 }
-.campement-porte > b { top: calc(var(--nom) * var(--u)); }
+:is(.campement-porte > b, .campement-jardin > .titre) { top: calc(var(--nd) * var(--u)); }
 
 /* Le jardin (T48), au premier plan : son nom, et les bulles de ce qui attend l'enfant. */
-.campement-plan .cible.campement-jardin {
-  left: calc(262 * var(--u));
-  top: calc(780 * var(--u));
-  inline-size: calc(385 * var(--u));
-  block-size: calc(180 * var(--u));
-}
-.campement-jardin > .titre { top: calc(108 * var(--u)); }
-/* La plante de l'entrée laisse la place au potager posé sur le dessin. */
-.campement-jardin__vue { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; visibility: hidden; }
 .campement-jardin__signes { position: absolute; inset-block-start: 0; inset-inline-end: 0; display: flex; gap: .3rem; }
 .campement-jardin__signe {
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  inline-size: clamp(2.5rem, calc(72 * var(--u)), 5rem);
+  inline-size: clamp(2.5rem, calc(72 * var(--n)), 5rem);
   aspect-ratio: 1;
-  border: clamp(3px, calc(4 * var(--u)), 5px) solid var(--trait);
+  border: clamp(3px, calc(4 * var(--n)), 5px) solid var(--trait);
   border-radius: 50%;
   background: var(--parchemin);
 }
 .campement-jardin__signe[data-signe='mure'] { background: var(--soleil); }
 .campement-jardin__signe > svg { inline-size: 70%; block-size: 70%; }
-
-/* Le bac du potager : un morceau du jardin des maths, découpé, et ses légumes derrière la planche. */
-.campement-potager {
-  --p: calc(.6136 * var(--u));
-  position: absolute;
-  left: calc(262 * var(--u));
-  top: calc(752 * var(--u));
-  inline-size: calc(880 * var(--p));
-  block-size: calc(275 * var(--p));
-  pointer-events: none;
-}
-.campement-potager > span { position: absolute; background-repeat: no-repeat; }
-.campement-potager__bac {
-  left: calc(-20 * var(--p));
-  top: calc(70 * var(--p));
-  inline-size: calc(1000 * var(--p));
-  block-size: calc(240 * var(--p));
-  background-size: calc(2304 * var(--p)) auto;
-  background-position: calc(-1180 * var(--p)) calc(-740 * var(--p));
-  clip-path: polygon(8.2% 15.8%, 80.8% 20%, 90.5% 46.7%, 90.5% 79.2%, 86.6% 80%, 3.4% 71.7%, 3.4% 40%);
-}
-.campement-potager__bac--devant { clip-path: polygon(3.4% 40%, 88% 40%, 90.5% 46.7%, 90.5% 79.2%, 86.6% 80%, 3.4% 71.7%); }
-.campement-potager__legume { left: calc(var(--x) * var(--p)); }
-.campement-potager__legume--salade { top: calc(56 * var(--p)); inline-size: calc(130 * var(--p)); block-size: calc(112 * var(--p)); background-size: calc(130 * var(--p)) auto; }
-.campement-potager__legume--carotte { top: calc(74 * var(--p)); inline-size: calc(100 * var(--p)); block-size: calc(92 * var(--p)); background-size: calc(240 * var(--p)) auto; background-position: calc(-70 * var(--p)) 0; }
 
 /* ── Ce qui est gagné : les objets rapportés, les amis, Gobi. `--x`, `--y` : le milieu et le pied. ── */
 .campement-objet,
@@ -136,21 +105,21 @@
   left: calc(var(--xd) * var(--u));
   top: calc(var(--yd) * var(--u));
   translate: -50% -100%;
+  --h: var(--hd);
 }
 .campement-objet { block-size: calc(var(--h) * var(--u)); inline-size: auto; pointer-events: none; }
 .campement-ami { display: grid; justify-items: center; align-content: end; gap: 0; }
 .campement-ami img { display: block; block-size: calc(var(--h) * var(--u)); inline-size: auto; max-inline-size: none; }
 .campement-ami .compagnon-sprite { display: block; inline-size: auto; block-size: auto; }
-.campement-ami--gobi { --h: var(--hd); }
 .campement-ami--gobi > [data-gobi-chargement] { block-size: calc(var(--h) * var(--u)); }
 .campement-ami > b {
   position: relative;
   margin-block-start: -.3em;
   padding: .08em .55em .2em;
-  border: clamp(2px, calc(4 * var(--u)), 4px) solid var(--trait);
+  border: clamp(2px, calc(4 * var(--n)), 4px) solid var(--trait);
   border-radius: .6em;
   background: #fff6e3f2;
-  font: 600 max(.95rem, calc(26 * var(--u))) / 1 var(--font-titre);
+  font: 600 max(.95rem, calc(26 * var(--n))) / 1 var(--font-titre);
   white-space: nowrap;
 }
 .campement-ami[data-avec='oui'] > b { background: var(--soleil); }
@@ -216,6 +185,29 @@
   .campement-jeux > .cible { min-block-size: 5rem; }
 }
 
+/* Du carré au 3/2 : le dessin couché, coupé sur sa droite, au-dessus du quai. */
+@media (min-aspect-ratio: 1/1) {
+  .campement-page {
+    --u: max(100vw / 1586, min(var(--scene) / 992, 100vw / 762));
+    --n: var(--u);
+  }
+  .campement-scene { block-size: min(calc(992 * var(--u)), var(--scene)); }
+  .campement-plan {
+    inset-block-end: 0;
+    left: clamp(100vw - 1586 * var(--u), 50vw - 449.6 * var(--u), 0px);
+    inline-size: calc(1586 * var(--u));
+    block-size: calc(992 * var(--u));
+  }
+  :is(.campement-porte, .campement-plan .cible.campement-jardin) {
+    left: calc(var(--xc) * var(--u));
+    top: calc(var(--yc) * var(--u));
+    inline-size: calc(var(--lc) * var(--u));
+    block-size: calc(var(--hc) * var(--u));
+  }
+  :is(.campement-porte > b, .campement-jardin > .titre) { top: calc(var(--nc) * var(--u)); }
+  .campement-objet, .campement-plan .cible.campement-ami { --h: var(--hc); left: calc(var(--xe) * var(--u)); top: calc(var(--ye) * var(--u)); }
+}
+
 /* Couchée : le dessin prend tout l'écran, le quai se pose en bas à droite. */
 @media (min-aspect-ratio: 3/2) {
   .campement-page {
@@ -224,10 +216,8 @@
   }
   .campement-scene { block-size: 100%; }
   .campement-plan { left: 0; }
-  .campement-porte > b, .campement-jardin > .titre { font-size: max(1.05rem, calc(37 * var(--u))); }
-  .campement-plan .cible.campement-jardin { inline-size: calc(520 * var(--u)); }
+  .campement-porte > b, .campement-jardin > .titre { font-size: max(1.05rem, calc(37 * var(--n))); }
   .campement-objet, .campement-plan .cible.campement-ami { left: calc(var(--xc) * var(--u)); top: calc(var(--yc) * var(--u)); }
-  .campement-ami--gobi { --h: var(--hc); }
   .campement-quai {
     position: absolute;
     inset-inline-end: max(.5rem, calc(22 * var(--e)));

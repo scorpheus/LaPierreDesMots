@@ -24,7 +24,7 @@ import { PanneauCarte } from '../monde/carte/PanneauCarte.js';
 import { eclatsDuMonde, eclatsNouveaux, marquerEclatsVus, memoireDeCarte } from '../monde/carte/memoire-carte.js';
 import { LIEUX_CARTE } from '../monde/carte/modele.js';
 import type { DestinationRegion, LieuCarte } from '../monde/carte/modele.js';
-import { PictoJoueurs } from '../monde/carte/pictos.js';
+import { imageBouton } from '../monde/images-monde.js';
 import { useGrandeFiche } from '../monde/carte/usage-grande-fiche.js';
 import '../styles/carte.css';
 
@@ -199,11 +199,11 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths 
         surAllerMaths={surAllerMaths === undefined ? undefined : () => quitter(surAllerMaths)} />
       <header className="entete-carte">
         <button type="button" className="cible carte-bt carte-bt--petit" data-vers="campement" aria-label="Revenir au campement" onClick={() => quitter(surAllerCampement)}>
-          <span aria-hidden="true" className="carte-bt__image" style={{ backgroundImage: `url("${urlAsset('assets/campement/campement-v6.png')}")`, backgroundSize: '240% auto', backgroundPosition: '66% 22%' }} />
+          <span aria-hidden="true" className="carte-bt__image" style={{ backgroundImage: `url("${urlAsset(imageBouton('campement'))}")` }} />
           <span className="carte-bt__texte">Le campement</span>
         </button>
         <button type="button" className="cible carte-bt carte-bt--petit" aria-label="Changer de joueur" onClick={() => quitter(() => magasin.getState().quitterProfil())}>
-          <PictoJoueurs />
+          <span aria-hidden="true" className="carte-bt__image" style={{ backgroundImage: `url("${urlAsset(imageBouton('joueurs'))}")` }} />
           <span className="carte-bt__texte">{profil === null ? 'Les joueurs' : String(profil.prenom)}</span>
         </button>
       </header>

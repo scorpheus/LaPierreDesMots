@@ -1,19 +1,20 @@
 import { lireStyles } from '../configuration/styles.js';
 /**
- * La V6 validée est désormais le décor lui-même, pas une consigne donnée à un SVG de blockout.
- * Ces gardes échouent si l’application revient au dessin provisoire ou si les zones tactiles
- * cessent de correspondre aux dimensions natives de l’illustration.
+ * Le campement a deux dessins peints par le parent (24 déc. 2026) : couché et debout. Ces gardes
+ * échouent si les zones tactiles cessent de correspondre aux dimensions natives de l'un ou de l'autre.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { campementDuDocument } from '@partage/monde/campement.js';
+import { REPERE_COUCHE, REPERE_DEBOUT } from '@client/monde/campement/decor.js';
 import { lireJson } from '../configuration/preparation.js';
 // @ts-expect-error — décodeur JavaScript autonome partagé avec les pipelines d’assets.
 import { decoderPng } from '../../scripts/sprites/png.mjs';
 
 const DOCUMENT = campementDuDocument(lireJson('contenu/monde/campement.json'));
-const IMAGE = readFileSync('contenu/assets/campement/campement-v6.png');
+const COUCHE = readFileSync('contenu/assets/campement/campement-couche.webp');
+const DEBOUT = readFileSync('contenu/assets/campement/campement-debout.webp');
 const FEU = readFileSync('contenu/assets/campement/animations/feu.png');
 const PAPILLON = readFileSync('contenu/assets/campement/animations/papillon.png');
 const STYLES = lireStyles('client/src/styles/global.css');
@@ -21,6 +22,14 @@ const STYLES = lireStyles('client/src/styles/global.css');
 function dimensionsPng(image: Buffer): readonly [number, number] {
   expect(image.subarray(1, 4).toString('ascii')).toBe('PNG');
   return [image.readUInt32BE(16), image.readUInt32BE(20)];
+}
+
+/** Largeur et hauteur d'un WebP avec perte (bloc VP8) ou étendu (bloc VP8X). */
+function dimensionsWebp(image: Buffer): readonly [number, number] {
+  expect([image.toString('ascii', 0, 4), image.toString('ascii', 8, 12)]).toEqual(['RIFF', 'WEBP']);
+  return image.toString('ascii', 12, 16) === 'VP8X'
+    ? [image.readUIntLE(24, 3) + 1, image.readUIntLE(27, 3) + 1]
+    : [image.readUInt16LE(26) & 0x3fff, image.readUInt16LE(28) & 0x3fff];
 }
 
 function mesurerCellules(image: Buffer) {
@@ -56,12 +65,17 @@ function mesurerCellules(image: Buffer) {
   });
 }
 
-describe('campement V6 — le fond et ses objets animés sont réellement séparés', () => {
-  it('sert le PNG validé à sa résolution native', () => {
-    expect(DOCUMENT.scene.fichier).toBe('assets/campement/campement-v6.png');
+describe('campement — le fond et ses objets animés sont réellement séparés', () => {
+  it('sert les deux dessins à leur résolution native', () => {
+    expect(DOCUMENT.scene.fichier).toBe('assets/campement/campement-couche.webp');
     expect(DOCUMENT.scene.viewBox).toBe('0 0 1586 992');
-    expect(dimensionsPng(IMAGE)).toEqual([1586, 992]);
-    expect(IMAGE.byteLength).toBeGreaterThan(100_000);
+    // Chaque dessin est plus fin que son repère, et garde son rapport : rien n'est étiré.
+    for (const [image, repere] of [[COUCHE, REPERE_COUCHE], [DEBOUT, REPERE_DEBOUT]] as const) {
+      const [largeur, hauteur] = dimensionsWebp(image);
+      expect(largeur).toBeGreaterThanOrEqual(repere[0]);
+      expect(largeur / hauteur).toBeCloseTo(repere[0] / repere[1], 2);
+      expect(image.byteLength).toBeGreaterThan(100_000);
+    }
   });
 
   it('livre deux planches normalisées de huit poses, sans les étirer', () => {
@@ -106,6 +120,14 @@ describe('campement V6 — le fond et ses objets animés sont réellement sépar
       expect(x + largeur, point.id).toBeLessThanOrEqual(1586);
       expect(y + hauteur, point.id).toBeLessThanOrEqual(992);
     }
+    // Debout, le dessin est plus étroit : une partie des objets seulement y est peinte.
+    const debout = DOCUMENT.points.flatMap((point) => point.zoneDebout === undefined ? [] : [{ id: point.id, zone: point.zoneDebout }]);
+    expect(debout.length).toBeGreaterThanOrEqual(16);
+    for (const { id, zone: [x, y, largeur, hauteur] } of debout) {
+      expect(Math.min(x, y), id).toBeGreaterThanOrEqual(0);
+      expect(x + largeur, id).toBeLessThanOrEqual(1000);
+      expect(y + hauteur, id).toBeLessThanOrEqual(1600);
+    }
   });
 
   it('compose un lieu irrégulier et hiérarchisé, pas une grille de boutons', () => {
@@ -121,13 +143,17 @@ describe('campement V6 — le fond et ses objets animés sont réellement sépar
     expect(tente.zone[2] * tente.zone[3]).toBeGreaterThan(escargot.zone[2] * escargot.zone[3] * 8);
   });
 
-  it('laisse le centre de chaque prise accessible au doigt', () => {
+  it.each(['couché', 'debout'] as const)('laisse le centre de chaque prise accessible au doigt, dessin %s', (format) => {
+    const points = DOCUMENT.points.flatMap((point) => {
+      const zone = format === 'debout' ? point.zoneDebout : point.zone;
+      return zone === undefined ? [] : [{ id: point.id, zone }];
+    });
     const interceptions: string[] = [];
-    for (const [index, point] of DOCUMENT.points.entries()) {
+    for (const [index, point] of points.entries()) {
       const [x, y, largeur, hauteur] = point.zone;
       const centreX = x + largeur / 2;
       const centreY = y + hauteur / 2;
-      for (const autre of DOCUMENT.points.slice(index + 1)) {
+      for (const autre of points.slice(index + 1)) {
         const [autreX, autreY, autreLargeur, autreHauteur] = autre.zone;
         if (
           centreX >= autreX && centreX <= autreX + autreLargeur &&

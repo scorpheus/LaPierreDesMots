@@ -89,6 +89,8 @@ export interface PointInteraction {
   readonly replique: CheminAsset | null;
   /** Boîte tapable, en unités `viewBox`. Contrôlée contre la règle des 64 px (R16). */
   readonly zone: readonly [number, number, number, number];
+  /** La même boîte dans le dessin debout. Absente quand cet objet n'y est pas peint. */
+  readonly zoneDebout?: readonly [number, number, number, number];
 }
 
 export interface ObjetCampement {

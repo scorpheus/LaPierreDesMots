@@ -20,21 +20,21 @@ import { useEtatJeu, useServices } from '../etat/services.js';
 import { TexteColore } from '../lecture/TexteColore.js';
 import { CREUX_PIERRE, LIEUX_CARTE, PIERRE_CARTE } from '../monde/carte/modele.js';
 import { eclatDeRegion } from '../monde/eclats.js';
+import { IMAGE_CAMPEMENT_COUCHE, IMAGE_CAMPEMENT_DEBOUT } from '../monde/campement/decor.js';
 import { IMAGE_MONDE_COULEURS, IMAGE_PIERRE_BRISEE, IMAGE_TROIS_MOTS } from '../monde/images-monde.js';
 import '../styles/ouverture.css';
 
 /** Le document de contenu, relatif à `contenu/`. */
 const CHEMIN_SEQUENCE = 'monde/ouverture.json';
-const FOND_CAMPEMENT = 'assets/campement/campement-v6.png';
 
 const image = (chemin: string): string => `url("${urlAsset(chemin)}")`;
 const enStyle = (style: Readonly<Record<string, string>>): CSSProperties => style as CSSProperties;
 
 /** Le morceau du dessin de chaque mot : où regarder, de 0 à 1, et la fenêtre qui reprend ses couleurs. */
 const MORCEAU: Readonly<Record<MotAReparer['mot'], Readonly<{ readonly regard: number; readonly fenetre: string }>>> = {
-  arbre: { regard: 0.2, fenetre: 'radial-gradient(ellipse 40% 72% at 14% 34%, #000 70%, transparent 100%)' },
-  oiseau: { regard: 0.62, fenetre: 'radial-gradient(ellipse 24% 46% at 62% 12%, #000 62%, transparent 100%)' },
-  maison: { regard: 0.84, fenetre: 'radial-gradient(ellipse 34% 62% at 90% 38%, #000 70%, transparent 100%)' }
+  arbre: { regard: 0.19, fenetre: 'radial-gradient(ellipse 24% 42% at 19% 48%, #000 70%, transparent 100%)' },
+  oiseau: { regard: 0.59, fenetre: 'radial-gradient(ellipse 15% 23% at 59% 22%, #000 66%, transparent 100%)' },
+  maison: { regard: 0.81, fenetre: 'radial-gradient(ellipse 28% 34% at 81% 57%, #000 72%, transparent 100%)' }
 };
 
 export interface ProprietesEcranOuverture {
@@ -134,15 +134,15 @@ function Recit({ tableau, rang, texte, geste = null, surSuite = null, libelleSui
 function ScenePierre({ tableau, rang, surSuite }: ProprietesScene): ReactElement {
   const { retour } = useServices();
   const [brisee, fixerBrisee] = useState(false);
-  const deLaCarte = IMAGE_PIERRE_BRISEE === IMAGE_MONDE_COULEURS;
   return <>
     <div className="ouverture-toile ouverture-toile--pierre" data-brisee={brisee ? 'oui' : 'non'}>
-      <div className="ouverture-pierre__image" data-cadre={deLaCarte ? 'carte' : 'plein'} data-gris="oui" style={{ backgroundImage: image(IMAGE_PIERRE_BRISEE) }} />
+      <div className="ouverture-pierre__image" data-cadre="carte" data-gris="oui" style={{ backgroundImage: image(IMAGE_MONDE_COULEURS) }} />
+      <div className="ouverture-pierre__image" data-cadre="pierre" style={{ backgroundImage: image(IMAGE_PIERRE_BRISEE) }} />
       <div className="ouverture-pierre__image ouverture-couleurs" data-cadre="carte" data-visible={brisee ? 'non' : 'oui'} style={{ backgroundImage: image(IMAGE_MONDE_COULEURS) }} />
       <div className="ouverture-pierre__prise">
         {LIEUX_CARTE.map((lieu, creux) => <img key={String(lieu.code)} src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} className="ouverture-pierre__eclat"
           style={enStyle({
-            left: `${String(50 + CREUX_PIERRE[creux]![0] * 0.5)}%`, top: `${String(50 + CREUX_PIERRE[creux]![1] * 0.66)}%`,
+            left: `${String(50 + (CREUX_PIERRE[creux]![0] / PIERRE_CARTE.taille[0]) * 100)}%`, top: `${String(50 + (CREUX_PIERRE[creux]![1] / PIERRE_CARTE.taille[1]) * 100)}%`,
             '--dx': String((lieu.rond[0] - PIERRE_CARTE.centre[0]) * 1.7), '--dy': String((lieu.rond[1] - PIERRE_CARTE.centre[1]) * 1.7)
           })} />)}
         {brisee ? null : <button type="button" className="ouverture-toucher" style={{ minBlockSize: 'var(--cible-min)' }} data-toucher="pierre" aria-label="Toucher la Pierre"
@@ -209,7 +209,7 @@ function SceneGobi({ tableau, rang, surSuite }: ProprietesScene): ReactElement {
   const salue = bonjours > 0;
   return <>
     <div className="ouverture-toile" data-scene-gobi="oui">
-      <div className="ouverture-campement" style={{ backgroundImage: image(FOND_CAMPEMENT) }} />
+      <div className="ouverture-campement" style={enStyle({ '--couche': image(IMAGE_CAMPEMENT_COUCHE), '--debout': image(IMAGE_CAMPEMENT_DEBOUT) })} />
       <button type="button" className="ouverture-gobi" style={{ minBlockSize: 'var(--cible-min)' }} data-toucher="gobi" aria-label="Toucher Gobi"
         onClick={() => { fixerBonjours(bonjours + 1); void retour.palierFranchi('etoile'); }}>
         <span key={bonjours} className="ouverture-gobi__dessin" data-saute={salue ? 'oui' : 'non'}><PortraitDeGobi stade={monde.data?.gobi.stade ?? (monde.isFetching ? null : 'oeuf')} /></span>
