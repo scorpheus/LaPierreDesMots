@@ -196,6 +196,16 @@ export interface VerdictInteraction {
   readonly statut: 'observe' | 'muet' | 'non-verifie';
 }
 
+/** La balise et les noms de ses repères, sans leurs valeurs. Une cible hors format est sa propre nature. */
+function natureDe(cible: string): string {
+  try {
+    const [balise, reperes] = JSON.parse(cible) as [string, [string, string][]];
+    return JSON.stringify([balise, reperes.map(([nom]) => nom)]);
+  } catch {
+    return cible;
+  }
+}
+
 /** Un signal observable n'est pas une preuve de justesse métier. Une absence n'est pas un signal. */
 export async function auditerInteractions(
   adaptateur: AdaptateurInteractions,
@@ -238,7 +248,10 @@ export async function auditerInteractions(
     // La tester d'abord seule évite de reproduire cette disparition avant chaque essai.
     verdicts[rang] = await observer(ciblesDuLot[rang]!);
     if (verdicts[rang]!.statut !== 'muet') continue;
-    for (const autre of ordre) {
+    // Les commandes de même nature d'abord : une lettre se réveille par une autre lettre, pas par un onglet.
+    const nature = natureDe(ciblesDuLot[rang]!);
+    const amorces = [...ordre.filter((c) => natureDe(c) === nature), ...ordre.filter((c) => natureDe(c) !== nature)];
+    for (const autre of amorces) {
       if (autre === ciblesDuLot[rang]) continue;
       await adaptateur.taper(autre);
       if (await adaptateur.ecran() !== depart) await adaptateur.restaurer();
@@ -247,7 +260,9 @@ export async function auditerInteractions(
         verdicts[rang] = apresAmorcage;
         break;
       }
-      // Une disparition ultérieure n'efface pas le tap à froid effectivement observé.
+      // Une disparition ultérieure n'efface pas le tap à froid effectivement observé. Mais elle ne
+      // doit pas durer : un onglet changé cachait la cible à toutes les amorces suivantes (coffre).
+      if (apresAmorcage.statut === 'non-verifie') await adaptateur.restaurer();
     }
   }
   return verdicts;

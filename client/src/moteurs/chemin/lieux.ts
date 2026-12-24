@@ -26,7 +26,7 @@ export interface LieuDuChemin {
   readonly traversee?: 'lave';
 }
 
-const GOBI = { image: 'assets/gobi/stades/stade-4.webp', largeur: 17 } as const;
+const GOBI = { image: 'assets/gobi/stades/stade-4.webp', largeur: 17.3 } as const;
 
 const REPLI: LieuDuChemin = {
   appui: 'pierre', sauteur: GOBI, depart: [9, 80], maison: [91, 44], colonnes: [29, 71], rangees: [28, 80],
@@ -35,7 +35,7 @@ const REPLI: LieuDuChemin = {
 export const LIEUX_DU_CHEMIN: Readonly<Record<string, LieuDuChemin>> = {
   // Du bord aux roseaux jusqu'à la rive d'en face.
   'marais.nenuphars': {
-    appui: 'feuille', sauteur: { image: 'assets/decoupes/grenouille.webp', largeur: 16 },
+    appui: 'feuille', sauteur: { image: 'assets/decoupes/grenouille.webp', largeur: 21.6 },
     depart: [9, 82], maison: [91, 44], colonnes: [29, 71], rangees: [28, 80],
   },
   // Les lianes tombent des arbres : un mot par nœud de la liane.
@@ -54,7 +54,7 @@ export const LIEUX_DU_CHEMIN: Readonly<Record<string, LieuDuChemin>> = {
   },
   // Le pont de livres, d'une tour à l'autre : les phrases se choisissent sur la place, en dessous.
   'cite.ponts': {
-    appui: 'livre', sauteur: GOBI, depart: [17, 60], maison: [84, 60], colonnes: [34, 68], rangees: [51, 51],
+    appui: 'livre', sauteur: GOBI, depart: [17, 56], maison: [84, 56], colonnes: [34, 68], rangees: [51, 51],
   },
 };
 

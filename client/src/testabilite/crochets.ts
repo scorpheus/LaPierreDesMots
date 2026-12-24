@@ -18,7 +18,7 @@ import type {
   ResumeTentative,
   SurfaceTest
 } from '@pierre/partage';
-import { calculerEtoiles } from '@pierre/partage';
+import { calculerEtoiles, creerAlea } from '@pierre/partage';
 import {
   calculerCleIdempotence,
   creerProfil,
@@ -57,17 +57,12 @@ function prochaineFrame(): Promise<void> {
   });
 }
 
-/** Ré-ensemence l'aléa injecté si `Alea` sait le faire ; sinon, la graine reste déclarative. */
+/**
+ * Repart d'un générateur neuf, à cette graine. `Alea` ne se ré-ensemence pas ; ce crochet cherchait une
+ * méthode qui n'a jamais existé et laissait donc chaque tirage au hasard (mesuré le 24 déc. 2026).
+ */
 function reensemencer(services: ServicesJeu, graine: number): void {
-  const membres = services.alea as unknown as Record<string, unknown>;
-  for (const nom of ['reensemencer', 'reinitialiser', 'graine', 'semer']) {
-    const methode = membres[nom];
-    if (typeof methode === 'function') {
-      (methode as (valeur: number) => void).call(services.alea, graine);
-      return;
-    }
-  }
-  console.warn('[test] `Alea` ne sait pas se ré-ensemencer : la graine reste déclarative.');
+  (services as { alea: ServicesJeu['alea'] }).alea = creerAlea(graine);
 }
 
 /**

@@ -3,7 +3,7 @@ import type { Locator, Page, Response } from '@playwright/test';
 import { allumerLaVoix } from './voix-allumee.js';
 import type { EtatMonde, ReponseTentative } from '@pierre/partage';
 import { expect, test } from './invariants.js';
-import { CIBLE_MINIMALE_PX, appliquerReglagesLectureReels, choisirLAmi, etatDuJeu, montrerLesExercices, noeudsLivres, partirDuLieu } from './qa-outils.js';
+import { CIBLE_MINIMALE_PX, appliquerReglagesLectureReels, choisirLAmi, etatDuJeu, montrerLesExercices, noeudsLivres, ouvertureAudible, partirDuLieu } from './qa-outils.js';
 import { jalonDom, jouerProchainGesteDom, lireEtatDom, toucherPrise } from './gestes-dom.js';
 
 test.use({ isMobile: true, hasTouch: true });
@@ -134,7 +134,10 @@ async function terminerParLesGestes(page: Page): Promise<string> {
   expect(fiche!.region).toBe(REGION);
   expect(fiche!.progression).toBe(true);
   await verifierCommande(ecran.locator('[data-vers="carte"]'));
-  await verifierCommande(ecran.locator('.barre-consigne [data-action="ecouter"]'));
+  // R15 révisée le 18 déc. 2026 : le bouton existe si, et seulement si, la consigne a un clip.
+  const ecoute = ecran.locator('.barre-consigne [data-action="ecouter"]');
+  if (ouvertureAudible(id!)) await verifierCommande(ecoute);
+  else await expect(ecoute).toHaveCount(0);
   await verifierCommande(ecran.locator('.gobi [data-action="aide"]'));
   await verifierScene(ecran.locator('.scene-noeud'));
   const moteur = ecran.locator(`[data-moteur="${fiche!.moteur}"]`);

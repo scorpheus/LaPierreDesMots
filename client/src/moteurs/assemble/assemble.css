@@ -40,7 +40,7 @@
   background: rgb(255 255 255 / 22%);
   color: var(--lecture-encre, var(--trait));
   font-family: var(--lecture-famille, var(--font-lecture));
-  font-size: clamp(1.3rem, 5cqi, 2.4rem);
+  font-size: max(1.3rem, min(var(--lecture-corps), 5cqi));
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;

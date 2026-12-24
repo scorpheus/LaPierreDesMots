@@ -64,7 +64,7 @@
  * Ce fichier n'est pas un `*.spec.ts` : `playwright.config.ts` ne collecte que
  * `parcours-*.spec.ts` dans le projet `parcours`. Il est importé, jamais exécuté seul.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect } from '@playwright/test';
 
@@ -496,6 +496,28 @@ export interface NoeudLivre {
  * sauter, sinon la couverture des moteurs se calculerait sur un dénominateur silencieusement
  * réduit — le mode de défaillance que ce fichier existe pour empêcher.
  */
+/**
+ * La consigne montrée à l'ouverture d'un exercice a-t-elle un clip ? Le manifeste seul le dit. « Enlève les
+ * voix » (18 déc. 2026) : un exercice peut n'en avoir aucun, et n'offre alors pas de bouton « Écouter ».
+ */
+export function ouvertureAudible(noeud: string): boolean {
+  const id = lireJson<{ exercice?: string }>(`contenu/noeuds/${noeud}.json`).exercice;
+  const manifeste = cheminDepot('contenu/audio/manifeste.json');
+  if (id === undefined || !existsSync(manifeste)) return false;
+  for (const region of readdirSync(cheminDepot('contenu/exercices'), { withFileTypes: true })) {
+    if (!region.isDirectory()) continue;
+    for (const fichier of readdirSync(cheminDepot(`contenu/exercices/${region.name}`))) {
+      if (!fichier.endsWith('.json')) continue;
+      const exercice = lireJson<{ id: string; jeu: { contenu: { consignes?: { id: string }[] } } }>(`contenu/exercices/${region.name}/${fichier}`);
+      if (exercice.id !== id) continue;
+      const cle = `${id}/${String(exercice.jeu.contenu.consignes?.[0]?.id)}`;
+      return lireJson<{ clips: { cle: string; rendu: string }[] }>('contenu/audio/manifeste.json')
+        .clips.some((clip) => clip.rendu === 'normal' && clip.cle === cle);
+    }
+  }
+  return false;
+}
+
 export function noeudsLivres(): readonly NoeudLivre[] {
   const noeuds: NoeudLivre[] = [];
   const exercices = new Map<string, string>();

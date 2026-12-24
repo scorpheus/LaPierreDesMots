@@ -167,7 +167,7 @@
 /* `ZoneDeLecture` pose le corps et l'interligne du profil en ligne : seul `!important` les borne ici.
    Avec deux receveurs, la règle garde toujours le corps du profil. */
 @container lieu (max-width: 42rem) {
-  .tri-cadre[data-receveurs='3'] .tri-panneau > .zone-lecture { font-size: min(var(--lecture-corps), 3.8cqi) !important; }
+  .tri-cadre[data-receveurs='3'] .tri-panneau > .zone-lecture { font-size: min(var(--lecture-corps), 4.4cqi) !important; }
 }
 @container lieu (max-width: 34rem) {
   [data-moteur='tri'] .tri-panneau > .zone-lecture { padding-inline: 0.3rem; line-height: min(var(--lecture-interligne), 1.35) !important; }

@@ -98,6 +98,8 @@
 .place-jeton img {
   display: block;
   inline-size: var(--socle-image-min);
+  /* Une colonne étroite élargit le jeton, elle ne rogne pas ses 96 px. */
+  max-inline-size: none;
   block-size: var(--socle-image-min);
   object-fit: contain;
   pointer-events: none;

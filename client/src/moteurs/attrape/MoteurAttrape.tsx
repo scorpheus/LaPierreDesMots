@@ -145,6 +145,8 @@ const ORNE_MIN = 6;
 
 /** Hauteur de la récolte, en bas de la zone : deux rangées de mots, trois sur un écran étroit. */
 const HAUTEUR_RECOLTE = 88;
+/** Le nid est une image : 96 px de haut au moins, donc plus de place que le seau ou la lanterne. */
+const HAUTEUR_RECOLTE_NID = 104;
 const HAUTEUR_RECOLTE_ETROITE = 124;
 const ZONE_ETROITE = 480;
 
@@ -463,16 +465,20 @@ export function MoteurAttrape(
     if (scene === null || scene === undefined) return undefined;
     const relever = (): void => {
       const style = getComputedStyle(scene);
-      const interieur = scene.clientHeight -
+      // Petit écran : la scène suit la grille et pousse le panneau de Gobi au lieu de passer dessous.
+      // Sa hauteur dépend alors de la grille ; seul son minimum, pris sur l'écran, n'en dépend pas.
+      const minimum = Number.parseFloat(style.minBlockSize) || 0;
+      const interieur = (minimum > 0 ? minimum : scene.clientHeight) -
         (Number.parseFloat(style.paddingTop) || 0) - (Number.parseFloat(style.paddingBottom) || 0);
       fixerHauteurScene(Math.max(0, Math.floor(interieur)));
     };
     relever();
-    if (typeof ResizeObserver !== 'function') return undefined;
-    const observateur = new ResizeObserver(relever);
-    observateur.observe(scene);
+    window.addEventListener('resize', relever);
+    const observateur = typeof ResizeObserver === 'function' ? new ResizeObserver(relever) : null;
+    observateur?.observe(scene);
     return () => {
-      observateur.disconnect();
+      window.removeEventListener('resize', relever);
+      observateur?.disconnect();
     };
   }, [racine]);
 
@@ -515,7 +521,7 @@ export function MoteurAttrape(
     }), [lieu, ciblesAffichees, reglages, cadre.largeur, vb.largeur]);
 
   // La récolte garde sa place dès l'arrivée, vide : la grille ne bouge jamais pendant le jeu.
-  const hauteurRecolte = lieu.recolte === null ? 0 : cadre.largeur < ZONE_ETROITE ? HAUTEUR_RECOLTE_ETROITE : HAUTEUR_RECOLTE;
+  const hauteurRecolte = lieu.recolte === null ? 0 : cadre.largeur < ZONE_ETROITE ? HAUTEUR_RECOLTE_ETROITE : lieu.recolte === 'nid' ? HAUTEUR_RECOLTE_NID : HAUTEUR_RECOLTE;
 
   // E59 et T24 : le premier essai qui tient dans la scène l'emporte ; si aucun ne tient (petit
   // téléphone), le dernier, le plus serré, et la page défile (filet).
@@ -598,6 +604,7 @@ export function MoteurAttrape(
   return (
     <DispositionMoteur
       moteur="attrape"
+      hauteurPetitEcran="contenu"
       data-habillage={habillage.id}
       data-termine={etat.termineMs === null ? 'non' : 'oui'}
       data-aide={etat.niveauAide}
@@ -605,6 +612,8 @@ export function MoteurAttrape(
       data-regions-allumees={String(allumees.length)}
       regle={
         <RegleDuMoment
+          // Un autre exercice d'attrape n'est pas une règle qui change : son cadre s'ouvre éteint.
+          key={contenu.consignes[0]?.texte}
           moteur="attrape"
           // T80 : la phrase écrite pour l'exercice, plus la liste des réponses. Le cadre s'allume
           // quand la règle change, pas quand une étape de même règle prend la suite.

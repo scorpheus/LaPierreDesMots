@@ -125,30 +125,33 @@ async function stabiliserEtMesurer(page: Page, noeud: (typeof NOEUDS)[number], v
   return mesure;
 }
 
+/** Une vingtaine d'écrans par test : le délai couvre une machine chargée. */
+const PAR_LOT = 22;
+
 test.describe('audit visuel rapide — 75 nœuds', () => {
-  test('chaque nœud expose son écran initial aux deux résolutions', async ({ page }) => {
+  // 131 exercices à deux résolutions ne tiennent plus dans un seul test : des lots, tous joués.
+  const lots = Array.from({ length: Math.ceil(NOEUDS.length / PAR_LOT) }, (_, rang) => NOEUDS.slice(rang * PAR_LOT, (rang + 1) * PAR_LOT));
+  for (const vue of VUES) for (const [rang, lot] of lots.entries()) test(`chaque nœud expose son écran initial — ${vue.nom}, lot ${String(rang + 1)} sur ${String(lots.length)}`, async ({ page }) => {
     test.slow();
     mkdirSync(DOSSIER, { recursive: true });
     await preparer(page, 'AuditVisuel');
     await choisirLeProfil(page, 'AuditVisuel');
     const mesures: Mesure[] = [];
 
-    for (const vue of VUES) {
-      await page.setViewportSize({ width: vue.largeur, height: vue.hauteur });
-      for (const noeud of NOEUDS) {
-        const mesure = await stabiliserEtMesurer(page, noeud, vue.nom);
-        mesures.push(mesure);
-        const nom = `${vue.nom}__${noeud.id}`;
-        await page.screenshot({ path: resolve(DOSSIER, `${nom}.png`), fullPage: false, scale: 'css' });
-      }
+    await page.setViewportSize({ width: vue.largeur, height: vue.hauteur });
+    for (const noeud of lot) {
+      const mesure = await stabiliserEtMesurer(page, noeud, vue.nom);
+      mesures.push(mesure);
+      const nom = `${vue.nom}__${noeud.id}`;
+      await page.screenshot({ path: resolve(DOSSIER, `${nom}.png`), fullPage: false, scale: 'css' });
     }
 
     const erreurs = mesures.filter((m) => m.debordements.length > 0 || m.regle === '' || m.cible === '');
-    writeFileSync(resolve(DOSSIER, 'mesures.json'), JSON.stringify({ total: mesures.length, erreurs, mesures }, null, 2));
+    writeFileSync(resolve(DOSSIER, `mesures-${vue.nom}-${String(rang + 1)}.json`), JSON.stringify({ total: mesures.length, erreurs, mesures }, null, 2));
     const cartes = mesures.map((m) => `<figure><img src="${m.vue}__${m.id}.png"><figcaption>${m.vue} · ${m.id} · ${m.moteur}</figcaption></figure>`).join('\n');
-    writeFileSync(resolve(DOSSIER, 'planches-contact.html'), `<!doctype html><meta charset="utf-8"><title>Audit 75 nœuds</title><style>body{font-family:system-ui;background:#eee}main{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0;background:white;padding:6px}img{display:block;width:100%;height:180px;object-fit:cover}figcaption{font-size:12px;margin-top:5px}</style><h1>Audit visuel — ${mesures.length} écrans</h1><main>${cartes}</main>`);
+    writeFileSync(resolve(DOSSIER, `planches-contact-${vue.nom}-${String(rang + 1)}.html`), `<!doctype html><meta charset="utf-8"><title>Audit 75 nœuds</title><style>body{font-family:system-ui;background:#eee}main{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0;background:white;padding:6px}img{display:block;width:100%;height:180px;object-fit:cover}figcaption{font-size:12px;margin-top:5px}</style><h1>Audit visuel — ${mesures.length} écrans</h1><main>${cartes}</main>`);
     // 75 jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 24 (décision du parent « Ajouter, garder »).
-    expect(NOEUDS.length, 'le catalogue doit contenir 125 nœuds pédagogiques').toBe(125);
+    expect(NOEUDS.length, 'le catalogue doit contenir 131 nœuds pédagogiques').toBe(131);
     expect(erreurs, 'règle, cible et débordements sont contrôlés dans mesures.json').toEqual([]);
   });
 });

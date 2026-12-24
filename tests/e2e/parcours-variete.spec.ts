@@ -30,6 +30,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from './invariants.js';
 
 import type { Page } from '@playwright/test';
+import { ouvertureAudible } from './qa-outils.js';
 
 const RACINE = new URL('../../', import.meta.url);
 const fixtureProfil = JSON.parse(
@@ -102,60 +103,6 @@ function lireJsonDuDepot(cheminRelatif: string): Record<string, unknown> {
   >;
 }
 
-/**
- * Le nœud propose-t-il une consigne AUDIBLE ?
- *
- * On lit le contenu livré, jamais l'écran : c'est le disque qui dit si un clip existe, et
- * l'écran qui doit s'y conformer. L'inverse — déduire de l'écran ce que le contenu porte —
- * rendrait le test tautologique.
- *
- * ADAPTÉ PAR N2 : la source de vérité est le MANIFESTE, plus le champ `audio` des exercices.
- * Voir le bloc de commentaire dans le corps de la fonction — l'oracle a changé, la propriété
- * mesurée n'a pas bougé d'un mot.
- */
-function consigneAvecAudio(noeud: string): boolean {
-  const idExercice = lireJsonDuDepot(`contenu/noeuds/${noeud}.json`)['exercice'];
-  if (typeof idExercice !== 'string') {
-    return false;
-  }
-
-  // ══════════════════════════════════════════════════════════════════════════════════════
-  // ORACLE CHANGÉ PAR LE LOT N2 — et si on ne l'avait pas changé, ce cas aurait CESSÉ
-  // D'ARMER en silence, ce qui est le pire état pour une assertion.
-  //
-  // La version d'origine lisait le champ `audio` des fichiers d'exercice. Le contrat de
-  // finition v3 § 4.2 interdit à N2 de toucher aux exercices — « la résolution passe par la
-  // clé du manifeste, jamais par le champ `audio` du JSON » — donc ce champ restera `null`
-  // pour toujours. Le commentaire ci-dessus promettait que « le jour où les voix arrivent,
-  // ce cas redevient la prise sur R15 TOUT SEUL » : il ne le redevenait pas, il regardait
-  // au mauvais endroit.
-  //
-  // On lit donc `contenu/audio/manifeste.json`, qui est « la SEULE source de vérité sur
-  // l'existence d'un clip » (§ 5.4), et on y cherche la clé `<idExercice>/<idConsigne>` —
-  // exactement celle que `EcranNoeud.tsx` passe au bouton. Le test reste non tautologique :
-  // c'est toujours le DISQUE qui dit ce qui existe, et l'écran qui doit s'y conformer.
-  // ══════════════════════════════════════════════════════════════════════════════════════
-  let clips: readonly { readonly cle?: unknown; readonly rendu?: unknown }[] = [];
-  try {
-    const manifeste = lireJsonDuDepot('contenu/audio/manifeste.json');
-    const liste = manifeste['clips'];
-    if (Array.isArray(liste)) {
-      clips = liste as readonly { readonly cle?: unknown; readonly rendu?: unknown }[];
-    }
-  } catch {
-    // Aucun manifeste : `npm run voix` n'a pas tourné. Aucun nœud n'est audible, et D42
-    // masque partout — c'est un état valide, pas une erreur.
-    return false;
-  }
-
-  return clips.some(
-    (clip) =>
-      clip.rendu === 'normal' &&
-      typeof clip.cle === 'string' &&
-      clip.cle.startsWith(`${idExercice}/`),
-  );
-}
-
 test.describe('variété d’une sortie', () => {
   /**
    * ── CE CAS A ÉTÉ RECADRÉ, ET IL FAUT DIRE EXACTEMENT SUR QUOI ────────────────────────────
@@ -182,6 +129,7 @@ test.describe('variété d’une sortie', () => {
   test('chaque nœud monte avec son décor, et chaque région en porte assez pour une sortie entière', async ({
     page,
   }) => {
+    test.slow(); // 131 exercices montés un par un, contre 76 quand la durée par défaut a été choisie.
     await preparer(page);
 
     const noeuds = noeudsDuDepot();
@@ -297,7 +245,7 @@ test.describe('variété d’une sortie', () => {
         `le nœud ${noeud} offre un bouton « Écouter » qui ne peut rien jouer (D42)`,
       ).toHaveCount(0);
 
-      if (consigneAvecAudio(noeud)) {
+      if (ouvertureAudible(noeud)) {
         noeudsAvecAudio += 1;
         await expect(
           page.locator('[data-action="ecouter"]'),

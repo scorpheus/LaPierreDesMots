@@ -383,7 +383,7 @@ export function MoteurTrace(
         return (
           <div key={modele.lettre} className="trace-reveil" data-reveil={modele.lettre} data-cote={rang % 2 === 0 ? 'debut' : 'fin'}
             data-reveille={reveillee ? 'oui' : 'non'}>
-            <span className="trace-reveil__lettre">{modele.lettre}</span>
+            <span className="trace-reveil__lettre"><TexteColore texte={modele.lettre} /></span>
             {dessin === undefined ? null : (
               <>
                 <img src={urlAsset(dessin.asset)} alt="" draggable={false}

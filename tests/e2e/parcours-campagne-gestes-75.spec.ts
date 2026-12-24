@@ -36,6 +36,7 @@ type Action = Readonly<Record<string, unknown>>;
 
 interface Etape {
   readonly restantes?: readonly string[];
+  readonly regle?: string;
 }
 
 interface CibleColorie {
@@ -166,7 +167,13 @@ function actionRefusee(moteur: string, etat: EtatMoteur): readonly Action[] {
       // Choisir simplement une autre cible que la première ferait alors progresser le jeu et
       // transformerait notre contrôle négatif en faux échec. Une vraie cible refusée est soit
       // explicitement intruse, soit absente des restantes de l'étape courante.
-      const restantes = new Set(etapeCourante(etat)?.restantes ?? []);
+      // Une étape suivante de MÊME règle compte aussi (T80, `echangerMemeRegle`) : « lire » répond à
+      // « Attrape les verbes. » dès la première étape, le jeu a raison de le prendre.
+      const courante = etapeCourante(etat);
+      const restantes = new Set((etat.etapes ?? [])
+        .filter((etape, rang) => rang === (etat.indexEtape ?? 0) ||
+          (rang > (etat.indexEtape ?? 0) && courante?.regle !== undefined && etape.regle === courante.regle))
+        .flatMap((etape) => etape.restantes ?? []));
       const intrus = etat.cibles?.find(
         (cible) =>
           etat.acquis?.[cible.id] === undefined &&
@@ -459,8 +466,12 @@ async function jouerNoeud(
   };
 }
 
+const PAR_LOT = 33;
+
 test.describe('campagne complète — 75 nœuds pédagogiques', () => {
-  test('chaque nœud refuse sans échec puis se joue jusqu’à la récompense', async ({ page }) => {
+  // 131 exercices joués en entier ne tiennent plus dans un seul test : des lots, tous joués.
+  const lots = Array.from({ length: Math.ceil(NOEUDS.length / PAR_LOT) }, (_, rang) => NOEUDS.slice(rang * PAR_LOT, (rang + 1) * PAR_LOT));
+  for (const [rang, lot] of lots.entries()) test(`chaque nœud refuse sans échec puis se joue jusqu’à la récompense — lot ${String(rang + 1)} sur ${String(lots.length)}`, async ({ page }) => {
     test.slow();
     mkdirSync(DOSSIER_RAPPORT, { recursive: true });
     const erreursPage: string[] = [];
@@ -471,7 +482,7 @@ test.describe('campagne complète — 75 nœuds pédagogiques', () => {
     const releves: ReleveNoeud[] = [];
 
     try {
-      for (const noeud of NOEUDS) {
+      for (const noeud of lot) {
         try {
           releves.push(await jouerNoeud(page, noeud, erreursPage));
         } catch (erreur) {
@@ -501,7 +512,7 @@ test.describe('campagne complète — 75 nœuds pédagogiques', () => {
       const nbActionsCorrectes = releves.reduce((total, releve) => total + releve.nbActionsCorrectes, 0);
       const nbActionsRefusees = releves.reduce((total, releve) => total + releve.nbActionsRefusees, 0);
       writeFileSync(
-        FICHIER_RAPPORT,
+        FICHIER_RAPPORT.replace('.json', `-${String(rang + 1)}.json`),
         JSON.stringify(
           {
             total: releves.length,
@@ -523,8 +534,9 @@ test.describe('campagne complète — 75 nœuds pédagogiques', () => {
     }
 
     // 75 jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 24 (décision du parent « Ajouter, garder »).
-    expect(NOEUDS.length, 'le dénominateur doit rester les 125 nœuds de progression').toBe(125);
+    expect(NOEUDS.length, 'le dénominateur doit rester les 131 nœuds de progression').toBe(131);
+    expect(releves.length, 'chaque nœud du lot est joué').toBe(lot.length);
     const echecs = releves.filter((releve) => releve.erreurs.length > 0);
-    expect(echecs, 'détail complet dans bac-a-sable/audit-75-noeuds/campagne-gestes.json').toEqual([]);
+    expect(echecs, `détail complet dans bac-a-sable/audit-75-noeuds/campagne-gestes-${String(rang + 1)}.json`).toEqual([]);
   });
 });

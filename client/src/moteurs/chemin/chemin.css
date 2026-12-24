@@ -43,7 +43,8 @@
   background: var(--fond);
   color: var(--lecture-encre, var(--trait));
   font-family: var(--lecture-famille, var(--font-lecture));
-  font-size: max(18px, min(calc(var(--lecture-corps) * 1.15), 4.3cqi));
+  /* Le corps de lecture du profil, comme partout ; seul un téléphone le réduit. */
+  font-size: max(18px, min(var(--lecture-corps), 4.4cqi));
   font-weight: 600;
   letter-spacing: var(--lecture-interlettrage);
   line-height: 1.25;
@@ -100,7 +101,7 @@
   background: var(--parchemin);
   color: var(--trait);
   font-family: var(--font-interface);
-  font-size: clamp(14px, 2.6cqi, 20px);
+  font-size: clamp(14px, 3.7cqi, var(--socle-texte-interface));
   font-weight: 800;
   line-height: 1.4;
   white-space: nowrap;
@@ -126,7 +127,7 @@
   position: absolute;
   z-index: 2;
   /* Le bas de l'illustration, où qu'elle soit centrée dans la scène. */
-  inset-block-end: calc((100cqb - min(100cqb, 66.67cqi)) / 2 + 0.6rem);
+  inset-block-end: calc((100cqb - min(100cqb, 66.67cqi)) / 2 + 0.4rem);
   inset-inline-start: 50%;
   translate: -50% 0;
   inline-size: calc(min(100cqi, 150cqb) - 1rem);
@@ -137,13 +138,13 @@
 .chemin__livres .chemin__case {
   inline-size: 100%;
   min-block-size: 76px;
-  padding: 0.35rem 0.6rem 0.5rem 0.9rem;
+  padding: 0.15rem 0.5rem 0.2rem 0.9rem;
   border-radius: 6px 12px 12px 6px;
   /* La tranche bleue du livre, à gauche, et son épaisseur dessous. */
   box-shadow: inset 9px 0 0 #3b5f9a, 0 7px 0 #8a7a5c, 0 7px 0 3px var(--trait);
-  font-size: max(18px, calc(var(--lecture-corps) * 0.72));
+  font-size: max(18px, min(var(--lecture-corps), 4.4cqi));
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.2;
   white-space: normal;
   text-wrap: balance;
 }
@@ -158,7 +159,7 @@
   border-radius: 4px 8px 8px 4px;
   background: #8be3bb;
   font-family: var(--font-interface);
-  font-size: clamp(14px, 2.6cqi, 22px);
+  font-size: clamp(14px, 3.7cqi, var(--socle-texte-interface));
   font-weight: 800;
 }
 

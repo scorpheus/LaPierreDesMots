@@ -205,7 +205,20 @@ test.describe('QA — réactions des commandes inventoriées', () => {
             await page.goto('/');
             await serveurIsole.reinitialiser();
           }
-          await allerSur(page, ecran);
+          const noeud = /^noeud\/(\S+)/u.exec(ecran.nom)?.[1];
+          if (noeud === undefined) await allerSur(page, ecran);
+          else {
+            // La recette d'un nœud, avec le même tirage à chaque restauration : au tri, le mot à ranger
+            // est tiré au sort (T88). La graine se pose juste avant le tirage, rien d'autre ne la consomme.
+            await preparer(page);
+            await choisirLeProfil(page);
+            await page.evaluate(async (id) => {
+              const crochets = (window as unknown as { __test: { graine: (n: number) => void; allerAuNoeud: (id: string) => Promise<void> } }).__test;
+              crochets.graine(20261224);
+              await crochets.allerAuNoeud(id);
+            }, noeud);
+            await expect(page.locator(`[data-ecran="noeud"][data-noeud="${noeud}"]`)).toHaveAttribute('data-test-pret', 'oui');
+          }
           if (ecran.attendu === 'dashboard') {
             await expect(page.locator('[data-indicateur="reglages"]')).toBeVisible();
             await expect(page.locator('[data-indicateur="relecture"]')).toBeVisible();

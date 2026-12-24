@@ -20,10 +20,18 @@ Reste à faire :
 - **T88 (jeux de français refaits) et T91 (chaudron)** : en ligne depuis le 24 décembre (source `2ee4f01`, version
   `f42efbceaf1b44f4`, vérifiée sur le vrai site, ancienne sauvegarde reprise sans perte), à revoir par le parent. Contrat : [la refonte](contrat-refonte-francais-2026-12-24.md). Les 194 clips qui disaient
   d'anciennes consignes sont retirés du manifeste (fichiers gardés dans `bac-a-sable/archives-audio-2026-12-24/`).
+  Dernière version en ligne : `95b8e7d8c2799e99`, le même soir (les sauts disent « le même son que dans », règle CE1).
   Puis `c347940`, version `2dd4aca32adf0a17`, le même jour : récit d'histoire qui cachait 12 px, quatre mots de saut
   coupés sur téléphone. Parcours rejoués et verts : chaudron, sauts, histoires, cordes, mots à ranger, « Trop vite ! »,
   et tous les écrans de tablette et de téléphone (`responsive-tous-ecrans`).
-  Reste : la vérification complète en fin de séance, et les références visuelles à valider avant de pousser `main`.
+  Vérification complète du 24 décembre : rouge sur quatre étapes, puis corrigée en ciblé. Dans le jeu : la pêche passait
+  sous le panneau de Gobi sur téléphone, les mots des sauts, des wagons et des livres suivent la taille de lecture, les
+  grenouilles, le nid et les vignettes à placer font 96 px. Dans les tests : le crochet `graine` était inerte depuis
+  toujours (il crée maintenant un générateur neuf), 131 exercices au lieu de 125, balayages découpés en lots.
+  **À décider par le parent** (`tests/qualite/socle-activite.spec.ts`, S4 et S9) : lapin, hibou, renard, luciole et Roc
+  ont moins de 96 px de large, les lettres à graver ajoutent une ou deux tailles de texte ; sur téléphone, s'y ajoutent
+  les personnages, l'orage, les vignettes de trace, bille et phrase, et les mots des sauts et des wagons.
+  Reste : une vérification complète neuve, et les références visuelles à valider avant de pousser `main`.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :

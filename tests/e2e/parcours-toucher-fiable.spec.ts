@@ -16,7 +16,8 @@ async function toucher(cdp: CDPSession, points: readonly Point[]): Promise<void>
 async function banc(page: Page, prise: string): Promise<{ cdp: CDPSession; boite: { x: number; y: number; width: number; height: number } }> {
   const bouton = page.locator(prise);
   await expect(bouton).toBeVisible();
-  await bouton.evaluate((b) => { b.addEventListener('click', () => { b.setAttribute('data-clics', String(Number(b.getAttribute('data-clics') ?? '0') + 1)); }); });
+  // On juge le toucher, pas l'écran : sans l'arrêter là, le premier clic ouvre la création de joueur par-dessus le bouton (T90).
+  await bouton.evaluate((b) => { b.addEventListener('click', (e) => { e.stopPropagation(); b.setAttribute('data-clics', String(Number(b.getAttribute('data-clics') ?? '0') + 1)); }); });
   return { cdp: await page.context().newCDPSession(page), boite: (await bouton.boundingBox())! };
 }
 const PRISE = 'button[aria-label="Créer un nouveau joueur"]';

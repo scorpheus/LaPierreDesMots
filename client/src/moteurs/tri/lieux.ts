@@ -87,11 +87,11 @@ const REPLI: LieuDuTri = {
   mot: [50, 78],
   receveurs: {
     2: [
-      bete(GRENOUILLE, 17.5, [25, 66], DEUX[0], 72, 40, [25, 56], true),
-      bete(GRENOUILLE, 17.5, [75, 66], DEUX[1], 72, 40, [75, 56]),
+      bete(GRENOUILLE, 21.5, [25, 66], DEUX[0], 72, 40, [25, 56], true),
+      bete(GRENOUILLE, 21.5, [75, 66], DEUX[1], 72, 40, [75, 56]),
     ],
     3: TROIS.map(([gauche, droite]) =>
-      bete(GRENOUILLE, 17, [(gauche + droite) / 2, 66], [gauche, droite], 72, 42, [(gauche + droite) / 2, 57])),
+      bete(GRENOUILLE, 21.5, [(gauche + droite) / 2, 66], [gauche, droite], 72, 42, [(gauche + droite) / 2, 57])),
   },
 };
 
@@ -102,8 +102,8 @@ const LIEUX: Readonly<Record<string, LieuDuTri>> = {
     mot: [39, 77],
     receveurs: {
       2: [
-        bete(GRENOUILLE, 17.5, [24.7, 65.5], DEUX[0], 72, 40, [24.7, 56], true),
-        bete(GRENOUILLE, 17.5, [75.3, 65.5], DEUX[1], 72, 40, [75.3, 56]),
+        bete(GRENOUILLE, 21.5, [24.7, 65.5], DEUX[0], 72, 40, [24.7, 56], true),
+        bete(GRENOUILLE, 21.5, [75.3, 65.5], DEUX[1], 72, 40, [75.3, 56]),
       ],
       3: REPLI.receveurs[3],
     },

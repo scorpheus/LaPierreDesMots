@@ -48,8 +48,8 @@ function Regle({ texte, regle }: { texte: string; regle: RegleDuChemin | undefin
   return (
     <strong data-regle-courte="oui">
       <TexteColore texte={texte.slice(0, debut)} />
-      <span data-grapheme-repere="oui">{cherche}</span>
-      {texte.slice(debut + cherche.length).replace(/\s»/u, '\u00A0»')}
+      <span data-grapheme-repere="oui"><TexteColore texte={cherche} /></span>
+      <TexteColore texte={texte.slice(debut + cherche.length).replace(/\s»/u, '\u00A0»')} />
     </strong>
   );
 }

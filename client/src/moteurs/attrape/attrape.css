@@ -154,6 +154,7 @@
   pointer-events: none;
 }
 .attrape-contenant { flex: none; inline-size: 5rem; }
+.attrape-contenant:has(> img) { inline-size: 6.7rem; }
 .attrape-contenant > * { display: block; inline-size: 100%; }
 .attrape-contenant > svg { overflow: visible; stroke: var(--trait); stroke-width: 4; stroke-linejoin: round; filter: drop-shadow(0 0.2rem 0.2rem rgb(20 30 50 / 40%)); }
 .attrape-contenant[data-recoit='oui'] { animation: lieu-miam 420ms ease-in-out calc(var(--arrivee, 640ms)) both; }
@@ -255,7 +256,7 @@
   100% { inset-inline-start: 3.3rem; inset-block-start: calc(100% - var(--hauteur-recolte) / 2); rotate: 10deg; scale: 0.3; opacity: 0; }
 }
 
-@media (max-width: 480px) { .attrape-contenant { inline-size: 3.6rem; } }
+@media (max-width: 480px) { .attrape-contenant:not(:has(> img)) { inline-size: 3.6rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   .attrape-habit, .attrape-zone, .attrape-contenant, .attrape-mots-pris li, .attrape-etoile-prise { animation: none !important; }
