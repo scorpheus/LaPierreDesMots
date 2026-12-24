@@ -14,9 +14,16 @@ plus (soleil, ballon, parapluie), prompts à la fin de [prompts-images-gemini.md
 
 **23 décembre (soir) — carte, histoire, campement et coffre refaits, et le français qui explique.** Maquettes
 validées par le parent (T70, T80 à T85 du [tableau des retours](tableau-retours.md)). **Publié** en mode « retours en
-direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, puis `0fa4f5c`, version `f1cbb94650cf626e` le 24 décembre, vérifiées sur le vrai site, sauvegarde ancienne reprise sans perte.
+direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, puis `0fa4f5c`, version `f1cbb94650cf626e`, et `83c952e`, version `aa56ee5df3a62d2d`, le 24 décembre, vérifiées sur le vrai site, sauvegarde ancienne reprise sans perte.
 Contrôlé : 3 868 tests Vitest, 423 mises en page de tablette, environ 690 parcours sur le nouveau client.
 Reste à faire :
+- T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
+  quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :
+  `parcours-place-premiere-image` (3 délais dépassés au chargement), `parcours-paires-*` (préparation de
+  `parcours-paires-cadrage` réparée ; 9 échecs sur les 45 cas lancés, 2 à l'arrêt du test, 7 où l'exercice ne
+  s'ouvre pas en 10 s, ceux relevés restant sur « On prépare les sacs… » ; cause supposée : la charge, à confirmer,
+  car sur le vrai site l'exercice s'ouvre en 50 à 60 ms), `parcours-attrape-tient`, `parcours-chemins`,
+  `parcours-tri-tactile`, `responsive-tous-ecrans` et `socle-activite` ;
 - `npm run verifier` complet en fin de séance, puis l'essai du parent sur la tablette ;
 - T84 : les six exercices à placer sont dans le jeu depuis le 24 décembre (« Oui ajoute »), un à la fin de chaque
   région, 132 exercices en tout. Une région déjà finie garde son Éclat et propose ce nouvel exercice ;
