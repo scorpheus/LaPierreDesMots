@@ -403,6 +403,30 @@
     "file": "assets/nenuphar-marais-BgkbVIQh.png",
     "src": "../contenu/assets/coffre/objets/nenuphar-marais.png"
   },
+  "../contenu/assets/coloriages/chaudron.webp": {
+    "file": "assets/chaudron-DjlipdwQ.webp",
+    "src": "../contenu/assets/coloriages/chaudron.webp"
+  },
+  "../contenu/assets/coloriages/cite.webp": {
+    "file": "assets/cite-edn6NmjV.webp",
+    "src": "../contenu/assets/coloriages/cite.webp"
+  },
+  "../contenu/assets/coloriages/clairiere.webp": {
+    "file": "assets/clairiere-Doan__5a.webp",
+    "src": "../contenu/assets/coloriages/clairiere.webp"
+  },
+  "../contenu/assets/coloriages/foret.webp": {
+    "file": "assets/foret-Cm3_kHCo.webp",
+    "src": "../contenu/assets/coloriages/foret.webp"
+  },
+  "../contenu/assets/coloriages/marais.webp": {
+    "file": "assets/marais-CFwBJzgy.webp",
+    "src": "../contenu/assets/coloriages/marais.webp"
+  },
+  "../contenu/assets/coloriages/volcan.webp": {
+    "file": "assets/volcan-DjXhS8DU.webp",
+    "src": "../contenu/assets/coloriages/volcan.webp"
+  },
   "../contenu/assets/compagnons/animations/bulle-8.png": {
     "file": "assets/bulle-8-B8FbU5M8.png",
     "src": "../contenu/assets/compagnons/animations/bulle-8.png"
@@ -856,7 +880,7 @@
     "src": "../contenu/assets/gobi/animation/aide.svg"
   },
   "../contenu/assets/gobi/animation/aide.webp": {
-    "file": "assets/aide-BFnpgPrt.webp",
+    "file": "assets/aide-CT8fvZ95.webp",
     "src": "../contenu/assets/gobi/animation/aide.webp"
   },
   "../contenu/assets/gobi/animation/apparition.svg": {
@@ -864,7 +888,7 @@
     "src": "../contenu/assets/gobi/animation/apparition.svg"
   },
   "../contenu/assets/gobi/animation/apparition.webp": {
-    "file": "assets/apparition-BQALjAqQ.webp",
+    "file": "assets/apparition-BNQtmq3q.webp",
     "src": "../contenu/assets/gobi/animation/apparition.webp"
   },
   "../contenu/assets/gobi/animation/hesitation.svg": {
@@ -872,7 +896,7 @@
     "src": "../contenu/assets/gobi/animation/hesitation.svg"
   },
   "../contenu/assets/gobi/animation/hesitation.webp": {
-    "file": "assets/hesitation-DUeBQKb4.webp",
+    "file": "assets/hesitation-DurgfMjU.webp",
     "src": "../contenu/assets/gobi/animation/hesitation.webp"
   },
   "../contenu/assets/gobi/animation/joie.svg": {
@@ -880,7 +904,7 @@
     "src": "../contenu/assets/gobi/animation/joie.svg"
   },
   "../contenu/assets/gobi/animation/joie.webp": {
-    "file": "assets/joie-B-6mcJEL.webp",
+    "file": "assets/joie-B4XLsCIs.webp",
     "src": "../contenu/assets/gobi/animation/joie.webp"
   },
   "../contenu/assets/gobi/animation/repos.svg": {
@@ -888,7 +912,7 @@
     "src": "../contenu/assets/gobi/animation/repos.svg"
   },
   "../contenu/assets/gobi/animation/repos.webp": {
-    "file": "assets/repos-CjVM6JSn.webp",
+    "file": "assets/repos-GCz9uAPH.webp",
     "src": "../contenu/assets/gobi/animation/repos.webp"
   },
   "../contenu/assets/gobi/stades/stade-1.svg": {
@@ -1483,37 +1507,9 @@
     "file": "assets/campement-tente.normal.fa31ff09-DbgFngx7.opus",
     "src": "../contenu/audio/campement/campement-tente.normal.fa31ff09.opus"
   },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-01-c1.normal.7d711b9e.opus": {
-    "file": "assets/cite-des-histoires-banniere-phrase-01-c1.normal.7d711b9e-lgxnE2Gc.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-01-c1.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-01-c2.normal.7d711b9e.opus": {
-    "file": "assets/cite-des-histoires-banniere-phrase-01-c2.normal.7d711b9e-3jrLTDl7.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-01-c2.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-02-c1.normal.7d711b9e.opus": {
-    "file": "assets/cite-des-histoires-banniere-phrase-02-c1.normal.7d711b9e-CrSrcPm3.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-02-c1.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-02-c2.normal.7d711b9e.opus": {
-    "file": "assets/cite-des-histoires-banniere-phrase-02-c2.normal.7d711b9e-D_yUNvLf.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-banniere-phrase-02-c2.normal.7d711b9e.opus"
-  },
   "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c2.normal.a5661597.opus": {
     "file": "assets/cite-des-histoires-bibliotheque-histoire-02-c2.normal.a5661597-Csuudp03.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-bibliotheque-histoire-02-c2.normal.a5661597.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c1.normal.ab9c4dc4.opus": {
-    "file": "assets/cite-des-histoires-enseigne-assemble-01-c1.normal.ab9c4dc4-DaFmX7T2.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c1.normal.ab9c4dc4.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c2.normal.dd57fc44.opus": {
-    "file": "assets/cite-des-histoires-enseigne-assemble-01-c2.normal.dd57fc44-C80179iB.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c2.normal.dd57fc44.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c3.normal.2e9713fb.opus": {
-    "file": "assets/cite-des-histoires-enseigne-assemble-01-c3.normal.2e9713fb-B8cHcgGQ.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c3.normal.2e9713fb.opus"
   },
   "../contenu/audio/cite-des-histoires/cite-des-histoires-fresque-murale-colorie-01-c1.normal.91794913.opus": {
     "file": "assets/cite-des-histoires-fresque-murale-colorie-01-c1.normal.91794913-CvDgWCRz.opus",
@@ -1543,66 +1539,6 @@
     "file": "assets/cite-des-histoires-fresque-murale-colorie-01-c7.normal.f7cc6a0f-C5gfVxtH.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-fresque-murale-colorie-01-c7.normal.f7cc6a0f.opus"
   },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-fresque-murale-colorie-01-c8.normal.6abfc234.opus": {
-    "file": "assets/cite-des-histoires-fresque-murale-colorie-01-c8.normal.6abfc234-BAgOqLIR.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-fresque-murale-colorie-01-c8.normal.6abfc234.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c1.normal.31bfd1b7.opus": {
-    "file": "assets/cite-des-histoires-pellicule-chrono-01-c1.normal.31bfd1b7-Ch9ZqKqF.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c1.normal.31bfd1b7.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c2.normal.0f0f69a0.opus": {
-    "file": "assets/cite-des-histoires-pellicule-chrono-01-c2.normal.0f0f69a0-CIlVQLZI.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c2.normal.0f0f69a0.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c3.normal.0a4b9dc7.opus": {
-    "file": "assets/cite-des-histoires-pellicule-chrono-01-c3.normal.0a4b9dc7-OUn8JHzN.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c3.normal.0a4b9dc7.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c1.normal.31bfd1b7.opus": {
-    "file": "assets/cite-des-histoires-pellicule-chrono-02-c1.normal.31bfd1b7-RLyc0r5C.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c1.normal.31bfd1b7.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c2.normal.0f0f69a0.opus": {
-    "file": "assets/cite-des-histoires-pellicule-chrono-02-c2.normal.0f0f69a0-CJe196-q.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c2.normal.0f0f69a0.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c3.normal.0a4b9dc7.opus": {
-    "file": "assets/cite-des-histoires-pellicule-chrono-02-c3.normal.0a4b9dc7-JVid6G5x.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c3.normal.0a4b9dc7.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c1.normal.a66893b7.opus": {
-    "file": "assets/cite-des-histoires-ponts-chemin-01-c1.normal.a66893b7-CSkBmNii.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c1.normal.a66893b7.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c2.normal.3898864e.opus": {
-    "file": "assets/cite-des-histoires-ponts-chemin-01-c2.normal.3898864e-Cakn2fnQ.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c2.normal.3898864e.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c3.normal.ddd0d10e.opus": {
-    "file": "assets/cite-des-histoires-ponts-chemin-01-c3.normal.ddd0d10e-D1TAzgP-.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c3.normal.ddd0d10e.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c1.normal.0a7a7c82.opus": {
-    "file": "assets/cite-des-histoires-rayonnages-tri-01-c1.normal.0a7a7c82-ChtvrA6t.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c1.normal.0a7a7c82.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c2.normal.cf3be89a.opus": {
-    "file": "assets/cite-des-histoires-rayonnages-tri-01-c2.normal.cf3be89a-CRTMXogQ.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c2.normal.cf3be89a.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c3.normal.bb2bec79.opus": {
-    "file": "assets/cite-des-histoires-rayonnages-tri-01-c3.normal.bb2bec79-DDPFt3I8.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c3.normal.bb2bec79.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c4.normal.c3cb282c.opus": {
-    "file": "assets/cite-des-histoires-rayonnages-tri-01-c4.normal.c3cb282c-Cn9-0RYU.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c4.normal.c3cb282c.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c5.normal.7e4a06f0.opus": {
-    "file": "assets/cite-des-histoires-rayonnages-tri-01-c5.normal.7e4a06f0-BI8VcERp.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c5.normal.7e4a06f0.opus"
-  },
   "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-rayon-droite.normal.9542befc.opus": {
     "file": "assets/cite-des-histoires-rayonnages-tri-01-rayon-droite.normal.9542befc-xhgNSn0D.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-rayon-droite.normal.9542befc.opus"
@@ -1627,22 +1563,6 @@
     "file": "assets/cite-des-histoires-theatre-ombres-histoire-01-c5.normal.c0696cc7-CqT1YW1W.opus",
     "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-theatre-ombres-histoire-01-c5.normal.c0696cc7.opus"
   },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c1.normal.31bfd1b7.opus": {
-    "file": "assets/cite-des-histoires-vitrail-chrono-01-c1.normal.31bfd1b7-DVEor4Vh.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c1.normal.31bfd1b7.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c2.normal.0f0f69a0.opus": {
-    "file": "assets/cite-des-histoires-vitrail-chrono-01-c2.normal.0f0f69a0-DPt1ph9u.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c2.normal.0f0f69a0.opus"
-  },
-  "../contenu/audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c3.normal.0a4b9dc7.opus": {
-    "file": "assets/cite-des-histoires-vitrail-chrono-01-c3.normal.0a4b9dc7-CZ7x8IWe.opus",
-    "src": "../contenu/audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c3.normal.0a4b9dc7.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-ecole-01-c1.normal.d3172203.opus": {
-    "file": "assets/clairiere-ecole-01-c1.normal.d3172203-2Ws5tEBL.opus",
-    "src": "../contenu/audio/clairiere/clairiere-ecole-01-c1.normal.d3172203.opus"
-  },
   "../contenu/audio/clairiere/clairiere-ecole-01-c2.normal.4692bc08.opus": {
     "file": "assets/clairiere-ecole-01-c2.normal.4692bc08-Afib39sM.opus",
     "src": "../contenu/audio/clairiere/clairiere-ecole-01-c2.normal.4692bc08.opus"
@@ -1650,22 +1570,6 @@
   "../contenu/audio/clairiere/clairiere-ecole-01-c3.normal.0f689e5c.opus": {
     "file": "assets/clairiere-ecole-01-c3.normal.0f689e5c-Bsvl2hta.opus",
     "src": "../contenu/audio/clairiere/clairiere-ecole-01-c3.normal.0f689e5c.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-ecole-01-c4.normal.82b7b3ec.opus": {
-    "file": "assets/clairiere-ecole-01-c4.normal.82b7b3ec-BgWmZoZk.opus",
-    "src": "../contenu/audio/clairiere/clairiere-ecole-01-c4.normal.82b7b3ec.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-ecole-02-place-c1.normal.e8d7b88c.opus": {
-    "file": "assets/clairiere-ecole-02-place-c1.normal.e8d7b88c-DXX3ozFp.opus",
-    "src": "../contenu/audio/clairiere/clairiere-ecole-02-place-c1.normal.e8d7b88c.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-ecole-02-place-c2.normal.7be202eb.opus": {
-    "file": "assets/clairiere-ecole-02-place-c2.normal.7be202eb-CXHdkmpi.opus",
-    "src": "../contenu/audio/clairiere/clairiere-ecole-02-place-c2.normal.7be202eb.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-ecole-02-place-c3.normal.ea750a67.opus": {
-    "file": "assets/clairiere-ecole-02-place-c3.normal.ea750a67-Bw1HGuv9.opus",
-    "src": "../contenu/audio/clairiere/clairiere-ecole-02-place-c3.normal.ea750a67.opus"
   },
   "../contenu/audio/clairiere/clairiere-ecole-03-mots-outils-c1.normal.7ff47ea1.opus": {
     "file": "assets/clairiere-ecole-03-mots-outils-c1.normal.7ff47ea1-DFJnldfz.opus",
@@ -1687,78 +1591,6 @@
     "file": "assets/clairiere-ecole-03-mots-outils-c5.normal.2a8830e9-D3D67uG9.opus",
     "src": "../contenu/audio/clairiere/clairiere-ecole-03-mots-outils-c5.normal.2a8830e9.opus"
   },
-  "../contenu/audio/clairiere/clairiere-guirlande-phrase-01-c1.normal.7d711b9e.opus": {
-    "file": "assets/clairiere-guirlande-phrase-01-c1.normal.7d711b9e-D-K6oWU1.opus",
-    "src": "../contenu/audio/clairiere/clairiere-guirlande-phrase-01-c1.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-guirlande-phrase-01-c2.normal.7d711b9e.opus": {
-    "file": "assets/clairiere-guirlande-phrase-01-c2.normal.7d711b9e-ClArKJp3.opus",
-    "src": "../contenu/audio/clairiere/clairiere-guirlande-phrase-01-c2.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-lianes-voyelles-01-c1.normal.81d283ae.opus": {
-    "file": "assets/clairiere-lianes-voyelles-01-c1.normal.81d283ae-D_UglAFL.opus",
-    "src": "../contenu/audio/clairiere/clairiere-lianes-voyelles-01-c1.normal.81d283ae.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-lianes-voyelles-01-c2.normal.c034c938.opus": {
-    "file": "assets/clairiere-lianes-voyelles-01-c2.normal.c034c938-Dk5Cdko9.opus",
-    "src": "../contenu/audio/clairiere/clairiere-lianes-voyelles-01-c2.normal.c034c938.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-lianes-voyelles-01-c3.normal.33b7743d.opus": {
-    "file": "assets/clairiere-lianes-voyelles-01-c3.normal.33b7743d-BNWP_NSG.opus",
-    "src": "../contenu/audio/clairiere/clairiere-lianes-voyelles-01-c3.normal.33b7743d.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-lianes-voyelles-01-c4.normal.61df91b2.opus": {
-    "file": "assets/clairiere-lianes-voyelles-01-c4.normal.61df91b2-B-5dPEtg.opus",
-    "src": "../contenu/audio/clairiere/clairiere-lianes-voyelles-01-c4.normal.61df91b2.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c1.normal.4b0234db.opus": {
-    "file": "assets/clairiere-luciole-couleurs-01-c1.normal.4b0234db-QMwUmBOG.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c1.normal.4b0234db.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c2.normal.4b0234db.opus": {
-    "file": "assets/clairiere-luciole-couleurs-01-c2.normal.4b0234db-BoNYNYKF.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c2.normal.4b0234db.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c3.normal.4b0234db.opus": {
-    "file": "assets/clairiere-luciole-couleurs-01-c3.normal.4b0234db-CTHwCjBw.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c3.normal.4b0234db.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c4.normal.4b0234db.opus": {
-    "file": "assets/clairiere-luciole-couleurs-01-c4.normal.4b0234db-lcRrVUcR.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c4.normal.4b0234db.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c5.normal.4b0234db.opus": {
-    "file": "assets/clairiere-luciole-couleurs-01-c5.normal.4b0234db-DMVVjYxj.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c5.normal.4b0234db.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c6.normal.4b0234db.opus": {
-    "file": "assets/clairiere-luciole-couleurs-01-c6.normal.4b0234db-BB8zDVI5.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-couleurs-01-c6.normal.4b0234db.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c1.normal.8e39680b.opus": {
-    "file": "assets/clairiere-luciole-voyelles-01-c1.normal.8e39680b-DWupHWB1.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c1.normal.8e39680b.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c2.normal.8e39680b.opus": {
-    "file": "assets/clairiere-luciole-voyelles-01-c2.normal.8e39680b-DmOzIsy5.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c2.normal.8e39680b.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c3.normal.8e39680b.opus": {
-    "file": "assets/clairiere-luciole-voyelles-01-c3.normal.8e39680b-LpwV5CUj.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c3.normal.8e39680b.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c4.normal.8e39680b.opus": {
-    "file": "assets/clairiere-luciole-voyelles-01-c4.normal.8e39680b-z-5sKXGR.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c4.normal.8e39680b.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c5.normal.8e39680b.opus": {
-    "file": "assets/clairiere-luciole-voyelles-01-c5.normal.8e39680b-BcciJkLT.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c5.normal.8e39680b.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c6.normal.8e39680b.opus": {
-    "file": "assets/clairiere-luciole-voyelles-01-c6.normal.8e39680b-BPXb9d0K.opus",
-    "src": "../contenu/audio/clairiere/clairiere-luciole-voyelles-01-c6.normal.8e39680b.opus"
-  },
   "../contenu/audio/clairiere/clairiere-lucioles-attrape-01-c1.normal.093e8fb3.opus": {
     "file": "assets/clairiere-lucioles-attrape-01-c1.normal.093e8fb3-DVWIA6ik.opus",
     "src": "../contenu/audio/clairiere/clairiere-lucioles-attrape-01-c1.normal.093e8fb3.opus"
@@ -1775,14 +1607,6 @@
     "file": "assets/clairiere-lucioles-attrape-01-c4.normal.fd0871fa-BH2NeNP6.opus",
     "src": "../contenu/audio/clairiere/clairiere-lucioles-attrape-01-c4.normal.fd0871fa.opus"
   },
-  "../contenu/audio/clairiere/clairiere-paniers-couleurs-01-c1.normal.62e09fca.opus": {
-    "file": "assets/clairiere-paniers-couleurs-01-c1.normal.62e09fca-BiFGEypl.opus",
-    "src": "../contenu/audio/clairiere/clairiere-paniers-couleurs-01-c1.normal.62e09fca.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-paniers-couleurs-01-c2.normal.585bf481.opus": {
-    "file": "assets/clairiere-paniers-couleurs-01-c2.normal.585bf481-CZZ-d-gI.opus",
-    "src": "../contenu/audio/clairiere/clairiere-paniers-couleurs-01-c2.normal.585bf481.opus"
-  },
   "../contenu/audio/clairiere/clairiere-paniers-couleurs-01-panier-des-autres.normal.569f82fd.opus": {
     "file": "assets/clairiere-paniers-couleurs-01-panier-des-autres.normal.569f82fd-BaPlITsN.opus",
     "src": "../contenu/audio/clairiere/clairiere-paniers-couleurs-01-panier-des-autres.normal.569f82fd.opus"
@@ -1790,22 +1614,6 @@
   "../contenu/audio/clairiere/clairiere-paniers-couleurs-01-panier-des-couleurs.normal.04ed83a9.opus": {
     "file": "assets/clairiere-paniers-couleurs-01-panier-des-couleurs.normal.04ed83a9-DvNyYD0k.opus",
     "src": "../contenu/audio/clairiere/clairiere-paniers-couleurs-01-panier-des-couleurs.normal.04ed83a9.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-c1.normal.3ed500a0.opus": {
-    "file": "assets/clairiere-paniers-voyelles-01-c1.normal.3ed500a0-BAfLEloK.opus",
-    "src": "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-c1.normal.3ed500a0.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-c2.normal.e70650fd.opus": {
-    "file": "assets/clairiere-paniers-voyelles-01-c2.normal.e70650fd-D47C-P0s.opus",
-    "src": "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-c2.normal.e70650fd.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-c3.normal.c88922a3.opus": {
-    "file": "assets/clairiere-paniers-voyelles-01-c3.normal.c88922a3-D0lEWDAD.opus",
-    "src": "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-c3.normal.c88922a3.opus"
-  },
-  "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-c4.normal.c9ae3439.opus": {
-    "file": "assets/clairiere-paniers-voyelles-01-c4.normal.c9ae3439-BDaVvtcD.opus",
-    "src": "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-c4.normal.c9ae3439.opus"
   },
   "../contenu/audio/clairiere/clairiere-paniers-voyelles-01-panier-du-a.normal.fbad21c6.opus": {
     "file": "assets/clairiere-paniers-voyelles-01-panier-du-a.normal.fbad21c6-BEro3FyG.opus",
@@ -1819,121 +1627,9 @@
     "file": "assets/clairiere-veillee-histoire-01-c2.normal.771de859-qvZQArOY.opus",
     "src": "../contenu/audio/clairiere/clairiere-veillee-histoire-01-c2.normal.771de859.opus"
   },
-  "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-01-c1.normal.0f5e3ea8.opus": {
-    "file": "assets/foret-muette-bestiaire-paires-01-c1.normal.0f5e3ea8-CxZim-M8.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-01-c1.normal.0f5e3ea8.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-01-c2.normal.8f9a6a2d.opus": {
-    "file": "assets/foret-muette-bestiaire-paires-01-c2.normal.8f9a6a2d-C9qQinhZ.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-01-c2.normal.8f9a6a2d.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-01-c3.normal.54a73265.opus": {
-    "file": "assets/foret-muette-bestiaire-paires-01-c3.normal.54a73265-DsG5ifpC.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-01-c3.normal.54a73265.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-02-c1.normal.0f5e3ea8.opus": {
-    "file": "assets/foret-muette-bestiaire-paires-02-c1.normal.0f5e3ea8-OuPsGEzl.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-02-c1.normal.0f5e3ea8.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-02-c2.normal.8f9a6a2d.opus": {
-    "file": "assets/foret-muette-bestiaire-paires-02-c2.normal.8f9a6a2d-CMtmljjj.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-02-c2.normal.8f9a6a2d.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-02-c3.normal.54a73265.opus": {
-    "file": "assets/foret-muette-bestiaire-paires-02-c3.normal.54a73265-DnGqYmXI.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-bestiaire-paires-02-c3.normal.54a73265.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c1.normal.2c1aa663.opus": {
-    "file": "assets/foret-muette-buee-grave-01-c1.normal.2c1aa663-CXq7eYIQ.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c1.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c2.normal.2c1aa663.opus": {
-    "file": "assets/foret-muette-buee-grave-01-c2.normal.2c1aa663-DDEJ_AFL.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c2.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c3.normal.2c1aa663.opus": {
-    "file": "assets/foret-muette-buee-grave-01-c3.normal.2c1aa663-CgUZslz0.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c3.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c4.normal.2c1aa663.opus": {
-    "file": "assets/foret-muette-buee-grave-01-c4.normal.2c1aa663-2ly_ExoO.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c4.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c5.normal.2c1aa663.opus": {
-    "file": "assets/foret-muette-buee-grave-01-c5.normal.2c1aa663-OOgWKD6I.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c5.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c6.normal.2c1aa663.opus": {
-    "file": "assets/foret-muette-buee-grave-01-c6.normal.2c1aa663-azUuQxDy.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-buee-grave-01-c6.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-01-c1.normal.3b73ec81.opus": {
-    "file": "assets/foret-muette-feuilles-attrape-01-c1.normal.3b73ec81-C6fV0i00.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-01-c1.normal.3b73ec81.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-01-c2.normal.b078bd88.opus": {
-    "file": "assets/foret-muette-feuilles-attrape-01-c2.normal.b078bd88-CTKHI0au.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-01-c2.normal.b078bd88.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-01-c3.normal.2bbf838e.opus": {
-    "file": "assets/foret-muette-feuilles-attrape-01-c3.normal.2bbf838e-CUma3y-a.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-01-c3.normal.2bbf838e.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-01-c4.normal.ca1837e4.opus": {
-    "file": "assets/foret-muette-feuilles-attrape-01-c4.normal.ca1837e4-Br7mD8Rn.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-01-c4.normal.ca1837e4.opus"
-  },
   "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-02-c1.normal.bffb6236.opus": {
     "file": "assets/foret-muette-feuilles-attrape-02-c1.normal.bffb6236-B34RzhT0.opus",
     "src": "../contenu/audio/foret-muette/foret-muette-feuilles-attrape-02-c1.normal.bffb6236.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-message-phrase-01-c1.normal.7d711b9e.opus": {
-    "file": "assets/foret-muette-message-phrase-01-c1.normal.7d711b9e-B3XDg3lo.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-message-phrase-01-c1.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-message-phrase-01-c2.normal.7d711b9e.opus": {
-    "file": "assets/foret-muette-message-phrase-01-c2.normal.7d711b9e-pi7jIMXE.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-message-phrase-01-c2.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-message-phrase-02-c1.normal.7d711b9e.opus": {
-    "file": "assets/foret-muette-message-phrase-02-c1.normal.7d711b9e-D2Parycf.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-message-phrase-02-c1.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-message-phrase-02-c2.normal.7d711b9e.opus": {
-    "file": "assets/foret-muette-message-phrase-02-c2.normal.7d711b9e-B0mLBBG2.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-message-phrase-02-c2.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-pas-japonais-chemin-01-c1.normal.842b59ca.opus": {
-    "file": "assets/foret-muette-pas-japonais-chemin-01-c1.normal.842b59ca-DfGjGk_a.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-pas-japonais-chemin-01-c1.normal.842b59ca.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-pas-japonais-chemin-01-c2.normal.890fb474.opus": {
-    "file": "assets/foret-muette-pas-japonais-chemin-01-c2.normal.890fb474-ox_pY3K2.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-pas-japonais-chemin-01-c2.normal.890fb474.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-pas-japonais-chemin-01-c3.normal.0ac9474c.opus": {
-    "file": "assets/foret-muette-pas-japonais-chemin-01-c3.normal.0ac9474c-BGbbpz_C.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-pas-japonais-chemin-01-c3.normal.0ac9474c.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c1.normal.c90e9091.opus": {
-    "file": "assets/foret-muette-souche-tri-01-c1.normal.c90e9091-CrT2YVuP.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c1.normal.c90e9091.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c2.normal.6f307aaf.opus": {
-    "file": "assets/foret-muette-souche-tri-01-c2.normal.6f307aaf-DhqLHxCx.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c2.normal.6f307aaf.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c3.normal.82ce823b.opus": {
-    "file": "assets/foret-muette-souche-tri-01-c3.normal.82ce823b-Bax0IVG6.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c3.normal.82ce823b.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c4.normal.b7c4c23e.opus": {
-    "file": "assets/foret-muette-souche-tri-01-c4.normal.b7c4c23e-DzGxLZCK.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c4.normal.b7c4c23e.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c5.normal.8c163922.opus": {
-    "file": "assets/foret-muette-souche-tri-01-c5.normal.8c163922-C4IyPwoJ.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-01-c5.normal.8c163922.opus"
   },
   "../contenu/audio/foret-muette/foret-muette-souche-tri-01-souche-droite.normal.5892d126.opus": {
     "file": "assets/foret-muette-souche-tri-01-souche-droite.normal.5892d126-CzK44Mdd.opus",
@@ -1942,26 +1638,6 @@
   "../contenu/audio/foret-muette/foret-muette-souche-tri-01-souche-gauche.normal.8460a67f.opus": {
     "file": "assets/foret-muette-souche-tri-01-souche-gauche.normal.8460a67f-DvCuA_OU.opus",
     "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-01-souche-gauche.normal.8460a67f.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c1.normal.eb720eb9.opus": {
-    "file": "assets/foret-muette-souche-tri-02-c1.normal.eb720eb9-B217dj2z.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c1.normal.eb720eb9.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c2.normal.9ee55583.opus": {
-    "file": "assets/foret-muette-souche-tri-02-c2.normal.9ee55583-BVeiPsH6.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c2.normal.9ee55583.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c3.normal.5bb699e4.opus": {
-    "file": "assets/foret-muette-souche-tri-02-c3.normal.5bb699e4-BxxJ59yG.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c3.normal.5bb699e4.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c4.normal.5aba6b61.opus": {
-    "file": "assets/foret-muette-souche-tri-02-c4.normal.5aba6b61-Cxy6Xxwc.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c4.normal.5aba6b61.opus"
-  },
-  "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c5.normal.7e4a06f0.opus": {
-    "file": "assets/foret-muette-souche-tri-02-c5.normal.7e4a06f0-BgkQa6Z1.opus",
-    "src": "../contenu/audio/foret-muette/foret-muette-souche-tri-02-c5.normal.7e4a06f0.opus"
   },
   "../contenu/audio/foret-muette/foret-muette-souche-tri-02-souche-droite.normal.e18654e2.opus": {
     "file": "assets/foret-muette-souche-tri-02-souche-droite.normal.e18654e2-xkasB5N0.opus",
@@ -1999,54 +1675,6 @@
     "file": "assets/foret-muette-tapis-colorie-01-c7.normal.8a52411a-CVBUT9NL.opus",
     "src": "../contenu/audio/foret-muette/foret-muette-tapis-colorie-01-c7.normal.8a52411a.opus"
   },
-  "../contenu/audio/galeries/galeries-cristal-bd-01-c1.normal.27a52847.opus": {
-    "file": "assets/galeries-cristal-bd-01-c1.normal.27a52847-BHvROCkN.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-bd-01-c1.normal.27a52847.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-bd-01-c2.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-bd-01-c2.normal.54e6a757-x-hqR6vl.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-bd-01-c2.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-bd-01-c3.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-bd-01-c3.normal.54e6a757-DZhDlL0y.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-bd-01-c3.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-bd-01-c4.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-bd-01-c4.normal.54e6a757-BnJmR2ZR.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-bd-01-c4.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-bd-01-c5.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-bd-01-c5.normal.54e6a757-zftsYSnI.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-bd-01-c5.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-bd-01-c6.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-bd-01-c6.normal.54e6a757-CqGVpIU4.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-bd-01-c6.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-fv-01-c1.normal.27a52847.opus": {
-    "file": "assets/galeries-cristal-fv-01-c1.normal.27a52847-BoM6n6Mn.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-fv-01-c1.normal.27a52847.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-fv-01-c2.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-fv-01-c2.normal.54e6a757-CW23TdY7.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-fv-01-c2.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-fv-01-c3.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-fv-01-c3.normal.54e6a757-DdkBGhtJ.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-fv-01-c3.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-fv-01-c4.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-fv-01-c4.normal.54e6a757-BPs3NgZc.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-fv-01-c4.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-fv-01-c5.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-fv-01-c5.normal.54e6a757-COy9Fnw8.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-fv-01-c5.normal.54e6a757.opus"
-  },
-  "../contenu/audio/galeries/galeries-cristal-fv-01-c6.normal.54e6a757.opus": {
-    "file": "assets/galeries-cristal-fv-01-c6.normal.54e6a757-CQ3VeM9H.opus",
-    "src": "../contenu/audio/galeries/galeries-cristal-fv-01-c6.normal.54e6a757.opus"
-  },
   "../contenu/audio/galeries/galeries-echo-conte-histoire-01-c1.normal.4ed6432b.opus": {
     "file": "assets/galeries-echo-conte-histoire-01-c1.normal.4ed6432b-700Q7yJX.opus",
     "src": "../contenu/audio/galeries/galeries-echo-conte-histoire-01-c1.normal.4ed6432b.opus"
@@ -2067,34 +1695,6 @@
     "file": "assets/galeries-echo-conte-histoire-01-c8.normal.bfc183c8-DUGqGUoX.opus",
     "src": "../contenu/audio/galeries/galeries-echo-conte-histoire-01-c8.normal.bfc183c8.opus"
   },
-  "../contenu/audio/galeries/galeries-echos-paires-01-c1.normal.a475868e.opus": {
-    "file": "assets/galeries-echos-paires-01-c1.normal.a475868e-COEl1TMj.opus",
-    "src": "../contenu/audio/galeries/galeries-echos-paires-01-c1.normal.a475868e.opus"
-  },
-  "../contenu/audio/galeries/galeries-echos-paires-01-c2.normal.0cf26b82.opus": {
-    "file": "assets/galeries-echos-paires-01-c2.normal.0cf26b82-04M5BDAJ.opus",
-    "src": "../contenu/audio/galeries/galeries-echos-paires-01-c2.normal.0cf26b82.opus"
-  },
-  "../contenu/audio/galeries/galeries-frise-chrono-01-c1.normal.657b3cb3.opus": {
-    "file": "assets/galeries-frise-chrono-01-c1.normal.657b3cb3-DA3qd8E0.opus",
-    "src": "../contenu/audio/galeries/galeries-frise-chrono-01-c1.normal.657b3cb3.opus"
-  },
-  "../contenu/audio/galeries/galeries-frise-chrono-01-c2.normal.657b3cb3.opus": {
-    "file": "assets/galeries-frise-chrono-01-c2.normal.657b3cb3-DEN8iFCW.opus",
-    "src": "../contenu/audio/galeries/galeries-frise-chrono-01-c2.normal.657b3cb3.opus"
-  },
-  "../contenu/audio/galeries/galeries-frise-chrono-01-c3.normal.657b3cb3.opus": {
-    "file": "assets/galeries-frise-chrono-01-c3.normal.657b3cb3-ELToexnu.opus",
-    "src": "../contenu/audio/galeries/galeries-frise-chrono-01-c3.normal.657b3cb3.opus"
-  },
-  "../contenu/audio/galeries/galeries-grottes-bd-01-c1.normal.e4fe1498.opus": {
-    "file": "assets/galeries-grottes-bd-01-c1.normal.e4fe1498-u7o47nU6.opus",
-    "src": "../contenu/audio/galeries/galeries-grottes-bd-01-c1.normal.e4fe1498.opus"
-  },
-  "../contenu/audio/galeries/galeries-grottes-bd-01-c2.normal.317dba25.opus": {
-    "file": "assets/galeries-grottes-bd-01-c2.normal.317dba25-DCG5YYv4.opus",
-    "src": "../contenu/audio/galeries/galeries-grottes-bd-01-c2.normal.317dba25.opus"
-  },
   "../contenu/audio/galeries/galeries-grottes-bd-01-grotte-deux.normal.608f15aa.opus": {
     "file": "assets/galeries-grottes-bd-01-grotte-deux.normal.608f15aa-Cp0Z8Hfc.opus",
     "src": "../contenu/audio/galeries/galeries-grottes-bd-01-grotte-deux.normal.608f15aa.opus"
@@ -2102,22 +1702,6 @@
   "../contenu/audio/galeries/galeries-grottes-bd-01-grotte-un.normal.79457dc6.opus": {
     "file": "assets/galeries-grottes-bd-01-grotte-un.normal.79457dc6-ezYPfDH3.opus",
     "src": "../contenu/audio/galeries/galeries-grottes-bd-01-grotte-un.normal.79457dc6.opus"
-  },
-  "../contenu/audio/galeries/galeries-grottes-fv-01-c1.normal.e41806d8.opus": {
-    "file": "assets/galeries-grottes-fv-01-c1.normal.e41806d8-3b-BksGt.opus",
-    "src": "../contenu/audio/galeries/galeries-grottes-fv-01-c1.normal.e41806d8.opus"
-  },
-  "../contenu/audio/galeries/galeries-grottes-fv-01-c2.normal.a59d4464.opus": {
-    "file": "assets/galeries-grottes-fv-01-c2.normal.a59d4464-B00rTIpV.opus",
-    "src": "../contenu/audio/galeries/galeries-grottes-fv-01-c2.normal.a59d4464.opus"
-  },
-  "../contenu/audio/galeries/galeries-grottes-fv-01-c3.normal.e1bdbf55.opus": {
-    "file": "assets/galeries-grottes-fv-01-c3.normal.e1bdbf55-BJH2nIMP.opus",
-    "src": "../contenu/audio/galeries/galeries-grottes-fv-01-c3.normal.e1bdbf55.opus"
-  },
-  "../contenu/audio/galeries/galeries-grottes-fv-01-c4.normal.e28246d8.opus": {
-    "file": "assets/galeries-grottes-fv-01-c4.normal.e28246d8-AaOiAQ8S.opus",
-    "src": "../contenu/audio/galeries/galeries-grottes-fv-01-c4.normal.e28246d8.opus"
   },
   "../contenu/audio/galeries/galeries-grottes-fv-01-grotte-deux.normal.935949c5.opus": {
     "file": "assets/galeries-grottes-fv-01-grotte-deux.normal.935949c5-DRdjNxmM.opus",
@@ -2138,70 +1722,6 @@
   "../contenu/audio/galeries/galeries-paroi-libre-01-c1.normal.40aef061.opus": {
     "file": "assets/galeries-paroi-libre-01-c1.normal.40aef061-Dh0fOY40.opus",
     "src": "../contenu/audio/galeries/galeries-paroi-libre-01-c1.normal.40aef061.opus"
-  },
-  "../contenu/audio/galeries/galeries-passage-chemin-01-c1.normal.5791971d.opus": {
-    "file": "assets/galeries-passage-chemin-01-c1.normal.5791971d-B3qW0Mc8.opus",
-    "src": "../contenu/audio/galeries/galeries-passage-chemin-01-c1.normal.5791971d.opus"
-  },
-  "../contenu/audio/galeries/galeries-passage-chemin-01-c2.normal.faccbc2d.opus": {
-    "file": "assets/galeries-passage-chemin-01-c2.normal.faccbc2d-COZfyqcD.opus",
-    "src": "../contenu/audio/galeries/galeries-passage-chemin-01-c2.normal.faccbc2d.opus"
-  },
-  "../contenu/audio/galeries/galeries-passage-chemin-01-c3.normal.497eebf1.opus": {
-    "file": "assets/galeries-passage-chemin-01-c3.normal.497eebf1-DC3HK3F7.opus",
-    "src": "../contenu/audio/galeries/galeries-passage-chemin-01-c3.normal.497eebf1.opus"
-  },
-  "../contenu/audio/galeries/galeries-passage-chemin-01-c4.normal.b3d480c5.opus": {
-    "file": "assets/galeries-passage-chemin-01-c4.normal.b3d480c5-uNr7jFdj.opus",
-    "src": "../contenu/audio/galeries/galeries-passage-chemin-01-c4.normal.b3d480c5.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bd-01-c1.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bd-01-c1.normal.2c1aa663-DH8CIcY5.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bd-01-c1.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bd-01-c2.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bd-01-c2.normal.2c1aa663-DXHtwtZg.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bd-01-c2.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bd-01-c3.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bd-01-c3.normal.2c1aa663-B2_Sixl9.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bd-01-c3.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bd-01-c4.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bd-01-c4.normal.2c1aa663-BkOG2F_-.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bd-01-c4.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bd-01-c5.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bd-01-c5.normal.2c1aa663-BK-johU5.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bd-01-c5.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bd-01-c6.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bd-01-c6.normal.2c1aa663-CTStUrfI.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bd-01-c6.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bp-01-c1.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bp-01-c1.normal.2c1aa663-B67ByTou.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bp-01-c1.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bp-01-c2.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bp-01-c2.normal.2c1aa663-CAnRAZW9.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bp-01-c2.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bp-01-c3.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bp-01-c3.normal.2c1aa663-2FHQWYHF.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bp-01-c3.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bp-01-c4.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bp-01-c4.normal.2c1aa663-DzLu6PY0.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bp-01-c4.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bp-01-c5.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bp-01-c5.normal.2c1aa663-C4dxDZJ6.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bp-01-c5.normal.2c1aa663.opus"
-  },
-  "../contenu/audio/galeries/galeries-pierre-bp-01-c6.normal.2c1aa663.opus": {
-    "file": "assets/galeries-pierre-bp-01-c6.normal.2c1aa663-Mp-DztjN.opus",
-    "src": "../contenu/audio/galeries/galeries-pierre-bp-01-c6.normal.2c1aa663.opus"
   },
   "../contenu/audio/locuteurs/locuteur-bulle.normal.8dad8c39.opus": {
     "file": "assets/locuteur-bulle.normal.8dad8c39-B5CjukoM.opus",
@@ -2232,7 +1752,7 @@
     "src": "../contenu/audio/locuteurs/locuteur-roc.normal.8dad8c39.opus"
   },
   "../contenu/audio/manifeste.json": {
-    "file": "assets/manifeste-CJ5BZxSc.json",
+    "file": "assets/manifeste-yn_RQ29t.json",
     "src": "../contenu/audio/manifeste.json"
   },
   "../contenu/audio/marais-jumeau/marais-jumeau-brume-colorie-01-c1.normal.6aae9a1b.opus": {
@@ -2259,42 +1779,6 @@
     "file": "assets/marais-jumeau-brume-colorie-01-c6.normal.776038f3-DczfMRnB.opus",
     "src": "../contenu/audio/marais-jumeau/marais-jumeau-brume-colorie-01-c6.normal.776038f3.opus"
   },
-  "../contenu/audio/marais-jumeau/marais-jumeau-brume-colorie-01-c7.normal.8bf7a4ed.opus": {
-    "file": "assets/marais-jumeau-brume-colorie-01-c7.normal.8bf7a4ed-CVyPM_yn.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-brume-colorie-01-c7.normal.8bf7a4ed.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c1.normal.0f5e3ea8.opus": {
-    "file": "assets/marais-jumeau-coquillages-paires-01-c1.normal.0f5e3ea8-CaEtJrgn.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c1.normal.0f5e3ea8.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c2.normal.8f9a6a2d.opus": {
-    "file": "assets/marais-jumeau-coquillages-paires-01-c2.normal.8f9a6a2d-hxcfQqVW.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c2.normal.8f9a6a2d.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c3.normal.54a73265.opus": {
-    "file": "assets/marais-jumeau-coquillages-paires-01-c3.normal.54a73265-DWYN8Y65.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c3.normal.54a73265.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c1.normal.3e093782.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-01-c1.normal.3e093782-B0gYDC4j.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c1.normal.3e093782.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c2.normal.5df05eaf.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-01-c2.normal.5df05eaf-BwhsqtgE.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c2.normal.5df05eaf.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c3.normal.059c98cb.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-01-c3.normal.059c98cb-DnYflGS9.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c3.normal.059c98cb.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c4.normal.db17db41.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-01-c4.normal.db17db41-D2vOMXkA.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c4.normal.db17db41.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c5.normal.7e4a06f0.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-01-c5.normal.7e4a06f0-CMnayX4L.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c5.normal.7e4a06f0.opus"
-  },
   "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-feuille-droite.normal.aabd919a.opus": {
     "file": "assets/marais-jumeau-grenouilles-tri-01-feuille-droite.normal.aabd919a-YMXrdvV6.opus",
     "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-feuille-droite.normal.aabd919a.opus"
@@ -2303,26 +1787,6 @@
     "file": "assets/marais-jumeau-grenouilles-tri-01-feuille-gauche.normal.d2f13c41-Byy5xulL.opus",
     "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-feuille-gauche.normal.d2f13c41.opus"
   },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c1.normal.d0e3b1fb.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-02-c1.normal.d0e3b1fb-IYVUEXtv.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c1.normal.d0e3b1fb.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c2.normal.17b8cb1a.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-02-c2.normal.17b8cb1a-tA3TWBS2.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c2.normal.17b8cb1a.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c3.normal.71564f92.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-02-c3.normal.71564f92-iaW1u7FO.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c3.normal.71564f92.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c4.normal.84725648.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-02-c4.normal.84725648-BgY46aRe.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c4.normal.84725648.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c5.normal.7e4a06f0.opus": {
-    "file": "assets/marais-jumeau-grenouilles-tri-02-c5.normal.7e4a06f0-pVA4obh3.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c5.normal.7e4a06f0.opus"
-  },
   "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-feuille-droite.normal.f354bac2.opus": {
     "file": "assets/marais-jumeau-grenouilles-tri-02-feuille-droite.normal.f354bac2-Bl47nJpw.opus",
     "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-feuille-droite.normal.f354bac2.opus"
@@ -2330,78 +1794,6 @@
   "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-feuille-gauche.normal.0df336cd.opus": {
     "file": "assets/marais-jumeau-grenouilles-tri-02-feuille-gauche.normal.0df336cd-BMzNS8Sy.opus",
     "src": "../contenu/audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-feuille-gauche.normal.0df336cd.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c1.normal.a94badc8.opus": {
-    "file": "assets/marais-jumeau-nenuphars-chemin-01-c1.normal.a94badc8-BqHGcEgX.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c1.normal.a94badc8.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c2.normal.55083ca2.opus": {
-    "file": "assets/marais-jumeau-nenuphars-chemin-01-c2.normal.55083ca2-DnAn_pxS.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c2.normal.55083ca2.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c3.normal.192914fc.opus": {
-    "file": "assets/marais-jumeau-nenuphars-chemin-01-c3.normal.192914fc-ff8w97P0.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c3.normal.192914fc.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c1.normal.a0e5d9b0.opus": {
-    "file": "assets/marais-jumeau-nenuphars-chemin-02-c1.normal.a0e5d9b0-pm4f5K3O.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c1.normal.a0e5d9b0.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c2.normal.03b71615.opus": {
-    "file": "assets/marais-jumeau-nenuphars-chemin-02-c2.normal.03b71615-B1sg-Z7y.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c2.normal.03b71615.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c3.normal.7afed44b.opus": {
-    "file": "assets/marais-jumeau-nenuphars-chemin-02-c3.normal.7afed44b-CPoOmlix.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c3.normal.7afed44b.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c1.normal.27a52847.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-01-c1.normal.27a52847-CgQfv7_M.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c1.normal.27a52847.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c2.normal.54e6a757.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-01-c2.normal.54e6a757-KhkAH5s3.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c2.normal.54e6a757.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c3.normal.54e6a757.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-01-c3.normal.54e6a757-BAdEBuXO.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c3.normal.54e6a757.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c4.normal.54e6a757.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-01-c4.normal.54e6a757-PZuu-NbG.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c4.normal.54e6a757.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c5.normal.54e6a757.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-01-c5.normal.54e6a757-CgG-ESZc.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-01-c5.normal.54e6a757.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c1.normal.27a52847.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-02-c1.normal.27a52847-DEUeUwGz.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c1.normal.27a52847.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c2.normal.54e6a757.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-02-c2.normal.54e6a757-fTkYNUVl.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c2.normal.54e6a757.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c3.normal.54e6a757.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-02-c3.normal.54e6a757-D61E6CgI.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c3.normal.54e6a757.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c4.normal.54e6a757.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-02-c4.normal.54e6a757-D-tYyood.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c4.normal.54e6a757.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c5.normal.54e6a757.opus": {
-    "file": "assets/marais-jumeau-orage-eclair-02-c5.normal.54e6a757-DdEq8G2t.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-orage-eclair-02-c5.normal.54e6a757.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-roseaux-phrase-01-c1.normal.7d711b9e.opus": {
-    "file": "assets/marais-jumeau-roseaux-phrase-01-c1.normal.7d711b9e-B4zgMxh7.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-roseaux-phrase-01-c1.normal.7d711b9e.opus"
-  },
-  "../contenu/audio/marais-jumeau/marais-jumeau-roseaux-phrase-01-c2.normal.7d711b9e.opus": {
-    "file": "assets/marais-jumeau-roseaux-phrase-01-c2.normal.7d711b9e-jWMwuFJg.opus",
-    "src": "../contenu/audio/marais-jumeau/marais-jumeau-roseaux-phrase-01-c2.normal.7d711b9e.opus"
   },
   "../contenu/audio/mots/mot-ami.syllabe.5152cc21.opus": {
     "file": "assets/mot-ami.syllabe.5152cc21-BO-0LHsN.opus",
@@ -2647,18 +2039,6 @@
     "file": "assets/mot-voiture.syllabe.6ac56698-57jnrBO3.opus",
     "src": "../contenu/audio/mots/mot-voiture.syllabe.6ac56698.opus"
   },
-  "../contenu/audio/volcan/volcan-coulee-chemin-01-c1.normal.5ca70ed2.opus": {
-    "file": "assets/volcan-coulee-chemin-01-c1.normal.5ca70ed2-DxMaFAUC.opus",
-    "src": "../contenu/audio/volcan/volcan-coulee-chemin-01-c1.normal.5ca70ed2.opus"
-  },
-  "../contenu/audio/volcan/volcan-coulee-chemin-01-c2.normal.2419f2e4.opus": {
-    "file": "assets/volcan-coulee-chemin-01-c2.normal.2419f2e4-DKRfVG2q.opus",
-    "src": "../contenu/audio/volcan/volcan-coulee-chemin-01-c2.normal.2419f2e4.opus"
-  },
-  "../contenu/audio/volcan/volcan-coulee-chemin-01-c3.normal.e23c407b.opus": {
-    "file": "assets/volcan-coulee-chemin-01-c3.normal.e23c407b-CfSVxb8P.opus",
-    "src": "../contenu/audio/volcan/volcan-coulee-chemin-01-c3.normal.e23c407b.opus"
-  },
   "../contenu/audio/volcan/volcan-forge-colorie-01-c1.normal.3fc70897.opus": {
     "file": "assets/volcan-forge-colorie-01-c1.normal.3fc70897-CpDo00A4.opus",
     "src": "../contenu/audio/volcan/volcan-forge-colorie-01-c1.normal.3fc70897.opus"
@@ -2687,118 +2067,6 @@
     "file": "assets/volcan-forge-colorie-01-c8.normal.cd6253a4-C8bfV-3r.opus",
     "src": "../contenu/audio/volcan/volcan-forge-colorie-01-c8.normal.cd6253a4.opus"
   },
-  "../contenu/audio/volcan/volcan-fresque-chrono-01-c1.normal.31bfd1b7.opus": {
-    "file": "assets/volcan-fresque-chrono-01-c1.normal.31bfd1b7-CsMnDncn.opus",
-    "src": "../contenu/audio/volcan/volcan-fresque-chrono-01-c1.normal.31bfd1b7.opus"
-  },
-  "../contenu/audio/volcan/volcan-fresque-chrono-01-c2.normal.0f0f69a0.opus": {
-    "file": "assets/volcan-fresque-chrono-01-c2.normal.0f0f69a0-Bt2J3N4q.opus",
-    "src": "../contenu/audio/volcan/volcan-fresque-chrono-01-c2.normal.0f0f69a0.opus"
-  },
-  "../contenu/audio/volcan/volcan-fresque-chrono-01-c3.normal.0a4b9dc7.opus": {
-    "file": "assets/volcan-fresque-chrono-01-c3.normal.0a4b9dc7-Drr8buW2.opus",
-    "src": "../contenu/audio/volcan/volcan-fresque-chrono-01-c3.normal.0a4b9dc7.opus"
-  },
-  "../contenu/audio/volcan/volcan-geodes-paires-01-c1.normal.0f5e3ea8.opus": {
-    "file": "assets/volcan-geodes-paires-01-c1.normal.0f5e3ea8-CwW-c6HE.opus",
-    "src": "../contenu/audio/volcan/volcan-geodes-paires-01-c1.normal.0f5e3ea8.opus"
-  },
-  "../contenu/audio/volcan/volcan-geodes-paires-01-c2.normal.8f9a6a2d.opus": {
-    "file": "assets/volcan-geodes-paires-01-c2.normal.8f9a6a2d-DtDxFZaY.opus",
-    "src": "../contenu/audio/volcan/volcan-geodes-paires-01-c2.normal.8f9a6a2d.opus"
-  },
-  "../contenu/audio/volcan/volcan-geodes-paires-01-c3.normal.54a73265.opus": {
-    "file": "assets/volcan-geodes-paires-01-c3.normal.54a73265-DnnNNbeW.opus",
-    "src": "../contenu/audio/volcan/volcan-geodes-paires-01-c3.normal.54a73265.opus"
-  },
-  "../contenu/audio/volcan/volcan-geodes-paires-02-c1.normal.0f5e3ea8.opus": {
-    "file": "assets/volcan-geodes-paires-02-c1.normal.0f5e3ea8-BMOl5ErQ.opus",
-    "src": "../contenu/audio/volcan/volcan-geodes-paires-02-c1.normal.0f5e3ea8.opus"
-  },
-  "../contenu/audio/volcan/volcan-geodes-paires-02-c2.normal.8f9a6a2d.opus": {
-    "file": "assets/volcan-geodes-paires-02-c2.normal.8f9a6a2d-Cs81gDVN.opus",
-    "src": "../contenu/audio/volcan/volcan-geodes-paires-02-c2.normal.8f9a6a2d.opus"
-  },
-  "../contenu/audio/volcan/volcan-geodes-paires-02-c3.normal.1f8ac11b.opus": {
-    "file": "assets/volcan-geodes-paires-02-c3.normal.1f8ac11b-lbzjRRb2.opus",
-    "src": "../contenu/audio/volcan/volcan-geodes-paires-02-c3.normal.1f8ac11b.opus"
-  },
-  "../contenu/audio/volcan/volcan-geodes-paires-02-c4.normal.54a73265.opus": {
-    "file": "assets/volcan-geodes-paires-02-c4.normal.54a73265-DA4cDyhs.opus",
-    "src": "../contenu/audio/volcan/volcan-geodes-paires-02-c4.normal.54a73265.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-01-c1.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-01-c1.normal.1bdfe02b-rS2KjAFv.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-01-c1.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-01-c2.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-01-c2.normal.1bdfe02b-Ok0Lw4Vl.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-01-c2.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-01-c3.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-01-c3.normal.1bdfe02b-piiOAPdH.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-01-c3.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-01-c4.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-01-c4.normal.1bdfe02b-jaTjjT2g.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-01-c4.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-01-c5.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-01-c5.normal.1bdfe02b-D-tp7Suj.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-01-c5.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-01-c6.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-01-c6.normal.1bdfe02b-SyZ2Rgrv.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-01-c6.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-02-c1.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-02-c1.normal.1bdfe02b-BcaWUEVc.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-02-c1.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-02-c2.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-02-c2.normal.1bdfe02b-DhsAfsvw.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-02-c2.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-02-c3.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-02-c3.normal.1bdfe02b--FgE-zKJ.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-02-c3.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-02-c4.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-02-c4.normal.1bdfe02b-DmB3JDFW.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-02-c4.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-sable-grave-02-c5.normal.1bdfe02b.opus": {
-    "file": "assets/volcan-sable-grave-02-c5.normal.1bdfe02b-k9a0gkcF.opus",
-    "src": "../contenu/audio/volcan/volcan-sable-grave-02-c5.normal.1bdfe02b.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-01-c1.normal.5ec3e267.opus": {
-    "file": "assets/volcan-wagons-tri-01-c1.normal.5ec3e267-C1tU9V6Z.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-01-c1.normal.5ec3e267.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-01-c2.normal.d3d6c3ef.opus": {
-    "file": "assets/volcan-wagons-tri-01-c2.normal.d3d6c3ef-C0oKgC3o.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-01-c2.normal.d3d6c3ef.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-01-c3.normal.fc33a1b3.opus": {
-    "file": "assets/volcan-wagons-tri-01-c3.normal.fc33a1b3-DI2b7OLO.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-01-c3.normal.fc33a1b3.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-01-c4.normal.511c4842.opus": {
-    "file": "assets/volcan-wagons-tri-01-c4.normal.511c4842-BvQS7OMC.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-01-c4.normal.511c4842.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-01-c5.normal.29eb1be7.opus": {
-    "file": "assets/volcan-wagons-tri-01-c5.normal.29eb1be7-537g5l6h.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-01-c5.normal.29eb1be7.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-01-c6.normal.768d527a.opus": {
-    "file": "assets/volcan-wagons-tri-01-c6.normal.768d527a-CQKRG1S9.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-01-c6.normal.768d527a.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-01-c7.normal.7e4a06f0.opus": {
-    "file": "assets/volcan-wagons-tri-01-c7.normal.7e4a06f0-BWSoyveW.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-01-c7.normal.7e4a06f0.opus"
-  },
   "../contenu/audio/volcan/volcan-wagons-tri-01-wagon-droite.normal.d3ab3b07.opus": {
     "file": "assets/volcan-wagons-tri-01-wagon-droite.normal.d3ab3b07-C6EDm3WC.opus",
     "src": "../contenu/audio/volcan/volcan-wagons-tri-01-wagon-droite.normal.d3ab3b07.opus"
@@ -2810,26 +2078,6 @@
   "../contenu/audio/volcan/volcan-wagons-tri-01-wagon-milieu.normal.93fc5f2c.opus": {
     "file": "assets/volcan-wagons-tri-01-wagon-milieu.normal.93fc5f2c-lGe_2WCY.opus",
     "src": "../contenu/audio/volcan/volcan-wagons-tri-01-wagon-milieu.normal.93fc5f2c.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-02-c1.normal.270e9963.opus": {
-    "file": "assets/volcan-wagons-tri-02-c1.normal.270e9963-DHJr1eHi.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-02-c1.normal.270e9963.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-02-c2.normal.215b6875.opus": {
-    "file": "assets/volcan-wagons-tri-02-c2.normal.215b6875-DcCoSTOw.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-02-c2.normal.215b6875.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-02-c5.normal.712784a2.opus": {
-    "file": "assets/volcan-wagons-tri-02-c5.normal.712784a2-7d-B-_YM.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-02-c5.normal.712784a2.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-02-c6.normal.46bcccbf.opus": {
-    "file": "assets/volcan-wagons-tri-02-c6.normal.46bcccbf-C_91P4LT.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-02-c6.normal.46bcccbf.opus"
-  },
-  "../contenu/audio/volcan/volcan-wagons-tri-02-c7.normal.7e4a06f0.opus": {
-    "file": "assets/volcan-wagons-tri-02-c7.normal.7e4a06f0-ePJZRr9Q.opus",
-    "src": "../contenu/audio/volcan/volcan-wagons-tri-02-c7.normal.7e4a06f0.opus"
   },
   "../contenu/audio/volcan/volcan-wagons-tri-02-wagon-gauche.normal.b1ff73c7.opus": {
     "file": "assets/volcan-wagons-tri-02-wagon-gauche.normal.b1ff73c7-DzorLug9.opus",
@@ -3099,47 +2347,47 @@
     "file": "assets/ductus-minuscules-4uEVk-WB.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_CadreSceneActivite-zn6qogoN.js": {
-    "file": "assets/CadreSceneActivite-zn6qogoN.js",
+  "_CadreSceneActivite-DgsxtZgi.js": {
+    "file": "assets/CadreSceneActivite-DgsxtZgi.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html",
-      "_Question-D5VAU6Gn.js"
+      "_Question-Hh8TI-Tb.js"
     ]
   },
-  "_DispositionMoteur-De5FBz8q.js": {
-    "file": "assets/DispositionMoteur-De5FBz8q.js",
+  "_DispositionMoteur-DO7uxTZE.js": {
+    "file": "assets/DispositionMoteur-DO7uxTZE.js",
     "name": "DispositionMoteur",
     "imports": [
       "index.html"
     ]
   },
-  "_GalerieExercices-QP8ePCoU.js": {
-    "file": "assets/GalerieExercices-QP8ePCoU.js",
+  "_GalerieExercices-DUwEzLFy.js": {
+    "file": "assets/GalerieExercices-DUwEzLFy.js",
     "name": "GalerieExercices",
     "imports": [
       "index.html",
-      "_partage-w9QPTaIy.js"
+      "_partage-VcmERDOE.js"
     ]
   },
-  "_MoteurLibre-Bifkwpgj.js": {
-    "file": "assets/MoteurLibre-Bifkwpgj.js",
+  "_MoteurLibre-BJbGpaRU.js": {
+    "file": "assets/MoteurLibre-BJbGpaRU.js",
     "name": "MoteurLibre",
     "imports": [
       "index.html",
-      "_partage-w9QPTaIy.js",
-      "_DispositionMoteur-De5FBz8q.js"
+      "_partage-VcmERDOE.js",
+      "_DispositionMoteur-DO7uxTZE.js"
     ]
   },
-  "_Question-D5VAU6Gn.js": {
-    "file": "assets/Question-D5VAU6Gn.js",
+  "_Question-Hh8TI-Tb.js": {
+    "file": "assets/Question-Hh8TI-Tb.js",
     "name": "Question",
     "imports": [
       "index.html"
     ]
   },
-  "_activites-BNy1z_TR.js": {
-    "file": "assets/activites-BNy1z_TR.js",
+  "_activites-CJQbzdQX.js": {
+    "file": "assets/activites-CJQbzdQX.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -3149,8 +2397,8 @@
     "file": "assets/commun-BGaluCk_.js",
     "name": "commun"
   },
-  "_partage-w9QPTaIy.js": {
-    "file": "assets/partage-w9QPTaIy.js",
+  "_partage-VcmERDOE.js": {
+    "file": "assets/partage-VcmERDOE.js",
     "name": "partage"
   },
   "_referentiels-ULdQqpEO.js": {
@@ -3165,13 +2413,13 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-DPrxivJ2.js",
+    "file": "assets/index-CFaG11ky.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-w9QPTaIy.js",
+      "_partage-VcmERDOE.js",
       "_referentiels-ULdQqpEO.js"
     ],
     "dynamicImports": [
@@ -3188,13 +2436,13 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-5iR46wrm.js",
+    "file": "assets/port-local-CxAaRriP.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-w9QPTaIy.js",
+      "_partage-VcmERDOE.js",
       "_referentiels-ULdQqpEO.js"
     ],
     "dynamicImports": [
@@ -3499,6 +2747,12 @@
       "assets/campement-couche-mzXV3KjO.webp",
       "assets/campement-debout-Cfsmq0tY.webp",
       "assets/coffre-dedans-NOsvSoEQ.webp",
+      "assets/chaudron-DjlipdwQ.webp",
+      "assets/cite-edn6NmjV.webp",
+      "assets/clairiere-Doan__5a.webp",
+      "assets/foret-Cm3_kHCo.webp",
+      "assets/marais-CFwBJzgy.webp",
+      "assets/volcan-DjXhS8DU.webp",
       "assets/monde-couleurs-vgrf_kaD.webp",
       "assets/pierre-brisee-DCYIk9B6.webp",
       "assets/cite-des-histoires-BUW0wLYe.webp",
@@ -3544,11 +2798,11 @@
       "assets/tomate-DdCciGgR.webp",
       "assets/vache-9mt5XckJ.webp",
       "assets/voiture-jaune-gare-C6dkSwia.webp",
-      "assets/aide-BFnpgPrt.webp",
-      "assets/apparition-BQALjAqQ.webp",
-      "assets/hesitation-DUeBQKb4.webp",
-      "assets/joie-B-6mcJEL.webp",
-      "assets/repos-CjVM6JSn.webp",
+      "assets/aide-CT8fvZ95.webp",
+      "assets/apparition-BNQtmq3q.webp",
+      "assets/hesitation-DurgfMjU.webp",
+      "assets/joie-B4XLsCIs.webp",
+      "assets/repos-GCz9uAPH.webp",
       "assets/stade-1-DZ_QSAf8.webp",
       "assets/stade-10-Cemxq9ot.webp",
       "assets/stade-2-BNmNZIco.webp",
@@ -3631,14 +2885,7 @@
       "assets/campement-panier-de-pommes.normal.32355f1c-DjSGSggF.opus",
       "assets/campement-pierre-gravee.normal.549e535c-3CH3F7rk.opus",
       "assets/campement-tente.normal.fa31ff09-DbgFngx7.opus",
-      "assets/cite-des-histoires-banniere-phrase-01-c1.normal.7d711b9e-lgxnE2Gc.opus",
-      "assets/cite-des-histoires-banniere-phrase-01-c2.normal.7d711b9e-3jrLTDl7.opus",
-      "assets/cite-des-histoires-banniere-phrase-02-c1.normal.7d711b9e-CrSrcPm3.opus",
-      "assets/cite-des-histoires-banniere-phrase-02-c2.normal.7d711b9e-D_yUNvLf.opus",
       "assets/cite-des-histoires-bibliotheque-histoire-02-c2.normal.a5661597-Csuudp03.opus",
-      "assets/cite-des-histoires-enseigne-assemble-01-c1.normal.ab9c4dc4-DaFmX7T2.opus",
-      "assets/cite-des-histoires-enseigne-assemble-01-c2.normal.dd57fc44-C80179iB.opus",
-      "assets/cite-des-histoires-enseigne-assemble-01-c3.normal.2e9713fb-B8cHcgGQ.opus",
       "assets/cite-des-histoires-fresque-murale-colorie-01-c1.normal.91794913-CvDgWCRz.opus",
       "assets/cite-des-histoires-fresque-murale-colorie-01-c2.normal.1b40af02-DXtcmEkz.opus",
       "assets/cite-des-histoires-fresque-murale-colorie-01-c3.normal.3822c60c-fWLOIuSR.opus",
@@ -3646,111 +2893,31 @@
       "assets/cite-des-histoires-fresque-murale-colorie-01-c5.normal.e2fce046-B0_zJsGe.opus",
       "assets/cite-des-histoires-fresque-murale-colorie-01-c6.normal.c2e9bd78-CvEh4jBh.opus",
       "assets/cite-des-histoires-fresque-murale-colorie-01-c7.normal.f7cc6a0f-C5gfVxtH.opus",
-      "assets/cite-des-histoires-fresque-murale-colorie-01-c8.normal.6abfc234-BAgOqLIR.opus",
-      "assets/cite-des-histoires-pellicule-chrono-01-c1.normal.31bfd1b7-Ch9ZqKqF.opus",
-      "assets/cite-des-histoires-pellicule-chrono-01-c2.normal.0f0f69a0-CIlVQLZI.opus",
-      "assets/cite-des-histoires-pellicule-chrono-01-c3.normal.0a4b9dc7-OUn8JHzN.opus",
-      "assets/cite-des-histoires-pellicule-chrono-02-c1.normal.31bfd1b7-RLyc0r5C.opus",
-      "assets/cite-des-histoires-pellicule-chrono-02-c2.normal.0f0f69a0-CJe196-q.opus",
-      "assets/cite-des-histoires-pellicule-chrono-02-c3.normal.0a4b9dc7-JVid6G5x.opus",
-      "assets/cite-des-histoires-ponts-chemin-01-c1.normal.a66893b7-CSkBmNii.opus",
-      "assets/cite-des-histoires-ponts-chemin-01-c2.normal.3898864e-Cakn2fnQ.opus",
-      "assets/cite-des-histoires-ponts-chemin-01-c3.normal.ddd0d10e-D1TAzgP-.opus",
-      "assets/cite-des-histoires-rayonnages-tri-01-c1.normal.0a7a7c82-ChtvrA6t.opus",
-      "assets/cite-des-histoires-rayonnages-tri-01-c2.normal.cf3be89a-CRTMXogQ.opus",
-      "assets/cite-des-histoires-rayonnages-tri-01-c3.normal.bb2bec79-DDPFt3I8.opus",
-      "assets/cite-des-histoires-rayonnages-tri-01-c4.normal.c3cb282c-Cn9-0RYU.opus",
-      "assets/cite-des-histoires-rayonnages-tri-01-c5.normal.7e4a06f0-BI8VcERp.opus",
       "assets/cite-des-histoires-rayonnages-tri-01-rayon-droite.normal.9542befc-xhgNSn0D.opus",
       "assets/cite-des-histoires-rayonnages-tri-01-rayon-gauche.normal.d2a7a22b-DhIyUe9F.opus",
       "assets/cite-des-histoires-theatre-ombres-histoire-01-c1.normal.f120a39a-CsbYrOr-.opus",
       "assets/cite-des-histoires-theatre-ombres-histoire-01-c2.normal.c22fab4f-BiXLDBoP.opus",
       "assets/cite-des-histoires-theatre-ombres-histoire-01-c4.normal.bb152992-B03oWk_b.opus",
       "assets/cite-des-histoires-theatre-ombres-histoire-01-c5.normal.c0696cc7-CqT1YW1W.opus",
-      "assets/cite-des-histoires-vitrail-chrono-01-c1.normal.31bfd1b7-DVEor4Vh.opus",
-      "assets/cite-des-histoires-vitrail-chrono-01-c2.normal.0f0f69a0-DPt1ph9u.opus",
-      "assets/cite-des-histoires-vitrail-chrono-01-c3.normal.0a4b9dc7-CZ7x8IWe.opus",
-      "assets/clairiere-ecole-01-c1.normal.d3172203-2Ws5tEBL.opus",
       "assets/clairiere-ecole-01-c2.normal.4692bc08-Afib39sM.opus",
       "assets/clairiere-ecole-01-c3.normal.0f689e5c-Bsvl2hta.opus",
-      "assets/clairiere-ecole-01-c4.normal.82b7b3ec-BgWmZoZk.opus",
-      "assets/clairiere-ecole-02-place-c1.normal.e8d7b88c-DXX3ozFp.opus",
-      "assets/clairiere-ecole-02-place-c2.normal.7be202eb-CXHdkmpi.opus",
-      "assets/clairiere-ecole-02-place-c3.normal.ea750a67-Bw1HGuv9.opus",
       "assets/clairiere-ecole-03-mots-outils-c1.normal.7ff47ea1-DFJnldfz.opus",
       "assets/clairiere-ecole-03-mots-outils-c2.normal.9e674565-DPAxaOLq.opus",
       "assets/clairiere-ecole-03-mots-outils-c3.normal.7a290a6a-6YGy7F5X.opus",
       "assets/clairiere-ecole-03-mots-outils-c4.normal.26b9dacb-CNwKWLTH.opus",
       "assets/clairiere-ecole-03-mots-outils-c5.normal.2a8830e9-D3D67uG9.opus",
-      "assets/clairiere-guirlande-phrase-01-c1.normal.7d711b9e-D-K6oWU1.opus",
-      "assets/clairiere-guirlande-phrase-01-c2.normal.7d711b9e-ClArKJp3.opus",
-      "assets/clairiere-lianes-voyelles-01-c1.normal.81d283ae-D_UglAFL.opus",
-      "assets/clairiere-lianes-voyelles-01-c2.normal.c034c938-Dk5Cdko9.opus",
-      "assets/clairiere-lianes-voyelles-01-c3.normal.33b7743d-BNWP_NSG.opus",
-      "assets/clairiere-lianes-voyelles-01-c4.normal.61df91b2-B-5dPEtg.opus",
-      "assets/clairiere-luciole-couleurs-01-c1.normal.4b0234db-QMwUmBOG.opus",
-      "assets/clairiere-luciole-couleurs-01-c2.normal.4b0234db-BoNYNYKF.opus",
-      "assets/clairiere-luciole-couleurs-01-c3.normal.4b0234db-CTHwCjBw.opus",
-      "assets/clairiere-luciole-couleurs-01-c4.normal.4b0234db-lcRrVUcR.opus",
-      "assets/clairiere-luciole-couleurs-01-c5.normal.4b0234db-DMVVjYxj.opus",
-      "assets/clairiere-luciole-couleurs-01-c6.normal.4b0234db-BB8zDVI5.opus",
-      "assets/clairiere-luciole-voyelles-01-c1.normal.8e39680b-DWupHWB1.opus",
-      "assets/clairiere-luciole-voyelles-01-c2.normal.8e39680b-DmOzIsy5.opus",
-      "assets/clairiere-luciole-voyelles-01-c3.normal.8e39680b-LpwV5CUj.opus",
-      "assets/clairiere-luciole-voyelles-01-c4.normal.8e39680b-z-5sKXGR.opus",
-      "assets/clairiere-luciole-voyelles-01-c5.normal.8e39680b-BcciJkLT.opus",
-      "assets/clairiere-luciole-voyelles-01-c6.normal.8e39680b-BPXb9d0K.opus",
       "assets/clairiere-lucioles-attrape-01-c1.normal.093e8fb3-DVWIA6ik.opus",
       "assets/clairiere-lucioles-attrape-01-c2.normal.50059312-B6kfn4TA.opus",
       "assets/clairiere-lucioles-attrape-01-c3.normal.01b0857d-DP3m4TVg.opus",
       "assets/clairiere-lucioles-attrape-01-c4.normal.fd0871fa-BH2NeNP6.opus",
-      "assets/clairiere-paniers-couleurs-01-c1.normal.62e09fca-BiFGEypl.opus",
-      "assets/clairiere-paniers-couleurs-01-c2.normal.585bf481-CZZ-d-gI.opus",
       "assets/clairiere-paniers-couleurs-01-panier-des-autres.normal.569f82fd-BaPlITsN.opus",
       "assets/clairiere-paniers-couleurs-01-panier-des-couleurs.normal.04ed83a9-DvNyYD0k.opus",
-      "assets/clairiere-paniers-voyelles-01-c1.normal.3ed500a0-BAfLEloK.opus",
-      "assets/clairiere-paniers-voyelles-01-c2.normal.e70650fd-D47C-P0s.opus",
-      "assets/clairiere-paniers-voyelles-01-c3.normal.c88922a3-D0lEWDAD.opus",
-      "assets/clairiere-paniers-voyelles-01-c4.normal.c9ae3439-BDaVvtcD.opus",
       "assets/clairiere-paniers-voyelles-01-panier-du-a.normal.fbad21c6-BEro3FyG.opus",
       "assets/clairiere-paniers-voyelles-01-panier-du-i.normal.1f5c7d60-CSUa01gs.opus",
       "assets/clairiere-veillee-histoire-01-c2.normal.771de859-qvZQArOY.opus",
-      "assets/foret-muette-bestiaire-paires-01-c1.normal.0f5e3ea8-CxZim-M8.opus",
-      "assets/foret-muette-bestiaire-paires-01-c2.normal.8f9a6a2d-C9qQinhZ.opus",
-      "assets/foret-muette-bestiaire-paires-01-c3.normal.54a73265-DsG5ifpC.opus",
-      "assets/foret-muette-bestiaire-paires-02-c1.normal.0f5e3ea8-OuPsGEzl.opus",
-      "assets/foret-muette-bestiaire-paires-02-c2.normal.8f9a6a2d-CMtmljjj.opus",
-      "assets/foret-muette-bestiaire-paires-02-c3.normal.54a73265-DnGqYmXI.opus",
-      "assets/foret-muette-buee-grave-01-c1.normal.2c1aa663-CXq7eYIQ.opus",
-      "assets/foret-muette-buee-grave-01-c2.normal.2c1aa663-DDEJ_AFL.opus",
-      "assets/foret-muette-buee-grave-01-c3.normal.2c1aa663-CgUZslz0.opus",
-      "assets/foret-muette-buee-grave-01-c4.normal.2c1aa663-2ly_ExoO.opus",
-      "assets/foret-muette-buee-grave-01-c5.normal.2c1aa663-OOgWKD6I.opus",
-      "assets/foret-muette-buee-grave-01-c6.normal.2c1aa663-azUuQxDy.opus",
-      "assets/foret-muette-feuilles-attrape-01-c1.normal.3b73ec81-C6fV0i00.opus",
-      "assets/foret-muette-feuilles-attrape-01-c2.normal.b078bd88-CTKHI0au.opus",
-      "assets/foret-muette-feuilles-attrape-01-c3.normal.2bbf838e-CUma3y-a.opus",
-      "assets/foret-muette-feuilles-attrape-01-c4.normal.ca1837e4-Br7mD8Rn.opus",
       "assets/foret-muette-feuilles-attrape-02-c1.normal.bffb6236-B34RzhT0.opus",
-      "assets/foret-muette-message-phrase-01-c1.normal.7d711b9e-B3XDg3lo.opus",
-      "assets/foret-muette-message-phrase-01-c2.normal.7d711b9e-pi7jIMXE.opus",
-      "assets/foret-muette-message-phrase-02-c1.normal.7d711b9e-D2Parycf.opus",
-      "assets/foret-muette-message-phrase-02-c2.normal.7d711b9e-B0mLBBG2.opus",
-      "assets/foret-muette-pas-japonais-chemin-01-c1.normal.842b59ca-DfGjGk_a.opus",
-      "assets/foret-muette-pas-japonais-chemin-01-c2.normal.890fb474-ox_pY3K2.opus",
-      "assets/foret-muette-pas-japonais-chemin-01-c3.normal.0ac9474c-BGbbpz_C.opus",
-      "assets/foret-muette-souche-tri-01-c1.normal.c90e9091-CrT2YVuP.opus",
-      "assets/foret-muette-souche-tri-01-c2.normal.6f307aaf-DhqLHxCx.opus",
-      "assets/foret-muette-souche-tri-01-c3.normal.82ce823b-Bax0IVG6.opus",
-      "assets/foret-muette-souche-tri-01-c4.normal.b7c4c23e-DzGxLZCK.opus",
-      "assets/foret-muette-souche-tri-01-c5.normal.8c163922-C4IyPwoJ.opus",
       "assets/foret-muette-souche-tri-01-souche-droite.normal.5892d126-CzK44Mdd.opus",
       "assets/foret-muette-souche-tri-01-souche-gauche.normal.8460a67f-DvCuA_OU.opus",
-      "assets/foret-muette-souche-tri-02-c1.normal.eb720eb9-B217dj2z.opus",
-      "assets/foret-muette-souche-tri-02-c2.normal.9ee55583-BVeiPsH6.opus",
-      "assets/foret-muette-souche-tri-02-c3.normal.5bb699e4-BxxJ59yG.opus",
-      "assets/foret-muette-souche-tri-02-c4.normal.5aba6b61-Cxy6Xxwc.opus",
-      "assets/foret-muette-souche-tri-02-c5.normal.7e4a06f0-BgkQa6Z1.opus",
       "assets/foret-muette-souche-tri-02-souche-droite.normal.e18654e2-xkasB5N0.opus",
       "assets/foret-muette-souche-tri-02-souche-gauche.normal.61553fd6-BvC7d5Dj.opus",
       "assets/foret-muette-tapis-colorie-01-c1.normal.57f167af-vyWowasW.opus",
@@ -3760,57 +2927,18 @@
       "assets/foret-muette-tapis-colorie-01-c5.normal.fb46d489-BoNv4ZHU.opus",
       "assets/foret-muette-tapis-colorie-01-c6.normal.3e411036-DOMiUc9U.opus",
       "assets/foret-muette-tapis-colorie-01-c7.normal.8a52411a-CVBUT9NL.opus",
-      "assets/galeries-cristal-bd-01-c1.normal.27a52847-BHvROCkN.opus",
-      "assets/galeries-cristal-bd-01-c2.normal.54e6a757-x-hqR6vl.opus",
-      "assets/galeries-cristal-bd-01-c3.normal.54e6a757-DZhDlL0y.opus",
-      "assets/galeries-cristal-bd-01-c4.normal.54e6a757-BnJmR2ZR.opus",
-      "assets/galeries-cristal-bd-01-c5.normal.54e6a757-zftsYSnI.opus",
-      "assets/galeries-cristal-bd-01-c6.normal.54e6a757-CqGVpIU4.opus",
-      "assets/galeries-cristal-fv-01-c1.normal.27a52847-BoM6n6Mn.opus",
-      "assets/galeries-cristal-fv-01-c2.normal.54e6a757-CW23TdY7.opus",
-      "assets/galeries-cristal-fv-01-c3.normal.54e6a757-DdkBGhtJ.opus",
-      "assets/galeries-cristal-fv-01-c4.normal.54e6a757-BPs3NgZc.opus",
-      "assets/galeries-cristal-fv-01-c5.normal.54e6a757-COy9Fnw8.opus",
-      "assets/galeries-cristal-fv-01-c6.normal.54e6a757-CQ3VeM9H.opus",
       "assets/galeries-echo-conte-histoire-01-c1.normal.4ed6432b-700Q7yJX.opus",
       "assets/galeries-echo-conte-histoire-01-c2.normal.69d1de9d-VQ88aFoe.opus",
       "assets/galeries-echo-conte-histoire-01-c3.normal.3b7f8ef3-DUAfdBiw.opus",
       "assets/galeries-echo-conte-histoire-01-c6.normal.dfc5892d-DCTb78ez.opus",
       "assets/galeries-echo-conte-histoire-01-c8.normal.bfc183c8-DUGqGUoX.opus",
-      "assets/galeries-echos-paires-01-c1.normal.a475868e-COEl1TMj.opus",
-      "assets/galeries-echos-paires-01-c2.normal.0cf26b82-04M5BDAJ.opus",
-      "assets/galeries-frise-chrono-01-c1.normal.657b3cb3-DA3qd8E0.opus",
-      "assets/galeries-frise-chrono-01-c2.normal.657b3cb3-DEN8iFCW.opus",
-      "assets/galeries-frise-chrono-01-c3.normal.657b3cb3-ELToexnu.opus",
-      "assets/galeries-grottes-bd-01-c1.normal.e4fe1498-u7o47nU6.opus",
-      "assets/galeries-grottes-bd-01-c2.normal.317dba25-DCG5YYv4.opus",
       "assets/galeries-grottes-bd-01-grotte-deux.normal.608f15aa-Cp0Z8Hfc.opus",
       "assets/galeries-grottes-bd-01-grotte-un.normal.79457dc6-ezYPfDH3.opus",
-      "assets/galeries-grottes-fv-01-c1.normal.e41806d8-3b-BksGt.opus",
-      "assets/galeries-grottes-fv-01-c2.normal.a59d4464-B00rTIpV.opus",
-      "assets/galeries-grottes-fv-01-c3.normal.e1bdbf55-BJH2nIMP.opus",
-      "assets/galeries-grottes-fv-01-c4.normal.e28246d8-AaOiAQ8S.opus",
       "assets/galeries-grottes-fv-01-grotte-deux.normal.935949c5-DRdjNxmM.opus",
       "assets/galeries-grottes-fv-01-grotte-un.normal.99a4a2fb-Uq_Ki0oO.opus",
       "assets/galeries-miroir-bd-01-c1.normal.23c3cfef-C7WHIbCE.opus",
       "assets/galeries-miroir-bp-01-c1.normal.386ccc9d-D5mndOG9.opus",
       "assets/galeries-paroi-libre-01-c1.normal.40aef061-Dh0fOY40.opus",
-      "assets/galeries-passage-chemin-01-c1.normal.5791971d-B3qW0Mc8.opus",
-      "assets/galeries-passage-chemin-01-c2.normal.faccbc2d-COZfyqcD.opus",
-      "assets/galeries-passage-chemin-01-c3.normal.497eebf1-DC3HK3F7.opus",
-      "assets/galeries-passage-chemin-01-c4.normal.b3d480c5-uNr7jFdj.opus",
-      "assets/galeries-pierre-bd-01-c1.normal.2c1aa663-DH8CIcY5.opus",
-      "assets/galeries-pierre-bd-01-c2.normal.2c1aa663-DXHtwtZg.opus",
-      "assets/galeries-pierre-bd-01-c3.normal.2c1aa663-B2_Sixl9.opus",
-      "assets/galeries-pierre-bd-01-c4.normal.2c1aa663-BkOG2F_-.opus",
-      "assets/galeries-pierre-bd-01-c5.normal.2c1aa663-BK-johU5.opus",
-      "assets/galeries-pierre-bd-01-c6.normal.2c1aa663-CTStUrfI.opus",
-      "assets/galeries-pierre-bp-01-c1.normal.2c1aa663-B67ByTou.opus",
-      "assets/galeries-pierre-bp-01-c2.normal.2c1aa663-CAnRAZW9.opus",
-      "assets/galeries-pierre-bp-01-c3.normal.2c1aa663-2FHQWYHF.opus",
-      "assets/galeries-pierre-bp-01-c4.normal.2c1aa663-DzLu6PY0.opus",
-      "assets/galeries-pierre-bp-01-c5.normal.2c1aa663-C4dxDZJ6.opus",
-      "assets/galeries-pierre-bp-01-c6.normal.2c1aa663-Mp-DztjN.opus",
       "assets/locuteur-bulle.normal.8dad8c39-B5CjukoM.opus",
       "assets/locuteur-filou.normal.8dad8c39-DqLszMNw.opus",
       "assets/locuteur-gobi.normal.8dad8c39-D4XEviZc.opus",
@@ -3824,42 +2952,10 @@
       "assets/marais-jumeau-brume-colorie-01-c4.normal.b28fed15-YEGWn63X.opus",
       "assets/marais-jumeau-brume-colorie-01-c5.normal.5d8a0093-BzHDHzIC.opus",
       "assets/marais-jumeau-brume-colorie-01-c6.normal.776038f3-DczfMRnB.opus",
-      "assets/marais-jumeau-brume-colorie-01-c7.normal.8bf7a4ed-CVyPM_yn.opus",
-      "assets/marais-jumeau-coquillages-paires-01-c1.normal.0f5e3ea8-CaEtJrgn.opus",
-      "assets/marais-jumeau-coquillages-paires-01-c2.normal.8f9a6a2d-hxcfQqVW.opus",
-      "assets/marais-jumeau-coquillages-paires-01-c3.normal.54a73265-DWYN8Y65.opus",
-      "assets/marais-jumeau-grenouilles-tri-01-c1.normal.3e093782-B0gYDC4j.opus",
-      "assets/marais-jumeau-grenouilles-tri-01-c2.normal.5df05eaf-BwhsqtgE.opus",
-      "assets/marais-jumeau-grenouilles-tri-01-c3.normal.059c98cb-DnYflGS9.opus",
-      "assets/marais-jumeau-grenouilles-tri-01-c4.normal.db17db41-D2vOMXkA.opus",
-      "assets/marais-jumeau-grenouilles-tri-01-c5.normal.7e4a06f0-CMnayX4L.opus",
       "assets/marais-jumeau-grenouilles-tri-01-feuille-droite.normal.aabd919a-YMXrdvV6.opus",
       "assets/marais-jumeau-grenouilles-tri-01-feuille-gauche.normal.d2f13c41-Byy5xulL.opus",
-      "assets/marais-jumeau-grenouilles-tri-02-c1.normal.d0e3b1fb-IYVUEXtv.opus",
-      "assets/marais-jumeau-grenouilles-tri-02-c2.normal.17b8cb1a-tA3TWBS2.opus",
-      "assets/marais-jumeau-grenouilles-tri-02-c3.normal.71564f92-iaW1u7FO.opus",
-      "assets/marais-jumeau-grenouilles-tri-02-c4.normal.84725648-BgY46aRe.opus",
-      "assets/marais-jumeau-grenouilles-tri-02-c5.normal.7e4a06f0-pVA4obh3.opus",
       "assets/marais-jumeau-grenouilles-tri-02-feuille-droite.normal.f354bac2-Bl47nJpw.opus",
       "assets/marais-jumeau-grenouilles-tri-02-feuille-gauche.normal.0df336cd-BMzNS8Sy.opus",
-      "assets/marais-jumeau-nenuphars-chemin-01-c1.normal.a94badc8-BqHGcEgX.opus",
-      "assets/marais-jumeau-nenuphars-chemin-01-c2.normal.55083ca2-DnAn_pxS.opus",
-      "assets/marais-jumeau-nenuphars-chemin-01-c3.normal.192914fc-ff8w97P0.opus",
-      "assets/marais-jumeau-nenuphars-chemin-02-c1.normal.a0e5d9b0-pm4f5K3O.opus",
-      "assets/marais-jumeau-nenuphars-chemin-02-c2.normal.03b71615-B1sg-Z7y.opus",
-      "assets/marais-jumeau-nenuphars-chemin-02-c3.normal.7afed44b-CPoOmlix.opus",
-      "assets/marais-jumeau-orage-eclair-01-c1.normal.27a52847-CgQfv7_M.opus",
-      "assets/marais-jumeau-orage-eclair-01-c2.normal.54e6a757-KhkAH5s3.opus",
-      "assets/marais-jumeau-orage-eclair-01-c3.normal.54e6a757-BAdEBuXO.opus",
-      "assets/marais-jumeau-orage-eclair-01-c4.normal.54e6a757-PZuu-NbG.opus",
-      "assets/marais-jumeau-orage-eclair-01-c5.normal.54e6a757-CgG-ESZc.opus",
-      "assets/marais-jumeau-orage-eclair-02-c1.normal.27a52847-DEUeUwGz.opus",
-      "assets/marais-jumeau-orage-eclair-02-c2.normal.54e6a757-fTkYNUVl.opus",
-      "assets/marais-jumeau-orage-eclair-02-c3.normal.54e6a757-D61E6CgI.opus",
-      "assets/marais-jumeau-orage-eclair-02-c4.normal.54e6a757-D-tYyood.opus",
-      "assets/marais-jumeau-orage-eclair-02-c5.normal.54e6a757-DdEq8G2t.opus",
-      "assets/marais-jumeau-roseaux-phrase-01-c1.normal.7d711b9e-B4zgMxh7.opus",
-      "assets/marais-jumeau-roseaux-phrase-01-c2.normal.7d711b9e-jWMwuFJg.opus",
       "assets/mot-ami.syllabe.5152cc21-BO-0LHsN.opus",
       "assets/mot-assemble.syllabe.63ebfab6-D0ltv2FQ.opus",
       "assets/mot-attrape.syllabe.ddaa6f07-CfmRrV4g.opus",
@@ -3921,9 +3017,6 @@
       "assets/mot-viande.syllabe.6c910eb0-BSaC3uKV.opus",
       "assets/mot-violet.syllabe.22d2084f-D7-gx6mn.opus",
       "assets/mot-voiture.syllabe.6ac56698-57jnrBO3.opus",
-      "assets/volcan-coulee-chemin-01-c1.normal.5ca70ed2-DxMaFAUC.opus",
-      "assets/volcan-coulee-chemin-01-c2.normal.2419f2e4-DKRfVG2q.opus",
-      "assets/volcan-coulee-chemin-01-c3.normal.e23c407b-CfSVxb8P.opus",
       "assets/volcan-forge-colorie-01-c1.normal.3fc70897-CpDo00A4.opus",
       "assets/volcan-forge-colorie-01-c2.normal.8dcf50d9-6no27JNG.opus",
       "assets/volcan-forge-colorie-01-c3.normal.d854bb3f-p9RMjLaj.opus",
@@ -3931,45 +3024,12 @@
       "assets/volcan-forge-colorie-01-c6.normal.0570fb33-C7T7b42O.opus",
       "assets/volcan-forge-colorie-01-c7.normal.d2600f70-DCaNI22d.opus",
       "assets/volcan-forge-colorie-01-c8.normal.cd6253a4-C8bfV-3r.opus",
-      "assets/volcan-fresque-chrono-01-c1.normal.31bfd1b7-CsMnDncn.opus",
-      "assets/volcan-fresque-chrono-01-c2.normal.0f0f69a0-Bt2J3N4q.opus",
-      "assets/volcan-fresque-chrono-01-c3.normal.0a4b9dc7-Drr8buW2.opus",
-      "assets/volcan-geodes-paires-01-c1.normal.0f5e3ea8-CwW-c6HE.opus",
-      "assets/volcan-geodes-paires-01-c2.normal.8f9a6a2d-DtDxFZaY.opus",
-      "assets/volcan-geodes-paires-01-c3.normal.54a73265-DnnNNbeW.opus",
-      "assets/volcan-geodes-paires-02-c1.normal.0f5e3ea8-BMOl5ErQ.opus",
-      "assets/volcan-geodes-paires-02-c2.normal.8f9a6a2d-Cs81gDVN.opus",
-      "assets/volcan-geodes-paires-02-c3.normal.1f8ac11b-lbzjRRb2.opus",
-      "assets/volcan-geodes-paires-02-c4.normal.54a73265-DA4cDyhs.opus",
-      "assets/volcan-sable-grave-01-c1.normal.1bdfe02b-rS2KjAFv.opus",
-      "assets/volcan-sable-grave-01-c2.normal.1bdfe02b-Ok0Lw4Vl.opus",
-      "assets/volcan-sable-grave-01-c3.normal.1bdfe02b-piiOAPdH.opus",
-      "assets/volcan-sable-grave-01-c4.normal.1bdfe02b-jaTjjT2g.opus",
-      "assets/volcan-sable-grave-01-c5.normal.1bdfe02b-D-tp7Suj.opus",
-      "assets/volcan-sable-grave-01-c6.normal.1bdfe02b-SyZ2Rgrv.opus",
-      "assets/volcan-sable-grave-02-c1.normal.1bdfe02b-BcaWUEVc.opus",
-      "assets/volcan-sable-grave-02-c2.normal.1bdfe02b-DhsAfsvw.opus",
-      "assets/volcan-sable-grave-02-c3.normal.1bdfe02b--FgE-zKJ.opus",
-      "assets/volcan-sable-grave-02-c4.normal.1bdfe02b-DmB3JDFW.opus",
-      "assets/volcan-sable-grave-02-c5.normal.1bdfe02b-k9a0gkcF.opus",
-      "assets/volcan-wagons-tri-01-c1.normal.5ec3e267-C1tU9V6Z.opus",
-      "assets/volcan-wagons-tri-01-c2.normal.d3d6c3ef-C0oKgC3o.opus",
-      "assets/volcan-wagons-tri-01-c3.normal.fc33a1b3-DI2b7OLO.opus",
-      "assets/volcan-wagons-tri-01-c4.normal.511c4842-BvQS7OMC.opus",
-      "assets/volcan-wagons-tri-01-c5.normal.29eb1be7-537g5l6h.opus",
-      "assets/volcan-wagons-tri-01-c6.normal.768d527a-CQKRG1S9.opus",
-      "assets/volcan-wagons-tri-01-c7.normal.7e4a06f0-BWSoyveW.opus",
       "assets/volcan-wagons-tri-01-wagon-droite.normal.d3ab3b07-C6EDm3WC.opus",
       "assets/volcan-wagons-tri-01-wagon-gauche.normal.cd9bdddb-1NomKvfP.opus",
       "assets/volcan-wagons-tri-01-wagon-milieu.normal.93fc5f2c-lGe_2WCY.opus",
-      "assets/volcan-wagons-tri-02-c1.normal.270e9963-DHJr1eHi.opus",
-      "assets/volcan-wagons-tri-02-c2.normal.215b6875-DcCoSTOw.opus",
-      "assets/volcan-wagons-tri-02-c5.normal.712784a2-7d-B-_YM.opus",
-      "assets/volcan-wagons-tri-02-c6.normal.46bcccbf-C_91P4LT.opus",
-      "assets/volcan-wagons-tri-02-c7.normal.7e4a06f0-ePJZRr9Q.opus",
       "assets/volcan-wagons-tri-02-wagon-gauche.normal.b1ff73c7-DzorLug9.opus",
       "assets/volcan-wagons-tri-02-wagon-milieu.normal.1576ca5f-vSg04-dQ.opus",
-      "assets/manifeste-CJ5BZxSc.json",
+      "assets/manifeste-yn_RQ29t.json",
       "assets/minuscules-BMYQPsPM.json"
     ]
   },
@@ -3980,29 +3040,29 @@
     "isDynamicEntry": true
   },
   "src/ecrans/EcranChaudron.tsx": {
-    "file": "assets/EcranChaudron-BHXQMkUK.js",
+    "file": "assets/EcranChaudron-DoH-rhdX.js",
     "name": "EcranChaudron",
     "src": "src/ecrans/EcranChaudron.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-w9QPTaIy.js",
-      "_MoteurLibre-Bifkwpgj.js",
-      "_activites-BNy1z_TR.js",
+      "_partage-VcmERDOE.js",
+      "_activites-CJQbzdQX.js",
+      "_MoteurLibre-BJbGpaRU.js",
       "_commun-BGaluCk_.js",
       "_referentiels-ULdQqpEO.js",
-      "_DispositionMoteur-De5FBz8q.js"
+      "_DispositionMoteur-DO7uxTZE.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard-DgvSwmSd.js",
+    "file": "assets/EcranDashboard-BKw7Ssp-.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-QP8ePCoU.js",
-      "_partage-w9QPTaIy.js",
+      "_GalerieExercices-DUwEzLFy.js",
+      "_partage-VcmERDOE.js",
       "_commun-BGaluCk_.js",
       "_referentiels-ULdQqpEO.js"
     ],
@@ -4011,91 +3071,91 @@
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-BwqUG-xN.js",
+    "file": "assets/EcranDebugRecompenses-BDlA19Dk.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-w9QPTaIy.js",
+      "_partage-VcmERDOE.js",
       "_referentiels-ULdQqpEO.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-DkWCVWdK.js",
+    "file": "assets/EcranGalerieParent-l5dGZ_pU.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-QP8ePCoU.js",
+      "_GalerieExercices-DUwEzLFy.js",
       "_commun-BGaluCk_.js",
-      "_partage-w9QPTaIy.js",
+      "_partage-VcmERDOE.js",
       "_referentiels-ULdQqpEO.js"
     ]
   },
   "src/ecrans/EcranNoeud.tsx": {
-    "file": "assets/EcranNoeud-CHfFRgjX.js",
+    "file": "assets/EcranNoeud-BMy_v1Er.js",
     "name": "EcranNoeud",
     "src": "src/ecrans/EcranNoeud.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-w9QPTaIy.js",
+      "_partage-VcmERDOE.js",
       "_referentiels-ULdQqpEO.js",
-      "_MoteurLibre-Bifkwpgj.js",
-      "_DispositionMoteur-De5FBz8q.js",
-      "_CadreSceneActivite-zn6qogoN.js",
-      "_Question-D5VAU6Gn.js",
-      "_activites-BNy1z_TR.js",
+      "_MoteurLibre-BJbGpaRU.js",
+      "_DispositionMoteur-DO7uxTZE.js",
+      "_Question-Hh8TI-Tb.js",
+      "_CadreSceneActivite-DgsxtZgi.js",
+      "_activites-CJQbzdQX.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/jardin/EcranJardin.tsx": {
-    "file": "assets/EcranJardin-B7MlCxfg.js",
+    "file": "assets/EcranJardin-ka98po42.js",
     "name": "EcranJardin",
     "src": "src/jardin/EcranJardin.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-w9QPTaIy.js",
-      "_Question-D5VAU6Gn.js",
-      "_activites-BNy1z_TR.js",
+      "_partage-VcmERDOE.js",
+      "_Question-Hh8TI-Tb.js",
+      "_activites-CJQbzdQX.js",
       "_commun-BGaluCk_.js",
       "_referentiels-ULdQqpEO.js"
     ]
   },
   "src/mathematiques/chemins/ParcoursChemins.tsx": {
-    "file": "assets/ParcoursChemins-ATNDOlCi.js",
+    "file": "assets/ParcoursChemins-DRLvmE90.js",
     "name": "ParcoursChemins",
     "src": "src/mathematiques/chemins/ParcoursChemins.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-w9QPTaIy.js",
-      "_DispositionMoteur-De5FBz8q.js",
-      "_CadreSceneActivite-zn6qogoN.js",
-      "_Question-D5VAU6Gn.js",
-      "_activites-BNy1z_TR.js",
+      "_partage-VcmERDOE.js",
+      "_DispositionMoteur-DO7uxTZE.js",
+      "_CadreSceneActivite-DgsxtZgi.js",
+      "_Question-Hh8TI-Tb.js",
+      "_activites-CJQbzdQX.js",
       "_commun-BGaluCk_.js",
       "_referentiels-ULdQqpEO.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-hPrBw-h_.js",
+    "file": "assets/VisiteDesEcrans-DSjIPgX5.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-w9QPTaIy.js",
+      "_partage-VcmERDOE.js",
       "_commun-BGaluCk_.js",
       "_referentiels-ULdQqpEO.js"
     ]
   },
   "style.css": {
-    "file": "assets/style-BBpJ83nV.css",
+    "file": "assets/style-BbHPB46v.css",
     "src": "style.css"
   }
 }
