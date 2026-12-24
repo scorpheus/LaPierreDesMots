@@ -281,11 +281,11 @@ export function MoteurChemin(
               <Place key={vue.visitees[saut + 1]} point={point} className="chemin__livre-pose" data-livre-pose="oui">{String(saut + 1)}</Place>
             )) : null}
             {mots}
-            <Place point={[Math.max(10, lieu.depart[0]), lieu.depart[1] + 7]} className="chemin__place">
+            <Place point={[Math.max(11.5, lieu.depart[0]), lieu.depart[1] + 7]} className="chemin__place">
               {bouton(depart, ici === depart ? 'actuelle' : 'parcourue')}
             </Place>
             <Place point={[lieu.maison[0], lieu.maison[1] - 4]} className="chemin__anneau" data-arrivee={rentre ? 'oui' : 'non'} />
-            <Place point={[Math.min(90, lieu.maison[0]), lieu.maison[1] + 7]} className="chemin__maison">Maison</Place>
+            <Place point={[Math.min(88.5, lieu.maison[0]), lieu.maison[1] + 7]} className="chemin__maison">Maison</Place>
             {/* Une seule image, qui glisse d'un mot à l'autre ; elle repart du bord à chaque étape. */}
             <Place key={vue.indexEtape} point={sauteurEn} largeur={lieu.sauteur.largeur} ancre="pied" className="chemin__sauteur" data-pion-marqueur="oui">
               <img key={rentre ? 'maison' : ici} className={ici === depart ? undefined : 'lieu-hop'}

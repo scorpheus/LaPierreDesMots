@@ -219,7 +219,7 @@
   .histoire__grille[data-recit-long='oui'] .histoire__controles > button { max-inline-size: 7.5rem; padding: 0 0.6rem; white-space: normal; line-height: 1.2; }
   .histoire__grille[data-recit-long='oui'] .histoire__options { flex-direction: column; flex-wrap: nowrap; min-inline-size: 15rem; }
   .histoire__grille[data-recit-long='oui'] .histoire__decor { grid-column: 2 / 4; grid-row: 3; min-block-size: 205px; }
-  .histoire__recit[data-recit-long='oui'] { padding-block: 0.3rem; }
+  .histoire__recit { padding-block: 0.2rem; }
 }
 
 /* T46 (parent, 19 déc. 2026) : « l'image reste petite, elle prend pas toute la place en dessous,

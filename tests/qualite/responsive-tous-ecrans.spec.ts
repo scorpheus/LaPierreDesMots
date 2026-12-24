@@ -96,7 +96,8 @@ const SONDES_PAR_MOTEUR: Readonly<Record<string, readonly string[]>> = {
   chemin: ['[data-plateau="cases"]', '[data-message-chemin="oui"]'],
   chrono: ['[data-plateau="vignettes"]', '[data-plateau="histoire"]', '[data-fente]'],
   colorie: ['svg.pierre-scene', '.pierre-palette', '[data-cible-colorie]'],
-  eclair: ['.eclair-nuit', '[data-plateau="options"]', '[data-action="nuage"]'],
+  // T88 : chaque lieu a sa source de lumière (luciole, lampe de Roc ou nuage).
+  eclair: ['.eclair-nuit', '[data-plateau="options"]', '.eclair-luciole, .eclair-roc, .eclair-nuage'],
   grave: ['[data-mot-central="oui"]', '[data-plateau="clavier"]'],
   histoire: ['[data-plateau="recit"]', '[data-plateau="etape-histoire"]', '[data-plateau="options"]'],
   libre: ['[data-plateau="nuancier"]', '[data-plateau="regions"]'],

@@ -182,6 +182,10 @@
 @media (max-width: 600px), (max-height: 500px) {
   .chemin__plateau { block-size: auto; container-type: inline-size; }
   .chemin__dessin { position: relative; inset: auto; aspect-ratio: 3 / 2; }
+  /* Quatre mots de 64 px l'un sous l'autre : à 360 px de large, 3 / 2 ne donnait que 221 px de haut. */
+  .chemin:not([data-phrases='oui']) .chemin__dessin { aspect-ratio: auto; block-size: max(300px, 66.7cqi); }
+  /* Le jeu prend toute cette hauteur, au-delà de l'image : sinon les mots se marchent dessus. */
+  .chemin:not([data-phrases='oui']) .lieu-du-jeu__cadre { aspect-ratio: auto; inline-size: 100cqi; block-size: 100cqb; }
   .chemin__livres { position: static; translate: none; inline-size: auto; padding: 0.6rem 0.4rem 0.9rem; }
 }
 @media (max-width: 600px) {

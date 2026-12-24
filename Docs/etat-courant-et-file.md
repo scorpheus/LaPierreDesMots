@@ -17,9 +17,13 @@ validées par le parent (T70, T80 à T85 du [tableau des retours](tableau-retour
 direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, puis `0fa4f5c`, version `f1cbb94650cf626e`, et `83c952e`, version `aa56ee5df3a62d2d`, le 24 décembre, vérifiées sur le vrai site, sauvegarde ancienne reprise sans perte.
 Contrôlé : 3 868 tests Vitest, 423 mises en page de tablette, environ 690 parcours sur le nouveau client.
 Reste à faire :
-- **T88 (jeux de français refaits) et T91 (chaudron)** : faits, à revoir par le parent, qui a demandé la mise en ligne
-  du tout le 24 décembre. Contrat : [la refonte](contrat-refonte-francais-2026-12-24.md). Les 194 clips qui disaient
+- **T88 (jeux de français refaits) et T91 (chaudron)** : en ligne depuis le 24 décembre (source `2ee4f01`, version
+  `f42efbceaf1b44f4`, vérifiée sur le vrai site, ancienne sauvegarde reprise sans perte), à revoir par le parent. Contrat : [la refonte](contrat-refonte-francais-2026-12-24.md). Les 194 clips qui disaient
   d'anciennes consignes sont retirés du manifeste (fichiers gardés dans `bac-a-sable/archives-audio-2026-12-24/`).
+  Corrigé depuis, PAS ENCORE commité ni publié : récit d'histoire qui cachait 12 px (`pages-recit.ts`), marge du récit
+  couché (`histoire.css`), quatre mots de saut coupés sur téléphone (`chemin.css`), attente du test « Trop vite ! » et
+  sonde de la lampe. À faire : lire `bac-a-sable/francais-2026-12-24/e2e-f1.log`, `e2e-f2.log`, `e2e-f3.log` (sauts, mots
+  à ranger, mises en page, cordes foret-42), commiter sans `CLAUDE.md`, publier en direct.
   Reste : la vérification complète en fin de séance, et les références visuelles à valider avant de pousser `main`.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard

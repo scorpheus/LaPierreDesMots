@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from './invariants.js';
 import type { Page } from '@playwright/test';
+import { attendreGeometrieStable } from '../qualite/aides-composition.js';
 
 interface Crochets {
   chargerProfil(fixture: unknown): Promise<void>;
@@ -102,6 +103,8 @@ for (const [largeur, hauteur] of [[800, 1100], [1100, 700], [390, 844], [844, 39
       expect(sortie.pause).toBe(true);
       const sonde = process.env['SONDE_NOM'];
       if (sonde !== undefined) await page.screenshot({ path: `bac-a-sable/pause/${sonde}-${noeud}-${String(largeur)}.png` });
+      // Le panneau suit les réponses quand la page finit de se mettre en place : on mesure ce que l'enfant voit.
+      await attendreGeometrieStable(page);
       const m = await page.evaluate(() => {
         const boite = (s: string): DOMRect => document.querySelector(s)!.getBoundingClientRect();
         const bouton = boite('[data-action="reprendre-apres-pause"]');

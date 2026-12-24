@@ -181,7 +181,9 @@ export function decouperEnPages(mesure: MesureDuPanneau): DecoupageDuRecit {
     if (n === 0 || gabarit.hauteur(0, n) <= hauteur + 0.5) return { bornes: [0], orientation };
 
     const largeurFleches = orientation === 'colonne' ? largeurFleche : 2 * largeurFleche + ecart;
-    poser(Math.max(0, mesure.largeur - largeurFleches - ecart));
+    // Un pixel de moins : les largeurs lues sont arrondies, la page affichée peut être plus étroite d'une
+    // fraction de pixel, et un mot y passait à la ligne (mesuré : 12 px cachés, cité 22 en 800×1100).
+    poser(Math.max(0, mesure.largeur - largeurFleches - ecart - 1));
     const bornes: number[] = [];
     let a = 0;
     while (a < n) {
