@@ -1,0 +1,304 @@
+{
+  "$commentaire": "Campement V6 validé : fond raster 1586 × 992 sans feu ni papillon immobiles, trente zones tactiles calées et deux sprites séparés.",
+  "scene": {
+    "fichier": "assets/campement/campement-couche.webp",
+    "viewBox": "0 0 1586 992"
+  },
+  "coloriageLibre": "galeries-12",
+  "points": [
+    {
+      "id": "tente",
+      "libelle": "la tente",
+      "reaction": "replique",
+      "animationUnique": true,
+      "replique": "campement/tente",
+      "zone": [600, 40, 620, 500],
+      "zoneDebout": [250, 200, 690, 500]
+    },
+    {
+      "id": "feu",
+      "libelle": "le feu de camp",
+      "reaction": "replique",
+      "animationUnique": true,
+      "replique": "campement/feu",
+      "zone": [670, 500, 250, 255],
+      "zoneDebout": [510, 975, 255, 130]
+    },
+    {
+      "id": "carte",
+      "libelle": "la carte du monde",
+      "reaction": "replique",
+      "animationUnique": true,
+      "replique": "campement/carte",
+      "zone": [110, 330, 290, 235],
+      "zoneDebout": [30, 680, 310, 180]
+    },
+    {
+      "id": "coffre",
+      "libelle": "le coffre aux collections",
+      "reaction": "replique",
+      "animationUnique": true,
+      "replique": "campement/coffre",
+      "zone": [190, 505, 210, 165],
+      "zoneDebout": [125, 865, 200, 165]
+    },
+    {
+      "id": "mur-des-noms",
+      "libelle": "le mur des lettres",
+      "reaction": "replique",
+      "animationUnique": true,
+      "replique": "campement/mur-des-noms",
+      "zone": [0, 520, 170, 320]
+    },
+    {
+      "id": "chaudron",
+      "libelle": "le chaudron à couleurs",
+      "reaction": "replique",
+      "animationUnique": true,
+      "replique": "campement/chaudron",
+      "zone": [405, 445, 170, 145],
+      "zoneDebout": [750, 725, 190, 190]
+    },
+    {
+      "id": "lunette",
+      "libelle": "la lunette",
+      "reaction": "replique",
+      "animationUnique": true,
+      "replique": "campement/lunette",
+      "zone": [1120, 260, 180, 250]
+    },
+    {
+      "id": "hamac-de-gobi",
+      "libelle": "le hamac de Gobi",
+      "reaction": "animation",
+      "animationUnique": true,
+      "replique": null,
+      "zone": [1255, 255, 230, 215]
+    },
+    {
+      "id": "banniere",
+      "libelle": "la bannière",
+      "reaction": "animation",
+      "animationUnique": true,
+      "replique": null,
+      "zone": [1100, 140, 430, 120],
+      "zoneDebout": [300, 30, 400, 110]
+    },
+    {
+      "id": "carillon",
+      "libelle": "le carillon",
+      "reaction": "son",
+      "animationUnique": true,
+      "replique": null,
+      "zone": [965, 240, 70, 165],
+      "zoneDebout": [620, 430, 80, 150]
+    },
+    {
+      "id": "marmite",
+      "libelle": "la marmite",
+      "reaction": "son",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [1265, 490, 130, 130]
+    },
+    {
+      "id": "tas-de-bois",
+      "libelle": "le tas de bois",
+      "reaction": "son",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [1085, 455, 165, 120],
+      "zoneDebout": [740, 545, 80, 145]
+    },
+    {
+      "id": "seau",
+      "libelle": "le seau",
+      "reaction": "son",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [590, 460, 85, 80]
+    },
+    {
+      "id": "lanterne",
+      "libelle": "la lanterne",
+      "reaction": "animation",
+      "animationUnique": true,
+      "replique": null,
+      "zone": [1265, 650, 100, 165],
+      "zoneDebout": [535, 545, 70, 75]
+    },
+    {
+      "id": "corde-a-linge",
+      "libelle": "la corde à linge",
+      "reaction": "animation",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [170, 205, 540, 150],
+      "zoneDebout": [105, 320, 300, 105]
+    },
+    {
+      "id": "tabouret",
+      "libelle": "le tabouret",
+      "reaction": "son",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [430, 600, 160, 135]
+    },
+    {
+      "id": "panier-de-pommes",
+      "libelle": "le panier de pommes",
+      "reaction": "replique",
+      "animationUnique": false,
+      "replique": "campement/panier-de-pommes",
+      "zone": [1085, 675, 185, 135]
+    },
+    {
+      "id": "sac-de-graines",
+      "libelle": "le sac de graines",
+      "reaction": "son",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [910, 340, 170, 160]
+    },
+    {
+      "id": "bocal-de-lucioles",
+      "libelle": "le bocal de lucioles",
+      "reaction": "animation",
+      "animationUnique": true,
+      "replique": null,
+      "zone": [1455, 760, 120, 180]
+    },
+    {
+      "id": "livre-ouvert",
+      "libelle": "le livre ouvert",
+      "reaction": "replique",
+      "animationUnique": false,
+      "replique": "campement/livre-ouvert",
+      "zone": [545, 705, 250, 110],
+      "zoneDebout": [615, 565, 95, 70]
+    },
+    {
+      "id": "plume-et-encrier",
+      "libelle": "la plume et l’encrier",
+      "reaction": "son",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [800, 705, 155, 115]
+    },
+    {
+      "id": "galets-empiles",
+      "libelle": "les galets empilés",
+      "reaction": "son",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [830, 805, 150, 175]
+    },
+    {
+      "id": "champignon",
+      "libelle": "le champignon",
+      "reaction": "animation",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [250, 690, 160, 230]
+    },
+    {
+      "id": "buisson",
+      "libelle": "le buisson",
+      "reaction": "animation",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [0, 730, 270, 260],
+      "zoneDebout": [110, 500, 170, 110]
+    },
+    {
+      "id": "fleur-bleue",
+      "libelle": "la fleur bleue",
+      "reaction": "animation",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [1400, 640, 100, 150],
+      "zoneDebout": [285, 335, 64, 80]
+    },
+    {
+      "id": "papillon",
+      "libelle": "le papillon",
+      "reaction": "animation",
+      "animationUnique": true,
+      "replique": null,
+      "zone": [485, 325, 120, 115],
+      "zoneDebout": [810, 375, 115, 115]
+    },
+    {
+      "id": "escargot",
+      "libelle": "l’escargot",
+      "reaction": "animation",
+      "animationUnique": false,
+      "replique": null,
+      "zone": [1010, 830, 160, 140]
+    },
+    {
+      "id": "grenouille",
+      "libelle": "la grenouille",
+      "reaction": "replique",
+      "animationUnique": false,
+      "replique": "campement/grenouille",
+      "zone": [1195, 740, 115, 110]
+    },
+    {
+      "id": "pierre-gravee",
+      "libelle": "la pierre gravée",
+      "reaction": "replique",
+      "animationUnique": false,
+      "replique": "campement/pierre-gravee",
+      "zone": [390, 820, 260, 170],
+      "zoneDebout": [370, 690, 160, 80]
+    },
+    {
+      "id": "etoile-filante",
+      "libelle": "l’étoile du coffre",
+      "reaction": "animation",
+      "animationUnique": true,
+      "replique": null,
+      "zone": [301, 592, 68, 68],
+      "zoneDebout": [228, 936, 68, 68]
+    }
+  ],
+  "objets": [
+    {
+      "code": "fanion-clairiere",
+      "libelle": "le fanion de la Clairière",
+      "asset": "assets/coffre/objets/fanion-clairiere.png",
+      "region": "clairiere"
+    },
+    {
+      "code": "geode-galeries",
+      "libelle": "la géode des Galeries",
+      "asset": "assets/coffre/objets/geode-galeries.png",
+      "region": "galeries"
+    },
+    {
+      "code": "nenuphar-marais",
+      "libelle": "le nénuphar du Marais Jumeau",
+      "asset": "assets/coffre/objets/nenuphar-marais.png",
+      "region": "marais-jumeau"
+    },
+    {
+      "code": "feuille-foret",
+      "libelle": "la feuille de la Forêt Muette",
+      "asset": "assets/coffre/objets/feuille-foret.png",
+      "region": "foret-muette"
+    },
+    {
+      "code": "braise-volcan",
+      "libelle": "la braise du Volcan",
+      "asset": "assets/coffre/objets/braise-volcan.png",
+      "region": "volcan"
+    },
+    {
+      "code": "livre-cite",
+      "libelle": "le livre de la Cité des Histoires",
+      "asset": "assets/coffre/objets/livre-cite.png",
+      "region": "cite-des-histoires"
+    }
+  ]
+}

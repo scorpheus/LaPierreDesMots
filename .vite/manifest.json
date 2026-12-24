@@ -1,4 +1,48 @@
 {
+  "../contenu/assets/boutons/bientot.webp": {
+    "file": "assets/bientot-n1LCZaIH.webp",
+    "src": "../contenu/assets/boutons/bientot.webp"
+  },
+  "../contenu/assets/boutons/campement.webp": {
+    "file": "assets/campement-1qNEm2nu.webp",
+    "src": "../contenu/assets/boutons/campement.webp"
+  },
+  "../contenu/assets/boutons/cite.webp": {
+    "file": "assets/cite-BLuwOwv_.webp",
+    "src": "../contenu/assets/boutons/cite.webp"
+  },
+  "../contenu/assets/boutons/clairiere.webp": {
+    "file": "assets/clairiere-DCCV4vdb.webp",
+    "src": "../contenu/assets/boutons/clairiere.webp"
+  },
+  "../contenu/assets/boutons/foret.webp": {
+    "file": "assets/foret-D9wGXNM9.webp",
+    "src": "../contenu/assets/boutons/foret.webp"
+  },
+  "../contenu/assets/boutons/galeries.webp": {
+    "file": "assets/galeries-BkLr0n8f.webp",
+    "src": "../contenu/assets/boutons/galeries.webp"
+  },
+  "../contenu/assets/boutons/histoire.webp": {
+    "file": "assets/histoire-BZ-838In.webp",
+    "src": "../contenu/assets/boutons/histoire.webp"
+  },
+  "../contenu/assets/boutons/joueurs.webp": {
+    "file": "assets/joueurs-B-jS8KoH.webp",
+    "src": "../contenu/assets/boutons/joueurs.webp"
+  },
+  "../contenu/assets/boutons/marais.webp": {
+    "file": "assets/marais-DBuoFNDn.webp",
+    "src": "../contenu/assets/boutons/marais.webp"
+  },
+  "../contenu/assets/boutons/vallee.webp": {
+    "file": "assets/vallee-rHT9fUU1.webp",
+    "src": "../contenu/assets/boutons/vallee.webp"
+  },
+  "../contenu/assets/boutons/volcan.webp": {
+    "file": "assets/volcan-IQiZAWXC.webp",
+    "src": "../contenu/assets/boutons/volcan.webp"
+  },
   "../contenu/assets/campement/animations/feu.png": {
     "file": "assets/feu-CZAkyBW4.png",
     "src": "../contenu/assets/campement/animations/feu.png"
@@ -7,9 +51,13 @@
     "file": "assets/papillon-Beonzb4K.png",
     "src": "../contenu/assets/campement/animations/papillon.png"
   },
-  "../contenu/assets/campement/campement-v6.png": {
-    "file": "assets/campement-v6-DTCkjrW_.png",
-    "src": "../contenu/assets/campement/campement-v6.png"
+  "../contenu/assets/campement/campement-couche.webp": {
+    "file": "assets/campement-couche-mzXV3KjO.webp",
+    "src": "../contenu/assets/campement/campement-couche.webp"
+  },
+  "../contenu/assets/campement/campement-debout.webp": {
+    "file": "assets/campement-debout-Cfsmq0tY.webp",
+    "src": "../contenu/assets/campement/campement-debout.webp"
   },
   "../contenu/assets/cartes/cite/ami.png": {
     "file": "assets/ami-ZWpmRz59.png",
@@ -198,6 +246,10 @@
   "../contenu/assets/cartes/volcan/vache.png": {
     "file": "assets/vache-DdmOlBoA.png",
     "src": "../contenu/assets/cartes/volcan/vache.png"
+  },
+  "../contenu/assets/coffre/coffre-dedans.webp": {
+    "file": "assets/coffre-dedans-NOsvSoEQ.webp",
+    "src": "../contenu/assets/coffre/coffre-dedans.webp"
   },
   "../contenu/assets/coffre/coffre-ouvert-v1.png": {
     "file": "assets/coffre-ouvert-v1-De2taQ7j.png",
@@ -411,10 +463,6 @@
     "file": "assets/brume-coloriage-v3-DLaXiTv9.png",
     "src": "../contenu/assets/decors/brume-coloriage-v3.png"
   },
-  "../contenu/assets/decors/carte-six-regions.png": {
-    "file": "assets/carte-six-regions-CAU_EmLr.png",
-    "src": "../contenu/assets/decors/carte-six-regions.png"
-  },
   "../contenu/assets/decors/ecole.png": {
     "file": "assets/ecole-CSOx9k8X.png",
     "src": "../contenu/assets/decors/ecole.png"
@@ -620,8 +668,12 @@
     "src": "../contenu/assets/decors/fresque-coloriage-v3.png"
   },
   "../contenu/assets/decors/monde-couleurs.webp": {
-    "file": "assets/monde-couleurs-IaSrYaWj.webp",
+    "file": "assets/monde-couleurs-vgrf_kaD.webp",
     "src": "../contenu/assets/decors/monde-couleurs.webp"
+  },
+  "../contenu/assets/decors/pierre-brisee.webp": {
+    "file": "assets/pierre-brisee-DCYIk9B6.webp",
+    "src": "../contenu/assets/decors/pierre-brisee.webp"
   },
   "../contenu/assets/decors/regions/cite-des-histoires.webp": {
     "file": "assets/cite-des-histoires-BUW0wLYe.webp",
@@ -651,6 +703,26 @@
     "file": "assets/tapis-objets-v2-CCJxXpZ8.png",
     "src": "../contenu/assets/decors/tapis-objets-v2.png"
   },
+  "../contenu/assets/decoupes/abeille-fleur-rouge.webp": {
+    "file": "assets/abeille-fleur-rouge-Dy44nfTE.webp",
+    "src": "../contenu/assets/decoupes/abeille-fleur-rouge.webp"
+  },
+  "../contenu/assets/decoupes/arbres-automne.webp": {
+    "file": "assets/arbres-automne-D1zoGSU3.webp",
+    "src": "../contenu/assets/decoupes/arbres-automne.webp"
+  },
+  "../contenu/assets/decoupes/ballon.webp": {
+    "file": "assets/ballon-SiDqtEX3.webp",
+    "src": "../contenu/assets/decoupes/ballon.webp"
+  },
+  "../contenu/assets/decoupes/cadeau.webp": {
+    "file": "assets/cadeau-Dl5Oab_I.webp",
+    "src": "../contenu/assets/decoupes/cadeau.webp"
+  },
+  "../contenu/assets/decoupes/canard.webp": {
+    "file": "assets/canard-V30mX7n-.webp",
+    "src": "../contenu/assets/decoupes/canard.webp"
+  },
   "../contenu/assets/decoupes/carotte.webp": {
     "file": "assets/carotte-BTsnMoB0.webp",
     "src": "../contenu/assets/decoupes/carotte.webp"
@@ -658,6 +730,10 @@
   "../contenu/assets/decoupes/cartable.webp": {
     "file": "assets/cartable-CrIbp1kQ.webp",
     "src": "../contenu/assets/decoupes/cartable.webp"
+  },
+  "../contenu/assets/decoupes/chat-gris-table.webp": {
+    "file": "assets/chat-gris-table-KTCSf3Zg.webp",
+    "src": "../contenu/assets/decoupes/chat-gris-table.webp"
   },
   "../contenu/assets/decoupes/cheval.webp": {
     "file": "assets/cheval-8JszUtYk.webp",
@@ -667,13 +743,29 @@
     "file": "assets/citron-CWFYsFV6.webp",
     "src": "../contenu/assets/decoupes/citron.webp"
   },
+  "../contenu/assets/decoupes/cle-rouge.webp": {
+    "file": "assets/cle-rouge-BQ8eEKf3.webp",
+    "src": "../contenu/assets/decoupes/cle-rouge.webp"
+  },
   "../contenu/assets/decoupes/cochon.webp": {
     "file": "assets/cochon-CPMhuUr6.webp",
     "src": "../contenu/assets/decoupes/cochon.webp"
   },
+  "../contenu/assets/decoupes/enfant-ballon-rouge.webp": {
+    "file": "assets/enfant-ballon-rouge-CZClaaL7.webp",
+    "src": "../contenu/assets/decoupes/enfant-ballon-rouge.webp"
+  },
   "../contenu/assets/decoupes/etoiles.webp": {
     "file": "assets/etoiles-BuoiSE-6.webp",
     "src": "../contenu/assets/decoupes/etoiles.webp"
+  },
+  "../contenu/assets/decoupes/filou-lunettes.webp": {
+    "file": "assets/filou-lunettes-BwhOwbop.webp",
+    "src": "../contenu/assets/decoupes/filou-lunettes.webp"
+  },
+  "../contenu/assets/decoupes/gateau-fete.webp": {
+    "file": "assets/gateau-fete-BHTTkvxo.webp",
+    "src": "../contenu/assets/decoupes/gateau-fete.webp"
   },
   "../contenu/assets/decoupes/grenouille.webp": {
     "file": "assets/grenouille-DoocMKdb.webp",
@@ -691,9 +783,33 @@
     "file": "assets/lapin-BIdNN2FO.webp",
     "src": "../contenu/assets/decoupes/lapin.webp"
   },
+  "../contenu/assets/decoupes/luciole-jaune.webp": {
+    "file": "assets/luciole-jaune-BAXcXYSb.webp",
+    "src": "../contenu/assets/decoupes/luciole-jaune.webp"
+  },
+  "../contenu/assets/decoupes/nid-feuilles.webp": {
+    "file": "assets/nid-feuilles-B4M1JlwQ.webp",
+    "src": "../contenu/assets/decoupes/nid-feuilles.webp"
+  },
+  "../contenu/assets/decoupes/noix-champignons.webp": {
+    "file": "assets/noix-champignons-Db07LkY4.webp",
+    "src": "../contenu/assets/decoupes/noix-champignons.webp"
+  },
   "../contenu/assets/decoupes/oiseau.webp": {
     "file": "assets/oiseau-Bz88OEBs.webp",
     "src": "../contenu/assets/decoupes/oiseau.webp"
+  },
+  "../contenu/assets/decoupes/oncle-manteau.webp": {
+    "file": "assets/oncle-manteau-B8Zq_RLQ.webp",
+    "src": "../contenu/assets/decoupes/oncle-manteau.webp"
+  },
+  "../contenu/assets/decoupes/orage.webp": {
+    "file": "assets/orage-NjGRROsj.webp",
+    "src": "../contenu/assets/decoupes/orage.webp"
+  },
+  "../contenu/assets/decoupes/ours-hiver.webp": {
+    "file": "assets/ours-hiver-D4YOqm9o.webp",
+    "src": "../contenu/assets/decoupes/ours-hiver.webp"
   },
   "../contenu/assets/decoupes/ours.webp": {
     "file": "assets/ours-AHDJFSlc.webp",
@@ -703,6 +819,14 @@
     "file": "assets/pain-5TwL1t7F.webp",
     "src": "../contenu/assets/decoupes/pain.webp"
   },
+  "../contenu/assets/decoupes/parapluie.webp": {
+    "file": "assets/parapluie-CXK_o0Zt.webp",
+    "src": "../contenu/assets/decoupes/parapluie.webp"
+  },
+  "../contenu/assets/decoupes/poisson-orange.webp": {
+    "file": "assets/poisson-orange-DVp2pP49.webp",
+    "src": "../contenu/assets/decoupes/poisson-orange.webp"
+  },
   "../contenu/assets/decoupes/renard.webp": {
     "file": "assets/renard-Bn5LifQ6.webp",
     "src": "../contenu/assets/decoupes/renard.webp"
@@ -711,6 +835,10 @@
     "file": "assets/sapin-Dafi29fZ.webp",
     "src": "../contenu/assets/decoupes/sapin.webp"
   },
+  "../contenu/assets/decoupes/soleil.webp": {
+    "file": "assets/soleil-C9r5PzeF.webp",
+    "src": "../contenu/assets/decoupes/soleil.webp"
+  },
   "../contenu/assets/decoupes/tomate.webp": {
     "file": "assets/tomate-DdCciGgR.webp",
     "src": "../contenu/assets/decoupes/tomate.webp"
@@ -718,6 +846,10 @@
   "../contenu/assets/decoupes/vache.webp": {
     "file": "assets/vache-9mt5XckJ.webp",
     "src": "../contenu/assets/decoupes/vache.webp"
+  },
+  "../contenu/assets/decoupes/voiture-jaune-gare.webp": {
+    "file": "assets/voiture-jaune-gare-C6dkSwia.webp",
+    "src": "../contenu/assets/decoupes/voiture-jaune-gare.webp"
   },
   "../contenu/assets/gobi/animation/aide.svg": {
     "file": "assets/aide-CU5OSznF.svg",
@@ -847,6 +979,154 @@
     "file": "assets/ours-BVQPpcz-.webp",
     "src": "../contenu/assets/histoire/ours.webp"
   },
+  "../contenu/assets/jardin/carotte-1.webp": {
+    "file": "assets/carotte-1-B5KGEgVm.webp",
+    "src": "../contenu/assets/jardin/carotte-1.webp"
+  },
+  "../contenu/assets/jardin/carotte-2.webp": {
+    "file": "assets/carotte-2-DYEPRB0W.webp",
+    "src": "../contenu/assets/jardin/carotte-2.webp"
+  },
+  "../contenu/assets/jardin/carotte-3.webp": {
+    "file": "assets/carotte-3-DRq-jcEO.webp",
+    "src": "../contenu/assets/jardin/carotte-3.webp"
+  },
+  "../contenu/assets/jardin/citrouille-1.webp": {
+    "file": "assets/citrouille-1-DCkX6L1E.webp",
+    "src": "../contenu/assets/jardin/citrouille-1.webp"
+  },
+  "../contenu/assets/jardin/citrouille-2.webp": {
+    "file": "assets/citrouille-2-OD-EjMj4.webp",
+    "src": "../contenu/assets/jardin/citrouille-2.webp"
+  },
+  "../contenu/assets/jardin/citrouille-3.webp": {
+    "file": "assets/citrouille-3-B5Dc0SyV.webp",
+    "src": "../contenu/assets/jardin/citrouille-3.webp"
+  },
+  "../contenu/assets/jardin/jardin-campement.webp": {
+    "file": "assets/jardin-campement-BtmGOUYK.webp",
+    "src": "../contenu/assets/jardin/jardin-campement.webp"
+  },
+  "../contenu/assets/jardin/marguerite-1.webp": {
+    "file": "assets/marguerite-1-C3OLXPy1.webp",
+    "src": "../contenu/assets/jardin/marguerite-1.webp"
+  },
+  "../contenu/assets/jardin/marguerite-2.webp": {
+    "file": "assets/marguerite-2-ugNYax0R.webp",
+    "src": "../contenu/assets/jardin/marguerite-2.webp"
+  },
+  "../contenu/assets/jardin/marguerite-3.webp": {
+    "file": "assets/marguerite-3-Bo0n105D.webp",
+    "src": "../contenu/assets/jardin/marguerite-3.webp"
+  },
+  "../contenu/assets/jardin/objet-carotte.webp": {
+    "file": "assets/objet-carotte-C_MzS2dx.webp",
+    "src": "../contenu/assets/jardin/objet-carotte.webp"
+  },
+  "../contenu/assets/jardin/objet-citrouille.webp": {
+    "file": "assets/objet-citrouille-CHJsqcyA.webp",
+    "src": "../contenu/assets/jardin/objet-citrouille.webp"
+  },
+  "../contenu/assets/jardin/objet-marguerite.webp": {
+    "file": "assets/objet-marguerite-1Xy7FHKZ.webp",
+    "src": "../contenu/assets/jardin/objet-marguerite.webp"
+  },
+  "../contenu/assets/jardin/objet-radis.webp": {
+    "file": "assets/objet-radis-BtOumu1m.webp",
+    "src": "../contenu/assets/jardin/objet-radis.webp"
+  },
+  "../contenu/assets/jardin/objet-salade.webp": {
+    "file": "assets/objet-salade-BTifCPjI.webp",
+    "src": "../contenu/assets/jardin/objet-salade.webp"
+  },
+  "../contenu/assets/jardin/objet-tomate.webp": {
+    "file": "assets/objet-tomate-C9VxRxAA.webp",
+    "src": "../contenu/assets/jardin/objet-tomate.webp"
+  },
+  "../contenu/assets/jardin/objet-tournesol.webp": {
+    "file": "assets/objet-tournesol-Bly7XFSB.webp",
+    "src": "../contenu/assets/jardin/objet-tournesol.webp"
+  },
+  "../contenu/assets/jardin/objet-tulipe.webp": {
+    "file": "assets/objet-tulipe-DDlSI1j8.webp",
+    "src": "../contenu/assets/jardin/objet-tulipe.webp"
+  },
+  "../contenu/assets/jardin/outil-arroser.webp": {
+    "file": "assets/outil-arroser-S1M3OWtF.webp",
+    "src": "../contenu/assets/jardin/outil-arroser.webp"
+  },
+  "../contenu/assets/jardin/outil-becher.webp": {
+    "file": "assets/outil-becher-B_RVJjNj.webp",
+    "src": "../contenu/assets/jardin/outil-becher.webp"
+  },
+  "../contenu/assets/jardin/outil-planter.webp": {
+    "file": "assets/outil-planter-CwQFWQ5A.webp",
+    "src": "../contenu/assets/jardin/outil-planter.webp"
+  },
+  "../contenu/assets/jardin/outil-recolter.webp": {
+    "file": "assets/outil-recolter-BsIlSj1i.webp",
+    "src": "../contenu/assets/jardin/outil-recolter.webp"
+  },
+  "../contenu/assets/jardin/radis-1.webp": {
+    "file": "assets/radis-1-DEP8o8_k.webp",
+    "src": "../contenu/assets/jardin/radis-1.webp"
+  },
+  "../contenu/assets/jardin/radis-2.webp": {
+    "file": "assets/radis-2-D9f-BaBB.webp",
+    "src": "../contenu/assets/jardin/radis-2.webp"
+  },
+  "../contenu/assets/jardin/radis-3.webp": {
+    "file": "assets/radis-3-DGK9eGz8.webp",
+    "src": "../contenu/assets/jardin/radis-3.webp"
+  },
+  "../contenu/assets/jardin/salade-1.webp": {
+    "file": "assets/salade-1-BQ3hl7d3.webp",
+    "src": "../contenu/assets/jardin/salade-1.webp"
+  },
+  "../contenu/assets/jardin/salade-2.webp": {
+    "file": "assets/salade-2-JgJHGY98.webp",
+    "src": "../contenu/assets/jardin/salade-2.webp"
+  },
+  "../contenu/assets/jardin/salade-3.webp": {
+    "file": "assets/salade-3-CocqQrzu.webp",
+    "src": "../contenu/assets/jardin/salade-3.webp"
+  },
+  "../contenu/assets/jardin/tomate-1.webp": {
+    "file": "assets/tomate-1-Cp3baf8n.webp",
+    "src": "../contenu/assets/jardin/tomate-1.webp"
+  },
+  "../contenu/assets/jardin/tomate-2.webp": {
+    "file": "assets/tomate-2-Bc7nPec_.webp",
+    "src": "../contenu/assets/jardin/tomate-2.webp"
+  },
+  "../contenu/assets/jardin/tomate-3.webp": {
+    "file": "assets/tomate-3-DoEhu3V_.webp",
+    "src": "../contenu/assets/jardin/tomate-3.webp"
+  },
+  "../contenu/assets/jardin/tournesol-1.webp": {
+    "file": "assets/tournesol-1-Dr4AtJau.webp",
+    "src": "../contenu/assets/jardin/tournesol-1.webp"
+  },
+  "../contenu/assets/jardin/tournesol-2.webp": {
+    "file": "assets/tournesol-2-DpAj7Fum.webp",
+    "src": "../contenu/assets/jardin/tournesol-2.webp"
+  },
+  "../contenu/assets/jardin/tournesol-3.webp": {
+    "file": "assets/tournesol-3-BQBEltR3.webp",
+    "src": "../contenu/assets/jardin/tournesol-3.webp"
+  },
+  "../contenu/assets/jardin/tulipe-1.webp": {
+    "file": "assets/tulipe-1-D7fwCV3N.webp",
+    "src": "../contenu/assets/jardin/tulipe-1.webp"
+  },
+  "../contenu/assets/jardin/tulipe-2.webp": {
+    "file": "assets/tulipe-2-D3hgWq95.webp",
+    "src": "../contenu/assets/jardin/tulipe-2.webp"
+  },
+  "../contenu/assets/jardin/tulipe-3.webp": {
+    "file": "assets/tulipe-3-BShAD1Z8.webp",
+    "src": "../contenu/assets/jardin/tulipe-3.webp"
+  },
   "../contenu/assets/mathematiques/chemins/chantier.webp": {
     "file": "assets/chantier-DpNwbjKF.webp",
     "src": "../contenu/assets/mathematiques/chemins/chantier.webp"
@@ -958,6 +1238,10 @@
   "../contenu/assets/ouverture/pierre.png": {
     "file": "assets/pierre-CjonYxw2.png",
     "src": "../contenu/assets/ouverture/pierre.png"
+  },
+  "../contenu/assets/ouverture/trois-mots.webp": {
+    "file": "assets/trois-mots-Dg5Itqfz.webp",
+    "src": "../contenu/assets/ouverture/trois-mots.webp"
   },
   "../contenu/assets/vignettes/cite-pellicule-01/vignette-caillou.png": {
     "file": "assets/vignette-caillou-BJcaGMrp.png",
@@ -2796,7 +3080,7 @@
     "src": "../contenu/modeles-lettres/minuscules.json"
   },
   "../contenu/monde/campement.json": {
-    "file": "assets/campement-6y7NFDSA.json",
+    "file": "assets/campement-BA9VGkSX.json",
     "src": "../contenu/monde/campement.json"
   },
   "../contenu/monde/gobi-stades.json": {
@@ -2815,47 +3099,47 @@
     "file": "assets/ductus-minuscules-4uEVk-WB.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_CadreSceneActivite-D8kiRaDY.js": {
-    "file": "assets/CadreSceneActivite-D8kiRaDY.js",
+  "_CadreSceneActivite-BWBVAoq3.js": {
+    "file": "assets/CadreSceneActivite-BWBVAoq3.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html",
-      "_Question-DEQPEeiq.js"
+      "_Question-De0G5dHl.js"
     ]
   },
-  "_DispositionMoteur-BltQZ0j6.js": {
-    "file": "assets/DispositionMoteur-BltQZ0j6.js",
+  "_DispositionMoteur-UkvZCcPU.js": {
+    "file": "assets/DispositionMoteur-UkvZCcPU.js",
     "name": "DispositionMoteur",
     "imports": [
       "index.html"
     ]
   },
-  "_GalerieExercices-DqWgjvzC.js": {
-    "file": "assets/GalerieExercices-DqWgjvzC.js",
+  "_GalerieExercices-CwVzBost.js": {
+    "file": "assets/GalerieExercices-CwVzBost.js",
     "name": "GalerieExercices",
     "imports": [
       "index.html",
-      "_partage-B9q8wb7I.js"
+      "_partage-BLNvzJmk.js"
     ]
   },
-  "_MoteurLibre-BKU5d1UM.js": {
-    "file": "assets/MoteurLibre-BKU5d1UM.js",
+  "_MoteurLibre-BZzyRkkk.js": {
+    "file": "assets/MoteurLibre-BZzyRkkk.js",
     "name": "MoteurLibre",
     "imports": [
       "index.html",
-      "_partage-B9q8wb7I.js",
-      "_DispositionMoteur-BltQZ0j6.js"
+      "_partage-BLNvzJmk.js",
+      "_DispositionMoteur-UkvZCcPU.js"
     ]
   },
-  "_Question-DEQPEeiq.js": {
-    "file": "assets/Question-DEQPEeiq.js",
+  "_Question-De0G5dHl.js": {
+    "file": "assets/Question-De0G5dHl.js",
     "name": "Question",
     "imports": [
       "index.html"
     ]
   },
-  "_activites-BPlFIFMf.js": {
-    "file": "assets/activites-BPlFIFMf.js",
+  "_activites-Dvla8Cu7.js": {
+    "file": "assets/activites-Dvla8Cu7.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -2865,15 +3149,15 @@
     "file": "assets/commun-BGaluCk_.js",
     "name": "commun"
   },
-  "_partage-B9q8wb7I.js": {
-    "file": "assets/partage-B9q8wb7I.js",
+  "_partage-BLNvzJmk.js": {
+    "file": "assets/partage-BLNvzJmk.js",
     "name": "partage"
   },
-  "_referentiels-DMMmbzzK.js": {
-    "file": "assets/referentiels-DMMmbzzK.js",
+  "_referentiels-ULdQqpEO.js": {
+    "file": "assets/referentiels-ULdQqpEO.js",
     "name": "referentiels",
     "assets": [
-      "assets/campement-6y7NFDSA.json",
+      "assets/campement-BA9VGkSX.json",
       "assets/gobi-stades-CVVZ5klV.json",
       "assets/regions-C12t-3aC.json",
       "assets/competences-DFChJgbu.json",
@@ -2881,14 +3165,14 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-ChVmVHg-.js",
+    "file": "assets/index-e0gDp1U0.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-B9q8wb7I.js",
-      "_referentiels-DMMmbzzK.js"
+      "_partage-BLNvzJmk.js",
+      "_referentiels-ULdQqpEO.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts",
@@ -2904,14 +3188,14 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-q9KrdoRR.js",
+    "file": "assets/port-local-CNkCnFKx.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
-      "_partage-B9q8wb7I.js",
-      "_referentiels-DMMmbzzK.js"
+      "_partage-BLNvzJmk.js",
+      "_referentiels-ULdQqpEO.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
@@ -2997,7 +3281,6 @@
       "assets/chaudron-trait-Dq3NC921.png",
       "assets/feu-CZAkyBW4.png",
       "assets/papillon-Beonzb4K.png",
-      "assets/campement-v6-DTCkjrW_.png",
       "assets/ami-ZWpmRz59.png",
       "assets/cahier-FRE2jHvp.png",
       "assets/carotte-C4DSRKqq.png",
@@ -3098,7 +3381,6 @@
       "assets/fresque-murale-DAJFnzCw.png",
       "assets/tapis-7-MZ4tmB.png",
       "assets/brume-coloriage-v3-DLaXiTv9.png",
-      "assets/carte-six-regions-CAU_EmLr.png",
       "assets/ecole-CSOx9k8X.png",
       "assets/cite-banniere-DBEtGIQb.png",
       "assets/cite-bibliotheque-s4rAf9eh.png",
@@ -3203,30 +3485,65 @@
       "assets/vignette-pierre-CWKyRphu.png",
       "assets/vignette-quilles-placees-Dmuaw3uU.png",
       "assets/vignette-quilles-tombees-BBUa1GMQ.png",
-      "assets/monde-couleurs-IaSrYaWj.webp",
+      "assets/bientot-n1LCZaIH.webp",
+      "assets/campement-1qNEm2nu.webp",
+      "assets/cite-BLuwOwv_.webp",
+      "assets/clairiere-DCCV4vdb.webp",
+      "assets/foret-D9wGXNM9.webp",
+      "assets/galeries-BkLr0n8f.webp",
+      "assets/histoire-BZ-838In.webp",
+      "assets/joueurs-B-jS8KoH.webp",
+      "assets/marais-DBuoFNDn.webp",
+      "assets/vallee-rHT9fUU1.webp",
+      "assets/volcan-IQiZAWXC.webp",
+      "assets/campement-couche-mzXV3KjO.webp",
+      "assets/campement-debout-Cfsmq0tY.webp",
+      "assets/coffre-dedans-NOsvSoEQ.webp",
+      "assets/monde-couleurs-vgrf_kaD.webp",
+      "assets/pierre-brisee-DCYIk9B6.webp",
       "assets/cite-des-histoires-BUW0wLYe.webp",
       "assets/clairiere-CM69bVyS.webp",
       "assets/foret-muette-Dw_QXwdV.webp",
       "assets/galeries-DBQ8p6a6.webp",
       "assets/marais-jumeau-DlKf_TQy.webp",
       "assets/volcan-B9fuMrMo.webp",
+      "assets/abeille-fleur-rouge-Dy44nfTE.webp",
+      "assets/arbres-automne-D1zoGSU3.webp",
+      "assets/ballon-SiDqtEX3.webp",
+      "assets/cadeau-Dl5Oab_I.webp",
+      "assets/canard-V30mX7n-.webp",
       "assets/carotte-BTsnMoB0.webp",
       "assets/cartable-CrIbp1kQ.webp",
+      "assets/chat-gris-table-KTCSf3Zg.webp",
       "assets/cheval-8JszUtYk.webp",
       "assets/citron-CWFYsFV6.webp",
+      "assets/cle-rouge-BQ8eEKf3.webp",
       "assets/cochon-CPMhuUr6.webp",
+      "assets/enfant-ballon-rouge-CZClaaL7.webp",
       "assets/etoiles-BuoiSE-6.webp",
+      "assets/filou-lunettes-BwhOwbop.webp",
+      "assets/gateau-fete-BHTTkvxo.webp",
       "assets/grenouille-DoocMKdb.webp",
       "assets/hibou-gris-_zJ15_KH.webp",
       "assets/hibou-XM-9wSYP.webp",
       "assets/lapin-BIdNN2FO.webp",
+      "assets/luciole-jaune-BAXcXYSb.webp",
+      "assets/nid-feuilles-B4M1JlwQ.webp",
+      "assets/noix-champignons-Db07LkY4.webp",
       "assets/oiseau-Bz88OEBs.webp",
+      "assets/oncle-manteau-B8Zq_RLQ.webp",
+      "assets/orage-NjGRROsj.webp",
+      "assets/ours-hiver-D4YOqm9o.webp",
       "assets/ours-AHDJFSlc.webp",
       "assets/pain-5TwL1t7F.webp",
+      "assets/parapluie-CXK_o0Zt.webp",
+      "assets/poisson-orange-DVp2pP49.webp",
       "assets/renard-Bn5LifQ6.webp",
       "assets/sapin-Dafi29fZ.webp",
+      "assets/soleil-C9r5PzeF.webp",
       "assets/tomate-DdCciGgR.webp",
       "assets/vache-9mt5XckJ.webp",
+      "assets/voiture-jaune-gare-C6dkSwia.webp",
       "assets/aide-BFnpgPrt.webp",
       "assets/apparition-BQALjAqQ.webp",
       "assets/hesitation-DUeBQKb4.webp",
@@ -3244,6 +3561,43 @@
       "assets/stade-9-BFxA8hgP.webp",
       "assets/lapin-YhQIHMpl.webp",
       "assets/ours-BVQPpcz-.webp",
+      "assets/carotte-1-B5KGEgVm.webp",
+      "assets/carotte-2-DYEPRB0W.webp",
+      "assets/carotte-3-DRq-jcEO.webp",
+      "assets/citrouille-1-DCkX6L1E.webp",
+      "assets/citrouille-2-OD-EjMj4.webp",
+      "assets/citrouille-3-B5Dc0SyV.webp",
+      "assets/jardin-campement-BtmGOUYK.webp",
+      "assets/marguerite-1-C3OLXPy1.webp",
+      "assets/marguerite-2-ugNYax0R.webp",
+      "assets/marguerite-3-Bo0n105D.webp",
+      "assets/objet-carotte-C_MzS2dx.webp",
+      "assets/objet-citrouille-CHJsqcyA.webp",
+      "assets/objet-marguerite-1Xy7FHKZ.webp",
+      "assets/objet-radis-BtOumu1m.webp",
+      "assets/objet-salade-BTifCPjI.webp",
+      "assets/objet-tomate-C9VxRxAA.webp",
+      "assets/objet-tournesol-Bly7XFSB.webp",
+      "assets/objet-tulipe-DDlSI1j8.webp",
+      "assets/outil-arroser-S1M3OWtF.webp",
+      "assets/outil-becher-B_RVJjNj.webp",
+      "assets/outil-planter-CwQFWQ5A.webp",
+      "assets/outil-recolter-BsIlSj1i.webp",
+      "assets/radis-1-DEP8o8_k.webp",
+      "assets/radis-2-D9f-BaBB.webp",
+      "assets/radis-3-DGK9eGz8.webp",
+      "assets/salade-1-BQ3hl7d3.webp",
+      "assets/salade-2-JgJHGY98.webp",
+      "assets/salade-3-CocqQrzu.webp",
+      "assets/tomate-1-Cp3baf8n.webp",
+      "assets/tomate-2-Bc7nPec_.webp",
+      "assets/tomate-3-DoEhu3V_.webp",
+      "assets/tournesol-1-Dr4AtJau.webp",
+      "assets/tournesol-2-DpAj7Fum.webp",
+      "assets/tournesol-3-BQBEltR3.webp",
+      "assets/tulipe-1-D7fwCV3N.webp",
+      "assets/tulipe-2-D3hgWq95.webp",
+      "assets/tulipe-3-BShAD1Z8.webp",
       "assets/chantier-DpNwbjKF.webp",
       "assets/filou-BfWz0YJx.webp",
       "assets/gobi-joie-B_Wkzcx2.webp",
@@ -3262,6 +3616,7 @@
       "assets/objet-salade-CStVP7hG.webp",
       "assets/objet-tomate-BZcSYryw.webp",
       "assets/riviere-DX45jvwD.webp",
+      "assets/trois-mots-Dg5Itqfz.webp",
       "assets/aide-gobi-montre-cible.normal.16d5cf94-D9FLCR52.opus",
       "assets/aide-gobi-montre-couleur.normal.293474c6-DY6POJC6.opus",
       "assets/aide-gobi-relire-consigne.normal.6e817c2f-CRw15hbc.opus",
@@ -3625,122 +3980,122 @@
     "isDynamicEntry": true
   },
   "src/ecrans/EcranChaudron.tsx": {
-    "file": "assets/EcranChaudron-BJicallH.js",
+    "file": "assets/EcranChaudron-CWajm-Vi.js",
     "name": "EcranChaudron",
     "src": "src/ecrans/EcranChaudron.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-B9q8wb7I.js",
-      "_MoteurLibre-BKU5d1UM.js",
-      "_activites-BPlFIFMf.js",
+      "_partage-BLNvzJmk.js",
+      "_MoteurLibre-BZzyRkkk.js",
+      "_activites-Dvla8Cu7.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-DMMmbzzK.js",
-      "_DispositionMoteur-BltQZ0j6.js"
+      "_referentiels-ULdQqpEO.js",
+      "_DispositionMoteur-UkvZCcPU.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard-DuZb0Hc-.js",
+    "file": "assets/EcranDashboard-CHl5hR33.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-DqWgjvzC.js",
-      "_partage-B9q8wb7I.js",
+      "_GalerieExercices-CwVzBost.js",
+      "_partage-BLNvzJmk.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-DMMmbzzK.js"
+      "_referentiels-ULdQqpEO.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-CSEtE4po.js",
+    "file": "assets/EcranDebugRecompenses-zRK0Rh_8.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-B9q8wb7I.js",
-      "_referentiels-DMMmbzzK.js",
+      "_partage-BLNvzJmk.js",
+      "_referentiels-ULdQqpEO.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-DtzgCosl.js",
+    "file": "assets/EcranGalerieParent-Wu6jQu7p.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-DqWgjvzC.js",
+      "_GalerieExercices-CwVzBost.js",
       "_commun-BGaluCk_.js",
-      "_partage-B9q8wb7I.js",
-      "_referentiels-DMMmbzzK.js"
+      "_partage-BLNvzJmk.js",
+      "_referentiels-ULdQqpEO.js"
     ]
   },
   "src/ecrans/EcranNoeud.tsx": {
-    "file": "assets/EcranNoeud-MY7_eNk0.js",
+    "file": "assets/EcranNoeud-CovlnIBL.js",
     "name": "EcranNoeud",
     "src": "src/ecrans/EcranNoeud.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-B9q8wb7I.js",
-      "_referentiels-DMMmbzzK.js",
-      "_MoteurLibre-BKU5d1UM.js",
-      "_DispositionMoteur-BltQZ0j6.js",
-      "_CadreSceneActivite-D8kiRaDY.js",
-      "_Question-DEQPEeiq.js",
-      "_activites-BPlFIFMf.js",
+      "_partage-BLNvzJmk.js",
+      "_referentiels-ULdQqpEO.js",
+      "_MoteurLibre-BZzyRkkk.js",
+      "_DispositionMoteur-UkvZCcPU.js",
+      "_CadreSceneActivite-BWBVAoq3.js",
+      "_Question-De0G5dHl.js",
+      "_activites-Dvla8Cu7.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/jardin/EcranJardin.tsx": {
-    "file": "assets/EcranJardin-DFwtVu14.js",
+    "file": "assets/EcranJardin-BApMl1f_.js",
     "name": "EcranJardin",
     "src": "src/jardin/EcranJardin.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-B9q8wb7I.js",
-      "_Question-DEQPEeiq.js",
-      "_activites-BPlFIFMf.js",
+      "_partage-BLNvzJmk.js",
+      "_Question-De0G5dHl.js",
+      "_activites-Dvla8Cu7.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-DMMmbzzK.js"
+      "_referentiels-ULdQqpEO.js"
     ]
   },
   "src/mathematiques/chemins/ParcoursChemins.tsx": {
-    "file": "assets/ParcoursChemins-yFrkfl2X.js",
+    "file": "assets/ParcoursChemins-DIJa0GRu.js",
     "name": "ParcoursChemins",
     "src": "src/mathematiques/chemins/ParcoursChemins.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-B9q8wb7I.js",
-      "_DispositionMoteur-BltQZ0j6.js",
-      "_CadreSceneActivite-D8kiRaDY.js",
-      "_Question-DEQPEeiq.js",
-      "_activites-BPlFIFMf.js",
+      "_partage-BLNvzJmk.js",
+      "_DispositionMoteur-UkvZCcPU.js",
+      "_CadreSceneActivite-BWBVAoq3.js",
+      "_Question-De0G5dHl.js",
+      "_activites-Dvla8Cu7.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-DMMmbzzK.js"
+      "_referentiels-ULdQqpEO.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-CIlEP-5D.js",
+    "file": "assets/VisiteDesEcrans-CKQOoUuN.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_partage-B9q8wb7I.js",
+      "_partage-BLNvzJmk.js",
       "_commun-BGaluCk_.js",
-      "_referentiels-DMMmbzzK.js"
+      "_referentiels-ULdQqpEO.js"
     ]
   },
   "style.css": {
-    "file": "assets/style-BOCaNd3w.css",
+    "file": "assets/style-VGunbWwa.css",
     "src": "style.css"
   }
 }
