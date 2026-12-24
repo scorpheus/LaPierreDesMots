@@ -30,6 +30,7 @@ import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
+import { DUREE_ERREUR_MS } from '../commun/refus-nouveau.js';
 import './place.css';
 import { urlAsset } from '../../api/client.js';
 import { reecrireLiensAssetsDuSvg } from '../../habillages/chargeur.js';
@@ -87,7 +88,7 @@ function extraireCorpsSvg(texte: string): string | null {
 }
 
 /** Le temps où un dessin mal placé reste à l'endroit choisi, avant de revenir dans la réserve. */
-const DUREE_ESSAI_MS = 2600;
+const DUREE_ESSAI_MS = DUREE_ERREUR_MS;
 
 /** Le temps de voir le dernier dessin posé avant l'écran « Bravo » (exercices à dessins détourés). */
 const DUREE_DERNIER_REGARD_MS = 1600;

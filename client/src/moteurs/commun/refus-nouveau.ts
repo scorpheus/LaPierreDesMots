@@ -4,6 +4,13 @@
 import { useEffect, useState } from 'react';
 
 /**
+ * Le temps où une erreur se montre, partout. Le parent, 24 déc. 2026 (T89) : « ça devrait juste être un non,
+ * très vite […] les enfants ils veulent pas attendre, ils veulent recommencer ». La phrase de Gobi reste
+ * écrite jusqu'au geste suivant : qui veut comprendre a tout son temps.
+ */
+export const DUREE_ERREUR_MS = 500;
+
+/**
  * Le refus que l'enfant vient de provoquer ICI, et son rang. Un refus déjà là au montage (partie
  * reprise) ne compte pas. Un nouveau refus se reconnaît à son objet, jamais à son instant : la même
  * erreur deux fois de suite est deux erreurs.

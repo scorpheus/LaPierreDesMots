@@ -26,7 +26,9 @@ export {
   aideDemandeeSuivante,
   doitRelire,
   relecturesDues,
+  aideApresReussite,
   construireAide,
+  memeAide,
 } from './aide.js';
 
 export type { QuestionAChoix, SuiteAffichee } from './melange.js';

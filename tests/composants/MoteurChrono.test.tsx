@@ -23,6 +23,7 @@ import { moteurChrono } from '@partage/moteurs/chrono/moteur';
 import { alignerEmplacementsChrono, MoteurChrono } from '@client/moteurs/chrono/MoteurChrono';
 import type {
   ActionChrono,
+  ContenuChrono,
   EtatChrono,
 } from '@partage/moteurs/chrono/types';
 import type { Habillage } from '@pierre/partage';
@@ -60,14 +61,16 @@ function servicesJeuDeTest(): ServicesJeu {
 
 const services = servicesJeuDeTest();
 
-import { contenuChrono as contenu } from '../fixtures/moteurs/chrono.js';
+import { contenuChrono } from '../fixtures/moteurs/chrono.js';
+
+const contenu = contenuChrono;
 
 /**
  * Le harnais expose le résumé et la progression en `data-*`. C'est volontaire : les
  * assertions portent alors sur ce que le composant DONNE À VOIR et sur ce que le moteur
  * CALCULE, jamais sur un état interne qu'aucun écran ne montrerait.
  */
-function Harnais(): ReactElement {
+function Harnais({ contenu = contenuChrono }: { readonly contenu?: ContenuChrono }): ReactElement {
   const [etat, setEtat] = useState<EtatChrono>(() =>
     moteurChrono.creerEtat({ contenu, habillage, alea, horloge }),
   );
@@ -207,6 +210,22 @@ describe('moteur chrono', () => {
     const cartouche = container.querySelector('[data-repere-etape="chrono"]');
     expect(cartouche?.textContent).toContain('3 images à ranger.');
     expect(cartouche?.textContent).not.toContain('0 / 3');
+  });
+
+  it('T87 — une histoire en phrases : chaque phrase rangée reste lisible, dans l’ordre, et l’aide montre la suite', () => {
+    const { jeu } = lireJson<{ jeu: { contenu: ContenuChrono } }>('contenu/exercices/volcan/fresque-chrono-lecture-01.json');
+    const { container } = render(<Harnais contenu={jeu.contenu} />);
+    const ordre = jeu.contenu.consignes[0]?.ordre ?? [];
+    const phrase = (id: string): string => jeu.contenu.vignettes.find((v) => v.id === id)?.libelle ?? '';
+    expect(ordre.length).toBeGreaterThan(2);
+    // La dernière phrase clôt l'histoire et ouvre la suivante : on s'arrête juste avant.
+    for (const [rang, id] of ordre.slice(0, -1).entries()) {
+      taper(container, ['[data-harnais-action="aide"]']);
+      expect(container.querySelector('.aide-cible')?.getAttribute('data-vignette')).toBe(id);
+      taper(container, [`[data-vignette="${id}"]`]);
+      const lues = [...container.querySelectorAll('.chrono-fente__phrase')].map((n) => n.textContent);
+      expect(lues).toEqual(ordre.slice(0, rang + 1).map(phrase));
+    }
   });
 
   it('raconte le lancer de balle dans un ordre causal', () => {

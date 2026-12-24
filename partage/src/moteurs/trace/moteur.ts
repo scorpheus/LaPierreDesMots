@@ -36,6 +36,7 @@ import {
   aideDemandeeSuivante,
   aideLaPlusHaute,
   construireAide,
+  memeAide,
   niveauAideSuivant,
   progressionDepuisEtapes,
   resumeDepuisEtapes,
@@ -424,15 +425,15 @@ function reduire(etat: EtatTrace, action: ActionTrace, contexte: ContexteMoteur)
       // sans cela la démonstration ne serait plus jamais atteinte.
       const niveau = aideLaPlusHaute(etat.niveauAide, aideDemandeeSuivante(etat.niveauAide));
       const demandee = aideLaPlusHaute(etat.aideDemandee, niveau);
-      if (niveau === etat.niveauAide && demandee === etat.aideDemandee) return etat;
-      const trait = traitAttendu(etat);
+      const aide = construireAideTrace(niveau, traitAttendu(etat));
+      if (niveau === etat.niveauAide && demandee === etat.aideDemandee && memeAide(etat.aide, aide)) return etat;
       return {
         ...etat,
         niveauAide: niveau,
         aideDemandee: demandee,
         derniereActionMs: instant,
         instantIndiceMs: etat.instantIndiceMs ?? instant,
-        aide: construireAideTrace(niveau, trait),
+        aide,
       };
     }
 

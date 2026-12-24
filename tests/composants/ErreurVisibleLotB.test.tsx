@@ -157,7 +157,7 @@ describe('T81 — tri : le mot va dans le panier choisi, puis revient', () => {
     avancer(330);
     expect(vive.querySelector('[data-vol-du-mot]')).toBeNull();
     expect(vive.querySelector('[data-mot-essaye]')).not.toBeNull();
-    avancer(2450);
+    avancer(510);
     expect(vive.querySelector('[data-vol-du-mot="mot-midi"]'), 'retour').not.toBeNull();
     expect(un(vive, '[data-porte-element="mot-midi"]').dataset['parti'], 'la place reste vide pendant le retour').toBe('oui');
     avancer(330);
@@ -168,7 +168,7 @@ describe('T81 — tri : le mot va dans le panier choisi, puis revient', () => {
     poserMal(calme);
     expect(calme.querySelector('[data-vol-du-mot]')).toBeNull();
     expect(calme.querySelector('[data-mot-essaye]')).not.toBeNull();
-    avancer(2450);
+    avancer(510);
     expect(calme.querySelector('[data-vol-du-mot]')).toBeNull();
     expect(calme.querySelector('[data-mot-essaye]')).toBeNull();
   });

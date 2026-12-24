@@ -58,8 +58,8 @@ const RECETTES: Readonly<Record<CodeEffet, Recette>> = {
   // Do–Mi : une tierce majeure, montante. Le geste juste sonne ouvert. C'est CE son que
   // `demiTons` transpose selon la série (v2 § 8).
   'depot-correct': { notes: [DO5, MI5], dureeMs: 120, gain: 0.14 },
-  // Une seule note tenue, ni montante ni descendante : neutre par construction.
-  'depot-refuse': { notes: [SOL4], dureeMs: 90, gain: 0.1 },
+  // « Tutut » (parent, 24 déc. 2026) : la même note deux fois, brève. Ni montante ni descendante : neutre.
+  'depot-refuse': { notes: [SOL4, SOL4], dureeMs: 180, gain: 0.1 },
   // Balayage de recoloration : trois notes douces sur la durée du balayage radial.
   recoloration: { notes: [DO5, SOL5, DO6], dureeMs: 240, gain: 0.12 },
   // Do–Mi–Sol : l'accord parfait, une étoile qui arrive.

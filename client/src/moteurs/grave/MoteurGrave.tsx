@@ -47,7 +47,7 @@ import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import { CibleDeDepot, ZoneDeGlisser, useJetonGlissable } from '../commun/glisser.js';
-import { useRefusNouveau, useUnInstant } from '../commun/refus-nouveau.js';
+import { DUREE_ERREUR_MS, useRefusNouveau, useUnInstant } from '../commun/refus-nouveau.js';
 import type { ProprietesMoteur } from '../types.js';
 import {
   cadreJeuEtBornes,
@@ -68,7 +68,7 @@ const TAILLE_DECOR_MIN = 96;
 const PERIODE_BATTEMENT_MS = 1000;
 
 /** Le temps de lire le mot tel que l'enfant l'a écrit (T81). */
-const DUREE_ESSAI_MS = 2400;
+const DUREE_ESSAI_MS = DUREE_ERREUR_MS;
 
 /** La place d'une explication, quand le moteur est monté seul et l'écrit lui-même (T81). */
 const RESERVE_DU_REFUS = ['Cela fait « drapot ». En haut, regarde la fin du mot.'];

@@ -364,8 +364,8 @@
   .ecran-chemin[data-animations='vives'] .chemin-efface { animation: chemin-efface 1050ms ease-in forwards; }
   .ecran-chemin[data-animations='vives'] .chemin-sac { animation: chemin-sac 260ms ease-out calc(var(--rang) * 34ms) backwards; }
   .ecran-chemin[data-animations='vives'] .chemin-morceau { animation: chemin-morceau 1000ms ease-in-out; }
-  .ecran-chemin[data-animations='vives'] .chemin-morceau--court { animation: chemin-morceau 1000ms ease-in-out, chemin-morceau-court 500ms ease-in 1750ms forwards; }
-  .ecran-chemin[data-animations='vives'] .chemin-morceau--long { animation: chemin-morceau 1000ms ease-in-out, chemin-morceau-long 500ms ease-in 1750ms forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-morceau--court { animation: chemin-morceau 450ms ease-in-out, chemin-morceau-court 380ms ease-in 520ms forwards; }
+  .ecran-chemin[data-animations='vives'] .chemin-morceau--long { animation: chemin-morceau 450ms ease-in-out, chemin-morceau-long 380ms ease-in 520ms forwards; }
 }
 
 .chemin-battant--gauche { --ouvre: -146px; }

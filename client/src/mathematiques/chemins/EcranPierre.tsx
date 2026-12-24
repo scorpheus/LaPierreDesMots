@@ -26,10 +26,12 @@ import { EnteteChemin, PaysageChemin } from './Cadre.js';
 import { chiffreDuClavier } from './clavier.js';
 import { ReserveChemin, SceneChemin } from './PlateauChemin.js';
 
-/** Le temps de voir l'erreur dans la scène, puis elle s'efface. */
+/** Après une erreur, l'enfant peut recommencer tout de suite (parent, 24 déc. 2026, T89) : son geste efface l'erreur. */
+const DOIGTS_LIBRES_MS = 500;
+/** Le temps de voir l'erreur dans la scène, s'il ne touche à rien. À la scie, la planche coupée ne se touche pas : c'est court. */
 const REFUS_MS: Readonly<Partial<Record<TypeExerciceChemin, number>>> = {
   pierres: 1100, pont: 1500, payer: 1300, rendre: 1500, panier: 1900, 'lire-heure': 1700, regler: 1000, voyage: 2300,
-  pancartes: 1500, recoltes: 1100, partage: 2800, parts: 1800, scie: 2300, clous: 1400, balance: 1500,
+  pancartes: 1500, recoltes: 1100, partage: 2800, parts: 1800, scie: 1000, clous: 1400, balance: 1500,
 };
 /** Le temps de fêter une réussite avant la suite. */
 const REUSSITE_MS: Readonly<Partial<Record<TypeExerciceChemin, number>>> = { pont: 2100, voyage: 1900, partage: 2000, scie: 1900 };
@@ -85,8 +87,9 @@ export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie 
   const marqueRefus = refus?.marque ?? null;
   useEffect(() => {
     if (marqueRefus === null) return undefined;
-    const attente = window.setTimeout(() => { occupe.current = false; fixerRefusVu(true); }, REFUS_MS[e.type] ?? 500);
-    return () => { window.clearTimeout(attente); };
+    const doigts = window.setTimeout(() => { occupe.current = false; }, DOIGTS_LIBRES_MS);
+    const attente = window.setTimeout(() => { fixerRefusVu(true); }, REFUS_MS[e.type] ?? DOIGTS_LIBRES_MS);
+    return () => { window.clearTimeout(doigts); window.clearTimeout(attente); };
   }, [marqueRefus, e.type]);
 
   // Une réussite se fête, puis l'exercice suivant arrive ou la pierre est finie.

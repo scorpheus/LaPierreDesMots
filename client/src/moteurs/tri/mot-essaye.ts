@@ -10,10 +10,11 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { EtatTri } from '@pierre/partage';
 import { centreDuReceptacle } from '../commun/fentes.js';
+import { DUREE_ERREUR_MS } from '../commun/refus-nouveau.js';
 import type { VolDuJeton } from '../commun/fentes.js';
 
-/** Le temps de lire la phrase de Gobi et de regarder les lettres allumées. */
-const DUREE_DANS_LE_PANIER_MS = 2400;
+/** Le mot est vu dans le mauvais panier, puis il revient. */
+const DUREE_DANS_LE_PANIER_MS = DUREE_ERREUR_MS;
 
 export interface MotEssaye {
   readonly element: string;

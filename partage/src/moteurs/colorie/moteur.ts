@@ -32,7 +32,7 @@ import type {
   ResumeTentative
 } from '../types.js';
 import { DELAIS_AIDE, evaluerPeintureDepuisEtat } from './validation.js';
-import { aideDemandeeSuivante } from '../commun/aide.js';
+import { aideApresReussite, aideDemandeeSuivante, memeAide } from '../commun/aide.js';
 import { SCHEMA_CONTENU_COLORIE } from './schema-contenu.js';
 import type {
   ActionColorie,
@@ -218,7 +218,9 @@ function reduirePeindre(
       remplissages: { ...etat.remplissages, [region]: etat.couleurChoisie },
       dernierRefus: null,
       // L'aide affichée appartient à la consigne qui vient de se clore.
-      aide: decision.consigneSatisfaite ? null : etat.aide,
+      aide: decision.consigneSatisfaite
+        ? null
+        : aideApresReussite(etat.aide, (consignes[etat.indexConsigne]?.ciblesRestantes ?? []).map((c) => c.region)),
       termineMs: decision.exerciceTermine ? instant : etat.termineMs
     },
     instant
@@ -275,7 +277,8 @@ function reduire(
       // attendue brille). Plus rien ne monte tout seul.
       const niveau = aideLaPlusHaute(consigne.niveauAide, aideDemandeeSuivante(consigne.niveauAide));
       const demandee = aideLaPlusHaute(consigne.aideDemandee, niveau);
-      if (niveau === consigne.niveauAide && demandee === consigne.aideDemandee) return etat;
+      const aide = construireAide(niveau, consigne);
+      if (niveau === consigne.niveauAide && demandee === consigne.aideDemandee && memeAide(etat.aide, aide)) return etat;
       const majConsigne: EtatConsigne = {
         ...consigne,
         aideDemandee: demandee,
@@ -286,7 +289,7 @@ function reduire(
         ...etat,
         consignes: remplacerConsigne(etat.consignes, etat.indexConsigne, majConsigne),
         niveauAide: aideLaPlusHaute(etat.niveauAide, niveau),
-        aide: construireAide(niveau, majConsigne)
+        aide
       };
     }
 

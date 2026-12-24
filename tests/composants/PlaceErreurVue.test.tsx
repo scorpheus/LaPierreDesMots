@@ -94,7 +94,7 @@ describe('T84 — l’erreur se voit dans le décor', () => {
     expect(un(racine, '[data-pose-essai="lapin"]').getAttribute('data-zone-essai')).toBe('sur-pierre');
     expect(racine.querySelector('[data-pose="lapin"]')).toBeNull();
     expect(dites.at(-1)).toBe('Ici, le lapin est sur la pierre. Relis.');
-    await attendre(2700);
+    await attendre(510);
     expect(racine.querySelector('[data-pose-essai]')).toBeNull();
     expect(un(racine, '[data-element="lapin"]').getAttribute('data-essaye')).toBe('non');
     // La même erreur deux fois de suite se montre deux fois.

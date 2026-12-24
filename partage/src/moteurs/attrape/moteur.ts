@@ -19,8 +19,10 @@
 
 import {
   DELAIS_AIDE_PAR_DEFAUT,
+  aideApresReussite,
   aideLaPlusHaute,
   construireAide,
+  memeAide,
   niveauAideSuivant,
   progressionDepuisEtapes,
   relecturesDues,
@@ -166,7 +168,7 @@ function appliquerDecision(
           : { ...etat.acquis, [decision.acquis[0]]: decision.acquis[1] },
       dernierRefus: null,
       // L'aide affichée appartient à l'étape qui vient de se clore.
-      aide: decision.etapeSatisfaite ? null : etat.aide,
+      aide: decision.etapeSatisfaite ? null : aideApresReussite(etat.aide, etapes[etat.indexEtape]?.restantes ?? []),
       termineMs: decision.exerciceTermine ? instant : etat.termineMs,
     },
     instant,
@@ -276,7 +278,8 @@ export const moteurAttrape: Moteur<ContenuAttrape, EtatAttrape, ActionAttrape> =
         // l'écran, et le journal retenait quand même une aide jamais demandée. Deux défauts
         // signalés séparément par le père, une seule cause.
         const demandee = aideLaPlusHaute(etape.aideDemandee, 'indice');
-        if (niveau === etape.niveauAide && demandee === etape.aideDemandee) return etat;
+        const aide = construireAide(niveau, etape.restantes[0] ?? null, null);
+        if (niveau === etape.niveauAide && demandee === etape.aideDemandee && memeAide(etat.aide, aide)) return etat;
         const maj: EtatEtapeAttrape = {
           ...etape,
           niveauAide: niveau,
@@ -288,7 +291,7 @@ export const moteurAttrape: Moteur<ContenuAttrape, EtatAttrape, ActionAttrape> =
           ...etat,
           etapes: remplacer(etat.etapes, etat.indexEtape, maj),
           niveauAide: aideLaPlusHaute(etat.niveauAide, niveau),
-          aide: construireAide(niveau, maj.restantes[0] ?? null, null),
+          aide,
         };
       }
 

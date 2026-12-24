@@ -19,6 +19,7 @@ import { moteurAssemble } from '@partage/moteurs/assemble/moteur';
 import { moteurAttrape } from '@partage/moteurs/attrape/moteur';
 import { moteurColorie } from '@partage/moteurs/colorie/moteur';
 
+import { DUREE_ERREUR_MS } from '../../client/src/moteurs/commun/refus-nouveau.js';
 import { aleaDeTest, horlogeDeTest, lireJson, servicesDeTest } from '../configuration/preparation.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- trois moteurs, trois formes d'état */
@@ -102,7 +103,7 @@ describe('assemble', () => {
     expect(dit).toBe('Ici, tu lis « lapon ». Relis la phrase jaune.');
     expect(lu(racine.querySelector('[data-message-refus]')), 'une seule voix').toBe('');
     expect(racine.querySelector('[data-vol-du-mot]'), 'animations réduites').toBeNull();
-    attendre(2400);
+    attendre(DUREE_ERREUR_MS);
     expect(racine.querySelector('[data-bloc-essaye]')).toBeNull();
     expect(dit, 'la phrase reste jusqu’au geste suivant').not.toBeNull();
     fireEvent.click(un(racine, '[data-bloc="bloc-pin"]'));
@@ -194,7 +195,7 @@ describe('colorie', () => {
     expect(acquis(racine)).toBe('0');
     expect(dit).toBe('Tu mets du rouge. Quelle est la couleur dans la phrase ?');
     expect(lu(racine.querySelector('[data-rappel]')), 'une seule voix').toBe('');
-    attendre(2400);
+    attendre(DUREE_ERREUR_MS);
     expect(un(racine, PULL).getAttribute('fill')).toBe(vide);
     fireEvent.click(un(racine, '[data-godet="bleu"]'));
     fireEvent.keyDown(un(racine, PULL), { key: 'Enter' });

@@ -82,7 +82,7 @@ const AIDE_PAR_MOTEUR: Readonly<Partial<Record<CodeMoteur, { readonly indice: st
   assemble: memeAide('Prends l’étiquette bleue.'),
   attrape: memeAide('Attrape le mot entouré de bleu.'),
   chemin: memeAide('Va sur la case entourée de bleu.'),
-  chrono: memeAide('Prends l’image entourée de bleu.'),
+  chrono: memeAide('Prends la carte entourée de bleu.'),
   colorie: { indice: 'Relis la couleur. Touche encore, je te montre où.', demonstration: 'Colorie la partie qui brille.' },
   eclair: memeAide('Le bon mot est entouré de bleu.'),
   grave: memeAide('La bonne lettre est entourée de bleu.'),

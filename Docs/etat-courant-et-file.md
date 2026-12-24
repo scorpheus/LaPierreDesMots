@@ -17,6 +17,9 @@ validées par le parent (T70, T80 à T85 du [tableau des retours](tableau-retour
 direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, puis `0fa4f5c`, version `f1cbb94650cf626e`, et `83c952e`, version `aa56ee5df3a62d2d`, le 24 décembre, vérifiées sur le vrai site, sauvegarde ancienne reprise sans perte.
 Contrôlé : 3 868 tests Vitest, 423 mises en page de tablette, environ 690 parcours sur le nouveau client.
 Reste à faire :
+- **T88, refonte des jeux de français, en construction** (24 décembre). Les dix jeux de la page sont acceptés.
+  Détail : [la proposition](francais-refonte-proposition-2026-12-24.md).
+- T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :
   `parcours-place-premiere-image` (3 délais dépassés au chargement), `parcours-paires-*` (préparation de

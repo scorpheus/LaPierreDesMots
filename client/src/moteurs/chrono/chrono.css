@@ -266,6 +266,53 @@
   margin-block-end: 0;
 }
 
+/* ── Une histoire en phrases (T87) : ce qui est rangé se lit en haut, le reste est dessous ───── */
+
+[data-disposition-chrono] .chrono-scene[data-recit='phrases'] {
+  grid-template-rows: max-content max-content;
+  align-content: safe center;
+}
+
+[data-recit='phrases'] .chrono-fentes { gap: 0.35rem; }
+[data-recit='phrases'] .chrono-fente { border-radius: 0.75rem; }
+[data-recit='phrases'] .chrono-histoire { grid-row: 1; }
+[data-recit='phrases'] .chrono-vignettes { grid-row: 2; }
+
+/* Cinq phrases et l'histoire tiennent dans la scène couchée : la carte n'est pas plus haute que le doigt. */
+[data-recit='phrases'] .chrono-vignettes { gap: 0.6rem; }
+[data-recit='phrases'] .chrono-vignette { padding-block: 0.2rem; line-height: 1.35; }
+
+/* La carte partie ne laisse pas de trou entre celles qui restent. */
+[data-recit='phrases'] .chrono-porte-vignette:has(> [hidden]) { display: none; }
+
+[data-recit='phrases'] .chrono-fente[data-placee='oui'] {
+  flex: 1 0 100%;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 0.1rem 0.7rem;
+  border-width: 2px;
+  box-shadow: none;
+}
+
+[data-recit='phrases'] .chrono-fente__rang {
+  position: static;
+  flex: 0 0 auto;
+  order: -1;
+}
+
+/* Du texte à déchiffrer : police et corps de lecture du profil, comme sur la carte. */
+.chrono-fente__phrase {
+  min-inline-size: 0;
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps);
+  letter-spacing: var(--lecture-interlettrage);
+  word-spacing: var(--lecture-espacement-mots);
+  line-height: 1.45;
+}
+
 /* Place étroite (téléphone) : la scène garde une hauteur de jeu, la page défile. */
 @container scene (max-inline-size: 640px) {
   [data-moteur='chrono'] .disposition-moteur__scene {

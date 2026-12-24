@@ -149,3 +149,16 @@ export function construireAide(
   }
   return { niveau: 'demonstration', code: 'montre-cible', cible, texte };
 }
+
+/**
+ * L'aide après une bonne réponse (T87) : le repère quitte une réponse trouvée. Il reste s'il désigne
+ * encore quelque chose à faire. L'enfant redemande quand il veut ; le palier atteint, lui, ne bouge pas.
+ */
+export function aideApresReussite<A extends AideProposee>(aide: A | null, restantes: readonly string[]): A | null {
+  return aide === null || (aide.cible !== null && !restantes.includes(aide.cible)) ? null : aide;
+}
+
+/** Vrai si l'écran montre déjà cette aide-là : un nouvel appel n'a rien de plus à dire (T87). */
+export function memeAide(affichee: AideProposee | null, proposee: AideProposee | null): boolean {
+  return affichee?.cible === proposee?.cible && affichee?.niveau === proposee?.niveau && affichee?.texte === proposee?.texte;
+}

@@ -36,8 +36,10 @@ import type {
 import {
   DELAIS_AIDE_PAR_DEFAUT,
   aideDemandeeSuivante,
+  aideApresReussite,
   aideLaPlusHaute,
   construireAide,
+  memeAide,
   niveauAideSuivant,
   progressionDepuisEtapes,
   relecturesDues,
@@ -311,7 +313,7 @@ function reduireDeposer(etat: EtatPlace, point: Point, instant: number): EtatPla
       pointCourant: null,
       dernierRefus: null,
       // L'aide affichée appartient à la consigne qui vient de se clore.
-      aide: decision.consigneSatisfaite ? null : etat.aide,
+      aide: decision.consigneSatisfaite ? null : aideApresReussite(etat.aide, restants.map((d) => d.zone)),
       termineMs: decision.exerciceTermine ? instant : etat.termineMs,
     },
     instant,
@@ -391,7 +393,8 @@ function reduire(etat: EtatPlace, action: ActionPlace, contexte: ContexteMoteur)
       // sans cela la démonstration ne serait plus jamais atteinte.
       const niveau = aideLaPlusHaute(consigne.niveauAide, aideDemandeeSuivante(consigne.niveauAide));
       const demandee = aideLaPlusHaute(consigne.aideDemandee, niveau);
-      if (niveau === consigne.niveauAide && demandee === consigne.aideDemandee) return etat;
+      const aide = construireAide(niveau, cibleDeDemonstration(consigne), texteAidePlace(consigne, niveau));
+      if (niveau === consigne.niveauAide && demandee === consigne.aideDemandee && memeAide(etat.aide, aide)) return etat;
       const majConsigne: EtatConsignePlace = {
         ...consigne,
         aideDemandee: demandee,
@@ -403,11 +406,7 @@ function reduire(etat: EtatPlace, action: ActionPlace, contexte: ContexteMoteur)
         ...etat,
         consignes: remplacerConsigne(etat.consignes, etat.indexConsigne, majConsigne),
         niveauAide: aideLaPlusHaute(etat.niveauAide, niveau),
-        aide: construireAide(
-          niveau,
-          cibleDeDemonstration(majConsigne),
-          texteAidePlace(majConsigne, niveau),
-        ),
+        aide,
       };
     }
 

@@ -81,6 +81,22 @@ describe('une pierre du chemin', () => {
     expect(surFinie.mock.calls[0]![0]).toMatchObject({ terminee: true, erreurs, aideUtilisee: false });
   });
 
+  it.each(pierres)('$chemin, pierre $rang ($type) : juste après une erreur, l’enfant peut rejouer (T89)', ({ chemin, rang, type }) => {
+    envelopper(<EcranPierre chemin={chemin} rang={rang} stade="oeuf" surQuitter={vi.fn()} surFinie={vi.fn()} />);
+    let partie = creerPartieChemin(chemin, rang);
+    const faux = fausse(partie);
+    if (faux === null) return;
+    fireEvent.click(commande(faux));
+    partie = jouerChemin(partie, { type: 'toucher', valeur: faux });
+    // À la scie, la planche coupée doit d'abord revenir entière.
+    act(() => { vi.advanceTimersByTime(type === 'scie' ? 1000 : 500); });
+    const juste = prochainGeste(exerciceCourant(partie), partie.poses)!;
+    fireEvent.click(commande(juste));
+    partie = jouerChemin(partie, { type: 'toucher', valeur: juste });
+    expect(ecran().dataset['poses']).toBe(partie.poses.join('-'));
+    expect(ecran().dataset['refus']).toBe('non');
+  });
+
   it('Gobi aide en deux temps : une phrase, puis la bonne réponse entourée de bleu', () => {
     envelopper(<EcranPierre chemin="riviere" rang={0} stade="oeuf" surQuitter={vi.fn()} surFinie={vi.fn()} />);
     // Un bouton porte le bleu commun à tous les jeux, une zone de la scène son équivalent dessiné.

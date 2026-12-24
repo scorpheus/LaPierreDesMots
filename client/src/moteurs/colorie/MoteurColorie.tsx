@@ -18,6 +18,7 @@ import type { ProprietesMoteur } from '../types.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
+import { DUREE_ERREUR_MS } from '../commun/refus-nouveau.js';
 import { CadreColoriage } from './CadreColoriage.js';
 import { nuancierDansLOrdreCommun } from './nuancier.js';
 import { PaletteConsigne } from './PaletteConsigne.js';
@@ -29,7 +30,7 @@ import { reecrireLiensAssetsDuSvg } from '../../habillages/chargeur.js';
 const PERIODE_BATTEMENT_MS = 1000;
 
 /** T81 — le temps pendant lequel la couleur refusée reste visible sur la partie touchée. */
-const DUREE_ESSAI_MS = 2400;
+const DUREE_ESSAI_MS = DUREE_ERREUR_MS;
 
 /**
  * Le SVG d'habillage est un asset local du dépôt, servi par `urlAsset()` (`GET

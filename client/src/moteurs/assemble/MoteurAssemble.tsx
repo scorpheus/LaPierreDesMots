@@ -101,6 +101,7 @@ import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
 import './assemble.css';
 import type { VolDuJeton } from '../commun/fentes.js';
+import { DUREE_ERREUR_MS } from '../commun/refus-nouveau.js';
 import { ROLE_REPONSE } from '../../activite/Question.js';
 import { TexteColore } from '../../lecture/TexteColore.js';
 
@@ -141,7 +142,7 @@ const LARGEUR_GLYPHE = 0.66;
 const DUREE_VOL_MS = 320;
 
 /** T81 — le temps pendant lequel le bloc refusé reste montré dans la case où l'enfant l'a mis. */
-const DUREE_ESSAI_MS = 2400;
+const DUREE_ESSAI_MS = DUREE_ERREUR_MS;
 
 /** T81 — la dernière pose refusée : elle se voit dans sa case, puis le bloc revient. */
 interface EssaiDePose {

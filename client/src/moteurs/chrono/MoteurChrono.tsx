@@ -93,6 +93,9 @@ const PADDING_Y = 12;
 const BORDURE = 4;
 const CIBLE_MIN = 64;
 
+/** Une place à remplir dans une histoire en phrases : un numéro, rien à toucher (T87). */
+const COTE_NUMERO = 40;
+
 /** Côté minimal d'une image de contenu (`--socle-image-min`, contrat du socle S4). */
 const IMAGE_MIN = 96;
 
@@ -303,10 +306,13 @@ function FenteChrono({
       data-placee={placee ? 'oui' : 'non'}
       data-prochaine={prochaine ? 'oui' : 'non'}
       aria-label={placee ? `${String(rang)}. ${libelle}` : `Place ${String(rang)}`}
-      // La boîte est celle que la dérivation a réservée : elle ne bouge pas au remplissage.
-      style={{ inlineSize: `${String(boite.largeur)}px`, blockSize: `${String(boite.hauteur)}px` }}
+      // La boîte est celle que la dérivation a réservée : elle ne bouge pas au remplissage. Sauf une phrase
+      // rangée (T87) : elle prend toute la ligne, pour que l'enfant relise le début avant de choisir la suite.
+      style={sansImage && placee ? undefined : { inlineSize: `${String(boite.largeur)}px`, blockSize: `${String(boite.hauteur)}px` }}
     >
-      {placee && asset !== null ? (
+      {sansImage && placee ? (
+        <span className="chrono-fente__phrase"><TexteColore texte={libelle} /></span>
+      ) : placee && asset !== null ? (
         <img src={urlAsset(asset)} alt="" aria-hidden="true" draggable={false} />
       ) : (
         <span className="chrono-fente__numero" aria-hidden="true">{rang}</span>
@@ -601,7 +607,8 @@ export function MoteurChrono(
     const nb = Math.max(ordre.length, 1);
     // T62 (19 déc. 2026) : sans image, une case ne porte qu'un numéro. À la taille d'une image, les
     // cases sortaient de l'écran à l'horizontale (mesuré : 111 px de haut, 590 px pour 487 en 1100×700).
-    if (sansImage) return { largeur: CIBLE_MIN, hauteur: CIBLE_MIN };
+    // T87 : elle ne se touche pas non plus (la frise entière accueille) ; petite, elle laisse la place aux phrases.
+    if (sansImage) return { largeur: COTE_NUMERO, hauteur: COTE_NUMERO };
     const largeurDisponible = Math.max(cadre.largeur - 2 * MARGE - (nb - 1) * 10, CIBLE_MIN * nb);
     // Une fente garde son image 4:3 à 96 px au moins : si la ligne ne tient pas, elle passe à la ligne.
     const largeur = Math.max((IMAGE_MIN * 4) / 3, Math.min(168, Math.floor(largeurDisponible / nb)));
@@ -633,7 +640,7 @@ export function MoteurChrono(
       nombreDeVignettes: ordre.length,
       ecart: Number.parseFloat(getComputedStyle(zone).columnGap) || 0,
       habillageCarte,
-      imageACote: image.getBoundingClientRect().width,
+      imageACote: sansImage ? 0 : image.getBoundingClientRect().width,
       largeurTexte,
     };
     const largeurCarte = Math.ceil(largeurTexte + habillageCarte);
@@ -646,11 +653,12 @@ export function MoteurChrono(
       zone.style.setProperty('--chrono-largeur-carte', `${String(largeurCarte)}px`);
       return scene.scrollHeight <= scene.clientHeight + 1 && scene.scrollWidth <= scene.clientWidth + 1;
     };
-    let disposition = choisirDispositionChrono(mesures);
+    // T87 : une histoire en phrases est toujours une pile, l'histoire rangée au-dessus du reste.
+    let disposition = sansImage ? dispositionEnPile(mesures) : choisirDispositionChrono(mesures);
     let frise: PlaceDeLaFrise = 'dessous';
     // Des colonnes qui débordent en hauteur se rangent en pile.
     if (disposition === 'colonnes' && !appliquer('colonnes', 'dessous')) disposition = dispositionEnPile(mesures);
-    if (disposition !== 'colonnes' && !appliquer(disposition, 'dessous')) {
+    if (!sansImage && disposition !== 'colonnes' && !appliquer(disposition, 'dessous')) {
       // Scène plus large que haute : la frise à côté, si les vignettes y gardent leur largeur.
       const tient = appliquer(disposition, 'a-cote') && zone.clientWidth >= largeurDeLaPile(mesures, disposition);
       if (tient) frise = 'a-cote';
@@ -662,7 +670,7 @@ export function MoteurChrono(
         && avant.filet === filet
         ? avant
         : { disposition, frise, largeurCarte, filet });
-  }, [cadre.largeur, cadre.hauteur, reglages, empreinteLegendes, ordre.length, policesChargees, restants.length, boiteFente, hauteurPlateau]);
+  }, [cadre.largeur, cadre.hauteur, reglages, empreinteLegendes, ordre.length, policesChargees, restants.length, boiteFente, hauteurPlateau, sansImage]);
 
   // --- l'erreur se voit, Gobi dit ce qui vient avant (T81) --------------------
   const { refus, marque: marqueDuRefus } = useRefusNouveau(etat.dernierRefus);
@@ -726,7 +734,7 @@ export function MoteurChrono(
         data-frise-chrono={placeDesPhrases.frise}
         data-filet-defilement={placeDesPhrases.filet ? 'oui' : 'non'}
         scene={
-          <div ref={racine} className="chrono-scene">
+          <div ref={racine} className="chrono-scene" data-recit={sansImage ? 'phrases' : 'images'}>
             {/* T10 — le repère commun, affiché sous la consigne de l'écran : ce qui reste à
                 ranger, sans révéler l'image suivante. SANS « Étape n sur N » : le parent l'a
                 retiré le 3 septembre comme « compteur technique » (Docs/correctif-chronologies-

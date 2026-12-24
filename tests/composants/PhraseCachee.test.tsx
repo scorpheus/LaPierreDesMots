@@ -123,7 +123,7 @@ describe('T83 — la phrase se lit, se cache, se refait', () => {
     expect(dites.at(-1)).toBe('Une phrase commence par une majuscule.');
     // Gobi la dit : le pied ne l'écrit pas une seconde fois.
     expect(un(racine, '[data-refus-texte]').textContent).toBe('');
-    attendre(2500);
+    attendre(510);
     expect(racine.querySelector('[data-mot-essaye="oui"]')).toBeNull();
     expect(etatCourant.acquis[ordre[1] ?? '']).toBeUndefined();
     // L'explication reste tant que l'enfant n'a pas repris un mot.

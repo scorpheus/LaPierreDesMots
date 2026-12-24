@@ -13,6 +13,7 @@ import type { ContenuPhrase } from '@pierre/partage';
 
 import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
 import { urlAsset } from '../../api/client.js';
+import { DUREE_ERREUR_MS } from '../commun/refus-nouveau.js';
 
 export type MomentDePhrase = 'lire' | 'refaire' | 'regarder';
 
@@ -22,7 +23,7 @@ type Tableau = NonNullable<ContenuPhrase['consignes'][number]['tableau']>;
 export const DUREE_REGARD_MS = 2900;
 
 /** Le temps où un mot mal posé reste dans sa case, pour que l'enfant voie ce qu'il a fait. */
-export const DUREE_ESSAI_MS = 2400;
+export const DUREE_ESSAI_MS = DUREE_ERREUR_MS;
 
 const montre = (visible: boolean): { readonly visibility: 'visible' | 'hidden' } => ({
   visibility: visible ? 'visible' : 'hidden',
