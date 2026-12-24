@@ -27,7 +27,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots où tu entends le même son que dans « chat ».",
+          "texte": "Quel son entends-tu ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -35,15 +35,14 @@
             "mot-cochon"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "chat"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les autres mots où tu entends le même son que dans « chat ».",
+          "texte": "Quel son entends-tu ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -51,15 +50,14 @@
             "mot-mouche"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "chat"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les mots où tu entends le même son que dans « coq ».",
+          "texte": "Quel son entends-tu ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -67,15 +65,14 @@
             "mot-queue"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "coq"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les autres mots où tu entends le même son que dans « coq ».",
+          "texte": "Quel son entends-tu ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -83,15 +80,14 @@
             "mot-quatre"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "coq"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les mots où tu entends le même son que dans « photo ».",
+          "texte": "Quel son entends-tu ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -99,15 +95,14 @@
             "mot-dauphin"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "photo"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c6",
-          "texte": "Range les autres mots où tu entends le même son que dans « photo ».",
+          "texte": "Quel son entends-tu ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -115,15 +110,14 @@
             "mot-telephone"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "photo"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c7",
-          "texte": "Range les derniers mots.",
+          "texte": "Quel son entends-tu ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -131,9 +125,9 @@
             "mot-elephant"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "mot"
+            "son",
+            "entends",
+            "choisis"
           ]
         }
       ],

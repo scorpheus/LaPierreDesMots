@@ -44,9 +44,9 @@ it('ne propose pas robe à la manche de bol : même lettre mais autre segment', 
 
 it('annonce le nouveau chemin et sa nouvelle lettre sans répéter une longue consigne', () => {
   const { container } = render(<Harnais />);
-  expect(container.querySelector('[data-regle-courte]')?.textContent).toBe('Avec la lettre b');
+  expect(container.querySelector('[data-regle-courte]')?.textContent).toBe('Saute sur les mots avec la lettre b.');
   premiereEtape(container);
-  expect(container.querySelector('[data-regle-courte]')?.textContent).toBe('Avec la lettre d');
+  expect(container.querySelector('[data-regle-courte]')?.textContent).toBe('Saute sur les mots avec la lettre d.');
   // T10 — refait pour le repère commun : même exigences (annonce vivante, rang du chemin,
   // nouvelle lettre), et le changement est signalé par le cadre, plus par « Nouveau chemin ».
   // Le rang est dans le repère (barre de consigne) ; la règle reste près des cases.
@@ -57,7 +57,7 @@ it('annonce le nouveau chemin et sa nouvelle lettre sans répéter une longue co
   // La nouvelle lettre reste annoncée près des cases, dans une région vivante.
   const regle = container.querySelector('[data-annonce="chemin"]');
   expect(regle?.getAttribute('aria-live')).toBe('polite');
-  expect(regle?.querySelector('[data-regle-courte]')?.textContent).toBe('Avec la lettre d');
+  expect(regle?.querySelector('[data-regle-courte]')?.textContent).toBe('Saute sur les mots avec la lettre d.');
 });
 
 it('les anciennes coches ne marquent plus les réponses de la nouvelle lettre', () => {

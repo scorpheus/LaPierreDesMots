@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "main",
@@ -35,14 +35,14 @@
           ],
           "reponse": "mot-main",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "orage"
           ]
         },
         {
           "id": "c2",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "pain",
@@ -53,14 +53,14 @@
           ],
           "reponse": "mot-pain",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "orage"
           ]
         },
         {
           "id": "c3",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "lapin",
@@ -71,14 +71,14 @@
           ],
           "reponse": "mot-lapin",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "orage"
           ]
         },
         {
           "id": "c4",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "raisin",
@@ -89,14 +89,14 @@
           ],
           "reponse": "mot-raisin",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "orage"
           ]
         },
         {
           "id": "c5",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "sapin",
@@ -107,9 +107,9 @@
           ],
           "reponse": "mot-sapin",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "orage"
           ]
         }
       ],

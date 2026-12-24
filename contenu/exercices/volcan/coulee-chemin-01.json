@@ -26,7 +26,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Marche sur les mots où tu entends le même son que dans « fille ».",
+          "texte": "Saute sur les mots avec le son de « fille ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-fille",
@@ -36,15 +36,15 @@
             "case-famille"
           ],
           "motsCles": [
-            "marche",
-            "mot",
+            "saute",
+            "mots",
             "son",
             "fille"
           ]
         },
         {
           "id": "c2",
-          "texte": "Marche sur les mots où tu n'entends pas le même son que dans « fille ».",
+          "texte": "Saute sur les mots sans le son de « fille ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-balle",
@@ -54,15 +54,16 @@
             "case-pile"
           ],
           "motsCles": [
-            "marche",
-            "mot",
+            "saute",
+            "mots",
+            "sans",
             "son",
             "fille"
           ]
         },
         {
           "id": "c3",
-          "texte": "Marche sur les mots où tu entends le même son que dans « montagne ».",
+          "texte": "Saute sur les mots avec le son de « montagne ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-montagne",
@@ -72,8 +73,8 @@
             "case-agneau"
           ],
           "motsCles": [
-            "marche",
-            "mot",
+            "saute",
+            "mots",
             "son",
             "montagne"
           ]

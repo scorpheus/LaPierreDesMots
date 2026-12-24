@@ -46,9 +46,9 @@
           ],
           "dessin": {
             "asset": "assets/compagnons/plume.png",
-            "x": 58,
-            "bas": 70,
-            "largeur": 11
+            "x": 62,
+            "bas": 57,
+            "largeur": 10
           }
         },
         {
@@ -86,7 +86,13 @@
           "aRelire": [
             "Alors Gobi trouve une luciole sous une feuille.",
             "Il la porte dans sa main."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/decoupes/luciole-jaune.webp",
+            "x": 49,
+            "bas": 42,
+            "largeur": 9
+          }
         },
         {
           "id": "c4",
@@ -104,7 +110,13 @@
           ],
           "aRelire": [
             "La luciole danse sur le livre."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/coffre/objets/livre-cite.png",
+            "x": 50,
+            "bas": 57,
+            "largeur": 11
+          }
         },
         {
           "id": "c5",
@@ -126,9 +138,9 @@
           ],
           "dessin": {
             "asset": "assets/mathematiques/chemins/gobi-joie.webp",
-            "x": 38,
-            "bas": 70,
-            "largeur": 13
+            "x": 36,
+            "bas": 57,
+            "largeur": 11
           }
         }
       ],

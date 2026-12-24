@@ -17,8 +17,10 @@ validées par le parent (T70, T80 à T85 du [tableau des retours](tableau-retour
 direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, puis `0fa4f5c`, version `f1cbb94650cf626e`, et `83c952e`, version `aa56ee5df3a62d2d`, le 24 décembre, vérifiées sur le vrai site, sauvegarde ancienne reprise sans perte.
 Contrôlé : 3 868 tests Vitest, 423 mises en page de tablette, environ 690 parcours sur le nouveau client.
 Reste à faire :
-- **T88, refonte des jeux de français, en construction** (24 décembre). Les dix jeux de la page sont acceptés.
-  Détail : [la proposition](francais-refonte-proposition-2026-12-24.md).
+- **T88 (jeux de français refaits) et T91 (chaudron)** : faits, à revoir par le parent, qui a demandé la mise en ligne
+  du tout le 24 décembre. Contrat : [la refonte](contrat-refonte-francais-2026-12-24.md). Les 194 clips qui disaient
+  d'anciennes consignes sont retirés du manifeste (fichiers gardés dans `bac-a-sable/archives-audio-2026-12-24/`).
+  Reste : la vérification complète en fin de séance, et les références visuelles à valider avant de pousser `main`.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :

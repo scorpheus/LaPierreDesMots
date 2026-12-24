@@ -26,7 +26,7 @@
         {
           "id": "c1",
           "mot": "rouge",
-          "texte": "Retrouve le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
@@ -37,15 +37,15 @@
           ],
           "reponse": "luciole-rouge",
           "motsCles": [
-            "touche",
-            "luciole",
-            "couleur"
+            "trouve",
+            "mot",
+            "noir"
           ]
         },
         {
           "id": "c2",
           "mot": "bleu",
-          "texte": "Retrouve le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
@@ -56,15 +56,15 @@
           ],
           "reponse": "luciole-bleue",
           "motsCles": [
-            "touche",
-            "luciole",
-            "couleur"
+            "trouve",
+            "mot",
+            "noir"
           ]
         },
         {
           "id": "c3",
           "mot": "vert",
-          "texte": "Retrouve le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
@@ -75,15 +75,15 @@
           ],
           "reponse": "luciole-verte",
           "motsCles": [
-            "touche",
-            "luciole",
-            "couleur"
+            "trouve",
+            "mot",
+            "noir"
           ]
         },
         {
           "id": "c4",
           "mot": "jaune",
-          "texte": "Retrouve le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
@@ -94,15 +94,15 @@
           ],
           "reponse": "luciole-jaune",
           "motsCles": [
-            "touche",
-            "luciole",
-            "couleur"
+            "trouve",
+            "mot",
+            "noir"
           ]
         },
         {
           "id": "c5",
           "mot": "rose",
-          "texte": "Retrouve le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
@@ -113,15 +113,15 @@
           ],
           "reponse": "luciole-rose",
           "motsCles": [
-            "touche",
-            "luciole",
-            "couleur"
+            "trouve",
+            "mot",
+            "noir"
           ]
         },
         {
           "id": "c6",
           "mot": "brun",
-          "texte": "Retrouve le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
@@ -132,9 +132,9 @@
           ],
           "reponse": "luciole-brune",
           "motsCles": [
-            "touche",
-            "luciole",
-            "couleur"
+            "trouve",
+            "mot",
+            "noir"
           ]
         }
       ],

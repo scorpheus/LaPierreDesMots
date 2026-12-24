@@ -7,7 +7,7 @@
  * Pourquoi un spec à part : la garde du socle (`tests/qualite/socle-activite.spec.ts`) et
  * `parcours-attrape-accessibilite.spec.ts` ouvrent l'exercice comme toute la suite, animations
  * COUPÉES (`sauterAnimations`, `reducedMotion: 'reduce'`). Or la tablette du parent joue avec
- * les animations : chaque cible dérive, et le moteur lui réserve une marge de dérive. Mesuré par
+ * les animations : chaque cible dérivait, et le moteur lui réservait une marge de dérive. Mesuré par
  * l'orchestrateur le 18 déc. : E59 défile de 198 px en portrait et 615 px en paysage, E35 et E51
  * de 28 px en paysage, alors que la garde reste verte.
  *
@@ -18,7 +18,9 @@
  *   2. chaque cible encore à prendre entièrement dans l'écran ET dans la zone de jeu (la zone
  *      rogne ce qui la dépasse : une cible rognée est une cible qu'on ne voit pas) ;
  *   3. aucune cible n'en recouvre une autre ;
- *   4. en portrait, pas de trou : aucune bande horizontale vide de plus d'un quart de la zone.
+ *   4. en portrait, pas de trou : aucune bande horizontale vide de plus d'un quart de la zone ;
+ *   5. (T88, 24 déc.) le mot ne bouge plus : seul son habit remue derrière lui. Aucun bouton ne change de
+ *      place, ni d'un instant à l'autre, ni quand un voisin est pris, et aucun ne passe sous la récolte.
  * Puis il prend les bonnes cibles de l'étape par un vrai toucher, jusqu'à la fin.
  */
 import type { Page } from '@playwright/test';
@@ -46,6 +48,9 @@ interface Mesure {
   readonly horsZone: readonly string[];
   readonly recouvrements: readonly string[];
   readonly plusGrandTrou: number;
+  /** Le milieu de chaque cible, dans la zone : il ne doit jamais changer pendant le jeu. */
+  readonly places: Readonly<Record<string, string>>;
+  readonly sousLaRecolte: readonly string[];
   /** Ce qui aide à lire un défilement : régime de la grille, hauteurs de la scène et de la zone. */
   readonly diagnostic: string;
 }
@@ -86,6 +91,10 @@ async function mesurer(page: Page, phase: number): Promise<Mesure> {
       r.top < Math.max(zone.top, 0) - 1 || r.bottom > Math.min(zone.bottom, innerHeight) + 1 ||
       r.left < Math.max(zone.left, 0) - 1 || r.right > Math.min(zone.right, innerWidth) + 1)
       .map(({ id, r }) => `${id} [${r.left.toFixed(0)},${r.top.toFixed(0)} → ${r.right.toFixed(0)},${r.bottom.toFixed(0)}]`);
+    const recolte = document.querySelector('[data-recolte]')?.getBoundingClientRect();
+    const sousLaRecolte = recolte === undefined ? [] : cibles.filter(({ r }) => r.bottom > recolte.top + 1).map(({ id }) => id);
+    const places = Object.fromEntries(cibles.map(({ id, r }) =>
+      [id, `${((r.left + r.right) / 2 - zone.left).toFixed(0)},${((r.top + r.bottom) / 2 - zone.top).toFixed(0)}`]));
     const recouvrements: string[] = [];
     for (let i = 0; i < cibles.length; i += 1) {
       for (let j = i + 1; j < cibles.length; j += 1) {
@@ -130,6 +139,8 @@ async function mesurer(page: Page, phase: number): Promise<Mesure> {
       horsZone,
       recouvrements,
       plusGrandTrou: zone.height === 0 ? 1 : plusGrandTrou / zone.height,
+      places,
+      sousLaRecolte,
       diagnostic,
     };
   }, phase);
@@ -186,11 +197,12 @@ for (const format of FORMATS) {
       await mesurer(page, 0);
       await attendreGeometrieStable(page);
       const moteur = page.locator('[data-moteur="attrape"]');
-      await expect(moteur.locator('[data-derive="oui"]').first(), 'la tablette joue avec la dérive des cibles').toBeAttached();
+      await expect(moteur.locator('[data-derive="oui"]').first(), 'la tablette joue avec les habits qui remuent').toBeAttached();
 
       const reponse = await page.request.get(`/api/contenu/noeuds/${fiche.id}`);
       const consignes = (await reponse.json()).exercice.jeu.contenu.consignes as { aAttraper: string[] }[];
       const defauts: string[] = [];
+      const depart = (await mesurer(page, 0)).places;
       for (const [rang, consigne] of consignes.entries()) {
         for (const phase of [0, 0.25, 0.5, 0.75]) {
           const m = await mesurer(page, phase);
@@ -199,6 +211,9 @@ for (const format of FORMATS) {
           if (m.sousDefilements.length > 0) defauts.push(`${ici} : sous-défilement ${m.sousDefilements.join(' | ')}`);
           if (m.horsZone.length > 0) defauts.push(`${ici} : cibles hors de la zone ou de l'écran ${m.horsZone.join(', ')} (zone ${JSON.stringify(m.zone)})`);
           if (m.recouvrements.length > 0) defauts.push(`${ici} : cibles qui se recouvrent ${m.recouvrements.join(', ')}`);
+          if (m.sousLaRecolte.length > 0) defauts.push(`${ici} : cibles sous la récolte ${m.sousLaRecolte.join(', ')}`);
+          const bougees = Object.entries(m.places).filter(([id, place]) => depart[id] !== place).map(([id, place]) => `${id} ${depart[id] ?? '?'} → ${place}`);
+          if (bougees.length > 0) defauts.push(`${ici} : des mots ont bougé ${bougees.join(', ')}`);
           if (rang === 0 && phase === 0) {
             // Une ligne lisible dans le journal : quel ajustement le moteur a dû prendre.
             // L'ordre tiré se journalise aussi : c'est lui qui distinguait la campagne du test seul.

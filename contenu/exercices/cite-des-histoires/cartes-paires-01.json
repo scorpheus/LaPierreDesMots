@@ -30,7 +30,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Trouve la phrase et son image.",
+          "texte": "Lis la phrase. Relie-la à son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -38,14 +38,14 @@
             "paire-ecole"
           ],
           "motsCles": [
-            "trouve",
             "phrase",
+            "relie",
             "image"
           ]
         },
         {
           "id": "c2",
-          "texte": "Trouve une autre phrase et son image.",
+          "texte": "Lis la phrase. Relie-la à son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -53,14 +53,14 @@
             "paire-cahier"
           ],
           "motsCles": [
-            "trouve",
             "phrase",
+            "relie",
             "image"
           ]
         },
         {
           "id": "c3",
-          "texte": "Trouve les phrases et les images.",
+          "texte": "Lis la phrase. Relie-la à son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -68,14 +68,14 @@
             "paire-matin"
           ],
           "motsCles": [
-            "trouve",
             "phrase",
+            "relie",
             "image"
           ]
         },
         {
           "id": "c4",
-          "texte": "Trouve les dernières phrases et les images.",
+          "texte": "Lis la phrase. Relie-la à son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -83,8 +83,8 @@
             "paire-livre"
           ],
           "motsCles": [
-            "trouve",
             "phrase",
+            "relie",
             "image"
           ]
         }

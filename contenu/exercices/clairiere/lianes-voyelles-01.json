@@ -15,39 +15,39 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Suis le chemin des mots avec la lettre a.",
+          "texte": "Saute sur les mots avec la lettre a.",
           "forme": "imperative",
           "audio": null,
           "depart": "depart-arbre",
           "parcours": ["case-chat", "case-papa", "case-lac"],
-          "motsCles": ["suis", "mots", "lis"]
+          "motsCles": ["saute", "mots", "lettre"]
         },
         {
           "id": "c2",
-          "texte": "Suis le chemin des mots avec la lettre i.",
+          "texte": "Saute sur les mots avec la lettre i.",
           "forme": "imperative",
           "audio": null,
           "depart": "depart-arbre",
           "parcours": ["case-lit", "case-midi", "case-riz"],
-          "motsCles": ["suis", "mots", "lis"]
+          "motsCles": ["saute", "mots", "lettre"]
         },
         {
           "id": "c3",
-          "texte": "Suis le chemin des mots avec la lettre o.",
+          "texte": "Saute sur les mots avec la lettre o.",
           "forme": "imperative",
           "audio": null,
           "depart": "depart-arbre",
           "parcours": ["case-dos", "case-moto", "case-pot"],
-          "motsCles": ["suis", "mots", "lis"]
+          "motsCles": ["saute", "mots", "lettre"]
         },
         {
           "id": "c4",
-          "texte": "Suis le chemin des mots avec la lettre u.",
+          "texte": "Saute sur les mots avec la lettre u.",
           "forme": "imperative",
           "audio": null,
           "depart": "depart-arbre",
           "parcours": ["case-mur", "case-lune", "case-jus"],
-          "motsCles": ["suis", "mots", "lis"]
+          "motsCles": ["saute", "mots", "lettre"]
         }
       ],
       "cases": [

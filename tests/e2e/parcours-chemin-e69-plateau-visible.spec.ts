@@ -7,19 +7,12 @@
  * tout tient dans l'écran de la tablette, aucun texte rogné, et une longue phrase ne prend pas la
  * place du jeu.
  *
- * Ce que « voir l'exercice » veut dire ici, mesurablement : sur les deux formats tablette du banc
- * (800 × 1100 et 1100 × 700), le chemin garde la forme que l'auteur a dessinée (4 colonnes, une
- * étape par rangée, au lieu de 2 ou 3 colonnes qui le cassent), il tient sans défilement ni filet,
- * aucune phrase n'est rognée, aucun pont n'en recouvre un autre, les phrases des ponts sont
- * écrites plus petit que le corps de lecture du profil (« des textes trop gros »), le panneau de
- * la règle reste sous un quart de la hauteur du moteur, et les ponts couvrent au plus 65 % du
- * moteur.
- *
- * Mesuré avant le correctif (corps 27 px) : 1100 × 700 — grille de 2 colonnes, plateau réduit à
- * 8 ponts, filet de défilement ouvert, 2 ponts hors de l'écran, ponts sur 79 % du moteur ;
- * 800 × 1100 — 2 colonnes, plateau réduit, 56 %. Après (corps des ponts 19 px) : 4 colonnes,
- * 12 ponts, aucun filet, 60 % et 43 %. Le plafond de 65 % est une garde de non-régression, pas un
- * idéal : douze phrases à lire tiennent difficilement sous la moitié d'une tablette.
+ * Réécrit pour T88 (24 déc. 2026) : la grille de douze ponts a disparu. Gobi est sur le pont, entre les
+ * deux tours, et les phrases à choisir sont des livres ouverts sur la place. « Voir l'exercice » veut donc
+ * dire, sur les deux formats tablette du banc : Gobi, « Départ » et « Maison » sont dans l'écran, les
+ * livres aussi, sans défiler ; aucune phrase n'est rognée, aucun livre n'en recouvre un autre ni ne
+ * recouvre Gobi ; les phrases sont écrites plus petit que le corps du profil (« des textes trop gros ») ;
+ * la règle reste sous un quart du moteur, et les livres couvrent au plus 40 % (l'ancien plafond : 65 %).
  */
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -36,7 +29,7 @@ const FORMATS = [
 const JOURNAL = resolve('bac-a-sable', 'chantier-fr', 'phrase-chemin', 'mesures-e69.jsonl');
 
 for (const format of FORMATS) {
-  test(`E69 — le chemin des ponts reste visible — ${format.nom}`, async ({ page }) => {
+  test(`E69 — Gobi, le pont et les phrases restent visibles — ${format.nom}`, async ({ page }) => {
     await page.setViewportSize({ width: format.width, height: format.height });
     const prenom = 'PontsE69';
     await appliquerReglagesLectureReels(page, prenom);
@@ -48,7 +41,7 @@ for (const format of FORMATS) {
     const m = await moteur.evaluate((racine) => {
       const cadre = racine.getBoundingClientRect();
       const panneau = racine.querySelector('[data-message-chemin="oui"]')!.getBoundingClientRect();
-      const boutons = [...racine.querySelectorAll<HTMLElement>('button[data-case]')];
+      const boutons = [...racine.querySelectorAll<HTMLElement>('.chemin__livres button[data-case]')];
       const boites = boutons.map((b) => b.getBoundingClientRect());
       const T = 1;
       let chevauchements = 0;
@@ -57,26 +50,28 @@ for (const format of FORMATS) {
         if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > T
           && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > T) chevauchements += 1;
       }
-      // Le texte de la case (son enfant direct, hors écriteau « Départ » et coche) tient dans la case.
+      // Le texte du livre tient dans le livre.
       const rognees = boutons.filter((b) => [...b.children].some((s) => {
-        if (s.classList.contains('chemin__depart') || s.classList.contains('chemin__coche')) return false;
         const r = s.getBoundingClientRect(); const c = b.getBoundingClientRect();
         return s.scrollWidth > s.clientWidth + T || r.left < c.left - T || r.right > c.right + T || r.top < c.top - T || r.bottom > c.bottom + T;
       })).length;
-      const horsEcran = boites.filter((r) => r.top < -T || r.left < -T || r.bottom > innerHeight + T || r.right > innerWidth + T).length;
+      const gobi = racine.querySelector('[data-pion-marqueur] img')!.getBoundingClientRect();
+      const reperes = [gobi, ...['[data-depart="oui"]', '.chemin__maison', '.chemin__plateau']
+        .map((s) => racine.querySelector(s)!.getBoundingClientRect())];
+      const dehors = (r: DOMRect): boolean => r.top < -T || r.left < -T || r.bottom > innerHeight + T || r.right > innerWidth + T;
+      const horsEcran = boites.filter(dehors).length;
+      const surGobi = boites.filter((r) => r.left < gobi.right - T && r.right > gobi.left + T && r.top < gobi.bottom - T && r.bottom > gobi.top + T).length;
       const surfaceCases = boites.reduce((s, r) => s + r.width * r.height, 0);
       const premier = boutons[0];
       return {
-        disposition: racine.querySelector('[data-plateau="cases"]')?.getAttribute('data-disposition'),
-        colonnes: (racine.querySelector<HTMLElement>('.chemin')?.style.getPropertyValue('--chemin-colonnes') ?? '').trim(),
-        corpsProfil: (racine.querySelector<HTMLElement>('.chemin')?.style.getPropertyValue('--lecture-corps') ?? '').trim(),
-        reduit: racine.getAttribute('data-plateau-reduit'),
-        filet: racine.getAttribute('data-filet-defilement'),
-        serre: racine.querySelector('.chemin')?.getAttribute('data-serre'),
+        corpsProfil: getComputedStyle(document.documentElement).getPropertyValue('--lecture-corps').trim(),
         cases: boites.length,
         chevauchements,
         rognees,
         horsEcran,
+        reperesHorsEcran: reperes.filter(dehors).length,
+        hauteurGobi: Math.round(gobi.height),
+        surGobi,
         defilementPage: document.scrollingElement!.scrollHeight - innerHeight,
         cadre: [Math.round(cadre.width), Math.round(cadre.height)],
         hauteurPanneau: Math.round(panneau.height),
@@ -89,15 +84,17 @@ for (const format of FORMATS) {
     mkdirSync(resolve('bac-a-sable', 'chantier-fr', 'phrase-chemin'), { recursive: true });
     appendFileSync(JOURNAL, `${JSON.stringify({ format: format.nom, ...m })}\n`);
 
-    expect(m.cases, 'les ponts de la première étape sont affichés').toBeGreaterThan(0);
+    expect(m.cases, 'une phrase juste et au moins une autre').toBeGreaterThanOrEqual(2);
     expect(m.rognees, 'aucune phrase rognée').toBe(0);
-    expect(m.chevauchements, 'aucun pont sur un autre').toBe(0);
-    expect(m.horsEcran, 'tous les ponts dans l’écran, sans défiler').toBe(0);
-    expect(m.filet, 'pas de défilement de filet').toBe('non');
-    expect(m.disposition === 'libre' || m.colonnes === '4', 'le chemin garde ses 4 colonnes, une étape par rangée').toBe(true);
-    expect(parseFloat(m.corpsCase ?? '0'), 'les phrases des ponts plus petites que le corps de lecture')
+    expect(m.chevauchements, 'aucun livre sur un autre').toBe(0);
+    expect(m.horsEcran, 'tous les livres dans l’écran').toBe(0);
+    expect(m.reperesHorsEcran, 'Gobi, Départ, Maison et le lieu dans l’écran').toBe(0);
+    expect(m.defilementPage, 'sans défiler').toBeLessThanOrEqual(1);
+    expect(m.hauteurGobi, 'Gobi se voit').toBeGreaterThanOrEqual(48);
+    expect(m.surGobi, 'aucun livre sur Gobi').toBe(0);
+    expect(parseFloat(m.corpsCase ?? '0'), 'les phrases des livres plus petites que le corps de lecture')
       .toBeLessThan(parseFloat(m.corpsProfil));
     expect(m.partPanneau, 'le panneau de la règle ne mange pas l’exercice').toBeLessThanOrEqual(0.25);
-    expect(m.partCases, 'les phrases ne couvrent pas le plateau (avant : 79 %)').toBeLessThanOrEqual(0.65);
+    expect(m.partCases, 'les phrases ne couvrent pas le lieu').toBeLessThanOrEqual(0.4);
   });
 }

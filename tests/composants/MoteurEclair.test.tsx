@@ -15,8 +15,8 @@
  */
 import { useCallback, useState } from 'react';
 import type { ReactElement } from 'react';
-import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import Ajv2020 from 'ajv/dist/2020.js';
 
 import { moteurEclair } from '@partage/moteurs/eclair/moteur';
@@ -176,6 +176,11 @@ function taper(racine: HTMLElement, selecteurs: readonly string[]): void {
   }
 }
 
+/** Le geste de la lampe : un premier toucher éclaire le mot, le second le choisit. */
+function choisir(racine: HTMLElement, option: string): void {
+  taper(racine, [`[data-option="${option}"]`, `[data-option="${option}"]`]);
+}
+
 function harnais(racine: HTMLElement): HTMLElement {
   const noeud = racine.querySelector<HTMLElement>('[data-harnais="oui"]');
   expect(noeud).not.toBeNull();
@@ -201,7 +206,7 @@ describe('moteur eclair', () => {
 
   it('bonne réponse : l’étape avance, aucune erreur, aucun écran d’échec', () => {
     const { container } = render(<Harnais />);
-    taper(container, ['[data-option="opt-roue"]']);
+    choisir(container, 'opt-roue');
     const h = harnais(container);
     expect(h.getAttribute('data-erreurs')).toBe('0');
     expect(h.getAttribute('data-etapes-finies')).toBe('1');
@@ -211,7 +216,7 @@ describe('moteur eclair', () => {
 
   it('mauvaise réponse : une erreur comptée, rien de rouge, la tentative reste réussie', () => {
     const { container } = render(<Harnais />);
-    taper(container, ['[data-option="opt-rue"]']);
+    choisir(container, 'opt-rue');
     const h = harnais(container);
     expect(h.getAttribute('data-erreurs')).toBe('1');
     expect(h.getAttribute('data-reussi')).toBe('true');
@@ -236,7 +241,8 @@ describe('moteur eclair', () => {
 
   it('double-tap : le second appui ne compte aucune erreur', () => {
     const { container } = render(<Harnais />);
-    taper(container, ['[data-option="opt-roue"]', '[data-option="opt-roue"]']);
+    choisir(container, 'opt-roue');
+    choisir(container, 'opt-roue');
     expect(harnais(container).getAttribute('data-erreurs')).toBe('0');
   });
 
@@ -248,249 +254,113 @@ describe('moteur eclair', () => {
     expect(h.getAttribute('data-aide-resume')).toBe('aucune');
   });
 
-  /**
-   * ════════════════════════════════════════════════════════════════════════════════════════
-   * « QUAND JE CLIQUE SUR REVOIR, ÇA NE FAIT RIEN » — trouvé en JOUANT, le 2026-08-03.
-   *
-   * Le mot s'affiche 1,4 à 1,8 s puis disparaît ; « Revoir » doit le remontrer, gratuitement
-   * et sans limite (R15). Il ne le remontrait jamais :
-   *
-   *     eclairVisible = etat.finExpositionMs === null
-   *
-   * `finExposition` fixe cette date UNE SEULE FOIS — volontairement, c'est l'origine de la
-   * latence de reconnaissance (D18) — et `revoirEclair` n'incrémentait qu'un compteur. Une
-   * fois le mot disparu, il l'était pour toujours.
-   *
-   * `grep -rln revoirEclair tests/` ne rendait AUCUN fichier de recette : ce bouton n'était
-   * exercé par rien. Les trois cas voisins tapent « ecouter » et « aide » et vérifient les
-   * compteurs ; aucun ne vérifiait qu'un contrôle FAIT ce qu'il annonce.
-   *
-   * Ce cas mesure donc l'effet VISIBLE — le plateau réaffiche-t-il le mot ? — et non l'état
-   * interne, qui était juste depuis le début.
-   * ════════════════════════════════════════════════════════════════════════════════════════
-   */
-  it('LE DÉFAUT — « Revoir » réaffiche vraiment le mot, il ne compte pas seulement les revues', () => {
-    vi.useFakeTimers();
-    try {
-      const { container } = render(<Harnais />);
-      const visible = (): string | null =>
-        container.querySelector('[data-plateau="eclair"]')?.getAttribute('data-visible') ?? null;
+  // ------------------------------------------------------------------ T88 : la lampe dans la nuit
 
-      // ⚠ CE CAS A CHANGÉ AVEC R11, ET C'EST UNE DÉCISION, PAS UNE RÉGRESSION.
-      //
-      // Il exigeait le mot visible DÈS L'ARRIVÉE. C'était le comportement, et c'était le
-      // défaut : « rien n'annonçait le mot », donc l'enfant qui lisait encore la consigne
-      // ratait l'éclair sans que rien ne le lui dise. Une durée d'exposition n'a de sens que
-      // si l'on regardait au moment où elle court.
-      //
-      // L'éclair attend maintenant que l'enfant tape « Prêt ? ». L'assertion est donc
-      // RETOURNÉE : elle exige le silence avant le tap, et le mot après.
-      expect(visible(), 'l’éclair ne doit PAS partir avant que l’enfant soit prêt').toBe('non');
-      expect(
-        container.querySelector('[data-action="pret"]'),
-        'sans porte, l’enfant ne peut pas rater l’éclair « en connaissance de cause »'
-      ).not.toBeNull();
+  const option = (racine: HTMLElement, id: string): HTMLElement =>
+    racine.querySelector<HTMLElement>(`[data-option="${id}"]`) as HTMLElement;
 
-      taper(container, ['[data-action="pret"]']);
-      expect(visible(), 'après le tap, le mot part').toBe('oui');
+  it('le premier toucher éclaire le mot sans le juger, le second le choisit', () => {
+    const { container } = render(<Harnais />);
+    expect(container.querySelector('[data-eclairee="oui"]'), 'au départ, aucun mot n’est éclairé').toBeNull();
+    fireEvent.pointerDown(option(container, 'opt-rue'));
+    fireEvent.click(option(container, 'opt-rue'));
+    expect(option(container, 'opt-rue').getAttribute('data-eclairee')).toBe('oui');
+    expect(harnais(container).getAttribute('data-erreurs')).toBe('0');
 
-      // Bien au-delà de l'exposition la plus longue du contenu livré (1 800 ms).
-      act(() => {
-        vi.advanceTimersByTime(5000);
-      });
-      expect(visible(), 'le mot doit disparaître : c’est tout l’objet de l’éclair').toBe('non');
+    // Passer à l'autre mot l'éclaire à son tour : rien n'est choisi par ricochet.
+    fireEvent.pointerDown(option(container, 'opt-roue'));
+    fireEvent.click(option(container, 'opt-roue'));
+    expect(option(container, 'opt-roue').getAttribute('data-eclairee')).toBe('oui');
+    expect(option(container, 'opt-rue').getAttribute('data-eclairee')).toBe('non');
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('0');
 
-      taper(container, ['[data-action="revoir"]']);
-      expect(
-        visible(),
-        'AVANT CORRECTION le plateau restait « non » pour toujours : le bouton ne faisait rien'
-      ).toBe('oui');
-
-      // Et il redisparaît : « Revoir » remontre l'éclair, il ne le fige pas à l'écran — sans
-      // quoi l'exercice cesserait d'être un exercice de lecture rapide.
-      act(() => {
-        vi.advanceTimersByTime(5000);
-      });
-      expect(visible(), 'le mot revu doit repartir comme le premier').toBe('non');
-    } finally {
-      vi.useRealTimers();
-    }
+    fireEvent.pointerDown(option(container, 'opt-roue'));
+    fireEvent.click(option(container, 'opt-roue'));
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
   });
 
-  it('la commande pour voir le mot est séparée des réponses et du panneau du mot', () => {
-    vi.useFakeTimers();
-    try {
-      const { container } = render(<Harnais />);
-      const plateau = container.querySelector('[data-plateau="eclair"]');
-      const commande = container.querySelector('[data-plateau="commande-eclair"]');
-      const etape = container.querySelector('[data-regle-du-moment="eclair"]');
-      const controles = container.querySelector('[data-plateau="controles"]');
-
-      expect(commande?.querySelector('[data-action="pret"]')).not.toBeNull();
-      // T30 — la phrase de l'étape est la règle du moment, sur sa rangée au-dessus de la scène ;
-      // la commande reste seule dans sa bande, hors des réponses.
-      expect(etape).not.toBeNull();
-      expect(commande?.parentElement?.contains(etape)).toBe(false);
-      expect(commande?.parentElement?.classList.contains('eclair-barre-superieure')).toBe(true);
-      expect(plateau?.querySelector('[data-action="pret"]')).toBeNull();
-      expect(controles?.querySelector('[data-action="pret"]')).toBeNull();
-
-      taper(container, ['[data-action="pret"]']);
-      expect(plateau?.getAttribute('data-visible')).toBe('oui');
-
-      act(() => {
-        vi.advanceTimersByTime(5000);
-      });
-      expect(commande?.querySelector('[data-action="revoir"]')).not.toBeNull();
-      expect(plateau?.querySelector('[data-action="revoir"]')).toBeNull();
-      expect(controles?.querySelector('[data-action="revoir"]')).toBeNull();
-    } finally {
-      vi.useRealTimers();
-    }
+  it('la souris éclaire en passant : un clic suffit alors', () => {
+    const { container } = render(<Harnais />);
+    fireEvent.pointerMove(option(container, 'opt-roue'));
+    expect(option(container, 'opt-roue').getAttribute('data-eclairee')).toBe('oui');
+    fireEvent.pointerDown(option(container, 'opt-roue'));
+    fireEvent.click(option(container, 'opt-roue'));
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
   });
 
-  it('rend le changement de mot explicite dans un repère stable', () => {
+  it('au clavier, le mot qui reçoit le focus s’éclaire et Entrée le choisit', () => {
+    const { container } = render(<Harnais />);
+    fireEvent.keyDown(option(container, 'opt-roue'), { key: 'Tab' });
+    fireEvent.focus(option(container, 'opt-roue'));
+    expect(option(container, 'opt-roue').getAttribute('data-eclairee')).toBe('oui');
+    // Entrée sur un bouton : le navigateur émet un clic, sans pointeur.
+    fireEvent.click(option(container, 'opt-roue'));
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
+  });
+
+  it('la règle montre le mot à trouver, et change avec l’étape ; le repère ne le dit jamais', () => {
     const { container } = render(<HarnaisDeuxEtapes />);
     const etape = (): HTMLElement | null => container.querySelector('[data-repere-etape="eclair"]');
-    // T30 (19 déc. 2026) : la phrase a quitté la pastille pour la règle du moment, plus visible.
-    const regle = (): HTMLElement | null => container.querySelector('[data-regle-du-moment="eclair"]');
-    expect(regle()?.textContent).toContain('Un nouveau mot t’attend');
+    const demande = (): string | null | undefined =>
+      container.querySelector('[data-regle-du-moment="eclair"] [data-mot-demande]')?.textContent;
+    expect(demande()).toBe('roue');
     expect(etape()?.textContent).toContain('Étape 1 sur 2');
     expect(etape()?.textContent).not.toContain('roue');
-    expect(regle()?.textContent).not.toContain('roue');
 
-    taper(container, ['[data-action="pret"]']);
-    taper(container, ['[data-option="opt-roue"]']);
-    expect(regle()?.textContent).toContain('Un nouveau mot t’attend');
-    expect(regle()?.getAttribute('data-nouvelle-etape')).toBe('oui');
-    expect(regle()?.textContent).not.toContain('boule');
+    choisir(container, 'opt-roue');
+    expect(demande()).toBe('boule');
+    expect(container.querySelector('[data-regle-du-moment="eclair"]')?.getAttribute('data-nouvelle-etape')).toBe('oui');
     expect(etape()?.textContent).toContain('Étape 2 sur 2');
     // T10 — le changement d'étape est signalé par le cadre du repère.
     expect(etape()?.getAttribute('data-nouvelle-etape')).toBe('oui');
     expect(etape()?.textContent).not.toContain('boule');
   });
 
-  it('anime les lucioles sans animer leur texte', () => {
-    const contenuLuciole = {
+  it('LE PASSAGE D’ÉTAPE — la lumière repart : aucun mot n’est déjà éclairé, un seul toucher ne choisit rien', () => {
+    const { container } = render(<HarnaisDeuxEtapes />);
+    choisir(container, 'opt-roue');
+    expect(container.querySelector('[data-eclairee="oui"]')).toBeNull();
+    taper(container, ['[data-option="opt-boule"]']);
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
+    taper(container, ['[data-option="opt-boule"]']);
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('2');
+  });
+
+  it('le noir se remplit avec les mots des autres questions, et un tel mot est refusé comme un autre', () => {
+    const { container } = render(<HarnaisDeuxEtapes />);
+    const ids = [...container.querySelectorAll('[data-option]')].map((o) => o.getAttribute('data-option'));
+    expect(ids.slice().sort()).toEqual(['opt-boule', 'opt-poule', 'opt-roue', 'opt-rue']);
+    choisir(container, 'opt-poule');
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('0');
+    expect(option(container, 'opt-poule').getAttribute('data-refusee')).toBe('oui');
+    expect(container.querySelector('[data-refus-texte="oui"]')?.textContent).toContain('« poule »');
+  });
+
+  it('quand la nuit se lève, le mot trouvé reste là un instant et plus rien ne se touche', () => {
+    const { container } = render(<Harnais animationsDesactivees={false} />);
+    choisir(container, 'opt-roue');
+    expect(container.querySelector('.eclair-nuit')?.getAttribute('data-jour')).toBe('oui');
+    expect(option(container, 'opt-roue').getAttribute('data-trouvee')).toBe('oui');
+    choisir(container, 'opt-rue');
+    expect(harnais(container).getAttribute('data-erreurs')).toBe('0');
+  });
+
+  it('un son se cherche dans le mot écrit : aucune pastille du noir ne donne un autre son du mot', () => {
+    const contenuVoyelles = {
       ...contenu,
       consignes: contenu.consignes.map((consigne) => ({
-        ...consigne,
-        options: ['luciole-roue', 'luciole-rue'],
-        reponse: 'luciole-roue',
+        ...consigne, texte: 'Quel son entends-tu dans ce mot ?', mot: 'papa', options: ['opt-a', 'opt-i'], reponse: 'opt-a',
       })),
-      options: contenu.options.map((option) => ({ ...option, id: `luciole-${option.id.slice(4)}` })),
+      options: [
+        { id: 'opt-a', libelle: 'a', bonne: true, confusionAvec: null },
+        { id: 'opt-i', libelle: 'i', bonne: false, confusionAvec: 'a' },
+      ],
     };
-    const { container } = render(
-      <Harnais animationsDesactivees={false} contenuTest={contenuLuciole} />,
-    );
-    const luciole = container.querySelector('[data-luciole-animee="oui"]');
-    expect(luciole).not.toBeNull();
-    expect(luciole?.querySelector('[data-option]')).not.toBeNull();
-    // Le mouvement est porté par le décor enveloppant, jamais par le bouton qui porte le mot.
-    expect(luciole?.querySelector('[data-option]')?.getAttribute('data-luciole-animee')).toBeNull();
-  });
-
-  it('demande explicitement la voyelle après avoir caché le mot', () => {
-    vi.useFakeTimers();
-    try {
-      const contenuVoyelles = {
-        ...contenu,
-        consignes: contenu.consignes.map((consigne) => ({
-          ...consigne,
-          options: ['opt-a', 'opt-i'],
-          reponse: 'opt-a',
-        })),
-        options: [
-          { id: 'opt-a', libelle: 'a', bonne: true, confusionAvec: null },
-          { id: 'opt-i', libelle: 'i', bonne: false, confusionAvec: 'a' },
-        ],
-      };
-      const { container } = render(<Harnais contenuTest={contenuVoyelles} />);
-      taper(container, ['[data-action="pret"]']);
-      act(() => {
-        vi.advanceTimersByTime(5000);
-      });
-      expect(container.querySelector('[data-regle-du-moment="eclair"]')?.textContent).toContain(
-        'Quelle voyelle lis-tu',
-      );
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  /**
-   * ════════════════════════════════════════════════════════════════════════════════════════
-   * LE DÉFAUT QUE J'AI MOI-MÊME INTRODUIT AVEC R11, ET QUE MON TEST N'A PAS VU.
-   *
-   * Trouvé en jouant, le 2026-08-03 : « quand tu cliques sur la bonne couleur, ça affiche le
-   * mot suivant directement ET ça te met le bouton montre-moi le mot, qui est déjà affiché ».
-   *
-   * Cause : DEUX effets réagissaient au changement de consigne dans le même commit.
-   *
-   *     effet A (consigne change) → referme la porte, `demarrages` = 0
-   *     effet B (consigne change) → lit ENCORE `demarrages` = 1, du rendu précédent
-   *                              → lance l'éclair de l'étape suivante
-   *
-   * B voyait la valeur du rendu en cours de commit, pas celle que A venait de poser. Le mot
-   * partait donc tout seul, ET la porte s'affichait — les deux à la fois, ce qui est
-   * exactement ce qu'il décrit.
-   *
-   * ── POURQUOI MON TEST NE L'A PAS ATTRAPÉ, ET C'EST LE VRAI ENSEIGNEMENT ─────────────────
-   * Le cas de R11 n'exerçait que la PREMIÈRE consigne : ouvrir la porte, voir le mot, le voir
-   * disparaître, le revoir. Il ne répondait jamais. Or le défaut ne vit qu'au PASSAGE d'une
-   * consigne à la suivante — un état qu'aucun de mes cas ne traversait.
-   *
-   * C'est la même famille que tout ce que cette journée a corrigé : on teste ce qui est
-   * facile à mettre en place, pas ce qui arrive. Ce cas-ci répond, puis regarde l'étape
-   * d'après.
-   * ════════════════════════════════════════════════════════════════════════════════════════
-   */
-  it('LE DÉFAUT — après une bonne réponse, l’éclair suivant ATTEND, il ne part pas tout seul', () => {
-    vi.useFakeTimers();
-    try {
-      const { container } = render(<HarnaisDeuxEtapes />);
-      const visible = (): string | null =>
-        container.querySelector('[data-plateau="eclair"]')?.getAttribute('data-visible') ?? null;
-      const porte = (): Element | null => container.querySelector('[data-action="pret"]');
-
-      // Première étape, jouée jusqu'au bout : porte, éclair, réponse.
-      taper(container, ['[data-action="pret"]']);
-      expect(visible()).toBe('oui');
-      act(() => {
-        vi.advanceTimersByTime(5000);
-      });
-      expect(visible()).toBe('non');
-      taper(container, ['[data-option="opt-roue"]']);
-
-      // ÉTAPE SUIVANTE. C'est ici que tout se joue.
-      expect(
-        visible(),
-        'le mot de l’étape suivante est parti tout seul : l’enfant l’a raté sans le savoir'
-      ).toBe('non');
-      expect(porte(), 'la porte doit être là, et elle doit être la SEULE chose à faire').not.toBeNull();
-
-      // Et la porte marche encore : elle n'est pas un bouton mort une fois la première passée.
-      taper(container, ['[data-action="pret"]']);
-      expect(visible(), 'la porte de la deuxième étape ne montre rien').toBe('oui');
-
-      // Le mot repart bien pour sa durée, il ne reste pas figé.
-      act(() => {
-        vi.advanceTimersByTime(5000);
-      });
-      expect(visible()).toBe('non');
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  it('revoir ne coûte rien : aucune erreur, aucun palier d’aide, comme réécouter (R15)', () => {
-    const { container } = render(<Harnais />);
-    // « Revoir » n'existe qu'une fois la porte ouverte : avant le premier éclair, il n'y a
-    // rien à revoir, et proposer les deux boutons ensemble brouillerait le geste.
-    taper(container, ['[data-action="pret"]']);
-    taper(container, ['[data-action="revoir"]', '[data-action="revoir"]']);
-    const h = harnais(container);
-    expect(h.getAttribute('data-erreurs')).toBe('0');
-    expect(h.getAttribute('data-aide-resume')).toBe('aucune');
+    const { container } = render(<Harnais contenuTest={contenuVoyelles} />);
+    expect(container.querySelector('[data-regle-du-moment="eclair"]')?.textContent).toMatch(/^Quel son entends-tu dans «\s?papa\s?»\s?\?$/u);
+    choisir(container, 'opt-i');
+    expect(harnais(container).getAttribute('data-erreurs')).toBe('1');
+    choisir(container, 'opt-a');
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
   });
 });

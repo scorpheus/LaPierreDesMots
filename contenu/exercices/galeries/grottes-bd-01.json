@@ -15,31 +15,31 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range dans la grotte de gauche les mots avec la lettre b.",
+          "texte": "Lis-tu un b ou un d ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": ["mot-bateau", "mot-bouche", "mot-cabane", "mot-robe"],
-          "motsCles": ["range", "grotte", "lettre"]
+          "motsCles": ["choisis", "grotte"]
         },
         {
           "id": "c2",
-          "texte": "Range dans la grotte de droite les mots avec la lettre d.",
+          "texte": "Lis-tu un b ou un d ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": ["mot-domino", "mot-dame", "mot-radis", "mot-salade"],
-          "motsCles": ["range", "grotte", "lettre"]
+          "motsCles": ["choisis", "grotte"]
         }
       ],
       "receptacles": [
         {
           "id": "grotte-un",
-          "libelle": "la grotte de gauche",
+          "libelle": "la grotte",
           "critere": "les mots avec la lettre b",
           "zone": [[60, 60], [440, 60], [440, 300], [60, 300]]
         },
         {
           "id": "grotte-deux",
-          "libelle": "la grotte de droite",
+          "libelle": "la grotte",
           "critere": "les mots avec la lettre d",
           "zone": [[520, 60], [900, 60], [900, 300], [520, 300]]
         }

@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Le clavier porte les QUATRE graphies concurrentes du même son final — eau, au, ot, o — et rien d'autre : c'est exactement le choix que l'orthographe demande, et aucun tri au hasard n'y mène. Chaque position de trou est REMESURÉE par le générateur contre la chaîne du mot : `bateau` porte bien « eau » en position 3, `chapeau` en position 4.",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Le clavier porte les QUATRE graphies concurrentes du même son final — eau, au, ot, o — et rien d'autre : c'est exactement le choix que l'orthographe demande, et aucun tri au hasard n'y mène. Chaque position de trou est REMESURÉE par le générateur contre la chaîne du mot : `bateau` porte bien « eau » en position 3, `chapeau` en position 4. T88 (24 déc. 2026) : le mot n’est plus écrit à recopier ; chaque consigne est une devinette, qui le désigne sans l’écrire.",
   "id": "volcan-sable-grave-01",
-  "version": 1,
+  "version": 2,
   "titre": "Graver la fin de bateau",
   "competences": [
     "gph.rare.eau"
@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Grave les lettres pour écrire ce mot.",
+          "texte": "Il va sur la mer avec le vent.",
           "forme": "imperative",
           "audio": null,
           "mot": "bateau",
@@ -36,14 +36,13 @@
             }
           ],
           "motsCles": [
-            "grave",
-            "lettre",
-            "mot"
+            "mer",
+            "vent"
           ]
         },
         {
           "id": "c2",
-          "texte": "Grave les lettres pour écrire ce mot.",
+          "texte": "Il est bon, le jour de ta fête.",
           "forme": "imperative",
           "audio": null,
           "mot": "gâteau",
@@ -55,14 +54,13 @@
             }
           ],
           "motsCles": [
-            "grave",
-            "lettre",
-            "mot"
+            "bon",
+            "fête"
           ]
         },
         {
           "id": "c3",
-          "texte": "Grave les lettres pour écrire ce mot.",
+          "texte": "Tu le portes au soleil, sur les cheveux.",
           "forme": "imperative",
           "audio": null,
           "mot": "chapeau",
@@ -74,14 +72,13 @@
             }
           ],
           "motsCles": [
-            "grave",
-            "lettre",
-            "mot"
+            "soleil",
+            "cheveux"
           ]
         },
         {
           "id": "c4",
-          "texte": "Grave les lettres pour écrire ce mot.",
+          "texte": "Tu l’ouvres le jour de ta fête.",
           "forme": "imperative",
           "audio": null,
           "mot": "cadeau",
@@ -93,14 +90,13 @@
             }
           ],
           "motsCles": [
-            "grave",
-            "lettre",
-            "mot"
+            "ouvres",
+            "fête"
           ]
         },
         {
           "id": "c5",
-          "texte": "Grave les lettres pour écrire ce mot.",
+          "texte": "Il est devant la fenêtre, le soir.",
           "forme": "imperative",
           "audio": null,
           "mot": "rideau",
@@ -112,14 +108,13 @@
             }
           ],
           "motsCles": [
-            "grave",
-            "lettre",
-            "mot"
+            "fenêtre",
+            "soir"
           ]
         },
         {
           "id": "c6",
-          "texte": "Grave les lettres pour écrire ce mot.",
+          "texte": "Il est bleu, blanc et rouge, dans le vent.",
           "forme": "imperative",
           "audio": null,
           "mot": "drapeau",
@@ -131,9 +126,9 @@
             }
           ],
           "motsCles": [
-            "grave",
-            "lettre",
-            "mot"
+            "bleu",
+            "blanc",
+            "rouge"
           ]
         }
       ],

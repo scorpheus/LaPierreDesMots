@@ -84,10 +84,10 @@
             "Elle place le parapluie entre deux branches."
           ],
           "dessin": {
-            "asset": "assets/compagnons/plume.png",
-            "x": 74,
-            "bas": 90,
-            "largeur": 12
+            "asset": "assets/decoupes/parapluie.webp",
+            "x": 72,
+            "bas": 64,
+            "largeur": 20
           }
         },
         {
@@ -129,7 +129,13 @@
           ],
           "aRelire": [
             "Elle a un cadeau pour Plume : une noix."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/plume.png",
+            "x": 72,
+            "bas": 92,
+            "largeur": 12
+          }
         }
       ],
       "options": [

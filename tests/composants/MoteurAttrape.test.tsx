@@ -68,7 +68,10 @@ import { contenuAttrape as contenu } from '../fixtures/moteurs/attrape.js';
  * assertions portent alors sur ce que le composant DONNE À VOIR et sur ce que le moteur
  * CALCULE, jamais sur un état interne qu'aucun écran ne montrerait.
  */
-function Harnais({ contenuTeste = contenu }: { readonly contenuTeste?: typeof contenu }): ReactElement {
+function Harnais({ contenuTeste = contenu, animationsDesactivees = true }: {
+  readonly contenuTeste?: typeof contenu;
+  readonly animationsDesactivees?: boolean;
+}): ReactElement {
   const [etat, setEtat] = useState<EtatAttrape>(() =>
     moteurAttrape.creerEtat({ contenu: contenuTeste, habillage, alea, horloge }),
   );
@@ -124,7 +127,7 @@ function Harnais({ contenuTeste = contenu }: { readonly contenuTeste?: typeof co
         etat={etat}
         emettre={emettre}
         services={services}
-        animationsDesactivees
+        animationsDesactivees={animationsDesactivees}
       />
     </div>
   );
@@ -353,5 +356,53 @@ describe('moteur attrape', () => {
     const h = harnais(container);
     expect(h.getAttribute('data-erreurs')).toBe('0');
     expect(h.getAttribute('data-aide-resume')).toBe('aucune');
+  });
+
+  // ------------------------------------------------------------------ T88 : la pêche, la lanterne, le nid
+
+  it('la cible prise disparaît tout de suite et son mot rejoint la récolte', () => {
+    const { container } = render(<Harnais />);
+    const recolte = (): string[] => [...container.querySelectorAll('[data-recolte] [data-mot-pris]')]
+      .map((e) => e.getAttribute('data-mot-pris') ?? '');
+    expect(container.querySelector('[data-recolte]'), 'la place de la récolte est gardée dès l’arrivée').not.toBeNull();
+    expect(recolte()).toEqual([]);
+    const bonne = contenu.consignes[0]?.aAttraper[0] ?? '';
+    const mauvaise = contenu.cibles.find((c) => !contenu.consignes.some((k) => k.aAttraper.includes(c.id)))?.id ?? '';
+
+    taper(container, [`[data-cible="${mauvaise}"]`]);
+    expect(recolte(), 'un mot refusé n’est pas récolté').toEqual([]);
+    expect(container.querySelector<HTMLElement>(`[data-cible="${mauvaise}"]`)?.hidden).toBe(false);
+
+    taper(container, [`[data-cible="${bonne}"]`]);
+    expect(container.querySelector<HTMLElement>(`[data-cible="${bonne}"]`)?.hidden).toBe(true);
+    expect(recolte()).toEqual([bonne]);
+    expect(container.querySelector('[data-mot-pris]')?.textContent).toBe(contenu.cibles.find((c) => c.id === bonne)?.libelle);
+  });
+
+  it('l’envol est un dessin à part : aucune prise, et rien quand les animations sont coupées', () => {
+    const bonne = contenu.consignes[0]?.aAttraper[0] ?? '';
+    const calme = render(<Harnais />);
+    taper(calme.container, [`[data-cible="${bonne}"]`]);
+    expect(calme.container.querySelector('[data-envol]')).toBeNull();
+    expect(calme.container.querySelector('[data-derive="oui"]')).toBeNull();
+    cleanup();
+
+    const vif = render(<Harnais animationsDesactivees={false} />);
+    taper(vif.container, [`[data-cible="${bonne}"]`]);
+    const envol = vif.container.querySelector('[data-envol="pris"]');
+    expect(envol).not.toBeNull();
+    expect(envol?.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(envol?.querySelector('button, [data-cible]')).toBeNull();
+    expect(vif.container.querySelector<HTMLElement>(`[data-cible="${bonne}"]`)?.hidden, 'le doigt suivant n’attend pas').toBe(true);
+  });
+
+  it('le mot ne bouge pas : l’habit qui remue est derrière le bouton, jamais autour de lui', () => {
+    const { container } = render(<Harnais animationsDesactivees={false} />);
+    const boutons = [...container.querySelectorAll('[data-cible]')];
+    expect(boutons.length).toBeGreaterThan(0);
+    for (const bouton of boutons) {
+      expect(bouton.closest('[data-derive]')).toBeNull();
+      expect(bouton.parentElement?.querySelector(':scope > [data-derive="oui"][aria-hidden="true"]')).not.toBeNull();
+    }
   });
 });

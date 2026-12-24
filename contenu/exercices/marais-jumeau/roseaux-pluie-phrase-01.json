@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Sous la pluie, un canard blanc danse sur le lac.",
@@ -39,21 +39,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/canard.webp",
-                "x": 480,
-                "y": 590,
-                "hauteur": 280
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c2",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que l’enfant a un ballon rond et rouge ?",
@@ -67,21 +57,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/enfant-ballon-rouge.webp",
-                "x": 480,
-                "y": 610,
-                "hauteur": 400
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c3",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "En hiver, mon oncle a un grand manteau et des gants !",
@@ -95,17 +75,7 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/oncle-manteau.webp",
-                "x": 480,
-                "y": 610,
-                "hauteur": 420
-              }
-            ]
-          }
+          ]
         }
       ],
       "etiquettes": [

@@ -20,21 +20,28 @@ for (const [largeur, hauteur] of FORMATS) {
       return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
     }, panier);
 
-    const mots = page.locator('[data-element][data-range="non"]');
-    const premier = await mots.filter({ hasText: /chat|papa|lac|sac|rat|banane/u }).first().getAttribute('data-element');
-    await page.locator(`[data-element="${premier!}"]`).click();
-    const a = await surLaRegle('panier-du-a');
+    // T88 : les mots arrivent un par un, dans un ordre tiré. Son panier se lit sur le mot.
+    const motDuMoment = async (dejaRange?: string): Promise<{ id: string; panier: string }> => {
+      const mot = page.locator('[data-element]');
+      await expect(mot).toHaveCount(1);
+      if (dejaRange !== undefined) await expect(mot).not.toHaveAttribute('data-element', dejaRange);
+      return { id: (await mot.getAttribute('data-element'))!, panier: /a/u.test((await mot.textContent())!) ? 'panier-du-a' : 'panier-du-i' };
+    };
+    const rangeDans = (panier: string, id: string) =>
+      page.locator('.tri-panneau').filter({ has: page.locator(`[data-receptacle="${panier}"]`) }).locator(`[data-mot-range="${id}"]`);
+    const premier = await motDuMoment();
+    const a = await surLaRegle(premier.panier);
     await page.mouse.click(a.x, a.y);
-    await expect(page.locator(`[data-element="${premier!}"]`)).toHaveAttribute('data-range', 'oui');
+    await expect(rangeDans(premier.panier, premier.id)).toHaveCount(1);
 
-    const second = await mots.filter({ hasText: /lit|riz|midi|ville/u }).first().getAttribute('data-element');
-    const depart = (await page.locator(`[data-element="${second!}"]`).boundingBox())!;
-    const i = await surLaRegle('panier-du-i');
+    const second = await motDuMoment(premier.id);
+    const depart = (await page.locator(`[data-element="${second.id}"]`).boundingBox())!;
+    const i = await surLaRegle(second.panier);
     await page.mouse.move(depart.x + depart.width / 2, depart.y + depart.height / 2);
     await page.mouse.down();
     await page.mouse.move(i.x, i.y, { steps: 15 });
     await page.mouse.up();
-    await expect(page.locator(`[data-element="${second!}"]`)).toHaveAttribute('data-range', 'oui');
+    await expect(rangeDans(second.panier, second.id)).toHaveCount(1);
   });
 
   test(`T30 — place ${format} : la règle du moment est plus grande que la consigne et touche les dessins`, async ({ page }) => {
@@ -100,9 +107,10 @@ test('T30 — chemin 800×1100 : aucun mot n’est coupé en deux, aucune case n
 for (const [noeud, attendue] of [
   // T80 (23 déc. 2026) : la règle dit la phrase de l'exercice, plus la liste des réponses.
   ['clairiere-06', /^Attrape les lucioles avec le mot «\sbleu\s»\.$/u],
-  ['clairiere-11', 'Quelle voyelle lis-tu dans ce mot ?'],
+  // T88 — la lampe : la règle montre le mot à trouver, dès l'arrivée.
+  ['clairiere-11', /^Quel son entends-tu dans «\s?[a-zéèêàôûî]+\s?»\s?\?$/u],
   // T36 — aux Galeries, « la règle qui est en dessous, elle est petite ».
-  ['galeries-03', 'Retrouve le mot que tu viens de lire.'],
+  ['galeries-03', /^Trouve «\s?[a-zéèêàôûî]+\s?» dans le noir\.$/u],
 ] as const) {
   for (const [largeur, hauteur] of FORMATS) {
     test(`T30 — ${noeud} ${String(largeur)}×${String(hauteur)} : la règle est grande, au-dessus du jeu, sans rien recouvrir`, async ({ page }) => {
@@ -110,7 +118,6 @@ for (const [noeud, attendue] of [
       await appliquerReglagesLectureReels(page, 'Encart');
       await entrerDansLeNoeud(page, noeud, 'Encart');
       const regle = page.locator('[data-regle-du-moment]');
-      if (noeud !== 'clairiere-06') await page.locator('[data-action="pret"]').click();
       await expect(regle).toHaveText(attendue);
       const m = await page.evaluate(() => {
         const corps = (s: string): number => Number.parseFloat(getComputedStyle(document.querySelector(s)!).fontSize);
@@ -181,7 +188,7 @@ test('T41 — chemin des sons : le son cherché est dans sa vignette', async ({ 
   await page.setViewportSize({ width: 800, height: 1100 });
   await appliquerReglagesLectureReels(page, 'Son');
   await entrerDansLeNoeud(page, 'marais-jumeau-04', 'Son');
-  await expect(page.locator('[data-regle-courte]')).toHaveText(/Cherche le son ou comme dans «\s*trou\s*»/u);
+  await expect(page.locator('[data-regle-courte]')).toHaveText(/^Saute sur les mots avec le son de «\s*trou\s*»\.$/u);
   const vignette = page.locator('[data-grapheme-repere]');
   await expect(vignette).toHaveText('ou');
   await expect(vignette).toHaveCSS('border-top-width', '3px');
@@ -318,6 +325,8 @@ test('T59 — cite-des-histoires-42 : la consigne parle de phrases', async ({ pa
   await page.setViewportSize({ width: 800, height: 1100 });
   await appliquerReglagesLectureReels(page, 'Questions');
   await entrerDansLeNoeud(page, 'cite-des-histoires-42', 'Questions');
-  await expect(page.locator('.activite-consigne-texte')).toHaveText('Range chaque phrase dans le bon panier.');
+  // T88 : la question posée porte sur la phrase ; ni elle ni le titre ne parlent de mots.
+  await expect(page.locator('[data-regle-du-moment="tri"]')).toContainText(/Est-ce une question\s?\?/u);
+  for (const texte of ['[data-regle-du-moment="tri"]', '.activite-consigne-texte']) await expect(page.locator(texte)).not.toContainText(/\bmots?\b/u);
   if (process.env['SONDE_NOM'] !== undefined) await page.screenshot({ path: `bac-a-sable/phrase-etape/${process.env['SONDE_NOM']}-questions.png` });
 });

@@ -26,7 +26,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les images dans l’ordre de l’histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
           "recit": "Gobi trouve un panier et un bol posés à côté. Il pose le bol dans le panier. Gobi repart avec le bol rangé dans le panier.",
@@ -38,13 +38,12 @@
           "motsCles": [
             "range",
             "images",
-            "ordre",
-            "histoire"
+            "film"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les images dans l’ordre de l’histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
           "recit": "Le chien regarde la balle dans la main de la dame. La dame lance la balle au loin. Le chien rapporte la balle à la dame.",
@@ -56,13 +55,12 @@
           "motsCles": [
             "range",
             "images",
-            "ordre",
-            "histoire"
+            "film"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les images dans l’ordre de l’histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
           "recit": "Gobi remplit un pot avec de l’eau froide. Il pose le pot sur le feu. L’eau bout et de la vapeur monte du pot.",
@@ -74,8 +72,7 @@
           "motsCles": [
             "range",
             "images",
-            "ordre",
-            "histoire"
+            "film"
           ]
         }
       ],

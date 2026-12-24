@@ -105,13 +105,13 @@ async function stabiliserEtMesurer(page: Page, noeud: (typeof NOEUDS)[number], v
       chrono: '[data-repere-etape="chrono"]',
       colorie: '[data-cible-colorie]',
       eclair: '[data-repere-etape="eclair"]',
-      grave: '[data-plateau="etape-grave"]',
+      grave: '[data-mot-central]',
       histoire: '[data-plateau="etape-histoire"]',
       paires: '[data-repere-etape="paires"]',
       phrase: '[data-repere-etape="phrase"]',
       place: '[data-repere-etape="place"]',
       trace: '[data-plateau="cible-trace"]',
-      tri: '[data-consigne-geste]',
+      tri: '[data-regle-du-moment="tri"]',
     };
     const cibleElement = document.querySelector(selecteurCible[moteur] ?? '[data-plateau]');
     return {

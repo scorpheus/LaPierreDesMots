@@ -18,10 +18,13 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { creerAlea } from '@partage/alea';
+import { choixParSaut } from '@partage/moteurs/chemin/disposition';
 import { preparerPlateauChemin } from '@partage/moteurs/chemin/plateau';
-import type { CaseChemin, ContenuChemin, EtatChemin } from '@partage/moteurs/chemin/types';
+import type { ContenuChemin, EtatChemin } from '@partage/moteurs/chemin/types';
+import { motifsDeRangs } from '@partage/moteurs/commun/melange';
+import { reprendreEtatLecture } from '@partage/reprise-lecture/index';
 import { obtenirMoteur } from '@partage/moteurs/registre';
-import { composerCartesPaires } from '@client/moteurs/paires/composition';
+import { composerRives } from '@client/moteurs/paires/composition';
 
 import { horlogeDeTest, lireJson, RACINE_DEPOT } from '../configuration/preparation.js';
 
@@ -154,32 +157,33 @@ describe('d’une question à la suivante', () => {
 });
 
 describe('paires', () => {
-  const affichees = (exercice: Exercice, graine: number): readonly Objet[] =>
-    composerCartesPaires(etatDe(exercice, graine)['cartes'] as { face: string; asset: unknown; paire: string }[]).cartes;
+  interface Carte { readonly id: string; readonly face: string; readonly asset: unknown; readonly paire: string }
+  /** Ce que l'enfant voit : deux rives (T88), et la paire de chaque carte, de haut en bas. */
+  const rives = (exercice: Exercice, graine: number): { gauche: string[]; droite: string[] } => {
+    const ecrites = (exercice.jeu.contenu as unknown as Objet)['cartes'] as Carte[];
+    const { gauche, droite } = composerRives(etatDe(exercice, graine)['cartes'] as Carte[], ecrites);
+    return { gauche: gauche.map((carte) => carte.paire), droite: droite.map((carte) => carte.paire) };
+  };
 
-  it.each(de('paires'))('%s : aucune paire côte à côte, deux au plus l’une sous l’autre', (_id, exercice) => {
+  it.each(de('paires'))('%s : chaque paire a une carte de chaque côté, jamais juste en face', (_id, exercice) => {
     for (let graine = 1; graine <= PARTIES; graine += 1) {
-      const paires = affichees(exercice, graine).map((carte) => carte['paire'] as string);
-      const voisines = paires.filter((paire, i) => i > 0 && paire === paires[i - 1]);
-      expect(voisines, `graine ${String(graine)}`).toEqual([]);
-      for (const colonnes of [2, 3, 4, 5, 6]) {
-        const dessous = paires.filter((paire, i) => i >= colonnes && paire === paires[i - colonnes]);
-        expect(dessous.length, `graine ${String(graine)}, ${String(colonnes)} colonnes`).toBeLessThanOrEqual(2);
-      }
+      const { gauche, droite } = rives(exercice, graine);
+      expect([...gauche].sort(), `graine ${String(graine)}`).toEqual([...droite].sort());
+      expect(new Set(gauche).size, `graine ${String(graine)}`).toBe(gauche.length);
+      expect(gauche.filter((paire, i) => paire === droite[i]), `graine ${String(graine)}`).toEqual([]);
     }
   });
 
-  it.each(de('paires'))('%s : la distance entre les deux cartes ne trahit rien', (_id, exercice) => {
-    const distances = new Map<number, number>(); let total = 0;
+  it.each(de('paires'))('%s : le décalage entre les deux cartes ne trahit rien', (_id, exercice) => {
+    const decalages = new Map<number, number>(); let total = 0;
     for (let graine = 1; graine <= 400; graine += 1) {
-      const paires = affichees(exercice, graine).map((carte) => carte['paire'] as string);
-      paires.forEach((paire, i) => {
-        const j = paires.indexOf(paire, i + 1);
-        if (j < 0) return;
-        distances.set(j - i, (distances.get(j - i) ?? 0) + 1); total += 1;
+      const { gauche, droite } = rives(exercice, graine);
+      gauche.forEach((paire, i) => {
+        const ecart = droite.indexOf(paire) - i;
+        decalages.set(ecart, (decalages.get(ecart) ?? 0) + 1); total += 1;
       });
     }
-    expect(Math.max(...distances.values()) / total).toBeLessThan(0.4);
+    expect(Math.max(...decalages.values()) / total).toBeLessThan(0.4);
   });
 });
 
@@ -196,11 +200,6 @@ describe('tri', () => {
 });
 
 describe('chemin', () => {
-  const direction = (a: CaseChemin, b: CaseChemin): string => {
-    const [dx, dy] = [b.position[0] - a.position[0], b.position[1] - a.position[1]];
-    return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'droite' : 'gauche') : dy > 0 ? 'bas' : 'haut';
-  };
-
   it.each(de('chemin'))('%s : le plateau change d’une partie à l’autre et reste jouable', (_id, exercice) => {
     const contenu = exercice.jeu.contenu as unknown as ContenuChemin;
     const formes = new Set<string>();
@@ -226,21 +225,32 @@ describe('chemin', () => {
     expect(formes.size, 'dispositions du chemin').toBeGreaterThanOrEqual(8);
   });
 
-  // Les deux plateaux en arbre partent tous du même mot, vers quatre branches : une fois la
-  // branche choisie, leur dessin n'a qu'une suite possible. Seule la branche se tire.
-  const enGrille = de('chemin').filter(([, e]) => {
-    const { consignes } = e.jeu.contenu as unknown as ContenuChemin;
-    return new Set(consignes.map((c) => c.depart)).size === consignes.length;
-  });
-  it.each(enGrille)('%s : aller toujours tout droit ne suffit plus', (_id, exercice) => {
+  // T88 : l'enfant ne voit plus la grille, mais une colonne de mots par saut. C'est elle qui se juge.
+  it.each(de('chemin'))('%s : la place du bon mot dans la colonne ne trahit rien', (_id, exercice) => {
     const contenu = exercice.jeu.contenu as unknown as ContenuChemin;
+    const places = new Map<string, number>();
     for (let graine = 1; graine <= PARTIES; graine += 1) {
-      const parId = new Map((etatDe(exercice, graine) as unknown as EtatChemin).cases.map((c) => [c.id, c]));
-      const droits = contenu.consignes.filter((consigne) => {
-        const suite = [consigne.depart, ...consigne.parcours].map((id) => parId.get(id) as CaseChemin);
-        return new Set(suite.slice(1).map((c, i) => direction(suite[i] as CaseChemin, c))).size === 1;
+      const partie = etatDe(exercice, graine) as unknown as EtatChemin;
+      contenu.consignes.forEach((consigne, i) => {
+        const etat = { ...partie, indexEtape: i };
+        const colonnes = choixParSaut(contenu, etat);
+        expect(colonnes).toEqual(choixParSaut(contenu, reprendreEtatLecture(etat, 86_400_000))); // reprendre une partie retrouve les mêmes colonnes
+        const rangs = colonnes.map((choix, saut) => choix.indexOf(consigne.parcours[saut] ?? ''));
+        expect(rangs.every((rang) => rang >= 0), `graine ${String(graine)}, ${consigne.id}`).toBe(true);
+        expect(motifsDeRangs(rangs), `graine ${String(graine)}, ${consigne.id} : ${rangs.join()}`).toBe(0);
+        rangs.forEach((rang, saut) => {
+          const cle = `${String(rang)}/${String(colonnes[saut]?.length)}`;
+          places.set(cle, (places.get(cle) ?? 0) + 1);
+        });
       });
-      expect(droits.length, `graine ${String(graine)}`).toBeLessThan(contenu.consignes.length);
+    }
+    // Aucune place ne gagne : ni plus de 1,35 fois, ni moins de 0,65 fois sa part.
+    for (const [cle, vus] of places) {
+      const taille = Number(cle.split('/')[1]);
+      const total = [...places].filter(([autre]) => autre.endsWith(`/${String(taille)}`)).reduce((n, [, v]) => n + v, 0);
+      if (total < 100) continue;
+      expect((vus * taille) / total, `place ${cle}`).toBeGreaterThan(0.65);
+      expect((vus * taille) / total, `place ${cle}`).toBeLessThan(1.35);
     }
   });
 });

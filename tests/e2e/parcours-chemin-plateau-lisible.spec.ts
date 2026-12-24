@@ -15,7 +15,7 @@ test('marais-jumeau-04 — le chemin reste lisible sur la tablette réelle', asy
   await expect(moteur).toBeVisible();
   await expect(panneau).toBeVisible();
   await expect(plateau).toBeVisible();
-  await expect(panneau).toContainText('À chercher maintenant');
+  await expect(panneau).toContainText('Saute sur les mots');
   await expect(panneau).not.toContainText('Gobi te montre');
   await expect(moteur.getByText('Déjà fait')).toHaveCount(0);
 
@@ -50,10 +50,10 @@ test('marais-jumeau-04 — le chemin reste lisible sur la tablette réelle', asy
     };
   });
 
-  expect(composition.largeurPanneau, 'la règle variable doit employer toute la largeur utile')
-    .toBeGreaterThanOrEqual(composition.largeurCadre - 24);
+  // T88 : la règle est la phrase courte du socle, sur une ligne ; elle prend sa largeur, pas celle du cadre.
+  expect(composition.largeurPanneau, 'la règle est grande').toBeGreaterThanOrEqual(composition.largeurCadre / 2);
   expect(composition.hauteurPanneau, 'la règle ne doit plus former la grande bulle de la photo')
-    .toBeLessThanOrEqual(300);
+    .toBeLessThanOrEqual(100);
   expect(composition.panneauDansCadre, 'le panneau doit rester dans le moteur').toBe(true);
   expect(composition.plateauSousPanneau, 'le plateau doit commencer sous le panneau').toBe(true);
   expect(composition.chevauchements, 'les mots du chemin ne doivent pas se recouvrir').toBe(0);

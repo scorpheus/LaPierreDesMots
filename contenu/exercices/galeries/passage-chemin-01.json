@@ -15,39 +15,39 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Marche sur les mots où tu lis un b.",
+          "texte": "Saute sur les mots avec la lettre b.",
           "forme": "imperative",
           "audio": null,
           "depart": "pierre-depart",
           "parcours": ["pierre-bol", "pierre-bus", "pierre-bec"],
-          "motsCles": ["marche", "mots", "lis"]
+          "motsCles": ["saute", "mots", "lettre"]
         },
         {
           "id": "c2",
-          "texte": "Marche sur les mots où tu lis un d.",
+          "texte": "Saute sur les mots avec la lettre d.",
           "forme": "imperative",
           "audio": null,
           "depart": "pierre-depart",
           "parcours": ["pierre-dos", "pierre-dur", "pierre-dix"],
-          "motsCles": ["marche", "mots", "lis"]
+          "motsCles": ["saute", "mots", "lettre"]
         },
         {
           "id": "c3",
-          "texte": "Marche sur les autres mots où tu lis un b.",
+          "texte": "Saute sur les mots avec la lettre b.",
           "forme": "imperative",
           "audio": null,
           "depart": "pierre-depart",
           "parcours": ["pierre-robe", "pierre-barbe", "pierre-botte"],
-          "motsCles": ["marche", "autres", "lis"]
+          "motsCles": ["saute", "mots", "lettre"]
         },
         {
           "id": "c4",
-          "texte": "Marche sur les derniers mots où tu lis un d.",
+          "texte": "Saute sur les mots avec la lettre d.",
           "forme": "imperative",
           "audio": null,
           "depart": "pierre-depart",
           "parcours": ["pierre-dame", "pierre-radis", "pierre-ronde"],
-          "motsCles": ["marche", "derniers", "lis"]
+          "motsCles": ["saute", "mots", "lettre"]
         }
       ],
       "cases": [

@@ -1,7 +1,7 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 6, fiche 4, « Fabriquer un moulin avec du papier ». CORRIGÉ PRODUIT : la fiche demande « Que fait le papier quand on souffle dessus ? » et « Où peut-on fabriquer ce moulin ? » en laissant l’amorce vide ; le texte source répond « Quand on souffle dessus, le papier tourne comme un moulin » et « à la maison ou à l’école ». Les trois mots à écrire — vent, papier, école — en descendent. LES BLOCS SONT DES LETTRES ET NON DES SYLLABES, et c’est un choix mesuré : `scripts/valider-brouillons.mjs` audite `blocs.libelle` comme du vocabulaire et refuse toute syllabe (il refuse déjà les huit de `galeries/stalagmites-assemble-01`) ; une lettre seule est ignorée par `motsDuTexte`, qui écarte les mots d’une lettre. Le contenu de la Cité passe donc le lexique sans une seule exception. La consigne est une DEVINETTE : le mot à écrire n’est jamais nommé, il se déduit — c’est là que `comp.inference` se travaille. Quinze blocs utiles, tous d’identifiants distincts (`bloc-deja-pose` ne libère rien).",
+  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. ORIGINE : NIVEAU 6, fiche 4, « Fabriquer un moulin avec du papier ». CORRIGÉ PRODUIT : la fiche demande « Que fait le papier quand on souffle dessus ? » et « Où peut-on fabriquer ce moulin ? » en laissant l’amorce vide ; le texte source répond « Quand on souffle dessus, le papier tourne comme un moulin » et « à la maison ou à l’école ». Les trois mots à écrire — vent, papier, école — en descendent. LES BLOCS SONT DES LETTRES ET NON DES SYLLABES, et c’est un choix mesuré : `scripts/valider-brouillons.mjs` audite `blocs.libelle` comme du vocabulaire et refuse toute syllabe (il refuse déjà les huit de `galeries/stalagmites-assemble-01`) ; une lettre seule est ignorée par `motsDuTexte`, qui écarte les mots d’une lettre. Le contenu de la Cité passe donc le lexique sans une seule exception. La consigne est une DEVINETTE : le mot à écrire n’est jamais nommé, il se déduit — c’est là que `comp.inference` se travaille. Quinze blocs utiles, tous d’identifiants distincts (`bloc-deja-pose` ne libère rien). T88 (24 déc. 2026) : le mot n’est plus écrit à recopier ; chaque consigne est une devinette, qui le désigne sans l’écrire.",
   "id": "cite-des-histoires-enseigne-assemble-01",
-  "version": 1,
+  "version": 2,
   "titre": "L'enseigne à écrire",
   "origine": {
     "source": "fiches-origine/NIVEAU 6.pdf",
@@ -30,7 +30,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Ce mot a du vent et de la farine. Range les syllabes.",
+          "texte": "Avec le vent, il fait de la farine.",
           "forme": "imperative",
           "audio": null,
           "mot": "moulin",
@@ -40,14 +40,12 @@
           ],
           "motsCles": [
             "vent",
-            "farine",
-            "range",
-            "syllabe"
+            "farine"
           ]
         },
         {
           "id": "c2",
-          "texte": "Le cahier a des pages de ce mot. Range les syllabes.",
+          "texte": "Les pages de ton cahier sont faites avec.",
           "forme": "imperative",
           "audio": null,
           "mot": "papier",
@@ -56,15 +54,13 @@
             "bloc-pier"
           ],
           "motsCles": [
-            "cahier",
-            "page",
-            "range",
-            "syllabe"
+            "pages",
+            "cahier"
           ]
         },
         {
           "id": "c3",
-          "texte": "La maîtresse et les enfants sont dans ce mot. Range les syllabes.",
+          "texte": "Tu y vas pour lire et écrire.",
           "forme": "imperative",
           "audio": null,
           "mot": "école",
@@ -74,10 +70,8 @@
             "bloc-le"
           ],
           "motsCles": [
-            "maîtresse",
-            "enfant",
-            "range",
-            "syllabe"
+            "lire",
+            "écrire"
           ]
         }
       ],

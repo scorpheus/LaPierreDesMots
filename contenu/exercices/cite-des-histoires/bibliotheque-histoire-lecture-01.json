@@ -60,7 +60,13 @@
           ],
           "aRelire": [
             "Gobi range la page dans le livre de mer."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/coffre/objets/livre-cite.png",
+            "x": 70,
+            "bas": 96,
+            "largeur": 12
+          }
         },
         {
           "id": "c3",

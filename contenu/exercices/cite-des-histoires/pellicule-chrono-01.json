@@ -30,7 +30,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les images dans l'ordre de l'histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Gobi est sur la plage. Il prend un seau. Il remplit le seau de sable.",
@@ -41,14 +41,13 @@
           ],
           "motsCles": [
             "range",
-            "image",
-            "ordre",
-            "histoire"
+            "images",
+            "film"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range aussi les images dans l'ordre de l'histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Gobi construit un petit château. Il ajoute encore du sable. Le château devient grand.",
@@ -59,14 +58,13 @@
           ],
           "motsCles": [
             "range",
-            "image",
-            "ordre",
-            "histoire"
+            "images",
+            "film"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les dernières images dans l'ordre.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Plume arrive près du château. Elle pose un caillou tout en haut. Elle danse autour du château fini.",
@@ -77,8 +75,8 @@
           ],
           "motsCles": [
             "range",
-            "image",
-            "ordre"
+            "images",
+            "film"
           ]
         }
       ],

@@ -15,25 +15,25 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots de couleur dans le panier de gauche.",
+          "texte": "Est-ce une couleur ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": ["mot-rouge", "mot-bleu", "mot-jaune", "mot-vert", "mot-rose", "mot-violet", "mot-orange"],
-          "motsCles": ["range", "couleur", "panier", "gauche"]
+          "motsCles": ["couleur", "choisis", "panier"]
         },
         {
           "id": "c2",
-          "texte": "Range les autres mots dans le panier de droite.",
+          "texte": "Est-ce une couleur ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": ["mot-pomme", "mot-poire", "mot-banane", "mot-table", "mot-nappe"],
-          "motsCles": ["range", "autres", "panier", "droite"]
+          "motsCles": ["couleur", "choisis", "panier"]
         }
       ],
       "receptacles": [
         {
           "id": "panier-des-couleurs",
-          "libelle": "le panier de gauche",
+          "libelle": "le panier",
           "critere": "les mots de couleur",
           "zone": [
             [60, 300],
@@ -44,7 +44,7 @@
         },
         {
           "id": "panier-des-autres",
-          "libelle": "le panier de droite",
+          "libelle": "le panier",
           "critere": "les autres mots",
           "zone": [
             [540, 300],

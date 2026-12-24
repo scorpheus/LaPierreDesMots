@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche les phrases avec « ? ».",
+          "texte": "Est-ce une question ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,16 +32,14 @@
             "mot-qui-a-la-cle"
           ],
           "motsCles": [
-            "range",
-            "gauche",
-            "les",
-            "phrases",
-            "avec"
+            "une",
+            "question",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite les phrases avec « . ».",
+          "texte": "Est-ce une question ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -49,16 +47,14 @@
             "mot-gobi-a-la-cle"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "les",
-            "phrases",
-            "avec"
+            "une",
+            "question",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range aussi à gauche les phrases avec « ? ».",
+          "texte": "Est-ce une question ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -66,16 +62,14 @@
             "mot-quand-joue-gobi"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "gauche",
-            "les",
-            "phrases"
+            "une",
+            "question",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi à droite les phrases avec « . ».",
+          "texte": "Est-ce une question ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -83,16 +77,14 @@
             "mot-le-soir-gobi-joue"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "droite",
-            "les",
-            "phrases"
+            "une",
+            "question",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les phrases : « ? » ou « . ».",
+          "texte": "Est-ce une question ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -100,16 +92,16 @@
             "mot-tu-lis-un-livre"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "phrases"
+            "une",
+            "question",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "rayon-gauche",
-          "libelle": "le rayon de gauche",
+          "libelle": "l’étagère",
           "critere": "une question « ? »",
           "zone": [
             [
@@ -132,7 +124,7 @@
         },
         {
           "id": "rayon-droite",
-          "libelle": "le rayon de droite",
+          "libelle": "l’étagère",
           "critere": "pas une question « . »",
           "zone": [
             [

@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot.",
           "forme": "imperative",
           "audio": null,
           "mot": "dans",
@@ -36,14 +36,13 @@
           ],
           "reponse": "mot-dans",
           "motsCles": [
-            "touche",
-            "mot",
-            "que"
+            "trouve",
+            "mot"
           ]
         },
         {
           "id": "c2",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot.",
           "forme": "imperative",
           "audio": null,
           "mot": "avec",
@@ -54,14 +53,13 @@
           ],
           "reponse": "mot-avec",
           "motsCles": [
-            "touche",
-            "mot",
-            "que"
+            "trouve",
+            "mot"
           ]
         },
         {
           "id": "c3",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot.",
           "forme": "imperative",
           "audio": null,
           "mot": "sous",
@@ -72,14 +70,13 @@
           ],
           "reponse": "mot-sous",
           "motsCles": [
-            "touche",
-            "mot",
-            "que"
+            "trouve",
+            "mot"
           ]
         },
         {
           "id": "c4",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot.",
           "forme": "imperative",
           "audio": null,
           "mot": "pour",
@@ -90,14 +87,13 @@
           ],
           "reponse": "mot-pour",
           "motsCles": [
-            "touche",
-            "mot",
-            "que"
+            "trouve",
+            "mot"
           ]
         },
         {
           "id": "c5",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot.",
           "forme": "imperative",
           "audio": null,
           "mot": "très",
@@ -108,14 +104,13 @@
           ],
           "reponse": "mot-tres",
           "motsCles": [
-            "touche",
-            "mot",
-            "que"
+            "trouve",
+            "mot"
           ]
         },
         {
           "id": "c6",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot.",
           "forme": "imperative",
           "audio": null,
           "mot": "après",
@@ -126,9 +121,8 @@
           ],
           "reponse": "mot-apres",
           "motsCles": [
-            "touche",
-            "mot",
-            "que"
+            "trouve",
+            "mot"
           ]
         }
       ],

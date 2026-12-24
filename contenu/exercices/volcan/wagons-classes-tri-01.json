@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les noms dans le premier wagon.",
+          "texte": "Un nom, un verbe ou un adjectif ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -31,15 +31,14 @@
             "mot-sable"
           ],
           "motsCles": [
-            "range",
             "nom",
-            "premier",
-            "wagon"
+            "verbe",
+            "adjectif"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les verbes dans le deuxième wagon.",
+          "texte": "Un nom, un verbe ou un adjectif ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -47,15 +46,14 @@
             "mot-voir"
           ],
           "motsCles": [
-            "range",
+            "nom",
             "verbe",
-            "deuxième",
-            "wagon"
+            "adjectif"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les adjectifs dans le troisième wagon.",
+          "texte": "Un nom, un verbe ou un adjectif ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -63,15 +61,14 @@
             "mot-gros"
           ],
           "motsCles": [
-            "range",
-            "adjectif",
-            "troisième",
-            "wagon"
+            "nom",
+            "verbe",
+            "adjectif"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi un nom, un verbe et un adjectif.",
+          "texte": "Un nom, un verbe ou un adjectif ? Choisis le wagon.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [

@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Le soir, une luciole jaune danse sur la branche de l’arbre.",
@@ -40,22 +40,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "nuit": true,
-            "dessins": [
-              {
-                "asset": "assets/decoupes/luciole-jaune.webp",
-                "x": 480,
-                "y": 500,
-                "hauteur": 290
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c2",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que Plume a un cadeau pour la fête de Gobi ?",
@@ -70,27 +59,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/compagnons/plume.png",
-                "x": 350,
-                "y": 590,
-                "hauteur": 220
-              },
-              {
-                "asset": "assets/decoupes/cadeau.webp",
-                "x": 620,
-                "y": 590,
-                "hauteur": 200
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c3",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Ce soir, le ciel est plein de belles étoiles !",
@@ -104,31 +77,7 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "nuit": true,
-            "dessins": [
-              {
-                "asset": "assets/decoupes/etoiles.webp",
-                "x": 330,
-                "y": 160,
-                "hauteur": 120
-              },
-              {
-                "asset": "assets/decoupes/etoiles.webp",
-                "x": 640,
-                "y": 160,
-                "hauteur": 120,
-                "miroir": true
-              },
-              {
-                "asset": "assets/decoupes/etoiles.webp",
-                "x": 480,
-                "y": 430,
-                "hauteur": 120
-              }
-            ]
-          }
+          ]
         }
       ],
       "etiquettes": [

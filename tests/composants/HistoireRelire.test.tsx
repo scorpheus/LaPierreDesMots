@@ -128,19 +128,20 @@ describe('histoire : la phrase à relire', () => {
 });
 
 describe('histoire : le dessin de la bonne réponse', () => {
-  it('le lapin vient à la porte, puis sur le tapis : jamais deux lapins', () => {
+  it('Gobi, puis le lapin à la porte, puis sur le tapis : jamais deux lapins ni deux Gobi', () => {
     const j = monter(cabane);
     const dessins = (): string[] => [...j.racine.querySelectorAll<HTMLElement>('[data-dessin-histoire]')]
       .map((d) => `${d.dataset['dessinHistoire']!.split('/').at(-1)!} ${d.style.left}`);
+    expect(dessins(), 'rien avant de répondre').toEqual([]);
     j.repondre(true, 0);
+    expect(dessins()).toEqual(['gobi-joie.webp 30%']);
     j.repondre(true, 1);
-    expect(dessins()).toEqual([]);
     j.repondre(false, 2);
-    expect(dessins()).toEqual([]);
+    expect(dessins(), 'une erreur ne pose rien').toEqual(['gobi-joie.webp 30%']);
     j.repondre(true, 2);
-    expect(dessins()).toEqual(['lapin.webp 70%']);
+    expect(dessins()).toEqual(['gobi-joie.webp 30%', 'lapin.webp 70%']);
     j.repondre(true, 3);
-    expect(dessins()).toEqual(['lapin.webp 71%']);
+    expect(dessins()).toEqual(['gobi-joie.webp 30%', 'lapin.webp 71%']);
     j.repondre(true, 4);
     expect(dessins()).toEqual(['lapin.webp 71%', 'gobi-joie.webp 42%']);
   });

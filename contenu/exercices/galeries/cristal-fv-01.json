@@ -16,68 +16,68 @@
         {
           "id": "c1",
           "mot": "fer",
-          "texte": "Touche le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1400,
           "options": ["opt-fer", "opt-mer", "opt-ver"],
           "reponse": "opt-fer",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c2",
           "mot": "ver",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1400,
           "options": ["opt-ver", "opt-mer", "opt-verre"],
           "reponse": "opt-ver",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c3",
           "mot": "sac",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1400,
           "options": ["opt-sac", "opt-lac", "opt-zoo"],
           "reponse": "opt-sac",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c4",
           "mot": "zoo",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1400,
           "options": ["opt-zoo", "opt-lac", "opt-riz"],
           "reponse": "opt-zoo",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c5",
           "mot": "four",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1400,
           "options": ["opt-four", "opt-tour", "opt-jour"],
           "reponse": "opt-four",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c6",
           "mot": "jour",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1400,
           "options": ["opt-jour", "opt-tour", "opt-cour"],
           "reponse": "opt-jour",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         }
       ],
       "options": [

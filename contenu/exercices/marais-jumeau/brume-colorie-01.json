@@ -130,8 +130,8 @@
         },
         {
           "id": "c7",
-          "texte": "Le ciel du jour est bleu.",
-          "forme": "affirmative",
+          "texte": "Colorie le ciel du jour en bleu.",
+          "forme": "imperative",
           "audio": null,
           "cibles": [
             {

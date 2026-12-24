@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Relie comme « haut » et « haute ».",
+          "texte": "Relie les mots comme « haut » et « haute ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -38,7 +38,7 @@
         },
         {
           "id": "c2",
-          "texte": "Relie aussi comme « haut » et « haute ».",
+          "texte": "Relie les mots comme « haut » et « haute ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -53,7 +53,7 @@
         },
         {
           "id": "c3",
-          "texte": "Relie les derniers mots comme « haut » et « haute ».",
+          "texte": "Relie les mots comme « haut » et « haute ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [

@@ -166,7 +166,13 @@
           ],
           "aRelire": [
             "Plume est là, avec un gâteau."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/decoupes/gateau-fete.webp",
+            "x": 62,
+            "bas": 97,
+            "largeur": 10
+          }
         }
       ],
       "options": [

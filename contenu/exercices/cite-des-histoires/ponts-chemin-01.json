@@ -29,7 +29,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Marche sur les phrases dans l'ordre de l'histoire.",
+          "texte": "Saute sur la phrase qui vient après.",
           "forme": "imperative",
           "audio": null,
           "depart": "pont-un",
@@ -39,15 +39,14 @@
             "pont-quatre"
           ],
           "motsCles": [
-            "marche",
+            "saute",
             "phrase",
-            "ordre",
-            "histoire"
+            "après"
           ]
         },
         {
           "id": "c2",
-          "texte": "Marche aussi sur les phrases dans l'ordre de l'histoire.",
+          "texte": "Saute sur la phrase qui vient après.",
           "forme": "imperative",
           "audio": null,
           "depart": "pont-cinq",
@@ -57,15 +56,14 @@
             "pont-huit"
           ],
           "motsCles": [
-            "marche",
+            "saute",
             "phrase",
-            "ordre",
-            "histoire"
+            "après"
           ]
         },
         {
           "id": "c3",
-          "texte": "Marche sur les dernières phrases dans l'ordre.",
+          "texte": "Saute sur la phrase qui vient après.",
           "forme": "imperative",
           "audio": null,
           "depart": "pont-neuf",
@@ -75,9 +73,9 @@
             "pont-douze"
           ],
           "motsCles": [
-            "marche",
+            "saute",
             "phrase",
-            "ordre"
+            "après"
           ]
         }
       ],

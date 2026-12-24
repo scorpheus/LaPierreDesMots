@@ -29,7 +29,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Trouve l'image qui complète la phrase.",
+          "texte": "Quelle image finit la phrase ? Relie-les.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -37,14 +37,15 @@
             "paire-carotte"
           ],
           "motsCles": [
-            "trouve",
+            "image",
+            "finit",
             "phrase",
-            "image"
+            "relie"
           ]
         },
         {
           "id": "c2",
-          "texte": "Trouve l'image qui complète une autre phrase.",
+          "texte": "Quelle image finit la phrase ? Relie-les.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -52,14 +53,15 @@
             "paire-citron"
           ],
           "motsCles": [
-            "trouve",
+            "image",
+            "finit",
             "phrase",
-            "image"
+            "relie"
           ]
         },
         {
           "id": "c3",
-          "texte": "Trouve les images des phrases.",
+          "texte": "Quelle image finit la phrase ? Relie-les.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -67,14 +69,15 @@
             "paire-raisin"
           ],
           "motsCles": [
-            "trouve",
+            "image",
+            "finit",
             "phrase",
-            "image"
+            "relie"
           ]
         },
         {
           "id": "c4",
-          "texte": "Trouve les images des dernières phrases.",
+          "texte": "Quelle image finit la phrase ? Relie-les.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -82,9 +85,10 @@
             "paire-prune"
           ],
           "motsCles": [
-            "trouve",
+            "image",
+            "finit",
             "phrase",
-            "image"
+            "relie"
           ]
         }
       ],

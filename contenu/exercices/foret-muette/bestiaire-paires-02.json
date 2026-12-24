@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Trouve le mot et son image.",
+          "texte": "Lis le mot. Relie-le à son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -32,14 +32,15 @@
             "paire-hibou"
           ],
           "motsCles": [
-            "trouve",
+            "lis",
             "mot",
+            "relie",
             "image"
           ]
         },
         {
           "id": "c2",
-          "texte": "Trouve un autre mot et son image.",
+          "texte": "Lis le mot. Relie-le à son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -47,14 +48,15 @@
             "paire-enfant"
           ],
           "motsCles": [
-            "trouve",
+            "lis",
             "mot",
+            "relie",
             "image"
           ]
         },
         {
           "id": "c3",
-          "texte": "Trouve les derniers mots et les images.",
+          "texte": "Lis le mot. Relie-le à son image.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -62,8 +64,9 @@
             "paire-etoile"
           ],
           "motsCles": [
-            "trouve",
+            "lis",
             "mot",
+            "relie",
             "image"
           ]
         }

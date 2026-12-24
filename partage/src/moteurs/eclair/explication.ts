@@ -1,8 +1,8 @@
 /**
  * APRÈS UNE ERREUR, CE QUE GOBI DIT DE REGARDER — moteur `eclair`, T81 (Docs/tableau-retours.md).
  *
- * L'écran montre les deux mots l'un sous l'autre, le mot lu et celui que l'enfant a touché, avec les
- * lettres qui changent allumées. La phrase dit où regarder ; elle ne redit pas le bon mot.
+ * L'écran allume les lettres qui changent dans les deux mots, celui de la question et celui que l'enfant a
+ * touché. La phrase dit où regarder ; elle ne redit pas le bon mot.
  *
  * Fonction pure, hors de l'état et du journal : le rejeu ne la voit pas.
  */
@@ -17,7 +17,7 @@ export interface MotCompare {
 
 export interface ExplicationEclair {
   readonly texte: string;
-  /** Les deux mots à montrer l'un sous l'autre, ou `null` quand l'enfant cherchait un son, pas un mot. */
+  /** Les deux mots dont on allume les lettres, ou `null` quand l'enfant cherchait un son, pas un mot. */
   readonly comparaison: { readonly lu: MotCompare; readonly touche: MotCompare } | null;
 }
 
@@ -43,7 +43,8 @@ export function expliquerRefusEclair(
   const consigne = contenu.consignes[etat.indexEtape];
   const touchee = contenu.options.find((o) => o.id === refus.option);
   const attendue = contenu.options.find((o) => o.id === consigne?.reponse);
-  if (refus.motif !== 'option-fausse' || consigne === undefined || touchee === undefined) {
+  // T88 : un mot déjà trouvé dort parfois encore dans le noir. Touché, c'est un mot faux comme un autre.
+  if (refus.motif === 'option-inconnue' || consigne === undefined || touchee === undefined || touchee === attendue) {
     return { texte: 'Choisis une autre réponse.', comparaison: null };
   }
 

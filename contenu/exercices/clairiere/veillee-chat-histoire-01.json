@@ -83,7 +83,13 @@
           ],
           "aRelire": [
             "Dans le jardin, il trouve une grande branche."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 34,
+            "bas": 86,
+            "largeur": 14
+          }
         },
         {
           "id": "c4",

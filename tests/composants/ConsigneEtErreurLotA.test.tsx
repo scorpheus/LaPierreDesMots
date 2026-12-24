@@ -149,7 +149,7 @@ describe('attrape', () => {
 
   it('la règle jaune dit la consigne, jamais la liste des réponses', () => {
     const racine = monter(...VERBES);
-    expect(regle(racine, 'attrape')).toBe('Attrape les lucioles des verbes.');
+    expect(regle(racine, 'attrape')).toBe('Attrape les verbes.');
     const cadre = un(racine, '[data-regle-du-moment]');
     // N'importe quel verbe se prend ; la règle ne change pas, son cadre ne se rallume donc pas.
     fireEvent.click(un(racine, '[data-cible="cible-ecrire"]')); fireEvent.click(un(racine, '[data-cible="cible-rire"]'));
@@ -182,7 +182,9 @@ describe('colorie', () => {
 
   it('la phrase écrite, au-dessus des couleurs', () => {
     const racine = monter(...ECOLE);
-    expect(lu(racine.querySelector('[data-cible-colorie]'))).toBe('Le pull de la maîtresse est bleu.');
+    expect(lu(racine.querySelector('[data-cible-colorie]'))).toBe('Colorie le pull de la maîtresse en bleu.');
+    // T88 : la couleur se lit, elle ne se montre pas à côté de la phrase.
+    expect(racine.querySelector('.pierre-cible-colorie__couleur')).toBeNull();
   });
 
   it('la couleur refusée se voit un instant, Gobi en parle, et rien n’est peint', () => {

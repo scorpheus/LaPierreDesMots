@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Attrape les mots où la dernière lettre est un t.",
+          "texte": "Attrape les mots qui finissent par un t.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -42,7 +42,7 @@
         },
         {
           "id": "c2",
-          "texte": "Attrape les mots où la dernière lettre est un d.",
+          "texte": "Attrape les mots qui finissent par un d.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -58,7 +58,7 @@
         },
         {
           "id": "c3",
-          "texte": "Attrape les mots où la dernière lettre est un s.",
+          "texte": "Attrape les mots qui finissent par un s.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -74,7 +74,7 @@
         },
         {
           "id": "c4",
-          "texte": "Attrape les mots où la dernière lettre est un x.",
+          "texte": "Attrape les mots qui finissent par un x.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [

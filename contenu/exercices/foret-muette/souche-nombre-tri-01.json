@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche quand il y en a un.",
+          "texte": "Y en a-t-il un seul ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,14 +32,14 @@
             "mot-le-petit-loup"
           ],
           "motsCles": [
-            "range",
-            "gauche",
-            "un"
+            "un",
+            "seul",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite quand il y en a deux ou plus.",
+          "texte": "Y en a-t-il un seul ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -47,14 +47,14 @@
             "mot-les-petits-loups"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "deux"
+            "un",
+            "seul",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Lis le petit mot devant. Range à gauche.",
+          "texte": "Y en a-t-il un seul ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -62,14 +62,14 @@
             "mot-une-souris-grise"
           ],
           "motsCles": [
-            "lis",
-            "mot",
-            "gauche"
+            "un",
+            "seul",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Lis le petit mot devant. Range à droite.",
+          "texte": "Y en a-t-il un seul ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -77,14 +77,14 @@
             "mot-des-souris-grises"
           ],
           "motsCles": [
-            "lis",
-            "mot",
-            "droite"
+            "un",
+            "seul",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les deux derniers dans le bon trou.",
+          "texte": "Y en a-t-il un seul ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -92,16 +92,16 @@
             "mot-des-nids-ronds"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "trou"
+            "un",
+            "seul",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "souche-un",
-          "libelle": "le trou de gauche",
+          "libelle": "la souche",
           "critere": "un",
           "zone": [
             [
@@ -124,7 +124,7 @@
         },
         {
           "id": "souche-plusieurs",
-          "libelle": "le trou de droite",
+          "libelle": "la souche",
           "critere": "deux ou plus",
           "zone": [
             [

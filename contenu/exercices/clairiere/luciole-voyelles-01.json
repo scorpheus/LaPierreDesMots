@@ -26,7 +26,7 @@
         {
           "id": "c1",
           "mot": "papa",
-          "texte": "Lis le mot. Touche le son qu’il contient.",
+          "texte": "Quel son entends-tu dans ce mot ?",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1600,
@@ -37,15 +37,15 @@
           ],
           "reponse": "son-a",
           "motsCles": [
-            "touche",
             "son",
+            "entends",
             "mot"
           ]
         },
         {
           "id": "c2",
           "mot": "riz",
-          "texte": "Lis le mot. Touche le son qu’il contient.",
+          "texte": "Quel son entends-tu dans ce mot ?",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1600,
@@ -56,15 +56,15 @@
           ],
           "reponse": "son-i",
           "motsCles": [
-            "touche",
             "son",
+            "entends",
             "mot"
           ]
         },
         {
           "id": "c3",
           "mot": "dos",
-          "texte": "Lis le mot. Touche le son qu’il contient.",
+          "texte": "Quel son entends-tu dans ce mot ?",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1600,
@@ -75,15 +75,15 @@
           ],
           "reponse": "son-o",
           "motsCles": [
-            "touche",
             "son",
+            "entends",
             "mot"
           ]
         },
         {
           "id": "c4",
           "mot": "mur",
-          "texte": "Lis le mot. Touche le son qu’il contient.",
+          "texte": "Quel son entends-tu dans ce mot ?",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1600,
@@ -94,15 +94,15 @@
           ],
           "reponse": "son-u",
           "motsCles": [
-            "touche",
             "son",
+            "entends",
             "mot"
           ]
         },
         {
           "id": "c5",
           "mot": "bébé",
-          "texte": "Lis le mot. Touche le son qu’il contient.",
+          "texte": "Quel son entends-tu dans ce mot ?",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1600,
@@ -113,15 +113,15 @@
           ],
           "reponse": "son-e-aigu",
           "motsCles": [
-            "touche",
             "son",
+            "entends",
             "mot"
           ]
         },
         {
           "id": "c6",
           "mot": "mère",
-          "texte": "Lis le mot. Touche le son qu’il contient.",
+          "texte": "Quel son entends-tu dans ce mot ?",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1600,
@@ -132,8 +132,8 @@
           ],
           "reponse": "son-e-grave",
           "motsCles": [
-            "touche",
             "son",
+            "entends",
             "mot"
           ]
         }

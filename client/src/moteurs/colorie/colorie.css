@@ -130,14 +130,6 @@
   font-weight: 700;
 }
 
-.pierre-cible-colorie__couleur {
-  flex: 0 0 auto;
-  inline-size: 1.2em;
-  block-size: 1.2em;
-  border: 2px solid var(--trait, #1B2440);
-  border-radius: 50%;
-}
-
 .pierre-palette__godets {
   display: flex;
   flex-wrap: wrap;
@@ -185,3 +177,8 @@
   font-size: var(--socle-texte-interface, 1.125rem);
   text-align: center;
 }
+
+/* T88 — le dessin fini saute de joie, une fois, avant la récompense. */
+[data-moteur='colorie'][data-termine='oui']:not(:has(.pierre-scene--calme)) .disposition-moteur__scene { animation: colorie-fini 700ms ease-in-out; }
+@keyframes colorie-fini { 30% { transform: scale(1.03) rotate(-0.6deg); } 65% { transform: scale(1.02) rotate(0.6deg); } }
+@media (prefers-reduced-motion: reduce) { [data-moteur='colorie'] .disposition-moteur__scene { animation: none !important; } }

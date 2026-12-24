@@ -13,7 +13,7 @@
  * L'habillage n'est PAS fabriqué : il est lu sur disque, parmi les trois écrits pour ce
  * moteur. Un test qui invente son décor ne dit rien de celui qui atteint l'enfant.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { useCallback, useState } from 'react';
 import type { ReactElement } from 'react';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -22,11 +22,12 @@ import Ajv2020 from 'ajv/dist/2020.js';
 
 import { moteurAssemble } from '@partage/moteurs/assemble/moteur';
 import { MoteurAssemble } from '@client/moteurs/assemble/MoteurAssemble';
+import { ecartDesPlaces, lieuAssemble } from '@client/moteurs/assemble/lieux';
 import type {
   ActionAssemble,
   EtatAssemble,
 } from '@partage/moteurs/assemble/types';
-import type { Habillage } from '@pierre/partage';
+import type { Exercice, Habillage } from '@pierre/partage';
 import type { ServicesJeu } from '@client/moteurs/types';
 
 import { aleaDeTest, horlogeDeTest, lireJson, servicesDeTest } from '../configuration/preparation.js';
@@ -182,22 +183,39 @@ describe('moteur assemble', () => {
     expect(habillage.moteurs).toContain('assemble');
   });
 
-  it('place la construction du mot sous l’image et la centre quelle que soit la largeur', () => {
+  it('T88 : les places du mot sont SUR le décor, une par syllabe, et la réserve en dehors', () => {
     const { container } = render(<Harnais />);
-    const bande = container.querySelector('[data-plateau="mot"]') as HTMLElement | null;
-    const fentes = container.querySelector('[data-fentes="mot"]') as HTMLElement | null;
-    expect(bande).not.toBeNull();
-    expect(fentes).not.toBeNull();
-    // La mise en page vit dans la feuille du moteur (assemble.css), pas dans des styles en ligne.
+    const lieu = container.querySelector('[data-lieu-du-jeu]');
+    const rangee = container.querySelector('[data-plateau="mot"] [data-fentes="mot"]');
+    expect(lieu?.contains(rangee ?? null)).toBe(true);
+    expect(rangee?.querySelectorAll('button[data-case]')).toHaveLength(2);
+    expect(lieu?.contains(container.querySelector('[data-plateau="blocs"]'))).toBe(false);
+    // Une place garde la taille du doigt quand le dessin rétrécit.
     const css = readFileSync('client/src/moteurs/assemble/assemble.css', 'utf8');
-    expect(bande?.classList.contains('assemble-bande')).toBe(true);
-    expect(fentes?.classList.contains('assemble-fentes')).toBe(true);
-    expect(bloc(css, '.assemble-bande')).toMatch(/display:\s*flex/);
-    expect(bloc(css, '.assemble-bande')).toMatch(/align-items:\s*center/);
-    expect(bloc(css, '.assemble-bande')).toMatch(/text-align:\s*center/);
-    expect(fentes?.getAttribute('data-alignement')).toBe('centre');
-    expect(bloc(css, '.assemble-fentes')).toMatch(/justify-content:\s*center/);
-    expect(bloc(css, '.assemble-fentes')).toMatch(/inline-size:\s*100%/);
+    expect(bloc(css, '.assemble-case')).toMatch(/min-inline-size:\s*max\(64px/);
+    expect(bloc(css, '.assemble-case')).toMatch(/min-block-size:\s*max\(64px/);
+  });
+
+  it('T88 : chaque décor du moteur a ses places à lui, dans l’illustration, pour deux, trois et quatre syllabes', () => {
+    const livres = readdirSync('contenu/exercices', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.json'))
+      .map((f) => lireJson<Exercice>(`contenu/exercices/${f.replace(/\\/gu, '/')}`)).filter((e) => String(e.jeu.moteur) === 'assemble');
+    const decors = [...new Set(livres.map((e) => String(e.jeu.habillage)))];
+    expect(decors.length).toBeGreaterThanOrEqual(5);
+    const repli = lieuAssemble('décor inconnu');
+    for (const decor of decors) {
+      const lieu = lieuAssemble(decor);
+      expect(lieu, decor).not.toBe(repli);
+      for (const [x, y] of [lieu.rangee, lieu.chose, lieu.effet.point, ...lieu.souvenirs]) {
+        expect(Math.min(x, y), decor).toBeGreaterThanOrEqual(0);
+        expect(Math.max(x, y), decor).toBeLessThanOrEqual(100);
+      }
+      for (const n of [1, 2, 3, 4]) {
+        const { pas, largeur } = ecartDesPlaces(lieu, n);
+        expect(largeur, `${decor}, ${String(n)} : deux places ne se touchent pas`).toBeLessThan(pas);
+        expect(lieu.rangee[0] - ((n - 1) * pas + largeur) / 2, `${decor}, ${String(n)}`).toBeGreaterThanOrEqual(0);
+        expect(lieu.rangee[0] + ((n - 1) * pas + largeur) / 2, `${decor}, ${String(n)}`).toBeLessThanOrEqual(100);
+      }
+    }
   });
 
   it('bonne réponse : on prend le bloc, on le pose dans la case ; aucune erreur, aucun écran d’échec', () => {

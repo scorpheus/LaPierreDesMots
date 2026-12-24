@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Attrape les poissons avec le son oi comme dans « noir ».",
+          "texte": "Pêche les mots avec le son oi de « noir ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -32,14 +32,14 @@
             "poisson-noix"
           ],
           "motsCles": [
-            "attrape",
+            "pêche",
             "son",
             "noir"
           ]
         },
         {
           "id": "c2",
-          "texte": "Attrape les poissons avec le son oi comme dans « noir ».",
+          "texte": "Pêche les mots avec le son oi de « noir ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -47,35 +47,35 @@
             "poisson-etoile"
           ],
           "motsCles": [
-            "attrape",
+            "pêche",
             "son",
             "noir"
           ]
         },
         {
           "id": "c3",
-          "texte": "Attrape les poissons avec le son oi comme dans « noir ».",
+          "texte": "Pêche les mots avec le son oi de « noir ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
             "poisson-poire"
           ],
           "motsCles": [
-            "attrape",
+            "pêche",
             "son",
             "noir"
           ]
         },
         {
           "id": "c4",
-          "texte": "Attrape les poissons avec le son oi comme dans « noir ».",
+          "texte": "Pêche les mots avec le son oi de « noir ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
             "poisson-toit"
           ],
           "motsCles": [
-            "attrape",
+            "pêche",
             "son",
             "noir"
           ]

@@ -2,7 +2,6 @@
   "id": "clairiere-ecole-02-place",
   "version": 1,
   "titre": "Place 3 dessins dans la cour",
-  "origine": { "source": "fiches-origine/NIVEAU 1.pdf", "niveau": 1, "fiche": 1 },
   "competences": ["comp.consigne.simple"],
   "difficulte": 1,
   "jeu": {
@@ -15,7 +14,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Dessine un soleil dans le ciel.",
+          "texte": "Place le soleil dans le ciel.",
           "forme": "imperative",
           "audio": null,
           "depots": [{ "element": "soleil", "zone": "ciel" }],
@@ -23,7 +22,7 @@
         },
         {
           "id": "c2",
-          "texte": "Dessine un ballon à côté du banc.",
+          "texte": "Place le ballon à côté du banc.",
           "forme": "imperative",
           "audio": null,
           "depots": [{ "element": "ballon", "zone": "a-cote-du-banc" }],
@@ -31,7 +30,7 @@
         },
         {
           "id": "c3",
-          "texte": "Dessine un oiseau sur le toit de l’école.",
+          "texte": "Place l’oiseau sur le toit de l’école.",
           "forme": "imperative",
           "audio": null,
           "depots": [{ "element": "oiseau", "zone": "toit-ecole" }],

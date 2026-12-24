@@ -14,7 +14,8 @@
  *   1. aucun élément de l'exercice ne défile, et la page non plus ;
  *   2. chaque mot affiché du récit est entier dans son panneau (rien de rogné) ;
  *   3. en tournant les pages, l'enfant lit TOUT le récit, dans l'ordre, sans mot en double ;
- *   4. la question et les réponses restent entières dans l'écran.
+ *   4. la question et les réponses restent entières dans l'écran ;
+ *   5. le lieu garde au moins 300 × 200 px (T88 : la réponse s'y joue ; avant, un récit long l'effaçait).
  * Les six histoires validées par le parent sont jugées par les mêmes règles.
  */
 import { readFileSync, readdirSync } from 'node:fs';
@@ -54,6 +55,7 @@ interface ReleveDePage {
   readonly defilants: string[];
   readonly pageCachee: number;
   readonly horsEcran: string[];
+  readonly decor: readonly [largeur: number, hauteur: number];
   readonly suivante: boolean;
 }
 
@@ -77,12 +79,14 @@ async function releverPage(page: Page): Promise<ReleveDePage> {
         return b.top < -0.5 || b.left < -0.5 || b.bottom > innerHeight + 0.5 || b.right > innerWidth + 0.5;
       }).map((e) => e.getAttribute('data-option') ?? 'question');
     const suivante = document.querySelector<HTMLElement>('[data-action="page-suivante"]');
+    const lieu = document.querySelector('.histoire__scene-jouee')!.getBoundingClientRect();
     return {
       mots: mots.map((m) => m.dataset.mot ?? ''),
       rognes,
       defilants,
       pageCachee: doc.scrollHeight - doc.clientHeight,
       horsEcran,
+      decor: [Math.round(lieu.width), Math.round(lieu.height)] as const,
       suivante: suivante !== null && getComputedStyle(suivante).visibility === 'visible'
         && suivante.closest('[data-seule="oui"]') === null,
     };
@@ -108,6 +112,7 @@ for (const [largeur, hauteur] of FORMATS) {
           expect(releve.pageCachee, `${noeud} : la page entière tient dans l'écran`).toBeLessThanOrEqual(1);
           expect(releve.rognes, `${noeud}, page ${String(tour + 1)} : aucun mot du récit n'est rogné`).toEqual([]);
           expect(releve.horsEcran, `${noeud} : la question et les réponses sont entières dans l'écran`).toEqual([]);
+          expect(Math.min(releve.decor[0], releve.decor[1] * 1.5), `${noeud} : le lieu reste visible, c'est là que l'histoire se joue`).toBeGreaterThanOrEqual(300);
           expect(releve.mots.length, `${noeud}, page ${String(tour + 1)} : la page montre du texte`).toBeGreaterThan(0);
           lus.push(...releve.mots);
           if (!releve.suivante) break;

@@ -1,8 +1,8 @@
 /**
  * APRÈS UNE ERREUR, CE QUE GOBI DIT DE REGARDER — moteur `grave`, T81 (Docs/tableau-retours.md).
  *
- * La phrase montre le mot tel que l'enfant vient de l'écrire (« Cela fait « tapit ». ») et l'envoie
- * regarder le même endroit du mot modèle, affiché en haut de l'écran.
+ * La phrase montre le mot tel que l'enfant vient de l'écrire (« Cela fait « tapit ». ») et dit
+ * quel endroit ne va pas. Depuis T88 le mot entier n'est plus écrit nulle part : la phrase ne le donne pas.
  *
  * Fonction pure, hors de l'état et du journal : le rejeu ne la voit pas.
  */
@@ -29,8 +29,8 @@ export function expliquerRefusGrave(
   const lettres = [...consigne.mot];
   const apres = trou.position + [...trou.attendu].length;
   const ecrit = [...lettres.slice(0, trou.position), refus.lettre, ...lettres.slice(apres)].join('');
-  const ou = trou.position === 0 ? 'En haut, regarde le début du mot.'
-    : apres >= lettres.length ? 'En haut, regarde la fin du mot.'
-      : 'En haut, regarde bien le mot.';
+  const ou = trou.position === 0 ? 'Ce n’est pas le bon début.'
+    : apres >= lettres.length ? 'Ce n’est pas la bonne fin.'
+      : 'Ce n’est pas la bonne lettre.';
   return { texte: `Cela fait « ${ecrit} ». ${ou}`, trou: trou.id };
 }

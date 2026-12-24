@@ -134,8 +134,9 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
         </div>
       ) : null}
 
-      {/* T80 : la phrase écrite pour l'exercice (« Le pull de la maîtresse est bleu. »), à la place
-          que le parent a vue marcher (T30), juste au-dessus des couleurs. */}
+      {/* T80 : la phrase écrite pour l'exercice (« Colorie le banc en brun. »), à la place
+          que le parent a vue marcher (T30), juste au-dessus des couleurs. T88 : plus de pastille à côté,
+          elle donnait la couleur sans lire. */}
       {prochaineCouleur === null || consigneCourante === undefined ? null : (
         <div
           className="pierre-cible-colorie"
@@ -144,11 +145,6 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
           aria-label={consigneCourante.texte}
         >
           <span><TexteColore texte={consigneCourante.texte} /></span>
-          <span
-            className="pierre-cible-colorie__couleur"
-            aria-hidden="true"
-            style={{ background: hexDeCouleur(prochaineCouleur) }}
-          />
         </div>
       )}
 

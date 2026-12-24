@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Relie comme « abeille » et « ruche ».",
+          "texte": "Relie les mots comme « abeille » et « ruche ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -32,14 +32,13 @@
           ],
           "motsCles": [
             "relie",
-            "comme",
             "abeille",
             "ruche"
           ]
         },
         {
           "id": "c2",
-          "texte": "Relie aussi comme « abeille » et « ruche ».",
+          "texte": "Relie les mots comme « abeille » et « ruche ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -48,15 +47,13 @@
           ],
           "motsCles": [
             "relie",
-            "aussi",
-            "comme",
             "abeille",
             "ruche"
           ]
         },
         {
           "id": "c3",
-          "texte": "Relie les autres comme « abeille » et « ruche ».",
+          "texte": "Relie les mots comme « abeille » et « ruche ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -65,10 +62,8 @@
           ],
           "motsCles": [
             "relie",
-            "les",
-            "autres",
-            "comme",
-            "abeille"
+            "abeille",
+            "ruche"
           ]
         }
       ],

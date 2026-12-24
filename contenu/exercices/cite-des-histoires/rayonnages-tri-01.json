@@ -30,7 +30,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots du renard.",
+          "texte": "Qui est-ce, le renard ou le hibou ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -38,14 +38,14 @@
             "mot-brun"
           ],
           "motsCles": [
-            "range",
-            "mot",
-            "renard"
+            "renard",
+            "hibou",
+            "qui"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range aussi les mots du renard.",
+          "texte": "Qui est-ce, le renard ou le hibou ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -53,14 +53,14 @@
             "mot-queue"
           ],
           "motsCles": [
-            "range",
-            "mot",
-            "renard"
+            "renard",
+            "hibou",
+            "qui"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les mots du hibou.",
+          "texte": "Qui est-ce, le renard ou le hibou ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -68,14 +68,14 @@
             "mot-gris"
           ],
           "motsCles": [
-            "range",
-            "mot",
-            "hibou"
+            "renard",
+            "hibou",
+            "qui"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi les mots du hibou.",
+          "texte": "Qui est-ce, le renard ou le hibou ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -83,14 +83,14 @@
             "mot-bec"
           ],
           "motsCles": [
-            "range",
-            "mot",
-            "hibou"
+            "renard",
+            "hibou",
+            "qui"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les derniers mots.",
+          "texte": "Qui est-ce, le renard ou le hibou ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -98,16 +98,16 @@
             "mot-nid"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "mot"
+            "renard",
+            "hibou",
+            "qui"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "rayon-gauche",
-          "libelle": "le livre de gauche",
+          "libelle": "l’étagère",
           "critere": "les mots du renard",
           "zone": [
             [
@@ -130,7 +130,7 @@
         },
         {
           "id": "rayon-droite",
-          "libelle": "le livre de droite",
+          "libelle": "l’étagère",
           "critere": "les mots du hibou",
           "zone": [
             [
@@ -162,7 +162,7 @@
         },
         {
           "id": "mot-brun",
-          "libelle": "Il est brun.",
+          "libelle": "Il a quatre pattes.",
           "asset": null,
           "receptacleAttendu": "rayon-gauche",
           "confusionAvec": null
@@ -183,7 +183,7 @@
         },
         {
           "id": "mot-cour",
-          "libelle": "Il joue dans la cour.",
+          "libelle": "Il a des dents.",
           "asset": null,
           "receptacleAttendu": "rayon-gauche",
           "confusionAvec": null

@@ -11,36 +11,25 @@
  * ══════════════════════════════════════════════════════════════════════════════════════════════
  * OÙ SONT POSÉES LES CIBLES
  *
- * `CibleAttrape.depart` est en coordonnées `viewBox` (le type le dit : « Position de départ en
- * coordonnées viewBox. Le mouvement appartient au rendu. »). Elle reste le repli quand un
- * habillage n'offre aucune région, mais ne peut pas être une position absolue : deux positions
- * publiées peuvent se rejoindre après réduction sur un téléphone. Les boîtes tactiles réelles
- * sont donc rangées par le planificateur commun ; la lisibilité et le tap l'emportent sur une
- * position décorative (R52).
+ * Les boîtes tactiles réelles sont rangées par une grille mesurée (`composerGrilleCibles`) : toutes les
+ * cibles restent à l'écran, sans se recouvrir ni faire défiler la tablette. `CibleAttrape.depart` n'est plus
+ * une position absolue : deux positions publiées pouvaient se rejoindre sur un téléphone.
  *
- * ── LE MOUVEMENT, ET POURQUOI IL N'EST PAS UNE TROISIÈME `transform` SUR LE BOUTON ────────────
- * R54 (`Docs/decision-decor-de-fond-et-mots-poses.md`) : une image-clé qui touche `transform`
- * REMPLACE toute transformation déjà posée sur le MÊME élément, elle ne compose pas. Une cible
- * porte donc TROIS calques disjoints, chacun sa propriété :
- *   1. le porteur (`PorteurPose`) CENTRE, par sa propre `transform` ;
- *   2. un calque de DÉRIVE anime `transform` (la trajectoire) ;
- *   3. le bouton `.cible` garde `transform` pour lui seul (`:active`, `.oscillation`).
- * Aucun des trois n'écrase les autres : c'est exactement le schéma que `phrase` a validé pour
- * son porteur de mot et son oscillation.
+ * ── CE QUE LE DÉCOR CHANGE (T88, 24 déc. 2026) ───────────────────────────────────────────────
+ * Un mot est porté par un poisson, une luciole, une feuille ou une étoile (`lieux.ts`). LE MOT NE BOUGE
+ * PLUS : « rien ne bouge dans un texte en cours de lecture ». C'est l'habit, derrière le bouton, qui remue
+ * (`data-derive`) ; la grille lui réserve sa place. Attrapé, le bouton disparaît tout de suite ; un envol
+ * dessiné à part rejoint le seau, la lanterne ou le nid, à hauteur fixe pour que la grille ne bouge jamais.
+ * Une étoile, elle, reste dans le ciel à sa place.
  *
  * ── DÉTERMINISTE, SANS `Math.random` NI `Date.now` ────────────────────────────────────────────
- * La phase et l'amplitude de la dérive sont dérivées de l'IDENTIFIANT de la cible par un petit
- * hachage pur (`hacher`) : à mêmes cibles, même mouvement, d'une session à l'autre — et surtout
- * les cibles ne dérivent pas toutes en même temps, sans tirer un seul nombre aléatoire.
+ * Teinte et décalage de l'habit viennent de l'IDENTIFIANT de la cible par un petit hachage pur.
  *
- * ── `prefers-reduced-motion` : L'ÉTAT FINAL EST IDENTIQUE DANS LES DEUX RÉGIMES ────────────────
- * Animations coupées ⇒ aucune classe d'animation n'est posée, les cibles restent à leur
- * `depart`, immobiles : c'est le seul état qu'une capture T4 puisse figer sans instabilité.
+ * ── `prefers-reduced-motion` : animations coupées ⇒ ni envol ni habit qui remue, la récolte est là tout de suite.
  *
  * ── LA RECOLORATION DU DÉCOR NE SUIT PAS LA CIBLE ─────────────────────────────────────────────
- * Les cibles n'ont pas de région propre (elles flottent devant le décor, pas dedans) ; la
- * récompense visuelle du décor vient d'une cascade de régions sur les cibles BONNES de chaque
- * consigne, en cascade par étape — même mécanisme que les trous de `grave`.
+ * Les cibles n'ont pas de région propre ; la récompense visuelle du décor vient d'une cascade de régions sur
+ * les cibles BONNES de chaque consigne, étape par étape — même mécanisme que les trous de `grave`.
  *
  * ── LA CONSIGNE N'EST PLUS RÉPÉTÉE ICI (R49) — `EcranNoeud` la porte déjà.
  *
@@ -70,14 +59,17 @@ import {
   planifierCascade,
   regionsAllumeesDepuisAcquis,
   regionsColoriables,
-  transformeMeet,
   useDerniereAllumee,
   useMesureCadre,
-  versPixels,
 } from '../commun/mise-en-scene.js';
 import { PorteurPose } from '../commun/porteur-pose.js';
+import { useRefusNouveau } from '../commun/refus-nouveau.js';
 import { urlAsset } from '../../api/client.js';
+import { EtoilePrise, HabitDeCible, Recolte } from './Habits.js';
+import { lieuAttrape } from './lieux.js';
+import { DUREE_ENVOL_MS, useEnvols } from './useEnvols.js';
 
+import '../../scene-jeu/scene-jeu.css';
 import './attrape.css';
 import { ROLE_REPONSE } from '../../activite/Question.js';
 import { TexteColore } from '../../lecture/TexteColore.js';
@@ -131,39 +123,30 @@ interface BoiteCible {
   /** Pixels réellement alloués au raster, sans taille intrinsèque non bornée. */
   readonly largeurRaster: number;
   readonly hauteurRaster: number;
-  /** Emprise de la boîte pendant la dérive, employée par la grille. */
+  /** Emprise du bouton et de son habit, employée par la grille. */
   readonly largeur: number;
   readonly hauteur: number;
-  /** Amplitude de la dérive, en px, de part et d'autre (0 sans animation). */
-  readonly deriveX?: number;
-  readonly deriveY?: number;
 }
 
 /**
- * Amplitude de la dérive d'une cible, tirée de son identifiant (hachage pur), multipliée par
- * `facteurX` et `facteurY`. La grille réserve EXACTEMENT cette amplitude autour du bouton — plus les 30 px
- * uniformes d'avant, qui grandissaient chaque cible de 60 px en hauteur et faisaient défiler
- * E59 (retour du parent, 18 déc. 2026).
+ * Les essais, du plus confortable au plus serré, pour que la grille tienne dans la zone : d'abord des dessins
+ * plus petits (jamais sous `IMAGE_MIN`), puis moins de place pour l'habit. Mesuré le 18 déc. 2026 : E59
+ * (14 cibles, 8 dessins) en 1100×700 ne tient que sans réserve ; mieux vaut un habit court qu'une page qui
+ * défile (retour du parent E59). Le dernier essai est celui du téléphone, où la page défile de toute façon :
+ * l'habit y garde une taille qui se reconnaît.
  */
-function amplitudeDerive(id: string, facteurX: number, facteurY: number): { readonly dx: number; readonly dy: number } {
-  const h = hacher(id);
-  return {
-    dx: Math.round((14 + (h % 5) * 4) * facteurX),
-    dy: Math.round((10 + ((h >> 3) % 4) * 3) * facteurY),
-  };
-}
+const ESSAIS_AJUSTEMENT: readonly { readonly image: number; readonly orne: number }[] = [
+  ...[1, 0.6, 0.3, 0].flatMap((orne) => [1, 0.85, 0.7, 0.6, 0.5].map((image) => ({ image, orne }))),
+  { image: 0.5, orne: 0.6 },
+];
 
-/**
- * Les essais, du plus confortable au plus serré, pour que la grille tienne dans la zone :
- * d'abord des dessins plus petits (jamais sous `IMAGE_MIN`), puis une dérive moins ample, puis
- * une dérive seulement verticale (une rangée de plus tient en largeur), et en dernier des cibles
- * immobiles. Mesuré le 18 déc. 2026 : E59 (14 cibles, 8 dessins) en 1100×700 ne tient pas même
- * à demi-dérive (628 px demandés pour 478 px de scène) ; mieux vaut une cible qui bouge à peine
- * qu'une page qui défile (retour du parent E59).
- */
-const ESSAIS_AJUSTEMENT: readonly { readonly image: number; readonly deriveX: number; readonly deriveY: number }[] =
-  [[1, 1], [0.5, 0.5], [0, 0.5], [0, 0.25], [0, 0]].flatMap(([deriveX, deriveY]) =>
-    [1, 0.85, 0.7, 0.6, 0.5].map((image) => ({ image, deriveX: deriveX as number, deriveY: deriveY as number })));
+/** Ce que l'habit montre même sans réserve : il tient dans la marge entre deux cibles. */
+const ORNE_MIN = 6;
+
+/** Hauteur de la récolte, en bas de la zone : deux rangées de mots, trois sur un écran étroit. */
+const HAUTEUR_RECOLTE = 88;
+const HAUTEUR_RECOLTE_ETROITE = 124;
+const ZONE_ETROITE = 480;
 
 /** Côté court minimal d'une image de contenu (`--socle-image-min`, contrat du socle S4). */
 const IMAGE_MIN = 96;
@@ -460,9 +443,9 @@ export function MoteurAttrape(
     [regions],
   );
 
-  // --- la transformation « couvrir », partagée avec le décor --------------------
+  // --- le lieu : son habit, sa récolte ------------------------------------------
   const vb = useMemo(() => lireViewBox(habillage.scene.viewBox), [habillage]);
-  const t = useMemo(() => transformeMeet(vb, cadreJeu), [vb, cadreJeu]);
+  const lieu = lieuAttrape(String(habillage.id));
 
   /*
    * Toutes les cibles restent visibles : les cibles des étapes suivantes sont aussi de vrais
@@ -493,9 +476,9 @@ export function MoteurAttrape(
     };
   }, [racine]);
 
-  const calculerBoites = useCallback((echelleImage: number, deriveX: number, deriveY: number): readonly BoiteCible[] =>
+  const calculerBoites = useCallback((echelleImage: number, orne: number): readonly BoiteCible[] =>
     ciblesAffichees.map((cible) => {
-      const { dx, dy } = animationsDesactivees ? { dx: 0, dy: 0 } : amplitudeDerive(cible.id, deriveX, deriveY);
+      const [dx, dy] = [lieu.orne.x * orne, lieu.orne.y * orne];
       // Une cible dessinée n'affiche pas son mot (`.attrape-libelle-cache`, lu par le lecteur
       // d'écran seulement) : il ne doit donc pas élargir le bouton. Mesuré le 18 déc. sur E59 :
       // « cheval » portait un bouton de 165 px pour un dessin de 96 px, une rangée de trop.
@@ -528,37 +511,46 @@ export function MoteurAttrape(
         hauteurRaster,
         largeur: largeurBouton + 2 * dx,
         hauteur: hauteurBouton + 2 * dy,
-        deriveX: dx,
-        deriveY: dy,
       };
-    }), [animationsDesactivees, ciblesAffichees, reglages, cadre.largeur, vb.largeur]);
+    }), [lieu, ciblesAffichees, reglages, cadre.largeur, vb.largeur]);
+
+  // La récolte garde sa place dès l'arrivée, vide : la grille ne bouge jamais pendant le jeu.
+  const hauteurRecolte = lieu.recolte === null ? 0 : cadre.largeur < ZONE_ETROITE ? HAUTEUR_RECOLTE_ETROITE : HAUTEUR_RECOLTE;
 
   // E59 et T24 : le premier essai qui tient dans la scène l'emporte ; si aucun ne tient (petit
   // téléphone), le dernier, le plus serré, et la page défile (filet).
-  const { boitesCibles, grilleCibles, ajustement } = useMemo(() => {
+  const { boitesCibles, grilleCibles, ajustement, orne } = useMemo(() => {
     let dernier: {
       boitesCibles: readonly BoiteCible[];
       grilleCibles: ReturnType<typeof composerGrilleCibles>;
       ajustement: string;
+      orne: number;
     } | null = null;
     for (const essai of ESSAIS_AJUSTEMENT) {
-      const boites = calculerBoites(essai.image, essai.deriveX, essai.deriveY);
-      const grille = composerGrilleCibles(boites, cadre.largeur, hauteurScene);
+      const boites = calculerBoites(essai.image, essai.orne);
+      // La récolte occupe déjà le bas : on répartit d'abord comme si elle en prenait la moitié, pour ne pas
+      // ajouter son vide au dernier écart (T24, « ne pas avoir de trou »). Si une cible la touche, on se serre.
+      const bas = hauteurScene - hauteurRecolte;
+      const large = composerGrilleCibles(boites, cadre.largeur, Math.max(0, hauteurScene - hauteurRecolte / 2));
+      const libre = large.tient && boites.every((boite) =>
+        (large.positions.get(boite.id)?.[1] ?? 0) + boite.hauteur / 2 <= bas - MARGE / 2);
+      const grille = libre ? large : composerGrilleCibles(boites, cadre.largeur, Math.max(0, bas));
       dernier = {
         boitesCibles: boites,
         grilleCibles: grille,
-        ajustement: `image ${String(essai.image)} · dérive ${String(essai.deriveX)} × ${String(essai.deriveY)}`,
+        ajustement: `image ${String(essai.image)} · habit ${String(essai.orne)}`,
+        orne: essai.orne,
       };
       if (grille.tient) break;
     }
     return dernier as NonNullable<typeof dernier>;
-  }, [calculerBoites, cadre.largeur, hauteurScene]);
+  }, [calculerBoites, cadre.largeur, hauteurScene, hauteurRecolte]);
   const boiteCibleParId = useMemo(
     () => new Map(boitesCibles.map((boite) => [boite.id, boite])),
     [boitesCibles],
   );
   // Le pied est hors de la zone : seule la grille compte, et seulement quand elle ne tient pas.
-  const hauteurMinimumScene = grilleCibles.tient ? undefined : `${String(grilleCibles.hauteur + hauteurBande)}px`;
+  const hauteurMinimumScene = grilleCibles.tient ? undefined : `${String(grilleCibles.hauteur + hauteurRecolte + hauteurBande)}px`;
 
   // --- la recoloration : cascade des cibles BONNES, par étape --------------------
   const listesParEtape = useMemo(
@@ -592,6 +584,17 @@ export function MoteurAttrape(
   });
   const ditParGobi = useExplicationRefus(messageDeRefus === '' ? null : messageDeRefus, marqueRefusCourante);
 
+  // --- ce qui vole, et la récolte --------------------------------------------------
+  const { marque: marqueNouvelle } = useRefusNouveau(etat.dernierRefus);
+  const envols = useEnvols(etat.acquis, { cible: etiquetteRefusee, marque: marqueNouvelle }, animationsDesactivees);
+  const enVol = new Set(envols.filter((envol) => envol.issue === 'pris').map((envol) => envol.cible));
+  const pris = Object.keys(etat.acquis).flatMap((id) => {
+    const cible = ciblesParId.get(id);
+    return cible === undefined ? [] : [{ id, libelle: cible.libelle }];
+  });
+  const arrivant = [...enVol].at(-1) ?? null;
+  const teinteDe = (id: string): string => lieu.teintes[hacher(id) % lieu.teintes.length] as string;
+
   return (
     <DispositionMoteur
       moteur="attrape"
@@ -616,6 +619,8 @@ export function MoteurAttrape(
           ref={racine}
           data-zone-jeu="attrape"
           className="attrape-zone"
+          // « Tutut » : deux noms qui alternent relancent l'animation (T89).
+          data-secousse={marqueNouvelle === 0 || animationsDesactivees ? 'non' : marqueNouvelle % 2 === 0 ? 'paire' : 'impaire'}
           style={{ minBlockSize: hauteurMinimumScene }}
         >
           {/* le décor, en fond */}
@@ -629,7 +634,21 @@ export function MoteurAttrape(
             />
           </div>
 
-          {/* les cibles, MOBILES */}
+          {/* les lignes de pêche passent derrière les mots : elles ne barrent jamais une lecture */}
+          {lieu.habit === 'poisson' ? (
+            <div className="attrape-calque attrape-lignes" aria-hidden="true">
+              {envols.map((envol) => {
+                const [x, y] = grilleCibles.positions.get(envol.cible) ?? [0, 0];
+                const haut = y - (boiteCibleParId.get(envol.cible)?.hauteurBouton ?? 0) / 2;
+                return (
+                  <span key={envol.cle} className="attrape-ligne"
+                    style={{ insetInlineStart: `${String(x)}px`, blockSize: `${String(haut)}px`, animationDuration: `${String(DUREE_ENVOL_MS)}ms` }} />
+                );
+              })}
+            </div>
+          ) : null}
+
+          {/* les cibles : le mot est immobile, l'habit remue derrière lui */}
           <div
             data-plateau="cibles"
             data-chevauchements={String(grilleCibles.chevauchements)}
@@ -639,62 +658,26 @@ export function MoteurAttrape(
             data-hauteur-scene={String(hauteurScene)}
             data-ajustement={ajustement}
             className="attrape-calque attrape-cibles"
+            style={{ '--orne-x': `${String(ORNE_MIN + lieu.orne.x * orne)}px`, '--orne-y': `${String(ORNE_MIN + lieu.orne.y * orne)}px` } as CSSProperties}
           >
             {ciblesAffichees.map((cible) => {
-              const largeur = Math.max(CIBLE_MIN, cible.taille[0] * t.echelle);
-              const hauteur = Math.max(CIBLE_MIN, cible.taille[1] * t.echelle);
               const boite = boiteCibleParId.get(cible.id);
-              const largeurBouton = boite?.largeurBouton ?? largeur;
-              const hauteurBouton = boite?.hauteurBouton ?? hauteur;
-              // ── LE DÉCOR EST COUVERT, PAS CONTENU (R52) — UNE CIBLE PEUT DONC TOMBER DANS LA
-              //     PARTIE ROGNÉE, EXACTEMENT COMME UNE RÉGION PEUT TOMBER HORS ÉCRAN ────────────
-              //
-              // Mesuré, sortie citée (`bac-a-sable/mesurer-mise-en-scene-cinq-moteurs.mjs`) : sur
-              // les 7 exercices réels, entre 2 et 8 cibles sur 8 à 14 tombaient hors du cadre —
-              // c'est-à-dire une cible qu'on ne peut jamais attraper. `deriverEmplacements` (pour
-              // `phrase`, les options, le clavier, les cases) CLAMPE déjà ses pastilles dans les
-              // bornes ; une cible transformée par le seul `versPixels` ne l'était pas. On applique
-              // donc la MÊME discipline ici : le point reste celui du contenu, mais son rendu ne
-              // sort jamais de la zone jouable — sans quoi une cible « bonne » deviendrait
-              // structurellement inatteignable, le pire défaut possible sur ce moteur.
-              const [xBrut, yBrut] = versPixels(cible.depart, t);
-              // Marge pour la DÉRIVE (14 à 30 px) : la cible ne doit pas sortir du cadre à l'apogée
-              // de son mouvement non plus.
-              const margeDerive = animationsDesactivees ? 0 : 30;
-              const demiL = largeur / 2 + margeDerive;
-              const demiH = hauteur / 2 + margeDerive;
-              const x = Math.min(
-                Math.max(xBrut, bornes.xMin + demiL),
-                Math.max(bornes.xMax - demiL, bornes.xMin + demiL),
-              );
-              const y = Math.min(
-                Math.max(yBrut, bornes.yMin + demiH),
-                Math.max(bornes.yMax - demiH, bornes.yMin + demiH),
-              );
               const emplacement = grilleCibles.positions.get(cible.id);
+              if (boite === undefined || emplacement === undefined) return null;
               const attrapee = etat.acquis[cible.id] !== undefined;
               const refusee = etiquetteRefusee === cible.id;
-              // Les lucioles portent directement le mot utile : la classe dédiée renforce sa
-              // hiérarchie de lecture sans imposer une règle au moteur pour les autres habillages.
               const classes = ['cible', 'attrape-cible'];
-              if (cible.id.startsWith('luciole-')) classes.push('cible-luciole');
               if (!animationsDesactivees && refusee) classes.push('oscillation');
               if (etat.aide?.cible === cible.id) classes.push('aide-cible');
 
-              const h = hacher(cible.id);
-              const derive: CSSProperties = animationsDesactivees
-                ? {}
-                : ({
-                    // L'amplitude que la grille a réservée, pas une autre.
-                    '--derive-dx': `${String(boite?.deriveX ?? 0)}px`,
-                    '--derive-dy': `${String(boite?.deriveY ?? 0)}px`,
-                    '--derive-duree': `${String(2600 + (h % 900))}ms`,
-                    '--derive-delai': `-${String(h % 2600)}ms`,
-                  } as CSSProperties);
-
               return (
-                <PorteurPose key={cible.id} x={emplacement?.[0] ?? x} y={emplacement?.[1] ?? y}>
-                  <div data-derive={animationsDesactivees ? 'non' : 'oui'} style={derive}>
+                <PorteurPose key={cible.id} x={emplacement[0]} y={emplacement[1]}>
+                  <div className="attrape-porteur" style={{ '--teinte': teinteDe(cible.id) } as CSSProperties}>
+                    {attrapee
+                      ? (lieu.recolte === null
+                        ? <EtoilePrise id={cible.id} libelle={cible.libelle} arrive={enVol.has(cible.id)} />
+                        : null)
+                      : <HabitDeCible habit={lieu.habit} vivant={!animationsDesactivees} delai={hacher(cible.id) % 2600} />}
                     <button
                       key={refusee ? `${cible.id}-${String(marqueRefusCourante)}` : cible.id}
                       type="button"
@@ -707,10 +690,10 @@ export function MoteurAttrape(
                       // Boîte calculée par la grille : bordure et remplissage compris.
                       style={{
                         boxSizing: 'border-box',
-                        inlineSize: `${String(largeurBouton)}px`,
-                        blockSize: `${String(hauteurBouton)}px`,
-                        minInlineSize: `${String(largeurBouton)}px`,
-                        minBlockSize: `${String(hauteurBouton)}px`,
+                        inlineSize: `${String(boite.largeurBouton)}px`,
+                        blockSize: `${String(boite.hauteurBouton)}px`,
+                        minInlineSize: `${String(boite.largeurBouton)}px`,
+                        minBlockSize: `${String(boite.hauteurBouton)}px`,
                       }}
                       onClick={(evenement) => {
                         jouer({ type: 'toucher', cible: cible.id }, evenement);
@@ -724,8 +707,8 @@ export function MoteurAttrape(
                           draggable={false}
                           data-illustration-cible="oui"
                           style={{
-                            inlineSize: `${String(boite?.largeurRaster ?? largeur)}px`,
-                            blockSize: `${String(boite?.hauteurRaster ?? hauteur)}px`,
+                            inlineSize: `${String(boite.largeurRaster)}px`,
+                            blockSize: `${String(boite.hauteurRaster)}px`,
                           }}
                         />
                       )}
@@ -735,6 +718,35 @@ export function MoteurAttrape(
                     </button>
                   </div>
                 </PorteurPose>
+              );
+            })}
+          </div>
+
+          {lieu.recolte === null ? null : (
+            <Recolte genre={lieu.recolte} mots={pris} arrivant={arrivant} hauteur={hauteurRecolte}
+              animationsDesactivees={animationsDesactivees} />
+          )}
+
+          {/* ce qui vole : un dessin, posé par-dessus, qui laisse passer le doigt */}
+          <div className="attrape-calque attrape-envols" aria-hidden="true">
+            {envols.map((envol) => {
+              const emplacement = grilleCibles.positions.get(envol.cible);
+              const cible = ciblesParId.get(envol.cible);
+              if (emplacement === undefined || cible === undefined) return null;
+              const place = {
+                '--de-x': `${String(emplacement[0])}px`, '--de-y': `${String(emplacement[1])}px`,
+                '--teinte': teinteDe(envol.cible), '--duree-envol': `${String(DUREE_ENVOL_MS)}ms`,
+                '--hauteur-recolte': `${String(hauteurRecolte)}px`,
+              } as CSSProperties;
+              return (
+                <div key={envol.cle} className="attrape-envol" data-envol={envol.issue} data-habit={lieu.habit} style={place}>
+                  {envol.issue === 'pris' && lieu.recolte !== null ? (
+                    <span className="attrape-passager">
+                      <HabitDeCible habit={lieu.habit} vivant={false} />
+                      <span className="attrape-passager__mot">{cible.libelle}</span>
+                    </span>
+                  ) : null}
+                </div>
               );
             })}
           </div>

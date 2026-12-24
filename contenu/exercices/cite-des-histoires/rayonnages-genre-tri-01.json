@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche les mots avec un devant.",
+          "texte": "Dit-on « un » ou « une » ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,14 +32,14 @@
             "mot-crayon"
           ],
           "motsCles": [
-            "range",
-            "gauche",
-            "un"
+            "un",
+            "une",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite les mots avec une devant.",
+          "texte": "Dit-on « un » ou « une » ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -47,14 +47,14 @@
             "mot-histoire"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "une"
+            "un",
+            "une",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Un ou une devant le mot ? Range.",
+          "texte": "Dit-on « un » ou « une » ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -64,12 +64,12 @@
           "motsCles": [
             "un",
             "une",
-            "range"
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les derniers mots sur le bon livre.",
+          "texte": "Dit-on « un » ou « une » ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -77,16 +77,16 @@
             "mot-lettre"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "livre"
+            "un",
+            "une",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "rayon-gauche",
-          "libelle": "le livre de gauche",
+          "libelle": "l’étagère",
           "critere": "un",
           "zone": [
             [
@@ -109,7 +109,7 @@
         },
         {
           "id": "rayon-droite",
-          "libelle": "le livre de droite",
+          "libelle": "l’étagère",
           "critere": "une",
           "zone": [
             [

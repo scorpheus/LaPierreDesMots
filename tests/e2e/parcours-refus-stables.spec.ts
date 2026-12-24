@@ -30,13 +30,21 @@ async function preparerRefus(page: Page, moteur: string): Promise<() => Promise<
   const etat: EtatGestesDom = await lireEtatDom(page);
   const restantes = etat.etapes?.[etat.indexEtape ?? 0]?.restantes ?? [];
   switch (moteur) {
-    case 'attrape': case 'chrono': {
-      const attribut = { attrape: 'data-cible', chrono: 'data-vignette' }[moteur]!;
+    case 'chrono': {
+      // T88 : c'est le film qui juge. Le mauvais début est monté, puis lancé ; coupé, il rend toutes ses cartes.
+      const [premiere, seconde, ...reste] = restantes;
+      expect(seconde, 'une histoire a au moins deux images').toBeDefined();
+      return async () => {
+        for (const id of [seconde!, premiere!, ...reste]) await toucherPrise(prise(racine, 'data-vignette', id));
+        await toucherPrise(racine.locator('[data-action="lance-film"]'));
+      };
+    }
+    case 'attrape': {
       // T80 : un mot d'une étape suivante qui suit la même règle se prend aussi ; ce n'est pas un refus.
       const etapes = (etat.etapes ?? []) as readonly { regle?: string; restantes: readonly string[] }[];
       const regle = etapes[etat.indexEtape ?? 0]?.regle;
       const memeRegle = etapes.filter((etape) => regle !== undefined && etape.regle === regle).flatMap((etape) => etape.restantes);
-      const mauvaise = await prendreAutre(racine, attribut, moteur === 'attrape' ? [...restantes, ...memeRegle] : restantes.slice(0, 1));
+      const mauvaise = await prendreAutre(racine, 'data-cible', [...restantes, ...memeRegle]);
       return async () => toucherPrise(mauvaise);
     }
     case 'phrase': {
@@ -65,12 +73,13 @@ async function preparerRefus(page: Page, moteur: string): Promise<() => Promise<
     }
     case 'histoire': case 'eclair': {
       if (moteur === 'histoire' && etat.recitVisible) await toucherPrise(racine.locator('[data-action="recit"]'));
-      if (moteur === 'eclair') {
-        await toucherPrise(racine.locator('[data-action="pret"], [data-action="revoir"]'));
-        await expect(racine.locator('[data-plateau="eclair"]')).toHaveAttribute('data-visible', 'oui');
-        await expect(racine.locator('[data-plateau="eclair"]')).toHaveAttribute('data-visible', 'non');
-      }
       const mauvaise = await prendreAutre(racine, 'data-option', restantes);
+      if (moteur === 'eclair') {
+        // T88 : le premier toucher éclaire le mot, seul le second est une réponse.
+        await toucherPrise(mauvaise);
+        await expect(mauvaise).toHaveAttribute('data-eclairee', 'oui');
+        await expect(mauvaise).toHaveAttribute('data-refusee', 'non');
+      }
       return async () => toucherPrise(mauvaise);
     }
     case 'tri': {
@@ -85,11 +94,12 @@ async function preparerRefus(page: Page, moteur: string): Promise<() => Promise<
     }
     case 'paires': {
       // Un plateau découpé en vagues ne montre que les cartes de la vague en cours (18 déc. 2026).
-      const montrees = new Set(await racine.locator('[data-carte]').evaluateAll(
-        (cartes) => cartes.map((carte) => carte.getAttribute('data-carte'))));
-      const visibles = etat.cartes?.filter((carte) => montrees.has(carte.id)) ?? [];
+      const rives = new Map(await racine.locator('[data-carte]').evaluateAll(
+        (cartes) => cartes.map((carte) => [carte.getAttribute('data-carte'), carte.getAttribute('data-rive')] as const)));
+      const visibles = etat.cartes?.filter((carte) => rives.has(carte.id)) ?? [];
       const premiere = visibles[0];
-      const autre = visibles.find((carte) => carte.paire !== premiere?.paire);
+      // T88 : une corde va d'une rive à l'autre ; deux mots de la même rive, c'est changer de mot.
+      const autre = visibles.find((carte) => carte.paire !== premiere?.paire && rives.get(carte.id) !== rives.get(premiere!.id));
       expect(autre, 'deux cartes de paires différentes sont présentes').toBeDefined();
       await toucherPrise(prise(racine, 'data-carte', premiere!.id));
       return async () => toucherPrise(prise(racine, 'data-carte', autre!.id));

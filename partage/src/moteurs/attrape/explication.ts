@@ -23,7 +23,7 @@ export function expliquerRefusAttrape({ contenu, indexEtape, cible, motif }: Cib
   const lettres = mot.toLocaleLowerCase('fr-FR');
   const derniere = lettres.slice(-1);
 
-  const lettreFinale = /dernière lettre est une? (\p{L})\b/u.exec(regle)?.[1];
+  const lettreFinale = /finissent par une? (\p{L})\b/u.exec(regle)?.[1];
   if (lettreFinale !== undefined && derniere !== lettreFinale) {
     return `« ${mot} » finit par un ${derniere}. Regarde la dernière lettre.`;
   }
@@ -36,7 +36,7 @@ export function expliquerRefusAttrape({ contenu, indexEtape, cible, motif }: Cib
     return `Il n’y a pas de ${lettre} dans « ${mot} ». Regarde la fin du mot.`;
   }
   // Le son ne se calcule pas : c'est le contenu qui dit que cette cible n'est pas à attraper ici.
-  const son = /le son (\p{L}+) comme dans/u.exec(regle)?.[1];
+  const son = /le son (\p{L}+) (?:comme dans|de) «/u.exec(regle)?.[1];
   if (son !== undefined) return `Lis « ${mot} ». Tu n’entends pas le son ${son}.`;
   if (/\bverbes?\b/u.test(regle)) return `« ${mot} » n’est pas un verbe. Cherche ce que tu fais.`;
   if (/avec le mot «/u.test(regle)) return `Ici, tu lis « ${mot} ». Regarde chaque lettre.`;

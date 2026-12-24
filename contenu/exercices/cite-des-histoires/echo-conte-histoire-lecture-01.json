@@ -61,7 +61,13 @@
           ],
           "aRelire": [
             "Bulle a une corde dans son sac."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/compagnons/bulle.png",
+            "x": 76,
+            "bas": 97,
+            "largeur": 13
+          }
         },
         {
           "id": "c3",
@@ -116,7 +122,13 @@
           "aRelire": [
             "Alors Bulle touche le cristal : il est plein de lumière bleue.",
             "Avec cette lumière, Gobi trouve la sortie."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 24,
+            "bas": 97,
+            "largeur": 15
+          }
         }
       ],
       "options": [

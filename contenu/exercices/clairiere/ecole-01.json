@@ -15,8 +15,8 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Le pull de la maîtresse est bleu.",
-          "forme": "affirmative",
+          "texte": "Colorie le pull de la maîtresse en bleu.",
+          "forme": "imperative",
           "audio": null,
           "cibles": [{ "region": "pull-maitresse", "couleur": "bleu" }],
           "motsCles": ["pull", "maîtresse", "bleu"]
@@ -42,8 +42,8 @@
         },
         {
           "id": "c4",
-          "texte": "La porte de l’école est jaune et le toit est rouge.",
-          "forme": "affirmative",
+          "texte": "Colorie la porte de l’école en jaune et le toit en rouge.",
+          "forme": "imperative",
           "audio": null,
           "cibles": [
             { "region": "porte-ecole", "couleur": "jaune" },

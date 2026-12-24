@@ -6,37 +6,18 @@
  * `partage`) ; ce composant traduit un geste en `ActionHistoire`, fait battre l'horloge du
  * moteur, déclenche le retour sensoriel, et donne à voir l'état.
  *
- * ══════════════════════════════════════════════════════════════════════════════════════════════
- * CE QUI A CHANGÉ, ET POURQUOI
+ * « L'HISTOIRE SE JOUE » (T88, 24 décembre 2026, maquette acceptée par le parent)
  *
- * Le décor se RALLUME à mesure que les bonnes réponses sont trouvées (R52) ; la cascade de
- * recoloration se calcule toujours par `mise-en-scene.ts`. Les options, elles, ne sont PAS posées
- * sur le décor : E09 (retour du parent, 9 octobre 2026) — elles suivent la question, dans un bloc
- * question + réponses sous le récit. Dérogation à la décision D pour ce moteur, écrite dans
- * Docs/socle-questions-et-lecture-2026-10-09.md § 5.
+ * L'enfant lit, la question vient, il choisit une réponse. Le parent a refusé qu'on touche la phrase :
+ * « c'est pas très pratique parce que c'est pas la réponse à la question ». La bonne réponse se joue dans
+ * le lieu (`DessinsHistoire.tsx`, `lieux.ts`), moins d'une seconde, puis la question suivante vient. Une
+ * erreur allume en jaune la phrase à relire (T82), et l'enfant rejoue aussitôt.
  *
- * ── LE RÉCIT RESTE UN CHAMP DE LECTURE, JAMAIS SUR LE DÉCOR ANIMÉ ─────────────────────────────
- * « Le décor s'agite, le texte jamais » (v2 § 9.3). `contenu.recit` peut faire plusieurs
- * phrases : le poser sur une pastille flottante le rendrait illisible. Il s'affiche donc en
- * PANNEAU, sur fond parchemin opaque, EN HAUT — jamais animé, jamais exclusif. Le basculer
- * reste gratuit et sans limite (R15), et `moteurHistoire.creerEtat` pose `recitVisible: true`
- * dès le départ : le récit et les options doivent donc rester TAPABLES en même temps. Une
- * première version de ce lot avait fait du récit un panneau qui recouvrait et désactivait les
- * options — la recette l'a attrapé (« bonne réponse » restait bloquée tant que le récit était
- * ouvert, c'est-à-dire tout le temps par défaut). Le récit occupe donc le HAUT de la scène, et le décor
- * se replie dans ce qui reste.
+ * Le récit est un CHAMP DE LECTURE : panneau de parchemin en haut, jamais sur le décor, jamais animé
+ * (v2 § 9.3). Le cacher ou le relire est gratuit (R15), et les réponses restent toujours touchables.
  *
- * ── LA QUESTION N'EST PLUS RÉPÉTÉE ICI ────────────────────────────────────────────────────────
- * R49 : `EcranNoeud` affiche déjà `question.texte` dans sa barre de consigne — il lit
- * `jeu.contenu.questions[].texte`, une forme que ce moteur déclare explicitement (voir
- * `EcranNoeud.extraireEtapes`). La répéter ici faisait lire deux fois la même ligne à un enfant
- * qui déchiffre. **Ce n'est PAS le récit**, qui lui n'est affiché nulle part ailleurs et reste
- * donc ici, en entier.
- *
- * TROIS INVARIANTS DE RENDU, inchangés et opposables :
- *   - **aucun `data-etat="echec"` n'est émis ici, ni ailleurs** (R14) ;
- *   - **aucun rouge sur un refus** : la cible oscille, elle ne se colore pas ;
- *   - **toute cible fait au moins 64 px** — la classe `.cible` le pose, jamais un nombre recopié.
+ * INVARIANTS : aucun `data-etat="echec"` (R14), aucun rouge sur un refus, toute cible fait 64 px au moins
+ * (classe `.cible`).
  */
 
 import { MessageStable } from '../../composants/MessageStable.js';
@@ -50,16 +31,14 @@ import { explicationHistoire, passagesARelire } from '@pierre/partage';
 import type { ActionHistoire, ContenuHistoire, EtatHistoire } from '@pierre/partage';
 import { ZoneDeLecture, styleDeLecture, useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
 import { SceneDecor } from '../../habillages/SceneDecor.js';
+import type { RegionAllumee } from '../../habillages/SceneDecor.js';
 import type { ProprietesMoteur } from '../types.js';
 import {
-  cadreJeuEtBornes,
-  mesurerTexte,
-  planifierCascade,
-  regionsAllumeesDepuisAcquis,
   regionsColoriables,
   useDerniereAllumee,
   useMesureCadre,
 } from '../commun/mise-en-scene.js';
+import { DUREE_ERREUR_MS, useRefusNouveau, useUnInstant } from '../commun/refus-nouveau.js';
 import { coupuresPermises, decouperEnPages, motsDuRecit, texteDePage } from './pages-recit.js';
 import type { DecoupageDuRecit } from './pages-recit.js';
 import { DessinsHistoire } from './DessinsHistoire.js';
@@ -67,6 +46,28 @@ import './histoire.css';
 
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
 const PERIODE_BATTEMENT_MS = 1000;
+/** La bonne réponse se joue, sous les yeux de l'enfant, avant la question suivante. */
+const DUREE_SCENE_MS = 900;
+/** La fin de l'histoire se regarde un peu plus longtemps ; un toucher passe à la suite (`etat/finale.ts`). */
+const DUREE_FIN_MS = 2000;
+
+/** La question à laquelle l'enfant vient de répondre, tant que sa scène se joue. `null` : rien à montrer. */
+function useSceneEnCours(etat: EtatHistoire, calme: boolean): number | null {
+  const [suivi, fixerSuivi] = useState<{ readonly etat: EtatHistoire; readonly jouee: number | null }>({ etat, jouee: null });
+  if (suivi.etat !== etat) {
+    const avant = suivi.etat;
+    const repondue = !calme && Object.keys(etat.acquis).length > Object.keys(avant.acquis).length;
+    fixerSuivi({ etat, jouee: repondue ? avant.indexEtape : suivi.jouee });
+  }
+  const { jouee } = suivi;
+  const finie = etat.termineMs !== null;
+  useEffect(() => {
+    if (jouee === null) return undefined;
+    const minuterie = setTimeout(() => { fixerSuivi((s) => ({ ...s, jouee: null })); }, finie ? DUREE_FIN_MS : DUREE_SCENE_MS);
+    return () => { clearTimeout(minuterie); };
+  }, [jouee, finie]);
+  return jouee;
+}
 
 /**
  * La place gardée dans le pied. Une mauvaise réponse a sa propre phrase, dite par Gobi (T81) ; le
@@ -93,7 +94,6 @@ export function MoteurHistoire(
   const serie = useRef(0);
   const nbAcquis = Object.keys(etat.acquis).length;
   const precedents = useRef(nbAcquis);
-  const marqueRefus = useRef(etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs);
   const origine = useRef<readonly [number, number]>([0, 0]);
 
   useEffect(() => {
@@ -104,15 +104,14 @@ export function MoteurHistoire(
     precedents.current = nbAcquis;
   }, [nbAcquis, services]);
 
+  const { marque: marqueErreur } = useRefusNouveau(etat.dernierRefus);
+  const erreurVisible = useUnInstant(marqueErreur, DUREE_ERREUR_MS);
   useEffect(() => {
-    const marque = etat.dernierRefus === null ? 0 : etat.dernierRefus.instantMs;
-    if (marque !== 0 && marque !== marqueRefus.current) {
-      serie.current = 0;
-      services.retour.reinitialiserSerie();
-      void services.retour.depotRefuse();
-    }
-    marqueRefus.current = marque;
-  }, [etat.dernierRefus, services]);
+    if (marqueErreur === 0) return;
+    serie.current = 0;
+    services.retour.reinitialiserSerie();
+    void services.retour.depotRefuse();
+  }, [marqueErreur, services]);
 
   const noter = useCallback((evenement: { clientX: number; clientY: number }) => {
     origine.current = [evenement.clientX, evenement.clientY];
@@ -126,8 +125,13 @@ export function MoteurHistoire(
     [emettre, noter],
   );
 
-  const etape = etat.etapes[etat.indexEtape];
-  const questionCourante = contenu.questions[etat.indexEtape];
+  const sceneEnCours = useSceneEnCours(etat, animationsDesactivees);
+  /** La question montrée : celle dont la scène se joue, sinon la question du moment. */
+  const indexVu = sceneEnCours ?? etat.indexEtape;
+  /** Sa bonne réponse est trouvée : elle est verte, et ne se touche plus. */
+  const trouvee = sceneEnCours !== null || etat.termineMs !== null;
+  const etape = etat.etapes[indexVu];
+  const questionCourante = contenu.questions[indexVu];
 
   // --- la typographie de lecture ---------------------------------------------
   const reglages = useReglagesLecture();
@@ -141,44 +145,17 @@ export function MoteurHistoire(
   const { racine, cadre } = useMesureCadre();
   const regimeCompact = cadre.largeur <= 700 || cadre.hauteur <= 520;
 
-  // Le récit et les options restent tapables en même temps (R15). Le décor reçoit ce que la
-  // scène lui laisse ; la cascade de recoloration se calcule sur le cadre entier de la scène.
-  const { cadreJeu, bornes } = useMemo(() => cadreJeuEtBornes(cadre, 0), [cadre]);
-
-  const regions = useMemo(() => regionsColoriables(habillage), [habillage]);
-  const centroideParRegion = useMemo(
-    () => new Map(regions.map((r) => [r.id, r.centroide] as const)),
-    [regions],
-  );
-
   const optionParId = useMemo(
     () => new Map(contenu.options.map((o) => [o.id, o] as const)),
     [contenu.options],
   );
 
-  const mesurer = useCallback(
-    (cle: string) => mesurerTexte(optionParId.get(cle)?.libelle ?? '', reglages),
-    [optionParId, reglages],
-  );
-
-  // --- la dérivation : les options, en cascade par question --------------------
-  const listesParEtape = useMemo(() => etat.etapes.map((e) => [...e.ordreAffichage]), [etat.etapes]);
-  const plans = useMemo(
-    () =>
-      planifierCascade({
-        habillage,
-        listesParEtape,
-        regions,
-        cadre: cadreJeu,
-        bornes,
-        mesurer,
-      }),
-    [habillage, listesParEtape, regions, cadreJeu, bornes, mesurer],
-  );
-
-  const allumees = useMemo(
-    () => regionsAllumeesDepuisAcquis(plans, etat.acquis, centroideParRegion),
-    [plans, etat.acquis, centroideParRegion],
+  // --- le décor reprend ses couleurs à mesure des réponses ----------------------
+  const regions = useMemo(() => regionsColoriables(habillage), [habillage]);
+  const allumees = useMemo<readonly RegionAllumee[]>(
+    () => regions.slice(0, Math.ceil((regions.length * nbAcquis) / Math.max(1, contenu.questions.length)))
+      .map(({ id, centroide }) => ({ id, centroide, couleur: 'transparent' })),
+    [regions, nbAcquis, contenu.questions.length],
   );
   const derniere = useDerniereAllumee(allumees);
 
@@ -293,8 +270,8 @@ export function MoteurHistoire(
   // Allumée dès la première erreur, ou quand Gobi aide, et jusqu'à la bonne réponse. Elle se déduit
   // de l'état : rien de neuf n'y est écrit, rien n'est compté.
   const passages = useMemo(() => passagesARelire(contenu.recit, questionCourante), [contenu.recit, questionCourante]);
-  const relire = etat.termineMs === null && passages.length > 0
-    && ((etape?.nbErreurs ?? 0) > 0 || etat.aide !== null);
+  const relire = passages.length > 0
+    && !trouvee && ((etape?.nbErreurs ?? 0) > 0 || etat.aide !== null);
 
   // `ZoneDeLecture` reste le seul à écrire du texte à lire : ses mots reçoivent un attribut, rien
   // ne change de place ni de forme. À chaque rendu, car une page tournée apporte d'autres mots.
@@ -304,13 +281,16 @@ export function MoteurHistoire(
     const affiches = [...zone.querySelectorAll<HTMLElement>('.mot-lecture')];
     const passageDuMot = (rang: number): number => {
       const mot = mots[debutPage + rang];
-      return !relire || mot === undefined ? -1 : passages.findIndex((p) => mot.debut >= p.debut && mot.fin <= p.fin);
+      return (!relire && !trouvee) || mot === undefined ? -1 : passages.findIndex((p) => mot.debut >= p.debut && mot.fin <= p.fin);
     };
     affiches.forEach((element, rang) => {
       const passage = passageDuMot(rang);
       const allumer = (cible: Element | null, oui: boolean): void => {
-        if (oui) cible?.setAttribute('data-a-relire', 'oui');
-        else cible?.removeAttribute('data-a-relire');
+        // Jaune : à relire. Verte : c'est là que l'enfant a lu la réponse, le temps de la scène.
+        const attribut = trouvee ? 'data-bien-lu' : 'data-a-relire';
+        cible?.removeAttribute(trouvee ? 'data-a-relire' : 'data-bien-lu');
+        if (oui) cible?.setAttribute(attribut, 'oui');
+        else cible?.removeAttribute(attribut);
       };
       allumer(element, passage >= 0);
       // L'espace qui suit s'allume aussi, à l'intérieur de la même phrase : une bande, pas des mots.
@@ -333,7 +313,7 @@ export function MoteurHistoire(
 
   // --- ce que Gobi dit (T81) ----------------------------------------------------------------
   const reponseRefusee = etiquetteRefusee === null ? undefined : optionParId.get(etiquetteRefusee)?.libelle;
-  const explication = reponseRefusee === undefined ? null
+  const explication = reponseRefusee === undefined || trouvee ? null
     : explicationHistoire(reponseRefusee, passages.length, etat.recitVisible);
   const ditParGobi = useExplicationRefus(explication, marqueRefusCourante);
 
@@ -419,12 +399,12 @@ export function MoteurHistoire(
           le décor (dérogation à la décision D pour ce moteur : Docs/socle-questions-et-lecture-2026-10-09.md § 5). */}
       <div className="histoire__bloc-question">
         <CadreQuestion
-          cle={etat.indexEtape}
+          cle={indexVu}
           animationsDesactivees={animationsDesactivees}
           data-plateau="etape-histoire"
           className="regle-du-moment histoire__question"
           data-regle-du-moment="histoire"
-          data-etape-courante={String(Math.min(etat.indexEtape + 1, etat.etapes.length))}
+          data-etape-courante={String(Math.min(indexVu + 1, etat.etapes.length))}
           data-etapes-total={String(etat.etapes.length)}
           aria-label={`Question actuelle : ${questionCourante?.texte ?? 'Réponds à la question.'}`}
         >
@@ -439,17 +419,18 @@ export function MoteurHistoire(
           {(etape?.ordreAffichage ?? []).map((cle) => {
             const option = optionParId.get(cle);
             if (option === undefined) return null;
-            const refusee = etiquetteRefusee === cle;
-            const classes = ['cible', 'histoire__option'];
-            if (!animationsDesactivees && refusee) classes.push('oscillation');
-            if (etat.aide?.cible === cle) classes.push('aide-cible');
+            const refusee = erreurVisible && !trouvee && etiquetteRefusee === cle;
+            const juste = trouvee && questionCourante?.reponse === cle;
             return (
               <button
-                key={refusee ? `${cle}-${String(marqueRefusCourante)}` : cle}
+                key={cle}
                 type="button"
                 {...ROLE_REPONSE}
-                data-option={cle}
-                className={classes.join(' ')}
+                data-option={sceneEnCours !== null ? undefined : cle}
+                data-refusee={refusee ? 'oui' : 'non'}
+                data-juste={juste ? 'oui' : 'non'}
+                className={`cible histoire__option${etat.aide?.cible === cle && !trouvee ? ' aide-cible' : ''}`}
+                disabled={trouvee}
                 onClick={(evenement) => {
                   jouer({ type: 'repondre', option: cle }, evenement);
                 }}
@@ -462,52 +443,54 @@ export function MoteurHistoire(
       </div>
 
       {/* ------------------------------------------------------------- le décor */}
-      <div className="histoire__decor">
+      <div className="histoire__decor" data-finale={etat.termineMs === null ? undefined : sceneEnCours === null ? 'vue' : 'en-cours'}>
         <SceneDecor
           habillage={habillage}
           allumees={allumees}
-          derniere={derniere}
+          derniere={null}
           animationsDesactivees={animationsDesactivees}
           ajustement="contenir"
         />
-        <DessinsHistoire contenu={contenu} etat={etat} animationsDesactivees={animationsDesactivees} />
+        <DessinsHistoire contenu={contenu} etat={etat} habillage={String(habillage.id)} secousse={marqueErreur} animationsDesactivees={animationsDesactivees} />
+      </div>
+
+      {/* Dans la scène, et non dans le pied : en paysage le bouton passe sous les réponses, et le lieu
+          garde toute la hauteur. */}
+      <div data-plateau="controles" className="histoire__controles">
+        <button
+          type="button"
+          data-action="recit"
+          className="cible histoire__interface"
+          onClick={() => {
+            emettre({ type: 'basculerRecit' } as ActionHistoire);
+          }}
+        >
+          {etat.recitVisible ? 'Cacher l’histoire' : 'Relire l’histoire'}
+        </button>
+
+        <p
+          role="status"
+          aria-live="polite"
+          // Gobi le dit déjà à côté : écrit ici, il prendrait la place du décor.
+          className={ditParGobi ? 'sr-only' : 'histoire__interface histoire__message'}
+          data-refus-texte={explication === null ? 'non' : 'oui'}
+          data-animations={animationsDesactivees ? 'calmes' : 'vives'}
+        >
+          <MessageStable messages={PLACE_DU_MESSAGE}>
+            {explication === null ? (etat.aide?.texte ?? '') : ditParGobi ? '' : explication}
+          </MessageStable>
+        </p>
+
+        <p role="status" aria-live="polite" data-annonce="coloriage" className="sr-only">
+          {derniere === null
+            ? ''
+            : `${regions.find((r) => r.id === derniere.id)?.libelle ?? derniere.id} reprend ses couleurs.`}
+        </p>
       </div>
       </div>
     </div>
   );
 
-  const pied = (
-    <div data-plateau="controles" className="histoire__controles">
-      <button
-        type="button"
-        data-action="recit"
-        className="cible histoire__interface"
-        onClick={() => {
-          emettre({ type: 'basculerRecit' } as ActionHistoire);
-        }}
-      >
-        {etat.recitVisible ? 'Cacher l’histoire' : 'Relire l’histoire'}
-      </button>
-
-      <p
-        role="status"
-        aria-live="polite"
-        className="histoire__interface histoire__message"
-        data-refus-texte={explication === null ? 'non' : 'oui'}
-        data-animations={animationsDesactivees ? 'calmes' : 'vives'}
-      >
-        <MessageStable messages={PLACE_DU_MESSAGE}>
-          {explication === null ? (etat.aide?.texte ?? '') : ditParGobi ? '' : explication}
-        </MessageStable>
-      </p>
-
-      <p role="status" aria-live="polite" data-annonce="coloriage" className="sr-only">
-        {derniere === null
-          ? ''
-          : `${regions.find((r) => r.id === derniere.id)?.libelle ?? derniere.id} reprend ses couleurs.`}
-      </p>
-    </div>
-  );
 
   // Les deux contrôles (écouter, aide) sont portés par l'écran, pas par le moteur (R10).
   return (
@@ -519,11 +502,10 @@ export function MoteurHistoire(
       data-habillage={habillage.id}
       data-termine={etat.termineMs === null ? 'non' : 'oui'}
       data-aide={etat.niveauAide}
-      data-etape={etape === undefined ? '' : etape.identifiant}
+      data-etape={etat.etapes[etat.indexEtape]?.identifiant ?? ''}
       data-composition={regimeCompact ? 'compacte' : 'confort'}
       data-regions-allumees={String(allumees.length)}
       scene={scene}
-      pied={pied}
     />
   );
 }

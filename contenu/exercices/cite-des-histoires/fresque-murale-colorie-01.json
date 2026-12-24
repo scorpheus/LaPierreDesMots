@@ -157,8 +157,8 @@
         },
         {
           "id": "c8",
-          "texte": "Le ciel de la montagne est bleu.",
-          "forme": "affirmative",
+          "texte": "Colorie le ciel de la montagne en bleu.",
+          "forme": "imperative",
           "audio": null,
           "cibles": [
             {

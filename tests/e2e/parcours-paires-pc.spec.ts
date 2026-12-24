@@ -17,7 +17,18 @@ for (const [width, height] of [[1366, 768], [1366, 912], [1920, 912]] as const) 
     await attendreGeometrieStable(page);
     const cartes = await page.locator('[data-carte]').evaluateAll(elements => elements.map(e => e.getBoundingClientRect().toJSON()));
     expect(cartes.length).toBe(12);
-    expect(Math.max(...cartes.map(c => c.width)) - Math.min(...cartes.map(c => c.width))).toBeLessThan(2);
+    // T88 : les mots sur une rive, les images sur l'autre. Une rive a des cartes de même largeur, et il reste
+    // entre les deux un cinquième de la scène au moins pour les cordes.
+    const rives = await page.locator('[data-carte]').evaluateAll(elements => (['gauche', 'droite'] as const).map((rive) =>
+      elements.filter(e => e.getAttribute('data-rive') === rive).map(e => e.getBoundingClientRect().toJSON() as DOMRect)));
+    for (const rive of rives) {
+      expect(rive).toHaveLength(6);
+      expect(Math.max(...rive.map(c => c.width)) - Math.min(...rive.map(c => c.width))).toBeLessThan(2);
+    }
+    const [gauche, droite] = rives as [DOMRect[], DOMRect[]];
+    const scene = (await page.locator('.disposition-moteur__scene').boundingBox())!;
+    expect(Math.min(...droite.map(c => c.left)) - Math.max(...gauche.map(c => c.right)), 'le couloir des cordes')
+      .toBeGreaterThan(scene.width * 0.18);
     const image = await page.locator('[data-illustration-carte]').first().boundingBox();
     expect(image!.width).toBeGreaterThanOrEqual(height === 912 ? 192 : 168);
     // Le plateau est centré dans la scène du moteur (Gobi a sa colonne à côté) et non tassé en

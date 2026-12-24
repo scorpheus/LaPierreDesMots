@@ -29,43 +29,41 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les images dans l'ordre de l'histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Un gros nuage gris arrive au-dessus de la forêt. La pluie tombe très fort. Une grande flaque apparaît et un arc-en-ciel se forme.",
             "ordre": ["vignette-nuage-gris", "vignette-pluie-forte", "vignette-arc-en-ciel"],
           "motsCles": [
             "range",
-            "image",
-            "ordre",
-            "histoire"
+            "images",
+            "film"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range aussi les images dans l'ordre de l'histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Une fleur sèche penche la tête. Gobi verse de l'eau au pied de la fleur. La fleur se redresse et s'ouvre.",
             "ordre": ["vignette-fleur-seche", "vignette-fleur-arrosee", "vignette-fleur-ouverte"],
           "motsCles": [
             "range",
-            "image",
-            "ordre",
-            "histoire"
+            "images",
+            "film"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les dernières images dans l'ordre.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Un tonneau est placé sous la gouttière. La pluie coule du toit dans le tonneau. Le tonneau est plein d'eau après la pluie.",
             "ordre": ["vignette-tonneau-vide", "vignette-tonneau-rempli", "vignette-tonneau-plein"],
           "motsCles": [
             "range",
-            "image",
-            "ordre"
+            "images",
+            "film"
           ]
         }
       ],

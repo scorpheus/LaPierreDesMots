@@ -1,126 +1,156 @@
-/* Moteur `grave` — apparence propre. La disposition vient du socle (DispositionMoteur). */
+/* Moteur `grave` — « Réveille les dessins de pierre » (T88). La disposition vient du socle, les places de lieux.ts. */
 
-/* La scène : le modèle au-dessus, la zone de jeu (décor, mot à trous, messages) dessous. */
 .grave-scene {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--socle-espace);
+  position: relative;
   inline-size: 100%;
   block-size: 100%;
-  min-inline-size: 0;
-  min-block-size: 0;
-}
-
-/* Texte à déchiffrer : police et corps de lecture du profil, aucune animation (v2 § 9.3). */
-.grave-refus {
-  font-family: var(--lecture-famille, var(--font-lecture));
-  font-size: var(--lecture-corps);
-  line-height: var(--lecture-interligne);
-  letter-spacing: var(--lecture-interlettrage);
-  word-spacing: var(--lecture-espacement-mots);
-  background-color: var(--lecture-fond);
-  color: var(--lecture-encre);
-  animation: none;
-  transition: none;
-}
-
-/* T19 : le modèle est ce qu'on DEMANDE. Fond, bord, police, corps : thème question du socle. */
-.grave-cartouche {
-  position: relative;
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  max-inline-size: calc(100% - 1.5rem);
-  padding: 0.45rem 0.8rem;
-  line-height: var(--lecture-interligne);
-  overflow-wrap: anywhere;
-  animation: none;
-  transition: none;
-}
-
-.grave-cartouche__texte { font-weight: 800; }
-
-.grave-zone {
-  position: relative;
-  flex: 1 1 0;
-  inline-size: 100%;
-  min-inline-size: 0;
   min-block-size: 0;
   overflow: hidden;
   border-radius: var(--rayon-carte);
 }
 
-/* `insetBlockEnd` (hauteur mesurée de la bande) est posé en ligne : c'est une valeur calculée. */
-.grave-decor {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 0;
-}
+/* ── Le socle et ce qui y dort ──────────────────────────────────────────────────────────── */
 
-/* Le mot à compléter : grand cartouche statique, sur parchemin opaque, au centre du décor. */
-.grave-mot-central {
-  position: absolute;
-  inset-block-start: 27%;
-  inset-inline-start: 50%;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  min-inline-size: min(12rem, 100%);
-  max-inline-size: min(88%, 30rem);
-  padding: 0.5rem 1rem;
+.grave-socle { pointer-events: none; }
+.grave-dormeur { display: grid; justify-items: center; }
+
+/* Un mot sans dessin : la pierre est fermée, c'est la devinette qui dit le mot. */
+.grave-pierre-fermee {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 78%;
+  aspect-ratio: 1.1;
   border: 4px solid var(--trait);
-  border-radius: var(--rayon-carte);
-  background: var(--parchemin);
-  box-shadow: var(--ombre-bd);
-  text-align: center;
-  pointer-events: none;
+  border-radius: 48% 52% 42% 44% / 58% 56% 38% 36%;
+  background: radial-gradient(circle at 34% 28%, #d9dbe0, #a4a9b5 62%, #868c9b);
+  color: var(--trait);
+  font-family: var(--font-interface, inherit);
+  font-size: clamp(1.6rem, 7cqi, 3.6rem);
+  font-weight: 700;
+  line-height: 1;
 }
 
-/* T81 : la lettre essayée est dans le mot. Orange, jamais rouge ; le cadre ne bouge pas. */
-.grave-mot-central[data-essai='oui'] {
-  border-color: #e8740c;
-  background: #ffe3c7;
-}
+/* Réveillée, elle devient claire et dorée : le mot, lui, se lit sur la dalle. */
+.grave-socle[data-reveille='oui'] .grave-pierre-fermee { background: radial-gradient(circle at 34% 28%, #fff7da, #ffd45c 70%, #e79a00); }
 
-.grave-bande {
+/* La lumière derrière le dessin qui se réveille. */
+.grave-socle[data-reveille='oui']::before {
+  content: '';
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: 2;
+  inset: -45%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 236 150 / 95%), rgb(191 230 255 / 50%) 42%, transparent 68%);
 }
 
-.grave-refus {
-  margin: 0;
-  min-block-size: 1.5em;
-}
+/* ── Le mot, sur sa dalle : parchemin opaque, immobile ──────────────────────────────────── */
 
-.grave-annonce {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+.grave-dalle {
+  --bord-dalle: #7d818c;
+  box-sizing: border-box;
+  padding: 0.05em 0.45em 0.12em;
+  border: 4px solid var(--trait);
+  border-radius: 18px;
+  background: var(--lecture-fond, var(--parchemin));
+  box-shadow: 0 0 0 5px var(--bord-dalle), 0 0 0 8px var(--trait);
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: clamp(3rem, 8.4cqi, max(3rem, calc(var(--lecture-corps) + 52px)));
+  font-weight: 700;
+  line-height: 1.2;
   white-space: nowrap;
 }
+[data-matiere='buee'] .grave-dalle { --bord-dalle: #b9d3df; }
+[data-matiere='sable'] .grave-dalle { --bord-dalle: #55505c; }
 
-/* ── Le clavier : la réserve, une rangée centrée ────────────────────────────────────────── */
+.grave-dalle[data-survolee='oui'] { box-shadow: 0 0 0 8px var(--soleil); }
+.grave-dalle[data-reussi='oui'] { background: #d5f7e7; }
+
+.grave-trou {
+  display: inline-block;
+  box-sizing: border-box;
+  margin-inline: 0.06em;
+  padding-inline: 0.1em;
+  border: 4px dashed color-mix(in srgb, var(--trait) 45%, transparent);
+  border-radius: 0.25em;
+  background: #ffffff;
+  line-height: 1.05;
+  text-align: center;
+}
+.grave-dalle .grave-trou[data-etat-trou='vide'] { color: transparent !important; }
+.grave-trou[data-courant='oui'] { border-color: #e79a00; background: rgb(255 201 60 / 30%); }
+.grave-trou[data-etat-trou='rempli'] { border: 4px solid #1c9c66; background: #d5f7e7; }
+/* La lettre essayée se lit dans le mot. Orange, jamais rouge (R14). */
+.grave-trou[data-etat-trou='essai'] { border: 4px solid #e8740c; background: #ffe3c7; }
+
+/* ── Les lettres, devant la dalle ───────────────────────────────────────────────────────── */
 
 .grave-clavier {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: var(--socle-espace);
+  gap: clamp(8px, 2.4cqi, 28px);
 }
 
-.grave-touche {
+.cible.grave-lettre {
+  flex: none;
+  box-sizing: border-box;
+  min-inline-size: max(64px, 13cqi);
+  min-block-size: max(64px, 17cqb);
+  margin: 0;
+  padding: 0 0.35em 0.08em;
+  border: 4px solid var(--trait);
+  border-radius: 999px;
+  background: var(--lecture-fond, var(--parchemin));
+  box-shadow: 0 5px 0 var(--trait), 0 0 20px rgb(159 216 255 / 90%);
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: clamp(1.8rem, 6.4cqi, 3.1rem);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.grave-lettre:active { translate: 0 3px; box-shadow: 0 2px 0 var(--trait); }
+.grave-lettre:focus-visible { outline: 5px solid var(--lagon); outline-offset: 3px; }
+.grave-lettre[data-essayee='oui'] { opacity: 0.4; }
+.grave-scene[data-reussite='oui'] .grave-lettre { cursor: default; opacity: 0.45; }
+
+.grave-refus {
+  margin: 0;
+  background-color: var(--lecture-fond);
+  color: var(--lecture-encre);
   font-family: var(--lecture-famille, var(--font-lecture));
   font-size: var(--lecture-corps);
   line-height: var(--lecture-interligne);
-  letter-spacing: var(--lecture-interlettrage);
-  background-color: var(--lecture-fond);
-  color: var(--lecture-encre);
+}
+
+.grave-pour-lecteur {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.grave-decor[hidden] { display: none; }
+/* Un petit lieu (téléphone) : le mot garde ses 48 px, donc la dalle s'amincit et les dessins gardés partent. */
+@container lieu (max-width: 480px) {
+  .grave-dalle { padding-block: 0; line-height: 0.95; border-width: 3px; box-shadow: 0 0 0 3px var(--bord-dalle); }
+  .grave-trou { border-width: 3px; line-height: 0.9; }
+  .grave-scene .souvenir-du-mot { display: none; }
+}
+
+/* Téléphone debout : la scène a la hauteur de l'illustration. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .disposition-moteur[data-moteur='grave'] { grid-template-rows: auto auto auto !important; align-content: start; }
+  .disposition-moteur[data-moteur='grave'] > .disposition-moteur__scene { block-size: auto; aspect-ratio: 3 / 2; }
+}
+
+/* Téléphone couché : le dessin, le mot (48 px) et les lettres (64 px) tiennent dans 250 px, pas dans moins. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .disposition-moteur[data-moteur='grave'] { grid-template-rows: auto auto auto !important; align-content: start; block-size: auto; }
+  .disposition-moteur[data-moteur='grave'] > .disposition-moteur__scene { block-size: 250px; }
+}

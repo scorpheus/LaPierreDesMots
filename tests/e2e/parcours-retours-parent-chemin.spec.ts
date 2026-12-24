@@ -29,7 +29,7 @@ test.describe('retours parent — chemin de la Clairière', () => {
     expect(ouvertes).toBeGreaterThanOrEqual(2);
     await expect(page.locator('[data-trait-actif="oui"]')).toHaveCount(ouvertes);
     await expect(page.locator('[data-message-chemin="oui"]')).toContainText(
-      'Suis le chemin des mots avec la lettre a.'
+      'Saute sur les mots avec la lettre a.'
     );
 
     await page.locator('[data-action="aide"]').click();

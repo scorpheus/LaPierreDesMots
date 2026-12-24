@@ -90,7 +90,7 @@ const AIDE_PAR_MOTEUR: Readonly<Partial<Record<CodeMoteur, { readonly indice: st
   paires: memeAide('Les deux cartes bleues vont ensemble.'),
   phrase: memeAide('Prends le mot entouré de bleu.'),
   place: { indice: 'Lis la phrase jaune. Touche encore, je te montre où.', demonstration: 'Pose le dessin là où ça brille.' },
-  tri: memeAide('Mets le mot bleu dans le panier bleu.'),
+  tri: memeAide('Mets le mot bleu là où c’est bleu.'),
 };
 
 function memeAide(texte: string): { readonly indice: string; readonly demonstration: string } {

@@ -232,6 +232,16 @@ describe('T81 — éclair', () => {
         else expect(explication.texte).toMatch(/Regarde bien chaque lettre\.$/u);
       }
       etat = moteurEclair.reduire(etat, { type: 'repondre', option: consigne.reponse }, contexte);
+      // T88 — un mot déjà trouvé reste dans le noir : touché, il reçoit une vraie phrase lui aussi.
+      const suivante = contenu.consignes[etat.indexEtape];
+      const libelleTrouve = contenu.options.find((o) => o.id === consigne.reponse)?.libelle ?? '';
+      const chercheUnMot = contenu.options.find((o) => o.id === suivante?.reponse)?.libelle === suivante?.mot;
+      if (suivante !== undefined && chercheUnMot && libelleTrouve !== suivante.mot) {
+        const retouche = moteurEclair.reduire(etat, { type: 'repondre', option: consigne.reponse }, contexte);
+        const phrase = expliquerRefusEclair(contenu, retouche);
+        expect(phrase?.texte).toContain(`Ce n’est pas « ${libelleTrouve} ». Regarde`);
+        expect(phrase?.comparaison?.touche.mot).toBe(libelleTrouve);
+      }
     }
   }
 
@@ -321,8 +331,8 @@ describe('T81 — chemin', () => {
   }
 
   it('dit une phrase courte et vraie pour chaque case touchée à tort', () => {
-    // Un mot qui suit la règle peut être refusé parce qu'il vient plus tard : la phrase ne dit pas le contraire.
-    expect(bienMaisPlusTard.size).toBeGreaterThan(0);
+    // T88 : un mot qui suit la règle n'est plus jamais refusé, dans aucune partie de ces quarante-là.
+    expect([...bienMaisPlusTard]).toEqual([]);
     expect(cas.length).toBeGreaterThan(1000);
     // « case » n'est pas dans la liste CE1 : c'est le mot du parent (« Va d'abord sur une case jaune. »).
     verifierLesPhrases(cas.map((un) => ({ ...un, exercice: `${un.exercice} case` })));
@@ -346,8 +356,8 @@ describe('T81 — grave', () => {
         const avant = consigne.mot.slice(0, trou.position);
         const apres = consigne.mot.slice(trou.position + trou.attendu.length);
         expect(texte).toContain(`Cela fait « ${avant}${lettre}${apres} ».`);
-        expect(/le début du mot/u.test(texte)).toBe(avant === '');
-        expect(/la fin du mot/u.test(texte)).toBe(apres === '');
+        expect(/pas le bon début/u.test(texte)).toBe(avant === '');
+        expect(/pas la bonne fin/u.test(texte)).toBe(apres === '');
       }
       etat = moteurGrave.reduire(etat, { type: 'graver', lettre: trou.attendu }, contexte);
     }

@@ -1,0 +1,166 @@
+/* Le chaudron (T91) : le mur des dessins, l'atelier, le dessin dans son cadre. */
+
+.ecran-chaudron {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  block-size: 100dvh;
+  inline-size: 100%;
+  max-inline-size: none;
+  min-block-size: 0;
+  padding: 0.5rem;
+  background: linear-gradient(rgb(27 36 64 / 30%), rgb(27 36 64 / 50%)), var(--decor-chaudron, none) center / cover, #6f97b5;
+}
+
+/* ── Le mur ─────────────────────────────────────────────────────────────────────────────── */
+
+.chaudron-mur {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: safe center;
+  gap: clamp(0.7rem, 2vmin, 1.4rem);
+  max-inline-size: min(75rem, calc((100dvh - 9rem) * 1.35));
+  inline-size: 100%;
+  margin-inline: auto;
+  overflow-y: auto;
+  padding: 0.4rem;
+  box-sizing: border-box;
+}
+.chaudron-carte {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem 0.5rem 0.4rem;
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--parchemin);
+  color: var(--trait);
+  box-shadow: var(--ombre-bd);
+  cursor: pointer;
+}
+.chaudron-carte > img { inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.6rem; background: #fff; }
+.chaudron-carte > .titre { font-size: clamp(1.15rem, 2.8vmin, 1.6rem); line-height: 1.2; }
+.chaudron-carte[data-peint='oui'] { background: var(--soleil); }
+.chaudron-carte:active { transform: translateY(3px); }
+
+/* ── L'atelier ──────────────────────────────────────────────────────────────────────────── */
+
+.chaudron-atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19.5rem;
+  gap: 0.6rem;
+  min-block-size: 0;
+  container-type: size;
+}
+.chaudron-feuille {
+  position: relative;
+  place-self: center;
+  /* Tout le dessin, toujours : la plus grande feuille 3:2 qui tient. */
+  inline-size: min(100%, calc(100cqh * 1.5));
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: var(--ombre-bd);
+}
+.chaudron-page { position: absolute; inset: 0; }
+.chaudron-page[data-loupe='choisir'] > canvas { cursor: zoom-in; }
+.chaudron-page > :is(canvas, img) { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; }
+.chaudron-page > canvas { touch-action: none; cursor: crosshair; }
+.chaudron-page > img { mix-blend-mode: multiply; pointer-events: none; }
+.chaudron-goutte {
+  position: absolute;
+  inline-size: 5rem;
+  aspect-ratio: 1;
+  margin: -2.5rem 0 0 -2.5rem;
+  border: 0.45rem solid #fff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: chaudron-goutte 420ms ease-out;
+}
+@keyframes chaudron-goutte { from { transform: scale(0.15); opacity: 0.95; } to { transform: scale(1.25); opacity: 0; } }
+/* Un message posé sur la feuille ne prend jamais le toucher : le dessin est dessous. */
+.chaudron-absent { pointer-events: none; position: absolute; inset: auto 1rem 1rem; margin: 0; padding: 0.5rem; border-radius: 0.8rem; background: var(--parchemin); text-align: center; }
+
+.chaudron-outils {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  min-block-size: 0;
+  padding: 0.6rem;
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--parchemin);
+}
+.chaudron-rangee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.chaudron-outil {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  min-block-size: 4.2rem;
+  padding: 0.2rem;
+  border: 3px solid var(--trait);
+  border-radius: 0.9rem;
+  background: #fff;
+  color: var(--trait);
+  font: 600 0.92rem / 1.1 var(--font-interface);
+  cursor: pointer;
+}
+.chaudron-outil > svg { inline-size: 1.9rem; block-size: 1.9rem; }
+.chaudron-outil > svg.chaudron-outil__petit { inline-size: 1.25rem; }
+.chaudron-outil[aria-pressed='true'] { background: var(--soleil); box-shadow: 0 0 0 3px var(--soleil); }
+.chaudron-outil:disabled { opacity: 0.4; cursor: default; }
+
+.chaudron-couleurs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.chaudron-couleur {
+  inline-size: 4rem;
+  block-size: 4rem;
+  padding: 0;
+  border: 3px solid var(--trait);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.chaudron-couleur[data-couleur='arc-en-ciel'] { background: linear-gradient(135deg, #e03131 0 18%, #f76707 0 34%, #ffc93c 0 50%, #2fb344 0 66%, #2fa8e0 0 82%, #8b5cf6 0); }
+.chaudron-couleur[data-couleur='pois'] { background: radial-gradient(circle, #fff6e3 0 28%, transparent 32%) 0 0 / 1.1rem 1.1rem, #ff5d8f; }
+.chaudron-couleur[aria-pressed='true'] { outline: 5px solid var(--trait); outline-offset: -11px; box-shadow: 0 0 0 4px var(--soleil); }
+.chaudron-fini { padding-inline: 1.6rem; background: var(--soleil); }
+.chaudron-couleurs > .chaudron-fini { flex: 1 1 8rem; max-inline-size: 14rem; }
+
+@media (orientation: portrait) {
+  .chaudron-atelier { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); container-type: inline-size; }
+  .chaudron-feuille { inline-size: 100%; }
+  .chaudron-rangee { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .chaudron-mur { grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: 48rem; }
+}
+/* Paysage bas : tout tient sans défiler, les outils passent sans leur nom. */
+@media (orientation: landscape) and (max-height: 640px) {
+  .chaudron-outils { gap: 0.3rem; padding: 0.35rem; overflow-y: auto; justify-content: safe center; }
+  .chaudron-outil { min-block-size: 4rem; }
+}
+
+/* ── La fin ─────────────────────────────────────────────────────────────────────────────── */
+
+.chaudron-fin { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 1rem; min-block-size: 0; padding: 0.6rem; }
+.chaudron-cadre {
+  align-self: center;
+  box-sizing: border-box;
+  max-block-size: 100%;
+  inline-size: min(100%, calc((100dvh - 14rem) * 1.5));
+  aspect-ratio: 3 / 2;
+  padding: clamp(0.6rem, 2vmin, 1.2rem);
+  border: var(--epaisseur-trait) solid var(--trait);
+  border-radius: 0.8rem;
+  background: repeating-linear-gradient(92deg, #a06f3f 0 14px, #946536 14px 22px);
+  box-shadow: var(--ombre-bd);
+}
+.chaudron-cadre > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border: 3px solid var(--trait); }
+.chaudron-suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+.chaudron-suite > .cible { padding-inline: 1.4rem; }
+.chaudron-fin[data-animations='vives'] > .chaudron-cadre { transform-origin: 50% -10%; animation: chaudron-accroche 900ms ease-out; }
+@keyframes chaudron-accroche { from { transform: translateY(-1.5rem) rotate(-5deg); opacity: 0; } 45% { transform: rotate(3deg); opacity: 1; } 70% { transform: rotate(-1.5deg); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .chaudron-goutte, .chaudron-fin .chaudron-cadre { animation: none !important; } }
+@media (max-width: 480px) { .chaudron-rangee { grid-template-columns: repeat(3, minmax(0, 1fr)); } .chaudron-carte { padding: 0.3rem; } .chaudron-outil > span { font-size: 0.8rem; } }

@@ -24,7 +24,7 @@ test('une grande phrase glissée vers une petite image ne dilate pas le viewport
   await expect(source).toHaveAttribute('data-retournee', 'oui');
   const debordement = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   await page.mouse.up();
-  expect(debordement, 'le carton déplacé ne doit pas agrandir la page ni déclencher un auto-scroll horizontal').toBeLessThanOrEqual(1);
+  expect(debordement, 'la corde tirée ne doit pas agrandir la page ni déclencher un auto-scroll horizontal').toBeLessThanOrEqual(1);
 });
 
 test('une carte acquise ne reprend pas une carte glissée et conserve le choix en cours', async ({ page }) => {

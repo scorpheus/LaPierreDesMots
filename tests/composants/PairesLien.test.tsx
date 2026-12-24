@@ -75,9 +75,9 @@ describe('paires : pourquoi deux mots vont ensemble', () => {
 
   it('deux mots qui ne vont pas ensemble montrent leurs deux fins, le temps de les comparer', () => {
     const j = monter(rimes);
-    j.toucher('lapin', 'mouton');
-    expect(j.gobi()).toBe('« lapin » finit par in. « mouton » finit par on.');
-    expect(j.allumees()).toEqual(['lapin:in', 'mouton:on']);
+    j.toucher('lapin', 'bouton');
+    expect(j.gobi()).toBe('« lapin » finit par in. « bouton » finit par on.');
+    expect(j.allumees()).toEqual(['bouton:on', 'lapin:in']);
     expect(j.pied(), 'Gobi le dit, le pied ne le répète pas').toBe('');
     j.toucher('lapin');
     expect(j.gobi()).toBe('');
@@ -86,14 +86,14 @@ describe('paires : pourquoi deux mots vont ensemble', () => {
 
   it('Gobi parle des cartes dans l’ordre où l’enfant les touche', () => {
     const j = monter(rimes);
-    j.toucher('mouton', 'lapin');
-    expect(j.gobi()).toBe('« mouton » finit par on. « lapin » finit par in.');
+    j.toucher('bouton', 'lapin');
+    expect(j.gobi()).toBe('« bouton » finit par on. « lapin » finit par in.');
   });
 
   it('un refus ne retire pas le lien des paires trouvées ; il se relit ensuite', () => {
     const j = monter(rimes);
-    j.toucher('lapin', 'sapin', 'lune', 'mouton');
-    expect(j.allumees()).toEqual(['lapin:in', 'lune:une', 'mouton:on', 'sapin:in']);
+    j.toucher('lapin', 'sapin', 'lune', 'bouton');
+    expect(j.allumees()).toEqual(['bouton:on', 'lapin:in', 'lune:une', 'sapin:in']);
     j.toucher('lune');
     expect(j.allumees()).toEqual(['lapin:in', 'sapin:in']);
     expect(j.pied()).toBe('lapin, sapin : la même fin, in.');
@@ -110,7 +110,7 @@ describe('paires : pourquoi deux mots vont ensemble', () => {
 
   it('monté seul, le moteur écrit la phrase dans son pied', () => {
     const j = monter(rimes, false);
-    j.toucher('lapin', 'mouton');
-    expect(j.pied()).toBe('« lapin » finit par in. « mouton » finit par on.');
+    j.toucher('lapin', 'bouton');
+    expect(j.pied()).toBe('« lapin » finit par in. « bouton » finit par on.');
   });
 });

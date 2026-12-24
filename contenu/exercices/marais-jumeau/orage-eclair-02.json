@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Touche le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "roi",
@@ -35,14 +35,14 @@
           ],
           "reponse": "mot-roi",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         },
         {
           "id": "c2",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "noir",
@@ -53,14 +53,14 @@
           ],
           "reponse": "mot-noir",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         },
         {
           "id": "c3",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "soir",
@@ -71,14 +71,14 @@
           ],
           "reponse": "mot-soir",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         },
         {
           "id": "c4",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "toit",
@@ -89,14 +89,14 @@
           ],
           "reponse": "mot-toit",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         },
         {
           "id": "c5",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "poire",
@@ -107,9 +107,9 @@
           ],
           "reponse": "mot-poire",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         }
       ],

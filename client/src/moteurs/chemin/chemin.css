@@ -1,254 +1,198 @@
-/* Moteur `chemin` — apparence propre. La disposition vient du socle (DispositionMoteur). */
+/* Moteur `chemin` — « On saute jusqu'à la maison » (T88). La disposition vient du socle, les places de lieux.ts. */
 
-/* Le plateau mesuré : le moteur lit sa taille et pose les cases à l'intérieur, sans défiler. */
-.chemin {
+.chemin { position: relative; inline-size: 100%; block-size: 100%; min-block-size: 0; }
+
+.chemin__plateau {
   position: relative;
   inline-size: 100%;
   block-size: 100%;
-  min-inline-size: 0;
-  min-block-size: var(--chemin-min, 0px);
   overflow: hidden;
   border-radius: var(--rayon-carte);
+  container-type: size;
 }
 
-/* Décor, traits et cases partagent le même rectangle : sous le panneau, au-dessus de la bande. */
-.chemin__zone {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: var(--chemin-haut-panneau, 0px);
-  inset-block-end: var(--chemin-haut-bande, 0px);
-}
+.chemin__dessin { position: absolute; inset: 0; }
 
-.chemin__traits { z-index: 1; pointer-events: none; }
-/* Le SVG porte `height="100%"` : sans cette hauteur explicite, il prend toute la hauteur de
-   `.chemin` en partant SOUS le panneau, déborde d'autant (192 px mesurés le 31 oct. en
-   1017 × 640) et rend `.chemin` défilable par programme : un `scrollIntoView` le décalait. */
-.chemin__traits { block-size: calc(100% - var(--chemin-haut-panneau, 0px) - var(--chemin-haut-bande, 0px)); }
-.chemin__cases { z-index: 2; pointer-events: none; }
+.chemin__fils, .chemin__lave { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.chemin__fils path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.chemin__fil-bord { stroke: var(--trait); stroke-width: 12; stroke-opacity: 0.55; }
+.chemin__fil { stroke: #fff; stroke-width: 6; stroke-dasharray: 3 13; }
+.chemin__fil-fait { stroke: var(--soleil); stroke-width: 9; }
+[data-trait-actif] .chemin__fil-bord { stroke-width: 9; stroke-dasharray: 3 13; stroke-opacity: 0.8; }
+.chemin__liane-bord { stroke: #2c3a1a; stroke-width: 13; }
+.chemin__liane { stroke: #7d9a3f; stroke-width: 7; }
 
-/* Grille d'ajustement : de vraies colonnes, les boîtes sont mesurées par le moteur. */
-.chemin__cases[data-disposition='grille'] {
-  display: grid;
-  grid-template-columns: repeat(var(--chemin-colonnes, 1), minmax(0, 1fr));
-  align-content: center;
-  justify-items: stretch;
-  gap: var(--socle-espace);
-  padding: var(--socle-espace);
-  box-sizing: border-box;
-}
+.chemin__lave-bord { fill: none; stroke: #4a1f1a; stroke-width: 10; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.chemin__lave-reflet { fill: none; stroke: #ffe08a; stroke-width: 5; stroke-linecap: round; stroke-opacity: 0.8; vector-effect: non-scaling-stroke; }
 
-/* E69 — cases-phrases : une rangée par étape, et assez d'air entre les rangées pour que les
-   traits du chemin et le décor se voient (le serré, plus bas, l'emporte s'il le faut). */
-.chemin[data-cases-phrases='oui'] .chemin__cases[data-disposition='grille'] {
-  row-gap: calc(var(--socle-espace) * 2.5);
-}
+/* ── Les mots : le texte garde la police et les réglages de lecture du profil ───────────── */
 
-.chemin[data-serre='oui'] .chemin__cases[data-disposition='grille'] { gap: 4px; padding: 4px; }
-/* Le filet sur tablette et PC : la scène du socle défile, le plateau garde sa hauteur naturelle. */
-[data-moteur='chemin'][data-filet-defilement='oui'] .disposition-moteur__scene {
-  overflow-y: auto;
-  align-items: flex-start;
-}
-
-/* Petit écran : la grille prend sa hauteur naturelle, la scène la réclame et la page défile. */
-.chemin[data-petit-ecran='oui'] .chemin__cases[data-disposition='grille'] { inset-block-end: auto; }
-.chemin[data-serre='oui'] .chemin__case { padding: 0.1rem 0.3rem; }
-/* Le panneau ne change pas avec l'étage : sa hauteur entre dans le choix de l'étage. */
-
-/* ── Les cases : le texte à déchiffrer prend le réglage de lecture du profil ───────────── */
+.chemin__place { z-index: 2; }
 
 .chemin__case {
-  pointer-events: auto;
   position: relative;
   display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 0.08rem;
-  min-inline-size: var(--socle-cible);
-  min-block-size: var(--socle-cible);
-  max-inline-size: clamp(8.5rem, 30cqi, 14rem);
-  padding: 0.35rem 0.5rem;
+  place-items: center;
   box-sizing: border-box;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  min-inline-size: max(64px, 19cqi);
+  min-block-size: max(64px, 16cqb);
+  margin: 0;
+  padding: 0 0.35rem;
+  border: 4px solid var(--bord);
+  border-radius: 50%;
+  background: var(--fond);
+  color: var(--lecture-encre, var(--trait));
   font-family: var(--lecture-famille, var(--font-lecture));
-  font-size: var(--lecture-corps);
+  font-size: max(18px, min(calc(var(--lecture-corps) * 1.15), 4.3cqi));
+  font-weight: 600;
   letter-spacing: var(--lecture-interlettrage);
-  word-spacing: var(--lecture-espacement-mots);
-  line-height: var(--lecture-interligne);
-}
-
-/* Posée près du bord droit, une case n'avait que la place restante et coupait son mot en deux
-   (« mo / to » en 800×1100, 19 déc. 2026). Elle prend la largeur de son texte, celle que le moteur
-   a mesurée pour la placer. */
-.chemin__case:not([data-en-grille='oui']) { inline-size: max-content; }
-
-/* En grille d'ajustement, la taille est calculée : plus de plafond de largeur. */
-.chemin__case[data-en-grille='oui'] { max-inline-size: none; min-inline-size: 0; }
-
-.chemin__case[data-statut-chemin='actuelle'] {
-  background-color: color-mix(in srgb, var(--lagon) 28%, var(--parchemin));
-}
-
-.chemin__case[data-franchie='oui'],
-.chemin__case[data-consommee='oui'] {
-  background-color: color-mix(in srgb, var(--menthe) 32%, var(--parchemin));
-}
-
-.chemin__case[data-consommee='oui'] { opacity: 0.82; }
-
-/* E08, point 3 : la case où se tient le pion n'est pas une case « éteinte ». Elle reste
-   intouchable (on y est déjà), mais pleinement lisible ; au départ, elle se nomme. */
-.chemin__case[data-pion='oui'] { opacity: 1; cursor: default; }
-
-/* L'étiquette ne prend aucune place dans la case (les plateaux denses sont mesurés au pixel) :
-   elle est posée à cheval sur le bord bas, comme un écriteau. */
-.chemin__depart {
-  position: absolute;
-  inset-block-end: -0.75em;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
+  line-height: 1.25;
   white-space: nowrap;
-  font-family: var(--font-interface);
-  font-size: var(--socle-texte-interface);
-  font-weight: 800;
-  line-height: 1.1;
-  padding: 0.05rem 0.5rem;
-  border-radius: 999px;
-  background: var(--trait);
-  color: var(--parchemin);
+  touch-action: manipulation;
 }
+.chemin { --fond: #a9cf8d; --bord: #1f6b35; }
+.chemin[data-appui='liane'] { --fond: #b9d495; --bord: #3f5a22; }
+.chemin[data-appui='pierre'] { --fond: #d3d3cd; --bord: #56564f; }
+.chemin[data-appui='basalte'] { --fond: #c9c1c4; --bord: #3b3036; }
+.chemin[data-appui='livre'] { --fond: var(--lecture-fond, var(--parchemin)); --bord: var(--trait); }
+[data-appui='pierre'] .chemin__case, [data-appui='basalte'] .chemin__case { border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; box-shadow: 0 7px 0 var(--bord); }
+[data-appui='liane'] .chemin__case { border-radius: 60% 40% 60% 40% / 55% 45% 55% 45%; }
 
-/* Halo statique (aucune image-clé) : les captures restent stables. */
-.chemin__case[data-atteignable='oui'] { box-shadow: 0 0 0 4px var(--soleil), var(--ombre-bd); }
+/* Où l'on peut sauter : jaune, comme les fils y mènent. Tous pareils, le bon comme les autres. */
+.chemin__case[data-statut-chemin='possible'] { background: #ffe08a; border-color: var(--trait); cursor: pointer; }
+.chemin__case[data-deja-fait='oui'] { background: #8be3bb; border-color: var(--trait); opacity: 1; }
+/* Un saut déjà passé : le mot laissé de côté s'efface, il ne se touche plus. */
+.chemin__case[data-passe='oui'] { opacity: 0.45; }
 
-.chemin__case[data-aide-cible='oui'] {
-  box-shadow: 0 0 0 6px var(--lagon), 0 0 0 10px var(--parchemin), var(--ombre-bd);
-}
-
-/* T81 : la case jaune qui ne suit pas la règle. Orange, jamais rouge ; aucune taille ne change. */
-.chemin__case[data-refusee='oui'] { box-shadow: 0 0 0 5px #e8740c, var(--ombre-bd); }
+.chemin__case[data-aide-cible='oui'] { box-shadow: 0 0 0 6px var(--lagon), 0 0 0 10px var(--parchemin); }
+/* L'erreur : orange, jamais rouge (R14) ; la feuille s'enfonce une demi-seconde, et l'on rejoue aussitôt. */
+.chemin__case[data-refusee='oui'] { background: #ffe3c7; border-color: #e8740c; }
+.chemin__case[data-coule='oui'] { animation: chemin-coule 500ms ease-in-out; }
+@keyframes chemin-coule { 45% { translate: 0 18px; scale: 0.94 0.8; opacity: 0.75; } }
+.chemin__case:focus-visible { outline: 5px solid var(--lagon); outline-offset: 3px; }
 
 .chemin__coche {
   position: absolute;
-  inset-inline-end: 0.2rem;
-  inset-block-start: 0.05rem;
-  font-size: 0.62em;
-  font-weight: 900;
-}
-
-.chemin__pion {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  font-size: 1.75rem;
-  line-height: 1;
-  filter: drop-shadow(0 2px 0 var(--trait));
-}
-
-.chemin__cases[data-mouvement='vif'] .chemin__pion {
-  transition: inset-inline-start 320ms ease-out, inset-block-start 320ms ease-out;
-}
-
-/* ── La notice, en haut de la scène ─────────────────────────────────────────────────────
-   Fond, bord, police et taille : le thème question du socle (activite/questions.css, T19).
-   Ici, seulement la place et l'arrangement. */
-
-.chemin__panneau-porteur {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  z-index: 4;
-  padding-block-end: 3px;
-  pointer-events: none;
-}
-
-.chemin__panneau {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  column-gap: 1rem;
-  margin: 0;
-  padding: 0.1rem 0.65rem;
-  /* L'interligne du profil n'est jamais réduit (contrat du socle § 8). */
-  line-height: var(--lecture-interligne);
-  text-align: center;
-}
-
-.chemin__annonce {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  column-gap: 1rem;
-}
-
-/* La lettre cible : soulignée de TRAIT, épais. Jamais du bleu : le bleu est celui de l'indice
-   de Gobi (« une case possible brille en bleu ») et des syllabes colorées (E08, point 4). */
-.chemin [data-grapheme-repere] {
-  font-weight: 800;
-  text-decoration-line: underline;
-  text-decoration-color: var(--trait);
-  text-decoration-thickness: 0.14em;
-  text-underline-offset: 0.18em;
-}
-
-/* T30 (19 déc. 2026) — la lettre à chercher se voit avant d'être lue : une vignette claire bordée. */
-.chemin [data-grapheme-repere][data-lettre-seule='oui'] {
-  display: inline-block;
-  padding-inline: 0.4em;
-  border: 3px solid var(--trait);
-  border-radius: 0.35em;
-  background: var(--parchemin);
-  line-height: 1.3;
-  text-decoration-line: none;
-}
-
-/* La règle d'abord : la position du pion, déjà montrée sur la case, ne lui dispute plus l'œil. */
-.chemin__position { font-weight: 400; }
-
-/* Toute la notice grandit d'un cran (une seule taille, E08) dès que la scène a la hauteur, et
-   seulement pour une règle courte : une règle-phrase (E69) mangerait le plateau. */
-@container scene (min-height: 700px) {
-  .chemin .chemin__panneau[data-theme-role='question'][data-critere-reconnu='oui'] {
-    --question-corps: calc(var(--lecture-corps) * 1.3);
-    --question-epaisseur: 4px;
-  }
-}
-
-/* Le jaune vif de la règle du moment (questions.css). */
-.chemin .chemin__panneau[data-theme-role='question'] { --question-fond: var(--regle-fond); }
-
-/* Position et retour partagent une seule cellule : la hauteur réservée est celle du plus long. */
-.chemin__ligne-etat {
+  inset-inline-end: 0;
+  inset-block-start: -0.35rem;
   display: grid;
-  flex: 1 1 100%;
-  align-items: center;
-  /* Une ligne d'état, pas un paragraphe : interligne serré comme le repère d'étape (T10). */
-  line-height: 1.35;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border: 2px solid var(--trait);
+  border-radius: 50%;
+  background: var(--parchemin);
+  font-family: var(--font-interface);
+  font-size: 0.85rem;
+  font-weight: 900;
+  line-height: 1;
 }
+.chemin__depart .chemin__coche { inset-inline-end: -0.8rem; inset-block-start: -0.8rem; }
 
-.chemin__ligne-etat > * { grid-area: 1 / 1; }
-.chemin__ligne-etat[data-ligne-etat='position'] > .chemin__retour,
-.chemin__ligne-etat[data-ligne-etat='retour'] > .chemin__position { visibility: hidden; }
+/* ── Départ, Maison, et celui qui saute ─────────────────────────────────────────────────── */
 
-@container scene (max-width: 700px) {
-  .chemin__panneau { padding-inline: 0.5rem; }
-}
-
-/* ── La bande statique : lue par les lecteurs d'écran, invisible ───────────────────────── */
-
-.chemin__bande {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: 3;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+.chemin__depart, .chemin__maison {
+  position: relative;
+  padding: 0.05rem 0.6rem;
+  border: 3px solid var(--trait);
+  border-radius: 12px;
+  background: var(--parchemin);
+  color: var(--trait);
+  font-family: var(--font-interface);
+  font-size: clamp(14px, 2.6cqi, 20px);
+  font-weight: 800;
+  line-height: 1.4;
   white-space: nowrap;
+  opacity: 1;
+}
+.place-du-lieu.chemin__maison { position: absolute; z-index: 1; }
+
+.chemin__anneau {
+  inline-size: 13%;
+  block-size: 14%;
+  border: 5px dashed #fff;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 2px var(--trait)) drop-shadow(0 0 1px var(--trait));
+}
+.chemin__anneau[data-arrivee='oui'] { border-style: solid; border-color: var(--soleil); }
+
+.chemin__sauteur { z-index: 3; filter: drop-shadow(0 5px 4px rgb(0 0 0 / 45%)); }
+[data-animations='vives'] .chemin__sauteur { transition: inset-inline-start 400ms ease-in-out, inset-block-start 400ms ease-in-out; }
+
+/* ── Les phrases d'une histoire : des livres sur la place, qui rejoignent le pont ────────── */
+
+.chemin__livres {
+  position: absolute;
+  z-index: 2;
+  /* Le bas de l'illustration, où qu'elle soit centrée dans la scène. */
+  inset-block-end: calc((100cqb - min(100cqb, 66.67cqi)) / 2 + 0.6rem);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: calc(min(100cqi, 150cqb) - 1rem);
+  display: grid;
+  grid-template-columns: repeat(var(--livres), minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.chemin__livres .chemin__case {
+  inline-size: 100%;
+  min-block-size: 76px;
+  padding: 0.35rem 0.6rem 0.5rem 0.9rem;
+  border-radius: 6px 12px 12px 6px;
+  /* La tranche bleue du livre, à gauche, et son épaisseur dessous. */
+  box-shadow: inset 9px 0 0 #3b5f9a, 0 7px 0 #8a7a5c, 0 7px 0 3px var(--trait);
+  font-size: max(18px, calc(var(--lecture-corps) * 0.72));
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+  text-wrap: balance;
+}
+.chemin__livres .chemin__case[data-aide-cible='oui'] { box-shadow: 0 0 0 6px var(--lagon), 0 0 0 10px var(--parchemin); }
+.chemin__livre-pose {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 11%;
+  block-size: 9%;
+  border: 3px solid var(--trait);
+  border-radius: 4px 8px 8px 4px;
+  background: #8be3bb;
+  font-family: var(--font-interface);
+  font-size: clamp(14px, 2.6cqi, 22px);
+  font-weight: 800;
 }
 
-.chemin__bande p { margin: 0; min-block-size: 1.5em; }
-.chemin__bande [data-annonce='coloriage'] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; }
+/* ── La règle, au-dessus du lieu ─────────────────────────────────────────────────────────── */
+
+.chemin__regle { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 1rem; }
+.chemin__regle.regle-du-moment[data-theme-role='question'] { line-height: 1.25; }
+/* La phrase de départ se lit au corps de lecture : la règle, plus grande, reste la première chose lue. */
+.chemin__position { font-size: var(--lecture-corps); font-weight: 400; }
+/* T30, T41 : ce que l'on cherche se voit avant d'être lu. Jamais du bleu : c'est celui de l'aide. */
+.chemin__regle [data-grapheme-repere] {
+  display: inline-block;
+  padding-inline: 0.22em;
+  border: 3px solid var(--trait);
+  border-radius: 0.3em;
+  background: var(--parchemin);
+  line-height: 1.05;
+}
+
+/* Petit écran : la page défile, le dessin garde ses proportions et toute la largeur. */
+@media (max-width: 600px), (max-height: 500px) {
+  .chemin__plateau { block-size: auto; container-type: inline-size; }
+  .chemin__dessin { position: relative; inset: auto; aspect-ratio: 3 / 2; }
+  .chemin__livres { position: static; translate: none; inline-size: auto; padding: 0.6rem 0.4rem 0.9rem; }
+}
+@media (max-width: 600px) {
+  /* Deux mots longs côte à côte (« feuilles », « montagne ») : le mot touche presque le bord de sa pierre. */
+  .chemin__plateau .chemin__place .chemin__case { min-inline-size: 64px; padding-inline: 0; border-width: 3px; letter-spacing: 0; }
+  .chemin__livres { grid-template-columns: 1fr; }
+  /* Les livres sont l'un sous l'autre, hors du dessin : un fil n'y mènerait nulle part. */
+  .chemin[data-phrases='oui'] [data-trait-actif] { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chemin__case { animation: none !important; }
+  .chemin__sauteur { transition: none !important; }
+}

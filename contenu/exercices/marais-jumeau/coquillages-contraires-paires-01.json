@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Relie un mot et son contraire.",
+          "texte": "Relie chaque mot à son contraire.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -38,7 +38,7 @@
         },
         {
           "id": "c2",
-          "texte": "Relie aussi un mot et son contraire.",
+          "texte": "Relie chaque mot à son contraire.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -53,7 +53,7 @@
         },
         {
           "id": "c3",
-          "texte": "Relie les derniers contraires.",
+          "texte": "Relie chaque mot à son contraire.",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -62,7 +62,7 @@
           ],
           "motsCles": [
             "relie",
-            "dernier",
+            "mot",
             "contraire"
           ]
         }

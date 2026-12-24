@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots où tu entends le même son que dans « main ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -33,16 +33,14 @@
             "mot-sapin"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
+            "son",
             "entends",
-            "même"
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les mots où tu entends le même son que dans « pont ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -50,16 +48,14 @@
             "mot-melon"
           ],
           "motsCles": [
-            "range",
-            "les",
-            "mots",
+            "son",
             "entends",
-            "même"
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range aussi les mots où tu entends le même son que dans « main ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -67,16 +63,14 @@
             "mot-raisin"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "les",
-            "mots",
-            "entends"
+            "son",
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi les mots où tu entends le même son que dans « pont ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -84,16 +78,14 @@
             "mot-savon"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "les",
-            "mots",
-            "entends"
+            "son",
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "Le son de « main » ou le son de « pont » ? Range.",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -102,16 +94,15 @@
           ],
           "motsCles": [
             "son",
-            "main",
-            "pont",
-            "range"
+            "entends",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "feuille-gauche",
-          "libelle": "la feuille de gauche",
+          "libelle": "la grenouille",
           "critere": "le même son que dans « main »",
           "zone": [
             [
@@ -134,7 +125,7 @@
         },
         {
           "id": "feuille-droite",
-          "libelle": "la feuille de droite",
+          "libelle": "la grenouille",
           "critere": "le même son que dans « pont »",
           "zone": [
             [

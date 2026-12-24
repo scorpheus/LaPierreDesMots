@@ -90,7 +90,79 @@ test.describe("R25 — le chaudron ouvre le coloriage libre", () => {
     await choisirLeProfil(page);
     await page.locator('[data-vers="campement"]').click();
     await page.locator("[data-chaudron] button").click();
-    await expect(page.locator('[data-ecran="chaudron"] [data-moteur="libre"]')).toBeVisible();
+    await page.locator('[data-dessin="clairiere"]').click();
+    await expect(page.locator('[data-ecran="chaudron"] [data-moteur="libre"]')).toHaveAttribute("data-pret", "oui");
+  });
+
+  test("T91 — au doigt et à la souris, tout se colorie, rien ne dépasse, et le dessin est gardé", async ({ page }) => {
+    await preparer(page);
+    await choisirLeProfil(page);
+    await page.locator('[data-vers="campement"]').click();
+    await page.locator("[data-chaudron] button").click();
+    await page.locator('[data-dessin="clairiere"]').click();
+    await expect(page.locator(".chaudron-atelier")).toHaveAttribute("data-pret", "oui");
+
+    const toile = page.locator('canvas[data-plateau="regions"]');
+    const boite = (await toile.boundingBox())!;
+    const point = (x: number, y: number): [number, number] => [boite.x + boite.width * x, boite.y + boite.height * y];
+    const teinte = async (x: number, y: number): Promise<string> => toile.evaluate((element, [px, py]) => {
+      const canvas = element as HTMLCanvasElement;
+      const lu = canvas.getContext("2d")!.getImageData(Math.round(px! * canvas.width), Math.round(py! * canvas.height), 1, 1);
+      return [...lu.data].slice(0, 3).join();
+    }, [x, y]);
+    const [CIEL, HERBE] = [[0.2, 0.05], [0.8, 0.94]] as const;
+    const [BLANC, BLEU, VERT, ROSE] = ["255,255,255", "47,168,224", "47,179,68", "255,93,143"];
+
+    // Un toucher remplit sa case, et le ciel n'est pas l'herbe.
+    await page.getByRole("button", { name: "bleu", exact: true }).click();
+    await page.mouse.click(...point(...CIEL));
+    expect(await teinte(...CIEL)).toBe(BLEU);
+    expect(await teinte(...HERBE)).toBe(BLANC);
+    await page.getByRole("button", { name: "vert", exact: true }).click();
+    await page.mouse.click(...point(...HERBE));
+    expect(await teinte(...HERBE)).toBe(VERT);
+
+    // Le pinceau part de l'herbe et monte jusqu'au ciel : le ciel reste bleu.
+    await page.getByRole("button", { name: "Gros pinceau" }).click();
+    await page.getByRole("button", { name: "rose", exact: true }).click();
+    await page.mouse.move(...point(...HERBE));
+    await page.mouse.down();
+    await page.mouse.move(...point(...CIEL), { steps: 12 });
+    await page.mouse.up();
+    expect(await teinte(...HERBE)).toBe(ROSE);
+    expect(await teinte(...CIEL)).toBe(BLEU);
+
+    // On peut toujours revenir en arrière, et effacer.
+    await page.getByRole("button", { name: "Annuler" }).click();
+    expect(await teinte(...HERBE)).toBe(VERT);
+    await page.getByRole("button", { name: "Gomme" }).click();
+    await page.mouse.click(...point(...HERBE));
+    expect(await teinte(...HERBE)).toBe(BLANC);
+
+    // La loupe : le toucher grossit sans peindre, le suivant peint en grand, et « Tout voir » rend le dessin entier.
+    const avant = (await toile.boundingBox())!.width;
+    await page.getByRole("button", { name: "Loupe" }).click();
+    await page.mouse.click(...point(...HERBE));
+    await expect.poll(async () => (await toile.boundingBox())!.width / avant).toBeCloseTo(2.5, 1);
+    expect(await teinte(...HERBE)).toBe(BLANC);
+    await page.getByRole("button", { name: "Remplir" }).click();
+    await page.getByRole("button", { name: "vert", exact: true }).click();
+    await page.mouse.click(...point(...HERBE));
+    expect(await teinte(...HERBE)).toBe(VERT);
+    await page.getByRole("button", { name: "Tout voir" }).click();
+    await expect.poll(async () => (await toile.boundingBox())!.width / avant).toBeCloseTo(1, 1);
+
+    // Fini : le dessin est encadré, puis il attend sur le mur.
+    await page.getByRole("button", { name: "J’ai fini" }).click();
+    await expect(page.locator(".chaudron-cadre img")).toHaveAttribute("src", /^data:image/u);
+    await page.getByRole("button", { name: "Un autre dessin" }).click();
+    await expect(page.locator('[data-dessin="clairiere"]')).toHaveAttribute("data-peint", "oui");
+    await page.locator('[data-vers="campement"]').click();
+    await page.locator("[data-chaudron] button").click();
+    await expect(page.locator('[data-dessin="clairiere"]')).toHaveAttribute("data-peint", "oui");
+    await page.locator('[data-dessin="clairiere"]').click();
+    await expect(page.locator(".chaudron-atelier")).toHaveAttribute("data-pret", "oui");
+    expect(await teinte(...CIEL)).toBe(BLEU);
   });
 
   test("AUCUN écran d’échec sur ce chemin (R14)", async ({ page }) => {

@@ -118,8 +118,8 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
   const etat = await lireEtatDom(page);
   const racine = page.locator(`[data-moteur=${JSON.stringify(moteur)}]`);
   const restantes = etat.etapes?.[etat.indexEtape ?? 0]?.restantes ?? [];
-  // Parcourir le tri et les paires à rebours : l'ancien ordre caché ne doit pas revenir.
-  // Les deux choisissent eux-mêmes leur prise, parmi ce que la vague en cours montre.
+  // Parcourir les paires à rebours : l'ancien ordre caché ne doit pas revenir. `paires` choisit lui-même
+  // sa prise, parmi ce que la vague en cours montre.
   const attendu = restantes[0];
   const toucher = async (attribut: string, id: string | undefined): Promise<void> => {
     expect(id, `${moteur} : la réponse attendue existe`).toBeDefined();
@@ -136,7 +136,17 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
     }
     case 'attrape': await toucher('data-cible', attendu); return;
     case 'chemin': await toucher('data-case', attendu); return;
-    case 'chrono': await toucher('data-vignette', attendu); return;
+    case 'chrono': {
+      // T88 : une histoire en images se monte entière, puis le film la présente au moteur. Une histoire en
+      // phrases se juge phrase par phrase.
+      const images = await racine.locator('.chrono-scene[data-recit="images"]').count() > 0;
+      for (const id of images ? restantes : [attendu]) await toucher('data-vignette', id);
+      if (images) await toucherPrise(racine.locator('[data-action="lance-film"]'));
+      // Animations coupées, il n'y a pas de film ; sinon, un toucher passe à l'image suivante.
+      const film = racine.locator('[data-action="film-suite"]');
+      while (await film.isVisible()) await film.tap();
+      return;
+    }
     case 'phrase': {
       // T83 : les longues phrases se lisent d'abord ; les mots n'arrivent qu'après « J'ai lu ».
       await expect(racine.locator('[data-moment-phrase="regarder"]')).toHaveCount(0);
@@ -154,19 +164,13 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
       return;
     }
     case 'tri': {
-      // Un tri découpé en vagues montre les mots de la vague en cours : ceux de la consigne en
-      // cours TOUJOURS (`Docs/contrat-socle-activite.md`, « Découpage en vagues »), les suivants
-      // quand leur vague arrive. « À rebours » vise donc le dernier mot restant à l'écran.
-      for (const id of restantes) {
-        await expect(racine.locator(selecteur('data-element', id)), 'tri : un mot de la consigne en cours manque à l’écran').toHaveCount(1);
+      // T88 : un mot arrive à la fois, le premier restant de l'étape en cours ; toucher qui le mange suffit.
+      await expect(racine.locator(selecteur('data-element', attendu!)), 'tri : le mot du moment manque à l’écran').toHaveCount(1);
+      await expect(racine.locator('[data-element]'), 'tri : un seul mot à la fois').toHaveCount(1);
+      for (const id of new Set(etat.elements?.map((candidat) => candidat.receptacleAttendu))) {
+        await expect(racine.locator(selecteur('data-receptacle', id!)), 'tri : un receveur manque à l’écran').toHaveCount(1);
       }
-      const montres = new Set(await racine.locator('[data-element]').evaluateAll(
-        (mots) => mots.map((mot) => mot.getAttribute('data-element'))));
-      const vise = etat.etapes?.slice(etat.indexEtape ?? 0).flatMap((etape) => etape.restantes)
-        .filter((id) => montres.has(id)).at(-1);
-      const element = etat.elements?.find((candidat) => candidat.id === vise);
-      await toucher('data-element', element?.id);
-      await toucher('data-receptacle', element?.receptacleAttendu);
+      await toucher('data-receptacle', etat.elements?.find((candidat) => candidat.id === attendu)?.receptacleAttendu);
       return;
     }
     case 'paires': {
@@ -197,11 +201,12 @@ export async function jouerProchainGesteDom(page: Page, moteur: string, tour: nu
       return;
     }
     case 'eclair': {
-      await toucherPrise(racine.locator('[data-action="pret"], [data-action="revoir"]'));
-      await expect(racine.locator('[data-plateau="eclair"]')).toHaveAttribute('data-visible', 'oui');
-      // L'exposition est une vraie minuterie de l'interface, pas une action injectée au moteur.
-      await expect(racine.locator('[data-plateau="eclair"]')).toHaveAttribute('data-visible', 'non');
-      await toucher('data-option', attendu);
+      // T88 : la nuit est tombée sur la question en cours ; un toucher éclaire le mot, le suivant le choisit.
+      await expect(racine.locator('.eclair-nuit')).toHaveAttribute('data-jour', 'non');
+      const mot = racine.locator(selecteur('data-option', attendu!));
+      if (await mot.getAttribute('data-eclairee') !== 'oui') await toucherPrise(mot);
+      await expect(mot).toHaveAttribute('data-eclairee', 'oui');
+      await toucherPrise(mot);
       return;
     }
     case 'histoire': {

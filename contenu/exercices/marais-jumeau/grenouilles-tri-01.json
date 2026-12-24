@@ -26,7 +26,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots où tu entends le même son que dans « pont ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -34,15 +34,14 @@
             "mot-citron"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "pont"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les autres mots où tu entends le même son que dans « pont ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -50,15 +49,14 @@
             "mot-maison"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "pont"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les mots où tu entends le même son que dans « gant ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -66,15 +64,14 @@
             "mot-vent"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "gant"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi les mots où tu entends le même son que dans « gant ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -82,15 +79,14 @@
             "mot-orange"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "gant"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les derniers mots.",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -98,17 +94,16 @@
             "mot-viande"
           ],
           "motsCles": [
-            "range",
-            "range",
-            "dernier",
-            "mot"
+            "son",
+            "entends",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "feuille-gauche",
-          "libelle": "la feuille de gauche",
+          "libelle": "la grenouille",
           "critere": "le même son que dans « pont »",
           "zone": [
             [
@@ -131,7 +126,7 @@
         },
         {
           "id": "feuille-droite",
-          "libelle": "la feuille de droite",
+          "libelle": "la grenouille",
           "critere": "le même son que dans « gant »",
           "zone": [
             [

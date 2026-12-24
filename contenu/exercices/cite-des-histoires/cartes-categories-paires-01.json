@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Relie comme « animal » et « lion ».",
+          "texte": "Relie les mots comme « animal » et « lion ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -31,14 +31,14 @@
             "paire-habit"
           ],
           "motsCles": [
-            "lion",
+            "relie",
             "animal",
-            "relie"
+            "lion"
           ]
         },
         {
           "id": "c2",
-          "texte": "Relie aussi comme « animal » et « lion ».",
+          "texte": "Relie les mots comme « animal » et « lion ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -47,12 +47,13 @@
           ],
           "motsCles": [
             "relie",
-            "mot"
+            "animal",
+            "lion"
           ]
         },
         {
           "id": "c3",
-          "texte": "Relie les derniers mots comme « animal » et « lion ».",
+          "texte": "Relie les mots comme « animal » et « lion ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -61,8 +62,8 @@
           ],
           "motsCles": [
             "relie",
-            "dernier",
-            "mot"
+            "animal",
+            "lion"
           ]
         }
       ],

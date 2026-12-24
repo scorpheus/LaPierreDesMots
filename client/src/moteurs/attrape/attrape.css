@@ -63,25 +63,204 @@
   white-space: nowrap;
 }
 
-/* La dérive : une règle, chaque cible règle amplitude et durée par variables CSS. */
-@keyframes pierre-derive-cible {
-  0%, 100% { transform: translate(0, 0); }
-  25%      { transform: translate(var(--derive-dx), calc(var(--derive-dy) * -1)); }
-  50%      { transform: translate(0, 0); }
-  75%      { transform: translate(calc(var(--derive-dx) * -1), var(--derive-dy)); }
-}
-
-[data-derive='oui'] {
-  animation: pierre-derive-cible var(--derive-duree) ease-in-out var(--derive-delai) infinite;
-}
-
-/* T81 — la cible refusée se voit et se lit : cadre en pointillé, et elle cesse de bouger. */
+/* T81 — la cible refusée se voit et se lit : cadre en pointillé, jusqu'au geste suivant. */
 [data-moteur='attrape'] .attrape-cible[data-refusee='oui'] {
   outline: 4px dashed #e8740c;
-  outline-offset: 3px;
+  outline-offset: 5px;
 }
 
-[data-derive='oui']:has(> [data-refusee='oui']) { animation-play-state: paused; }
+/* ── L'habit (T88) : le corps du poisson, de la luciole, de la feuille, de l'étoile ──────── */
+
+.attrape-porteur { position: relative; }
+
+/* Le corps coloré entoure le parchemin ; le mot, lui, ne bouge pas. */
+[data-moteur='attrape'] .attrape-cible {
+  border-width: 3px;
+  box-shadow: 0 0 0 6px var(--teinte), 0 0 0 8.5px var(--trait), 0 0.5rem 0.4rem rgb(20 30 50 / 35%);
+}
+[data-moteur='attrape'] .attrape-cible:active { box-shadow: 0 0 0 6px var(--teinte), 0 0 0 8.5px var(--trait); }
+
+.attrape-porteur:has(> [data-habit='poisson']) .attrape-cible { border-radius: 2.6rem / 50%; }
+.attrape-porteur:has(> [data-habit='luciole']) .attrape-cible {
+  border-radius: 999px;
+  box-shadow: 0 0 0 6px var(--teinte), 0 0 0 8.5px var(--trait), 0 0 1.6rem 0.5rem rgb(255 214 74 / 75%);
+}
+.attrape-porteur:has(> [data-habit='feuille']) .attrape-cible { border-radius: 2.4rem 0.5rem; }
+.attrape-porteur:has(> [data-habit='etoile']) .attrape-cible {
+  border-radius: 1.5rem;
+  box-shadow: 0 0 0 6px var(--teinte), 0 0 0 8.5px var(--trait), 0 0 1.4rem 0.3rem rgb(255 226 120 / 60%);
+}
+
+/* L'œil du poisson, dans la marge du bouton : jamais sur une lettre. */
+.attrape-porteur:has(> [data-habit='poisson']) .attrape-cible::after,
+.attrape-passager:has(> [data-habit='poisson'])::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  inset-block-start: 30%;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 35%, #fff 0 22%, var(--trait) 26%);
+}
+
+.attrape-habit {
+  position: absolute;
+  inset: calc(-1 * var(--orne-y, 14px)) calc(-1 * var(--orne-x, 28px));
+  pointer-events: none;
+}
+.attrape-habit svg { position: absolute; overflow: visible; fill: var(--teinte); stroke: var(--trait); stroke-width: 3; }
+.attrape-habit path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+
+.attrape-queue { inset-inline-start: 0; inset-block: 18%; inline-size: calc(var(--orne-x, 28px) + 4px); block-size: 64%; }
+.attrape-nageoire { inset-block-start: 0; inset-inline-start: 38%; inline-size: 30%; block-size: calc(var(--orne-y, 14px) + 2px); }
+.attrape-aile { inset-block: 12%; inline-size: calc(var(--orne-x, 28px) + 8px); block-size: 76%; }
+.attrape-habit .attrape-aile { fill: rgb(224 243 255 / 90%); }
+.attrape-aile[data-cote='debut'] { inset-inline-start: 0; }
+.attrape-aile[data-cote='fin'] { inset-inline-end: 0; scale: -1 1; }
+.attrape-tige { inset-inline-start: 0; inset-block-end: 0; inline-size: calc(var(--orne-x, 28px) + 6px); block-size: 42%; }
+.attrape-habit .attrape-tige { fill: none; stroke: #6b4a2a; stroke-width: 6; stroke-linecap: round; }
+.attrape-pointe { inset-inline-end: 0; inset-block-end: 6%; inline-size: calc(var(--orne-x, 28px) + 4px); block-size: 46%; }
+.attrape-trainee { inset-inline-start: 0; inset-block: 22%; inline-size: calc(var(--orne-x, 28px) + 4px); block-size: 56%; }
+.attrape-habit .attrape-trainee { stroke-width: 2; fill: #fff3b0; }
+.attrape-etoile { inset-inline-end: 0; inset-block-start: 0; inline-size: max(1.9rem, var(--orne-x, 28px)); }
+
+/* Seul l'habit remue : des ailes qui battent, une queue qui nage. Il ne change jamais de place. */
+[data-derive='oui'] { animation: 1.8s ease-in-out var(--habit-delai, 0ms) infinite; }
+[data-derive='oui'][data-habit='poisson'] { animation-name: attrape-nage; }
+[data-derive='oui'][data-habit='luciole'] { animation-name: attrape-bat; animation-duration: 0.7s; }
+[data-derive='oui'][data-habit='feuille'] { animation-name: attrape-fremit; animation-duration: 2.6s; }
+[data-derive='oui'][data-habit='etoile'] { animation-name: attrape-scintille; }
+@keyframes attrape-nage { 50% { transform: scaleY(0.72); } }
+@keyframes attrape-bat { 50% { transform: scaleY(0.66); } }
+@keyframes attrape-fremit { 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+@keyframes attrape-scintille { 50% { transform: scaleX(0.94); opacity: 0.75; } }
+
+.attrape-zone[data-secousse='impaire'] { animation: lieu-secousse-a 380ms ease-in-out; }
+.attrape-zone[data-secousse='paire'] { animation: lieu-secousse-b 380ms ease-in-out; }
+
+/* ── La récolte : une bande de hauteur fixe, posée sur le bas du décor ───────────────────── */
+
+.attrape-recolte {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25rem 0.8rem 0.4rem;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.attrape-contenant { flex: none; inline-size: 5rem; }
+.attrape-contenant > * { display: block; inline-size: 100%; }
+.attrape-contenant > svg { overflow: visible; stroke: var(--trait); stroke-width: 4; stroke-linejoin: round; filter: drop-shadow(0 0.2rem 0.2rem rgb(20 30 50 / 40%)); }
+.attrape-contenant[data-recoit='oui'] { animation: lieu-miam 420ms ease-in-out calc(var(--arrivee, 640ms)) both; }
+.attrape-verre { filter: drop-shadow(0 0 0.5rem #ffe45c); }
+
+.attrape-mots-pris {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0.3rem 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.attrape-mots-pris li,
+.attrape-etoile-prise > span {
+  padding: 0 0.6rem;
+  border: 2px solid var(--trait);
+  border-radius: 0.8rem;
+  background: #d5f7e7;
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: 1.125rem;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.attrape-mots-pris li[data-arrive='oui'] { animation: lieu-nait 300ms ease-out 560ms both; }
+
+.attrape-etoile-prise { display: inline-flex; flex-direction: column; align-items: center; }
+.attrape-etoile-prise[data-arrive='oui'] { animation: lieu-nait 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.attrape-etoile-allumee { inline-size: 3rem; fill: #ffd23f; stroke: var(--trait); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 0.8rem #ffe45c); }
+
+/* ── Ce qui vole : un dessin par-dessus, jamais une prise ────────────────────────────────── */
+
+.attrape-lignes { pointer-events: none; }
+.attrape-envols { z-index: 2; pointer-events: none; }
+.attrape-envol { position: absolute; inset: 0; }
+
+.attrape-ligne {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 3px;
+  background: #f4f0e4;
+  box-shadow: 0 0 0 1px var(--trait);
+  transform-origin: 50% 0;
+  animation: attrape-peche 850ms ease-in-out both;
+}
+.attrape-ligne::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(100% - 9px);
+  inset-inline-end: -1px;
+  inline-size: 12px;
+  block-size: 12px;
+  border: solid var(--trait);
+  border-width: 0 3px 3px;
+  border-radius: 0 0 12px 12px;
+}
+@keyframes attrape-peche { 0% { translate: 0 -100%; } 24%, 32% { translate: 0 0; } 64%, 100% { translate: 0 -110%; } }
+
+.attrape-passager {
+  position: absolute;
+  inset-inline-start: var(--de-x);
+  inset-block-start: var(--de-y);
+  translate: -50% -50%;
+  animation: attrape-vole var(--duree-envol) ease-in-out both;
+}
+.attrape-passager__mot {
+  position: relative;
+  display: block;
+  padding: 0.5rem 1.4rem;
+  border: 3px solid var(--trait);
+  border-radius: 2rem;
+  background: var(--parchemin);
+  box-shadow: 0 0 0 5px var(--teinte), 0 0 0 7.5px var(--trait);
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps);
+  white-space: nowrap;
+}
+.attrape-envol[data-habit='poisson'] .attrape-passager { animation-name: attrape-remonte; }
+.attrape-envol[data-habit='feuille'] .attrape-passager { animation-name: attrape-tombe; }
+
+/* L'arrivée : le milieu du seau, de la lanterne ou du nid, en bas au début de la zone. */
+@keyframes attrape-vole {
+  40% { scale: 1.1; translate: -50% calc(-50% - 2.5rem); inset-inline-start: var(--de-x); inset-block-start: var(--de-y); }
+  92% { opacity: 1; }
+  100% { inset-inline-start: 3.3rem; inset-block-start: calc(100% - var(--hauteur-recolte) / 2); scale: 0.25; opacity: 0; }
+}
+@keyframes attrape-remonte {
+  0%, 30% { inset-block-start: var(--de-y); rotate: 0deg; }
+  62% { inset-inline-start: var(--de-x); inset-block-start: 2rem; rotate: -18deg; scale: 0.9; }
+  92% { opacity: 1; }
+  100% { inset-inline-start: 3.3rem; inset-block-start: calc(100% - var(--hauteur-recolte) / 2); rotate: -60deg; scale: 0.3; opacity: 0; }
+}
+@keyframes attrape-tombe {
+  30% { rotate: 14deg; }
+  60% { rotate: -16deg; }
+  92% { opacity: 1; }
+  100% { inset-inline-start: 3.3rem; inset-block-start: calc(100% - var(--hauteur-recolte) / 2); rotate: 10deg; scale: 0.3; opacity: 0; }
+}
+
+@media (max-width: 480px) { .attrape-contenant { inline-size: 3.6rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .attrape-habit, .attrape-zone, .attrape-contenant, .attrape-mots-pris li, .attrape-etoile-prise { animation: none !important; }
+  .attrape-envols, .attrape-lignes { display: none; }
+}
 
 /* ── Le pied : retour bienveillant (l'étape est dans la barre de consigne, T10) ──────────────────────────────────── */
 

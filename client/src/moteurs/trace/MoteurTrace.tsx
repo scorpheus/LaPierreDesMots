@@ -34,6 +34,10 @@ import './trace.css';
 import { PAS_ECHANTILLONNAGE, reechantillonner } from './echantillonnage.js';
 import { ROLE_QUESTION } from '../../activite/Question.js';
 import { TexteColore } from '../../lecture/TexteColore.js';
+import { SceneDecor } from '../../habillages/SceneDecor.js';
+import type { RegionAllumee } from '../../habillages/SceneDecor.js';
+import { urlAsset } from '../../api/client.js';
+import { DESSINS_DE_LETTRE } from './dessins-de-lettre.js';
 
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
 const PERIODE_BATTEMENT_MS = 1000;
@@ -138,7 +142,9 @@ export function MoteurTrace(
   const refSvg = useRef<SVGSVGElement | null>(null);
   const [echelle, setEchelle] = useState(1);
 
-  const lettre: ModeleLettre | null = contenu.lettres[etat.indexLettre] ?? null;
+  // T88 : à la fin, `indexLettre` dépasse la dernière lettre. Celle-ci reste tracée sous les yeux.
+  const rangLettre = Math.min(etat.indexLettre, contenu.lettres.length - 1);
+  const lettre: ModeleLettre | null = contenu.lettres[rangLettre] ?? null;
   const viewBox = lettre?.viewBox ?? '0 0 100 160';
   const [minX, minY, largeur, hauteur] = bornesViewBox(viewBox);
 
@@ -154,7 +160,7 @@ export function MoteurTrace(
 
   // --- la relecture automatique, avec son quota (R15) ----------------------
   const refRelectures = useRef<{ trait: string; faites: number }>({ trait: '', faites: 0 });
-  const traitAttendu = lettre?.traits[etat.indexTrait] ?? null;
+  const traitAttendu = etat.termineMs === null ? lettre?.traits[etat.indexTrait] ?? null : null;
 
   useEffect(() => {
     if (traitAttendu === null || etat.termineMs !== null) return;
@@ -279,16 +285,30 @@ export function MoteurTrace(
 
   const rangDebutLettre = useMemo(() => {
     let rang = 0;
-    for (let i = 0; i < etat.indexLettre; i += 1) rang += contenu.lettres[i]?.traits.length ?? 0;
+    for (let i = 0; i < rangLettre; i += 1) rang += contenu.lettres[i]?.traits.length ?? 0;
     return rang;
-  }, [contenu, etat.indexLettre]);
+  }, [contenu, rangLettre]);
 
   const enDemonstration = etat.aide !== null && etat.aide.niveau === 'demonstration';
 
   /** UN axe, jamais deux (D23). Absent quand l'exercice ne travaille aucune paire. */
   const axe = contenu.paire?.axe;
+
+  // T88 : la paroi du décor porte la lettre. Chaque lettre finie rend des couleurs à la grotte et
+  // réveille son dessin, à sa place : la première d'un côté, sa jumelle de l'autre.
+  const lettresFinies = etat.termineMs === null ? etat.indexLettre : contenu.lettres.length;
+  const regionsDuLieu = habillage.scene.calques.filter((calque) => calque.role === 'coloriable')
+    .flatMap((calque) => calque.regions);
+  const allumees: readonly RegionAllumee[] = regionsDuLieu
+    .slice(0, Math.round((regionsDuLieu.length * lettresFinies) / Math.max(1, contenu.lettres.length)))
+    .map((region) => ({ id: region.id, couleur: '', centroide: [0, 0] }));
+
   const scene = (
     <div className="trace-scene">
+      <div className="trace-decor" aria-hidden="true">
+        <SceneDecor habillage={habillage} allumees={allumees} derniere={null}
+          animationsDesactivees={animationsDesactivees} />
+      </div>
       {/* Cible courante : la consigne détaillée reste dans la barre de `EcranNoeud`, mais le
           graphème travaillé doit rester visible au voisinage immédiat de l'ardoise. Elle
           dérive toujours de `indexLettre`, sans changement implicite de cible. */}
@@ -356,6 +376,24 @@ export function MoteurTrace(
           )}
         </svg>
       </div>
+
+      {contenu.lettres.map((modele, rang) => {
+        const dessin = DESSINS_DE_LETTRE[modele.lettre];
+        const reveillee = rang < lettresFinies;
+        return (
+          <div key={modele.lettre} className="trace-reveil" data-reveil={modele.lettre} data-cote={rang % 2 === 0 ? 'debut' : 'fin'}
+            data-reveille={reveillee ? 'oui' : 'non'}>
+            <span className="trace-reveil__lettre">{modele.lettre}</span>
+            {dessin === undefined ? null : (
+              <>
+                <img src={urlAsset(dessin.asset)} alt="" draggable={false}
+                  className={reveillee && !animationsDesactivees ? 'lieu-nait' : undefined} />
+                {reveillee ? <span className="trace-reveil__mot"><TexteColore texte={dessin.mot} /></span> : null}
+              </>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 

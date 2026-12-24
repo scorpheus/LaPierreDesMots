@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Sous le sapin, deux renards ont un nid de feuilles.",
@@ -39,40 +39,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/sapin.webp",
-                "x": 560,
-                "y": 540,
-                "hauteur": 330
-              },
-              {
-                "asset": "assets/decoupes/nid-feuilles.webp",
-                "x": 560,
-                "y": 620,
-                "hauteur": 130
-              },
-              {
-                "asset": "assets/decoupes/renard.webp",
-                "x": 390,
-                "y": 600,
-                "hauteur": 140
-              },
-              {
-                "asset": "assets/decoupes/renard.webp",
-                "x": 730,
-                "y": 600,
-                "hauteur": 140,
-                "miroir": true
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c2",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que les ours ont froid dans la forêt en hiver ?",
@@ -87,21 +58,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/ours-hiver.webp",
-                "x": 480,
-                "y": 600,
-                "hauteur": 320
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c3",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Les grands arbres de la forêt sont rouges et jaunes !",
@@ -115,17 +76,7 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/arbres-automne.webp",
-                "x": 480,
-                "y": 610,
-                "hauteur": 430
-              }
-            ]
-          }
+          ]
         }
       ],
       "etiquettes": [

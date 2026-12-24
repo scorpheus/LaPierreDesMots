@@ -54,9 +54,14 @@ export async function jouerExerciceEnCoursPwa(page, moduleUrl, prenom, {
   expect(['colorie', 'place', 'tri'], 'le pilote de recette sait jouer le premier moteur réellement proposé').toContain(exercice?.jeu.moteur);
   const avant = await lireProgression(page, moduleUrl, prenom);
   if (exercice.jeu.moteur === 'tri') {
-    for (const element of [...exercice.jeu.contenu.elements].reverse()) {
-      await toucher(page.locator(`[data-moteur="tri"] [data-element=${JSON.stringify(element.id)}]`));
-      await toucher(page.locator(`[data-moteur="tri"] [data-receptacle=${JSON.stringify(element.receptacleAttendu)}]`));
+    // T88 : un mot arrive à la fois, dans un ordre tiré ; toucher qui le mange suffit.
+    let precedent = null;
+    for (let tour = 0; tour < exercice.jeu.contenu.elements.length; tour += 1) {
+      const mot = page.locator('[data-moteur="tri"] [data-element]');
+      if (precedent !== null) await expect(mot).not.toHaveAttribute('data-element', precedent);
+      precedent = await mot.getAttribute('data-element');
+      const receveur = exercice.jeu.contenu.elements.find((element) => element.id === precedent).receptacleAttendu;
+      await toucher(page.locator(`[data-moteur="tri"] [data-receptacle=${JSON.stringify(receveur)}]`));
     }
   } else if (exercice.jeu.moteur === 'place') {
     for (const consigne of exercice.jeu.contenu.consignes) for (const cible of consigne.depots) {

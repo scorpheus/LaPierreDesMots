@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Attrape les poissons avec le son an comme dans « gant ».",
+          "texte": "Pêche les mots avec le son an de « gant ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -32,14 +32,14 @@
             "poisson-vent"
           ],
           "motsCles": [
-            "attrape",
+            "pêche",
             "son",
             "gant"
           ]
         },
         {
           "id": "c2",
-          "texte": "Attrape les poissons avec le son an comme dans « gant ».",
+          "texte": "Pêche les mots avec le son an de « gant ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -47,35 +47,35 @@
             "poisson-enfant"
           ],
           "motsCles": [
-            "attrape",
+            "pêche",
             "son",
             "gant"
           ]
         },
         {
           "id": "c3",
-          "texte": "Attrape les poissons avec le son an comme dans « gant ».",
+          "texte": "Pêche les mots avec le son an de « gant ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
             "poisson-orange"
           ],
           "motsCles": [
-            "attrape",
+            "pêche",
             "son",
             "gant"
           ]
         },
         {
           "id": "c4",
-          "texte": "Attrape les poissons avec le son an comme dans « gant ».",
+          "texte": "Pêche les mots avec le son an de « gant ».",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
             "poisson-viande"
           ],
           "motsCles": [
-            "attrape",
+            "pêche",
             "son",
             "gant"
           ]

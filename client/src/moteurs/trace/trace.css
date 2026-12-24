@@ -2,10 +2,16 @@
 
 /* La scène : la lettre travaillée au-dessus, l'ardoise dessous qui prend tout le reste. */
 .trace-scene {
+  isolation: isolate;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  position: relative;
+  /* La paroi au milieu porte la lettre ; un dessin se réveille de chaque côté. */
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
   justify-items: center;
-  row-gap: var(--socle-espace);
+  gap: var(--socle-espace);
+  padding: 0.6rem;
+  overflow: hidden;
+  border-radius: var(--rayon-carte);
   inline-size: 100%;
   block-size: 100%;
   min-inline-size: 0;
@@ -27,6 +33,7 @@
 
 .trace-cible {
   position: static;
+  grid-area: 1 / 1 / 2 / 4;
   max-inline-size: min(92%, 30rem);
   padding: 0.35rem 0.85rem;
   /* T19 : fond, bord, police et corps viennent du thème question du socle. */
@@ -39,6 +46,8 @@
 }
 
 .trace-ardoise {
+  position: relative;
+  grid-area: 2 / 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -53,11 +62,45 @@
   block-size: 100%;
   max-inline-size: min(100%, 70rem);
   max-block-size: 100%;
-  background: var(--parchemin, #FBF6EA);
+  background: rgb(255 246 227 / 88%);
+  border: var(--epaisseur-trait) solid var(--trait);
   border-radius: var(--rayon-carte, 1rem);
-  box-shadow: 0 4px 18px rgba(27, 36, 64, 0.15);
+  box-sizing: border-box;
   touch-action: none;
 }
+
+/* ── Le décor, et les dessins que les lettres réveillent (T88) ─────────────────────────── */
+
+.trace-decor { position: absolute; inset: 0; z-index: -1; }
+
+.trace-reveil {
+  position: relative;
+  grid-row: 2;
+  align-self: end;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  inline-size: 100%;
+}
+.trace-reveil[data-cote='debut'] { grid-column: 1; }
+.trace-reveil[data-cote='fin'] { grid-column: 3; }
+.trace-reveil > img { box-sizing: border-box; inline-size: min(100%, 9.5rem); aspect-ratio: 1; padding: 0.5rem; border: var(--epaisseur-trait) solid var(--trait); border-radius: 50%; background: #f2f6f7; object-fit: contain; }
+.trace-reveil[data-reveille='non'] > img { filter: grayscale(1) brightness(0.62) contrast(0.8); }
+.trace-reveil__lettre,
+.trace-reveil__mot {
+  display: grid;
+  place-items: center;
+  padding: 0 0.6rem;
+  border: 3px solid var(--trait);
+  border-radius: 1rem;
+  background: var(--lecture-fond, var(--parchemin));
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: min(var(--lecture-corps), 1.7rem);
+  line-height: 1.35;
+}
+.trace-reveil__lettre { min-inline-size: 2.6rem; font-weight: 700; }
+.trace-reveil[data-reveille='oui'] > .trace-reveil__lettre { background: var(--soleil); }
 
 /* ── Le pied : retour bienveillant et nom du trait attendu ──────────────────────────────── */
 
@@ -82,4 +125,11 @@
 .trace-libelle {
   padding-inline: 0.75rem;
   font-weight: 700;
+}
+
+/* Téléphone debout : la lettre garde la place, les dessins se font petits. */
+@container scene (max-width: 30rem) {
+  .trace-scene { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 1fr); gap: 0.35rem; padding: 0.35rem; }
+  .trace-reveil > img { padding: 0.15rem; }
+  .trace-reveil__mot { padding: 0 0.2rem; font-size: 0.95rem; }
 }

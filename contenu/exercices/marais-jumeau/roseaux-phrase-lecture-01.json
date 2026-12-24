@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Sur un nénuphar, une grenouille verte écoute le gros canard.",
@@ -40,33 +40,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/coffre/objets/nenuphar-marais.png",
-                "x": 320,
-                "y": 610,
-                "hauteur": 130
-              },
-              {
-                "asset": "assets/decoupes/grenouille.webp",
-                "x": 320,
-                "y": 560,
-                "hauteur": 110
-              },
-              {
-                "asset": "assets/decoupes/canard.webp",
-                "x": 650,
-                "y": 610,
-                "hauteur": 210
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c2",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que le poisson orange est sous le pont du lac ?",
@@ -82,21 +60,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/poisson-orange.webp",
-                "x": 480,
-                "y": 560,
-                "hauteur": 240
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c3",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Il y a un gros orage sur le lac ce soir !",
@@ -110,17 +78,7 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/orage.webp",
-                "x": 480,
-                "y": 470,
-                "hauteur": 320
-              }
-            ]
-          }
+          ]
         }
       ],
       "etiquettes": [

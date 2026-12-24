@@ -22,6 +22,8 @@ Le français doit plaire autant que les maths. Ses mots : « quitte à refaire d
 - Toucher suffit toujours ; tirer est un plus. Doigt, souris et clavier. Une prise fait 64 px au moins.
 - Une erreur : `DUREE_ERREUR_MS` (0,5 s, `client/src/moteurs/commun/refus-nouveau.ts`), le lieu secoue, l'enfant rejoue tout de suite, et la phrase de Gobi reste écrite. Jamais d'écran d'échec, de vie, de chronomètre.
 - Une animation de réussite ne bloque jamais le doigt plus d'une seconde, et rien ne bouge dans un texte que l'enfant est en train de lire. `animationsDesactivees` montre directement l'état final.
+- La fin se regarde : après le geste qui termine, l'écran du jeu reste 1,1 s avant la récompense (`client/src/etat/finale.ts`, commun, ne rien y changer). Un moteur qui a plus à montrer pose `data-finale="en-cours"` sur un de ses éléments tant que ça joue, puis `"vue"`. Un toucher passe à la suite. Avec `animationsDesactivees`, la récompense vient tout de suite.
+- Le titre du bandeau vient de `client/src/scene-jeu/titre-du-lieu.ts` (à l'orchestrateur : proposer au rapport, ne pas y écrire).
 - Texte à lire : Andika, réglages de lecture du profil, sur parchemin. La couleur des syllabes reste (`TexteColore`).
 - `Alea` et `Horloge` seulement. Aucun `waitForTimeout` dans un test, aucun test sauté, aucune assertion relâchée. Un test qui décrit l'ANCIEN dessin se réécrit pour exiger le nouveau, au moins aussi fort, et se liste au rapport.
 - Formats : 1100×700, 800×1100, 1280×800, 412×860 et 860×412. Rien de coupé, rien de recouvert ; les deux tablettes sans défilement.

@@ -21,6 +21,7 @@ import { EcranCampement } from './ecrans/EcranCampement.js';
 import { EcranCarte } from './ecrans/EcranCarte.js';
 import { EcranCodeParent } from './ecrans/EcranCodeParent.js';
 import { EcranCoffre } from './ecrans/EcranCoffre.js';
+import { laisserVoirLaFin } from './etat/finale.js';
 import { EcranNoeud, prechargerEcranNoeud } from './ecrans/EcranNoeudDiffere.js';
 import { EcranOuverture } from './ecrans/EcranOuverture.js';
 import { EcranProfils } from './ecrans/EcranProfils.js';
@@ -937,6 +938,7 @@ export function Routeur(): ReactElement {
       if (ecran !== undefined) fixerEcran(ecran);
     };
 
+    let annulerFinale = (): void => undefined;
     const arreterMagasin = magasin.subscribe((etat, precedent) => {
       if (etat.hydratationRepriseLecture === 'en-cours') return;
       if (etat.hydratationRepriseLecture === 'terminee' && precedent.hydratationRepriseLecture === 'en-cours') {
@@ -944,6 +946,14 @@ export function Routeur(): ReactElement {
         return;
       }
       if (synchronisation || etat.ecran === precedent.ecran) return;
+      annulerFinale();
+      annulerFinale = (): void => undefined;
+      // T88 : la fin du jeu se regarde avant la récompense. Le résultat, lui, est déjà écrit.
+      if (precedent.ecran === 'noeud' && etat.ecran === 'recompense' && !etat.animationsDesactivees
+        && cheminActuel() === CHEMIN_PAR_ECRAN.noeud) {
+        annulerFinale = laisserVoirLaFin(() => { if (magasin.getState().ecran === 'recompense') aller('recompense'); });
+        return;
+      }
       if (precedent.ecran === 'chargement') lireHistorique(true);
       else aller(etat.ecran);
     });
@@ -951,6 +961,7 @@ export function Routeur(): ReactElement {
     // L'hydratation peut avoir fini avant cet effet ; la même réconciliation traite les deux ordres.
     lireHistorique(true);
     return () => {
+      annulerFinale();
       arreterMagasin();
       arreterHistorique();
     };

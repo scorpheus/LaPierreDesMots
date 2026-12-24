@@ -108,7 +108,13 @@
           ],
           "aRelire": [
             "La clé est sous la girafe."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/decoupes/cle-rouge.webp",
+            "x": 74,
+            "bas": 95,
+            "largeur": 10
+          }
         },
         {
           "id": "c5",

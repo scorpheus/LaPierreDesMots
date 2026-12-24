@@ -29,43 +29,41 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les images dans l'ordre de l'histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Gobi rentre à la maison avec son sac fermé. Il sort son cahier et l'ouvre sur la table. Papa s'assoit près de Gobi pour l'aider.",
             "ordre": ["vignette-sac-ferme", "vignette-cahier-ouvert", "vignette-papa-aide"],
           "motsCles": [
             "range",
-            "image",
-            "ordre",
-            "histoire"
+            "images",
+            "film"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range aussi les images dans l'ordre de l'histoire.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Gobi pose deux cubes sur la table. Papa ajoute un cube. Gobi aligne les trois cubes et sourit.",
             "ordre": ["vignette-deux-cubes", "vignette-troisieme-cube", "vignette-trois-cubes"],
           "motsCles": [
             "range",
-            "image",
-            "ordre",
-            "histoire"
+            "images",
+            "film"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les dernières images dans l'ordre.",
+          "texte": "Range les images pour faire le film.",
           "forme": "imperative",
           "audio": null,
             "recit": "Gobi ferme son cahier terminé. Il range le cahier dans son sac. Le soir, Gobi dort dans son lit.",
             "ordre": ["vignette-cahier-termine", "vignette-cahier-range", "vignette-lit"],
           "motsCles": [
             "range",
-            "image",
-            "ordre"
+            "images",
+            "film"
           ]
         }
       ],

@@ -35,7 +35,7 @@ import type {
   ProgressionMoteur,
   ResumeTentative,
 } from '../types.js';
-import { redessinerPlateau } from './disposition.js';
+import { redessinerPlateau, tirerGraineColonnes } from './disposition.js';
 import { SCHEMA_CONTENU_CHEMIN } from './schema-contenu.js';
 import { preparerPlateauChemin } from './plateau.js';
 import { evaluerChemin, modeReponseChemin } from './validation.js';
@@ -192,6 +192,7 @@ export const moteurChemin: Moteur<ContenuChemin, EtatChemin, ActionChemin> = {
     // T77 — les mots changent de case à chaque partie (`disposition.ts`) ; `etat.cases` est le
     // plateau que l'enfant voit, et le seul que le client affiche.
     const cases = redessinerPlateau(entree.contenu, entree.alea);
+    const graineColonnes = tirerGraineColonnes(entree.alea);
     const etapes = entree.contenu.consignes.map(
       (etape, index): EtatEtapeChemin => ({
         identifiant: etape.id,
@@ -219,6 +220,7 @@ export const moteurChemin: Moteur<ContenuChemin, EtatChemin, ActionChemin> = {
       indexEtape: 0,
       etapes,
       cases,
+      graineColonnes,
       departs: entree.contenu.consignes.map((c) => c.depart),
       competence: entree.contenu.competence,
       acquis: {},

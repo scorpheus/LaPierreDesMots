@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Marche sur les mots où tu entends le même son que dans « trou ».",
+          "texte": "Saute sur les mots avec le son de « trou ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-boule",
@@ -35,15 +35,15 @@
             "case-poule"
           ],
           "motsCles": [
-            "marche",
-            "mot",
+            "saute",
+            "mots",
             "son",
             "trou"
           ]
         },
         {
           "id": "c2",
-          "texte": "Marche sur les mots où tu entends le même son que dans « noir ».",
+          "texte": "Saute sur les mots avec le son de « noir ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-roi",
@@ -53,15 +53,15 @@
             "case-poire"
           ],
           "motsCles": [
-            "marche",
-            "mot",
+            "saute",
+            "mots",
             "son",
             "noir"
           ]
         },
         {
           "id": "c3",
-          "texte": "Marche sur les autres mots où tu entends le même son que dans « trou ».",
+          "texte": "Saute sur les mots avec le son de « trou ».",
           "forme": "imperative",
           "audio": null,
           "depart": "case-four",
@@ -71,8 +71,8 @@
             "case-route"
           ],
           "motsCles": [
-            "marche",
-            "mot",
+            "saute",
+            "mots",
             "son",
             "trou"
           ]

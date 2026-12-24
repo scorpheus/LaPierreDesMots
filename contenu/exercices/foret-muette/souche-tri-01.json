@@ -26,7 +26,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Dis les mots. Range à gauche ceux dont la dernière lettre se prononce.",
+          "texte": "Entends-tu la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -34,15 +34,14 @@
             "mot-bol"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "entends",
+            "dernière",
             "lettre"
           ]
         },
         {
           "id": "c2",
-          "texte": "Continue à gauche quand la dernière lettre se prononce.",
+          "texte": "Entends-tu la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -50,15 +49,14 @@
             "mot-bec"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "entends",
+            "dernière",
             "lettre"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range à droite les mots dont la dernière lettre ne se prononce pas.",
+          "texte": "Entends-tu la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -66,15 +64,14 @@
             "mot-lit"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "entends",
+            "dernière",
             "lettre"
           ]
         },
         {
           "id": "c4",
-          "texte": "Continue à droite quand la dernière lettre ne se prononce pas.",
+          "texte": "Entends-tu la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -82,15 +79,14 @@
             "mot-grand"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "entends",
+            "dernière",
             "lettre"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les deux derniers mots dans le bon trou.",
+          "texte": "Entends-tu la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -98,16 +94,16 @@
             "mot-noix"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "mot"
+            "entends",
+            "dernière",
+            "lettre"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "souche-gauche",
-          "libelle": "le trou de gauche",
+          "libelle": "la souche",
           "critere": "la dernière lettre se dit",
           "zone": [
             [
@@ -130,7 +126,7 @@
         },
         {
           "id": "souche-droite",
-          "libelle": "le trou de droite",
+          "libelle": "la souche",
           "critere": "la dernière lettre ne se dit pas",
           "zone": [
             [

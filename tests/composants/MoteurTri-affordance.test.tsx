@@ -5,7 +5,7 @@
  * Le père, sur tablette : « Range dans la grotte de gauche les mots avec la lettre B. En fait
  * sur la tablette, ça marche pas, on n'arrive pas à déplacer, on n'arrive pas à bien les mettre. »
  *
- * MESURÉ AVANT DE CONCLURE. `grep` sur `MoteurTri.tsx` — `onPointer`, `onTouch`, `onDrag`,
+ * Relevé du premier jour. `grep` sur `MoteurTri.tsx` — `onPointer`, `onTouch`, `onDrag`,
  * `draggable`, `dnd-kit` — ne rendait **aucune ligne**. Ce moteur n'a jamais été un glisser :
  * c'est un tap-puis-tap.
  *
@@ -19,9 +19,9 @@
  *
  * ── CE QUE CE FICHIER GARDE, ET POURQUOI PAS UNE CAPTURE ──────────────────────────────────────
  * Une capture d'écran dirait « ça a changé », jamais « l'enfant sait quoi faire ». Les cas
- * ci-dessous vérifient la PROPRIÉTÉ : un élément en main se distingue des autres, la phrase
- * décrit le prochain geste et pas la règle générale, et les réceptacles s'annoncent quand ils
- * attendent quelque chose.
+ * ci-dessous vérifient la PROPRIÉTÉ : un seul toucher suffit, un mot en main se voit, la question
+ * reste écrite, et ce qui est donné laisse une trace. Réécrits le 24 déc. 2026 (T88) : un mot arrive à
+ * la fois, et l'enfant choisit qui le mange.
  * ══════════════════════════════════════════════════════════════════════════════════════════════
  */
 import { readFileSync } from 'node:fs';
@@ -95,16 +95,19 @@ const declarationsCss = (selecteur: string): string => {
 const premierElement = (racine: HTMLElement): HTMLElement =>
   racine.querySelector<HTMLElement>('[data-element]') as HTMLElement;
 
-describe('R16 — l’enfant VOIT qu’il a quelque chose en main', () => {
-  it('CONTRÔLE POSITIF — ce moteur ne propose AUCUN glisser, et c’est la prémisse', () => {
-    // Si un glisser était ajouté un jour, tout ce fichier changerait de sens : il garde
-    // l'affordance d'un tap-puis-tap, pas celle d'un déplacement.
+describe('R16 — l’enfant VOIT quoi faire, et le toucher suffit', () => {
+  it('un seul toucher sur le receveur donne le mot : tirer est un plus, jamais une condition', () => {
     const { container } = render(<Harnais />);
     expect(container.querySelectorAll('[draggable="true"]')).toHaveLength(0);
-    expect(premierElement(container).tagName).toBe('BUTTON');
+    const mot = premierElement(container);
+    expect(mot.tagName).toBe('BUTTON');
+    const id = mot.getAttribute('data-element');
+    const attendu = contenu.elements.find((e) => e.id === id)?.receptacleAttendu ?? '';
+    fireEvent.click(container.querySelector(`[data-receptacle="${attendu}"]`) as Element);
+    expect(container.querySelector(`[data-mot-range="${String(id)}"]`)).not.toBeNull();
   });
 
-  it('LE DÉFAUT — un mot pris se distingue des autres', () => {
+  it('LE DÉFAUT — un mot pris se voit', () => {
     const { container } = render(<Harnais />);
     const element = premierElement(container);
     expect(element.getAttribute('data-saisi')).toBe('non');
@@ -113,30 +116,30 @@ describe('R16 — l’enfant VOIT qu’il a quelque chose en main', () => {
     expect(element.getAttribute('data-saisi')).toBe('oui');
     // La mise en évidence vit dans `tri.css`, sur `[data-saisi='oui']`.
     expect(
-      declarationsCss("[data-moteur='tri'] [data-element][data-saisi='oui']"),
+      declarationsCss("[data-moteur='tri'] .tri-mot[data-saisi='oui']"),
       'le mot est « en main » dans l’état et RIEN ne le montre : c’est le défaut exact que le ' +
         'père a rencontré — il a cru que son tap n’avait pas marché'
     ).toContain('outline');
   });
 
-  it('un tap tactile (pointerdown/pointerup) prend le mot sans exiger un glisser', () => {
+  it('un tap tactile (pointerdown, pointerup, puis son clic) prend le mot sans exiger un glisser', () => {
     const { container } = render(<Harnais />);
     const element = premierElement(container);
-    fireEvent.pointerDown(element, { pointerId: 1, clientX: 10, clientY: 10 });
-    fireEvent.pointerUp(element, { pointerId: 1, clientX: 10, clientY: 10 });
+    fireEvent.pointerDown(element, { pointerId: 1, isPrimary: true, button: 0, clientX: 10, clientY: 10 });
+    fireEvent.pointerUp(element, { pointerId: 1, isPrimary: true, button: 0, clientX: 10, clientY: 10 });
+    fireEvent.click(element, { detail: 1 });
     expect(element.getAttribute('data-saisi')).toBe('oui');
   });
 
-  it('la phrase décrit LE PROCHAIN GESTE, pas la règle générale', () => {
+  it('la question reste écrite, mot en main ou non : elle est la phrase exacte du contenu', () => {
+    // T88 : la petite phrase de geste (« Touche un mot ») a quitté l'écran ; la question la remplace.
     const { container } = render(<Harnais />);
-    const phrase = (): Element | null => container.querySelector('[data-consigne-geste]');
-
-    expect(phrase()?.getAttribute('data-consigne-geste')).toBe('choisir');
-    expect(phrase()?.textContent).toMatch(/touche un mot/iu);
-
+    const question = (): string => container.querySelector('[data-regle-du-moment="tri"]')?.textContent ?? '';
+    const texte = contenu.consignes[0]?.texte ?? '';
+    expect(texte).not.toBe('');
+    expect(question()).toContain(texte);
     fireEvent.click(premierElement(container));
-    expect(phrase()?.getAttribute('data-consigne-geste')).toBe('deposer');
-    expect(phrase()?.textContent, 'la phrase n’a pas suivi le geste').toMatch(/où il va/iu);
+    expect(question()).toContain(texte);
   });
 
   it('les réceptacles s’annoncent quand ils attendent quelque chose, et pas avant', () => {
@@ -149,27 +152,25 @@ describe('R16 — l’enfant VOIT qu’il a quelque chose en main', () => {
     expect(receptacle().getAttribute('data-attend')).toBe('oui');
   });
 
-  it('la phrase est annoncée aux lecteurs d’écran — l’affordance visuelle a son équivalent', () => {
-    // Le contour jaune ne dit rien à qui n'y voit pas. `aria-live` porte la même information.
+  it('le mot qui arrive et ce que chacun reçoit sont dits aux lecteurs d’écran', () => {
     const { container } = render(<Harnais />);
-    const phrase = container.querySelector('[data-consigne-geste]');
-    expect(phrase?.getAttribute('aria-live')).toBe('polite');
-    expect(phrase?.getAttribute('role')).toBe('status');
+    expect(premierElement(container).closest('[aria-live="polite"]')).not.toBeNull();
+    const noms = [...container.querySelectorAll('[data-receptacle]')].map((r) => r.getAttribute('aria-label') ?? '');
+    expect(noms).toHaveLength(contenu.receptacles.length);
+    contenu.receptacles.forEach((r, rang) => { expect(noms[rang]).toContain(r.critere); });
   });
 
-  it('un mot rangé reste visible — un acquis ne se reprend jamais (R14)', () => {
-    // Il se calme, il ne disparaît pas. Un élément qui s'efface donnerait le sentiment d'avoir
-    // perdu quelque chose, et c'est le contraire de ce que le jeu promet.
+  it('un mot donné laisse une trace qui ne se reprend jamais (R14)', () => {
     const { container } = render(<Harnais />);
-    fireEvent.click(premierElement(container));
-    fireEvent.click(container.querySelector('[data-receptacle]') as Element);
-    const range = container.querySelector('[data-element][data-range]:not([data-range="non"])');
-    if (range !== null) {
-      // Il se calme dans `tri.css`, sur `[data-range='oui']`.
-      expect(declarationsCss("[data-moteur='tri'] [data-element][data-range='oui']")).toContain(
-        'opacity',
-      );
-      expect(range.isConnected, 'l’élément rangé a disparu de l’écran').toBe(true);
-    }
+    const id = premierElement(container).getAttribute('data-element') ?? '';
+    const attendu = contenu.elements.find((e) => e.id === id)?.receptacleAttendu ?? '';
+    const rang = contenu.receptacles.findIndex((r) => r.id === attendu);
+    const dessin = (): HTMLElement => container.querySelectorAll<HTMLElement>('.tri-receveur')[rang] as HTMLElement;
+    const largeur = (): number => Number.parseFloat((dessin().querySelector('.tri-dessin') as HTMLElement).style.inlineSize);
+    const avant = largeur();
+    fireEvent.click(container.querySelector(`[data-receptacle="${attendu}"]`) as Element);
+    expect(dessin().getAttribute('data-recus')).toBe('1');
+    expect(largeur(), 'la bête a grossi').toBeGreaterThan(avant);
+    expect(container.querySelector(`[data-mot-range="${id}"]`)?.textContent).toContain(contenu.elements.find((e) => e.id === id)?.libelle);
   });
 });

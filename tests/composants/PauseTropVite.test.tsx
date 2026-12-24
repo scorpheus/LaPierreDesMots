@@ -38,6 +38,8 @@ function monter(): MagasinJeu {
   const jeu = { ...base, horloge, haptique, retour: creerRetourSensoriel({
     audio: base.audio, haptique, animationsDesactivees: true, emettreParticules: () => undefined }) };
   const magasin = creerMagasin(jeu, 1, null, () => undefined);
+  // Sans mouvement, la question suivante vient tout de suite (T88 : sinon sa scène se joue d'abord 0,9 s).
+  magasin.setState({ animationsDesactivees: true });
   magasin.getState().choisirProfil({ id: 'profil-vite', prenom: 'Alma', generationProgression: 0 } as Profil);
   magasin.getState().demarrerNoeud({ noeud: NOEUD, exercice: EXERCICE,
     habillage: lireJson<Habillage>(CHEMIN_HABILLAGE) } as never);

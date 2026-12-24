@@ -28,7 +28,7 @@ for (const format of [{ width: 720, height: 1017 }, { width: 1080, height: 670 }
       await entrerDansLeNoeud(page, fiche.id, 'MotsAuDoigt');
       await attendreImages(page);
       const moteur = page.locator('[data-moteur="grave"]');
-      await expect(page.locator('[data-consigne]:visible')).toContainText('Touche les lettres pour compléter le mot.');
+      await expect(page.locator('[data-consigne]:visible')).toHaveText(/^(Réveille les dessins de pierre|Écris dans la buée|Écris dans le sable)\.$/u);
       const consignes = await page.request.get(`/api/contenu/noeuds/${fiche.id}`)
         .then(async (reponse) => {
           expect(reponse.ok()).toBe(true);
@@ -44,7 +44,10 @@ for (const format of [{ width: 720, height: 1017 }, { width: 1080, height: 670 }
         const attendu = [...consigne.mot].map((lettre, index) => absentes.has(index) ? '_' : lettre).join('');
         const mot = moteur.locator('[data-mot-central]');
         await expect.poll(async () => (await mot.locator('.syllabe').allTextContents()).join('')).toBe(attendu);
-        await expect(moteur.locator('[data-plateau="etape-grave"]')).toContainText(`Modèle : ${consigne.mot}`);
+        // T88 : le mot entier n'est plus écrit nulle part avant d'être trouvé ; la devinette le désigne.
+        await expect(moteur.locator('[data-regle-du-moment="grave"]')).toContainText(/\p{L}/u);
+        await expect(moteur).not.toContainText(new RegExp(`(?<!\\p{L})${consigne.mot}(?!\\p{L})`, 'u'));
+        await expect(moteur.locator('[data-dormeur]')).toHaveAttribute('data-reveille', 'non');
         await mot.scrollIntoViewIfNeeded();
         const mesures = await moteur.evaluate((element) => {
           const mot = element.querySelector('[data-mot-central]')!.getBoundingClientRect();

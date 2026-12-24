@@ -1,6 +1,4 @@
-/* Moteur `eclair` — apparence propre. La disposition vient du socle (DispositionMoteur). */
-
-/* ── La zone de jeu : décor en fond, options posées dessus ──────────────────────────────── */
+/* Moteur `eclair` — la lampe dans la nuit (T88). La disposition vient du socle (DispositionMoteur). */
 
 .eclair-zone {
   position: relative;
@@ -10,114 +8,51 @@
   min-block-size: 0;
   overflow: hidden;
   border-radius: var(--rayon-carte);
-  font-family: var(--font-interface);
-  font-size: var(--socle-texte-interface);
+  --nuit: #0b1230;
 }
 
-.eclair-calque {
+.eclair-calque { position: absolute; inset: 0; }
+
+/* ── La nuit : le doigt s'y promène, le noir se troue autour de la lumière ───────────────── */
+
+@property --lumiere-x { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --lumiere-y { syntax: '<percentage>'; inherits: true; initial-value: 86%; }
+
+.eclair-nuit {
   position: absolute;
   inset: 0;
-}
-
-.eclair-options {
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* ── La barre haute : la commande « Montre-moi le mot » ─────────────────────────────────
-   Le repère d'étape est dans la barre de consigne de l'écran (T10, RepereEtape). */
-
-.eclair-barre-superieure {
-  position: absolute;
-  z-index: 3;
-  inset-block-start: 0.75rem;
-  inset-inline: 0.75rem;
-  display: flex;
-  justify-content: flex-end;
-  align-items: start;
-  gap: 0.75rem;
-  pointer-events: none;
-}
-
-.eclair-commande-zone {
-  display: grid;
-  justify-items: end;
-  gap: 0.25rem;
-  pointer-events: none;
-}
-
-.commande-eclair {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  min-block-size: var(--socle-cible);
-  min-inline-size: var(--socle-cible);
-  padding: 0.7rem 1.25rem;
-  border: var(--epaisseur-trait) solid var(--trait);
-  border-radius: var(--rayon-carte);
-  background: var(--soleil);
-  box-shadow: var(--ombre-bd);
-  color: var(--trait, #1b2440);
-  font-family: var(--font-interface);
-  font-size: var(--socle-texte-interface);
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
   pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  transition: --lumiere-x 0.25s ease-out, --lumiere-y 0.25s ease-out;
 }
+.eclair-nuit[data-glisse='oui'] { transition: none; }
+.eclair-nuit[data-jour='oui'] { cursor: default; }
 
-.commande-eclair:hover,
-.commande-eclair:focus-visible {
-  filter: brightness(1.04);
-  translate: 0 -2px;
+.eclair-noir {
+  --rayon-clair: max(15cqi, 5.25rem);
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--lumiere-x) var(--lumiere-y),
+    rgb(255 226 120 / 14%) 0 var(--rayon-clair), var(--nuit) calc(var(--rayon-clair) * 1.45));
+  /* Les bords flous du décor, autour de l'illustration, sont dans la nuit eux aussi. */
+  box-shadow: 0 0 0 100vmax var(--nuit);
+  transition: opacity 0.7s ease-out;
 }
+[data-disposition='etroite'] .eclair-noir { --rayon-clair: max(16cqi, 3.9rem); }
+.eclair-nuit[data-jour='oui'] .eclair-noir { opacity: 0; }
 
-.commande-eclair:active {
-  translate: 0 3px;
-  box-shadow: var(--ombre-bd-appui);
-}
+/* ── Les mots : police et corps de lecture du profil, immobiles ──────────────────────────── */
 
-.commande-eclair-libelle-court { display: none; }
-
-.commande-eclair-note {
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: rgb(255 248 216 / 92%);
-  color: var(--trait, #1b2440);
-  font-size: var(--socle-texte-interface);
-  font-weight: 700;
-}
-
-/* Place comptée : la barre se serre, la cible de la commande ne rétrécit pas. */
-@container scene (max-inline-size: 900px) {
-  .eclair-barre-superieure {
-    inset-block-start: 0.5rem;
-    inset-inline: 0.5rem;
-    gap: 0.5rem;
-  }
-
-  .commande-eclair-note { display: none; }
-
-  .commande-eclair { padding: 0.55rem 0.85rem; }
-}
-
-@container scene (max-inline-size: 700px) {
-  .eclair-barre-superieure { gap: 0.4rem; }
-
-  .commande-eclair-libelle-long { display: none; }
-  .commande-eclair-libelle-court { display: inline; }
-
-  .commande-eclair {
-    padding: 0.45rem 0.75rem;
-    border-width: 2px;
-    box-shadow: 0 3px 0 var(--trait, #1b2440), 0 6px 12px rgb(27 36 64 / 18%);
-  }
-}
-
-/* ── Les options : mots à lire, police et corps de lecture du profil, aucune animation ──── */
+.eclair-mots { position: absolute; inset: 0; z-index: 1; }
 
 [data-moteur='eclair'] .eclair-option {
+  min-inline-size: max(var(--socle-cible), 5rem);
+  padding: 0.35rem 1rem;
+  border-width: 3px;
   background-color: var(--lecture-fond, var(--parchemin));
   color: var(--lecture-encre, var(--trait));
   font-family: var(--lecture-famille, var(--font-lecture));
@@ -126,122 +61,92 @@
   word-spacing: var(--lecture-espacement-mots);
   line-height: var(--lecture-interligne);
   white-space: nowrap;
-  pointer-events: auto;
 }
+[data-disposition='etroite'] .eclair-option.eclair-option { padding-inline: 0.55rem; gap: 0.25rem; }
+
+/* Le refus se voit sur le mot, jamais en rouge ; il s'en va au geste suivant. */
+[data-moteur='eclair'] .eclair-option[data-refusee='oui'] { border-color: #e8740c; border-style: dashed; }
+[data-moteur='eclair'] .eclair-option[data-trouvee='oui'] { border-color: #1c9c66; background-color: #d5f7e7; }
 
 .eclair-pastille {
-  display: inline-block;
+  flex: none;
   inline-size: 1.75rem;
   block-size: 1.75rem;
-  margin-inline-end: 0.4rem;
-  vertical-align: middle;
   border: 3px solid var(--trait, #1b2440);
   border-radius: 50%;
 }
 
-/* Les lucioles flottent doucement ; le texte de la consigne et le mot restent immobiles. */
-@keyframes pierre-luciole-derive {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(var(--luciole-dx), calc(var(--luciole-dy) * -1)) rotate(-2deg); }
-  50% { transform: translate(0, 0) rotate(1deg); }
-  75% { transform: translate(calc(var(--luciole-dx) * -1), var(--luciole-dy)) rotate(-1deg); }
-}
+/* ── D'où vient la lumière ──────────────────────────────────────────────────────────────── */
 
-[data-luciole-animee='oui'] {
-  animation: pierre-luciole-derive var(--luciole-duree) ease-in-out var(--luciole-delai) infinite;
-}
-
-/* ── Le mot flashé ──────────────────────────────────────────────────────────────────────── */
-
-/* Le calque du mot montré : au-dessus des options (calque 1), sous la barre (calque 3). Quand le
-   mot apparaît, rien ne le cache (retour du parent, E02 : une luciole posée devant le mot
-   bloquait la partie). Le z-index va sur le calque : le porteur, transformé, isole ses enfants. */
-.eclair-calque-flash {
-  z-index: 2;
-  pointer-events: none;
-}
-
-.eclair-flash {
-  display: grid;
-  place-items: center;
-  min-block-size: 5rem;
-  min-inline-size: 12rem;
-  padding: 0;
-  border-radius: var(--rayon-carte);
-  color: var(--trait);
-  /* Jamais touchable, même invisible : posé au-dessus des options, il ne doit voler aucun toucher. */
-  pointer-events: none;
-}
-
-/* Caché, la carte n'a ni fond ni bord. Ces deux règles ne visent QUE l'état caché : posées sur
-   `.eclair-flash`, elles venaient après le thème question du socle (même spécificité) et lui
-   retiraient son fond jaune une fois le mot montré (retour du parent, tableau E11). */
-.eclair-flash[data-visible='non'] {
-  border: 0;
-  background: transparent;
-}
-
-/* T19 : visible, le mot porte le thème question du socle (fond, bord, police, corps). */
-.eclair-flash[data-visible='oui'] {
-  padding: 0.85rem 1.2rem;
-  pointer-events: none;
-}
-
-/* La copie qui mesure garde la même police que la carte réelle (thème question). */
-.eclair-flash--mesure .eclair-flash__legende {
-  font-family: var(--lecture-famille, var(--font-lecture));
-  font-size: var(--lecture-corps);
-}
-
-/* La copie qui mesure la bande du mot : rendue, jamais vue, jamais touchée. */
-.eclair-flash--mesure {
+/* La luciole vole au bord du rond, en haut à droite : elle ne cache pas le mot. */
+.eclair-luciole {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  /* Le bord du thème question, que la carte réelle porte une fois montrée : même hauteur. */
-  border: var(--question-epaisseur) solid transparent;
-  visibility: hidden;
+  z-index: 4;
+  inset-inline-start: min(var(--lumiere-x) + 13cqi, 95cqi);
+  inset-block-start: max(var(--lumiere-y) - 8cqi, 4.5cqi);
+  inline-size: max(8cqi, 2.6rem);
+  translate: -50% -50%;
   pointer-events: none;
+  filter: drop-shadow(0 0 0.8rem #ffe45c);
+}
+[data-disposition='etroite'] .eclair-luciole { inset-inline-start: min(var(--lumiere-x) + 19cqi, 94cqi); }
+.eclair-luciole img { display: block; inline-size: 100%; animation: eclair-vole 1.6s ease-in-out infinite; }
+@keyframes eclair-vole { 50% { translate: 0 -14%; rotate: 6deg; } }
+
+.eclair-roc { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.eclair-roc .place-du-lieu > svg { display: block; inline-size: 100%; }
+.eclair-lanterne { overflow: visible; fill: #7a5a2c; stroke: var(--trait); stroke-width: 3; }
+.eclair-lanterne__verre { fill: #ffe45c; filter: drop-shadow(0 0 0.5rem #ffe45c); }
+.eclair-rayon {
+  position: absolute;
+  block-size: 24cqi;
+  translate: 0 -50%;
+  transform-origin: 0 50%;
+  background: linear-gradient(to right, #ffe98a99, #ffe98a26);
+  clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 52%);
+  transition: opacity 0.7s;
+}
+/* `rotate` tourne autour du point de la lanterne, le milieu du bord de départ. */
+.eclair-nuit[data-jour='oui'] .eclair-rayon { opacity: 0; }
+
+.eclair-nuage-place { z-index: 5; }
+.eclair-nuage {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: var(--socle-cible);
+  min-block-size: var(--socle-cible);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 0.7rem #9fc7ff);
+}
+.eclair-nuage img { display: block; inline-size: 100%; }
+.eclair-nuage:focus-visible { outline: 5px solid var(--soleil); outline-offset: 3px; border-radius: 1rem; }
+.eclair-nuage:active { translate: 0 3px; }
+.eclair-trait { position: absolute; inset: 0; z-index: 4; inline-size: 100%; block-size: 100%; pointer-events: none; }
+.eclair-trait path {
+  fill: none;
+  stroke: #fff6b8;
+  stroke-width: 7;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 0.5rem #ffe45c);
+  animation: eclair-tombe 420ms ease-out both;
+}
+@keyframes eclair-tombe { from { opacity: 0; } 25%, 60% { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .eclair-nuit, .eclair-noir, .eclair-rayon { transition: none; }
+  .eclair-luciole img, .eclair-trait path { animation: none; }
 }
 
-.eclair-flash__contenu {
-  display: grid;
-  justify-items: center;
-  gap: 0.25rem;
-}
-
-.eclair-flash__legende {
-  font-weight: 700;
-}
-
-/* T81 : deux mots à comparer, à la place du mot montré. Même corps, l'un sous l'autre, immobiles. */
-.eclair-comparaison {
-  display: grid;
-  grid-template-columns: max-content max-content;
-  align-items: center;
-  gap: 0.1rem 0.6rem;
-  padding: 0.35rem 1rem;
-  border: 4px solid #e8740c;
-  border-radius: var(--rayon-carte);
-  background-color: var(--lecture-fond, var(--parchemin));
-  box-shadow: var(--ombre-bd);
-  color: var(--lecture-encre, var(--trait));
-  font-size: var(--lecture-corps);
-  line-height: var(--lecture-interligne);
-  white-space: nowrap;
-}
-
-.eclair-comparaison__mot {
-  font-family: var(--lecture-famille, var(--font-lecture));
-  letter-spacing: var(--lecture-interlettrage);
-}
-
-/* ── Le pied : retour bienveillant ──────────────────────────────────────────────────────── */
+/* ── Le pied : l'invitation, ou le mot de Gobi quand il n'est pas là pour le dire ─────────── */
 
 .eclair-controles { position: relative; }
 
 .eclair-retour {
-  min-block-size: 1.5em;
+  min-block-size: 1.6em;
   margin: 0;
   font-family: var(--font-interface);
   font-size: var(--socle-texte-interface);
@@ -257,41 +162,9 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  font-family: var(--font-interface);
-  font-size: var(--socle-texte-interface);
 }
 
-/* ── Place très réduite : les options passent à la ligne au lieu de se superposer ───────── */
-
-.eclair-options--flux {
-  display: flex;
-  flex-wrap: wrap;
-  /* « safe » : trop haut, le flux descend (et défile) au lieu de remonter sous la barre. */
-  align-content: safe center;
-  overflow-y: auto;
-  pointer-events: auto;
-  justify-content: center;
-  gap: var(--socle-espace);
-  padding-inline: var(--socle-espace);
-  padding-block-end: var(--socle-espace);
-}
-
-/* Petit écran (la page défile) : le flux prend sa hauteur naturelle et la zone le suit ; aucune
-   option ne défile sous le bord de la zone, qui la rognerait (`MoteurEclair`, clé « libre »). */
+/* Petit écran : la page défile, un glissement vertical lui appartient. Toucher suffit toujours. */
 @media (max-width: 600px), (max-height: 500px) {
-  /* `auto`, pas les 100 % d'une scène qui dépend elle-même de la zone : le navigateur gardait parfois
-     l'ancienne hauteur, et les réponses restaient cachées (mesuré : 198 px pour 278, 1 essai sur 6). */
-  .eclair-zone:has(> .eclair-options--flux) { block-size: auto; min-block-size: 55svh; }
-
-  .eclair-options--flux {
-    position: relative;
-    inset: auto;
-    overflow-y: visible;
-  }
-}
-
-.eclair-porte-flux {
-  display: inline-flex;
-  max-inline-size: 100%;
-  pointer-events: none;
+  .eclair-nuit { touch-action: pan-y; }
 }

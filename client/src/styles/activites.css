@@ -97,17 +97,6 @@
   min-block-size: 0;
 }
 
-.activite-chaudron {
-  display: flex;
-  padding: clamp(4px, 1vmin, 12px);
-}
-
-.activite-chaudron > [data-moteur='libre'] {
-  flex: 1 1 0;
-  min-inline-size: 0;
-  min-block-size: 0;
-}
-
 .activite-indisponible {
   display: flex;
   flex-direction: column;

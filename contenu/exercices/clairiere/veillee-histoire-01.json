@@ -41,7 +41,13 @@
           ],
           "aRelire": [
             "Le soir, Gobi est dans la cabane."
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/mathematiques/chemins/gobi-joie.webp",
+            "x": 30,
+            "bas": 86,
+            "largeur": 14
+          }
         },
         {
           "id": "c2",

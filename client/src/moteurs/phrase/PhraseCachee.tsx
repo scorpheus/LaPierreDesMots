@@ -1,25 +1,19 @@
 /**
- * LIRE, CACHER, REFAIRE, PUIS VOIR — T83, 23 décembre 2026 (parent : « Oui, fais-le »).
+ * LIRE, CACHER, REFAIRE, PUIS VOIR — T83 (parent : « Oui, fais-le »), repris au T88, 24 décembre 2026.
  *
- * L'enfant lit la phrase, la cache avec « J'ai lu », la refait, peut la revoir autant qu'il veut,
- * puis regarde sa phrase finie, avec ses dessins dans le décor quand ils existent. Avant, le modèle
- * restait affiché au-dessus des mêmes morceaux : il suffisait de recopier.
- *
- * Tout se passe à l'écran : revoir la phrase n'émet aucune action, donc ne coûte aucune étoile et
- * n'entre pas au journal. Seuls les exercices qui portent `cacherLaPhrase` sont concernés.
+ * L'enfant lit la phrase, la cache avec « J'ai lu », la refait, peut la revoir autant qu'il veut, puis la
+ * regarde vivre. Tout se passe à l'écran : revoir la phrase n'émet aucune action, donc ne coûte aucune
+ * étoile et n'entre pas au journal. Seuls les exercices qui portent `cacherLaPhrase` cachent la leur ; les
+ * autres gardent le modèle au-dessus des cases.
  */
 import type { ReactElement, ReactNode } from 'react';
-import type { ContenuPhrase } from '@pierre/partage';
 
 import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
-import { urlAsset } from '../../api/client.js';
 import { DUREE_ERREUR_MS } from '../commun/refus-nouveau.js';
 
 export type MomentDePhrase = 'lire' | 'refaire' | 'regarder';
 
-type Tableau = NonNullable<ContenuPhrase['consignes'][number]['tableau']>;
-
-/** Le temps de regarder la phrase finie avant la suivante : celui de la maquette choisie. */
+/** Le temps de lire la phrase finie et de la voir vivre. « La suite » passe avant : personne n'attend. */
 export const DUREE_REGARD_MS = 2900;
 
 /** Le temps où un mot mal posé reste dans sa case, pour que l'enfant voie ce qu'il a fait. */
@@ -30,47 +24,47 @@ const montre = (visible: boolean): { readonly visibility: 'visible' | 'hidden' }
 });
 
 /**
- * La place de la phrase, au-dessus du décor. Les trois contenus s'y superposent et gardent leur
- * place : cacher la phrase ne déplace rien à l'écran.
+ * Au-dessus du dessin (R60). La phrase à lire et la phrase à refaire partagent la même place : la cacher ne
+ * déplace rien. Sans `aCacher`, le modèle reste, et les cases viennent dessous.
  */
-export function PlaceDeLaPhrase({ moment, avecTableau, animationsDesactivees, surRevoir, children }: {
+export function PlaceDeLaPhrase({ moment, aCacher, modele, children }: {
   readonly moment: MomentDePhrase;
-  readonly avecTableau: boolean;
-  readonly animationsDesactivees: boolean;
-  readonly surRevoir: () => void;
+  readonly aCacher: boolean;
   /** La phrase modèle, dans sa zone de lecture. */
+  readonly modele: ReactNode;
+  /** Les cases : la phrase qui se refait. */
   readonly children: ReactNode;
 }): ReactElement {
+  const lit = aCacher && moment === 'lire';
   return (
-    <div className="phrase-pile" data-moment-phrase={moment}>
-      <div data-phrase-a-lire={moment === 'lire' ? 'visible' : 'cachee'} style={montre(moment === 'lire')}>
+    <div className="phrase-haut" data-moment-phrase={moment} data-a-cacher={aCacher ? 'oui' : 'non'}>
+      <div data-plateau="modele" className="modele-phrase-centre phrase-modele"
+        data-phrase-a-lire={aCacher ? (lit ? 'visible' : 'cachee') : undefined} style={aCacher ? montre(lit) : undefined}>
+        {modele}
+      </div>
+      <div className="phrase-construite" data-plateau="phrase" style={lit ? montre(false) : undefined}>
         {children}
       </div>
-      <div className="phrase-pile__refaire" style={montre(moment === 'refaire')}>
-        <RegleDuMoment moteur="phrase" cle="refaire" texte="Refais la phrase." animationsDesactivees />
-        <button type="button" className="cible phrase-bouton" data-action="revoir-phrase" onClick={surRevoir}>
-          Revoir la phrase
-        </button>
-      </div>
-      <div style={montre(moment === 'regarder')}>
-        <RegleDuMoment
-          moteur="phrase-finie"
-          cle={moment}
-          texte={avecTableau ? 'Regarde ta phrase.' : 'Lis ta phrase.'}
-          animationsDesactivees={animationsDesactivees}
-        />
-      </div>
     </div>
+  );
+}
+
+/** Revoir est gratuit et sans limite. Le bouton suit la dernière case, sur la même ligne s'il y tient. */
+export function BoutonRevoir({ visible, surRevoir }: { readonly visible: boolean; readonly surRevoir: () => void }): ReactElement {
+  return (
+    <button type="button" className="cible phrase-bouton" data-action="revoir-phrase" onClick={surRevoir} style={montre(visible)}>
+      Revoir la phrase
+    </button>
   );
 }
 
 /** Le bouton qui cache la phrase, à la place des mots qu'il fait apparaître. */
 export function BoutonJaiLu({ designe, surLu }: { readonly designe: boolean; readonly surLu: () => void }): ReactElement {
   return (
-    <div className="phrase-lue">
+    <div className="phrase-par-dessus">
       <button
         type="button"
-        className={designe ? 'cible phrase-bouton phrase-bouton--lu aide-cible' : 'cible phrase-bouton phrase-bouton--lu'}
+        className={designe ? 'cible phrase-bouton phrase-bouton--plein aide-cible' : 'cible phrase-bouton phrase-bouton--plein'}
         data-action="phrase-lue"
         onClick={surLu}
       >
@@ -80,36 +74,18 @@ export function BoutonJaiLu({ designe, surLu }: { readonly designe: boolean; rea
   );
 }
 
-/** Ce que dit la phrase, dans le décor. Même cadrage que l'illustration : 960 × 640, entière. */
-export function TableauDansLeDecor({ tableau, animationsDesactivees }: {
-  readonly tableau: Tableau;
+/** La phrase est finie : on la lit au-dessus du dessin qu'elle a fait, puis on passe à la suite. */
+export function PhraseFinie({ cle, animationsDesactivees, surSuite }: {
+  readonly cle: string | number;
   readonly animationsDesactivees: boolean;
+  readonly surSuite: () => void;
 }): ReactElement {
   return (
-    <svg
-      className="phrase-tableau"
-      data-tableau-phrase="oui"
-      data-animations={animationsDesactivees ? 'calmes' : 'vives'}
-      viewBox="0 0 960 640"
-      preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true"
-    >
-      {tableau.nuit === true ? <rect className="phrase-tableau__nuit" x={-2000} y={-2000} width={4960} height={4640} /> : null}
-      {tableau.dessins.map((dessin, rang) => (
-        // La boîte est deux fois plus large que haute : le dessin garde ses proportions, calé en bas.
-        <g key={rang} transform={`translate(${String(dessin.x)} ${String(dessin.y)}) scale(${dessin.miroir === true ? '-1' : '1'} 1)`}>
-          <image
-            className="phrase-tableau__dessin"
-            href={urlAsset(dessin.asset)}
-            x={-dessin.hauteur}
-            y={-dessin.hauteur}
-            width={2 * dessin.hauteur}
-            height={dessin.hauteur}
-            preserveAspectRatio="xMidYMax meet"
-            style={{ animationDelay: `${String(rang * 350)}ms` }}
-          />
-        </g>
-      ))}
-    </svg>
+    <div className="phrase-par-dessus">
+      <RegleDuMoment moteur="phrase-finie" cle={cle} texte="Lis toute la phrase." animationsDesactivees={animationsDesactivees} />
+      <button type="button" className="cible phrase-bouton phrase-bouton--plein" data-action="phrase-suite" onClick={surSuite}>
+        La suite
+      </button>
+    </div>
   );
 }

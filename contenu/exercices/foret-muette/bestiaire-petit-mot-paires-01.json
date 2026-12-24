@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Relie comme « le loup » et « les loups ».",
+          "texte": "Relie les mots comme « le loup » et « les loups ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -32,15 +32,13 @@
           ],
           "motsCles": [
             "relie",
-            "comme",
             "loup",
-            "les",
             "loups"
           ]
         },
         {
           "id": "c2",
-          "texte": "Relie aussi comme « le loup » et « les loups ».",
+          "texte": "Relie les mots comme « le loup » et « les loups ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -49,15 +47,13 @@
           ],
           "motsCles": [
             "relie",
-            "aussi",
-            "comme",
             "loup",
-            "les"
+            "loups"
           ]
         },
         {
           "id": "c3",
-          "texte": "Relie les autres comme « le loup » et « les loups ».",
+          "texte": "Relie les mots comme « le loup » et « les loups ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -66,10 +62,8 @@
           ],
           "motsCles": [
             "relie",
-            "les",
-            "autres",
-            "comme",
-            "loup"
+            "loup",
+            "loups"
           ]
         }
       ],

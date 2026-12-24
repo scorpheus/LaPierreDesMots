@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche les mots avec « eau ».",
+          "texte": "Lis-tu « eau » ou « o » ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,16 +32,12 @@
             "mot-chapeau"
           ],
           "motsCles": [
-            "range",
-            "gauche",
-            "les",
-            "mots",
-            "avec"
+            "eau"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite les mots avec « o ».",
+          "texte": "Lis-tu « eau » ou « o » ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -49,16 +45,12 @@
             "mot-lavabo"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "les",
-            "mots",
-            "avec"
+            "eau"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range aussi à gauche les mots avec « eau ».",
+          "texte": "Lis-tu « eau » ou « o » ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -66,16 +58,12 @@
             "mot-chateau"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "gauche",
-            "les",
-            "mots"
+            "eau"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi à droite les mots avec « o ».",
+          "texte": "Lis-tu « eau » ou « o » ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -83,16 +71,12 @@
             "mot-piano"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "droite",
-            "les",
-            "mots"
+            "eau"
           ]
         },
         {
           "id": "c5",
-          "texte": "Avec « eau » ou avec « o » ? Range.",
+          "texte": "Lis-tu « eau » ou « o » ?",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -100,16 +84,14 @@
             "mot-numero"
           ],
           "motsCles": [
-            "avec",
-            "eau",
-            "range"
+            "eau"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "wagon-gauche",
-          "libelle": "le wagon de gauche",
+          "libelle": "le wagon",
           "critere": "les mots avec « eau »",
           "zone": [
             [
@@ -132,7 +114,7 @@
         },
         {
           "id": "wagon-droite",
-          "libelle": "le wagon de droite",
+          "libelle": "le wagon",
           "critere": "les mots avec « o »",
           "zone": [
             [

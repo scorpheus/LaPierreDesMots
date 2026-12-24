@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "La nuit, le hibou gris écoute les bruits de la forêt.",
@@ -40,22 +40,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "nuit": true,
-            "dessins": [
-              {
-                "asset": "assets/decoupes/hibou-gris.webp",
-                "x": 540,
-                "y": 570,
-                "hauteur": 210
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c2",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que les petits renards ont peur de l’orage ?",
@@ -69,34 +58,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/orage.webp",
-                "x": 480,
-                "y": 300,
-                "hauteur": 220
-              },
-              {
-                "asset": "assets/decoupes/renard.webp",
-                "x": 390,
-                "y": 600,
-                "hauteur": 150
-              },
-              {
-                "asset": "assets/decoupes/renard.webp",
-                "x": 570,
-                "y": 600,
-                "hauteur": 150,
-                "miroir": true
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c3",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Il y a des noix et des champignons sous les feuilles !",
@@ -110,17 +76,7 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/noix-champignons.webp",
-                "x": 480,
-                "y": 590,
-                "hauteur": 270
-              }
-            ]
-          }
+          ]
         }
       ],
       "etiquettes": [

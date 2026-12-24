@@ -1102,6 +1102,18 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
     },
   },
   {
+    nom: 'chaudron (atelier)',
+    attendu: 'chaudron',
+    aller: async (page) => {
+      await preparer(page);
+      await choisirLeProfil(page);
+      await revenirAuCampement(page);
+      await page.locator('[data-chaudron] button').click();
+      await page.locator('[data-dessin="chaudron"]').click();
+      await expect(page.locator('.chaudron-atelier')).toHaveAttribute('data-pret', 'oui');
+    },
+  },
+  {
     nom: 'coffre',
     attendu: 'coffre',
     aller: async (page) => {

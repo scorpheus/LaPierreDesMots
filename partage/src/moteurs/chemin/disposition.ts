@@ -3,19 +3,23 @@
  *
  * Mesuré sur les sept plateaux livrés : la bonne suite allait toujours tout droit (cinq fois vers la
  * droite, une étape par rangée ; deux fois vers le bas, une étape par colonne), à la même place à
- * chaque partie. « Toujours la case d'à côté » gagnait sans lire.
+ * chaque partie. « Toujours la case d'à côté » gagnait sans lire. Depuis T88 l'enfant ne voit plus cette
+ * grille : `choixParSaut`, en bas, décide de la place des mots à l'écran.
  *
  * Le DESSIN du plateau (positions, traits) reste celui du contenu ; ce sont les MOTS qui changent de
  * case, de sorte que chaque étape reste un chemin de cases voisines. Peu de dessins conviennent
- * (de 16 à 432 selon le plateau, mesuré) : on les énumère et l'on en tire UN, au lieu de reprendre
+ * (mesuré plateau par plateau) : on les énumère et l'on en tire UN, au lieu de reprendre
  * un tirage comme le fait `../commun/melange.ts`, qui échouerait une fois sur deux ici.
+ *
+ * T88 — un dessin ne convient que si, à chaque pas, la case de l'enfant touche au moins un leurre et UN SEUL
+ * mot du parcours. Avant, un mot juste mais prévu plus tard pouvait toucher sa case : il lisait bien, et le
+ * jeu comptait une erreur. Il reste de 8 à 40 dessins par plateau livré (mesuré le 24 déc. 2026).
  */
+import { creerAlea } from '../../alea.js';
 import type { Alea } from '../../alea.js';
+import { melangerChoix } from '../commun/melange.js';
 import { preparerPlateauChemin } from './plateau.js';
-import type { CaseChemin, ContenuChemin, IdCase } from './types.js';
-
-/** Au-delà, ce sont des phrases : le plateau découpé ne doit pas montrer plus de cases qu'avant. */
-const LONGUEUR_PHRASE = 20;
+import type { CaseChemin, ContenuChemin, EtatChemin, IdCase } from './types.js';
 
 /**
  * Bornes de la recherche. Les plateaux livrés demandent au plus 3 216 dessins complets ; un contenu
@@ -57,18 +61,18 @@ function enumererDessins(contenu: ContenuChemin): readonly Dessin[] {
   const suites = contenu.consignes.map((c) => [c.depart, ...c.parcours]);
   // Quels mots se montrent à chaque étape ne dépend que des mots, pas de leur place.
   const montres = suites.map((_, etape) => new Set(preparerPlateauChemin(contenu, etape).cases.map((c) => c.id)));
-  const enPhrases = places.some((c) => c.libelle.length > LONGUEUR_PHRASE);
 
   const voisinsMontres = (dessin: Dessin, id: IdCase, etape: number): readonly IdCase[] =>
     (voisins[dessin.indexOf(id)] ?? [])
       .map((rang) => dessin[rang] ?? '')
       .filter((voisin) => montres[etape]?.has(voisin) === true);
-  /** Les choix encore vivants à chaque pas de l'étape : à un seul, l'enfant avance sans lire. */
-  const choixParPas = (dessin: Dessin, etape: number): readonly number[] => {
-    const vus = new Set<IdCase>();
-    return (suites[etape] ?? []).slice(0, -1).map((id) => {
-      vus.add(id);
-      return voisinsMontres(dessin, id, etape).filter((voisin) => !vus.has(voisin)).length;
+  /** À chaque pas : un leurre au moins, et du parcours, la case d'avant et celle d'après seulement. */
+  const unSeulBonChoix = (dessin: Dessin, etape: number): boolean => {
+    const suite = suites[etape] ?? [];
+    return suite.every((id, pas) => {
+      const rangs = voisinsMontres(dessin, id, etape).map((voisin) => suite.indexOf(voisin));
+      return rangs.every((rang) => rang < 0 || Math.abs(rang - pas) === 1) &&
+        (pas === suite.length - 1 || rangs.includes(-1));
     });
   };
   /**
@@ -78,30 +82,11 @@ function enumererDessins(contenu: ContenuChemin): readonly Dessin[] {
    */
   const branchement = (dessin: Dessin, etape: number): number =>
     Math.max(0, ...dessin.filter((id) => montres[etape]?.has(id) === true).map((id) => voisinsMontres(dessin, id, etape).length));
-  /** Les cases d'une étape et leurs voisines : ce qui reste à l'écran quand le plateau se découpe. */
-  const etendue = (dessin: Dessin, etape: number): number =>
-    new Set((suites[etape] ?? []).flatMap((id) => [dessin.indexOf(id), ...(voisins[dessin.indexOf(id)] ?? [])])).size;
-  const vaToutDroit = (dessin: Dessin, etape: number): boolean => {
-    const points = (suites[etape] ?? []).map((id) => places[dessin.indexOf(id)]?.position ?? [0, 0]);
-    // Alignés : le produit en croix de deux pas successifs est nul.
-    return points.every((p, i) => {
-      const [a, b] = [points[i - 2], points[i - 1]];
-      return a === undefined || b === undefined ||
-        Math.abs((b[0] - a[0]) * (p[1] - b[1]) - (b[1] - a[1]) * (p[0] - b[0])) < 1;
-    });
-  };
 
   const origine: Dessin = places.map((c) => c.id);
-  const exigences = suites.map((_, etape) => ({
-    choix: choixParPas(origine, etape),
-    branchement: Math.min(4, branchement(origine, etape)),
-    etendue: etendue(origine, etape),
-  }));
+  const branchementEcrit = Math.min(4, branchement(origine, 0));
   const convient = (dessin: Dessin): boolean =>
-    exigences.every((exigence, etape) =>
-      choixParPas(dessin, etape).every((choix, pas) => choix >= Math.min(2, exigence.choix[pas] ?? 0)) &&
-      (etape > 0 || Math.min(4, branchement(dessin, etape)) === exigence.branchement) &&
-      (!enPhrases || etendue(dessin, etape) <= exigence.etendue));
+    Math.min(4, branchement(dessin, 0)) === branchementEcrit && suites.every((_, etape) => unSeulBonChoix(dessin, etape));
 
   // ------------------------------------------------------------------ l'énumération
   const dessin: (IdCase | null)[] = places.map(() => null);
@@ -135,6 +120,43 @@ function enumererDessins(contenu: ContenuChemin): readonly Dessin[] {
   };
   avancer(0);
 
-  const sinueux = trouves.filter((essai) => !suites.every((_, etape) => vaToutDroit(essai, etape)));
-  return sinueux.length > 0 ? sinueux : trouves;
+  return trouves;
+}
+
+/**
+ * Les mots proposés à chaque saut d'une étape, dans l'ordre où ils se posent à l'écran (T88).
+ *
+ * La vue montre une colonne de mots par saut : c'est là, et non sur le plateau, que la place pourrait
+ * trahir la réponse. L'ordre suit donc la règle commune des choix (T77). Il se déduit de l'état seul :
+ * reprendre une partie retrouve les mêmes colonnes. Une partie d'avant T88 n'a pas de `graineColonnes` :
+ * son plateau suffit.
+ */
+export function choixParSaut(
+  contenu: Pick<ContenuChemin, 'consignes' | 'competence'>,
+  etat: Pick<EtatChemin, 'cases' | 'graineColonnes' | 'indexEtape'>,
+): readonly (readonly IdCase[])[] {
+  const consigne = contenu.consignes[etat.indexEtape];
+  if (consigne === undefined) return [];
+  const partie = { ...contenu, cases: etat.cases };
+  const voisines = new Map(preparerPlateauChemin(partie, etat.indexEtape).cases.map((c) => [c.id, c.voisines] as const));
+  const suite = [consigne.depart, ...consigne.parcours];
+  const questions = consigne.parcours.map((reponse, saut) => ({
+    options: (voisines.get(suite[saut] ?? '') ?? []).filter((id) => !suite.slice(0, saut + 1).includes(id)),
+    reponse,
+  }));
+  return melangerChoix(creerAlea(graineDesColonnes(etat)), questions);
+}
+
+/** Ce que `creerEtat` tire pour l'ordre des colonnes. */
+export function tirerGraineColonnes(alea: Alea): number {
+  return alea.entier(0, 0x7fffffff);
+}
+
+/** FNV-1a : deux parties, ou deux étapes, donnent deux ordres sans rapport. */
+function graineDesColonnes(etat: Pick<EtatChemin, 'cases' | 'graineColonnes' | 'indexEtape'>): number {
+  let graine = 0x811c9dc5;
+  for (const lettre of [etat.indexEtape, etat.graineColonnes ?? 0, ...etat.cases.map((c) => c.id)].join('|')) {
+    graine = Math.imul(graine ^ lettre.charCodeAt(0), 0x01000193) >>> 0;
+  }
+  return graine;
 }

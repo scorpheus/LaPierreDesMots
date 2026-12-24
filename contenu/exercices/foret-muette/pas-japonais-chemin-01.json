@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Marche sur les mots qui ont un s.",
+          "texte": "Saute sur les mots avec la lettre s.",
           "forme": "imperative",
           "audio": null,
           "depart": "case-chats",
@@ -35,14 +35,14 @@
             "case-livres"
           ],
           "motsCles": [
-            "marche",
-            "mot",
-            "ont"
+            "saute",
+            "mots",
+            "lettre"
           ]
         },
         {
           "id": "c2",
-          "texte": "Marche sur les mots qui n'ont pas de s.",
+          "texte": "Saute sur les mots sans la lettre s.",
           "forme": "imperative",
           "audio": null,
           "depart": "case-chat",
@@ -52,15 +52,15 @@
             "case-livre"
           ],
           "motsCles": [
-            "marche",
-            "mot",
-            "ont",
-            "pas"
+            "saute",
+            "mots",
+            "sans",
+            "lettre"
           ]
         },
         {
           "id": "c3",
-          "texte": "Marche aussi sur les mots qui ont un s.",
+          "texte": "Saute sur les mots avec la lettre s.",
           "forme": "imperative",
           "audio": null,
           "depart": "case-jours",
@@ -70,9 +70,9 @@
             "case-feuilles"
           ],
           "motsCles": [
-            "marche",
-            "mot",
-            "ont"
+            "saute",
+            "mots",
+            "lettre"
           ]
         }
       ],

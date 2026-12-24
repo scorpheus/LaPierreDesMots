@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Dans la ville, une voiture jaune est devant la gare.",
@@ -38,21 +38,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/voiture-jaune-gare.webp",
-                "x": 480,
-                "y": 600,
-                "hauteur": 360
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c2",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Qui a la clé rouge de la grande porte du château ?",
@@ -66,21 +56,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/cle-rouge.webp",
-                "x": 480,
-                "y": 540,
-                "hauteur": 240
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c3",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Pour lire, mon ami Filou a des lunettes rondes et noires !",
@@ -94,17 +74,7 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/filou-lunettes.webp",
-                "x": 480,
-                "y": 610,
-                "hauteur": 400
-              }
-            ]
-          }
+          ]
         }
       ],
       "etiquettes": [

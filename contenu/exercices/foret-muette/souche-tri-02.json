@@ -26,7 +26,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots qui ont un s.",
+          "texte": "Vois-tu un s dans le mot ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -34,14 +34,14 @@
             "mot-fleurs"
           ],
           "motsCles": [
-            "range",
             "mot",
-            "ont"
+            "choisis",
+            "souche"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range aussi les mots qui ont un s.",
+          "texte": "Vois-tu un s dans le mot ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -49,14 +49,14 @@
             "mot-livres"
           ],
           "motsCles": [
-            "range",
             "mot",
-            "ont"
+            "choisis",
+            "souche"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les mots qui n'ont pas de s.",
+          "texte": "Vois-tu un s dans le mot ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -64,15 +64,14 @@
             "mot-fleur"
           ],
           "motsCles": [
-            "range",
             "mot",
-            "ont",
-            "pas"
+            "choisis",
+            "souche"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi les mots qui n'ont pas de s.",
+          "texte": "Vois-tu un s dans le mot ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -80,15 +79,14 @@
             "mot-livre"
           ],
           "motsCles": [
-            "range",
             "mot",
-            "ont",
-            "pas"
+            "choisis",
+            "souche"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les derniers mots.",
+          "texte": "Vois-tu un s dans le mot ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -96,16 +94,16 @@
             "mot-jour"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "mot"
+            "mot",
+            "choisis",
+            "souche"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "souche-gauche",
-          "libelle": "le trou de gauche",
+          "libelle": "la souche",
           "critere": "les mots avec la lettre s",
           "zone": [
             [
@@ -128,7 +126,7 @@
         },
         {
           "id": "souche-droite",
-          "libelle": "le trou de droite",
+          "libelle": "la souche",
           "critere": "les mots qui n'ont pas de s",
           "zone": [
             [

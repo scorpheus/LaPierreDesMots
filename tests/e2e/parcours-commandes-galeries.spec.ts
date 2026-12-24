@@ -13,22 +13,25 @@ test.describe('commandes lisibles des Galeries', () => {
     mkdirSync(DOSSIER, { recursive: true });
   });
 
-  test('éclair : voir et revoir sont une commande distincte au-dessus du mot', async ({ page }) => {
+  test('éclair : la lampe se promène sans bouger le décor ni les mots, et le mot éclairé est au-dessus de rien', async ({ page }) => {
     await entrerDansLeNoeud(page, 'galeries-03');
-    const decor = page.locator('[data-moteur="eclair"] [data-decor-svg]');
-    const avant = await decor.boundingBox();
-    const panneau = page.locator('[data-plateau="eclair"]');
-    const commande = page.locator('[data-plateau="commande-eclair"]');
-    await expect(commande.locator('[data-action="pret"]')).toBeVisible();
-    await expect(panneau.locator('[data-action="pret"]')).toHaveCount(0);
-    await commande.locator('[data-action="pret"]').click();
-    await expect(panneau).toHaveAttribute('data-visible', 'oui');
-    await expect(commande.locator('[data-action="revoir"]')).toBeVisible();
-    await expect(panneau.locator('[data-action="revoir"]')).toHaveCount(0);
-    const boiteCommande = await commande.boundingBox();
-    const boitePanneau = await panneau.boundingBox();
-    expect(boiteCommande?.y ?? Number.MAX_SAFE_INTEGER).toBeLessThan(boitePanneau?.y ?? 0);
-    expect(await decor.boundingBox()).toEqual(avant);
+    const racine = page.locator('[data-moteur="eclair"]');
+    const decor = racine.locator('[data-decor-svg]');
+    const mots = racine.locator('[data-option]');
+    const boites = async (): Promise<unknown> => mots.evaluateAll((l) => l.map((e) => {
+      const r = e.getBoundingClientRect();
+      return [e.getAttribute('data-option'), Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
+    }));
+    const avant = [await decor.boundingBox(), await boites()];
+    await expect(racine.locator('[data-eclairee="oui"]')).toHaveCount(0);
+    for (const mot of await mots.all()) {
+      await mot.hover();
+      await expect(mot).toHaveAttribute('data-eclairee', 'oui');
+      await expect(racine.locator('[data-eclairee="oui"]')).toHaveCount(1);
+    }
+    // Promener la lampe ne répond pas : la question est la même, rien n'est refusé.
+    await expect(racine.locator('[data-refusee="oui"], [data-trouvee="oui"]')).toHaveCount(0);
+    expect([await decor.boundingBox(), await boites()]).toEqual(avant);
     await page.screenshot({ path: resolve(DOSSIER, 'eclair-1920x1080.png'), scale: 'css' });
   });
 

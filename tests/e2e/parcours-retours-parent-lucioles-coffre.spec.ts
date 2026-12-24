@@ -16,23 +16,26 @@ test.describe('retours parent — lucioles et coffre', () => {
   test('les lucioles montrent le mot utile, grand et sans phrase parasite', async ({ page }) => {
     await entrerDansLeNoeud(page, 'clairiere-02');
 
-    const lucioles = page.locator('.cible-luciole');
-    await expect(lucioles).toHaveCount(3);
-    const libelles = await lucioles.allTextContents();
+    // T88 : les mots dorment dans le noir ; la luciole apporte la lumière.
+    const mots = page.locator('[data-moteur="eclair"] [data-option]');
+    await expect(mots).toHaveCount(6);
+    const libelles = await mots.allTextContents();
     expect(libelles.map((texte) => texte.trim())).toEqual(
       expect.arrayContaining(['rouge', 'gris', 'bleu'])
     );
     expect(libelles.join(' ')).not.toMatch(/luciole qui porte|deuxième luciole/iu);
     await expect(page.locator('[data-consigne="c1"]')).toHaveText(
-      'Lis le mot. Retrouve ensuite la luciole qui porte ce mot.'
+      'Guide la luciole dans la nuit.'
     );
     await expect(page.locator('[data-repere-etape="eclair"]')).not.toContainText('rouge');
-    await expect(page.locator('[data-regle-du-moment="eclair"]')).not.toContainText('rouge');
+    await expect(page.locator('[data-regle-du-moment="eclair"]')).toContainText('rouge');
 
-    for (const luciole of await lucioles.all()) {
-      const boite = await luciole.boundingBox();
-      expect(boite?.width ?? 0).toBeGreaterThanOrEqual(112);
-      expect(boite?.height ?? 0).toBeGreaterThanOrEqual(80);
+    for (const mot of await mots.all()) {
+      const boite = await mot.boundingBox();
+      expect(boite?.width ?? 0).toBeGreaterThanOrEqual(80);
+      expect(boite?.height ?? 0).toBeGreaterThanOrEqual(64);
+      const corps = await mot.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize));
+      expect(corps, 'le mot garde le corps de lecture').toBeGreaterThanOrEqual(24);
     }
 
     await page.screenshot({

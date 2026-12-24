@@ -68,7 +68,8 @@ test('chemin étroit — le repli reste stable après rotation et redimensionnem
         await new Promise<void>((resoudre) => requestAnimationFrame(() => resoudre()));
         const boite = moteur.getBoundingClientRect();
         resultat.push({ largeur: boite.width, hauteur: boite.height,
-          repli: moteur.getAttribute('data-plateau-defilant'),
+          // T88 : le dessin garde ses proportions ; il ne doit pas hésiter entre deux tailles.
+          dessin: moteur.querySelector('.chemin__dessin')!.getBoundingClientRect().height,
           page: document.documentElement.scrollWidth, viewport: innerWidth,
           client: document.documentElement.clientWidth });
       }
@@ -95,7 +96,7 @@ const SONDES_PAR_MOTEUR: Readonly<Record<string, readonly string[]>> = {
   chemin: ['[data-plateau="cases"]', '[data-message-chemin="oui"]'],
   chrono: ['[data-plateau="vignettes"]', '[data-plateau="histoire"]', '[data-fente]'],
   colorie: ['svg.pierre-scene', '.pierre-palette', '[data-cible-colorie]'],
-  eclair: ['[data-plateau="commande-eclair"]', '[data-plateau="options"]'],
+  eclair: ['.eclair-nuit', '[data-plateau="options"]', '[data-action="nuage"]'],
   grave: ['[data-mot-central="oui"]', '[data-plateau="clavier"]'],
   histoire: ['[data-plateau="recit"]', '[data-plateau="etape-histoire"]', '[data-plateau="options"]'],
   libre: ['[data-plateau="nuancier"]', '[data-plateau="regions"]'],
@@ -314,7 +315,14 @@ async function defautsDeLaCoque(page: Page, ecran: string): Promise<DefautRespon
           raison: `${String(recouvrements.length)} recouvrement(s) entre repère, cartes et frise du récit`,
         });
       }
-      const hauteurMaxFente = Math.max(0, ...fentes.map((fente) => boite(fente).height));
+      // T88 : la place d'une image EST la case dessinée du décor ; elle se juge dans le dessin, pas en pixels.
+      const dessin = chrono.querySelector('.lieu-du-jeu__cadre')?.getBoundingClientRect();
+      const horsDuDessin = dessin === undefined ? [] : fentes.map(boite).filter((f) =>
+        f.top < dessin.top - 1 || f.bottom > dessin.bottom + 1 || f.left < dessin.left - 1 || f.right > dessin.right + 1);
+      if (horsDuDessin.length > 0) {
+        defauts.push({ ecran: nomEcran, raison: `${String(horsDuDessin.length)} case(s) du film hors du dessin` });
+      }
+      const hauteurMaxFente = dessin === undefined ? Math.max(0, ...fentes.map((fente) => boite(fente).height)) : 0;
       if (hauteurMaxFente > 140) {
         defauts.push({
           ecran: nomEcran,
@@ -371,30 +379,23 @@ async function defautsDeLaCoque(page: Page, ecran: string): Promise<DefautRespon
       }
     }
 
-    const eclair = document.querySelector<HTMLElement>('[data-moteur="eclair"]');
-    if (eclair !== null && innerWidth <= 900) {
-      const barre = eclair.querySelector<HTMLElement>('.eclair-barre-superieure');
-      const etape = document.querySelector<HTMLElement>('[data-repere-etape="eclair"]');
-      const commande = eclair.querySelector<HTMLElement>('[data-plateau="commande-eclair"]');
-      const boiteBarre = barre?.getBoundingClientRect();
-      const boiteEtape = etape?.getBoundingClientRect();
-      const boiteCommande = commande?.getBoundingClientRect();
-      if ((boiteBarre?.height ?? Number.POSITIVE_INFINITY) > 112) {
-        defauts.push({
-          ecran: nomEcran,
-          raison: `barre du mot flash surdimensionnée (${String(Math.round(boiteBarre?.height ?? 0))} px)`,
-        });
-      }
-      if (
-        boiteEtape !== undefined &&
-        boiteCommande !== undefined &&
-        // T10 : repère (barre de consigne) et commande (scène) ne partagent plus une même
-        // bande ; le recouvrement se mesure donc dans les deux axes.
-        Math.min(boiteEtape.right, boiteCommande.right) - Math.max(boiteEtape.left, boiteCommande.left) > 1 &&
-        Math.min(boiteEtape.bottom, boiteCommande.bottom) - Math.max(boiteEtape.top, boiteCommande.top) > 1
-      ) {
-        defauts.push({ ecran: nomEcran, raison: 'repère et commande du mot flash se recouvrent' });
-      }
+    // T88 : la nuit couvre toute la scène, et aucun mot ne dort sous un autre, sous le nuage ou hors du dessin.
+    const nuit = document.querySelector<HTMLElement>('[data-moteur="eclair"] .eclair-nuit');
+    if (nuit !== null) {
+      const cadre = nuit.getBoundingClientRect();
+      const prises = [...nuit.querySelectorAll<HTMLElement>('[data-option], [data-action="nuage"]')]
+        .map((e) => ({ nom: e.getAttribute('data-option') ?? 'nuage', r: e.getBoundingClientRect() }));
+      prises.forEach(({ nom, r }, i) => {
+        if (r.left < cadre.left - 1 || r.right > cadre.right + 1 || r.top < cadre.top - 1 || r.bottom > cadre.bottom + 1) {
+          defauts.push({ ecran: nomEcran, raison: `« ${nom} » sort du dessin de la nuit` });
+        }
+        for (const autre of prises.slice(i + 1)) {
+          if (Math.min(r.right, autre.r.right) - Math.max(r.left, autre.r.left) > 1 &&
+            Math.min(r.bottom, autre.r.bottom) - Math.max(r.top, autre.r.top) > 1) {
+            defauts.push({ ecran: nomEcran, raison: `« ${nom} » et « ${autre.nom} » se recouvrent dans la nuit` });
+          }
+        }
+      });
     }
     return defauts;
   }, ecran);
@@ -773,7 +774,11 @@ test('photo tablette — le récit à remettre en ordre garde trois zones lisibl
     return {
       nbCartes: cartes.length,
       nbFentes: fentes.length,
-      hauteurMaxFente: Math.round(Math.max(...fentes.map((fente) => boite(fente).height))),
+      // T88 : chaque place est une case du dessin, entière à l'écran, et porte son rang.
+      placesDansLeDessin: fentes.filter((fente) => {
+        const [f, d] = [boite(fente), boite(racine.querySelector('.lieu-du-jeu__cadre')!)];
+        return f.top >= Math.max(0, d.top - 1) && f.bottom <= d.bottom + 1 && f.left >= d.left - 1 && f.right <= d.right + 1;
+      }).map((fente) => fente.textContent),
       recouvrements,
     };
   });
@@ -788,10 +793,7 @@ test('photo tablette — le récit à remettre en ordre garde trois zones lisibl
 
   expect(mesure.nbCartes, 'les trois images du triplet doivent être visibles').toBe(3);
   expect(mesure.nbFentes, 'les trois places de l’histoire doivent être visibles').toBe(3);
-  expect(
-    mesure.hauteurMaxFente,
-    'une place vide doit annoncer un rang, pas réserver la hauteur d’une carte illustrée entière',
-  ).toBeLessThanOrEqual(140);
+  expect(mesure.placesDansLeDessin, 'une place vide est la case dessinée, et annonce son rang').toEqual(['1', '2', '3']);
   expect(mesure.recouvrements, 'cartouche, cartes et places doivent rester disjoints').toEqual([]);
 });
 
@@ -850,7 +852,7 @@ test('photo tablette — le tri ne tasse pas six mots sur une seule ligne', asyn
     });
   }
 
-  expect(mesure.nbMots, 'le plateau doit garder tous les mots encore disponibles').toBeGreaterThan(0);
+  expect(mesure.nbMots, 'T88 : un mot arrive à la fois').toBe(1);
   expect(
     mesure.populationMaximale,
     'à 800 px avec la grande police, une ligne ne doit pas devenir un ruban de six mots',
@@ -858,36 +860,30 @@ test('photo tablette — le tri ne tasse pas six mots sur une seule ligne', asyn
   expect(mesure.motsMasques, 'chaque mot doit rester réellement atteignable au doigt').toEqual([]);
 });
 
-test('photo tablette — la commande de lecture ne masque pas le décor', async ({ page }) => {
-  /* Deuxième capture réelle : le statut héritait du corps 27 ET de l'interligne 2. À 800 px,
-     le point de rupture compact ne s'activait pas et quatre mots devenaient cinq lignes. */
+test('photo tablette — la lampe laisse voir le décor, le repère reste compact', async ({ page }) => {
+  /* Deuxième capture réelle : une barre de commande couvrait le décor. T88 l'a retirée ; la garde demeure :
+     rien d'autre que la nuit, les mots et la source de lumière ne se pose sur le dessin. */
   await page.setViewportSize({ width: 800, height: 1100 });
   const prenom = 'Photo-Eclair';
   await appliquerReglagesLectureReels(page, prenom);
   await entrerDansLeNoeud(page, 'galeries-14', prenom);
   const moteur = page.locator('[data-moteur="eclair"]');
   await expect(moteur).toBeVisible();
-  await defautsDe(page, 'galeries-14');
+  expect(await defautsDe(page, 'galeries-14')).toEqual([]);
 
   const mesure = await moteur.evaluate((racine) => {
-    const barre = racine.querySelector<HTMLElement>('.eclair-barre-superieure');
-    const etape = document.querySelector<HTMLElement>('[data-repere-etape="eclair"]');
-    const commande = racine.querySelector<HTMLElement>('[data-plateau="commande-eclair"]');
-    const boiteRacine = racine.getBoundingClientRect();
-    const boiteBarre = barre?.getBoundingClientRect();
-    const boiteEtape = etape?.getBoundingClientRect();
-    const boiteCommande = commande?.getBoundingClientRect();
+    const boite = (element: Element | null): DOMRect | undefined => element?.getBoundingClientRect();
+    const zone = boite(racine.querySelector('.eclair-zone'));
+    const etape = boite(document.querySelector('[data-repere-etape="eclair"]'));
+    const regle = boite(racine.querySelector('[data-regle-du-moment="eclair"]'));
+    const mots = [...racine.querySelectorAll('[data-option]')].map((mot) => mot.getBoundingClientRect());
+    const surZone = (r: DOMRect | undefined): number => zone === undefined || r === undefined ? Number.POSITIVE_INFINITY
+      : Math.max(0, Math.min(r.right, zone.right) - Math.max(r.left, zone.left)) *
+        Math.max(0, Math.min(r.bottom, zone.bottom) - Math.max(r.top, zone.top));
     return {
-      hauteurRacine: boiteRacine.height,
-      hauteurBarre: boiteBarre?.height ?? Number.POSITIVE_INFINITY,
-      hauteurEtape: boiteEtape?.height ?? Number.POSITIVE_INFINITY,
-      // T10 : le repère est dans la barre de consigne, la commande dans la scène : on mesure
-      // la surface commune (deux axes), plus seulement l'axe horizontal d'une bande partagée.
-      recouvrementHorizontal:
-        boiteEtape === undefined || boiteCommande === undefined
-          ? Number.POSITIVE_INFINITY
-          : Math.max(0, Math.min(boiteEtape.right, boiteCommande.right) - Math.max(boiteEtape.left, boiteCommande.left)) *
-            Math.max(0, Math.min(boiteEtape.bottom, boiteCommande.bottom) - Math.max(boiteEtape.top, boiteCommande.top)),
+      hauteurEtape: etape?.height ?? Number.POSITIVE_INFINITY,
+      commandesSurLeDecor: surZone(etape) + surZone(regle),
+      partDesMots: mots.reduce((somme, r) => somme + surZone(r), 0) / ((zone?.width ?? 0) * (zone?.height ?? 1)),
     };
   });
 
@@ -899,12 +895,9 @@ test('photo tablette — la commande de lecture ne masque pas le décor', async 
     });
   }
 
-  expect(
-    mesure.hauteurBarre,
-    `le statut et la commande ne doivent pas couvrir ${String(Math.round(mesure.hauteurBarre))} px du décor`,
-  ).toBeLessThanOrEqual(112);
+  expect(mesure.commandesSurLeDecor, 'ni la règle ni le repère ne se posent sur le décor').toBe(0);
+  expect(mesure.partDesMots, 'les mots laissent voir le décor').toBeLessThanOrEqual(0.35);
   expect(mesure.hauteurEtape, 'le repère d’étape doit rester une information compacte').toBeLessThanOrEqual(96);
-  expect(mesure.recouvrementHorizontal, 'statut et commande doivent rester disjoints').toBe(0);
 });
 
 test('tablette paysage — le coffre tient dans l’écran, onglet par onglet', async ({ page }) => {

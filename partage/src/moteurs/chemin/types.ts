@@ -85,6 +85,8 @@ export interface EtatChemin {
   readonly etapes: readonly EtatEtapeChemin[];
   readonly cases: readonly CaseChemin[];
   readonly competence: string;
+  /** L'ordre des mots à chaque saut en découle (T88). Absente d'une partie commencée avant. */
+  readonly graineColonnes?: number;
   /** Clé = `IdCase`, valeur = le rang de franchissement, en base 1. */
   readonly acquis: Readonly<Record<string, string>>;
   /** La case de départ de chaque étape, dans l'ordre des étapes. */

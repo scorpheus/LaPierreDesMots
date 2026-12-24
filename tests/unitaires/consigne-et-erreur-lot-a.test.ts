@@ -19,6 +19,7 @@ import { moteurAttrape } from '@partage/moteurs/attrape/moteur';
 import type { ContenuAttrape, EtatAttrape } from '@partage/moteurs/attrape/types';
 import { expliquerRefusColorie } from '@partage/moteurs/colorie/explication';
 import type { ContenuColorie, MotifRefus } from '@partage/moteurs/colorie/types';
+import type { ContenuGrave } from '@partage/moteurs/grave/types';
 import { estAuLexique } from '../../scripts/generer-phonologie.mjs';
 import { MOTS_DE_GOBI } from '../configuration/mots-de-gobi.js';
 import { horlogeDeTest, lireJson } from '../configuration/preparation.js';
@@ -34,6 +35,7 @@ function livres<T>(moteur: string): readonly Livre<T>[] {
 }
 
 const ASSEMBLE = livres<ContenuAssemble>('assemble');
+const GRAVE = livres<ContenuGrave>('grave');
 const ATTRAPE = livres<ContenuAttrape>('attrape');
 const COLORIE = livres<ContenuColorie>('colorie');
 
@@ -74,6 +76,17 @@ describe('T80 — la consigne écrite, sans la réponse', () => {
       e.contenu.consignes.flatMap((c) => mots(c.texte))
         .filter((m) => m.length > 1 && !estAuLexique(m) && !MOTS_DE_GOBI.includes(m)));
     expect(hors).toEqual([]);
+  });
+
+  // T88 : le mot n'est plus écrit à recopier. Sans devinette honnête, l'enfant ne saurait pas quel mot écrire.
+  it.each(GRAVE)('$id : grave — une devinette par mot, au lexique CE1, sans le mot', ({ contenu }) => {
+    for (const { texte, mot, motsCles } of contenu.consignes) {
+      expect(mots(texte)).not.toContain(mot);
+      expect(texte).not.toMatch(/écrire ce mot|lettre/u);
+      expect(mots(texte).filter((m) => m.length > 1 && !estAuLexique(m) && !MOTS_DE_GOBI.includes(m)), texte).toEqual([]);
+      for (const cle of motsCles) expect(mots(texte), `${mot} : ${cle}`).toContain(cle);
+    }
+    expect(new Set(contenu.consignes.map((c) => c.texte)).size).toBe(contenu.consignes.length);
   });
 
   // « Les lucioles à attraper » demande de retrouver UN mot écrit : la consigne le donne, exprès.
@@ -199,8 +212,8 @@ describe('T81 — attrape', () => {
     contenu.consignes.forEach((consigne, indexEtape) => {
       for (const { id, libelle } of contenu.cibles.filter((k) => etat.acquis[k.id] === undefined)) {
         const { dernierRefus } = moteurAttrape.reduire(etat, { type: 'toucher', cible: id }, c);
-        const son = /le son (\p{L}+) comme/u.exec(consigne.texte)?.[1];
-        const finale = /lettre est un (\p{L})\b/u.exec(consigne.texte)?.[1];
+        const son = /le son (\p{L}+) (?:comme|de «)/u.exec(consigne.texte)?.[1];
+        const finale = /finissent par un (\p{L})\b/u.exec(consigne.texte)?.[1];
         // La règle affichée et le verdict disent la même chose, pour TOUTES les cibles à l'écran.
         const repond = son !== undefined ? porte(libelle, son)
           : finale !== undefined ? libelle.endsWith(finale)

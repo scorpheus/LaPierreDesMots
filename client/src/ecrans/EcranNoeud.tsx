@@ -42,6 +42,7 @@ import { personnagesCites } from '../monde/personnages-cites.js';
 import { FournisseurExplicationRefus } from '../activite/ExplicationRefus.js';
 import { FenteRepereEtape, FournisseurRepereEtape } from '../activite/RepereEtape.js';
 import { ROLE_QUESTION } from '../activite/Question.js';
+import { titreDuLieu } from '../scene-jeu/titre-du-lieu.js';
 import { TexteColore } from '../lecture/TexteColore.js';
 
 /**
@@ -73,46 +74,6 @@ interface EtapeAffichable {
   readonly id: string;
   readonly texte: string;
   readonly audio: CheminAsset | null;
-}
-
-/**
- * La barre haute explique le geste et reste stable pendant une série. La donnée détaillée
- * continue d'alimenter le moteur et l'écoute ; la cible qui varie appartient au plateau.
- * `eclair` est le premier moteur migré vers ce contrat après la recette parent des lucioles.
- */
-function texteCadreDeConsigne(moteur: string, exercice: string, texteDetaille: string): string {
-  const cadres: Readonly<Record<string, string>> = {
-    assemble: 'Assemble les syllabes pour écrire le mot.',
-    attrape: 'Attrape les éléments demandés.',
-    chemin: 'Pars de l’épingle. Suis le bon chemin.',
-    chrono: 'Range les images dans le bon ordre.',
-    colorie: 'Choisis une couleur, puis touche la bonne partie du dessin.',
-    grave: 'Touche les lettres pour compléter le mot.',
-    histoire: 'Lis l’histoire, puis réponds à la question.',
-    phrase: 'Touche les mots dans l’ordre pour construire la phrase.',
-    place: 'Place chaque dessin au bon endroit dans l’image.',
-    trace: 'Trace la lettre demandée sur l’ardoise.',
-    tri: 'Range chaque mot dans le bon panier.',
-  };
-  // T47 (parent, 19 déc. 2026) : « Trouve les paires » ne disait pas POURQUOI deux mots vont ensemble.
-  // La règle de l'exercice s'affiche donc telle quelle ; ici, la consigne donnait les réponses.
-  if (exercice === 'galeries-echos-paires-01') return 'Relie les mots qui se ressemblent, comme « bain » et « pain ».';
-  // T63 (parent, 19 déc. 2026) : « il n'y a que du texte […] il faut changer l'intitulé ».
-  if (moteur === 'chrono' && /phrases/u.test(texteDetaille)) return 'Range les phrases dans l’ordre de l’histoire.';
-  // T59 : on range des phrases entières dans certains paniers, pas des mots.
-  if (moteur === 'tri' && /phrases/u.test(texteDetaille)) return 'Range chaque phrase dans le bon panier.';
-  // T83 : ces phrases-là se lisent, se cachent, puis se refont.
-  if (moteur === 'phrase' && /cache/u.test(texteDetaille)) return texteDetaille;
-  const cadre = cadres[moteur];
-  if (cadre !== undefined) return cadre;
-  if (moteur !== 'eclair') return texteDetaille;
-  if (exercice === 'clairiere-luciole-couleurs-01') {
-    return 'Lis le mot. Retrouve ensuite la luciole qui porte ce mot.';
-  }
-  if (exercice === 'clairiere-luciole-voyelles-01') {
-    return 'Lis le mot. Touche ensuite la voyelle que tu lis dans ce mot.';
-  }
-  return 'Lis le mot. Touche ensuite le même mot.';
 }
 
 /** Rang des paliers d'aide. Sert à garantir la monotonie exigée au § 5.6. */
@@ -594,8 +555,8 @@ export function EcranNoeud(): ReactElement {
         ) : (
           // T19 : la consigne est ce qu'on DEMANDE — thème question du socle, lue en couleurs.
           <p key={etape.id} className="activite-consigne-texte" data-consigne={etape.id} {...ROLE_QUESTION}>
-            <TexteColore texte={texteCadreDeConsigne(
-              codeMoteur, paquet.exercice.id,
+            <TexteColore texte={titreDuLieu(
+              codeMoteur, String(paquet.habillage.id), paquet.exercice.id,
               // `paires` laisse l'ordre libre : la première consigne porte la règle de tout le plateau.
               // `chrono` : la première consigne dit si l'on range des images ou des phrases.
               codeMoteur === 'paires' || codeMoteur === 'chrono' ? (etapes[0]?.texte ?? etape.texte) : etape.texte,

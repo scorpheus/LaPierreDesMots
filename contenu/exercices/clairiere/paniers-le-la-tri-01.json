@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche les mots avec « le » devant.",
+          "texte": "Dit-on « le » ou « la » ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,16 +32,14 @@
             "mot-sac"
           ],
           "motsCles": [
-            "range",
-            "gauche",
-            "les",
-            "mots",
-            "avec"
+            "le",
+            "la",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite les mots avec « la » devant.",
+          "texte": "Dit-on « le » ou « la » ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -49,16 +47,14 @@
             "mot-robe"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "les",
-            "mots",
-            "avec"
+            "le",
+            "la",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range aussi à gauche les mots avec « le » devant.",
+          "texte": "Dit-on « le » ou « la » ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -66,16 +62,14 @@
             "mot-velo"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "gauche",
-            "les",
-            "mots"
+            "le",
+            "la",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi à droite les mots avec « la » devant.",
+          "texte": "Dit-on « le » ou « la » ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -83,16 +77,14 @@
             "mot-table"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "droite",
-            "les",
-            "mots"
+            "le",
+            "la",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "Le ou la devant le mot ? Range.",
+          "texte": "Dit-on « le » ou « la » ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -100,16 +92,16 @@
             "mot-chaise"
           ],
           "motsCles": [
-            "devant",
-            "mot",
-            "range"
+            "le",
+            "la",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "panier-gauche",
-          "libelle": "le panier de gauche",
+          "libelle": "le panier",
           "critere": "le",
           "zone": [
             [
@@ -132,7 +124,7 @@
         },
         {
           "id": "panier-droite",
-          "libelle": "le panier de droite",
+          "libelle": "le panier",
           "critere": "la",
           "zone": [
             [

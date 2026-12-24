@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Attrape les lucioles des verbes.",
+          "texte": "Attrape les verbes.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -38,7 +38,7 @@
         },
         {
           "id": "c2",
-          "texte": "Attrape les lucioles des verbes.",
+          "texte": "Attrape les verbes.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [
@@ -53,7 +53,7 @@
         },
         {
           "id": "c3",
-          "texte": "Attrape les lucioles des verbes.",
+          "texte": "Attrape les verbes.",
           "forme": "imperative",
           "audio": null,
           "aAttraper": [

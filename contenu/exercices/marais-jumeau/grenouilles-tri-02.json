@@ -27,7 +27,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les mots où tu entends le même son que dans « trou ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -35,15 +35,14 @@
             "mot-jour"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "trou"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range les autres mots où tu entends le même son que dans « trou ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -51,15 +50,14 @@
             "mot-four"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "trou"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range les mots où tu entends le même son que dans « noir ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -67,15 +65,14 @@
             "mot-soir"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "noir"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les autres mots où tu entends le même son que dans « noir ».",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -83,15 +80,14 @@
             "mot-toit"
           ],
           "motsCles": [
-            "range",
-            "mot",
             "son",
-            "noir"
+            "entends",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les derniers mots.",
+          "texte": "Quel son entends-tu ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -99,17 +95,16 @@
             "mot-poire"
           ],
           "motsCles": [
-            "range",
-            "range",
-            "dernier",
-            "mot"
+            "son",
+            "entends",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "feuille-gauche",
-          "libelle": "la feuille de gauche",
+          "libelle": "la grenouille",
           "critere": "le même son que dans « trou »",
           "zone": [
             [
@@ -132,7 +127,7 @@
         },
         {
           "id": "feuille-droite",
-          "libelle": "la feuille de droite",
+          "libelle": "la grenouille",
           "critere": "le même son que dans « noir »",
           "zone": [
             [

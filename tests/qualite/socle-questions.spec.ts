@@ -41,13 +41,13 @@ const EXEMPTION_REPERE_A_LIRE = '[data-repere-etape]:has(.repere-etape__detail--
 const QUESTIONS: Readonly<Record<string, readonly string[]>> = {
   chemin: ['[data-message-chemin]'],
   colorie: ['[data-cible-colorie]'],
-  eclair: ['[data-plateau="eclair"][data-visible="oui"]'],
-  grave: ['[data-plateau="etape-grave"]'],
+  eclair: ['[data-regle-du-moment="eclair"]'],
+  grave: ['[data-regle-du-moment="grave"]'],
   histoire: ['[data-plateau="etape-histoire"]'],
   phrase: ['[data-plateau="modele"] [data-lecture]'],
   place: ['[data-place-compteur]'],
   trace: ['[data-cible-lettre]', '[data-trait-libelle]'],
-  tri: ['.tri-panneau [data-lecture]', '[data-consigne-geste]'],
+  tri: ['.tri-panneau [data-lecture]', '[data-regle-du-moment="tri"]'],
 };
 
 /**
@@ -72,8 +72,7 @@ const REPONSES: Readonly<Record<string, readonly string[]>> = {
 /** Sélecteurs qui doivent trouver au moins un élément quelque part dans le moteur (pas sur chaque nœud). */
 const ATTENDUS_PAR_MOTEUR = (moteur: string): readonly string[] => [
   ...QUESTIONS_COMMUNES.slice(0, 1),
-  // eclair : le mot n'est montré qu'à la demande (« Montre-moi le mot »).
-  ...(QUESTIONS[moteur] ?? []).filter((s) => !s.includes('data-visible')),
+  ...(QUESTIONS[moteur] ?? []),
   ...(REPONSES[moteur] ?? []),
 ];
 

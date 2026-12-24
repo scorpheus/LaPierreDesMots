@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche les mots avec grand.",
+          "texte": "Dit-on « grand » ou « grande » ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,14 +32,14 @@
             "mot-un-poisson"
           ],
           "motsCles": [
-            "range",
-            "gauche",
-            "grand"
+            "grand",
+            "grande",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite les mots avec grande.",
+          "texte": "Dit-on « grand » ou « grande » ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -47,14 +47,14 @@
             "mot-une-tortue"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "grande"
+            "grand",
+            "grande",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Lis le petit mot : un ou une ? Range.",
+          "texte": "Dit-on « grand » ou « grande » ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -62,14 +62,14 @@
             "mot-une-riviere"
           ],
           "motsCles": [
-            "lis",
-            "un",
-            "une"
+            "grand",
+            "grande",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les derniers mots.",
+          "texte": "Dit-on « grand » ou « grande » ? Choisis la grenouille.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -77,16 +77,16 @@
             "mot-une-ile"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "feuille"
+            "grand",
+            "grande",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "feuille-gauche",
-          "libelle": "la feuille de gauche",
+          "libelle": "la grenouille",
           "critere": "grand",
           "zone": [
             [
@@ -109,7 +109,7 @@
         },
         {
           "id": "feuille-droite",
-          "libelle": "la feuille de droite",
+          "libelle": "la grenouille",
           "critere": "grande",
           "zone": [
             [

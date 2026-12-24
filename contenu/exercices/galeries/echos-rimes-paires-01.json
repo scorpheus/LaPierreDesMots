@@ -23,7 +23,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Relie comme « boule » et « poule ».",
+          "texte": "Relie les mots qui riment, comme « boule » et « poule ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -32,14 +32,14 @@
           ],
           "motsCles": [
             "relie",
-            "comme",
+            "riment",
             "boule",
             "poule"
           ]
         },
         {
           "id": "c2",
-          "texte": "Relie aussi comme « boule » et « poule ».",
+          "texte": "Relie les mots qui riment, comme « boule » et « poule ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -48,15 +48,14 @@
           ],
           "motsCles": [
             "relie",
-            "aussi",
-            "comme",
+            "riment",
             "boule",
             "poule"
           ]
         },
         {
           "id": "c3",
-          "texte": "Relie les autres comme « boule » et « poule ».",
+          "texte": "Relie les mots qui riment, comme « boule » et « poule ».",
           "forme": "imperative",
           "audio": null,
           "aApparier": [
@@ -65,10 +64,9 @@
           ],
           "motsCles": [
             "relie",
-            "les",
-            "autres",
-            "comme",
-            "boule"
+            "riment",
+            "boule",
+            "poule"
           ]
         }
       ],

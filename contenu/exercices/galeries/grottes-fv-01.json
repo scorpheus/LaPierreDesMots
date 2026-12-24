@@ -15,47 +15,47 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range dans la grotte de gauche les mots avec la lettre f.",
+          "texte": "Lis-tu un f ou un v ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": ["mot-four", "mot-fil", "mot-fer"],
-          "motsCles": ["range", "grotte", "gauche", "lettre"]
+          "motsCles": ["choisis", "grotte"]
         },
         {
           "id": "c2",
-          "texte": "Range dans la grotte de droite les mots avec la lettre v.",
+          "texte": "Lis-tu un f ou un v ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": ["mot-vent", "mot-ville", "mot-ver"],
-          "motsCles": ["range", "grotte", "droite", "lettre"]
+          "motsCles": ["choisis", "grotte"]
         },
         {
           "id": "c3",
-          "texte": "Range ces mots dans la grotte du f ou dans la grotte du v.",
+          "texte": "Lis-tu un f ou un v ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": ["mot-feu", "mot-veau", "mot-fee"],
-          "motsCles": ["range", "mots", "grotte"]
+          "motsCles": ["choisis", "grotte"]
         },
         {
           "id": "c4",
-          "texte": "Range les derniers mots dans la grotte du f ou dans la grotte du v.",
+          "texte": "Lis-tu un f ou un v ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": ["mot-fleur", "mot-vase", "mot-velo"],
-          "motsCles": ["range", "derniers", "grotte"]
+          "motsCles": ["choisis", "grotte"]
         }
       ],
       "receptacles": [
         {
           "id": "grotte-un",
-          "libelle": "la grotte de gauche",
+          "libelle": "la grotte",
           "critere": "les mots avec la lettre f",
           "zone": [[60, 60], [440, 60], [440, 300], [60, 300]]
         },
         {
           "id": "grotte-deux",
-          "libelle": "la grotte de droite",
+          "libelle": "la grotte",
           "critere": "les mots avec la lettre v",
           "zone": [[520, 60], [900, 60], [900, 300], [520, 300]]
         }

@@ -13,6 +13,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { preparerPlateauChemin } from '@partage/moteurs/chemin/plateau';
+import type { RegleDuChemin } from '@partage/moteurs/chemin/plateau';
 import type { CaseChemin, ContenuChemin } from '@partage/moteurs/chemin/types';
 
 import { lireJson } from '../configuration/preparation.js';
@@ -28,8 +29,8 @@ interface MotClasse {
 interface FixtureSemantique {
   readonly nom: string;
   readonly texte: string;
-  readonly regleCourte: string;
-  readonly repere?: { readonly mot: string; readonly groupe: string };
+  /** Ce que l'enfant cherche, tel que l'écran le met en vignette et que Gobi l'explique. */
+  readonly regle?: RegleDuChemin;
   readonly mots: readonly MotClasse[];
 }
 
@@ -83,8 +84,8 @@ const CLASSES_ETAPES_REELLES: readonly ClasseEtapeReelle[] = [
 const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   {
     nom: 'lettre b',
-    texte: 'Marche sur les mots où tu lis un b.',
-    regleCourte: 'Avec la lettre b',
+    texte: 'Saute sur les mots avec la lettre b.',
+    regle: { lettre: 'b', inverse: false },
     mots: [
       { id: 'depart', libelle: 'la marche', classe: 'depart' },
       { id: 'cible-1', libelle: 'bol', classe: 'cible' },
@@ -95,8 +96,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'absence de lettre s',
-    texte: "Marche sur les mots qui n'ont pas de s.",
-    regleCourte: 'Sans la lettre s',
+    texte: 'Saute sur les mots sans la lettre s.',
+    regle: { lettre: 's', inverse: true },
     mots: [
       { id: 'depart', libelle: 'chat', classe: 'depart' },
       { id: 'cible-1', libelle: 'fleur', classe: 'cible' },
@@ -107,9 +108,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de trou',
-    texte: 'Marche sur les mots où tu entends le même son que dans « trou ».',
-    regleCourte: 'Cherche le son ou comme dans « trou »',
-    repere: { mot: 'trou', groupe: 'ou', son: 'ou' },
+    texte: 'Saute sur les mots avec le son de « trou ».',
+    regle: { repere: { mot: 'trou', groupe: 'ou' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'boule', classe: 'depart' },
       { id: 'cible-1', libelle: 'jour', classe: 'cible' },
@@ -120,9 +120,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de noir',
-    texte: 'Marche sur les mots où tu entends le même son que dans « noir ».',
-    regleCourte: 'Cherche le son oi comme dans « noir »',
-    repere: { mot: 'noir', groupe: 'oi', son: 'oi' },
+    texte: 'Saute sur les mots avec le son de « noir ».',
+    regle: { repere: { mot: 'noir', groupe: 'oi' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'roi', classe: 'depart' },
       { id: 'cible-1', libelle: 'soir', classe: 'cible' },
@@ -133,9 +132,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de main',
-    texte: 'Marche sur les mots où tu entends le même son que dans « main ».',
-    regleCourte: 'Cherche le son in comme dans « main »',
-    repere: { mot: 'main', groupe: 'ain', son: 'in' },
+    texte: 'Saute sur les mots avec le son de « main ».',
+    regle: { repere: { mot: 'main', groupe: 'ain' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'lapin', classe: 'depart' },
       { id: 'cible-1', libelle: 'matin', classe: 'cible' },
@@ -146,9 +144,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de pont',
-    texte: 'Marche sur les mots où tu entends le même son que dans « pont ».',
-    regleCourte: 'Cherche le son on comme dans « pont »',
-    repere: { mot: 'pont', groupe: 'on', son: 'on' },
+    texte: 'Saute sur les mots avec le son de « pont ».',
+    regle: { repere: { mot: 'pont', groupe: 'on' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'ballon', classe: 'depart' },
       { id: 'cible-1', libelle: 'citron', classe: 'cible' },
@@ -159,9 +156,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de fille, avec exception ville',
-    texte: 'Marche sur les mots où tu entends le même son que dans « fille ».',
-    regleCourte: 'Cherche le son ill comme dans « fille »',
-    repere: { mot: 'fille', groupe: 'ill', son: 'ill' },
+    texte: 'Saute sur les mots avec le son de « fille ».',
+    regle: { repere: { mot: 'fille', groupe: 'ill' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'fille', classe: 'depart' },
       { id: 'cible-1', libelle: 'bille', classe: 'cible' },
@@ -172,9 +168,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'absence du son de fille',
-    texte: "Marche sur les mots où tu n'entends pas le même son que dans « fille ».",
-    regleCourte: 'Évite le son ill comme dans « fille »',
-    repere: { mot: 'fille', groupe: 'ill', son: 'ill' },
+    texte: 'Saute sur les mots sans le son de « fille ».',
+    regle: { repere: { mot: 'fille', groupe: 'ill' }, inverse: true },
     mots: [
       { id: 'depart', libelle: 'balle', classe: 'depart' },
       { id: 'cible-1', libelle: 'salle', classe: 'cible' },
@@ -185,9 +180,8 @@ const FIXTURES_SEMANTIQUES: readonly FixtureSemantique[] = [
   },
   {
     nom: 'son de montagne',
-    texte: 'Marche sur les mots où tu entends le même son que dans « montagne ».',
-    regleCourte: 'Cherche le son gn comme dans « montagne »',
-    repere: { mot: 'montagne', groupe: 'gn', son: 'gn' },
+    texte: 'Saute sur les mots avec le son de « montagne ».',
+    regle: { repere: { mot: 'montagne', groupe: 'gn' }, inverse: false },
     mots: [
       { id: 'depart', libelle: 'montagne', classe: 'depart' },
       { id: 'cible-1', libelle: 'ligne', classe: 'cible' },
@@ -224,7 +218,7 @@ function contenuDe(fixture: FixtureSemantique): ContenuChemin {
         audio: null,
         depart: depart.id,
         parcours: cible,
-        motsCles: ['marche', 'mots'],
+        motsCles: ['saute', 'mots'],
       },
     ],
     cases: casesDe(fixture),
@@ -240,8 +234,7 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
       .map((mot) => mot.id);
 
     expect(plateau.critereReconnu).toBe(true);
-    expect(plateau.regleCourte).toBe(fixture.regleCourte);
-    expect(plateau.repere).toEqual(fixture.repere);
+    expect(plateau.regle).toEqual(fixture.regle);
     expect(plateau.cases.map((c) => c.id)).toEqual(attendus);
     expect(plateau.cases.find((c) => c.id === 'future-conforme')).toBeUndefined();
     expect(plateau.cases.find((c) => c.id === 'leurre')?.libelle).toBe(
@@ -254,17 +247,17 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
     }
   });
 
-  it('garde le plateau entier et le texte initial lorsque la chronologie ne peut pas être certifiée', () => {
+  it('garde le plateau entier, sans règle, lorsque la chronologie ne peut pas être certifiée', () => {
     const contenu: ContenuChemin = {
       consignes: [
         {
           id: 'c1',
-          texte: "Marche sur les images dans l'ordre de l'histoire.",
+          texte: 'Saute sur la phrase qui vient après.',
           forme: 'imperative',
           audio: null,
           depart: 'pont-un',
           parcours: ['pont-deux', 'pont-trois'],
-          motsCles: ['marche', 'images', 'ordre'],
+          motsCles: ['saute', 'phrase'],
         },
       ],
       cases: [
@@ -278,16 +271,14 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
     const plateau = preparerPlateauChemin(contenu, 0);
 
     expect(plateau.critereReconnu).toBe(false);
-    expect(plateau.regleCourte).toBe(contenu.consignes[0]?.texte);
-    expect(plateau.repere).toBeUndefined();
+    expect(plateau.regle).toBeUndefined();
     expect(plateau.cases).toEqual(contenu.cases);
   });
 
   it('reconnaît ville comme conforme à la règle négative du son de fille', () => {
     const contenu = contenuDe({
       nom: 'ville sans le son de fille',
-      texte: "Marche sur les mots où tu n'entends pas le même son que dans « fille ».",
-      regleCourte: 'Évite le son ill comme dans « fille »',
+      texte: 'Saute sur les mots sans le son de « fille ».',
       mots: [
         { id: 'depart', libelle: 'balle', classe: 'depart' },
         { id: 'cible-1', libelle: 'salle', classe: 'cible' },
@@ -309,8 +300,7 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
   it('revient au plateau complet si une cible publiée contredit le critère reconnu', () => {
     const contenu = contenuDe({
       nom: 'cible b invalide',
-      texte: 'Marche sur les mots où tu lis un b.',
-      regleCourte: 'Avec la lettre b',
+      texte: 'Saute sur les mots avec la lettre b.',
       mots: [
         { id: 'depart', libelle: 'la marche', classe: 'depart' },
         // Le constructeur met toute classe « cible » dans `parcours` : dos doit donc forcer
@@ -323,15 +313,14 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
     const plateau = preparerPlateauChemin(contenu, 0);
 
     expect(plateau.critereReconnu).toBe(false);
-    expect(plateau.regleCourte).toBe(contenu.consignes[0]?.texte);
+    expect(plateau.regle).toBeUndefined();
     expect(plateau.cases).toEqual(contenu.cases);
   });
 
   it('ne déduit jamais qu’un mot phonétique inconnu satisfait une règle négative', () => {
     const contenu = contenuDe({
       nom: 'mot inconnu en négation phonétique',
-      texte: "Marche sur les mots où tu n'entends pas le même son que dans « fille ».",
-      regleCourte: 'Sans le son de fille',
+      texte: 'Saute sur les mots sans le son de « fille ».',
       mots: [
         { id: 'depart', libelle: 'balle', classe: 'depart' },
         { id: 'cible-1', libelle: 'salle', classe: 'cible' },
@@ -343,7 +332,7 @@ describe('preparerPlateauChemin — classes sémantiques bornées', () => {
     const plateau = preparerPlateauChemin(contenu, 0);
 
     expect(plateau.critereReconnu).toBe(false);
-    expect(plateau.regleCourte).toBe(contenu.consignes[0]?.texte);
+    expect(plateau.regle).toBeUndefined();
     expect(plateau.cases).toEqual(contenu.cases);
   });
 });
@@ -361,7 +350,7 @@ describe('preparerPlateauChemin — les sept contenus publiés', () => {
     if (reference.conformes === null) {
       // Cité : l'ordre est une vraie règle, mais son oracle attend le texte-source absent.
       expect(plateau.critereReconnu).toBe(false);
-      expect(plateau.regleCourte).toBe(etape?.texte);
+      expect(plateau.regle).toBeUndefined();
       expect(plateau.cases).toEqual(contenu.cases);
       return;
     }

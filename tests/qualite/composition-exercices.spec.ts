@@ -35,7 +35,7 @@ const PRISE_PAR_MOTEUR: Readonly<Record<string, string>> = {
   // Le cercle des prises est clavier seul (`pointer-events: none`) ; le doigt atteint le
   // chemin du décor qui porte réellement la région active.
   colorie: 'path[data-region-source][data-active="oui"]',
-  eclair: 'button[data-action="pret"], button[data-option]',
+  eclair: 'button[data-option]',
   grave: '[data-plateau="clavier"] button',
   histoire: 'button[data-action="recit"], button[data-option]',
   libre: '[data-plateau="nuancier"] button[data-couleur]',

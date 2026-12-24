@@ -90,7 +90,7 @@
         },
         {
           "id": "c13",
-          "texte": "Avant la table, où est le pain ?",
+          "texte": "Où cuit le pain ?",
           "audio": null,
           "options": [
             "q13-a",
@@ -99,7 +99,7 @@
           ],
           "reponse": "q13-a",
           "motsCles": [
-            "avant",
+            "cuit",
             "où",
             "pain"
           ],

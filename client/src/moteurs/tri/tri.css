@@ -1,7 +1,8 @@
-/* Moteur `tri` — apparence propre. La disposition vient du socle (DispositionMoteur). */
-
-/* ── La scène : le décor en fond, le plateau devant ─────────────────────────────────────── */
-
+/*
+ * Moteur `tri` — nourrir les grenouilles (T88). Les places viennent de `lieux.ts`, en pour cent de
+ * l'illustration ; rien n'est mesuré ici. Les animations bougent des dessins, ou un mot que l'enfant
+ * vient de donner : jamais un mot qu'il est en train de lire.
+ */
 .tri-cadre {
   position: relative;
   inline-size: 100%;
@@ -12,303 +13,93 @@
   border-radius: var(--rayon-carte);
 }
 
-.tri-plateau {
+/* Petit écran : la page défile, la scène prend la hauteur qu'il faut aux règles écrites. */
+@media (max-width: 720px) { .tri-cadre { min-block-size: 27rem; } }
+@media (max-height: 500px) and (orientation: landscape) { .tri-cadre { min-block-size: 27rem; } }
+
+.tri-dessins, .tri-receveurs, .tri-mots { position: absolute; inset: 0; pointer-events: none; }
+.tri-receveurs { z-index: 2; }
+.tri-mots { z-index: 3; }
+
+/* ── Ce qui reçoit ──────────────────────────────────────────────────────────────────────── */
+
+.tri-dessin > span, .tri-gain > svg { display: block; inline-size: 100%; }
+.tri-dessin img, .tri-dessin svg { display: block; inline-size: 100%; transform-origin: 50% 100%; }
+.tri-dessin img[data-miroir='oui'] { transform: scaleX(-1); }
+.tri-dessin--bete { filter: drop-shadow(0 0.35rem 0.3rem rgb(20 30 60 / 35%)); }
+.tri-dessin--wagon { z-index: 1; }
+
+/* La bête grossit quand le mot est arrivé dans sa bouche, pas avant. */
+.tri-cadre[data-animations='vives'] .tri-dessin--bete { transition: inline-size 260ms ease-out 300ms; }
+.tri-miam { transform-origin: 50% 100%; animation-delay: 300ms; }
+
+.tri-gain--fruit { inline-size: 5.6%; }
+.tri-gain--livre { inline-size: 2.5%; }
+.tri-gain--caisse { inline-size: 5.6%; }
+.tri-cadre[data-animations='vives'] .tri-gain--tombe { animation: tri-tombe 420ms ease-in 220ms backwards; }
+@keyframes tri-tombe { from { translate: 0 -5rem; opacity: 0; } 30% { opacity: 1; } 80% { translate: 0 0; } 90% { translate: 0 -0.35rem; } }
+
+/* « Beurk » : la bête recrache, elle secoue la tête. */
+.tri-receveur[data-non='impaire'] .tri-dessin > span { animation: tri-non-a 440ms ease-in-out; }
+.tri-receveur[data-non='paire'] .tri-dessin > span { animation: tri-non-b 440ms ease-in-out; }
+@keyframes tri-non-a { 40%, 72% { rotate: -7deg; } 56%, 88% { rotate: 7deg; } }
+@keyframes tri-non-b { 40%, 72% { rotate: -7deg; } 56%, 88% { rotate: 7deg; } }
+
+/* La fin, moins d'une seconde : le train part, les bêtes sautent. */
+.tri-cadre[data-animations='vives'] .tri-dessins[data-fin='depart'] { animation: tri-depart 560ms ease-in 390ms forwards; }
+.tri-cadre[data-animations='vives'] .tri-dessins[data-fin='joie'] .tri-dessin--bete { animation: tri-joie 460ms ease-in-out 460ms; }
+@keyframes tri-joie { 25%, 75% { translate: 0 -0.8rem; } 50% { translate: 0 0; } }
+@keyframes tri-depart { to { translate: 130% 0; } }
+
+/* Le receveur entier se touche, règle comprise. Il finit au pied du dessin et grandit vers le haut. */
+.tri-panneau {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-block-size: var(--socle-cible);
+  border-radius: var(--rayon-carte);
+}
+.tri-panneau::after { content: ''; flex: none; block-size: var(--tri-dessin); }
+.tri-panneau.aide-cible { outline-offset: -2px; }
+
+[data-moteur='tri'] .tri-panneau > .zone-lecture {
+  max-inline-size: 100%;
+  padding: 0 0.45rem;
+  border-width: 3px;
+  box-shadow: var(--ombre-bd-appui);
+}
+/* Une règle d'un mot se met au-dessus de son dessin. */
+[data-moteur='tri'] .tri-panneau[data-regle='courte'] > .zone-lecture {
+  align-self: flex-start;
+  margin-inline-start: var(--tri-axe);
+  inline-size: max-content;
+  max-inline-size: none;
+  min-inline-size: 4.5rem;
+  translate: -50% 0;
+}
+/* Le doigt ou le clavier est dessus : c'est la règle qui s'allume, pas tout le lieu. */
+.tri-panneau:is([data-survol='oui'], :has(:focus-visible)) > .zone-lecture { outline: 5px solid var(--soleil); }
+[data-moteur='tri'] .tri-panneau .ligne-lecture { text-align: center; text-wrap: balance; }
+
+[data-moteur='tri'] [data-receptacle] {
   position: absolute;
   inset: 0;
   z-index: 1;
-  pointer-events: none;
-}
-
-/* La géométrie du plateau ne se transitionne JAMAIS. `global.css` et `composants.css` posent
-   `transition-duration: 1ms !important` sur `*` quand le mouvement est réduit ou les animations
-   éteintes ; la propriété transitionnée valant `all` par défaut, chaque position et chaque
-   taille posée en ligne glissait alors pendant 1 ms. La mesure après rendu (`useLayoutEffect`)
-   lisait la position D'AVANT, trouvait un panneau hors du cadre, et la scène basculait en grille
-   (mesuré le 12 oct. : 55 cas sur 55 en grille sous mouvement réduit, contre 26 sur 55 sans).
-   Les boutons `.cible` gardent leur propre transition (`transform`, `box-shadow`), qui n'en
-   déplace aucune boîte. */
-.tri-plateau,
-.tri-mots,
-.tri-receptacles,
-.tri-cadre [data-porte-element],
-.tri-panneau,
-.tri-panneau [data-receptacle],
-.tri-panneau [data-fente] {
-  transition-property: none;
-}
-
-/* La fente de `tri` n'est qu'un accusé de réception : typographie d'interface. `commun/fentes.css`
-   pose celle de lecture par défaut ; l'espacement redevient celui du panneau. */
-[data-moteur='tri'] .fente,
-[data-moteur='tri'] .cible.jeton-en-vol {
-  font-family: var(--font-interface);
-  font-size: var(--socle-texte-interface);
-  letter-spacing: inherit;
-  word-spacing: inherit;
-  line-height: inherit;
-}
-
-.tri-vol {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-/* Mise en scène : mots et grottes se POSENT sur le décor, à des positions dérivées et posées en
-   ligne. Les deux groupes quittent la boîte pour que ces positions se lisent dans le cadre. */
-.tri-cadre--decor .tri-mots,
-.tri-cadre--decor .tri-receptacles { display: contents; }
-
-.tri-cadre--decor [data-porte-element],
-.tri-cadre--decor .tri-panneau { position: absolute; }
-
-/* Repli en grille : paniers puis mots (décision du parent, T22), en flux dans le cadre. Le plateau est dans le flux
-   (jamais en position absolue) : sur petit écran, la scène prend la hauteur réelle du contenu. */
-.tri-cadre--grille .tri-plateau {
-  position: relative;
-  inset: auto;
-  min-block-size: 100%;
-  display: grid;
-  grid-template-rows: auto auto;
-  align-content: space-evenly;
-  gap: var(--socle-espace);
-  padding: var(--socle-espace);
-}
-
-.tri-cadre--grille .tri-mots {
-  --tri-ecart-mots: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: var(--tri-ecart-mots);
-  min-inline-size: 0;
-}
-
-/* Au plus quatre mots par rangée (photo tablette du parent : six mots en ruban à 800 px) :
-   chaque mot réserve au moins le quart de la rangée, cinq n'y entrent donc jamais. Plafonné à
-   12rem, pour que l'écran large n'en fasse pas des boutons démesurés. */
-.tri-cadre--grille .tri-mots > [data-porte-element] {
-  justify-content: center;
-  min-inline-size: min(calc((100% - 4 * var(--tri-ecart-mots)) / 4), 12rem);
-}
-
-.tri-cadre--grille .tri-receptacles {
-  /* Les paniers en haut, toujours — même en grille (T22). */
-  order: -1;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  gap: var(--socle-espace);
-  min-inline-size: 0;
-}
-
-.tri-cadre--grille .tri-panneau {
-  flex: 1 1 0;
-  min-inline-size: 0;
-  max-inline-size: 26rem;
-}
-
-/* Grille serrée (mesurée) : les marges cèdent, jamais le texte à lire ni les cibles. */
-.tri-cadre--grille[data-serre='oui'] .tri-plateau { gap: 4px; padding: 0; }
-.tri-cadre--grille[data-serre='oui'] .tri-mots { --tri-ecart-mots: 0.3rem; }
-.tri-cadre--grille[data-serre='oui'] .tri-panneau { gap: 0; padding: 0; }
-.tri-cadre--grille[data-serre='oui'] [data-receptacle] { gap: 2px; padding: 2px; }
-
-/* ── Les mots ───────────────────────────────────────────────────────────────────────────── */
-
-/* Le porteur centre le mot (R54) ; sa position est calculée et posée en ligne. */
-[data-porte-element] {
-  display: inline-flex;
-  max-inline-size: 100%;
-  pointer-events: none;
-}
-
-/* Texte à déchiffrer : police et corps de lecture du profil. */
-[data-moteur='tri'] [data-element] {
-  background-color: var(--lecture-fond, var(--parchemin));
-  color: var(--lecture-encre, var(--trait));
-  font-family: var(--lecture-famille, var(--font-lecture));
-  font-size: var(--lecture-corps, 1.5rem);
-  letter-spacing: var(--lecture-interlettrage, normal);
-  word-spacing: var(--lecture-espacement-mots, normal);
-  line-height: var(--lecture-interligne, 1.4);
-  max-inline-size: 100%;
-  padding-block: 0.25rem;
-  padding-inline: 0.9rem;
-  pointer-events: auto;
-  touch-action: none;
-}
-
-/* Le mot en main se voit — par un liseré qui ne change AUCUNE taille. Plus de gras : le mot pris
-   s'élargissait, la disposition se recalculait, et paniers et mots glissaient au moment même où le
-   doigt allait vers le panier (jusqu'à 16 éléments déplacés, 2 dépôts tactiles sur 44 perdus,
-   mesuré le 12 oct. ; garde : parcours-tri-eparpille « prendre un mot ne déplace rien »). */
-[data-moteur='tri'] [data-element][data-saisi='oui'] {
-  outline: 4px solid var(--soleil, #FFC93C);
-  outline-offset: 3px;
-}
-
-/* Rangé : il ne s'efface jamais (R14), il se calme. */
-[data-moteur='tri'] [data-element][data-range='oui'] { opacity: 0.55; }
-
-/* T81 : le mot est au panier de l'erreur. Sa place l'attend, vide ; elle garde sa taille et se touche. */
-[data-moteur='tri'] [data-porte-element][data-parti='oui'] > [data-element] {
-  border-style: dashed;
-  background-color: transparent;
-  box-shadow: none;
-  color: transparent;
-}
-
-[data-porte-element][data-parti='oui'] > [data-element] * { visibility: hidden; }
-
-/* ── Les réceptacles ────────────────────────────────────────────────────────────────────── */
-
-/* Le panneau EST la grotte : son cadre porte la couleur, le critère en est l'en-tête, et le
-   bouton de dépôt occupe le reste. */
-.tri-panneau {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.25rem;
-  min-block-size: var(--hauteur-receptacle, 0);
-  max-inline-size: 100%;
-  padding: 0.25rem;
-  border: var(--epaisseur-trait) dashed var(--trait);
-  border-radius: var(--rayon-carte);
-  background-color: color-mix(in srgb, var(--couleur-receptacle) 22%, var(--parchemin) 78%);
-  box-shadow: var(--ombre-bd-appui);
-  pointer-events: none;
-}
-
-.tri-panneau:has([data-receptacle][data-attend='oui']),
-.tri-panneau:has([data-receptacle][data-survol='oui']) {
-  border-style: solid;
-  box-shadow: var(--ombre-bd);
-}
-
-.tri-panneau:has([data-receptacle][data-survol='oui']) { background-color: var(--couleur-receptacle); }
-
-/* Le critère se lit sur le fond de la grotte, sans second cadre. */
-/* T19 : le critère porte le thème question du socle (ZoneDeLecture question). */
-
-/* T25 / E25 (18 déc.) — « les textes dans les cases comme "les mots avec la lettre f", il faut
-   revoir leur positionnement, c'est pas simple a lire ». Mesuré avant (sonde, 11 tri, 800×1100 et
-   1100×700, Andika 27 px) : critère calé à gauche, collé à la bordure (0 px de vide, jusqu'à 124 px
-   à droite), la lettre utile seule sur sa ligne (« les mots avec la lettre / v »). Le critère est
-   centré, il respire, et ses lignes s'équilibrent — corps et interligne de lecture inchangés.
-   Garde : tests/e2e/parcours-tri-etiquettes.spec.ts. */
-[data-moteur='tri'] .tri-panneau > .zone-lecture {
-  padding-block: 0;
-  padding-inline: 0.45rem;
-}
-
-[data-moteur='tri'] .tri-panneau .ligne-lecture {
-  text-align: center;
-  text-wrap: balance;
-}
-
-/* Le mot d'exemple reste dans ses guillemets : `ZoneDeLecture` pose une espace insécable après «
-   et avant » (18 déc. 2026), le contournement propre au tri n'a plus lieu d'être. */
-
-[data-moteur='tri'] [data-receptacle] {
-  display: flex;
-  flex: 1 1 auto;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-content: flex-start;
-  gap: 0.3rem;
-  inline-size: 100%;
-  /* Jamais sous une cible tactile, même pendant la première image (polices pas encore chargées). */
   min-inline-size: var(--socle-cible);
   min-block-size: var(--socle-cible);
-  padding: 0.25rem;
+  padding: 0;
   border: 0;
+  border-radius: inherit;
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
   pointer-events: auto;
 }
+[data-moteur='tri'] [data-receptacle]:focus-visible { outline: none; }
 
-/* L'enfant vise le panier, pas ses cases : il touche aussi la règle (« les mots avec la lettre a »).
-   La prise du bouton recouvre donc tout le panneau, bordure comprise (parent, 19 déc. 2026). */
-[data-moteur='tri'] [data-receptacle]::after {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--epaisseur-trait));
-}
-
-/* T81 : le mot mal rangé se lit dans le panier choisi, bordé d'orange (jamais de rouge). Hors du flux :
-   il ne change la taille de rien, et le toucher traverse jusqu'au panier. */
-.tri-mot-essaye {
-  position: absolute;
-  inset-block-end: 0.25rem;
-  inset-inline-start: 50%;
-  z-index: 2;
-  inline-size: max-content;
-  max-inline-size: calc(100% - 0.5rem);
-  max-block-size: calc(100% - 0.5rem);
-  padding: 0.15rem 0.8rem;
-  overflow: hidden;
-  transform: translateX(-50%);
-  border: 4px solid #e8740c;
-  border-radius: var(--rayon-carte);
-  background-color: #ffe3c7;
-  color: var(--lecture-encre, var(--trait));
-  font-family: var(--lecture-famille, var(--font-lecture));
-  font-size: var(--lecture-corps, 1.5rem);
-  letter-spacing: var(--lecture-interlettrage, normal);
-  word-spacing: var(--lecture-espacement-mots, normal);
-  line-height: var(--lecture-interligne, 1.4);
-  text-align: center;
-  pointer-events: none;
-}
-
-/* ── Retours ────────────────────────────────────────────────────────────────────────────── */
-
-.tri-message {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0.5rem;
-  z-index: 4;
-  inline-size: fit-content;
-  max-inline-size: min(90%, 42rem);
-  margin-inline: auto;
-  padding: 0.5rem 1rem;
-  border: 3px solid var(--trait);
-  border-radius: 999px;
-  background: var(--parchemin);
-  box-shadow: var(--ombre-bd-appui);
-  color: var(--encre, #19233f);
-  font-family: var(--font-interface);
-  font-size: var(--socle-texte-interface);
-  font-weight: 700;
-  text-align: center;
-  pointer-events: none;
-}
-
-/* Le pied : le geste attendu, en style d'interface (pas de repère d'étape : T10 / E03). */
-/* Pied compact (sans dépendre de la mesure, qui en dépend) : deux lignes au plus, serrées. */
-[data-moteur='tri'] .disposition-moteur__pied {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 0.75rem;
-}
-
-/* T19 : la consigne du geste porte le thème question du socle (fond, bord, police, corps). */
-.tri-geste {
-  justify-self: center;
-  margin: 0;
-  padding-inline: 0.75rem;
-  line-height: 1.35;
-}
-
-/* Lu par les lecteurs d'écran, jamais vu. */
-.tri-annonce {
+/* Dit aux lecteurs d'écran, jamais vu. */
+.tri-ranges {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -317,4 +108,90 @@
   white-space: nowrap;
 }
 
-.tri-annonce > p { margin: 0; }
+/* ── Le mot ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Le haut du mot est sur son point : une phrase sur deux lignes grandit vers le bas. */
+.place-du-lieu.tri-arrivee {
+  inline-size: max-content;
+  max-inline-size: min(94cqi, 100%);
+  transform: translate(-50%, 0);
+}
+.tri-voyage { display: block; }
+
+[data-moteur='tri'] .tri-mot {
+  display: block;
+  min-inline-size: 6rem;
+  max-inline-size: 100%;
+  min-block-size: var(--socle-cible);
+  padding: 0 1.2rem;
+  background-color: var(--lecture-fond, var(--parchemin));
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps, 1.5rem);
+  letter-spacing: var(--lecture-interlettrage, normal);
+  word-spacing: var(--lecture-espacement-mots, normal);
+  line-height: max(var(--lecture-interligne, 1.4) * 1em, 3.5rem);
+  text-align: center;
+  touch-action: none;
+}
+[data-moteur='tri'] button.tri-mot { pointer-events: auto; }
+[data-moteur='tri'] .tri-mot[data-livre='oui'] { border-inline-start: 18px solid #C8462F; border-radius: 6px 14px 14px 6px; }
+/* En main : un liseré, qui ne change aucune taille. */
+[data-moteur='tri'] .tri-mot[data-saisi='oui'] { outline: 4px solid var(--soleil, #FFC93C); outline-offset: 3px; }
+/* T81 : le mot essayé à tort. Orange, jamais rouge. */
+[data-moteur='tri'] .tri-mot[data-mot-essaye='oui'] { outline: 4px solid #e8740c; outline-offset: 2px; background-color: #ffe3c7; }
+
+/* Le mot est mangé (420 ms, `DUREE_AVALE_MS`) ; faux, il va et revient en une demi-seconde. */
+.tri-voyage[data-voyage='avale'] { animation: tri-avale 420ms ease-in both; }
+.tri-voyage[data-voyage='avale-ici'] { animation: tri-avale-ici 420ms ease-in both; }
+@keyframes tri-avale {
+  70% { translate: var(--tri-dx) var(--tri-dy); scale: 0.55; opacity: 1; }
+  to { translate: var(--tri-dx) var(--tri-dy); scale: 0.1; opacity: 0; }
+}
+@keyframes tri-avale-ici {
+  from { translate: var(--tri-dx) var(--tri-dy); scale: 0.8; }
+  60% { opacity: 1; }
+  to { translate: var(--tri-dx) var(--tri-dy); scale: 0.1; opacity: 0; }
+}
+.tri-voyage[data-voyage='aller-retour-impaire'] { animation: tri-recrache-a 500ms ease-in-out; }
+.tri-voyage[data-voyage='aller-retour-paire'] { animation: tri-recrache-b 500ms ease-in-out; }
+.tri-voyage[data-voyage='retour-impaire'] { animation: tri-revient-a 400ms ease-out; }
+.tri-voyage[data-voyage='retour-paire'] { animation: tri-revient-b 400ms ease-out; }
+@keyframes tri-recrache-a { 45%, 55% { translate: var(--tri-dx) var(--tri-dy); scale: 0.55; } }
+@keyframes tri-recrache-b { 45%, 55% { translate: var(--tri-dx) var(--tri-dy); scale: 0.55; } }
+@keyframes tri-revient-a { from { translate: var(--tri-dx) var(--tri-dy); scale: 0.55; } }
+@keyframes tri-revient-b { from { translate: var(--tri-dx) var(--tri-dy); scale: 0.55; } }
+
+/* ── Étroit : trois règles côte à côte, ou une seule sur cinq lignes ─────────────────────── */
+
+/* `ZoneDeLecture` pose le corps et l'interligne du profil en ligne : seul `!important` les borne ici.
+   Avec deux receveurs, la règle garde toujours le corps du profil. */
+@container lieu (max-width: 42rem) {
+  .tri-cadre[data-receveurs='3'] .tri-panneau > .zone-lecture { font-size: min(var(--lecture-corps), 3.8cqi) !important; }
+}
+@container lieu (max-width: 34rem) {
+  [data-moteur='tri'] .tri-panneau > .zone-lecture { padding-inline: 0.3rem; line-height: min(var(--lecture-interligne), 1.35) !important; }
+  /* Trop étroit pour s'écarter de sa colonne : la règle courte y reste, au milieu. */
+  [data-moteur='tri'] .tri-panneau[data-regle='courte'] > .zone-lecture { align-self: center; margin-inline-start: 0; max-inline-size: 100%; translate: none; }
+  .tri-cadre[data-receveurs='3'] .tri-panneau > .zone-lecture { font-size: min(var(--lecture-corps), 4cqi) !important; padding-inline: 1px; }
+}
+
+/* Monté seul (galerie), sans Gobi pour parler. */
+.tri-message {
+  margin: 0 auto;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 42rem);
+  padding: 0.4rem 1rem;
+  border: 3px solid var(--trait);
+  border-radius: 999px;
+  background: var(--parchemin);
+  color: var(--encre, #19233f);
+  font-family: var(--font-interface);
+  font-size: var(--socle-texte-interface);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tri-voyage, .tri-gain--tombe, .tri-dessins, .tri-dessin--bete, .tri-receveur .tri-dessin > span { animation: none !important; transition: none !important; }
+}

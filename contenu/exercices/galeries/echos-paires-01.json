@@ -15,19 +15,19 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Touche bain, puis pain. Touche ensuite bas, puis pas.",
+          "texte": "Quels mots se ressemblent ? Relie-les.",
           "forme": "imperative",
           "audio": null,
           "aApparier": ["paire-bain", "paire-bas"],
-          "motsCles": ["touche", "bain", "pain", "bas", "pas"]
+          "motsCles": ["mots", "ressemblent", "relie"]
         },
         {
           "id": "c2",
-          "texte": "Touche boule, puis poule. Touche ensuite bol, puis pot.",
+          "texte": "Quels mots se ressemblent ? Relie-les.",
           "forme": "imperative",
           "audio": null,
           "aApparier": ["paire-boule", "paire-bol"],
-          "motsCles": ["touche", "boule", "poule", "bol", "pot"]
+          "motsCles": ["mots", "ressemblent", "relie"]
         }
       ],
       "cartes": [

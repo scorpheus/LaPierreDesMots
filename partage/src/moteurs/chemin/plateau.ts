@@ -10,19 +10,30 @@
 
 import type { CaseChemin, ContenuChemin } from './types.js';
 
+/** Un mot de comparaison et le groupe de lettres qui y porte le son cherché : « trou », « ou ». */
+export interface RepereDeSon {
+  readonly mot: string;
+  readonly groupe: string;
+}
+
+/** Ce que l'enfant cherche : une lettre ou un son, présent ou absent. */
+export interface RegleDuChemin {
+  readonly lettre?: string;
+  readonly repere?: RepereDeSon;
+  /** « sans » : les bons mots sont ceux qui n'ont pas la lettre, ou pas le son. */
+  readonly inverse: boolean;
+}
+
 export interface PlateauCheminPrepare {
   readonly cases: readonly CaseChemin[];
-  readonly regleCourte: string;
   readonly critereReconnu: boolean;
-  /** Mot de comparaison et graphème sonore à souligner dans l'interface. */
-  readonly repere?: { readonly mot: string; readonly groupe: string; readonly son: string };
+  /** Absente quand la phrase n'est pas reconnue : l'ordre d'une histoire, par exemple. */
+  readonly regle?: RegleDuChemin;
 }
 
 type VerdictCritere = boolean | null;
 
-interface CriterePlateau {
-  readonly regleCourte: string;
-  readonly repere?: { readonly mot: string; readonly groupe: string; readonly son: string };
+interface CriterePlateau extends RegleDuChemin {
   classer(libelle: string): VerdictCritere;
 }
 
@@ -30,14 +41,8 @@ function normaliser(libelle: string): string {
   return libelle.trim().toLocaleLowerCase('fr-FR');
 }
 
-function critereLettre(lettre: string, inverse: boolean, regleCourte: string): CriterePlateau {
-  return {
-    regleCourte,
-    classer(libelle): VerdictCritere {
-      const contient = normaliser(libelle).includes(lettre);
-      return inverse ? !contient : contient;
-    },
-  };
+function critereLettre(lettre: string, inverse: boolean): CriterePlateau {
+  return { lettre, inverse, classer: (libelle) => normaliser(libelle).includes(lettre) !== inverse };
 }
 
 /**
@@ -45,16 +50,16 @@ function critereLettre(lettre: string, inverse: boolean, regleCourte: string): C
  * de sûreté qui empêche de cacher une bonne réponse ajoutée plus tard sans visa phonologique.
  */
 function critereSon(
-  regleCourte: string,
-  repere: { readonly mot: string; readonly groupe: string; readonly son: string },
+  repere: RepereDeSon,
+  inverse: boolean,
   conformes: readonly string[],
   contraires: readonly string[],
 ): CriterePlateau {
   const oui = new Set(conformes.map(normaliser));
   const non = new Set(contraires.map(normaliser));
   return {
-    regleCourte,
     repere,
+    inverse,
     classer(libelle): VerdictCritere {
       const mot = normaliser(libelle);
       if (oui.has(mot)) return true;
@@ -86,73 +91,22 @@ export function sonDeReference(libelle: string): string | null {
   return SON_DE.get(normaliser(libelle)) ?? null;
 }
 
-const CRITERES_PAR_TEXTE: ReadonlyMap<string, CriterePlateau> = new Map([
-  ['Suis le chemin des mots avec la lettre a.', critereLettre('a', false, 'Avec la lettre a')],
-  ['Suis le chemin des mots avec la lettre i.', critereLettre('i', false, 'Avec la lettre i')],
-  ['Suis le chemin des mots avec la lettre o.', critereLettre('o', false, 'Avec la lettre o')],
-  ['Suis le chemin des mots avec la lettre u.', critereLettre('u', false, 'Avec la lettre u')],
-  ['Marche sur les mots qui ont un s.', critereLettre('s', false, 'Avec la lettre s')],
-  ["Marche sur les mots qui n'ont pas de s.", critereLettre('s', true, 'Sans la lettre s')],
-  ['Marche aussi sur les mots qui ont un s.', critereLettre('s', false, 'Avec la lettre s')],
-  ['Marche sur les mots où tu lis un b.', critereLettre('b', false, 'Avec la lettre b')],
-  ['Marche sur les mots où tu lis un d.', critereLettre('d', false, 'Avec la lettre d')],
-  ['Marche sur les autres mots où tu lis un b.', critereLettre('b', false, 'Avec la lettre b')],
-  ['Marche sur les derniers mots où tu lis un d.', critereLettre('d', false, 'Avec la lettre d')],
-  [
-    'Marche sur les mots où tu entends le même son que dans « trou ».',
-    critereSon('Cherche le son ou comme dans « trou »', { mot: 'trou', groupe: 'ou', son: 'ou' }, MARAIS_OU, MARAIS_OI),
-  ],
-  [
-    'Marche sur les autres mots où tu entends le même son que dans « trou ».',
-    critereSon('Cherche le son ou comme dans « trou »', { mot: 'trou', groupe: 'ou', son: 'ou' }, MARAIS_OU, MARAIS_OI),
-  ],
-  [
-    'Marche sur les mots où tu entends le même son que dans « noir ».',
-    critereSon('Cherche le son oi comme dans « noir »', { mot: 'noir', groupe: 'oi', son: 'oi' }, MARAIS_OI, MARAIS_OU),
-  ],
-  [
-    'Marche sur les mots où tu entends le même son que dans « main ».',
-    critereSon('Cherche le son in comme dans « main »', { mot: 'main', groupe: 'ain', son: 'in' }, MARAIS_IN, MARAIS_ON),
-  ],
-  [
-    'Marche sur les autres mots où tu entends le même son que dans « main ».',
-    critereSon('Cherche le son in comme dans « main »', { mot: 'main', groupe: 'ain', son: 'in' }, MARAIS_IN, MARAIS_ON),
-  ],
-  [
-    'Marche sur les mots où tu entends le même son que dans « pont ».',
-    critereSon('Cherche le son on comme dans « pont »', { mot: 'pont', groupe: 'on', son: 'on' }, MARAIS_ON, MARAIS_IN),
-  ],
-  [
-    'Marche sur les mots où tu entends le même son que dans « fille ».',
-    critereSon(
-      'Cherche le son ill comme dans « fille »',
-      { mot: 'fille', groupe: 'ill', son: 'ill' },
-      VOLCAN_ILL,
-      [...VOLCAN_SANS_ILL, 'ville'],
-    ),
-  ],
-  [
-    "Marche sur les mots où tu n'entends pas le même son que dans « fille ».",
-    critereSon(
-      'Évite le son ill comme dans « fille »',
-      { mot: 'fille', groupe: 'ill', son: 'ill' },
-      [...VOLCAN_SANS_ILL, 'ville'],
-      VOLCAN_ILL,
-    ),
-  ],
-  [
-    'Marche sur les mots où tu entends le même son que dans « montagne ».',
-    critereSon(
-      'Cherche le son gn comme dans « montagne »',
-      { mot: 'montagne', groupe: 'gn', son: 'gn' },
-      VOLCAN_GN,
-      [...VOLCAN_ILL, ...VOLCAN_L, 'ville'],
-    ),
-  ],
+/** Les phrases des exercices livrés, mot pour mot (T88) : une phrase inconnue ne certifie rien. */
+const CRITERES_PAR_TEXTE: ReadonlyMap<string, CriterePlateau> = new Map<string, CriterePlateau>([
+  ...['a', 'i', 'o', 'u', 's', 'b', 'd'].map((lettre) =>
+    [`Saute sur les mots avec la lettre ${lettre}.`, critereLettre(lettre, false)] as const),
+  ['Saute sur les mots sans la lettre s.', critereLettre('s', true)],
+  ['Saute sur les mots avec le son de « trou ».', critereSon({ mot: 'trou', groupe: 'ou' }, false, MARAIS_OU, MARAIS_OI)],
+  ['Saute sur les mots avec le son de « noir ».', critereSon({ mot: 'noir', groupe: 'oi' }, false, MARAIS_OI, MARAIS_OU)],
+  ['Saute sur les mots avec le son de « main ».', critereSon({ mot: 'main', groupe: 'ain' }, false, MARAIS_IN, MARAIS_ON)],
+  ['Saute sur les mots avec le son de « pont ».', critereSon({ mot: 'pont', groupe: 'on' }, false, MARAIS_ON, MARAIS_IN)],
+  ['Saute sur les mots avec le son de « fille ».', critereSon({ mot: 'fille', groupe: 'ill' }, false, VOLCAN_ILL, [...VOLCAN_SANS_ILL, 'ville'])],
+  ['Saute sur les mots sans le son de « fille ».', critereSon({ mot: 'fille', groupe: 'ill' }, true, [...VOLCAN_SANS_ILL, 'ville'], VOLCAN_ILL)],
+  ['Saute sur les mots avec le son de « montagne ».', critereSon({ mot: 'montagne', groupe: 'gn' }, false, VOLCAN_GN, [...VOLCAN_ILL, ...VOLCAN_L, 'ville'])],
 ]);
 
-function repli(contenu: ContenuChemin, texte: string): PlateauCheminPrepare {
-  return { cases: contenu.cases, regleCourte: texte, critereReconnu: false };
+function repli(contenu: ContenuChemin): PlateauCheminPrepare {
+  return { cases: contenu.cases, critereReconnu: false };
 }
 
 export function preparerPlateauChemin(
@@ -160,16 +114,16 @@ export function preparerPlateauChemin(
   indexEtape: number,
 ): PlateauCheminPrepare {
   const etape = contenu.consignes[indexEtape];
-  if (etape === undefined) return repli(contenu, '');
+  if (etape === undefined) return repli(contenu);
 
   const critere = CRITERES_PAR_TEXTE.get(etape.texte);
-  if (critere === undefined) return repli(contenu, etape.texte);
+  if (critere === undefined) return repli(contenu);
 
   const classifications = contenu.cases.map((caseChemin) => ({
     caseChemin,
     conforme: critere.classer(caseChemin.libelle),
   }));
-  if (classifications.some(({ conforme }) => conforme === null)) return repli(contenu, etape.texte);
+  if (classifications.some(({ conforme }) => conforme === null)) return repli(contenu);
 
   const conformeParId = new Map(
     classifications.map(({ caseChemin, conforme }) => [caseChemin.id, conforme]),
@@ -178,7 +132,7 @@ export function preparerPlateauChemin(
     // Une cible contradictoire ne doit jamais hériter du sceau « critère reconnu » uniquement
     // parce que son id appartient au segment : on conserve alors le plateau original, visible
     // à la relecture plutôt que de cacher un défaut de contenu.
-    return repli(contenu, etape.texte);
+    return repli(contenu);
   }
 
   const segment = new Set([etape.depart, ...etape.parcours]);
@@ -195,8 +149,11 @@ export function preparerPlateauChemin(
         ...caseChemin,
         voisines: caseChemin.voisines.filter((id) => idsVisibles.has(id)),
       })),
-    regleCourte: critere.regleCourte,
     critereReconnu: true,
-    repere: critere.repere,
+    regle: {
+      inverse: critere.inverse,
+      ...(critere.lettre === undefined ? {} : { lettre: critere.lettre }),
+      ...(critere.repere === undefined ? {} : { repere: critere.repere }),
+    },
   };
 }

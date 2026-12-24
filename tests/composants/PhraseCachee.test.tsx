@@ -1,5 +1,6 @@
 /**
- * T83 — lire, cacher, refaire, revoir, puis voir sa phrase. Le vrai exercice, le vrai réducteur.
+ * T83 — lire, cacher, refaire, revoir, puis voir sa phrase ; T88 — chaque morceau posé change l'image.
+ * Le vrai exercice, le vrai réducteur.
  * Les minuteries sont simulées : aucune attente réelle.
  */
 import { readFileSync } from 'node:fs';
@@ -35,7 +36,7 @@ let etatCourant: EtatPhrase;
 const dites: (string | null)[] = [];
 const recevoir = (texte: string | null): void => { dites.push(texte); };
 
-function Harnais({ contenu, avecGobi }: { readonly contenu: ContenuPhrase; readonly avecGobi: boolean }): ReactElement {
+function Harnais({ contenu, avecGobi, calme }: { readonly contenu: ContenuPhrase; readonly avecGobi: boolean; readonly calme: boolean }): ReactElement {
   const [etat, setEtat] = useState<EtatPhrase>(() => moteurPhrase.creerEtat({ contenu, habillage, alea, horloge }));
   etatCourant = etat;
   const emettre = useCallback((action: ActionPhrase) => {
@@ -45,7 +46,7 @@ function Harnais({ contenu, avecGobi }: { readonly contenu: ContenuPhrase; reado
   const jeu = (
     <>
       <button type="button" data-harnais="aide" onClick={() => { emettre({ type: 'demanderAide' }); }} />
-      <MoteurPhrase contenu={contenu} habillage={habillage} etat={etat} emettre={emettre} services={services} animationsDesactivees />
+      <MoteurPhrase contenu={contenu} habillage={habillage} etat={etat} emettre={emettre} services={services} animationsDesactivees={calme} />
     </>
   );
   return avecGobi ? <FournisseurExplicationRefus recevoir={recevoir}>{jeu}</FournisseurExplicationRefus> : jeu;
@@ -81,8 +82,11 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-const monter = (contenu = FORET, avecGobi = false): HTMLElement =>
-  render(<Harnais contenu={contenu} avecGobi={avecGobi} />).container;
+const monter = (contenu = FORET, avecGobi = false, calme = true): HTMLElement =>
+  render(<Harnais contenu={contenu} avecGobi={avecGobi} calme={calme} />).container;
+/** Ce qu'on voit dans l'image, du plus loin au plus près. */
+const acteurs = (racine: HTMLElement): (string | null)[] =>
+  [...racine.querySelectorAll('[data-etat-acteur="la"]')].map((e) => e.getAttribute('data-acteur'));
 
 describe('T83 — la phrase se lit, se cache, se refait', () => {
   it('montre d’abord la phrase, sans un seul mot à prendre', () => {
@@ -132,39 +136,65 @@ describe('T83 — la phrase se lit, se cache, se refait', () => {
     expect(dites.at(-1)).toBeNull();
   });
 
-  it('la phrase finie se regarde avec ses dessins, puis la suivante s’ouvre à lire', () => {
+  it('T88 : chaque morceau bien posé change l’image, un morceau mal posé la laisse et le lieu secoue', () => {
+    const racine = monter(FORET, true, false);
+    toucher(racine, '[data-action="phrase-lue"]');
+    const ordre = FORET.consignes[0]?.ordre ?? [];
+    expect(acteurs(racine)).toEqual([]);
+    poser(racine, ordre[1] ?? '', 0);
+    expect(acteurs(racine), 'une erreur ne montre rien').toEqual([]);
+    expect(un(racine, '[data-secousse]').dataset['secousse']).not.toBe('non');
+    attendre(510);
+    expect(un(racine, '[data-secousse]').dataset['secousse']).toBe('non');
+    poser(racine, ordre[0] ?? '', 0);
+    expect(acteurs(racine)).toEqual(['sapin']);
+    poser(racine, ordre[1] ?? '', 1);
+    expect(acteurs(racine)).toEqual(['sapin', 'a', 'b']);
+    poser(racine, ordre[2] ?? '', 2);
+    expect(un(racine, '[data-acteur="nid"]').dataset['aspect']).toBe('gris');
+    poser(racine, ordre[3] ?? '', 3);
+    expect(un(racine, '[data-acteur="nid"]').dataset['aspect']).toBe('couleur');
+  });
+
+  it('la phrase finie se regarde avec son image entière, puis la suivante s’ouvre à lire', () => {
     const racine = monter();
     toucher(racine, '[data-action="phrase-lue"]');
     (FORET.consignes[0]?.ordre ?? []).forEach((id, rang) => { poser(racine, id, rang); });
     expect(moment(racine)).toBe('regarder');
-    expect(racine.textContent).toContain('Regarde ta phrase.');
-    expect(racine.querySelectorAll('[data-tableau-phrase="oui"] image').length).toBe(FORET.consignes[0]?.tableau?.dessins.length);
+    expect(racine.textContent).toContain('Lis toute la phrase.');
+    expect(un(racine, '[data-fentes="phrase"]').textContent).toContain('de feuilles.');
+    expect(acteurs(racine)).toEqual(['sapin', 'a', 'b', 'nid']);
     attendre(3000);
     expect(moment(racine)).toBe('lire');
-    expect(racine.querySelector('[data-tableau-phrase="oui"]')).toBeNull();
+    expect(acteurs(racine), 'la phrase suivante part d’une image neuve').toEqual([]);
     expect(racine.querySelector('[data-phrase-a-lire] [aria-label*="Est-ce que les ours"]')).not.toBeNull();
   });
 
-  it('la dernière phrase se regarde aussi : l’exercice ne finit qu’après', () => {
-    // La dernière phrase, ici, n'a pas de dessin.
-    const sansDessin: ContenuPhrase = { ...FORET, consignes: FORET.consignes.map((consigne, rang) => {
-      const { tableau, ...reste } = consigne;
-      return rang === FORET.consignes.length - 1 || tableau === undefined ? reste : { ...reste, tableau };
-    }) };
-    const racine = monter(sansDessin);
-    for (const consigne of sansDessin.consignes) {
+  it('« La suite » passe tout de suite : personne n’attend la fin de l’image', () => {
+    const racine = monter();
+    toucher(racine, '[data-action="phrase-lue"]');
+    (FORET.consignes[0]?.ordre ?? []).forEach((id, rang) => { poser(racine, id, rang); });
+    toucher(racine, '[data-action="phrase-suite"]');
+    expect(moment(racine)).toBe('lire');
+    expect(racine.querySelector('[data-action="phrase-suite"]')).toBeNull();
+  });
+
+  it('la dernière phrase se regarde aussi : la récompense attend `data-finale`', () => {
+    const racine = monter();
+    for (const consigne of FORET.consignes) {
       toucher(racine, '[data-action="phrase-lue"]');
       consigne.ordre.forEach((id, rang) => { poser(racine, id, rang); });
-      if (consigne === sansDessin.consignes.at(-1)) {
-        expect(etatCourant.termineMs).toBeNull();
-        expect(moment(racine)).toBe('regarder');
+      expect(moment(racine)).toBe('regarder');
+      expect(racine.querySelector('[data-finale="en-cours"]'), consigne.phrase).not.toBeNull();
+      if (consigne === FORET.consignes.at(-1)) {
+        // Le résultat est écrit tout de suite ; l'écran, lui, montre encore la phrase et son image.
+        expect(etatCourant.termineMs).not.toBeNull();
         expect(un(racine, '[data-fentes="phrase"]').textContent).toContain('rouges et jaunes');
-        // Sans dessin pour cette phrase, Gobi ne promet pas une image.
-        expect(racine.textContent).toContain('Lis ta phrase.');
+        expect(acteurs(racine)).toEqual(['fond1', 'fond2', 'arbres']);
       }
       attendre(3000);
+      expect(racine.querySelector('[data-finale="en-cours"]')).toBeNull();
     }
-    expect(etatCourant.termineMs).not.toBeNull();
     expect(moteurPhrase.resume(etatCourant)).toMatchObject({ nbErreurs: 0, reussi: true });
   });
 
@@ -175,10 +205,17 @@ describe('T83 — la phrase se lit, se cache, se refait', () => {
     expect(un(racine, '[data-action="phrase-lue"]').className).toContain('aide-cible');
   });
 
-  it('les six exercices validés gardent leur phrase affichée', () => {
-    const racine = monter(contenuDe('clairiere/guirlande-phrase-01.json'));
+  it('les six exercices validés gardent leur phrase affichée, et leur image se regarde aussi', () => {
+    const chat = contenuDe('clairiere/guirlande-phrase-01.json');
+    const racine = monter(chat);
     expect(racine.querySelector('[data-action="phrase-lue"]')).toBeNull();
     expect(racine.querySelector('[data-moment]')).toBeNull();
     expect(motsVisibles(racine)).toBe(true);
+    (chat.consignes[0]?.ordre ?? []).forEach((id, rang) => { poser(racine, id, rang); });
+    expect(un(racine, '[data-moment-phrase]').dataset['momentPhrase']).toBe('regarder');
+    expect(un(racine, '[data-plateau="modele"]').textContent).toContain('chat');
+    expect(un(racine, '[data-acteur="chat"]').dataset['aspect']).toBe('noir');
+    attendre(3000);
+    expect(un(racine, '[data-moment-phrase]').dataset['momentPhrase']).toBe('refaire');
   });
 });

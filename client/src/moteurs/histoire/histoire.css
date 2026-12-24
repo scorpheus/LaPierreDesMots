@@ -21,7 +21,7 @@
 .histoire__grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, max-content) max-content minmax(var(--socle-image-min), 1fr);
+  grid-template-rows: minmax(0, max-content) max-content minmax(var(--socle-image-min), 1fr) max-content;
   gap: var(--socle-espace);
   inline-size: 100%;
   block-size: 100%;
@@ -80,6 +80,8 @@
 /* Les réponses : le texte à déchiffrer prend le réglage de lecture du profil. */
 .histoire__option {
   max-inline-size: 100%;
+  /* L'interligne du profil suffit à l'aérer. */
+  padding: 0 0.9rem;
   white-space: normal;
   overflow-wrap: anywhere;
   font-family: var(--lecture-famille, var(--font-lecture));
@@ -111,20 +113,15 @@
   border-radius: var(--rayon-carte);
 }
 
-/* ── Le récit long : le décor s'efface, le récit se lit en pages ──────────────────────────
- * Lot histoire-longue (18 déc. 2026). Règle 1 du parent : tout tient dans l'écran, un texte
- * n'est jamais rogné, on découpe avant de défiler. Quand le récit ne tient pas au-dessus de la
- * question, décor gardé (mesuré : 305 à 454 px cachés pour les récits d'environ 500 caractères),
- * `MoteurHistoire` pose `data-recit-long` : le décor disparaît tant que le récit est ouvert, le
- * récit prend toute la hauteur que la question et les réponses laissent, et il se découpe en
- * pages mesurées (`pages-recit.ts`). Les flèches de page sont à droite du texte, « page
- * suivante » en bas, là où l'on tourne la page d'un livre.
+/* ── Le récit long : il se lit en pages, et le décor garde sa place ────────────────────────
+ * Règle 1 du parent : tout tient dans l'écran, un texte n'est jamais rogné, on découpe avant de défiler.
+ * Quand le récit ne tient pas au-dessus de la question, `MoteurHistoire` pose `data-recit-long` et le
+ * découpe en pages mesurées (`pages-recit.ts`). Depuis T88 le décor RESTE : c'est là que la réponse se joue.
+ * Les flèches sont à droite du texte, « page suivante » en bas, là où l'on tourne la page d'un livre.
  */
 .histoire__grille[data-recit-long='oui'] {
-  grid-template-rows: minmax(0, 1fr) max-content;
+  grid-template-rows: minmax(0, 1fr) max-content minmax(clamp(150px, 27cqb, 270px), max-content) max-content;
 }
-
-.histoire__grille[data-recit-long='oui'] .histoire__decor { display: none; }
 
 .histoire__recit[data-recit-long='oui'] {
   position: relative;
@@ -179,54 +176,73 @@
   pointer-events: none;
 }
 
-/* ── Le pied : relire l'histoire et le message ─────────────────────────────────────────── */
+/* ── Relire l'histoire, et le message quand Gobi n'est pas là ─────────────────────────────────────────── */
 
 .histoire__controles {
   display: grid;
   justify-items: start;
+  align-content: end;
   gap: var(--socle-espace);
 }
 
 .histoire__message { margin: 0; min-block-size: 1.5em; }
 
-/* Scène large (paysage) : sous le récit, la question sur toute la largeur (elle tient alors sur
-   une ligne), puis les réponses à gauche et le décor à droite. En portrait, tout s'empile. */
-@container scene (aspect-ratio > 1.15) {
+/* Tablettes, debout ou couchées : le récit, puis la question sur toute la largeur (elle tient alors sur une ligne) ;
+   dessous, les réponses et le bouton à gauche, et le lieu à droite sur toute la hauteur qui reste (T88 :
+   c'est là que l'histoire se joue). Sur un téléphone debout, tout s'empile. */
+@container scene ((aspect-ratio > 1.15) or (inline-size > 620px)) {
   .histoire__grille {
-    grid-template-columns: minmax(0, 3fr) minmax(var(--socle-image-min), 2fr);
-    grid-template-rows: minmax(0, max-content) max-content minmax(max-content, 1fr);
+    grid-template-columns: minmax(0, 9fr) minmax(var(--socle-image-min), 11fr);
+    grid-template-rows: minmax(0, max-content) max-content minmax(max-content, 1fr) max-content;
   }
 
   .histoire__bloc-question { display: contents; }
   .histoire__recit { grid-column: 1 / -1; grid-row: 1; }
   .histoire__question { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
   .histoire__options { grid-column: 1; grid-row: 3; align-self: start; }
-  .histoire__decor { grid-column: 2; grid-row: 3; }
+  .histoire__controles { grid-column: 1; grid-row: 4; }
+  .histoire__decor { grid-column: 2; grid-row: 3 / 5; }
+
+  .histoire__grille[data-recit-long='oui'] { grid-template-rows: minmax(0, 1fr) max-content max-content max-content; }
+  .histoire__grille[data-recit-long='oui'] .histoire__decor { min-block-size: clamp(205px, 38cqb, 320px); }
 }
 
-/* Récit long en scène large : le décor parti, les réponses prennent toute la largeur sous la
-   question (sinon un trou resterait à droite). Même spécificité que la règle en portrait, et
-   après elle : c'est celle-ci qui gagne en paysage. */
+/* Couchée, avec un récit long, chaque ligne compte : le bouton passe au bout de la question,
+   et les réponses l'une sous l'autre prennent juste la largeur de la plus longue. */
 @container scene (aspect-ratio > 1.15) {
   .histoire__grille[data-recit-long='oui'] {
+    grid-template-columns: minmax(0, max-content) minmax(100px, 1fr) max-content;
     grid-template-rows: minmax(0, 1fr) max-content max-content;
   }
-
-  .histoire__grille[data-recit-long='oui'] .histoire__options { grid-column: 1 / -1; }
+  .histoire__grille[data-recit-long='oui'] .histoire__question { grid-column: 1 / 3; }
+  .histoire__grille[data-recit-long='oui'] .histoire__controles { grid-column: 3; grid-row: 2; align-content: center; }
+  .histoire__grille[data-recit-long='oui'] .histoire__controles > button { max-inline-size: 7.5rem; padding: 0 0.6rem; white-space: normal; line-height: 1.2; }
+  .histoire__grille[data-recit-long='oui'] .histoire__options { flex-direction: column; flex-wrap: nowrap; min-inline-size: 15rem; }
+  .histoire__grille[data-recit-long='oui'] .histoire__decor { grid-column: 2 / 4; grid-row: 3; min-block-size: 205px; }
+  .histoire__recit[data-recit-long='oui'] { padding-block: 0.3rem; }
 }
 
 /* T46 (parent, 19 déc. 2026) : « l'image reste petite, elle prend pas toute la place en dessous,
-   parce qu'elle pourrait ». L'histoire cachée rend sa place au dessin, sous la question. */
+   parce qu'elle pourrait ». L'histoire cachée rend sa place au dessin. */
 .histoire__grille[data-recit-cache='oui'] {
-  grid-template-rows: max-content minmax(var(--socle-image-min), 1fr);
+  grid-template-rows: max-content minmax(var(--socle-image-min), 1fr) max-content;
 }
 
-/* En paysage, les réponses restent à gauche et le dessin prend la plus grande colonne. */
+/* Couchée, les réponses restent à gauche et le dessin prend la plus grande colonne. */
 @container scene (aspect-ratio > 1.15) {
   .histoire__grille[data-recit-cache='oui'] { grid-template-columns: minmax(0, 2fr) minmax(var(--socle-image-min), 3fr); }
   .histoire__grille[data-recit-cache='oui'] .histoire__question { grid-row: 1; }
-  .histoire__grille[data-recit-cache='oui'] .histoire__options { grid-row: 2; align-self: center; }
-  .histoire__grille[data-recit-cache='oui'] .histoire__decor { grid-row: 2; }
+  .histoire__grille[data-recit-cache='oui'] .histoire__options { grid-row: 2; }
+  .histoire__grille[data-recit-cache='oui'] .histoire__controles { grid-row: 3; }
+  .histoire__grille[data-recit-cache='oui'] .histoire__decor { grid-row: 2 / 4; }
+}
+
+/* Debout, il prend toute la largeur, sous les réponses. */
+@container scene (aspect-ratio <= 1.15) {
+  .histoire__grille[data-recit-cache='oui'] { grid-template-columns: minmax(0, 1fr); }
+  .histoire__grille[data-recit-cache='oui'] .histoire__bloc-question { display: grid; }
+  .histoire__grille[data-recit-cache='oui'] :is(.histoire__question, .histoire__options, .histoire__controles) { grid-column: 1; grid-row: auto; }
+  .histoire__grille[data-recit-cache='oui'] .histoire__decor { grid-column: 1; grid-row: 2; }
 }
 
 /* ── La phrase à relire (T82, 23 déc. 2026) ───────────────────────────────────────────────
@@ -237,30 +253,40 @@
   box-shadow: 0 3px 0 #e79a00;
 }
 
-/* ── Les dessins des bonnes réponses ──────────────────────────────────────────────────────
-   Le cadre intérieur a la forme de l'image du décor (1536 × 1024) et la même place qu'elle. */
-.histoire__dessins {
-  position: absolute;
-  inset: 0;
-  container-type: size;
-  pointer-events: none;
-}
+/* La phrase où la réponse se lisait, le temps de la scène. */
+.histoire__recit [data-bien-lu='oui'] { background-color: #c5f0dc; box-shadow: 0 3px 0 #2f9a6b; }
 
-.histoire__dessins-cadre {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  inline-size: min(100cqi, 150cqb);
-  aspect-ratio: 3 / 2;
-}
+/* ── Les réponses : l'erreur est orange et brève, la bonne est verte ─────────────────────── */
+.histoire__option[data-refusee='oui'] { border-color: #e8740c; background-color: #ffe3c7; }
+.histoire__option[data-juste='oui'] { background-color: #8be3bb; opacity: 1; }
+.histoire__option:disabled:not([data-juste='oui']) { opacity: 0.45; }
 
-.histoire__dessins-cadre > img { position: absolute; transform: translateX(-50%); }
+/* ── La scène jouée : la réponse du lieu, puis les personnages, posés sur l'illustration ──── */
+.histoire__scene-jouee, .histoire__scene-jouee > svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.histoire__scene-jouee > img { position: absolute; transform: translateX(-50%); filter: drop-shadow(0 4px 3px rgb(0 0 0 / 40%)); }
+/* Au théâtre, tout ce qui passe sur le drap est une ombre. */
+.histoire__scene-jouee[data-reponse-du-lieu='theatre'] > img { filter: brightness(0) opacity(0.72); }
+.histoire-grandit { transform-origin: 0 0; }
+
+/* Téléphone : la page défile, et le lieu garde ses proportions sur toute sa largeur. */
+@media (max-width: 600px), (max-height: 500px) {
+  .histoire__decor { aspect-ratio: 3 / 2; inline-size: 100%; align-self: start; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .histoire__dessins-cadre > img[data-animations='vives'] { animation: histoire-dessin 450ms ease-out both; }
+  .histoire__scene-jouee[data-animations='vives'] > img[data-vient='oui'] { animation: histoire-vient 700ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  [data-animations='vives'] .histoire-nait { animation: lieu-nait 620ms cubic-bezier(0.3, 1.5, 0.5, 1) both; transform-box: fill-box; transform-origin: center; }
+  [data-animations='vives'] .histoire-grandit { transition: transform 700ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+  [data-animations='vives'] .histoire-lueur { transition: opacity 700ms ease-out; }
+  /* Le feu bouge à peine : il est à côté d'un texte à lire (T88 : rien ne bouge DANS le texte). */
+  [data-animations='vives'] .histoire-flamme { animation: histoire-flamme 2.4s ease-in-out infinite; transform-origin: 0 0; }
+  .histoire__decor[data-finale='en-cours'] .histoire__scene-jouee[data-animations='vives'] > img { animation: histoire-salut 640ms ease-in-out 700ms 2; }
 }
 
-@keyframes histoire-dessin {
-  from { opacity: 0; transform: translate(-50%, -12%); }
+@keyframes histoire-vient {
+  from { opacity: 0; transform: translate(-50%, -14%) scale(0.7); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
+@keyframes histoire-flamme { 50% { transform: scale(0.95, 1.05); } }
+/* La fin : tous les personnages de l'histoire saluent. */
+@keyframes histoire-salut { 50% { transform: translate(-50%, -12%); } }

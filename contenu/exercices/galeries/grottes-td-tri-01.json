@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche les mots avec la lettre t.",
+          "texte": "Lis-tu un t ou un d ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,16 +32,13 @@
             "mot-tigre"
           ],
           "motsCles": [
-            "range",
-            "gauche",
-            "les",
-            "mots",
-            "avec"
+            "choisis",
+            "grotte"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite les mots avec la lettre d.",
+          "texte": "Lis-tu un t ou un d ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -49,16 +46,13 @@
             "mot-domino"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "les",
-            "mots",
-            "avec"
+            "choisis",
+            "grotte"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range aussi à gauche les mots avec la lettre t.",
+          "texte": "Lis-tu un t ou un d ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -66,16 +60,13 @@
             "mot-tapis"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "gauche",
-            "les",
-            "mots"
+            "choisis",
+            "grotte"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi à droite les mots avec la lettre d.",
+          "texte": "Lis-tu un t ou un d ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -83,16 +74,13 @@
             "mot-drapeau"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "droite",
-            "les",
-            "mots"
+            "choisis",
+            "grotte"
           ]
         },
         {
           "id": "c5",
-          "texte": "La lettre t ou la lettre d ? Range.",
+          "texte": "Lis-tu un t ou un d ? Choisis la grotte.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -100,15 +88,15 @@
             "mot-dos"
           ],
           "motsCles": [
-            "lettre",
-            "range"
+            "choisis",
+            "grotte"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "grotte-gauche",
-          "libelle": "la grotte de gauche",
+          "libelle": "la grotte",
           "critere": "les mots avec la lettre t",
           "zone": [
             [
@@ -131,7 +119,7 @@
         },
         {
           "id": "grotte-droite",
-          "libelle": "la grotte de droite",
+          "libelle": "la grotte",
           "critere": "les mots avec la lettre d",
           "zone": [
             [

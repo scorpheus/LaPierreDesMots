@@ -46,7 +46,6 @@
   animation: compagnon-sprite-huit-poses 2.6s steps(1, end) infinite;
 }
 
-
 .compagnon-portrait--aide {
   inline-size: 4rem;
   block-size: 4rem;
@@ -191,57 +190,6 @@
 .cible:focus-visible {
   outline: var(--epaisseur-trait) solid var(--soleil);
   outline-offset: 3px;
-}
-.cible-luciole {
-  position: relative;
-  isolation: isolate;
-  min-inline-size: 8rem;
-  min-block-size: 5.5rem;
-  padding: 0.85rem 1.4rem;
-  color: var(--trait);
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 50% 42%, #fffdf0 0 28%, #ffe995 58%, #ffc83d 100%);
-  box-shadow:
-    0 0 0 4px var(--trait),
-    0 0 1.5rem rgb(255 204 61 / 68%),
-    0 0.35rem 0 var(--trait);
-  font-size: clamp(1.5rem, 3vw, 2.4rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-}
-
-.cible-luciole::before,
-.cible-luciole::after {
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  inset-block-start: 50%;
-  inline-size: 2.4rem;
-  block-size: 3.3rem;
-  border: 3px solid var(--trait);
-  border-radius: 70% 30% 70% 30%;
-  background: rgb(218 239 255 / 82%);
-  content: '';
-}
-
-.cible-luciole::before {
-  inset-inline-start: -1.55rem;
-  transform: translateY(-58%) rotate(-28deg);
-}
-
-.cible-luciole::after {
-  inset-inline-end: -1.55rem;
-  transform: translateY(-58%) scaleX(-1) rotate(-28deg);
-}
-
-.cible-luciole:hover,
-.cible-luciole:focus-visible {
-  box-shadow:
-    0 0 0 5px var(--trait),
-    0 0 2rem rgb(255 204 61 / 90%),
-    0 0.35rem 0 var(--trait);
 }
 
 .cible[disabled] {
@@ -422,7 +370,6 @@
 .cascade-embleme--intermediaire { background: #f5dfef; color: #a74f7d; }
 .cascade-embleme--rare { background: #dff2e8; color: #247e6e; }
 
-
 .cascade-recompense-jauges {
   display: flex;
   flex-wrap: wrap;
@@ -527,43 +474,6 @@
   scroll-behavior: auto !important;
 }
 
-.activite-chaudron {
-  flex: 1 1 0;
-  min-block-size: 0;
-  display: flex;
-}
-@media (max-width: 600px), (max-height: 700px) {
-
-  .activite-chaudron {
-    display: block;
-    inline-size: 100%;
-    max-inline-size: 100%;
-    contain: inline-size;
-    flex: 0 0 auto;
-    block-size: max(30rem, 72svh);
-    min-block-size: 30rem;
-  }
-}
-
-@media (max-width: 600px) {
-
-  .activite-chaudron {
-    inline-size: 100%;
-    max-inline-size: 100%;
-    min-inline-size: 0;
-    overflow-x: auto;
-  }
-
-  .activite-chaudron [data-plateau="regions"] {
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-  }
-
-  .activite-chaudron [data-plateau="regions"] > [data-scene-libre] {
-    inline-size: 600px !important;
-    min-inline-size: 600px;
-  }
-}
 html[data-animations='desactivees'] .compagnon-sprite {
   animation: none !important;
 }

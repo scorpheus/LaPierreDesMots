@@ -156,6 +156,15 @@ function harnais(racine: HTMLElement): HTMLElement {
   return noeud as HTMLElement;
 }
 
+/** Le seul mot à l'écran. */
+function motCourant(racine: HTMLElement, source: ContenuTri): ContenuTri['elements'][number] {
+  const mots = [...racine.querySelectorAll<HTMLElement>('[data-element]')];
+  expect(mots, 'un seul mot à la fois').toHaveLength(1);
+  const mot = source.elements.find((e) => e.id === mots[0]?.dataset['element']);
+  if (mot === undefined) throw new Error('mot inconnu');
+  return mot;
+}
+
 afterEach(() => {
   cleanup();
 });
@@ -209,13 +218,16 @@ describe('moteur tri', () => {
   });
 
   it('double-tap : le second appui ne compte aucune erreur', () => {
-    const { container } = render(<Harnais />);
-    taper(container, [
-      '[data-element="mot-loup"]',
-      '[data-receptacle="panier-ou"]',
-      '[data-element="mot-loup"]',
-      '[data-receptacle="panier-ou"]',
-    ]);
+    // T88 : un seul mot à la fois. Après un dépôt juste, le mot SUIVANT est déjà là : le second appui
+    // du même geste (`detail` 2) tomberait sur lui. Il ne compte ni bien ni mal, sur les deux paniers.
+    const { container } = render(<Harnais contenuTest={contenuPaniersVoyelles} />);
+    const premier = motCourant(container, contenuPaniersVoyelles);
+    const panier = container.querySelector<HTMLElement>(`[data-receptacle="${premier.receptacleAttendu}"]`)!;
+    const autre = container.querySelector<HTMLElement>(`[data-receptacle]:not([data-receptacle="${premier.receptacleAttendu}"])`)!;
+    fireEvent.click(panier, { detail: 1 });
+    expect(harnais(container).getAttribute('data-acquis')).toBe('1');
+    for (const cible of [panier, autre]) fireEvent.click(cible, { detail: 2 });
+    expect(harnais(container).getAttribute('data-acquis')).toBe('1');
     expect(harnais(container).getAttribute('data-erreurs')).toBe('0');
   });
 
@@ -227,21 +239,21 @@ describe('moteur tri', () => {
     expect(h.getAttribute('data-aide-resume')).toBe('aucune');
   });
 
-  it('accepte rat dès la consigne du a puis saute les lots déjà rangés', () => {
+  it('un mot à la fois, dans l’ordre tiré : chacun est accepté chez lui, jusqu’au dernier', () => {
     const { container } = render(<Harnais contenuTest={contenuPaniersVoyelles} />);
 
-    // `rat`, `sac` et `banane` figurent dans les lots suivants du JSON, mais répondent déjà
-    // exactement à « les mots où tu lis un a ». Ils ne doivent pas être des boutons morts.
-    for (const id of ['mot-rat', 'mot-sac', 'mot-banane', 'mot-chat', 'mot-papa', 'mot-lac']) {
-      taper(container, [`[data-element="${id}"]`, '[data-receptacle="panier-du-a"]']);
+    // T88 : les étapes demandent toutes la même question ; leurs mots arrivent mêlés. Quel que soit le mot
+    // venu, son panier le prend : la consigne d'une étape ne refuse jamais un mot juste.
+    const venus: string[] = [];
+    for (let rang = 0; rang < contenuPaniersVoyelles.elements.length; rang += 1) {
+      const mot = motCourant(container, contenuPaniersVoyelles);
+      venus.push(mot.id);
+      taper(container, [`[data-receptacle="${mot.receptacleAttendu}"]`]);
+      expect(harnais(container).getAttribute('data-acquis')).toBe(String(rang + 1));
+      expect(container.querySelector(`[data-mot-range="${mot.id}"]`), `${mot.libelle} est chez lui`).not.toBeNull();
     }
-    expect(harnais(container).getAttribute('data-acquis')).toBe('6');
-    expect(harnais(container).getAttribute('data-index-etape')).toBe('1');
-
-    for (const id of ['mot-fil', 'mot-ville', 'mot-pic', 'mot-lit', 'mot-riz', 'mot-midi']) {
-      taper(container, [`[data-element="${id}"]`, '[data-receptacle="panier-du-i"]']);
-    }
-    expect(harnais(container).getAttribute('data-acquis')).toBe('12');
+    expect([...venus].sort()).toEqual(contenuPaniersVoyelles.elements.map((e) => e.id).sort());
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe(String(contenuPaniersVoyelles.consignes.length));
     expect(container.querySelector('[data-moteur="tri"]')?.getAttribute('data-termine')).toBe('oui');
     expect(harnais(container).getAttribute('data-erreurs')).toBe('0');
   });

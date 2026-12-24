@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "mot": "pain",
@@ -35,14 +35,14 @@
           ],
           "reponse": "mot-pain",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "noir"
           ]
         },
         {
           "id": "c2",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "mot": "boule",
@@ -53,14 +53,14 @@
           ],
           "reponse": "mot-boule",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "noir"
           ]
         },
         {
           "id": "c3",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "mot": "pas",
@@ -71,14 +71,14 @@
           ],
           "reponse": "mot-pas",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "noir"
           ]
         },
         {
           "id": "c4",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "mot": "bol",
@@ -89,14 +89,14 @@
           ],
           "reponse": "mot-bol",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "noir"
           ]
         },
         {
           "id": "c5",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "mot": "pull",
@@ -107,9 +107,9 @@
           ],
           "reponse": "mot-pull",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "que"
+            "noir"
           ]
         }
       ],

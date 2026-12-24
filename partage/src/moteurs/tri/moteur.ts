@@ -45,6 +45,7 @@ import type {
   ContenuTri,
   EtatTri,
   EtatEtapeTri,
+  IdElementTri,
   RefusTri,
 } from './types.js';
 
@@ -57,10 +58,25 @@ function remplacer(
 }
 
 /**
- * Une étape décrit une série pédagogique, mais la cible annoncée peut être la règle entière
- * (par exemple « les mots où tu lis un a »). Comme tous les mots restent visibles, un mot d'une
- * série suivante peut donc être rangé en avance. On le retire alors des étapes à venir et on
- * saute les étapes déjà vides, sans laisser l'enfant devant un écran « suivant » impossible.
+ * T88 — les étapes d'un tri posent toutes la même question : où va ce mot ? Les réceptacles ne
+ * changent pas de la première à la dernière. Une étape faite d'une seule sorte de mots donnait donc
+ * la réponse avant la question. Les mots sont redistribués dans l'ordre TIRÉ : chaque étape garde
+ * son identifiant et son nombre de mots, seuls ses mots changent. L'étape en cours commence
+ * toujours par le mot que l'enfant a sous les yeux, celui que l'aide montre.
+ */
+function distribuer(contenu: ContenuTri, ordre: readonly IdElementTri[]): readonly (readonly IdElementTri[])[] {
+  const nommes = contenu.consignes.flatMap((consigne) => consigne.aRanger);
+  const tires = ordre.filter((id) => nommes.includes(id));
+  // Un mot nommé deux fois, ou absent du catalogue : les étapes écrites restent telles quelles.
+  if (tires.length !== nommes.length) return contenu.consignes.map((consigne) => consigne.aRanger);
+  let debut = 0;
+  return contenu.consignes.map(({ aRanger }) => tires.slice(debut, (debut += aRanger.length)));
+}
+
+/**
+ * Le réducteur accepte tout mot posé dans son bon réceptacle, quelle que soit l'étape : un mot
+ * rangé en avance quitte les étapes à venir, et les étapes déjà vides sont sautées, sans laisser
+ * l'enfant devant un écran « suivant » impossible. L'écran, lui, présente les mots un par un.
  */
 function avancerEtapes(
   etapes: readonly EtatEtapeTri[],
@@ -214,8 +230,8 @@ export const moteurTri: Moteur<ContenuTri, EtatTri, ActionTri> = {
     // Les éléments ne doivent jamais suivre l'ordre du fichier de contenu : lorsqu'un lot
     // regroupe d'abord toutes les bonnes réponses puis tous les leurres, cet ordre devient une
     // réponse gratuite. Le moteur garde le contenu dans l'état pour rester rejouable, mais en
-    // tire une copie mélangée une seule fois par Alea (jamais au rendu). Les consignes, elles,
-    // restent dans leur ordre pédagogique imposé.
+    // tire une copie mélangée une seule fois par Alea (jamais au rendu). C'est aussi l'ordre dans
+    // lequel les mots arrivent, d'une étape à la suivante (`distribuer`).
     // T77 — et repris tant qu'il sort un panier après l'autre, ou un panier sur deux.
     const elementsMelanges = tirerSansMotif(
       () => entree.alea.melanger(entree.contenu.elements),
@@ -227,10 +243,11 @@ export const moteurTri: Moteur<ContenuTri, EtatTri, ActionTri> = {
         return cycle > 1 && (changements === cycle - 1 || enCycle) ? 1 : 0;
       },
     );
+    const series = distribuer(entree.contenu, elementsMelanges.map((element) => element.id));
     const etapes = entree.contenu.consignes.map(
       (etape, index): EtatEtapeTri => ({
         identifiant: etape.id,
-        restantes: [...etape.aRanger],
+        restantes: series[index] ?? [...etape.aRanger],
         nbErreurs: 0,
         niveauAide: 'aucune',
         aideDemandee: 'aucune',

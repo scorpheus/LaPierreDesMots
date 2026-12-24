@@ -25,7 +25,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Dans le jardin, une abeille danse sur la fleur rouge.",
@@ -39,21 +39,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/abeille-fleur-rouge.webp",
-                "x": 480,
-                "y": 600,
-                "hauteur": 400
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c2",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Est-ce que le chat gris est sous la table de Gobi ?",
@@ -68,21 +58,11 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/decoupes/chat-gris-table.webp",
-                "x": 480,
-                "y": 600,
-                "hauteur": 340
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "c3",
-          "texte": "Lis la phrase, cache-la, puis refais-la.",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
           "forme": "imperative",
           "audio": null,
           "phrase": "Il y a un gros gâteau pour la fête de Filou !",
@@ -96,23 +76,7 @@
             "phrase",
             "cache",
             "refais"
-          ],
-          "tableau": {
-            "dessins": [
-              {
-                "asset": "assets/compagnons/filou.png",
-                "x": 330,
-                "y": 600,
-                "hauteur": 230
-              },
-              {
-                "asset": "assets/decoupes/gateau-fete.webp",
-                "x": 610,
-                "y": 600,
-                "hauteur": 240
-              }
-            ]
-          }
+          ]
         }
       ],
       "etiquettes": [

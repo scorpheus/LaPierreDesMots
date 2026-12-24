@@ -1,5 +1,8 @@
 # Tri : les mots éparpillés sur le décor, partout comme dans la Clairière — 12 oct. 2026
 
+> **Remplacé le 24 déc. 2026 (T88)** : un seul mot arrive à la fois et le décor le reçoit. Voir
+> `Docs/contrat-refonte-francais-2026-12-24.md`. Ce document reste comme historique.
+
 Origine : retours du parent, tableau E16 (galeries-04) et E25 (galeries-13) :
 
 > « Les mots sont dans l'ordre et pas mélangés, alors qu'on a un autre exercice pareil ailleurs qui

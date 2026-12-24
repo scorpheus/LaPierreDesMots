@@ -16,68 +16,68 @@
         {
           "id": "c1",
           "mot": "bol",
-          "texte": "Touche le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
           "options": ["mot-bol", "mot-dos", "mot-bille"],
           "reponse": "mot-bol",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c2",
           "mot": "dos",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
           "options": ["mot-dos", "mot-dame", "mot-dent"],
           "reponse": "mot-dos",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c3",
           "mot": "banane",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
           "options": ["mot-banane", "mot-dame", "mot-bille"],
           "reponse": "mot-banane",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c4",
           "mot": "dame",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
           "options": ["mot-dame", "mot-balle", "mot-dent"],
           "reponse": "mot-dame",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c5",
           "mot": "balle",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
           "options": ["mot-balle", "mot-dalle", "mot-bec"],
           "reponse": "mot-balle",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         },
         {
           "id": "c6",
           "mot": "dalle",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans le noir.",
           "forme": "imperative",
           "audio": null,
           "expositionMs": 1800,
           "options": ["mot-dalle", "mot-bec", "mot-dur"],
           "reponse": "mot-dalle",
-          "motsCles": ["touche", "mot", "lu"]
+          "motsCles": ["trouve", "mot", "noir"]
         }
       ],
       "options": [

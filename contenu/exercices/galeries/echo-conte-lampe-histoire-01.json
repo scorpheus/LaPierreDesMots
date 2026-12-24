@@ -106,7 +106,13 @@
           "aRelire": [
             "Il y a un petit bruit derrière un cristal.",
             "C’est une luciole !"
-          ]
+          ],
+          "dessin": {
+            "asset": "assets/decoupes/luciole-jaune.webp",
+            "x": 27,
+            "bas": 66,
+            "largeur": 9
+          }
         },
         {
           "id": "c5",

@@ -63,7 +63,7 @@
     "clesACouvrir": 368,
     "clipsRendus": 25,
     "clipsReutilises": 640,
-    "clipsAuManifeste": 592,
+    "clipsAuManifeste": 398,
     "clipsRefuses": 0,
     "clipsQcMemorises": 349,
     "clipsRepris": 0,
@@ -72,17 +72,6 @@
   "illisibles": [],
   "refuses": [],
   "clips": [
-    {
-      "cle": "cite-des-histoires-banniere-phrase-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-banniere-phrase-01-c1.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
     {
       "cle": "mot/range",
       "rendu": "normal",
@@ -172,17 +161,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-banniere-phrase-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-banniere-phrase-01-c2.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3107,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/voiture",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -227,17 +205,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-banniere-phrase-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-banniere-phrase-02-c1.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3207,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/ami",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -279,17 +246,6 @@
       "dureeMs": 1497,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-banniere-phrase-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-banniere-phrase-02-c2.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3207,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -645,17 +601,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-enseigne-assemble-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c1.normal.ab9c4dc4.opus",
-      "empreinteTexte": "ab9c4dc4e155c6de6f528eb66feb3860239560ecea82314c4393dfc784a19bbd",
-      "dureeMs": 3907,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/vent",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -700,17 +645,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-enseigne-assemble-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c2.normal.dd57fc44.opus",
-      "empreinteTexte": "dd57fc449efb60408d4350b3fd1d02b3033fb20049c7725d19e939e63a67706c",
-      "dureeMs": 3607,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/cahier",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -752,17 +686,6 @@
       "dureeMs": 1079,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-enseigne-assemble-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-enseigne-assemble-01-c3.normal.2e9713fb.opus",
-      "empreinteTexte": "2e9713fb597d0183f8319c4c2d2a6b6a92bbab91c3832399a3f1ecc95aaa52dc",
-      "dureeMs": 4807,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -1239,17 +1162,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-fresque-murale-colorie-01/c8",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-fresque-murale-colorie-01-c8.normal.6abfc234.opus",
-      "empreinteTexte": "6abfc234ebdc6b6ee461541169794cc12a3a5e954eda435dc756de83a4b14288",
-      "dureeMs": 2436,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/ciel",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -1291,17 +1203,6 @@
       "dureeMs": 636,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-pellicule-chrono-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c1.normal.31bfd1b7.opus",
-      "empreinteTexte": "31bfd1b75076d0c343c81483ce99815233bf0b6baf4c56bc58be8a0fdd7b39d1",
-      "dureeMs": 2587,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -1349,72 +1250,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-pellicule-chrono-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c2.normal.0f0f69a0.opus",
-      "empreinteTexte": "0f0f69a090ec421c62c2a8d1b76796105c8753e2867db5c395f4ba32ab269eb6",
-      "dureeMs": 2621,
-      "qcScore": 0.96,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-pellicule-chrono-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-01-c3.normal.0a4b9dc7.opus",
-      "empreinteTexte": "0a4b9dc7b5d7d4f55b7df2e41fcd8f37015b12096facd1a60f2eb23045ba0f7f",
-      "dureeMs": 2517,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-pellicule-chrono-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c1.normal.31bfd1b7.opus",
-      "empreinteTexte": "31bfd1b75076d0c343c81483ce99815233bf0b6baf4c56bc58be8a0fdd7b39d1",
-      "dureeMs": 2575,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-pellicule-chrono-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c2.normal.0f0f69a0.opus",
-      "empreinteTexte": "0f0f69a090ec421c62c2a8d1b76796105c8753e2867db5c395f4ba32ab269eb6",
-      "dureeMs": 2830,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-pellicule-chrono-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-pellicule-chrono-02-c3.normal.0a4b9dc7.opus",
-      "empreinteTexte": "0a4b9dc7b5d7d4f55b7df2e41fcd8f37015b12096facd1a60f2eb23045ba0f7f",
-      "dureeMs": 2331,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-ponts-chemin-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c1.normal.a66893b7.opus",
-      "empreinteTexte": "a66893b768ddec457cb0e44a73dab540adf539a141fa2c46833970877facecbb",
-      "dureeMs": 2946,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/marche",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -1459,39 +1294,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-ponts-chemin-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c2.normal.3898864e.opus",
-      "empreinteTexte": "3898864e84f978cf3363d8377ef3e1e3c7fd5f70e08a2555c8a8d068a09b43b3",
-      "dureeMs": 3107,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-ponts-chemin-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-ponts-chemin-01-c3.normal.ddd0d10e.opus",
-      "empreinteTexte": "ddd0d10e42dbe8661507b0857315a859fcf107b0493e6912df32f33958d84925",
-      "dureeMs": 2970,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-rayonnages-tri-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c1.normal.0a7a7c82.opus",
-      "empreinteTexte": "0a7a7c82ae5ec52ddd41c79052884c97a671cb92046200f013b8f784574d8bb6",
-      "dureeMs": 1646,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/renard",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -1514,28 +1316,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-rayonnages-tri-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c2.normal.cf3be89a.opus",
-      "empreinteTexte": "cf3be89a8ab29c4e4de45666212571698947e1ffaac752bda70cb8e013b847c2",
-      "dureeMs": 2064,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-rayonnages-tri-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c3.normal.bb2bec79.opus",
-      "empreinteTexte": "bb2bec79841f0f364b0d4720841da6c96ec02f13342564ffa89bcc07c3ea9400",
-      "dureeMs": 1565,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/hibou",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -1555,28 +1335,6 @@
       "dureeMs": 1242,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-rayonnages-tri-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c4.normal.c3cb282c.opus",
-      "empreinteTexte": "c3cb282c36bb37fa35d01981a3c1a09be0af8aa2cb6ee8926e4b689ada68734d",
-      "dureeMs": 1867,
-      "qcScore": 0.9831,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-rayonnages-tri-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-rayonnages-tri-01-c5.normal.7e4a06f0.opus",
-      "empreinteTexte": "7e4a06f08a02f8986a9f0698d1f0d8bc7d8da97f8e16ca1e9a9fc2192192e2de",
-      "dureeMs": 1460,
-      "qcScore": 0.9787,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -1712,39 +1470,6 @@
       "tirages": 1
     },
     {
-      "cle": "cite-des-histoires-vitrail-chrono-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c1.normal.31bfd1b7.opus",
-      "empreinteTexte": "31bfd1b75076d0c343c81483ce99815233bf0b6baf4c56bc58be8a0fdd7b39d1",
-      "dureeMs": 2470,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-vitrail-chrono-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c2.normal.0f0f69a0.opus",
-      "empreinteTexte": "0f0f69a090ec421c62c2a8d1b76796105c8753e2867db5c395f4ba32ab269eb6",
-      "dureeMs": 2714,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "cite-des-histoires-vitrail-chrono-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/cite-des-histoires/cite-des-histoires-vitrail-chrono-01-c3.normal.0a4b9dc7.opus",
-      "empreinteTexte": "0a4b9dc7b5d7d4f55b7df2e41fcd8f37015b12096facd1a60f2eb23045ba0f7f",
-      "dureeMs": 2587,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/assemble",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -1786,17 +1511,6 @@
       "dureeMs": 2234,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-ecole-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-ecole-01-c1.normal.d3172203.opus",
-      "empreinteTexte": "d317220368e58f1667def36e9090c3bfd9ee819b6227419be8a45a16bec1d04c",
-      "dureeMs": 2145,
-      "qcScore": 0.9375,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -1910,17 +1624,6 @@
       "tirages": 1
     },
     {
-      "cle": "clairiere-ecole-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-ecole-01-c4.normal.82b7b3ec.opus",
-      "empreinteTexte": "82b7b3ec7bc568e1cdcacfac35ca46dd642ddaac408fbba974090ba0220925ea",
-      "dureeMs": 3407,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/toit",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -1943,17 +1646,6 @@
       "tirages": 1
     },
     {
-      "cle": "clairiere-ecole-02-place/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-ecole-02-place-c1.normal.e8d7b88c.opus",
-      "empreinteTexte": "e8d7b88c10d7e68d0edcede2612529065ea51b6a2bb03fb9f36b44d8dfd8fac6",
-      "dureeMs": 2273,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/soleil",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -1973,28 +1665,6 @@
       "dureeMs": 1126,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-ecole-02-place/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-ecole-02-place-c2.normal.7be202eb.opus",
-      "empreinteTexte": "7be202eb9498ab13d9c9004785bb9ae15abdb6b8dcc8c371bd878cfe7dc04f12",
-      "dureeMs": 2215,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-ecole-02-place/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-ecole-02-place-c3.normal.ea750a67.opus",
-      "empreinteTexte": "ea750a67a946897529058197949f5b9a8735ddbcf13ff0dead24f177bdf4a428",
-      "dureeMs": 2436,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -2185,17 +1855,6 @@
       "tirages": 1
     },
     {
-      "cle": "clairiere-guirlande-phrase-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-guirlande-phrase-01-c1.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3107,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/chat",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -2215,17 +1874,6 @@
       "dureeMs": 706,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-guirlande-phrase-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-guirlande-phrase-01-c2.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3207,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -2270,17 +1918,6 @@
       "dureeMs": 1195,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-lianes-voyelles-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-lianes-voyelles-01-c1.normal.81d283ae.opus",
-      "empreinteTexte": "81d283ae42aefc5fd77ff6591449a2758184c6628ec242987abaaf14f916c4c7",
-      "dureeMs": 2285,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -2350,50 +1987,6 @@
       "tirages": 1
     },
     {
-      "cle": "clairiere-lianes-voyelles-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-lianes-voyelles-01-c2.normal.c034c938.opus",
-      "empreinteTexte": "c034c93885b0bd0e7e71a8733a5f0c73d867fb04f43627b02990efb85e88dbcf",
-      "dureeMs": 2203,
-      "qcScore": 0.9367,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-lianes-voyelles-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-lianes-voyelles-01-c3.normal.33b7743d.opus",
-      "empreinteTexte": "33b7743d091bd797112b73475eea205b6d4db49b656b4821a853499d389c2289",
-      "dureeMs": 2285,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-lianes-voyelles-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-lianes-voyelles-01-c4.normal.61df91b2.opus",
-      "empreinteTexte": "61df91b221020caf8a0877082d2e369a9e580f84363a2aedce21f97256b100a3",
-      "dureeMs": 2354,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-couleurs-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-couleurs-01-c1.normal.4b0234db.opus",
-      "empreinteTexte": "4b0234dbdfd48f0f09264435293b3a8833e26b16d9f2c3a2c8b5fbe4a03db40e",
-      "dureeMs": 2865,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/touche",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -2460,72 +2053,6 @@
       "tirages": 1
     },
     {
-      "cle": "clairiere-luciole-couleurs-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-couleurs-01-c2.normal.4b0234db.opus",
-      "empreinteTexte": "4b0234dbdfd48f0f09264435293b3a8833e26b16d9f2c3a2c8b5fbe4a03db40e",
-      "dureeMs": 2668,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-couleurs-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-couleurs-01-c3.normal.4b0234db.opus",
-      "empreinteTexte": "4b0234dbdfd48f0f09264435293b3a8833e26b16d9f2c3a2c8b5fbe4a03db40e",
-      "dureeMs": 2691,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-couleurs-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-couleurs-01-c4.normal.4b0234db.opus",
-      "empreinteTexte": "4b0234dbdfd48f0f09264435293b3a8833e26b16d9f2c3a2c8b5fbe4a03db40e",
-      "dureeMs": 2505,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-couleurs-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-couleurs-01-c5.normal.4b0234db.opus",
-      "empreinteTexte": "4b0234dbdfd48f0f09264435293b3a8833e26b16d9f2c3a2c8b5fbe4a03db40e",
-      "dureeMs": 2517,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-couleurs-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-couleurs-01-c6.normal.4b0234db.opus",
-      "empreinteTexte": "4b0234dbdfd48f0f09264435293b3a8833e26b16d9f2c3a2c8b5fbe4a03db40e",
-      "dureeMs": 2505,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-voyelles-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-voyelles-01-c1.normal.8e39680b.opus",
-      "empreinteTexte": "8e39680b57850f908d1254351ece7729212fc61354e29c187003e4ab60ced9d6",
-      "dureeMs": 2787,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/son",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -2545,61 +2072,6 @@
       "dureeMs": 439,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-voyelles-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-voyelles-01-c2.normal.8e39680b.opus",
-      "empreinteTexte": "8e39680b57850f908d1254351ece7729212fc61354e29c187003e4ab60ced9d6",
-      "dureeMs": 2810,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-voyelles-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-voyelles-01-c3.normal.8e39680b.opus",
-      "empreinteTexte": "8e39680b57850f908d1254351ece7729212fc61354e29c187003e4ab60ced9d6",
-      "dureeMs": 2821,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-voyelles-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-voyelles-01-c4.normal.8e39680b.opus",
-      "empreinteTexte": "8e39680b57850f908d1254351ece7729212fc61354e29c187003e4ab60ced9d6",
-      "dureeMs": 2659,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-voyelles-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-voyelles-01-c5.normal.8e39680b.opus",
-      "empreinteTexte": "8e39680b57850f908d1254351ece7729212fc61354e29c187003e4ab60ced9d6",
-      "dureeMs": 2891,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-luciole-voyelles-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-luciole-voyelles-01-c6.normal.8e39680b.opus",
-      "empreinteTexte": "8e39680b57850f908d1254351ece7729212fc61354e29c187003e4ab60ced9d6",
-      "dureeMs": 2647,
-      "qcScore": 0.9744,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -2669,17 +2141,6 @@
       "tirages": 1
     },
     {
-      "cle": "clairiere-paniers-couleurs-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-paniers-couleurs-01-c1.normal.62e09fca.opus",
-      "empreinteTexte": "62e09fcac5e43cc0417fb74da4f26210e0689acc3093a100795a582b5c7fd408",
-      "dureeMs": 2946,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/panier",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -2699,17 +2160,6 @@
       "dureeMs": 1230,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-paniers-couleurs-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-paniers-couleurs-01-c2.normal.585bf481.opus",
-      "empreinteTexte": "585bf481a4d2072d34862648f5796ae5b6ac2fbfca8142d94fa9071887c57957",
-      "dureeMs": 2343,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -2752,50 +2202,6 @@
       "fichier": "audio/clairiere/clairiere-paniers-couleurs-01-panier-des-autres.normal.569f82fd.opus",
       "empreinteTexte": "569f82fda9c3f6be5779f2196394a46a9c8fa47000e6520c0d86bf9d163eb54c",
       "dureeMs": 1309,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-paniers-voyelles-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-paniers-voyelles-01-c1.normal.3ed500a0.opus",
-      "empreinteTexte": "3ed500a0a907468132c84d86edb873c337ad1f56f87a39d1281d9dc303b38ffb",
-      "dureeMs": 2970,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-paniers-voyelles-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-paniers-voyelles-01-c2.normal.e70650fd.opus",
-      "empreinteTexte": "e70650fd69c4a6406c5e0d817e22d67fa4c7c960735997eab7a1ebefcd3ddd79",
-      "dureeMs": 3107,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-paniers-voyelles-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-paniers-voyelles-01-c3.normal.c88922a3.opus",
-      "empreinteTexte": "c88922a31bda56bf4e03cec6f3a9f8ae76b38a754a2e23e009c7582d9b260aaf",
-      "dureeMs": 2192,
-      "qcScore": 0.9697,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "clairiere-paniers-voyelles-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/clairiere/clairiere-paniers-voyelles-01-c4.normal.c9ae3439.opus",
-      "empreinteTexte": "c9ae343945501e8076238105b9e12f314b1941cfc881a9038c02dfc322d9f6f2",
-      "dureeMs": 2563,
       "qcScore": 1,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
@@ -2999,83 +2405,6 @@
       "tirages": 1
     },
     {
-      "cle": "foret-muette-bestiaire-paires-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-bestiaire-paires-01-c1.normal.0f5e3ea8.opus",
-      "empreinteTexte": "0f5e3ea8df84ee407dc4a645fcfd2104725e3226193b24fe4d5cf1dd4b86356e",
-      "dureeMs": 2494,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-bestiaire-paires-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-bestiaire-paires-01-c2.normal.8f9a6a2d.opus",
-      "empreinteTexte": "8f9a6a2da91064c4cf0ad1efd1f7b31d6008f50888110eca34dc7dc45502dd6a",
-      "dureeMs": 2482,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-bestiaire-paires-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-bestiaire-paires-01-c3.normal.54a73265.opus",
-      "empreinteTexte": "54a73265dd83b05f7591ad577712315ec2df82c50d796a30ce367fecccb8f6cb",
-      "dureeMs": 2563,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-bestiaire-paires-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-bestiaire-paires-02-c1.normal.0f5e3ea8.opus",
-      "empreinteTexte": "0f5e3ea8df84ee407dc4a645fcfd2104725e3226193b24fe4d5cf1dd4b86356e",
-      "dureeMs": 2412,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-bestiaire-paires-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-bestiaire-paires-02-c2.normal.8f9a6a2d.opus",
-      "empreinteTexte": "8f9a6a2da91064c4cf0ad1efd1f7b31d6008f50888110eca34dc7dc45502dd6a",
-      "dureeMs": 2877,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-bestiaire-paires-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-bestiaire-paires-02-c3.normal.54a73265.opus",
-      "empreinteTexte": "54a73265dd83b05f7591ad577712315ec2df82c50d796a30ce367fecccb8f6cb",
-      "dureeMs": 2668,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-buee-grave-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-buee-grave-01-c1.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2308,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/grave",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -3117,105 +2446,6 @@
       "dureeMs": 1207,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-buee-grave-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-buee-grave-01-c2.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2482,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-buee-grave-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-buee-grave-01-c3.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2134,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-buee-grave-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-buee-grave-01-c4.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2575,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-buee-grave-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-buee-grave-01-c5.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2169,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-buee-grave-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-buee-grave-01-c6.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2215,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-feuilles-attrape-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-feuilles-attrape-01-c1.normal.3b73ec81.opus",
-      "empreinteTexte": "3b73ec8142cb63ec8ae8b97bba75996e3c19c3347fcf1303a64ed31dffda8458",
-      "dureeMs": 2819,
-      "qcScore": 0.9278,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-feuilles-attrape-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-feuilles-attrape-01-c2.normal.b078bd88.opus",
-      "empreinteTexte": "b078bd8831503938db183b4ebd41c1f3a29aa837f543c27446ff90222fd0e268",
-      "dureeMs": 2772,
-      "qcScore": 0.9375,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-feuilles-attrape-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-feuilles-attrape-01-c3.normal.2bbf838e.opus",
-      "empreinteTexte": "2bbf838e60daf328e29b0aa067bd7bda9e984fcb6ae060e7ca25502732630192",
-      "dureeMs": 3005,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-feuilles-attrape-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-feuilles-attrape-01-c4.normal.ca1837e4.opus",
-      "empreinteTexte": "ca1837e48a1b126707be134347c3b150a56765344e1195ced938700e1cf6f6c2",
-      "dureeMs": 3307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -3274,17 +2504,6 @@
       "tirages": 1
     },
     {
-      "cle": "foret-muette-message-phrase-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-message-phrase-01-c1.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3207,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/ours",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -3307,28 +2526,6 @@
       "tirages": 1
     },
     {
-      "cle": "foret-muette-message-phrase-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-message-phrase-01-c2.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-message-phrase-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-message-phrase-02-c1.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3107,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/petit",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -3348,17 +2545,6 @@
       "dureeMs": 1219,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-message-phrase-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-message-phrase-02-c2.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -3406,28 +2592,6 @@
       "tirages": 1
     },
     {
-      "cle": "foret-muette-pas-japonais-chemin-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-pas-japonais-chemin-01-c1.normal.842b59ca.opus",
-      "empreinteTexte": "842b59ca262b67a186f9f0aff00872201572753be1ec9562bb737f07db6263f9",
-      "dureeMs": 2436,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-pas-japonais-chemin-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-pas-japonais-chemin-01-c2.normal.890fb474.opus",
-      "empreinteTexte": "890fb47427c9a01b08234094db8f4ac2808338f734a4b02f0a4c01a9abb3e1b4",
-      "dureeMs": 2772,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/pas",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -3447,28 +2611,6 @@
       "dureeMs": 346,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-pas-japonais-chemin-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-pas-japonais-chemin-01-c3.normal.0ac9474c.opus",
-      "empreinteTexte": "0ac9474c60e55df534b78ab54e2a0b2e4d87b42b591d1ce5658692747e651ce6",
-      "dureeMs": 2529,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-01-c1.normal.c90e9091.opus",
-      "empreinteTexte": "c90e9091d5632346d20f2b09add97f38b996f5f540c848537e55888497f75a91",
-      "dureeMs": 4407,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -3494,50 +2636,6 @@
       "tirages": 1
     },
     {
-      "cle": "foret-muette-souche-tri-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-01-c2.normal.6f307aaf.opus",
-      "empreinteTexte": "6f307aaf8698c2a31ffd5a81810931ebfd3da475bcabdc3b4705c13b2392f6bb",
-      "dureeMs": 3307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-01-c3.normal.82ce823b.opus",
-      "empreinteTexte": "82ce823b76709f60c6c08dde9c092ead8d2f3440d840fff251d5b6e8c62fd553",
-      "dureeMs": 3707,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-01-c4.normal.b7c4c23e.opus",
-      "empreinteTexte": "b7c4c23e586bc96b323260db859d05122cb7c1a3c8bccfd7fc6eae62eb23607f",
-      "dureeMs": 3507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-01-c5.normal.8c163922.opus",
-      "empreinteTexte": "8c1639228fc46f89a56c154143ca271f3287384f3b820551d1d8fedaaaad5bdf",
-      "dureeMs": 2494,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "foret-muette-souche-tri-01/souche-gauche",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -3556,61 +2654,6 @@
       "empreinteTexte": "5892d12634090bdefc098458de8512b3747e6afbf35f0401b26db34ba2bdaaa1",
       "dureeMs": 2111,
       "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-02-c1.normal.eb720eb9.opus",
-      "empreinteTexte": "eb720eb96b617f2f25febf60965b1e2154bfa650ff9cb6f113673f1e2a066cf8",
-      "dureeMs": 2354,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-02-c2.normal.9ee55583.opus",
-      "empreinteTexte": "9ee55583816c3b019973b8f5e073cc016838bba49797667d00cd1682e4e9b966",
-      "dureeMs": 2378,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-02-c3.normal.5bb699e4.opus",
-      "empreinteTexte": "5bb699e430b569bfaf34ae20b12fffe26b7991431368c4a71d8f1543dd6797e0",
-      "dureeMs": 2134,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-02-c4.normal.5aba6b61.opus",
-      "empreinteTexte": "5aba6b61aebf0ddebd4c08c8f5b6bfc44a1cfce3d14b11742d7bbbb9fe284977",
-      "dureeMs": 2772,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "foret-muette-souche-tri-02/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/foret-muette/foret-muette-souche-tri-02-c5.normal.7e4a06f0.opus",
-      "empreinteTexte": "7e4a06f08a02f8986a9f0698d1f0d8bc7d8da97f8e16ca1e9a9fc2192192e2de",
-      "dureeMs": 1774,
-      "qcScore": 0.9787,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
@@ -3780,17 +2823,6 @@
       "tirages": 1
     },
     {
-      "cle": "galeries-cristal-bd-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-bd-01-c1.normal.27a52847.opus",
-      "empreinteTexte": "27a5284771073285a1215ca9bdd352c39babf7b16fe56f084ae1908dfb16233f",
-      "dureeMs": 2157,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/lu",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -3810,127 +2842,6 @@
       "dureeMs": 555,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-bd-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-bd-01-c2.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1832,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-bd-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-bd-01-c3.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1878,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-bd-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-bd-01-c4.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1890,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-bd-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-bd-01-c5.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1855,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-bd-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-bd-01-c6.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1925,
-      "qcScore": 0.902,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-fv-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-fv-01-c1.normal.27a52847.opus",
-      "empreinteTexte": "27a5284771073285a1215ca9bdd352c39babf7b16fe56f084ae1908dfb16233f",
-      "dureeMs": 2111,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-fv-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-fv-01-c2.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1960,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-fv-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-fv-01-c3.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1844,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-fv-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-fv-01-c4.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1925,
-      "qcScore": 0.963,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-fv-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-fv-01-c5.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1681,
-      "qcScore": 0.9057,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-cristal-fv-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-cristal-fv-01-c6.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 2006,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -4033,17 +2944,6 @@
       "tirages": 1
     },
     {
-      "cle": "galeries-echos-paires-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-echos-paires-01-c1.normal.a475868e.opus",
-      "empreinteTexte": "a475868eee9acc07b4fc7709c4c9bf6941e5fc11a185c10516d7beaf771b95f3",
-      "dureeMs": 4507,
-      "qcScore": 0.9796,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/bain",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -4085,17 +2985,6 @@
       "dureeMs": 671,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-echos-paires-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-echos-paires-01-c2.normal.0cf26b82.opus",
-      "empreinteTexte": "0cf26b82f31906fdef9c9a8be65ea7d28e395d7d98b96e9f284b3c1d0dcfbb74",
-      "dureeMs": 4807,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -4143,17 +3032,6 @@
       "tirages": 1
     },
     {
-      "cle": "galeries-frise-chrono-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-frise-chrono-01-c1.normal.657b3cb3.opus",
-      "empreinteTexte": "657b3cb38a8cc5026b09790536acd49c4b061fb4f733d5dadd42ab1f6fb76a48",
-      "dureeMs": 2587,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/images",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -4173,39 +3051,6 @@
       "dureeMs": 2304,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-frise-chrono-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-frise-chrono-01-c2.normal.657b3cb3.opus",
-      "empreinteTexte": "657b3cb38a8cc5026b09790536acd49c4b061fb4f733d5dadd42ab1f6fb76a48",
-      "dureeMs": 2563,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-frise-chrono-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-frise-chrono-01-c3.normal.657b3cb3.opus",
-      "empreinteTexte": "657b3cb38a8cc5026b09790536acd49c4b061fb4f733d5dadd42ab1f6fb76a48",
-      "dureeMs": 2621,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-grottes-bd-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-grottes-bd-01-c1.normal.e4fe1498.opus",
-      "empreinteTexte": "e4fe1498e42567f3de3ab485d9aadbe3f6d54d9380073e9bade063727edd4912",
-      "dureeMs": 3707,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -4231,17 +3076,6 @@
       "tirages": 1
     },
     {
-      "cle": "galeries-grottes-bd-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-grottes-bd-01-c2.normal.317dba25.opus",
-      "empreinteTexte": "317dba25128bd78bc59831dfe14b0dc339f40e223a514963de0f325fcc82620a",
-      "dureeMs": 3507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "galeries-grottes-bd-01/grotte-un",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -4259,50 +3093,6 @@
       "fichier": "audio/galeries/galeries-grottes-bd-01-grotte-deux.normal.608f15aa.opus",
       "empreinteTexte": "608f15aaea87e96676d9ce905c1fc9b56462e06eaaa8a1305b1a316ec4b44e52",
       "dureeMs": 1820,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-grottes-fv-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-grottes-fv-01-c1.normal.e41806d8.opus",
-      "empreinteTexte": "e41806d8b115d5d18031c610b2264398d22b3a7b1ed95a5c2d550dd7d236c589",
-      "dureeMs": 3407,
-      "qcScore": 0.9912,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-grottes-fv-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-grottes-fv-01-c2.normal.a59d4464.opus",
-      "empreinteTexte": "a59d446472bdd2745067923ac07a1c72754573ca4a31720e43dfcebd234d430e",
-      "dureeMs": 3407,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-grottes-fv-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-grottes-fv-01-c3.normal.e1bdbf55.opus",
-      "empreinteTexte": "e1bdbf55c00874d59ba31245a4a4707d463febc5715019ee104154653ea00b82",
-      "dureeMs": 3407,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-grottes-fv-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-grottes-fv-01-c4.normal.e28246d8.opus",
-      "empreinteTexte": "e28246d88a5d3f89701114883b5e25470754984600594fa11756a421487d6446",
-      "dureeMs": 3807,
       "qcScore": 1,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
@@ -4359,182 +3149,6 @@
       "empreinteTexte": "40aef0612965c9202c0fd73a901695e95e97658208f2f9c3a3e32906555166b7",
       "dureeMs": 1495,
       "qcScore": 0.9524,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-passage-chemin-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-passage-chemin-01-c1.normal.5791971d.opus",
-      "empreinteTexte": "5791971d493174e36ecd25506006805ef34a39ba90c06c88a50350a389ee2f16",
-      "dureeMs": 2772,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-passage-chemin-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-passage-chemin-01-c2.normal.faccbc2d.opus",
-      "empreinteTexte": "faccbc2d40fa538bdeb7d0f92018b4dc5642875c4b378a8bedd519cede48ace9",
-      "dureeMs": 2761,
-      "qcScore": 0.9714,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-passage-chemin-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-passage-chemin-01-c3.normal.497eebf1.opus",
-      "empreinteTexte": "497eebf1f0c1d1893ad7408b21394a933b766b74b16b9262e8fb123733b20a69",
-      "dureeMs": 2877,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-passage-chemin-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-passage-chemin-01-c4.normal.b3d480c5.opus",
-      "empreinteTexte": "b3d480c5d84eae169a5e7513a264d696bafeeeeddb0c9fd951a76122084eb036",
-      "dureeMs": 2900,
-      "qcScore": 0.9885,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bd-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bd-01-c1.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2029,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bd-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bd-01-c2.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2238,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bd-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bd-01-c3.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2285,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bd-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bd-01-c4.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2343,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bd-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bd-01-c5.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2169,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bd-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bd-01-c6.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2192,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bp-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bp-01-c1.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2203,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bp-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bp-01-c2.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2215,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bp-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bp-01-c3.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2227,
-      "qcScore": 0.9275,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bp-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bp-01-c4.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2308,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bp-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bp-01-c5.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2203,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "galeries-pierre-bp-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/galeries/galeries-pierre-bp-01-c6.normal.2c1aa663.opus",
-      "empreinteTexte": "2c1aa66376742d51f496130109b935223129ce386479667e33241cb399211f1f",
-      "dureeMs": 2238,
-      "qcScore": 1,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
@@ -4781,17 +3395,6 @@
       "tirages": 1
     },
     {
-      "cle": "marais-jumeau-brume-colorie-01/c7",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-brume-colorie-01-c7.normal.8bf7a4ed.opus",
-      "empreinteTexte": "8bf7a4ed6ea715da8c990595a579cd9cd73020b9d562e60c281f2c19630beff5",
-      "dureeMs": 1890,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/jour",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -4811,50 +3414,6 @@
       "dureeMs": 485,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-coquillages-paires-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c1.normal.0f5e3ea8.opus",
-      "empreinteTexte": "0f5e3ea8df84ee407dc4a645fcfd2104725e3226193b24fe4d5cf1dd4b86356e",
-      "dureeMs": 2157,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-coquillages-paires-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c2.normal.8f9a6a2d.opus",
-      "empreinteTexte": "8f9a6a2da91064c4cf0ad1efd1f7b31d6008f50888110eca34dc7dc45502dd6a",
-      "dureeMs": 2679,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-coquillages-paires-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-coquillages-paires-01-c3.normal.54a73265.opus",
-      "empreinteTexte": "54a73265dd83b05f7591ad577712315ec2df82c50d796a30ce367fecccb8f6cb",
-      "dureeMs": 2470,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-grenouilles-tri-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c1.normal.3e093782.opus",
-      "empreinteTexte": "3e0937821908be522e9a4d148df6c8dca7f81b6f69e4753c8d1fe3f8f11c5f4c",
-      "dureeMs": 3207,
-      "qcScore": 0.9524,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -4880,28 +3439,6 @@
       "tirages": 1
     },
     {
-      "cle": "marais-jumeau-grenouilles-tri-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c2.normal.5df05eaf.opus",
-      "empreinteTexte": "5df05eaf9717beb0337b06c04501a19819cd965b3fc326d496976ab7be59cf0d",
-      "dureeMs": 3607,
-      "qcScore": 0.9672,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-grenouilles-tri-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c3.normal.059c98cb.opus",
-      "empreinteTexte": "059c98cb5afa426570f064ea788ca72b8300fd4f94333bdfc564f8827377babc",
-      "dureeMs": 3507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/gant",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -4924,28 +3461,6 @@
       "tirages": 1
     },
     {
-      "cle": "marais-jumeau-grenouilles-tri-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c4.normal.db17db41.opus",
-      "empreinteTexte": "db17db41c989957abe4fbdb06c8674c8f9383a84a7b3a88555063d4b7faa344f",
-      "dureeMs": 3307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-grenouilles-tri-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-01-c5.normal.7e4a06f0.opus",
-      "empreinteTexte": "7e4a06f08a02f8986a9f0698d1f0d8bc7d8da97f8e16ca1e9a9fc2192192e2de",
-      "dureeMs": 1600,
-      "qcScore": 0.9787,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "marais-jumeau-grenouilles-tri-01/feuille-gauche",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -4964,17 +3479,6 @@
       "empreinteTexte": "aabd919a06ab14944b826f6730c1e42001b3294332e1cf9029ec792168387e75",
       "dureeMs": 1971,
       "qcScore": 0.92,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-grenouilles-tri-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c1.normal.d0e3b1fb.opus",
-      "empreinteTexte": "d0e3b1fb41e86efd282d104211a1d4c8186d3cf04486dbab0f59e5f89c4ed651",
-      "dureeMs": 3407,
-      "qcScore": 0.9815,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
@@ -5001,50 +3505,6 @@
       "tirages": 1
     },
     {
-      "cle": "marais-jumeau-grenouilles-tri-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c2.normal.17b8cb1a.opus",
-      "empreinteTexte": "17b8cb1aec5a467454d16842538bf006f98d0b18645f5a47a7316302ae3d8e22",
-      "dureeMs": 3507,
-      "qcScore": 0.9836,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-grenouilles-tri-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c3.normal.71564f92.opus",
-      "empreinteTexte": "71564f9208ddc05a2f4bdee49df0c7478760d7047b4a424c63e1275ffcb7bc09",
-      "dureeMs": 3307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-grenouilles-tri-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c4.normal.84725648.opus",
-      "empreinteTexte": "8472564860dcd27c46ba284208413367df3f91b0ea3cbc65774f7bd8707052c6",
-      "dureeMs": 3607,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-grenouilles-tri-02/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-c5.normal.7e4a06f0.opus",
-      "empreinteTexte": "7e4a06f08a02f8986a9f0698d1f0d8bc7d8da97f8e16ca1e9a9fc2192192e2de",
-      "dureeMs": 1646,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "marais-jumeau-grenouilles-tri-02/feuille-gauche",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -5062,50 +3522,6 @@
       "fichier": "audio/marais-jumeau/marais-jumeau-grenouilles-tri-02-feuille-droite.normal.f354bac2.opus",
       "empreinteTexte": "f354bac26aa32cad6ef94280c0f72b14703d8b87a13f342a7983ee52daad5dcf",
       "dureeMs": 2053,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-nenuphars-chemin-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c1.normal.a94badc8.opus",
-      "empreinteTexte": "a94badc81cf583164f1467d17b7553f08c222aa50685ad1a729b95171d6d57ae",
-      "dureeMs": 3607,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-nenuphars-chemin-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c2.normal.55083ca2.opus",
-      "empreinteTexte": "55083ca2d4c746b9ba998d0800dd02586daef7fbec816fb2ba2c668ccc1b0e05",
-      "dureeMs": 3307,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-nenuphars-chemin-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-nenuphars-chemin-01-c3.normal.192914fc.opus",
-      "empreinteTexte": "192914fcc821d7f6e9893f21ae35dddf5ab25eb5c0643c3f75413c3d4b662b5b",
-      "dureeMs": 3907,
-      "qcScore": 0.9848,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-nenuphars-chemin-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c1.normal.a0e5d9b0.opus",
-      "empreinteTexte": "a0e5d9b026583680beeed11b361d6ae29f6c4521510646a81226fb34cc8f73e1",
-      "dureeMs": 3407,
       "qcScore": 1,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
@@ -5130,138 +3546,6 @@
       "dureeMs": 485,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-nenuphars-chemin-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c2.normal.03b71615.opus",
-      "empreinteTexte": "03b716153a6907c3a4d80de5dad086704edb25ca5a1c045487112c963fa58664",
-      "dureeMs": 3707,
-      "qcScore": 0.9752,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-nenuphars-chemin-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-nenuphars-chemin-02-c3.normal.7afed44b.opus",
-      "empreinteTexte": "7afed44b3ea51024b08018deaf02eddedbbd1bd20bb325cc5758f4205669843b",
-      "dureeMs": 3707,
-      "qcScore": 0.9697,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-01-c1.normal.27a52847.opus",
-      "empreinteTexte": "27a5284771073285a1215ca9bdd352c39babf7b16fe56f084ae1908dfb16233f",
-      "dureeMs": 2099,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-01-c2.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1971,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-01-c3.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1751,
-      "qcScore": 0.963,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-01-c4.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1971,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-01-c5.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1983,
-      "qcScore": 0.9811,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-02-c1.normal.27a52847.opus",
-      "empreinteTexte": "27a5284771073285a1215ca9bdd352c39babf7b16fe56f084ae1908dfb16233f",
-      "dureeMs": 2099,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-02-c2.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1902,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-02-c3.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1878,
-      "qcScore": 0.963,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-02-c4.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1820,
-      "qcScore": 0.8889,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-orage-eclair-02/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-orage-eclair-02-c5.normal.54e6a757.opus",
-      "empreinteTexte": "54e6a757e5a5e4d7cf8bf6599bbdc4af4663fc84f6df363377bf2393fdd18b51",
-      "dureeMs": 1925,
-      "qcScore": 0.963,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -5419,28 +3703,6 @@
       "tirages": 1
     },
     {
-      "cle": "marais-jumeau-roseaux-phrase-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-roseaux-phrase-01-c1.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3107,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "marais-jumeau-roseaux-phrase-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/marais-jumeau/marais-jumeau-roseaux-phrase-01-c2.normal.7d711b9e.opus",
-      "empreinteTexte": "7d711b9edb163b9f8d226cc965029a59875a64552b8d3c28fa4cfacfd43d397e",
-      "dureeMs": 3107,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/maman",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -5463,17 +3725,6 @@
       "tirages": 1
     },
     {
-      "cle": "volcan-coulee-chemin-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-coulee-chemin-01-c1.normal.5ca70ed2.opus",
-      "empreinteTexte": "5ca70ed224653120d668d2096a6739a323bfc758d81cbb0582ca83be3af6a35c",
-      "dureeMs": 3507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "mot/fille",
       "rendu": "normal",
       "locuteur": "maitresse",
@@ -5493,28 +3744,6 @@
       "dureeMs": 1346,
       "qcScore": 1,
       "qcInstrument": "remesure-duree",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-coulee-chemin-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-coulee-chemin-01-c2.normal.2419f2e4.opus",
-      "empreinteTexte": "2419f2e455d425edec7b0a0baa72f83359cdda1abfef8360a7c03080ebb02df2",
-      "dureeMs": 3407,
-      "qcScore": 0.9767,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-coulee-chemin-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-coulee-chemin-01-c3.normal.e23c407b.opus",
-      "empreinteTexte": "e23c407b62a27efe2db8fe238c49061c6f6c517392b4f9d2c96e371f92be270c",
-      "dureeMs": 3607,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
       "tirages": 1
     },
     {
@@ -5925,314 +4154,6 @@
       "tirages": 1
     },
     {
-      "cle": "volcan-fresque-chrono-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-fresque-chrono-01-c1.normal.31bfd1b7.opus",
-      "empreinteTexte": "31bfd1b75076d0c343c81483ce99815233bf0b6baf4c56bc58be8a0fdd7b39d1",
-      "dureeMs": 2598,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-fresque-chrono-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-fresque-chrono-01-c2.normal.0f0f69a0.opus",
-      "empreinteTexte": "0f0f69a090ec421c62c2a8d1b76796105c8753e2867db5c395f4ba32ab269eb6",
-      "dureeMs": 2645,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-fresque-chrono-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-fresque-chrono-01-c3.normal.0a4b9dc7.opus",
-      "empreinteTexte": "0a4b9dc7b5d7d4f55b7df2e41fcd8f37015b12096facd1a60f2eb23045ba0f7f",
-      "dureeMs": 2494,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-geodes-paires-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-geodes-paires-01-c1.normal.0f5e3ea8.opus",
-      "empreinteTexte": "0f5e3ea8df84ee407dc4a645fcfd2104725e3226193b24fe4d5cf1dd4b86356e",
-      "dureeMs": 2366,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-geodes-paires-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-geodes-paires-01-c2.normal.8f9a6a2d.opus",
-      "empreinteTexte": "8f9a6a2da91064c4cf0ad1efd1f7b31d6008f50888110eca34dc7dc45502dd6a",
-      "dureeMs": 2761,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-geodes-paires-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-geodes-paires-01-c3.normal.54a73265.opus",
-      "empreinteTexte": "54a73265dd83b05f7591ad577712315ec2df82c50d796a30ce367fecccb8f6cb",
-      "dureeMs": 2714,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-geodes-paires-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-geodes-paires-02-c1.normal.0f5e3ea8.opus",
-      "empreinteTexte": "0f5e3ea8df84ee407dc4a645fcfd2104725e3226193b24fe4d5cf1dd4b86356e",
-      "dureeMs": 2180,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-geodes-paires-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-geodes-paires-02-c2.normal.8f9a6a2d.opus",
-      "empreinteTexte": "8f9a6a2da91064c4cf0ad1efd1f7b31d6008f50888110eca34dc7dc45502dd6a",
-      "dureeMs": 2726,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-geodes-paires-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-geodes-paires-02-c3.normal.1f8ac11b.opus",
-      "empreinteTexte": "1f8ac11b8f598a6953558525f901cb07079a1e0cd7a85e40d0f395b6424747f8",
-      "dureeMs": 2285,
-      "qcScore": 0.9655,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-geodes-paires-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-geodes-paires-02-c4.normal.54a73265.opus",
-      "empreinteTexte": "54a73265dd83b05f7591ad577712315ec2df82c50d796a30ce367fecccb8f6cb",
-      "dureeMs": 2645,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-01-c1.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2285,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-01-c2.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2447,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-01-c3.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2482,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-01-c4.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2610,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-01-c5.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2529,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-01-c6.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2459,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-02-c1.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2505,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-02-c2.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2366,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-02/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-02-c3.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2633,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-02/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-02-c4.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2447,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-sable-grave-02/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-sable-grave-02-c5.normal.1bdfe02b.opus",
-      "empreinteTexte": "1bdfe02bf84538bff7558f9c80f0553fe6e64957b5b08de9609084eea18ed85a",
-      "dureeMs": 2517,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-01/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-01-c1.normal.5ec3e267.opus",
-      "empreinteTexte": "5ec3e267804925930f2fb76dae113b5a491bcd75635a6005f432092d01242b22",
-      "dureeMs": 2877,
-      "qcScore": 0.9714,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-01/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-01-c2.normal.d3d6c3ef.opus",
-      "empreinteTexte": "d3d6c3ef424d0e3faefb2fbcb01baef5d3d7d46c8495bd81ec536f50c8cfae36",
-      "dureeMs": 3507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-01/c3",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-01-c3.normal.fc33a1b3.opus",
-      "empreinteTexte": "fc33a1b31f0d77dedd368262da3f05f30b605bbb85bf8d4e5ff279ce645c1b61",
-      "dureeMs": 3107,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-01/c4",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-01-c4.normal.511c4842.opus",
-      "empreinteTexte": "511c4842aa5e10c61c6937811a81c76518cb4df4571a3f70b65dd5f86aaa80da",
-      "dureeMs": 3607,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-01/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-01-c5.normal.29eb1be7.opus",
-      "empreinteTexte": "29eb1be7535015ee3e4b963a59151ae92077797212f2617400ef1ae1cffc912c",
-      "dureeMs": 3507,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-01/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-01-c6.normal.768d527a.opus",
-      "empreinteTexte": "768d527ac93cd27e06236051be10089fbbfc69036987b2213c1a7806e9868528",
-      "dureeMs": 3707,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-01/c7",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-01-c7.normal.7e4a06f0.opus",
-      "empreinteTexte": "7e4a06f08a02f8986a9f0698d1f0d8bc7d8da97f8e16ca1e9a9fc2192192e2de",
-      "dureeMs": 1681,
-      "qcScore": 0.9787,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
       "cle": "volcan-wagons-tri-01/wagon-gauche",
       "rendu": "normal",
       "locuteur": "narrateur",
@@ -6262,61 +4183,6 @@
       "empreinteTexte": "d3ab3b076fcdbc512e70100c9dde8b19bd6b541253776484e8a22396c554405d",
       "dureeMs": 1971,
       "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-02/c1",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c1.normal.270e9963.opus",
-      "empreinteTexte": "270e9963d5cbf7e7b78a3f3eac686b3116c7109eb6cfca27608e4e3fe2482030",
-      "dureeMs": 3407,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-02/c2",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c2.normal.215b6875.opus",
-      "empreinteTexte": "215b6875b90c0de60d68b47e5ff11d577c2208ac1c7f0770a8156581d373db54",
-      "dureeMs": 3707,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-02/c5",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c5.normal.712784a2.opus",
-      "empreinteTexte": "712784a2aa2658d59fcadabb33d3d6325a49132ad0e27a9f2ea3538d74600a67",
-      "dureeMs": 3707,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-02/c6",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c6.normal.46bcccbf.opus",
-      "empreinteTexte": "46bcccbfdcd5d4453ab53a760464bfc9ad55155bd8c7965df8cf67d37580e0e2",
-      "dureeMs": 3807,
-      "qcScore": 1,
-      "qcInstrument": "transcription-inverse",
-      "tirages": 1
-    },
-    {
-      "cle": "volcan-wagons-tri-02/c7",
-      "rendu": "normal",
-      "locuteur": "narrateur",
-      "fichier": "audio/volcan/volcan-wagons-tri-02-c7.normal.7e4a06f0.opus",
-      "empreinteTexte": "7e4a06f08a02f8986a9f0698d1f0d8bc7d8da97f8e16ca1e9a9fc2192192e2de",
-      "dureeMs": 1588,
-      "qcScore": 0.9787,
       "qcInstrument": "transcription-inverse",
       "tirages": 1
     },

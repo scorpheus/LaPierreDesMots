@@ -233,7 +233,7 @@ describe('moteur chemin', () => {
     const { container } = render(<Harnais />);
     const message = container.querySelector('[data-message-chemin="oui"]');
     expect(message?.textContent).toContain('Suis les cases où tu entends [u].');
-    expect(message?.querySelector('[data-regle-chemin="oui"]')?.textContent).toContain('chercher maintenant');
+    expect(message?.querySelector('[data-regle-courte]')?.textContent).toBe('Suis les cases où tu entends [u].');
     expect(message?.querySelector('[data-cible-chemin="oui"]')?.textContent).toContain('Départ');
     expect(message?.textContent).not.toMatch(/Étape\s+\d+\s+sur/u);
     expect(message?.closest('[data-plateau="controles"]')).toBeNull();

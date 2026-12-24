@@ -206,6 +206,22 @@ describe('MoteurTrace — data-axe porte UN axe, jamais deux (D23)', () => {
 });
 
 describe('MoteurTrace — bonne réponse, mauvaise, aide, geste interrompu', () => {
+  it('T88 — chaque lettre finie réveille son dessin, et la dernière reste tracée à la fin', () => {
+    render(<Harnais contenu={contenuBd} />);
+    installerBoite();
+    const reveils = (): (string | null)[] =>
+      [...document.querySelectorAll('[data-reveil]')].map((r) => r.getAttribute('data-reveille'));
+    expect(reveils()).toEqual(['non', 'non']);
+    for (const trait of contenuBd.lettres[0]!.traits) tracerGeste(trait.points);
+    expect(reveils()).toEqual(['oui', 'non']);
+    for (const trait of contenuBd.lettres[1]!.traits) tracerGeste(trait.points);
+    expect(reveils()).toEqual(['oui', 'oui']);
+    expect(document.querySelector('[data-cible-lettre]')?.getAttribute('data-cible-lettre')).toBe('d');
+    expect([...document.querySelectorAll('[data-trait]')].map((t) => t.getAttribute('data-trait-etat')))
+      .toEqual(contenuBd.lettres[1]!.traits.map(() => 'trace'));
+    expect(document.body.textContent).not.toContain('Aucune lettre');
+  });
+
   it('BONNE RÉPONSE : le trait suivi correctement passe à « trace »', () => {
     render(<Harnais contenu={contenuBd} />);
     installerBoite();

@@ -65,7 +65,7 @@ test.describe('E08 — les lianes des voyelles (chemin)', () => {
     const notice = page.locator('[data-message-chemin="oui"]');
     await expect(notice).toHaveAttribute('data-nouvelle-etape', 'non');
     for (const c of ['case-chat', 'case-papa', 'case-lac']) await page.locator(`[data-case="${c}"]`).click();
-    await expect(page.locator('[data-regle-courte]')).toHaveText('Avec la lettre i');
+    await expect(page.locator('[data-regle-courte]')).toHaveText('Saute sur les mots avec la lettre i.');
     await expect(page.locator('[data-case="depart-arbre"]')).toHaveAttribute('data-pion', 'oui');
     // Le cadre de la notice s'allume (comme le repère d'étape), le texte ne bouge pas.
     await expect(notice).toHaveAttribute('data-nouvelle-etape', 'oui');

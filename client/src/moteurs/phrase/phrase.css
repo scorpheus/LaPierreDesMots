@@ -1,196 +1,123 @@
-/* Moteur `phrase` — apparence propre. La disposition vient du socle (DispositionMoteur). */
+/* Moteur `phrase` — apparence propre. Les tailles communes viennent du socle (DispositionMoteur). */
 
-/* Le vol va des mots (réserve) aux fentes : son repère est la disposition entière. */
+/* ── La disposition : la phrase en haut, le dessin, les mots à prendre ──────────────────── */
+
+/* Le vol va des mots aux cases : son repère est la disposition entière. */
 .disposition-moteur[data-moteur='phrase'] { position: relative; }
 
-/* ── La scène : la phrase modèle, puis le décor ─────────────────────────────────────────── */
+.disposition-moteur[data-moteur='phrase'] > .disposition-moteur__scene { align-items: stretch; }
 
-.phrase-scene {
-  container: phrase-scene / size;
-  display: flex;
-  flex-direction: column;
-  gap: var(--socle-espace);
-  inline-size: 100%;
-  block-size: 100%;
-  min-inline-size: 0;
-  min-block-size: 0;
+/* Scène large : la phrase sur toute la largeur, puis les mots à côté du dessin, qui reste grand. */
+@container scene (aspect-ratio > 1.15) {
+  .disposition-moteur[data-moteur='phrase'][data-disposition-socle='auto']:has(> .disposition-moteur__regle):has(> .disposition-moteur__reserve) {
+    grid-template-areas: 'regle regle' 'scene reserve' 'pied reserve';
+    grid-template-columns: minmax(0, 1fr) minmax(min-content, 30%);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  /* Six petits morceaux : deux de front, sinon la pile dépasse le dessin. */
+  .disposition-moteur[data-moteur='phrase'][data-disposition-socle='auto'][data-mots-affiches='6']:has(> .disposition-moteur__regle):has(> .disposition-moteur__reserve) {
+    grid-template-columns: minmax(0, 1fr) minmax(min-content, 40%);
+  }
+}
+
+/* Petit écran, où la page défile : le dessin garde ses proportions, sans marge vide. */
+@media (max-width: 600px), (max-height: 500px) {
+  .disposition-moteur[data-moteur='phrase'] > .disposition-moteur__scene {
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* Téléphone couché : les mots restent à côté du dessin qu'ils changent. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .disposition-moteur[data-moteur='phrase'][data-disposition-socle='auto']:has(> .disposition-moteur__regle):has(> .disposition-moteur__reserve) {
+    grid-template-areas: 'regle regle' 'scene reserve' 'pied reserve';
+    grid-template-columns: minmax(0, 1fr) minmax(min-content, 40%);
+    grid-template-rows: auto auto auto;
+  }
+
+  .disposition-moteur[data-moteur='phrase'] > .disposition-moteur__scene { align-self: center; }
+}
+
+/* ── La phrase, au-dessus du dessin (R60) ───────────────────────────────────────────────── */
+
+.phrase-haut {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  max-inline-size: 100%;
+}
+
+/* La phrase à lire et celle à refaire partagent une place : la cacher ne déplace rien. */
+.phrase-haut[data-a-cacher='oui'] > * {
+  grid-area: 1 / 1;
+  align-self: center;
 }
 
 .phrase-modele {
   display: grid;
   justify-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  min-inline-size: 0;
-}
-
-/* Le décor est le fond : il prend ce que la phrase modèle laisse. */
-.phrase-decor {
-  position: relative;
-  flex: 1 1 0;
-  inline-size: 100%;
-  min-block-size: 0;
-  overflow: hidden;
-  border-radius: var(--rayon-carte);
-}
-
-/* Scène trop basse pour un décor lisible (≥ 96 px) : on le retire plutôt que de l'écraser. */
-@container phrase-scene (max-height: 320px) {
-  .phrase-decor { display: none; }
-}
-
-.phrase-vol {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-/* ── La réserve : les mots à prendre, puis la phrase qui se construit ──────────────────── */
-
-.phrase-reserve {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--socle-espace);
-}
-
-/* La rangée de mots ne prend pas le doigt : seules les pastilles le prennent. */
-.phrase-mots {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0.5rem;
-  pointer-events: none;
-}
-
-/* Le porteur et le bouton sont deux éléments (R54) : l'oscillation n'écrase rien. */
-.phrase-porteur {
-  display: inline-flex;
   max-inline-size: 100%;
-  pointer-events: none;
 }
 
-.phrase-porteur[hidden] { display: none; }
+.phrase-modele .ligne-lecture { padding-inline: 0.75rem; }
 
-/* Texte à déchiffrer : police et corps du profil, fond opaque (R37), aucune animation. */
-[data-moteur='phrase'] [data-etiquette] {
-  background-color: var(--lecture-fond, var(--parchemin));
-  color: var(--lecture-encre, var(--trait));
-  font-family: var(--lecture-famille, var(--font-lecture));
-  font-size: var(--lecture-corps, 1.5rem);
-  letter-spacing: var(--lecture-interlettrage, normal);
-  word-spacing: var(--lecture-espacement-mots, normal);
-  line-height: var(--lecture-interligne, 1.4);
-  white-space: nowrap;
-  pointer-events: auto;
-}
-
-[data-moteur='phrase'] [data-etiquette][hidden] { display: none; }
+.phrase-construite { max-inline-size: 100%; }
 
 [data-fentes='phrase'] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0 0.35rem;
+  max-inline-size: 100%;
 }
 
-/* T21 — chaque case reçoit le toucher et le dépôt ; le liseré n'apparaît que pendant le survol. */
+/* La case fait la largeur de son futur mot, mesurée par un gabarit que personne ne lit (R59). */
 .phrase-case {
-  display: inline-flex;
+  position: relative;
+  display: inline-grid;
+  min-inline-size: var(--socle-cible);
+  max-inline-size: 100%;
   border-radius: var(--rayon-carte);
   cursor: pointer;
 }
 
-.phrase-case[data-survolee='oui'] {
-  outline: 3px dashed var(--soleil);
-  outline-offset: 4px;
-}
-
-/* Le mot tenu : liseré, pas d'animation, pas de rouge — ce n'est pas un verdict. */
-.phrase-mots .cible.phrase-etiquette-prise {
-  outline: 4px solid var(--soleil);
-  outline-offset: 3px;
-}
-
-/* ── Le pied : le refus dit ce qu'on attend ─────────────────────────────────────────────── */
-
-.phrase-message {
-  min-block-size: 1.5em;
-  margin: 0;
-  background-color: var(--lecture-fond, var(--parchemin));
-  color: var(--lecture-encre, var(--trait));
+.phrase-case::before {
+  content: attr(data-gabarit);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  block-size: 0;
+  padding-inline: 0.85rem;
   font-family: var(--lecture-famille, var(--font-lecture));
   font-size: var(--lecture-corps, 1.5rem);
   letter-spacing: var(--lecture-interlettrage, normal);
-  line-height: var(--lecture-interligne, 1.4);
-  text-align: center;
-}
-
-/* Lu par les lecteurs d'écran, jamais vu. */
-.phrase-annonce {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
+  word-spacing: var(--lecture-espacement-mots, normal);
   white-space: nowrap;
 }
 
-/* ── T83 : lire, cacher, refaire, puis voir ─────────────────────────────────────────────── */
+.phrase-case > .fente { grid-area: 1 / 1; }
 
-/* La phrase, « Refais la phrase. » et « Regarde ta phrase. » partagent une place : rien ne bouge. */
-.phrase-pile {
-  display: grid;
-  max-inline-size: 100%;
+/* Une case pleine n'est plus une case : c'est un bout de la phrase, sur son parchemin. */
+.phrase-case > .fente[data-placee='oui'] {
+  border-color: transparent;
+  background-color: var(--lecture-fond, var(--parchemin));
+  box-shadow: inset 0 -4px 0 var(--soleil);
 }
 
-/* La phrase à lire ne touche pas le bord de son cadre. */
-.phrase-pile .ligne-lecture { padding-inline: 0.75rem; }
-
-.phrase-pile > * {
-  grid-area: 1 / 1;
-  place-self: center;
-  max-inline-size: 100%;
+/* Un mot est tenu : les cases vides l'attendent. */
+[data-mot-tenu='oui'] .phrase-case > .fente[data-placee='non'] {
+  border-color: #b36b00;
+  background-color: color-mix(in srgb, var(--soleil) 30%, var(--parchemin));
 }
 
-.phrase-pile__refaire {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 1rem;
-}
-
-.phrase-bouton.cible {
-  font-size: var(--socle-texte-interface);
-  font-weight: 700;
-}
-
-/* Le bouton « J'ai lu » occupe la place des mots, qui gardent la leur dessous. */
-.phrase-reserve { position: relative; }
-
-.phrase-lue {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-}
-
-.phrase-bouton--lu.cible {
-  min-inline-size: 11rem;
-  background-color: var(--soleil);
-  font-size: 1.5rem;
+.phrase-case[data-survolee='oui'] {
+  outline: 4px solid var(--soleil);
+  outline-offset: 2px;
 }
 
 /* Le mot essayé se voit dans la case, sans la remplir ni l'agrandir. Orange : jamais de rouge (R14). */
-.phrase-case { position: relative; }
-
 .phrase-essai {
   position: absolute;
   inset-block: 0;
@@ -210,35 +137,243 @@
   font-size: var(--lecture-corps, 1.5rem);
   letter-spacing: var(--lecture-interlettrage, normal);
   word-spacing: var(--lecture-espacement-mots, normal);
-  line-height: var(--lecture-interligne, 1.4);
   white-space: nowrap;
   pointer-events: none;
 }
 
-.phrase-tableau {
+/* ── Les mots à prendre ─────────────────────────────────────────────────────────────────── */
+
+.phrase-reserve { position: relative; }
+
+.phrase-mots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.phrase-porteur { display: inline-flex; max-inline-size: 100%; }
+
+/* Un mot rangé laisse sa place vide, à sa taille : les autres ne bougent pas sous le doigt. */
+.phrase-porteur[data-rangee='oui']::before {
+  content: attr(data-gabarit);
+  visibility: hidden;
+  min-inline-size: var(--socle-cible);
+  block-size: var(--socle-cible);
+  padding-inline: calc(1rem + var(--epaisseur-trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps, 1.5rem);
+  letter-spacing: var(--lecture-interlettrage, normal);
+  word-spacing: var(--lecture-espacement-mots, normal);
+  white-space: nowrap;
+}
+
+/* Texte à déchiffrer : police et corps du profil, fond opaque (R37), aucune animation. */
+[data-moteur='phrase'] [data-etiquette] {
+  padding: 0.2rem 1rem;
+  background-color: var(--lecture-fond, var(--parchemin));
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps, 1.5rem);
+  letter-spacing: var(--lecture-interlettrage, normal);
+  word-spacing: var(--lecture-espacement-mots, normal);
+  line-height: var(--lecture-interligne, 1.4);
+  white-space: nowrap;
+}
+
+/* Le mot tenu : un liseré, ce n'est pas un verdict. */
+.phrase-mots .cible.phrase-etiquette-prise {
+  outline: 5px solid var(--soleil);
+  outline-offset: 2px;
+}
+
+[data-fentes='phrase'] > .phrase-bouton { margin-inline-start: 0.5rem; }
+
+.phrase-bouton.cible {
+  font-size: var(--socle-texte-interface);
+  font-weight: 700;
+}
+
+.phrase-bouton--plein.cible {
+  min-inline-size: 10rem;
+  background-color: var(--soleil);
+  font-size: 1.5rem;
+}
+
+/* « J'ai lu », puis « La suite », à la place des mots, qui gardent la leur dessous. */
+.phrase-par-dessus {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  inline-size: 100%;
-  block-size: 100%;
-  overflow: visible;
-  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 0.6rem 1rem;
 }
 
-.phrase-tableau__nuit {
-  fill: #14204f;
-  opacity: 0.62;
-}
-
-.phrase-tableau__dessin { transform-box: fill-box; transform-origin: 50% 100%; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .phrase-tableau[data-animations='vives'] .phrase-tableau__dessin {
-    animation: phrase-dessin-nait 500ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+/* Tablette debout : les mots tiennent sur une rangée, la fin de phrase aussi. */
+@container scene (aspect-ratio <= 1.15) {
+  .phrase-par-dessus {
+    flex-flow: row wrap;
+    align-content: center;
   }
 }
 
-@keyframes phrase-dessin-nait {
-  from { transform: scale(0.2); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+/* Téléphone debout : la fin de phrase prend deux rangées, même quand les mots n'en font qu'une. */
+@media (max-width: 600px) {
+  .phrase-reserve { min-block-size: 9rem; }
+}
+
+/* ── Le pied ────────────────────────────────────────────────────────────────────────────── */
+
+.phrase-message {
+  margin: 0;
+  color: var(--lecture-encre, var(--trait));
+  font-family: var(--lecture-famille, var(--font-lecture));
+  font-size: var(--lecture-corps, 1.5rem);
+  text-align: center;
+}
+
+/* Vide, il ne prend rien au dessin. */
+[data-moteur='phrase'] > .disposition-moteur__pied:has(> .phrase-message:only-child:empty) { block-size: 0; }
+
+.phrase-vol {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ── L'image qui obéit à la phrase ──────────────────────────────────────────────────────── */
+
+.phrase-decor {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  border-radius: var(--rayon-carte);
+}
+
+.phrase-vivante { position: absolute; inset: 0; }
+
+/* Le temps qu'il fait déborde de l'illustration : la nuit tombe aussi sur la marge. */
+.phrase-fond {
+  position: absolute;
+  inset: 0 -120%;
+  animation: phrase-fond-vient 900ms ease-out both;
+}
+/* Et au-dessus, au-dessous : la teinte du haut, puis celle du bas. */
+.phrase-fond::before,
+.phrase-fond::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  block-size: 100%;
+}
+.phrase-fond::before { inset-block-end: 100%; background: var(--fond-haut); }
+.phrase-fond::after { inset-block-start: 100%; background: var(--fond-bas); }
+.phrase-fond { background: linear-gradient(var(--fond-haut), var(--fond-milieu, var(--fond-bas)) 60%, var(--fond-bas)); }
+.phrase-fond[data-fond='couleurs'] { display: none; }
+.phrase-fond[data-fond='soir'] { --fond-haut: #1d1c55b0; --fond-milieu: #55346f90; --fond-bas: #a14f5a60; }
+.phrase-fond[data-fond='nuit'] { --fond-haut: #070d30c4; --fond-bas: #101d4f9c; }
+.phrase-fond[data-fond='pluie'] { --fond-haut: #2c3a5a9c; --fond-bas: #3d4c6a5c; }
+.phrase-fond[data-fond='neige'] { --fond-haut: #bcd3ea8c; --fond-milieu: #dfeaf5a6; --fond-bas: #fffffff0; }
+
+.phrase-chute {
+  position: absolute;
+  inset: -60% -120%;
+}
+.phrase-chute[data-dans-la-bulle='oui'] {
+  inset: 14% 22% 16% 15%;
+  border-radius: 40%;
+}
+.phrase-chute[data-chute='pluie'] {
+  background:
+    linear-gradient(100deg, transparent 47%, #e3f1ffb8 48% 51%, transparent 52%) 0 0 / 34px 58px,
+    linear-gradient(100deg, transparent 47%, #e3f1ff80 48% 50%, transparent 51%) 17px 23px / 46px 76px;
+  animation: phrase-pluie 620ms linear infinite;
+}
+.phrase-chute[data-chute='neige'] {
+  background:
+    radial-gradient(circle, #fff 0 3.5px, transparent 4.5px) 0 0 / 62px 74px,
+    radial-gradient(circle, #fff 0 2.5px, transparent 3.5px) 30px 38px / 48px 58px;
+  animation: phrase-neige 6s linear infinite;
+}
+
+.phrase-bulle {
+  position: absolute;
+  inset: 0 0 0 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  animation: phrase-fond-vient 400ms ease-out both;
+}
+
+.phrase-acteur { transition: inset-inline-start 700ms ease-in-out, inset-block-start 700ms ease-in-out, inline-size 700ms ease-in-out; }
+
+.phrase-entree,
+.phrase-geste,
+.phrase-dessin { position: relative; display: block; }
+.phrase-dessin__image { position: relative; display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.phrase-dessin__dessous { position: absolute; }
+.phrase-dessin { isolation: isolate; }
+.phrase-dessin__image[data-fondu='oui'] { mix-blend-mode: multiply; }
+
+/* Tant que la couleur n'est pas dite, elle n'est pas montrée. */
+.phrase-dessin { transition: filter 600ms ease-out; }
+[data-aspect='ombre'] .phrase-dessin { filter: brightness(0) opacity(0.62); }
+[data-aspect='gris'] .phrase-dessin { filter: grayscale(1) brightness(1.18); }
+[data-aspect='noir'] .phrase-dessin { filter: grayscale(1) brightness(0.36) contrast(1.15); }
+
+/* La lumière qui attend quelqu'un. */
+.phrase-attente {
+  display: block;
+  aspect-ratio: 2.6;
+  transform-origin: 50% 100%;
+  border: 3px dashed #fff6d6;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffe58ae6, #ffd34f80 70%, #ffd34f26);
+  box-shadow: 0 0 1.4rem #ffe58a;
+}
+
+.phrase-entree { animation: lieu-nait 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both; transform-origin: 50% 100%; }
+.phrase-entree[data-entree='ciel'] { animation: phrase-du-ciel 700ms cubic-bezier(0.3, 1.2, 0.5, 1) both; }
+.phrase-entree[data-entree='cote'] { animation: phrase-du-cote 700ms ease-out both; }
+
+.phrase-geste { transform-origin: 50% 90%; }
+[data-geste='hop'] .phrase-geste { animation: phrase-hop 500ms ease-in-out; }
+[data-geste='remue'] .phrase-geste { animation: phrase-remue 160ms linear 5; }
+[data-geste='danse'] .phrase-geste { animation: phrase-danse 1.2s ease-in-out infinite; }
+[data-geste='ecoute'] .phrase-geste { animation: phrase-ecoute 2.6s ease-in-out infinite; }
+[data-geste='tremble'] .phrase-geste { animation: phrase-tremble 190ms linear infinite; }
+[data-geste='balance'] .phrase-geste { animation: phrase-balance 2.4s ease-in-out infinite; }
+[data-geste='flotte'] .phrase-geste { animation: phrase-flotte 2.2s ease-in-out infinite; }
+[data-geste='brille'] .phrase-geste { animation: phrase-brille 1.6s ease-in-out infinite; }
+
+@keyframes phrase-fond-vient { from { opacity: 0; } }
+@keyframes phrase-du-ciel { from { translate: 0 -8rem; opacity: 0; } }
+@keyframes phrase-du-cote { from { translate: -7rem 0; opacity: 0; } }
+@keyframes phrase-hop { 40% { translate: 0 -9%; } }
+@keyframes phrase-remue { 50% { translate: 1.2% -1%; } }
+@keyframes phrase-danse { 25% { rotate: -9deg; translate: -4% -5%; } 50% { rotate: 0deg; translate: 0 0; } 75% { rotate: 9deg; translate: 4% -5%; } }
+@keyframes phrase-ecoute { 0%, 100% { rotate: -7deg; } 50% { rotate: -3deg; } }
+@keyframes phrase-tremble { 25% { translate: -1.6% 0; } 75% { translate: 1.6% 0; } }
+@keyframes phrase-balance { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes phrase-flotte { 50% { translate: 0 -3%; } }
+@keyframes phrase-brille { 50% { filter: drop-shadow(0 0 0.8rem #ffe27a) brightness(1.12); } }
+@keyframes phrase-pluie { to { background-position: -10px 58px, 3px 99px; } }
+@keyframes phrase-neige { to { background-position: 0 74px, 30px 96px; } }
+
+/* Sans mouvement : directement l'état final. */
+[data-animations='calmes'] :is(.phrase-fond, .phrase-chute, .phrase-bulle, .phrase-entree, .phrase-geste, .phrase-acteur, .phrase-dessin) {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .phrase-fond, .phrase-chute, .phrase-bulle, .phrase-entree, .phrase-geste, .phrase-acteur, .phrase-dessin {
+    animation: none !important;
+    transition: none !important;
+  }
 }

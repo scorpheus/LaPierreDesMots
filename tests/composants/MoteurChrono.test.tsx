@@ -15,12 +15,12 @@
  */
 import { useCallback, useState } from 'react';
 import type { ReactElement } from 'react';
-import { cleanup, fireEvent, render } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import Ajv2020 from 'ajv/dist/2020.js';
 
 import { moteurChrono } from '@partage/moteurs/chrono/moteur';
-import { alignerEmplacementsChrono, MoteurChrono } from '@client/moteurs/chrono/MoteurChrono';
+import { MoteurChrono } from '@client/moteurs/chrono/MoteurChrono';
 import type {
   ActionChrono,
   ContenuChrono,
@@ -70,7 +70,11 @@ const contenu = contenuChrono;
  * assertions portent alors sur ce que le composant DONNE À VOIR et sur ce que le moteur
  * CALCULE, jamais sur un état interne qu'aucun écran ne montrerait.
  */
-function Harnais({ contenu = contenuChrono }: { readonly contenu?: ContenuChrono }): ReactElement {
+function Harnais({ contenu = contenuChrono, calme = true }: {
+  readonly contenu?: ContenuChrono;
+  /** Animations coupées : le film est jugé d'un coup, sans projection. */
+  readonly calme?: boolean;
+}): ReactElement {
   const [etat, setEtat] = useState<EtatChrono>(() =>
     moteurChrono.creerEtat({ contenu, habillage, alea, horloge }),
   );
@@ -126,7 +130,7 @@ function Harnais({ contenu = contenuChrono }: { readonly contenu?: ContenuChrono
         etat={etat}
         emettre={emettre}
         services={services}
-        animationsDesactivees
+        animationsDesactivees={calme}
       />
     </div>
   );
@@ -156,24 +160,6 @@ afterEach(() => {
 });
 
 describe('moteur chrono', () => {
-  it('centre les cartes avec le même haut et la même hauteur', () => {
-    const emplacements = [
-      { cle: 'a', x: 100, y: 80, boite: { largeur: 120, hauteur: 120 } },
-      { cle: 'b', x: 300, y: 40, boite: { largeur: 120, hauteur: 160 } },
-      { cle: 'c', x: 500, y: 100, boite: { largeur: 120, hauteur: 140 } },
-    ] as const;
-    const alignes = alignerEmplacementsChrono(emplacements, {
-      xMin: 0,
-      yMin: 0,
-      xMax: 900,
-      yMax: 400,
-    });
-    expect(alignes.map((e) => e.y - e.boite.hauteur / 2)).toEqual([0, 0, 0]);
-    expect(alignes.map((e) => e.boite.hauteur)).toEqual([160, 160, 160]);
-    expect(alignes.map((e) => e.x)).toEqual([306, 450, 594]);
-    expect(alignes[1]?.x).toBe(450);
-  });
-
   it("affiche l'image et la légende d'une vignette narrative", () => {
     const { container } = render(<Harnais />);
     const vignette = container.querySelector<HTMLElement>('[data-vignette="vig-reveil"]');
@@ -182,7 +168,7 @@ describe('moteur chrono', () => {
     expect(image).not.toBeNull();
     expect(image?.getAttribute('src')).toContain('assets/vignettes/reveil.png');
     expect(vignette?.textContent).toContain('il se réveille');
-    // L'image précède la légende dans la carte ; la disposition en colonne vient de chrono.css.
+    // L'image précède la légende dans la carte ; la disposition vient de chrono.css.
     expect(vignette?.firstElementChild).toBe(image);
     expect(vignette?.lastElementChild?.tagName).toBe('SPAN');
   });
@@ -255,9 +241,21 @@ describe('moteur chrono', () => {
     expect(habillage.moteurs).toContain('chrono');
   });
 
-  it('bonne réponse : l’étape avance, aucune erreur, aucun écran d’échec', () => {
+  /** Monte le film dans cet ordre, puis le lance. */
+  const REVEIL = '[data-vignette="vig-reveil"]';
+  const SORTIE = '[data-vignette="vig-sortie"]';
+  const LUNE = '[data-vignette="vig-lune"]';
+  const LANCE = '[data-action="lance-film"]';
+  const SUITE = '[data-action="film-suite"]';
+  const casesDuFilm = (racine: HTMLElement): (string | null)[] =>
+    [...racine.querySelectorAll('button.chrono-case')].map((n) => n.getAttribute('data-placee'));
+
+  it('bonne réponse : le film juste fait avancer l’étape, aucune erreur, aucun écran d’échec', () => {
     const { container } = render(<Harnais />);
-    taper(container, ['[data-vignette="vig-reveil"]', '[data-vignette="vig-sortie"]', '[data-vignette="vig-lune"]']);
+    taper(container, [REVEIL, SORTIE, LUNE]);
+    // Poser ne juge rien : c'est le film qui le dira.
+    expect(harnais(container).getAttribute('data-avancement')).toBe('0.000');
+    taper(container, [LANCE]);
     const h = harnais(container);
     expect(h.getAttribute('data-erreurs')).toBe('0');
     expect(h.getAttribute('data-etapes-finies')).toBe('1');
@@ -265,16 +263,104 @@ describe('moteur chrono', () => {
     expect(container.querySelector('[data-etat="echec"]')).toBeNull();
   });
 
-  it('mauvaise réponse : une erreur comptée, rien de rouge, la tentative reste réussie', () => {
+  it('mauvaise réponse : le film coupé compte une erreur, rend ses cartes, la tentative reste réussie', () => {
     const { container } = render(<Harnais />);
-    taper(container, ['[data-vignette="vig-lune"]']);
+    taper(container, [LUNE, REVEIL, SORTIE]);
+    expect(harnais(container).getAttribute('data-erreurs'), 'rien n’est jugé avant le film').toBe('0');
+    taper(container, [LANCE]);
     const h = harnais(container);
     expect(h.getAttribute('data-erreurs')).toBe('1');
     expect(h.getAttribute('data-reussi')).toBe('true');
     expect(container.querySelector('[data-etat="echec"]')).toBeNull();
+    expect(casesDuFilm(container)).toEqual(['non', 'non', 'non']);
+    expect(container.querySelectorAll('.chrono-vignette:not([hidden])')).toHaveLength(3);
     // D23 : un refus de lecture journalise l'étiquette attendue et celle qui a été lue.
     // Sans ce champ, le top 10 du dashboard serait vide et personne ne s'en apercevrait.
     expect(h.getAttribute('data-confusion')).toBe('il se réveille>il regarde la lune');
+  });
+
+  it('T88 — le bon début d’un film coupé reste monté, et ne se reprend plus', () => {
+    const { container } = render(<Harnais />);
+    taper(container, [REVEIL, LUNE, SORTIE, LANCE]);
+    expect(casesDuFilm(container)).toEqual(['oui', 'non', 'non']);
+    expect(container.querySelector<HTMLButtonElement>('[data-fente="1"]')?.disabled).toBe(true);
+    expect(container.querySelector(LUNE)?.getAttribute('data-refusee')).toBe('oui');
+    taper(container, [SORTIE]);
+    expect(container.querySelector(LUNE)?.getAttribute('data-refusee'), 'l’enfant a repris').toBe('non');
+    taper(container, [LUNE, LANCE]);
+    expect(harnais(container).getAttribute('data-erreurs')).toBe('1');
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
+  });
+
+  it('T88 — une image posée se reprend d’un toucher ; le film ne se lance que complet', () => {
+    const { container } = render(<Harnais />);
+    taper(container, [LUNE, REVEIL]);
+    expect(container.querySelector(LANCE)).toBeNull();
+    taper(container, ['[data-fente="1"]']);
+    expect(casesDuFilm(container)).toEqual(['non', 'oui', 'non']);
+    expect(container.querySelector<HTMLElement>(LUNE)?.hidden).toBe(false);
+  });
+
+  it('T88 — chaque « Aide-moi ! » montre la suite, même quand le début est déjà bien monté', () => {
+    const { container } = render(<Harnais />);
+    const aide = '[data-harnais-action="aide"]';
+    const montree = (): string | null | undefined => container.querySelector('.aide-cible')?.getAttribute('data-vignette');
+    taper(container, [REVEIL, aide]);
+    expect(montree()).toBe('vig-sortie');
+    taper(container, [SORTIE]);
+    expect(container.querySelector('.aide-cible')).toBeNull();
+    taper(container, [aide]);
+    expect(montree()).toBe('vig-lune');
+    taper(container, [LUNE]);
+    expect(container.querySelector('.aide-cible')?.getAttribute('data-action')).toBe('lance-film');
+    expect(harnais(container).getAttribute('data-etapes-finies'), 'l’aide ne lance pas le film à sa place').toBe('0');
+  });
+
+  it('T88 — le film se regarde : chaque image avec sa phrase, un toucher passe à la suite', () => {
+    const { container } = render(<Harnais calme={false} />);
+    taper(container, [REVEIL, SORTIE, LUNE, LANCE]);
+    const phrase = (): string | null | undefined => container.querySelector('.chrono-sous-titre')?.textContent;
+    expect(phrase()).toBe('il se réveille');
+    taper(container, [SUITE]);
+    expect(phrase()).toBe('il sort');
+    taper(container, [SUITE]);
+    expect(phrase()).toBe('il regarde la lune');
+    expect(harnais(container).getAttribute('data-etapes-finies'), 'la dernière image se voit avant la suite').toBe('0');
+    taper(container, [SUITE]);
+    expect(container.querySelector(SUITE)).toBeNull();
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
+  });
+
+  it('T88 — une image fausse coupe le film une demi-seconde, puis l’enfant reprend ; sans toucher, le film avance seul', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<Harnais calme={false} />);
+      taper(container, [REVEIL, LUNE, SORTIE, LANCE]);
+      expect(container.querySelector('.chrono-film-suite')?.textContent, 'le compte ne dit pas où il sera coupé').toContain('1 sur 3');
+      act(() => { vi.advanceTimersByTime(2300); });
+      expect(container.querySelector(SUITE)?.getAttribute('data-coupe')).toBe('oui');
+      expect(harnais(container).getAttribute('data-erreurs')).toBe('1');
+      act(() => { vi.advanceTimersByTime(500); });
+      expect(container.querySelector(SUITE)).toBeNull();
+      expect(casesDuFilm(container)).toEqual(['oui', 'non', 'non']);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('T88 — une histoire en phrases se relit à la fin, phrase par phrase, sans image inventée', () => {
+    const { jeu } = lireJson<{ jeu: { contenu: ContenuChrono } }>('contenu/exercices/volcan/fresque-chrono-lecture-01.json');
+    const { container } = render(<Harnais contenu={jeu.contenu} calme={false} />);
+    const ordre = jeu.contenu.consignes[0]?.ordre ?? [];
+    taper(container, ordre.map((id) => `[data-vignette="${id}"]`));
+    for (const id of ordre) {
+      expect(container.querySelector('.chrono-sous-titre')?.textContent).toBe(jeu.contenu.vignettes.find((v) => v.id === id)?.libelle);
+      expect(container.querySelector('.chrono-ecran')).toBeNull();
+      expect(harnais(container).getAttribute('data-etapes-finies')).toBe('0');
+      taper(container, [SUITE]);
+    }
+    expect(container.querySelector(SUITE)).toBeNull();
+    expect(harnais(container).getAttribute('data-etapes-finies')).toBe('1');
   });
 
   it('aide de Gobi : exactement le palier `indice`, jamais davantage', () => {
@@ -290,14 +376,11 @@ describe('moteur chrono', () => {
     );
   });
 
-  it('double-tap : le second appui ne compte aucune erreur', () => {
+  it('double-tap : le second appui ne pose rien de plus et ne compte aucune erreur', () => {
     const { container } = render(<Harnais />);
-    taper(container, [
-      '[data-vignette="vig-reveil"]',
-      '[data-vignette="vig-reveil"]',
-      '[data-vignette="vig-sortie"]',
-      '[data-vignette="vig-lune"]',
-    ]);
+    taper(container, [REVEIL, REVEIL]);
+    expect(casesDuFilm(container)).toEqual(['oui', 'non', 'non']);
+    taper(container, [SORTIE, LUNE, LANCE]);
     expect(harnais(container).getAttribute('data-erreurs')).toBe('0');
   });
 

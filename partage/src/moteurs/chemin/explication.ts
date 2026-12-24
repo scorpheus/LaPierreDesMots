@@ -33,21 +33,22 @@ export function expliquerRefusChemin(
   const mot = touchee.libelle;
   const duChemin = consigne.depart === touchee.id || consigne.parcours.includes(touchee.id);
   const plateau = preparerPlateauChemin(contenu, etat.indexEtape);
-  if (!plateau.critereReconnu) {
+  const { regle } = plateau;
+  if (regle === undefined) {
     // Les phrases d'une histoire : seul leur ordre est la règle.
     return duChemin ? 'Avant cela, il y a une autre phrase. Cherche-la.' : 'C’est une autre histoire. Relis la phrase d’avant.';
   }
-  // Le mot suit la règle ; une autre case vient seulement avant lui.
+  // Le mot suit la règle ; une autre case vient avant lui. Seule une partie commencée avant T88, avec un
+  // ancien plateau, peut encore y mener (`disposition.ts`).
   if (duChemin) return `« ${mot} » va bien. Avant, il y a une autre case.`;
 
-  const lettre = /^(Avec|Sans) la lettre ([a-z])$/u.exec(plateau.regleCourte);
-  if (lettre?.[2] !== undefined) {
-    return (lettre[1] === 'Avec'
-      ? expliquerLettreAbsente(mot, lettre[2], LETTRE_JUMELLE[lettre[2]] ?? null)
-      : expliquerLettrePresente(mot, lettre[2])).texte;
+  if (regle.lettre !== undefined) {
+    return (regle.inverse
+      ? expliquerLettrePresente(mot, regle.lettre)
+      : expliquerLettreAbsente(mot, regle.lettre, LETTRE_JUMELLE[regle.lettre] ?? null)).texte;
   }
-  const reference = plateau.repere?.mot ?? '';
-  if (plateau.regleCourte.startsWith('Évite')) {
+  const reference = regle.repere?.mot ?? '';
+  if (regle.inverse) {
     return mot === reference ? `Lis « ${mot} » tout haut. Écoute bien la fin.` : `Lis « ${mot} » et « ${reference} ». La fin a le même son.`;
   }
   return expliquerSon(mot, sonDeReference(mot), reference).texte;

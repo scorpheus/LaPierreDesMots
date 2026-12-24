@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Touche le mot que tu viens de lire.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "ballon",
@@ -35,14 +35,14 @@
           ],
           "reponse": "mot-ballon",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         },
         {
           "id": "c2",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "citron",
@@ -53,14 +53,14 @@
           ],
           "reponse": "mot-citron",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         },
         {
           "id": "c3",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "pont",
@@ -71,14 +71,14 @@
           ],
           "reponse": "mot-pont",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         },
         {
           "id": "c4",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "maison",
@@ -89,14 +89,14 @@
           ],
           "reponse": "mot-maison",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         },
         {
           "id": "c5",
-          "texte": "Touche le mot que tu as lu.",
+          "texte": "Trouve ce mot dans l’orage.",
           "forme": "imperative",
           "audio": null,
           "mot": "savon",
@@ -107,9 +107,9 @@
           ],
           "reponse": "mot-savon",
           "motsCles": [
-            "touche",
+            "trouve",
             "mot",
-            "lu"
+            "orage"
           ]
         }
       ],

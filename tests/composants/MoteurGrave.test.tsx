@@ -22,6 +22,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 
 import { moteurGrave } from '@partage/moteurs/grave/moteur';
 import { MoteurGrave } from '@client/moteurs/grave/MoteurGrave';
+import { lieuGrave } from '@client/moteurs/grave/lieux';
 import type {
   ActionGrave,
   EtatGrave,
@@ -195,37 +196,47 @@ describe('moteur grave', () => {
     expect(container.querySelector('[data-plateau="mot"] [data-lecture="oui"]')).toBeNull();
   });
 
-  it('cartouche : le mot complet est explicitement présenté comme un modèle', () => {
+  it('T88 : le mot entier n’est écrit nulle part avant d’être trouvé ; le dessin dort, gris, à part du mot', () => {
     const { container } = render(<Harnais />);
-    const cartouche = container.querySelector<HTMLElement>('[data-plateau="etape-grave"]');
-    // Refonte demandée le 5 septembre : plus de fausse consigne de tracé/écriture.
-    // Espace insécable avant « : » depuis le 18 déc. 2026 (`TexteColore`, typographie française).
-    expect(cartouche?.textContent).toContain('Modèle\u00A0: bal');
-    expect(cartouche?.textContent).not.toContain('Étape');
-    expect(cartouche?.textContent).not.toContain('case');
-    expect(cartouche?.querySelector('[data-attendu]')).toBeNull();
+    expect(container.textContent).not.toContain('bal');
+    const socle = container.querySelector<HTMLElement>('[data-dormeur]');
+    expect(socle?.getAttribute('data-reveille')).toBe('non');
+    // « le dessin, il est en dessous. Faudrait plutôt quelque chose qui soit ailleurs » (parent).
+    expect(container.querySelector('[data-mot-central="oui"]')?.contains(socle)).toBe(false);
+    // « bal » n'a pas de dessin : la pierre reste fermée, sans image approchante.
+    expect(socle?.getAttribute('data-dormeur')).toBe('pierre-fermee');
+    expect(socle?.querySelector('img, svg')).toBeNull();
+    expect(container.querySelector('[data-regle-du-moment="grave"]')?.textContent).not.toBe('');
   });
 
-  it('composition : le mot reste au-dessus du clavier et les touches conservent une cible tactile', () => {
+  it('composition : le mot et les lettres sont dans le décor, sans se recouvrir, et les touches gardent la taille du doigt', () => {
     const { container } = render(<Harnais />);
-    const mot = container.querySelector<HTMLElement>('[data-mot-central="oui"]');
-    const cartouche = container.querySelector<HTMLElement>('[data-plateau="etape-grave"]');
-    const zone = container.querySelector<HTMLElement>('[data-zone-jeu="grave"]');
-    // La mise en page vit dans la feuille du moteur (grave.css), pas dans des styles en ligne.
-    const css = readFileSync('client/src/moteurs/grave/grave.css', 'utf8');
-    expect(bloc(css, '.grave-mot-central')).toMatch(/inset-block-start:\s*27%/);
-    expect(bloc(css, '.grave-mot-central')).toMatch(/transform:[^;]*-50%/);
-    expect(bloc(css, '.grave-mot-central')).toMatch(/pointer-events:\s*none/);
-    expect(bloc(css, '.grave-cartouche')).toMatch(/position:\s*relative/);
-    expect(mot?.classList.contains('grave-mot-central')).toBe(true);
-    expect(cartouche?.classList.contains('grave-cartouche')).toBe(true);
-    expect(zone?.contains(cartouche ?? null)).toBe(false);
-    // Le clavier est la réserve du socle : il ne recouvre plus le décor.
+    const zone = container.querySelector<HTMLElement>('[data-zone-jeu="grave"] [data-lieu-du-jeu]');
     const clavier = container.querySelector<HTMLElement>('[data-plateau="clavier"]');
-    expect(zone?.contains(clavier ?? null)).toBe(false);
+    const mot = container.querySelector<HTMLElement>('[data-mot-central="oui"]');
+    expect(zone?.contains(mot)).toBe(true);
+    expect(zone?.contains(clavier)).toBe(true);
+    const css = readFileSync('client/src/moteurs/grave/grave.css', 'utf8');
+    expect(bloc(css, '.cible.grave-lettre')).toMatch(/min-inline-size:\s*max\(64px/);
+    expect(bloc(css, '.cible.grave-lettre')).toMatch(/min-block-size:\s*max\(64px/);
+    // Le corps du mot ne descend jamais sous 48 px (3rem).
+    expect(bloc(css, '.grave-dalle')).toMatch(/font-size:\s*clamp\(3rem/);
     const touches = [...container.querySelectorAll<HTMLButtonElement>('[data-lettre]')];
     expect(touches.length).toBeGreaterThan(0);
     expect(touches.every((t) => t.classList.contains('cible'))).toBe(true);
+    for (const decor of ['galeries.pierre', 'galeries.veine', 'foret.buee', 'volcan.sable', 'décor inconnu']) {
+      const lieu = lieuGrave(decor);
+      expect(lieu.lettres[1] - lieu.mot[1], decor).toBeGreaterThanOrEqual(25);
+      expect(lieu.lettres[0], decor).toBe(lieu.mot[0]);
+    }
+  });
+
+  it('T88 : la largeur d’un trou ne donne pas la réponse', () => {
+    const { container } = render(<Harnais />);
+    const largeurs = [...container.querySelectorAll<HTMLElement>('[data-trou]')].map((t) => t.style.minInlineSize);
+    const plusLongue = Math.max(...contenu.clavier.map((l) => [...l].length));
+    expect(largeurs.length).toBeGreaterThan(0);
+    for (const largeur of largeurs) expect(Number.parseFloat(largeur)).toBeGreaterThan(plusLongue * 0.6);
   });
 
   it('mauvaise réponse : une erreur comptée, rien de rouge, la tentative reste réussie', () => {

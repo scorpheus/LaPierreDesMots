@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche les noms propres, avec une majuscule.",
+          "texte": "Est-ce un nom propre ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,15 +32,14 @@
             "mot-lea"
           ],
           "motsCles": [
-            "range",
-            "gauche",
             "nom",
-            "majuscule"
+            "propre",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite les noms communs.",
+          "texte": "Est-ce un nom propre ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -48,14 +47,14 @@
             "mot-cabane"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "nom"
+            "nom",
+            "propre",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range aussi à gauche les noms propres.",
+          "texte": "Est-ce un nom propre ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -63,13 +62,14 @@
             "mot-paris"
           ],
           "motsCles": [
-            "gauche",
-            "nom"
+            "nom",
+            "propre",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi à droite les noms communs.",
+          "texte": "Est-ce un nom propre ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -77,13 +77,14 @@
             "mot-chemin"
           ],
           "motsCles": [
-            "droite",
-            "nom"
+            "nom",
+            "propre",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "Range les deux derniers mots dans le bon panier.",
+          "texte": "Est-ce un nom propre ? Choisis le panier.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -91,16 +92,16 @@
             "mot-ecole"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "panier"
+            "nom",
+            "propre",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "panier-propres",
-          "libelle": "le panier de gauche",
+          "libelle": "le panier",
           "critere": "les noms propres, avec une majuscule",
           "zone": [
             [
@@ -123,7 +124,7 @@
         },
         {
           "id": "panier-communs",
-          "libelle": "le panier de droite",
+          "libelle": "le panier",
           "critere": "les noms communs",
           "zone": [
             [

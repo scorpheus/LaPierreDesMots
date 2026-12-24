@@ -211,8 +211,8 @@ test.describe('QA — réactions des commandes inventoriées', () => {
             await expect(page.locator('[data-indicateur="relecture"]')).toBeVisible();
           }
           if (ecran.attendu === 'chaudron') {
-            // Le main existe pendant le chargement du paquet, avant les couleurs et prises.
-            await expect(page.locator('[data-ecran="chaudron"] [data-moteur="libre"]')).toBeVisible();
+            // T91 : le mur attend la relecture des dessins gardés, l'atelier attend son dessin.
+            await expect(page.locator('.chaudron-mur, .chaudron-atelier')).toHaveAttribute('data-pret', 'oui');
           }
           // Le repli SVG précède l'illustration chargée ; inventorier ses cercles
           // reviendrait à demander ensuite des commandes qui n'ont jamais été livrées.

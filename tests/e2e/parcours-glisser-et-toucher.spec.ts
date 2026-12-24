@@ -74,7 +74,8 @@ const CAS: readonly Cas[] = [
       return { piece: '[data-bloc="' + cle + '"]', place: '[data-case="' + e.solution.indexOf(cle) + '"]', acquis: 'acquis.' + cle };
     `) as (etat: unknown) => Coup,
   },
-  { moteur: 'chrono', noeud: 'cite-des-histoires-03', zone: '[data-fentes="histoire"]', coup: coupDOrdre('data-vignette') },
+  // T88 : une image posée n'est jugée que par le film (parcours-petit-cinema) ; une phrase l'est tout de suite.
+  { moteur: 'chrono', noeud: 'galeries-41', zone: '[data-fentes="histoire"]', coup: coupDOrdre('data-vignette') },
   {
     moteur: 'tri', noeud: 'clairiere-03', zone: null,
     coup: new Function('etat', `

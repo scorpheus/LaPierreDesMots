@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range à gauche quand la dernière lettre est un t.",
+          "texte": "Quelle est la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,16 +32,14 @@
             "mot-petit"
           ],
           "motsCles": [
-            "range",
-            "gauche",
-            "quand",
             "dernière",
-            "lettre"
+            "lettre",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range à droite quand la dernière lettre est un d.",
+          "texte": "Quelle est la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -49,16 +47,14 @@
             "mot-froid"
           ],
           "motsCles": [
-            "range",
-            "droite",
-            "quand",
             "dernière",
-            "lettre"
+            "lettre",
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range aussi à gauche quand la dernière lettre est un t.",
+          "texte": "Quelle est la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -66,16 +62,14 @@
             "mot-rat"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "gauche",
-            "quand",
-            "dernière"
+            "dernière",
+            "lettre",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range aussi à droite quand la dernière lettre est un d.",
+          "texte": "Quelle est la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -83,16 +77,14 @@
             "mot-renard"
           ],
           "motsCles": [
-            "range",
-            "aussi",
-            "droite",
-            "quand",
-            "dernière"
+            "dernière",
+            "lettre",
+            "choisis"
           ]
         },
         {
           "id": "c5",
-          "texte": "La dernière lettre est un t ou un d ? Range.",
+          "texte": "Quelle est la dernière lettre ? Choisis la souche.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -102,15 +94,14 @@
           "motsCles": [
             "dernière",
             "lettre",
-            "est",
-            "range"
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "souche-gauche",
-          "libelle": "le trou de gauche",
+          "libelle": "la souche",
           "critere": "la dernière lettre est un t",
           "zone": [
             [
@@ -133,7 +124,7 @@
         },
         {
           "id": "souche-droite",
-          "libelle": "le trou de droite",
+          "libelle": "la souche",
           "critere": "la dernière lettre est un d",
           "zone": [
             [

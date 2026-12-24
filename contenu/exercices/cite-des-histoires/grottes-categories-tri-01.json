@@ -24,7 +24,7 @@
       "consignes": [
         {
           "id": "c1",
-          "texte": "Range les fruits dans la grotte de gauche.",
+          "texte": "Un fruit ou un animal ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -32,14 +32,14 @@
             "mot-prune"
           ],
           "motsCles": [
-            "range",
             "fruit",
-            "gauche"
+            "animal",
+            "choisis"
           ]
         },
         {
           "id": "c2",
-          "texte": "Range un animal à droite, puis un autre.",
+          "texte": "Un fruit ou un animal ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -47,14 +47,14 @@
             "mot-hibou"
           ],
           "motsCles": [
-            "range",
+            "fruit",
             "animal",
-            "droite"
+            "choisis"
           ]
         },
         {
           "id": "c3",
-          "texte": "Range aussi : un fruit à gauche, un animal à droite.",
+          "texte": "Un fruit ou un animal ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -63,12 +63,13 @@
           ],
           "motsCles": [
             "fruit",
-            "animal"
+            "animal",
+            "choisis"
           ]
         },
         {
           "id": "c4",
-          "texte": "Range les derniers mots.",
+          "texte": "Un fruit ou un animal ? Choisis l’étagère.",
           "forme": "imperative",
           "audio": null,
           "aRanger": [
@@ -76,16 +77,16 @@
             "mot-chevre"
           ],
           "motsCles": [
-            "range",
-            "dernier",
-            "grotte"
+            "fruit",
+            "animal",
+            "choisis"
           ]
         }
       ],
       "receptacles": [
         {
           "id": "grotte-un",
-          "libelle": "la grotte de gauche",
+          "libelle": "l’étagère",
           "critere": "les fruits",
           "zone": [
             [
@@ -108,7 +109,7 @@
         },
         {
           "id": "grotte-deux",
-          "libelle": "la grotte de droite",
+          "libelle": "l’étagère",
           "critere": "les animaux",
           "zone": [
             [

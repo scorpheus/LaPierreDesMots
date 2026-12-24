@@ -1,70 +1,73 @@
-/* Moteur `paires` — apparence propre. La disposition vient du socle (DispositionMoteur). */
+/* Moteur `paires` : les cordes (T88). La disposition vient du socle (DispositionMoteur) et de `disposition.ts`. */
 
-/* ── Le plateau : décor en fond, cartes devant ──────────────────────────────────────────── */
+/* ── Le plateau : le décor, la scène qui répond, les cordes, puis les cartes ─────────────── */
 
 .paires-plateau {
   position: relative;
   display: grid;
-  /* Rangée bornée : la grille des cartes mesure alors son vrai débordement. */
+  /* Rangée bornée : les rives mesurent alors leur vrai débordement. */
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   inline-size: 100%;
   block-size: 100%;
   min-inline-size: 0;
   min-block-size: 0;
-  overflow: hidden;
+  /* `clip`, pas `hidden` : un décor qui dépasse d'un cheveu laissait le navigateur faire défiler le plateau de 3 px. */
+  overflow: clip;
   border-radius: var(--rayon-carte);
 }
 
-.paires-decor {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
+.paires-decor { position: absolute; inset: 0; z-index: 0; }
 
-/* Une carte ne descend jamais sous la largeur d'une image de 96 px : si la place manque,
-   la grille perd une colonne et gagne une rangée. */
-.paires-cartes {
+.paires-jeu {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
-  grid-template-columns: repeat(var(--paires-colonnes, 4), minmax(0, 1fr));
-  grid-auto-rows: minmax(min-content, 1fr);
-  align-content: center;
-  block-size: 100%;
-  /* Marges serrées : chaque pixel gagné va aux images (PC 1366 × 768 : image ≥ 168 px). */
-  gap: calc(var(--socle-espace) * 0.66);
+  place-items: center;
   inline-size: 100%;
-  max-block-size: 100%;
-  padding: calc(var(--socle-espace) * 0.66);
+  block-size: 100%;
+  min-block-size: 0;
   pointer-events: none;
 }
+/* « Tutut » : le même non bref que le lieu (scene-jeu.css). */
+.paires-jeu[data-secousse='impaire'] { animation: lieu-secousse-a 380ms ease-in-out; }
+.paires-jeu[data-secousse='paire'] { animation: lieu-secousse-b 380ms ease-in-out; }
 
-/* Phrases longues : la grille serrée réduit les marges, jamais le corps ni l'interligne de
-   lecture. T13 question 3 (18 déc. 2026) : l'interligne y passait à 1,25 (mesuré en tablette,
-   cite-des-histoires-02 en 800 × 1100, cite-des-histoires-12 en 1100 × 700) ; ce qui ne tient
-   plus à l'interligne du profil se découpe en vagues (`commun/vagues.ts`, décision du 30 oct.). */
-.paires-cartes[data-serree='oui'] { gap: 4px; padding: 4px; }
-.paires-cartes[data-serree='oui'] .paires-carte { padding: 0.1rem 0.25rem; }
+/* ── Les deux rives ──────────────────────────────────────────────────────────────────────── */
 
-.paires-porteur {
+.paires-rives {
+  --marge: 8px;
   position: relative;
   display: flex;
-  min-inline-size: 0;
-  pointer-events: none;
+  justify-content: space-between;
+  column-gap: var(--couloir, 20%);
+  inline-size: var(--rives-largeur, 100%);
+  block-size: var(--rives-hauteur, auto);
+  padding-inline: var(--marge);
 }
+/* Phrases longues : les marges se serrent, jamais le corps ni l'interligne de lecture (T13). */
+.paires-rives[data-serree='oui'] { --marge: 4px; }
+.paires-rives[data-serree='oui'] .paires-carte { padding: 0.1rem 0.25rem; }
 
-.paires-porteur:has([data-retournee='oui']) { z-index: 1; }
+/* `1fr`, et non `minmax(0, 1fr)` : une colonne ne descend jamais sous son mot le plus long. */
+.paires-rive {
+  display: grid;
+  align-content: space-evenly;
+  gap: var(--marge);
+  padding-block: var(--marge);
+}
+.paires-rive[data-cote-rive='gauche'] { grid-template-columns: repeat(var(--colonnes-gauche, 1), var(--colonne-gauche, 1fr)); }
+.paires-rive[data-cote-rive='droite'] { grid-template-columns: repeat(var(--colonnes-droite, 1), var(--colonne-droite, 1fr)); }
 
-/* Texte à déchiffrer : police et corps de lecture du profil, aucune animation (v2 § 9.3). */
+/* Texte à déchiffrer : police et corps de lecture du profil, sur parchemin, aucune animation (v2 § 9.3). */
 .paires-carte {
   display: flex;
   align-items: center;
   justify-content: center;
-  inline-size: 100%;
-  block-size: 100%;
-  min-block-size: calc(var(--socle-image-min) + 1.5rem);
-  padding: 0.2rem 0.4rem;
+  min-inline-size: 6rem;
+  max-inline-size: min(15em, var(--texte-max, 100vw));
+  min-block-size: var(--cible-min);
+  padding: 0.2rem 0.75rem;
   border-width: 3px;
   border-radius: 16px;
   box-shadow: 0 3px 0 var(--trait);
@@ -74,39 +77,116 @@
   font-weight: 400;
   text-align: center;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   touch-action: manipulation;
   pointer-events: auto;
 }
-
-.paires-carte[data-retournee='oui'],
-.paires-carte[data-survol='oui'] {
-  outline: 3px solid var(--soleil, #FFC93C);
-  outline-offset: 2px;
-}
-
 /* Une carte-image n'a pas de marge interne : toute la cellule va à l'image. */
-.paires-cartes .paires-carte:has([data-illustration-carte]) { padding: 0; }
-
-/* Appariée : elle ne s'efface jamais (R14). T85 (23 déc. 2026) : elle devient verte au lieu de
-   pâlir, pour que le mot et sa partie allumée restent lisibles. Rien ne change de place. */
-.paires-carte[data-appariee='oui'] { opacity: 1; background-color: #d5f7e7; border-color: #1c9c66; box-shadow: 0 3px 0 #1c9c66; }
-.paires-carte[data-appariee='oui'] [data-illustration-carte] { opacity: 0.7; }
-
-/* Les lettres qui comptent : un fond et un trait dessous, ni marge ni graisse. */
-.paires-commun { background-color: #ffe08a; box-shadow: 0 3px 0 #e79a00; }
+.paires-rives .paires-carte:has([data-illustration-carte]) { padding: 0; }
 
 .paires-carte [data-illustration-carte] {
   display: block;
+  flex: none;
   inline-size: var(--paires-image, var(--socle-image-min));
   block-size: var(--paires-image, var(--socle-image-min));
   object-fit: contain;
-  border-radius: 1rem;
+  border-radius: 13px;
   /* Le papier blanc du dessin prend la couleur de la carte. */
   mix-blend-mode: multiply;
 }
 
-/* ── Le pied : rappel bienveillant (le compteur est dans le repère commun, T10) ─────────────────────────────────────── */
+.paires-carte[data-retournee='oui'],
+.paires-carte[data-survol='oui'] { background-color: #cfe9f8; outline: 4px solid var(--lagon); outline-offset: 0; }
+
+/* Deux cartes qui ne vont pas ensemble : orange, une demi-seconde. Jamais de rouge. */
+.paires-carte[data-refusee='oui'] { background-color: #ffe3c7; border-color: #e8740c; }
+
+/* Reliée : elle ne s'efface jamais (R14) et son mot reste lisible. Rien ne change de place. */
+.paires-carte[data-appariee='oui'] { opacity: 1; background-color: #d5f7e7; border-color: #1c9c66; box-shadow: 0 3px 0 #1c9c66; }
+
+/* Les lettres qui comptent (T85) : un fond et un trait dessous, ni marge ni graisse. */
+.paires-commun { background-color: #ffe08a; box-shadow: 0 3px 0 #e79a00; }
+
+/* ── Les cordes ──────────────────────────────────────────────────────────────────────────── */
+
+.paires-cordes { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.paires-corde path { fill: none; stroke: var(--trait); stroke-width: 11; stroke-linecap: round; }
+.paires-corde path:nth-of-type(2) { stroke: #c98d4b; stroke-width: 7; }
+.paires-corde path:nth-of-type(3) { stroke: #f3cf97; stroke-width: 2.5; stroke-dasharray: 5 8; }
+.paires-cordes--noeuds { z-index: 1; pointer-events: none; }
+.paires-cordes circle { fill: #c98d4b; stroke: var(--trait); stroke-width: 3; }
+.paires-corde[data-corde='tiree'] path:nth-of-type(2) { stroke: var(--soleil); }
+.paires-corde[data-etat-corde='cassee'] path { stroke-dasharray: 26 20; stroke-linecap: butt; }
+.paires-corde[data-etat-corde='cassee'] path:nth-of-type(2) { stroke: #e8740c; }
+.paires-corde[data-etat-corde='cassee'] path:nth-of-type(3) { stroke: none; }
+[data-animations='vives'] .paires-corde[data-etat-corde='cassee'] { animation: paires-casse 500ms ease-in both; }
+@keyframes paires-casse { 35% { translate: 0 0; opacity: 1; } to { translate: 0 34px; opacity: 0; } }
+
+/* ── La scène répond ─────────────────────────────────────────────────────────────────────── */
+
+.paires-reponse svg { display: block; inline-size: 100%; overflow: visible; filter: drop-shadow(0 2px 2px #0006); }
+.paires-reponse path { stroke: var(--trait); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.paires-reponse circle { stroke: var(--trait); stroke-width: 3; }
+.paires-image { display: block; aspect-ratio: 1; background: center bottom / contain no-repeat; filter: drop-shadow(0 3px 3px #0005); }
+
+/* Ce qui était fermé s'ouvre, ce qui était caché arrive. */
+.paires-moitie { transform-box: view-box; transition: transform 600ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.paires-tresor { opacity: 0; transition: opacity 300ms 200ms; }
+[data-ouverte='oui'] .paires-tresor { opacity: 1; filter: drop-shadow(0 0 7px #fff7c2); }
+.paires-moitie--haut { transform: translateY(24%); }
+[data-ouverte='oui'] .paires-moitie--haut { transform: translateY(-20%); }
+[data-reponse='geode'] .paires-moitie { stroke-width: 4; }
+[data-ouverte='oui'] .paires-moitie--gauche { transform: translateX(-26%) rotate(-10deg); }
+[data-ouverte='oui'] .paires-moitie--droite { transform: translateX(26%) rotate(10deg); }
+
+[data-reponse='bete'] .paires-image { opacity: 0; scale: 0.2; transform-origin: 50% 100%; transition: opacity 300ms, scale 520ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+[data-reponse='bete'][data-ouverte='oui'] .paires-image { opacity: 1; scale: 1; }
+
+[data-reponse='lumiere']::before {
+  content: '';
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffffd9, #a9dcff99 35%, #7fb4ff00);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 600ms;
+}
+[data-reponse='lumiere'][data-ouverte='oui']::before { opacity: 1; }
+[data-reponse='lumiere'] > .paires-image { display: none; }
+
+[data-reponse='traversee'] { transition: inset-inline-start 900ms ease-in-out; }
+
+/* La paire de cartes de la table, face cachée puis retournée. */
+[data-reponse='carte'] { aspect-ratio: 4 / 5; perspective: 300px; }
+.paires-dos, .paires-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--trait);
+  border-radius: 14%;
+  backface-visibility: hidden;
+  font: normal 700 3.4cqi/1 var(--font-interface);
+  transition: transform 600ms ease-in-out;
+}
+.paires-dos { background: repeating-linear-gradient(45deg, #2f5fa8 0 5px, #4d7fc8 5px 10px); box-shadow: 4px 4px 0 #fff6e3, 4px 4px 0 2px var(--trait); }
+.paires-face { background: #fff6e3; color: #e79a00; transform: rotateY(-180deg); }
+[data-ouverte='oui'] .paires-dos { transform: rotateY(180deg); }
+[data-ouverte='oui'] .paires-face { transform: none; }
+
+/* Tout est relié : la scène entière saute de joie, une fois après l'autre. */
+[data-finale] .paires-reponse > * { animation: lieu-hop 460ms ease-in-out 500ms 3; }
+[data-finale] [data-reponse='lumiere']::before { animation: paires-eclat 700ms ease-in-out 400ms 3; }
+@keyframes paires-eclat { 50% { scale: 1.35; } }
+
+[data-moteur='paires'][data-animations='calmes'] :is(.paires-moitie, .paires-tresor, .paires-image, .paires-dos, .paires-face, .paires-reponse),
+[data-moteur='paires'][data-animations='calmes'] [data-reponse='lumiere']::before { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .paires-jeu, .paires-corde, .paires-reponse, .paires-reponse *, .paires-reponse::before { animation: none !important; transition: none !important; }
+}
+
+/* ── Le pied : rappel bienveillant (le compteur est dans le repère commun, T10) ───────────── */
 
 .paires-reperes {
   display: flex;
@@ -122,4 +202,3 @@
 
 /* La dernière paire trouvée, écrite. Même corps que le message : la ligne réservée ne grandit pas. */
 .paires-lien { font-weight: 700; background-color: #d5f7e7; box-shadow: 0 0 0 4px #d5f7e7; border-radius: 2px; }
-

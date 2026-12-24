@@ -71,11 +71,12 @@ export const MOTEURS_AVEC_SCENE_PROPRE: readonly string[] = [
   'paires',
   'phrase',
   'place',
+  'trace',
   'tri'
 ];
 
 /**
- * **13 sur 14 au 2026-08-08**, et seul `trace` reste au fond monté par `EcranNoeud`.
+ * **14 sur 14 depuis le 24 décembre 2026** (T88 : `trace` porte sa lettre sur la paroi du décor).
  *
  * Cette liste est le point de rendez-vous de toutes les campagnes en vol, et elle a menti
  * pendant quelques heures : six moteurs — `attrape`, `chemin`, `eclair`, `grave`, `histoire`,
