@@ -7,7 +7,7 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 
 **23 décembre (soir) — carte, histoire, campement et coffre refaits, et le français qui explique.** Maquettes
 validées par le parent (T70, T80 à T85 du [tableau des retours](tableau-retours.md)). **Publié** en mode « retours en
-direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, vérifiée sur le vrai site, sauvegarde ancienne reprise sans perte.
+direct » : source `fd13799`, version `ecdd5ffa55b1f24f`, puis `0fa4f5c`, version `f1cbb94650cf626e` le 24 décembre, vérifiées sur le vrai site, sauvegarde ancienne reprise sans perte.
 Contrôlé : 3 868 tests Vitest, 423 mises en page de tablette, environ 690 parcours sur le nouveau client.
 Reste à faire :
 - `npm run verifier` complet en fin de séance, puis l'essai du parent sur la tablette ;
