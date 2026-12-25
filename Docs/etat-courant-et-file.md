@@ -32,8 +32,11 @@ Reste à faire :
   même soir (« je prend tes recommandations ») : lapin, hibou, renard et luciole gardent leur taille sur tablette et
   PC, les lettres à graver ne comptent pas dans les styles de texte (contrat du socle, S4 et S9). Roc agrandi.
   **Finir tous les chantiers** (« bien fini tout les chantiers, et tu peux utiliser des sous agents ») :
-  - [x] règle des tailles adaptée, Roc à 96 px au moins sur tablette et PC (pas encore en ligne) ;
-  - [~] vérification complète neuve ;
+  - [x] règle des tailles adaptée, Roc à 96 px au moins sur tablette et PC ;
+  - [x] vérification complète du 25 décembre (`2af9d82`) : 5 rouges. Trois connexions refusées par Windows
+    (`ERR_NO_BUFFER_SPACE`), vertes une fois rejouées. Deux vrais, corrigés : « Départ » était un bouton éteint trop
+    petit, il devient une étiquette ; l'histoire agrandie défile sur ses deux axes déclarés. En plus, trouvé en rejouant :
+    syllabes bleues sur jaune à 4,32 dans E69, jaune éclairci (`#ffe8a0`, 4,59) partout où des syllabes s'y posent ;
   - [x] dessins et mots trop petits sur téléphone : tri, éclair, chemin, trace, grave, phrase, assemble ;
   - [x] inventaire du tableau : T07, T08, T13, T17 et T54 étaient faits ; volumes de la zone parent reliés (T12) et fête
     finale à revoir depuis la Pierre (T54), corrigés ; 21 demandes d'images ajoutées ;
@@ -41,7 +44,8 @@ Reste à faire :
     sept images de référence du test visuel remplacées par le jeu actuel ;
   - [ ] à proposer plus tard : cartes illustrées de E23 (dessins de bain, boule, pot), point 7 de T78 ;
   - [x] planche avant / après des références visuelles, validée par le parent ;
-  - [ ] publication, puis `main` poussé une fois les références validées.
+  - [x] publication de `2af9d82`, version `bffa9f2ff3c07515`, le 25 décembre, contrôlée sur le vrai site ;
+  - [~] publication des trois corrections, vérification complète verte, puis `main` poussé.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :

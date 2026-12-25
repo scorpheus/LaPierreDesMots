@@ -105,7 +105,7 @@
 .paires-carte[data-appariee='oui'] { opacity: 1; background-color: #d5f7e7; border-color: #1c9c66; box-shadow: 0 3px 0 #1c9c66; }
 
 /* Les lettres qui comptent (T85) : un fond et un trait dessous, ni marge ni graisse. */
-.paires-commun { background-color: #ffe08a; box-shadow: 0 3px 0 #e79a00; }
+.paires-commun { background-color: #ffe8a0; box-shadow: 0 3px 0 #e79a00; }
 
 /* ── Les cordes ──────────────────────────────────────────────────────────────────────────── */
 

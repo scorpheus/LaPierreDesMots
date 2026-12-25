@@ -60,7 +60,8 @@
 [data-appui='liane'] .chemin__case { border-radius: 60% 40% 60% 40% / 55% 45% 55% 45%; }
 
 /* Où l'on peut sauter : jaune, comme les fils y mènent. Tous pareils, le bon comme les autres. */
-.chemin__case[data-statut-chemin='possible'] { background: #ffe08a; border-color: var(--trait); cursor: pointer; }
+/* Assez clair pour les syllabes bleues d'une phrase écrite petit : 4,6 pour 4,5 exigés. */
+.chemin__case[data-statut-chemin='possible'] { background: #ffe8a0; border-color: var(--trait); cursor: pointer; }
 .chemin__case[data-deja-fait='oui'] { background: #8be3bb; border-color: var(--trait); opacity: 1; }
 /* Un saut déjà passé : le mot laissé de côté s'efface, il ne se touche plus. */
 .chemin__case[data-passe='oui'] { opacity: 0.45; }
@@ -95,6 +96,7 @@
 
 .chemin__depart, .chemin__maison {
   position: relative;
+  display: inline-block;
   padding: 0.05rem 0.6rem;
   border: 3px solid var(--trait);
   border-radius: 12px;

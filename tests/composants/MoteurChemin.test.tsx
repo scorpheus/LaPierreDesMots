@@ -216,12 +216,14 @@ describe('moteur chemin', () => {
     const { container } = render(<Harnais />);
     taper(container, ['[data-case="case-loup"]']);
 
-    const depart = container.querySelector<HTMLButtonElement>('[data-case="case-depart"]');
+    const depart = container.querySelector<HTMLElement>('[data-case="case-depart"]');
     const suite = container.querySelector<HTMLButtonElement>('[data-case="case-roue"]');
     expect(depart?.getAttribute('data-atteignable')).toBe('non');
     expect(depart?.getAttribute('data-consommee')).toBe('oui');
     expect(depart?.getAttribute('data-deja-fait')).toBe('oui');
-    expect(depart?.disabled).toBe(true);
+    // Une étiquette, pas un bouton éteint : rien à toucher (garde de composition, 25 déc. 2026).
+    expect(depart?.closest('button')).toBeNull();
+    expect(depart?.querySelector('button')).toBeNull();
     expect(depart?.textContent).not.toContain('Déjà fait');
     expect(depart?.textContent).toContain('✓');
     expect(depart?.getAttribute('data-statut-chemin')).toBe('parcourue');

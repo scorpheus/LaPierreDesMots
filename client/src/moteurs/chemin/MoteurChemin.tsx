@@ -206,7 +206,7 @@ export function MoteurChemin(
         data-case={arrive && etat.termineMs === null ? undefined : id}
         data-pion={statut === 'actuelle' ? 'oui' : 'non'}
         data-atteignable={statut === 'possible' ? 'oui' : 'non'}
-        data-franchie={fait && id !== depart ? 'oui' : 'non'}
+        data-franchie={fait ? 'oui' : 'non'}
         data-consommee={statut === 'parcourue' ? 'oui' : 'non'}
         data-aide-cible={cibleAide === id && statut === 'possible' ? 'oui' : 'non'}
         data-refusee={refusee ? 'oui' : 'non'}
@@ -215,17 +215,35 @@ export function MoteurChemin(
         data-statut-chemin={statut}
         aria-label={`${libelle}, ${statut === 'actuelle' ? 'tu es ici' : statut === 'parcourue' ? 'déjà fait'
           : statut === 'possible' ? 'tu peux y aller' : 'plus loin'}`}
-        className={id === depart ? 'chemin__depart' : 'chemin__case'}
+        className="chemin__case"
         disabled={fait}
         onClick={(evenement) => { jouer(id, evenement); }}
       >
-        {id === depart
-          ? <span data-depart="oui" aria-hidden="true">Départ</span>
-          : <span className="chemin__mot"><TexteColore texte={libelle} /></span>}
+        <span className="chemin__mot"><TexteColore texte={libelle} /></span>
         {statut === 'parcourue' ? <span aria-hidden="true" className="chemin__coche">✓</span> : null}
       </button>
     );
   };
+  /** « Départ » est une étiquette, jamais un bouton : il n'y a rien à y toucher. */
+  const etiquetteDepart = (statut: 'parcourue' | 'actuelle'): ReactElement => (
+    <span
+      role="group"
+      aria-disabled="true"
+      className="chemin__depart"
+      data-case={arrive && etat.termineMs === null ? undefined : depart}
+      data-pion={statut === 'actuelle' ? 'oui' : 'non'}
+      data-atteignable="non"
+      data-franchie="non"
+      data-consommee={statut === 'parcourue' ? 'oui' : 'non'}
+      data-aide-cible="non"
+      data-deja-fait="oui"
+      data-statut-chemin={statut}
+      aria-label={`${libelles.get(depart) ?? ''}, ${statut === 'actuelle' ? 'tu es ici' : 'déjà fait'}`}
+    >
+      <span data-depart="oui" aria-hidden="true">Départ</span>
+      {statut === 'parcourue' ? <span aria-hidden="true" className="chemin__coche">✓</span> : null}
+    </span>
+  );
   const mots = enPhrases ? null : colonnes.flatMap((colonne, saut) => {
     const places = rangees?.sauts[saut]?.map(({ point }) => point) ?? placesDuSaut(lieu, saut, nbSauts, colonne.length);
     return colonne.map((id, rang) => {
@@ -299,7 +317,7 @@ export function MoteurChemin(
             )) : null}
             {mots}
             <Place point={rangees?.etiquettes.depart ?? [Math.max(11.5, lieu.depart[0]), lieu.depart[1] + 7]} className="chemin__place">
-              {bouton(depart, ici === depart ? 'actuelle' : 'parcourue')}
+              {etiquetteDepart(ici === depart ? 'actuelle' : 'parcourue')}
             </Place>
             <Place point={[maison[0], rangees?.etiquettes.maison[1] ?? maison[1] - 4]} className="chemin__anneau" data-arrivee={rentre ? 'oui' : 'non'} />
             <Place point={rangees?.etiquettes.maison ?? [Math.min(88.5, lieu.maison[0]), lieu.maison[1] + 7]} className="chemin__maison">Maison</Place>

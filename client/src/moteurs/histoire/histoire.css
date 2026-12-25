@@ -249,7 +249,7 @@
    Un fond et un trait dessous, posés sur les mots eux-mêmes : ni marge ni bord, le texte ne bouge
    pas d'un pixel. Pas de transition non plus : le texte ne s'anime jamais (v2 § 9.3). */
 .histoire__recit [data-a-relire='oui'] {
-  background-color: #ffe08a;
+  background-color: #ffe8a0;
   box-shadow: 0 3px 0 #e79a00;
 }
 

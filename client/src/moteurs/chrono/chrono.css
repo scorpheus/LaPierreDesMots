@@ -16,7 +16,7 @@
   font-size: var(--socle-texte-interface);
 }
 
-.chrono-scene[data-filet-defilement='oui'] { overflow: hidden auto; }
+.chrono-scene[data-filet-defilement='oui'] { overflow: auto; }
 
 /* ── Les cartes à ranger ────────────────────────────────────────────────────────────────── */
 
