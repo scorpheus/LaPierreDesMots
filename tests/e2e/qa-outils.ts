@@ -1159,6 +1159,18 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
     },
   },
   {
+    // Le jardin du campement (T48). Ses parcelles ne répondent qu'une fois son état lu.
+    nom: 'jardin',
+    attendu: 'jardin',
+    aller: async (page) => {
+      await preparer(page);
+      await choisirLeProfil(page);
+      await revenirAuCampement(page);
+      await page.locator('[data-vers="jardin"]').click();
+      await expect(page.locator('.jardin-parcelle').first()).toBeVisible();
+    },
+  },
+  {
     nom: 'réglages de lecture',
     attendu: 'reglages-lecture',
     aller: async (page) => {

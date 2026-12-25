@@ -45,7 +45,12 @@ Reste à faire :
   - [ ] à proposer plus tard : cartes illustrées de E23 (dessins de bain, boule, pot), point 7 de T78 ;
   - [x] planche avant / après des références visuelles, validée par le parent ;
   - [x] publication de `2af9d82`, version `bffa9f2ff3c07515`, le 25 décembre, contrôlée sur le vrai site ;
-  - [~] publication des trois corrections, vérification complète verte, puis `main` poussé.
+  - [x] publication des trois corrections (`091f02d`), version `14f03072d886acf0`, contrôlée sur le vrai site ;
+  - [x] le jardin entre dans l'audit de tous les écrans : il n'y avait jamais été inscrit, et le contrat de couverture ne
+    tourne que lorsque tous les parcours sont verts. Trouvé aussitôt : 4 px de trop sur un téléphone de 360 px, corrigé ;
+  - [x] deux tests corrigés : cadrage des paires (réponse en route à la fermeture) et preuve de vérification (son
+    `git init` atteignait le vrai dépôt quand un crochet partait d'une copie de travail) ;
+  - [~] vérification complète verte depuis une copie propre, puis `main` poussé et site publié.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :

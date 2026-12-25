@@ -167,6 +167,9 @@ li.jardin-espece { background: #fff; }
   .jardin-espece > svg { inline-size: min(100%, 76px); }
 }
 
+/* Le plus petit téléphone : les cinq outils tiennent dans la largeur. */
+@media (max-width: 380px) { .jardin-outils { gap: 4px; } }
+
 /* Téléphone couché : les six parcelles sur une rangée. */
 @media (max-height: 500px) and (orientation: landscape) {
   .jardin-parcelles { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
