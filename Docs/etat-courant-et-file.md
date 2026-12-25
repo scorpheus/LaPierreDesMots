@@ -42,7 +42,8 @@ Reste à faire :
     finale à revoir depuis la Pierre (T54), corrigés ; 21 demandes d'images ajoutées ;
   - [x] accord du parent du 25 décembre (« Oui tu peux changer ») : cinq phrases de E70, « chaise » et « phrase » dans E52,
     sept images de référence du test visuel remplacées par le jeu actuel ;
-  - [ ] à proposer plus tard : cartes illustrées de E23 (dessins de bain, boule, pot), point 7 de T78 ;
+  - [ ] E23 : cartes illustrées, accord du parent le 25 déc., attend ses cinq dessins (prompts écrits) ;
+  - [ ] point 7 de T78 (rejouer avec d'autres mots) : plus tard, après ses retours ;
   - [x] planche avant / après des références visuelles, validée par le parent ;
   - [x] publication de `2af9d82`, version `bffa9f2ff3c07515`, le 25 décembre, contrôlée sur le vrai site ;
   - [x] publication des trois corrections (`091f02d`), version `14f03072d886acf0`, contrôlée sur le vrai site ;
@@ -50,7 +51,8 @@ Reste à faire :
     tourne que lorsque tous les parcours sont verts. Trouvé aussitôt : 4 px de trop sur un téléphone de 360 px, corrigé ;
   - [x] deux tests corrigés : cadrage des paires (réponse en route à la fermeture) et preuve de vérification (son
     `git init` atteignait le vrai dépôt quand un crochet partait d'une copie de travail) ;
-  - [~] vérification complète verte depuis une copie propre, puis `main` poussé et site publié.
+  - [x] vérification complète verte depuis une copie propre, `main` poussé et site publié (`af2d7ee`) ;
+  - [x] T77 : la règle commune du mélange aussi dans `eclair` et `attrape` (25 déc.).
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :

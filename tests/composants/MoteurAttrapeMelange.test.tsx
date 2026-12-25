@@ -11,6 +11,7 @@ import type { ReactElement } from 'react';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { tirerOrdreCibles } from '@partage/moteurs/attrape/ordre';
 import { moteurAttrape } from '@partage/moteurs/attrape/moteur';
 import { MoteurAttrape } from '@client/moteurs/attrape/MoteurAttrape';
 import type { ServicesJeu } from '@client/moteurs/types';
@@ -124,14 +125,15 @@ function ordreSpatial(racine: HTMLElement): string[] {
     .map((cible) => cible.id);
 }
 
-/** Le catalogue est canoniquement trié AVANT le tirage : l'édition ne choisit jamais la case 1. */
+/** L'ordre pur, dont les propriétés sont gardées par `melange-ordres-de-plateau.test.ts` (T77). */
 function ordreAttendu(contenu: ContenuAttrape, graine: number): string[] {
-  return aleaDeTest(graine)
-    .melanger([...contenu.cibles].sort((gauche, droite) => gauche.id.localeCompare(droite.id)))
-    .map((cible) => cible.id);
+  return [...tirerOrdreCibles(aleaDeTest(graine), contenu)];
 }
 
-/** Alea témoin : deux ouvertures de session reçoivent délibérément deux permutations distinctes. */
+/**
+ * Alea témoin : deux ouvertures de session reçoivent délibérément deux permutations distinctes, toutes deux
+ * sans réponses collées (T77) : un plateau à motif serait retiré, et compterait un appel de plus.
+ */
 function aleaParSessions(): Alea & { readonly appelsMelange: () => number } {
   const base = aleaDeTest(801);
   let appels = 0;
@@ -139,7 +141,8 @@ function aleaParSessions(): Alea & { readonly appelsMelange: () => number } {
     ...base,
     melanger<T>(elements: readonly T[]): T[] {
       appels += 1;
-      return appels === 1 ? [...elements].reverse() : [...elements.slice(1), elements[0] as T];
+      const espaces = [...elements.filter((_, i) => i % 2 === 0), ...elements.filter((_, i) => i % 2 === 1)];
+      return appels === 1 ? espaces : espaces.reverse();
     },
     appelsMelange(): number {
       return appels;

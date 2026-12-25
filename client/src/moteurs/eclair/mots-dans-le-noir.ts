@@ -8,6 +8,7 @@
  * Fonction pure de l'état (l'ordre tiré par `Alea` et l'instant du départ) : une partie reprise retrouve ses mots
  * à leur place, une nouvelle partie les change.
  */
+import { motifsDeRangs, tirerSansMotif } from '@pierre/partage';
 import type { ContenuEclair, EtatEclair } from '@pierre/partage';
 
 /** En dessous, il n'y a plus grand-chose à chercher : on reprend alors un mot déjà trouvé. */
@@ -38,9 +39,8 @@ export function motsDansLeNoir(
 ): readonly (readonly string[])[] {
   const libelle = new Map(contenu.options.map((o) => [o.id, o.libelle] as const));
   const graine = `${String(demarreMs)}#` + etapes.map((e) => e.ordreOptions.join(',')).join('|');
-  let rangPrecedent = -1;
 
-  return contenu.consignes.map((consigne, rang) => {
+  const groupes = contenu.consignes.map((consigne, rang) => {
     const siennes = etapes[rang]?.ordreOptions ?? consigne.options;
     const chercheUnSon = libelle.get(consigne.reponse) !== consigne.mot;
     const dejaTrouves = new Set(contenu.consignes.slice(0, rang).map((c) => c.reponse));
@@ -60,14 +60,20 @@ export function motsDansLeNoir(
       .filter((o, i) => siennes.length + i < (dejaTrouves.has(o.id) ? Math.min(places, MOTS_AU_MOINS) : places))
       .map((o) => o.id);
 
-    const ordre = [...siennes, ...ajouts].sort((a, b) => cle(a) - cle(b));
-    // La réponse ne reste jamais deux fois de suite à la même place.
-    const ici = ordre.indexOf(consigne.reponse);
-    if (ici === rangPrecedent && ordre.length > 1) {
-      const la = (ici + 1 + (cle('ailleurs') % (ordre.length - 1))) % ordre.length;
-      [ordre[ici], ordre[la]] = [ordre[la] as string, ordre[ici] as string];
-    }
-    rangPrecedent = ordre.indexOf(consigne.reponse);
-    return ordre;
+    return [...siennes, ...ajouts];
   });
+
+  // T77 — la règle commune du mélange, sur les places que l'enfant voit. Chaque essai rebrasse tout avec
+  // sa propre clé : la partie reprise refait les mêmes essais, et retombe sur les mêmes places.
+  let essai = 0;
+  return tirerSansMotif(
+    () => {
+      essai += 1;
+      return groupes.map((ids, rang) => {
+        const cle = (id: string): number => brouiller(`${graine}#${String(rang)}#${String(essai)}#${id}`);
+        return [...ids].sort((a, b) => cle(a) - cle(b));
+      });
+    },
+    (ordres) => motifsDeRangs(ordres.map((ordre, rang) => ordre.indexOf(contenu.consignes[rang]?.reponse ?? ''))),
+  );
 }

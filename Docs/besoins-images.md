@@ -57,7 +57,8 @@ Filou et Roc. Le fond doit rester blanc uni : c'est lui qui permet le détourage
   uni) : **bain** (une baignoire avec de la mousse), **boule** (une balle), **poule** (une poule
   entière), **bol** (un bol vide), **pot** (un pot en terre ou de confiture). « pain » existe déjà
   (`contenu/assets/cartes/marais/pain.png`). « bas » et « pas » : difficiles à dessiner sans
-  ambiguïté, question posée au parent (retirer la paire ?). Prompts à écrire quand il décide.
+  ambiguïté, paire retirée, accord du parent le 25 déc. 2026. Prompts écrits dans
+  `Docs/prompts-images-gemini.md` ; l'exercice change quand les cinq dessins sont là.
 - E64, E74 : textes réécrits le 18 déc. sur les images existantes : aucune image nécessaire.
 - Pose joyeuse de Gobi déclinée sur 10 stades (L-7 du bilan d'octobre) : à préciser.
 

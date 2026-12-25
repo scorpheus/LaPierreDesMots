@@ -31,6 +31,7 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 
 import { creerAlea } from '@partage/alea';
+import { motifsDeRangs } from '@partage/moteurs/commun/melange';
 import { moteurEclair } from '@partage/moteurs/eclair/moteur';
 
 import { horlogeDeTest, lireJson, RACINE_DEPOT } from '../configuration/preparation.js';
@@ -136,16 +137,11 @@ describe('R15 bis — taper toujours le premier bouton ne suffit plus', () => {
     }
   });
 
-  test('aucune graine ne remet la bonne réponse au même endroit deux fois de suite', () => {
+  test('T77 — jamais trois fois de suite au même endroit, jamais une alternance parfaite', () => {
     for (const exercice of exercicesEclair()) {
-      for (let graine = 1; graine <= 32; graine += 1) {
+      for (let graine = 1; graine <= 120; graine += 1) {
         const releve = positions(exercice, graine);
-        for (let index = 1; index < releve.length; index += 1) {
-          expect(
-            releve[index],
-            `${exercice.id}, graine ${String(graine)}, étapes ${String(index)}/${String(index + 1)}`,
-          ).not.toBe(releve[index - 1]);
-        }
+        expect(motifsDeRangs(releve), `${exercice.id}, graine ${String(graine)} : ${releve.join(' ')}`).toBe(0);
       }
     }
   });

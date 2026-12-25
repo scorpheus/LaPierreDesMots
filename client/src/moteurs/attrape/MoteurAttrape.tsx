@@ -41,6 +41,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
+import { tirerOrdreCibles } from '@pierre/partage';
 import type { ActionAttrape, ContenuAttrape, EtatAttrape } from '@pierre/partage';
 import { expliquerRefusAttrape } from '@pierre/partage';
 import { useReglagesLecture } from '../../lecture/ZoneDeLecture.js';
@@ -93,7 +94,7 @@ const ORDRES_DE_SESSION = new WeakMap<object, Map<string, readonly string[]>>();
 function tirerOrdreDeSession(
   alea: ProprietesMoteur<ContenuAttrape, EtatAttrape, ActionAttrape>['services']['alea'],
   identifiantSession: string,
-  cibles: ContenuAttrape['cibles'],
+  contenu: ContenuAttrape,
 ): readonly string[] {
   let ordres = ORDRES_DE_SESSION.get(alea);
   if (ordres === undefined) {
@@ -102,8 +103,7 @@ function tirerOrdreDeSession(
   }
   const connu = ordres.get(identifiantSession);
   if (connu !== undefined) return connu;
-  const ordre = alea.melanger([...cibles].sort((gauche, droite) => gauche.id.localeCompare(droite.id)))
-    .map((cible) => cible.id);
+  const ordre = tirerOrdreCibles(alea, contenu);
   ordres.set(identifiantSession, ordre);
   return ordre;
 }
@@ -363,7 +363,7 @@ export function MoteurAttrape(
   const { contenu, habillage, etat, emettre, services, animationsDesactivees } = proprietes;
   const identifiantSession = useId();
   const [ordreInitial] = useState(() => etat.ordreAffichage ??
-    tirerOrdreDeSession(services.alea, identifiantSession, contenu.cibles));
+    tirerOrdreDeSession(services.alea, identifiantSession, contenu));
   const ordreCibles = etat.ordreAffichage ?? ordreInitial;
   useEffect(() => {
     if (etat.ordreAffichage === null) emettre({ type: 'fixerOrdreAffichage', ordre: ordreInitial });

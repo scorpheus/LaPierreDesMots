@@ -128,6 +128,7 @@ export type {
   DelaisAide, EtatAidable, EtapeGenerique, Point, Polygone,
 } from './moteurs/commun/index.js';
 export type { EtatRythme, ReglagesRythme } from './moteurs/commun/index.js';
+export { motifsDeRangs, tirerSansMotif } from './moteurs/commun/index.js';
 export { REGLAGES_RYTHME, creerRythme, noterGeste, noterReponse, reprendreRythme } from './moteurs/commun/index.js';
 
 export type {
@@ -162,6 +163,7 @@ export type {
 // ═══════════════════════════════════════════════════════════════════════════════════════════
 
 export type { ContenuAttrape, EtatAttrape, ActionAttrape } from './moteurs/attrape/types.js';
+export { tirerOrdreCibles } from './moteurs/attrape/ordre.js';
 export { tirerReserve } from './moteurs/place/ordre.js';
 // T81 : la phrase de Gobi après une erreur, une ligne par moteur, ajoutée par le lot du moteur.
 export { expliquerRefusAssemble } from './moteurs/assemble/explication.js';

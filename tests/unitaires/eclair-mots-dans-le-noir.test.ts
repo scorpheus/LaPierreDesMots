@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 
 import { lieuEclair } from '@client/moteurs/eclair/lieux';
 import { motsDansLeNoir } from '@client/moteurs/eclair/mots-dans-le-noir';
+import { motifsDeRangs } from '@partage/moteurs/commun/melange';
 import { moteurEclair } from '@partage/moteurs/eclair/moteur';
 import type { ContenuEclair } from '@partage/moteurs/eclair/types';
 import type { Exercice, Habillage } from '@pierre/partage';
@@ -52,8 +53,24 @@ describe('T88 — éclair : les mots dans le noir', () => {
 
     it(`${exercice.id} : la réponse change de place d’une question à l’autre, et d’une partie à l’autre`, () => {
       const rangs = parties.map(({ mots }) => contenu.consignes.map((c, rang) => mots[rang]?.indexOf(c.reponse)));
-      for (const partie of rangs) for (let i = 1; i < partie.length; i += 1) expect(partie[i]).not.toBe(partie[i - 1]);
       expect(new Set(rangs.map((r) => r.join())).size).toBeGreaterThan(1);
+    });
+
+    // T77 — la règle commune, sur ce que l'enfant VOIT : l'ordre du moteur est rebrassé avec les mots ajoutés.
+    it(`${exercice.id} : ni trois fois la même place, ni une alternance ; deux fois de suite reste possible`, () => {
+      let deuxDeSuite = 0;
+      for (let graine = 1; graine <= 300; graine += 1) {
+        const etat = moteurEclair.creerEtat({
+          contenu, habillage: {} as Habillage, alea: aleaDeTest(graine), horloge: horlogeDeTest('2026-12-24T10:00:00.000Z'),
+        });
+        for (const places of [lieu.large, lieu.etroit, lieu.petit].map((d) => d.mots.length)) {
+          const rangs = motsDansLeNoir(contenu, etat, places).map((mots, i) => mots.indexOf(contenu.consignes[i]?.reponse ?? ''));
+          expect(motifsDeRangs(rangs), `graine ${String(graine)} : ${rangs.join(' ')}`).toBe(0);
+          if (rangs.some((rang, i) => i > 0 && rang === rangs[i - 1])) deuxDeSuite += 1;
+        }
+      }
+      // L'interdire dirait à l'enfant où la réponse n'est pas.
+      expect(deuxDeSuite).toBeGreaterThan(90);
     });
 
     it(`${exercice.id} : une partie reprise retrouve ses mots à leur place`, () => {

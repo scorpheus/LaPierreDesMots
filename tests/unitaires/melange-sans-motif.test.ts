@@ -9,8 +9,8 @@
  * les exercices livrés, et une dernière famille vérifie que la correction n'a pas fabriqué un
  * motif de plus.
  *
- * `eclair` n'est pas jugé ici : sa règle (« jamais deux fois le même rang ») est gardée par
- * `eclair-ordre-options.test.ts` et attend l'arbitrage du parent.
+ * `eclair` n'est pas jugé ici : il suit la même règle (accord du parent, 25 déc. 2026), gardée par
+ * `eclair-ordre-options.test.ts` et, pour ce qui se voit, `eclair-mots-dans-le-noir.test.ts`.
  */
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -259,8 +259,7 @@ describe('chaque partie a sa disposition, et une seule', () => {
   const MELANGES = de('phrase', 'chrono', 'assemble', 'histoire', 'grave', 'paires', 'tri', 'chemin');
 
   it('la population est complète : 97 exercices sur les 132 livrés', () => {
-    // Les 35 autres : place 7, colorie 8 (`melange-ordres-de-plateau.test.ts`), attrape 8
-    // (`MoteurAttrapeMelange.test.tsx`), éclair 9
+    // Les 35 autres : place 7, colorie 8, attrape 8 (`melange-ordres-de-plateau.test.ts`), éclair 9
     // (`eclair-ordre-options.test.ts`), tracé 2 et coloriage libre 1, où il n'y a rien à mélanger.
     expect(EXERCICES).toHaveLength(132);
     expect(MELANGES).toHaveLength(97);

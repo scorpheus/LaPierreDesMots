@@ -32,7 +32,7 @@ export {
 } from './aide.js';
 
 export type { QuestionAChoix, SuiteAffichee } from './melange.js';
-export { melangerChoix, motifsDeSuite, motifsDeSuites, ordreNaturel, tirerSansMotif } from './melange.js';
+export { melangerChoix, motifsDeRangs, motifsDeSuite, motifsDeSuites, ordreNaturel, tirerSansMotif } from './melange.js';
 
 export type { EtapeGenerique } from './etapes.js';
 export { progressionDepuisEtapes, resumeEtapeDepuis, resumeDepuisEtapes } from './etapes.js';
