@@ -144,5 +144,7 @@ for (const format of formats) for (const fiche of fiches) {
     if (vagueInitiale?.endsWith('/1') !== false || (await vagueAffichee()) === vagueInitiale) {
       expect(await geometrie(), `revenir au format initial retrouve les mêmes positions (vagues ${String(vagueInitiale)} → ${String(await vagueAffichee())})`).toEqual(avant);
     }
+    // Le jeu relit la sortie et le monde de lui-même : on laisse finir la réponse en route avant de fermer la page.
+    await page.unrouteAll({ behavior: 'wait' });
   });
 }

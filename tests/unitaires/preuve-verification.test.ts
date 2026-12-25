@@ -8,6 +8,10 @@ import {
 } from '../../scripts/preuve-verification.mjs';
 import { ORDRE_ETAPES, nomDeFichier } from '../../scripts/rapport.mjs';
 
+// Lancé par un crochet depuis une copie de travail (`git worktree`), Git transmet l'adresse du vrai dépôt : sans ce
+// nettoyage, le `git init` ci-dessous le réécrivait (`core.bare = true`, 25 déc. 2026).
+for (const nom of Object.keys(process.env)) if (nom.startsWith('GIT_')) delete process.env[nom];
+
 const dossiers: string[] = [];
 function depot(avecLanceur = false) {
   const racine = mkdtempSync(path.resolve('bac-a-sable/preuve-verification-'));
