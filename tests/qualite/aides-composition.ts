@@ -25,8 +25,10 @@ const SELECTEUR_GEOMETRIE = [
 /**
  * Attend une géométrie rendue, plutôt qu'un délai. Les images du décor et les polices changent
  * réellement la place libre des prises ; une mesure une image trop tôt ne dit donc rien.
- * Trois images consécutives doivent porter exactement les mêmes cadres. La borne est un nombre
- * d'images, non une durée : une interface qui ne se stabilise pas est un état non mesurable.
+ * Six images consécutives doivent porter exactement les mêmes cadres : un plateau qui déborde après une
+ * rotation ne se découpe qu'à la quatrième (l'observateur, sa mesure, puis deux images de confirmation,
+ * `MoteurPaires`). À trois, le test lisait des cartes sur le point de changer de vague (26 déc. 2026,
+ * `galeries-11` au téléphone, 4 échecs sur 20). La borne est un nombre d'images, non une durée : une interface qui ne se stabilise pas est un état non mesurable.
  */
 export async function attendreGeometrieStable(page: Page): Promise<void> {
   // Le réseau honnêtement lent n'est pas une instabilité de composition. Playwright attend le
@@ -94,14 +96,14 @@ export async function attendreGeometrieStable(page: Page): Promise<void> {
     });
     let precedente = '';
     let identiques = 0;
-    for (let image = 0; image < 12; image += 1) {
+    for (let image = 0; image < 15; image += 1) {
       await attendreImage();
       const courante = empreinte();
       identiques = courante === precedente ? identiques + 1 : 0;
       precedente = courante;
-      if (identiques >= 2) return;
+      if (identiques >= 5) return;
     }
-    throw new Error('géométrie instable après 12 images : aucun triplet de cadres identiques');
+    throw new Error('géométrie instable après 15 images : jamais six fois les mêmes cadres');
   }, SELECTEUR_GEOMETRIE);
 }
 

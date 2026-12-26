@@ -55,6 +55,8 @@ Reste à faire :
   - [x] T77 : la règle commune du mélange aussi dans `eclair` et `attrape` (25 déc.).
   - [x] T92 (licence, crédits) et T93 (reprendre ce qu’on a posé en maths), le 26 décembre ;
   - [ ] vérification complète, puis envoi sur GitHub : T77, T92 et T93 ensemble.
+    Trouvé en route : `attendreGeometrieStable` attendait trois images, un plateau de paires se redécoupe à la quatrième
+    après une rotation (`galeries-11`, 4 échecs sur 20 ; six images : 0 sur 80). Défaut du test, pas du jeu.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :
