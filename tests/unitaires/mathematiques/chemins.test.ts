@@ -84,6 +84,27 @@ describe('jouer une pierre', () => {
     expect(prochainGeste(exerciceCourant(trop), trop.poses)).toBe(200);
   });
 
+  it('T93 — ce qui est posé se reprend, une chose à la fois ou tout d’un coup, sans erreur', () => {
+    const poses = (partie: PartieChemin, ...valeurs: readonly number[]): PartieChemin => valeurs.reduce(toucher, partie);
+    for (const [chemin, rang, valeurs] of [['marche', 0, [200, 500]], ['marche', 2, [100, 200]], ['chantier', 2, [100, 500]]] as const) {
+      const partie = poses(creerPartieChemin(chemin, rang), ...valeurs);
+      expect(partie.poses).toEqual(valeurs);
+      expect(jouerChemin(partie, { type: 'enlever', rang: 0 })).toMatchObject({ poses: [valeurs[1]], erreurs: 0, aideUtilisee: false, retour: null });
+      expect(jouerChemin(partie, { type: 'tout-enlever' })).toMatchObject({ poses: [], index: 0, erreurs: 0, aideUtilisee: false, retour: null });
+      expect(jouerChemin(partie, { type: 'enlever', rang: 5 })).toBe(partie);
+    }
+    const panier = toucher(creerPartieChemin('marche', 1), 2);
+    expect(jouerChemin(panier, { type: 'enlever', rang: 0 }).poses).toEqual([]);
+    // Rien à reprendre au départ, ni une fois l'exercice réussi, ni un chiffre juste déjà écrit.
+    const debut = creerPartieChemin('marche', 0);
+    expect(jouerChemin(debut, { type: 'tout-enlever' })).toBe(debut);
+    const reussie = poses(debut, 500, 200, 100);
+    expect(reussie.reussi).toBe(true);
+    expect(jouerChemin(reussie, { type: 'tout-enlever' })).toBe(reussie);
+    const chiffre = toucher(creerPartieChemin('riviere', 2), 1);
+    expect(jouerChemin(chiffre, { type: 'tout-enlever' })).toBe(chiffre);
+  });
+
   it('au panier, reprendre un objet le repose sans erreur ; une mauvaise paire se libère', () => {
     const un = toucher(creerPartieChemin('marche', 1), 2); // raisin, 8 €
     expect(toucher(un, 2)).toMatchObject({ poses: [], erreurs: 0, retour: null });

@@ -254,6 +254,10 @@
 .chemin-pave .chemin-touche { min-block-size: clamp(60px, 13cqh, 118px); font-size: clamp(2rem, 7cqmin, 3.8rem); }
 .chemin-pave .chemin-touche:last-child { grid-column: 1 / -1; }
 
+.cible.chemin-tout-enlever { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-inline: auto; padding: 0.35rem 1.25rem; background: var(--parchemin); font-size: 1.25rem; }
+.chemin-tout-enlever > svg { inline-size: 1.6rem; block-size: 1.6rem; }
+.chemin-tout-enlever[data-tout-enlever='non'] { visibility: hidden; }
+
 .chemin-tuiles { display: grid; gap: 14px; padding-block-end: 6px; }
 .chemin-tuile { min-block-size: clamp(76px, 16cqh, 150px); font-size: clamp(1.7rem, 15cqi, 3.4rem); }
 .chemin-tuile > svg { inline-size: 1.25em; block-size: 1.25em; }

@@ -5,7 +5,7 @@
  * recouvert. La fête du chemin et sa couronne (T75) se vérifient aussi. L'horloge du navigateur est avancée : les délais du jeu ne s'attendent pas.
  */
 import type { Page } from '@playwright/test';
-import { CHEMINS, prochainGeste, regleDe, type ExerciceChemin } from '../../partage/src/mathematiques/index.js';
+import { CHEMINS, prochainGeste, regleDe, seReprend, type ExerciceChemin } from '../../partage/src/mathematiques/index.js';
 import { expect, test } from './invariants.js';
 import { appliquerReglagesLectureReels, choisirLeProfil } from './qa-outils.js';
 
@@ -22,7 +22,7 @@ async function mesurer(page: Page, defile: boolean): Promise<readonly string[]> 
     const defauts: string[] = [], racine = document.documentElement;
     if (racine.scrollWidth > innerWidth) defauts.push(`défile de côté : ${String(racine.scrollWidth - innerWidth)} px`);
     if (!peutDefiler && racine.scrollHeight > innerHeight) defauts.push(`défile : ${String(racine.scrollHeight - innerHeight)} px`);
-    for (const e of document.querySelectorAll<HTMLElement>('.ecran-activite button, .ecran-activite [data-valeur], .regle-du-moment, .activite-consigne-texte, .repere-etape, .gobi-bulle, .chemin-dessin')) {
+    for (const e of document.querySelectorAll<HTMLElement>('.ecran-activite button, .ecran-activite [data-valeur], .ecran-activite [data-zone-posee], .regle-du-moment, .activite-consigne-texte, .repere-etape, .gobi-bulle, .chemin-dessin')) {
       const r = e.getBoundingClientRect(), nom = `${e.getAttribute('aria-label') ?? ''}${e.className instanceof SVGAnimatedString ? e.className.baseVal : e.className}`.slice(0, 60);
       if (r.left < -1 || r.right > innerWidth + 1 || (!peutDefiler && (r.top < -1 || r.bottom > innerHeight + 1))) defauts.push(`hors écran : ${nom}`);
       if (e instanceof HTMLElement && !e.matches('.chemin-dessin')) {
@@ -31,7 +31,7 @@ async function mesurer(page: Page, defile: boolean): Promise<readonly string[]> 
         const c = contenu.getBoundingClientRect();
         if (c.width > 0 && (c.left < r.left - 1 || c.right > r.right + 1)) defauts.push(`texte coupé : ${nom}`);
       }
-      if (e.matches('button:not(:disabled), [data-valeur]')) {
+      if (e.matches('button:not(:disabled), [data-valeur], [data-zone-posee]')) {
         if (r.top < 0 || r.bottom > innerHeight) continue;
         const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
         if (dessus === null || !(e.contains(dessus) || dessus.contains(e))) defauts.push(`recouvert : ${nom} par ${dessus?.getAttribute('class') ?? dessus?.tagName ?? 'rien'}`);
@@ -116,6 +116,23 @@ for (const format of FORMATS) for (const chemin of CHEMINS) {
             await expect(page.locator('.aide-cible, .chemin-touchable--cible')).toHaveCount(1);
             await etat(`${nom}-aide2`, true);
           }
+        }
+        // T93 : ce qui est posé se reprend au doigt, une chose à la fois ou tout d'un coup.
+        const petit = seReprend(e) && index === 1 ? regleDe(e) : null;
+        if (petit !== null) {
+          const premier = petit.mode === 'somme' ? Math.min(...petit.valeurs) : prochainGeste(e, [])!;
+          const poser = async (): Promise<void> => {
+            await page.locator(`.ecran-activite [data-valeur="${String(premier)}"]`).first().tap();
+            await expect(page.locator('[data-enlever]').last()).toBeVisible();
+          };
+          await poser();
+          if (petit.mode === 'somme') await poser();
+          await etat(`${nom}-posees`, true);
+          await page.locator('[data-enlever="0"]').tap();
+          await expect(ecran).toHaveAttribute('data-poses', petit.mode === 'somme' ? String(premier) : '');
+          if (petit.mode === 'paire') await poser();
+          await page.locator('[data-tout-enlever="oui"]').tap();
+          await expect(ecran).toHaveAttribute('data-poses', '');
         }
         for (let garde = 0; garde < 12 && await ecran.getAttribute('data-reussi') === 'non'; garde += 1) {
           const poses = (await ecran.getAttribute('data-poses'))!.split('-').filter((p) => p !== '').map(Number);

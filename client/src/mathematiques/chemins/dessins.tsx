@@ -2,7 +2,7 @@
  * Les dessins communs aux scènes des six chemins. Tout est en SVG : une scène s'agrandit d'un
  * bloc, sans déborder, debout comme couchée. Unités : 700 de large.
  */
-import { useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactElement, type ReactNode } from 'react';
+import { useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from 'react';
 import type { ExerciceDe, TypeExerciceChemin } from '@pierre/partage/mathematiques';
 import { textePoids } from '@pierre/partage/mathematiques';
 import { urlAsset } from '../../api/client.js';
@@ -30,6 +30,10 @@ export interface ProprietesScene<T extends TypeExerciceChemin> {
   /** Le geste à entourer de bleu, au deuxième appui sur l'aide. */
   readonly cible: number | null;
   readonly toucher: (valeur: number) => void;
+  /** Reprendre ce qui est posé à cette place (T93). */
+  readonly enlever: (rang: number) => void;
+  /** Le dernier geste a posé quelque chose : lui seul arrive en bougeant. */
+  readonly vientDePoser: boolean;
   /** Le dessin de Gobi à son stade, et celui de Gobi content. */
   readonly gobi: string;
 }
@@ -106,6 +110,41 @@ export function Touchable({ valeur, nom, cible, toucher, children }: {
     <g role="button" tabIndex={0} aria-label={nom} data-valeur={String(valeur)}
       className={cible === valeur ? 'chemin-touchable chemin-touchable--cible' : 'chemin-touchable'}
       onClick={() => { toucher(valeur); }} onKeyDown={surTouche}>
+      {children}
+    </g>
+  );
+}
+
+/**
+ * L'endroit où les choses se posent (T93). C'est une seule grande cible (R16) : le doigt reprend ce qu'il touche,
+ * ou ce qui est posé au plus près, même une pièce de 1 € étroite. Chaque chose posée porte `data-enlever`, son rang.
+ */
+export function ZonePosee({ x, y, l, h, actif, enlever, children }: {
+  readonly x: number; readonly y: number; readonly l: number; readonly h: number;
+  /** Rien de posé, ou exercice réussi : la zone se regarde, sans se toucher. */
+  readonly actif: boolean; readonly enlever: (rang: number) => void; readonly children: ReactNode;
+}): ReactElement {
+  if (!actif) return <g><rect x={x} y={y} width={l} height={h} fill="none" />{children}</g>;
+  const posees = (zone: Element): Element[] => [...zone.querySelectorAll('[data-enlever]')];
+  const rangDe = (posee: Element | null | undefined): number => Number(posee?.getAttribute('data-enlever') ?? -1);
+  const surClic = (evenement: MouseEvent<SVGGElement>): void => {
+    const touchee = (evenement.target as Element).closest('[data-enlever]');
+    if (touchee !== null) { enlever(rangDe(touchee)); return; }
+    const ecart = (posee: Element): number => {
+      const r = posee.getBoundingClientRect();
+      return Math.hypot(r.left + r.width / 2 - evenement.clientX, r.top + r.height / 2 - evenement.clientY);
+    };
+    enlever(rangDe(posees(evenement.currentTarget).sort((a, b) => ecart(a) - ecart(b))[0]));
+  };
+  // Au clavier, on reprend la dernière chose posée.
+  const surTouche = (evenement: KeyboardEvent<SVGGElement>): void => {
+    if (evenement.key !== 'Enter' && evenement.key !== ' ') return;
+    evenement.preventDefault();
+    enlever(rangDe(posees(evenement.currentTarget).at(-1)));
+  };
+  return (
+    <g role="button" tabIndex={0} aria-label="Enlever ce qui est posé" data-zone-posee="oui" className="chemin-touchable" onClick={surClic} onKeyDown={surTouche}>
+      <rect x={x} y={y} width={l} height={h} fill="#fff0" />
       {children}
     </g>
   );

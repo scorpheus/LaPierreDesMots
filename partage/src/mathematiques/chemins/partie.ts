@@ -6,6 +6,9 @@
  *   - `somme` : des pièces ou des poids posés jusqu'à la cible, jamais au-delà ;
  *   - `paire` : deux objets dont les prix font la cible.
  *
+ * Dans une somme ou une paire, l'enfant reprend ce qu'il a posé, une chose à la fois ou tout d'un coup (T93) :
+ * c'est gratuit, et ce n'est pas une erreur.
+ *
  * Un geste refusé ne retire rien de ce qui est acquis. Il coûte au plus une étoile, l'aide aussi,
  * et une pierre finie en garde toujours une : aucun écran d'échec.
  */
@@ -93,6 +96,9 @@ export interface PartieChemin {
 }
 export type ActionChemin =
   | { readonly type: 'toucher'; readonly valeur: number }
+  /** Reprendre ce qui est posé à cette place, ou tout ce qui est posé. */
+  | { readonly type: 'enlever'; readonly rang: number }
+  | { readonly type: 'tout-enlever' }
   | { readonly type: 'aide' }
   | { readonly type: 'suivant' };
 
@@ -107,6 +113,9 @@ export function creerPartieChemin(chemin: CodeChemin, rang: number, pierre: Pier
 }
 
 export const exerciceCourant = (partie: PartieChemin): ExerciceChemin => partie.pierre.exercices[partie.index]!;
+
+/** Là où l'on pose des choses, on peut les reprendre ; un chiffre juste, lui, reste écrit. */
+export const seReprend = (e: ExerciceChemin): boolean => regleDe(e).mode !== 'suite';
 
 const total = (valeurs: readonly number[]): number => valeurs.reduce((somme, v) => somme + v, 0);
 
@@ -162,6 +171,10 @@ export function jouerChemin(partie: PartieChemin, action: ActionChemin): PartieC
     return { ...partie, aide: partie.aide === 0 ? 1 : 2, aideUtilisee: true, retour: null };
   }
   const exercice = exerciceCourant(partie);
+  if (action.type !== 'toucher') {
+    const poses = action.type === 'tout-enlever' ? [] : partie.poses.filter((_, rang) => rang !== action.rang);
+    return !seReprend(exercice) || poses.length === partie.poses.length ? partie : { ...partie, poses, retour: null };
+  }
   if (!gestePossible(exercice, action.valeur)) return partie;
   const marque = (partie.retour?.marque ?? 0) + 1;
   const poses = [...partie.poses, action.valeur];

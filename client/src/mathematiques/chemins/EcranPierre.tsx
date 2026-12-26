@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState, type ReactElement } from 'rea
 import type { AideProposee, CodeStadeGobi } from '@pierre/partage';
 import {
   AIDE_ENTOUREE, PHRASES_VALLEE, aideChemin, consigneChemin, creerPartieChemin, exerciceCourant, jouerChemin, prochainGeste,
-  refusChemin, regleDuMomentChemin, type ActionChemin, type CodeChemin, type PartieChemin, type PierreChemin, type TypeExerciceChemin,
+  refusChemin, regleDuMomentChemin, seReprend, type ActionChemin, type CodeChemin, type PartieChemin, type PierreChemin, type TypeExerciceChemin,
 } from '@pierre/partage/mathematiques';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { RegleDuMoment } from '../../activite/RegleDuMoment.js';
@@ -25,6 +25,7 @@ import { useEtatJeu, useServices } from '../../etat/services.js';
 import { EnteteChemin, PaysageChemin } from './Cadre.js';
 import { chiffreDuClavier } from './clavier.js';
 import { ReserveChemin, SceneChemin } from './PlateauChemin.js';
+import { ToutEnlever } from './reserves.js';
 
 /** Après une erreur, l'enfant peut recommencer tout de suite (parent, 24 déc. 2026, T89) : son geste efface l'erreur. */
 const DOIGTS_LIBRES_MS = 500;
@@ -82,6 +83,7 @@ export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie 
     }
   }, [services.retour]);
   const toucher = useCallback((valeur: number) => { jouer({ type: 'toucher', valeur }); }, [jouer]);
+  const enlever = useCallback((rang: number) => { jouer({ type: 'enlever', rang }); }, [jouer]);
 
   // L'erreur reste à l'écran le temps d'être vue. La marque relance le délai à chaque refus.
   const marqueRefus = refus?.marque ?? null;
@@ -117,7 +119,8 @@ export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie 
   const cible = partie.aide === 2 && !partie.reussi && !montre ? prochainGeste(e, partie.poses) : null;
   const total = partie.pierre.exercices.length;
   const plateau = {
-    e, poses: partie.poses, essai: montre ? refus.essai : null, aide: partie.aide, reussi: partie.reussi, cible, toucher,
+    e, poses: partie.poses, essai: montre ? refus.essai : null, aide: partie.aide, reussi: partie.reussi, cible, toucher, enlever,
+    vientDePoser: retour !== null && refus === null,
     gobi: urlAsset(assetDeStadeGobi(stade)),
   };
 
@@ -143,7 +146,8 @@ export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie 
           <DispositionMoteur moteur="chemin" data-exercice={e.type}
             regle={<RegleDuMoment moteur="chemin" cle={`${String(partie.index)}-${String(avantFin.length)}`} texte={regleDuMomentChemin(e, avantFin)} animationsDesactivees={animationsDesactivees} />}
             scene={<SceneChemin key={partie.index} {...plateau} />}
-            {...(touchesDansLaScene ? {} : { reserve })} />
+            {...(touchesDansLaScene ? {} : { reserve })}
+            {...(seReprend(e) ? { pied: <ToutEnlever actif={partie.poses.length > 0 && !partie.reussi} surTouche={() => { jouer({ type: 'tout-enlever' }); }} /> } : {})} />
         </FournisseurRepereEtape>
       </CadreSceneActivite>
       <Gobi aide={aide} niveau={partie.aide === 0 ? 'aucune' : partie.aide === 1 ? 'indice' : 'demonstration'} stade={stade}

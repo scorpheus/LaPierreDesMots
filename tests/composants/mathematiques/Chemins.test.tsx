@@ -121,6 +121,34 @@ describe('une pierre du chemin', () => {
     expect(ecran().dataset['poses']).toBe(String(premier));
   });
 
+  it.each([['marche', 0, 500, 200], ['marche', 2, 200, 100], ['chantier', 2, 500, 100]] as const)(
+    'T93 — %s, pierre %i : toucher ce qui est posé le reprend, et « Enlève tout » vide tout', (chemin, rang, a, b) => {
+      envelopper(<EcranPierre chemin={chemin} rang={rang} stade="oeuf" surQuitter={vi.fn()} surFinie={vi.fn()} />);
+      const vider = (): HTMLButtonElement => document.querySelector<HTMLButtonElement>('[data-tout-enlever]')!;
+      expect(vider().disabled).toBe(true);
+      fireEvent.click(commande(a));
+      fireEvent.click(commande(b));
+      expect(ecran().dataset['poses']).toBe(`${String(a)}-${String(b)}`);
+      fireEvent.click(document.querySelector('[data-enlever="0"]')!);
+      expect(ecran().dataset['poses']).toBe(String(b));
+      fireEvent.click(commande(a));
+      expect(vider().disabled).toBe(false);
+      fireEvent.click(vider());
+      expect(ecran().dataset['poses']).toBe('');
+      expect(document.querySelectorAll('[data-enlever]')).toHaveLength(0);
+      expect(retour.depotRefuse).not.toHaveBeenCalled();
+    });
+
+  it('T93 — au panier, l’objet posé se reprend ; un exercice où l’on écrit n’a rien à enlever', () => {
+    envelopper(<EcranPierre chemin="marche" rang={1} stade="oeuf" surQuitter={vi.fn()} surFinie={vi.fn()} />);
+    fireEvent.click(commande(2));
+    fireEvent.click(document.querySelector('[data-enlever="0"]')!);
+    expect(ecran().dataset['poses']).toBe('');
+    cleanup();
+    envelopper(<EcranPierre chemin="riviere" rang={2} stade="oeuf" surQuitter={vi.fn()} surFinie={vi.fn()} />);
+    expect(document.querySelector('[data-tout-enlever]')).toBeNull();
+  });
+
   it('ne montre ni voix, ni bouton « Vérifier », ni main', () => {
     envelopper(<EcranPierre chemin="horloge" rang={0} stade="oeuf" surQuitter={vi.fn()} surFinie={vi.fn()} />);
     expect(screen.queryByRole('button', { name: /vérifier|écouter/iu })).toBeNull();

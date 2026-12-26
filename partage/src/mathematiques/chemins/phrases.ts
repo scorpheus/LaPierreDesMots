@@ -175,6 +175,7 @@ export const PHRASES_VALLEE = {
   autresNombres: 'Joue encore avec d’autres nombres.',
   jouerEncore: 'Jouer encore',
   autreChemin: 'Un autre chemin',
+  toutEnlever: 'Enlève tout',
   juste: 'Bien joué !',
   sansAide: 'Tu as tout trouvé tout seul. Bravo !',
   bravo: 'Bravo !',

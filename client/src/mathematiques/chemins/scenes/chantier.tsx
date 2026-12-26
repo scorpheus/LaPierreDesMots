@@ -1,7 +1,7 @@
 /** Le chantier : couper une longueur, finir un rectangle, équilibrer la balance. */
 import type { ReactElement } from 'react';
 import { BOUT_PLANCHE, COLONNES_CLOUS, RANGEES_CLOUS, textePoids } from '@pierre/partage/mathematiques';
-import { BLEU, BLEU_CLAIR, Dessin, Etiquette, OR, PECHE, Panneau, Poids, TRAIT, Touchable, Txt, VERT, dernier, useEtroit, serie, somme, variables, type ProprietesScene } from '../dessins.js';
+import { BLEU, BLEU_CLAIR, Dessin, Etiquette, OR, PECHE, Panneau, Poids, TRAIT, Touchable, Txt, VERT, dernier, useEtroit, serie, somme, variables, ZonePosee, type ProprietesScene } from '../dessins.js';
 
 export function SceneScie({ e, poses, essai, aide, reussi, cible, toucher }: ProprietesScene<'scie'>): ReactElement {
   // Au téléphone, la même scène tourne d'un quart : la règle se lit de haut en bas, les nombres restent droits.
@@ -64,7 +64,7 @@ export function SceneClous({ e, poses, essai, aide, reussi, cible, toucher }: Pr
   );
 }
 
-export function SceneBalance({ e, poses, essai, aide }: ProprietesScene<'balance'>): ReactElement {
+export function SceneBalance({ e, poses, essai, aide, reussi, enlever, vientDePoser }: ProprietesScene<'balance'>): ReactElement {
   const L = essai ?? poses, t = somme(L), ecart = t - e.cible, angle = Math.max(-13, Math.min(13, ecart / e.cible * 13 + Math.sign(ecart) * 1.5));
   const dy = Math.sin(angle * Math.PI / 180) * 215, co = Math.max(2, Math.ceil(L.length / 2)), s = Math.min(1, 210 / co / 108);
   const plateau = (x: number): ReactElement => <><path d={`M${String(x)} 74L${String(x - 100)} 262M${String(x)} 74L${String(x + 100)} 262`} stroke={TRAIT} strokeWidth="4" />
@@ -76,7 +76,7 @@ export function SceneBalance({ e, poses, essai, aide }: ProprietesScene<'balance
       <circle cx="350" cy="74" r="17" fill="#ffc93c" stroke={TRAIT} strokeWidth="6" />
       <g className="chemin-bascule" style={{ transform: `translateY(${String(-dy)}px)` }}>{plateau(135)}<path d="M70 262V196Q70 178 88 178H182Q200 178 200 196V262Z" fill="#b9a68c" stroke={TRAIT} strokeWidth="6" /><Txt x={135} y={222} t={textePoids(e.cible).length > 4 ? 38 : 46}>{textePoids(e.cible)}</Txt></g>
       <g className="chemin-bascule" style={{ transform: `translateY(${String(dy)}px)` }}>{plateau(565)}
-        {L.map((g, i) => <g key={i} transform={`translate(${String(565 + (i % co - (co - 1) / 2) * 108 * s)} ${String(262 - 46 * s - Math.floor(i / co) * 80 * s)}) scale(${String(s)})`}><g className={i < L.length - 1 ? undefined : essai === null ? 'chemin-arrive' : 'chemin-attend-puis-tombe'}><Poids g={g} /></g></g>)}</g>
+        <ZonePosee x={447} y={84} l={236} h={214} actif={poses.length > 0 && !reussi} enlever={enlever}>{L.map((g, i) => <g key={i} {...(i < poses.length ? { 'data-enlever': i } : {})} transform={`translate(${String(565 + (i % co - (co - 1) / 2) * 108 * s)} ${String(262 - 46 * s - Math.floor(i / co) * 80 * s)}) scale(${String(s)})`}><g className={i < L.length - 1 ? undefined : essai !== null ? 'chemin-attend-puis-tombe' : vientDePoser ? 'chemin-arrive' : undefined}><Poids g={g} /></g></g>)}</ZonePosee></g>
       {aide === 0 ? null : <><Etiquette x={565} y={372} l={200} h={58} t={38} fond={BLEU_CLAIR}>{`${String(t)} g`}</Etiquette>{e.cible % 1000 === 0 ? <Etiquette x={150} y={372} l={262} h={58} t={30} fond={BLEU_CLAIR}>{`${String(e.cible / 1000)} kg = ${String(e.cible / 1000)} 000 g`}</Etiquette> : null}</>}
     </Dessin>
   );

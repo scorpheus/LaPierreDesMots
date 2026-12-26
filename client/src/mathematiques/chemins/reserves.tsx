@@ -1,5 +1,6 @@
 /** Ce que l'enfant touche à côté de la scène : pavé, pièces, tuiles. Thème « réponse » du socle (T19). */
 import type { ReactElement, ReactNode } from 'react';
+import { PHRASES_VALLEE } from '@pierre/partage/mathematiques';
 import { ROLE_REPONSE } from '../../activite/Question.js';
 
 export interface ProprietesReserve { readonly cible: number | null; readonly toucher: (valeur: number) => void; readonly refuse: number | null }
@@ -34,5 +35,15 @@ export function Tuiles({ valeurs, nom, dessin, juste, classe = '', ...p }: Propr
     <div className={`chemin-tuiles ${classe}`}>
       {valeurs.map((v) => <BoutonReponse key={v} {...p} valeur={v} nom={nom(v)} classe="chemin-tuile" juste={juste === v}>{dessin(v)}</BoutonReponse>)}
     </div>
+  );
+}
+
+/** « Enlève tout » : vider ce qui est posé pour refaire le calcul (T93). Sa place est toujours gardée : rien ne bouge quand il arrive. */
+export function ToutEnlever({ actif, surTouche }: { readonly actif: boolean; readonly surTouche: () => void }): ReactElement {
+  return (
+    <button type="button" className="cible chemin-tout-enlever" data-tout-enlever={actif ? 'oui' : 'non'} disabled={!actif} onClick={surTouche}>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 17a15 15 0 1 1-3 11M13 6v12h12" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      {PHRASES_VALLEE.toutEnlever}
+    </button>
   );
 }
