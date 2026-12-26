@@ -26,6 +26,7 @@ import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { AUTEUR } from '@client/credits';
 import { mondeDeTest, profilDeTest } from './donnees-ecrans.js';
 
 const PROFILS = [profilDeTest('prf-1', 'Alma'), profilDeTest('prf-2', 'Nino')];
@@ -292,6 +293,11 @@ describe('la carte de profil RÉPOND au tap (M25)', () => {
     expect(document.querySelectorAll('input[type="password"]')).toHaveLength(0);
     // Le seul champ de l'écran est celui de la création, et il est fermé au premier rendu.
     expect(document.querySelectorAll('input')).toHaveLength(0);
+  });
+
+  it('T92 — l’accueil nomme l’auteur du jeu', async () => {
+    await monterEtAttendre();
+    expect(document.querySelector('[data-auteur]')?.textContent).toBe(`Créé par ${AUTEUR}`);
   });
 
   it('la porte du parent appelle son rappel, et ne touche jamais au profil de l’enfant', async () => {

@@ -53,6 +53,8 @@ Reste à faire :
     `git init` atteignait le vrai dépôt quand un crochet partait d'une copie de travail) ;
   - [x] vérification complète verte depuis une copie propre, `main` poussé et site publié (`af2d7ee`) ;
   - [x] T77 : la règle commune du mélange aussi dans `eclair` et `attrape` (25 déc.).
+  - [x] T92 (licence, crédits) et T93 (reprendre ce qu’on a posé en maths), le 26 décembre ;
+  - [ ] vérification complète, puis envoi sur GitHub : T77, T92 et T93 ensemble.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :

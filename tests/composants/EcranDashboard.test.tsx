@@ -23,6 +23,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { DashboardParent } from '@client/api/client';
+import { AUTEUR, CONTACT, LICENCE, POLICES_CREDITEES } from '@client/credits';
 
 /** Deux réponses NETTEMENT différentes : c'est leur écart qui rend le test capable d'échouer. */
 const REPONSE_A: DashboardParent = {
@@ -155,6 +156,21 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+});
+
+describe('crédits et licence (T92)', () => {
+  it('nomme l’auteur, la licence et chaque police, même quand le tableau ne répond pas', async () => {
+    dashboardEnErreur = true;
+    monter();
+    await waitFor(() => expect(document.body.textContent).toContain('Les données n’arrivent pas'));
+    const credits = document.querySelector('[data-credits]');
+    expect(credits?.textContent).toContain(AUTEUR);
+    expect(credits?.textContent).toContain('usage commercial');
+    for (const { famille } of POLICES_CREDITEES) expect(credits?.textContent).toContain(famille);
+    const liens = [...(credits?.querySelectorAll('a') ?? [])];
+    expect(liens.map((lien) => lien.href)).toEqual([LICENCE.adresse, CONTACT]);
+    for (const lien of liens) expect(lien.rel).toContain('noopener');
+  });
 });
 
 describe('les chiffres viennent de la RÉPONSE, jamais d’un défaut', () => {

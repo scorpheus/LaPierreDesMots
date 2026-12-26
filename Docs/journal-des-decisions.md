@@ -1153,6 +1153,17 @@ exprimé est un packaging Capacitor, pas une PWA sans app store.
 Contrat détaillé, séquencement en 5 lots et vérifications :
 [addendum-portage-android.md](addendum-portage-android.md).
 
+### D57. Licence PolyForm Noncommercial 1.0.0 — gratuit hors commerce, payant sinon
+
+**26 décembre 2026, décision du parent.** Le dépôt est public et le jeu commence à être utilisé. Usage non commercial
+gratuit, écoles et associations comprises ; usage commercial par une licence séparée, payante, accordée par l'auteur.
+Écartées : MIT et GPL (elles autorisent la vente), Creative Commons (déconseillée pour du code). Les copies non
+commerciales restent permises, avec la licence et la mention de copyright.
+
+**À vérifier avant toute vente** : les conditions des modèles qui ont servi aux images (Flux Fill dev, Illustrious, Gemini),
+et les mentions de licence des bibliothèques dans le site construit. `qrcode-terminal` (Apache 2.0) n'est pas dans le jeu :
+il affiche le QR code de l'adresse dans la fenêtre de `demarrer.bat`.
+
 ## Points encore ouverts
 
 | # | Point | Source | Bloque quoi |

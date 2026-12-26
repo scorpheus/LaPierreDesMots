@@ -47,6 +47,7 @@ import { SupprimerProfil } from '../parent/SupprimerProfil.js';
 import { BoutonExport } from '../parent/BoutonExport.js';
 import { CarteCouverture } from '../parent/CarteCouverture.js';
 import { CourbeLatence } from '../parent/CourbeLatence.js';
+import { CreditsJeu } from '../parent/CreditsJeu.js';
 import { FileRelecture } from '../parent/FileRelecture.js';
 import { ReglagesParent } from '../parent/ReglagesParent.js';
 import { TopConfusions } from '../parent/TopConfusions.js';
@@ -333,6 +334,7 @@ export function EcranDashboard({
           <ReglagesParent />
         </div>
       )}
+      <CreditsJeu />
     </main>
   );
 }

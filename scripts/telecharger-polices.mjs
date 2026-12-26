@@ -166,6 +166,8 @@ function ecrireLicences(mesures) {
     "ils sont téléchargés à l’installation, et leur empreinte SHA-256 est épinglée ci-dessous.",
     "Un fichier dont l’empreinte diffère n’est **pas** écrit (D9).",
     "",
+    "Mentions de copyright et texte complet de la licence : [OFL.txt](OFL.txt).",
+    "",
     "| Fichier | Famille | Graisse | Licence | Auteur | Source | SHA-256 | État |",
     "|---|---|---|---|---|---|---|---|",
   ];

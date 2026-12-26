@@ -8,6 +8,8 @@ permettraient pour la plupart, mais un dépôt de code n’est pas un miroir de 
 ils sont téléchargés à l’installation, et leur empreinte SHA-256 est épinglée ci-dessous.
 Un fichier dont l’empreinte diffère n’est **pas** écrit (D9).
 
+Mentions de copyright et texte complet de la licence : [OFL.txt](OFL.txt).
+
 | Fichier | Famille | Graisse | Licence | Auteur | Source | SHA-256 | État |
 |---|---|---|---|---|---|---|---|
 | `andika-regular.woff2` | Andika | 400 | SIL Open Font License 1.1 | SIL Global | https://cdn.jsdelivr.net/npm/@fontsource/andika@5.2.5/files/andika-latin-400-normal.woff2 | `319cc7dee0e22c4cfb68864a254c1ceabfa2df25437aa9d8c3814bfc967fd379` | présent |

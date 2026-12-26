@@ -27,6 +27,7 @@ import type { CSSProperties, FormEvent, ReactElement } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CreationProfil, Profil } from '@pierre/partage';
 import { creerProfil, listerProfils, urlAsset } from '../api/client.js';
+import { AUTEUR } from '../credits.js';
 import { useMagasin } from '../etat/services.js';
 import { PastilleSortie } from '../monde/PastilleSortie.js';
 import { EcranReglagesLecture } from './EcranReglagesLecture.js';
@@ -322,6 +323,7 @@ export function EcranProfils({ surAccesParent, surNouveauJoueur }: ProprietesEcr
       {/* La porte de la zone parent. Discrète, en pied de page, et jamais présentée comme
           une interdiction : c'est un endroit pour l'adulte, pas un mur pour l'enfant. */}
       <footer className="pied-profils">
+        <p data-auteur className="pied-profils__auteur">{`Créé par ${AUTEUR}`}</p>
         <button
           type="button"
           className="cible"

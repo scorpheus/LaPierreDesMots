@@ -210,4 +210,16 @@ récent gagne. Sur un point de conception ou de pédagogie, la v2 fait foi.
 
 ## Licence
 
-Projet familial, non distribué.
+© 2026 Thomas Simonnet (Scorpheus). Le code est public, sous licence
+[PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) : le texte
+complet, qui fait foi, est dans [LICENSE](LICENSE). En résumé :
+
+- **Gratuit** pour les familles, les enseignants, les écoles et les associations : utiliser, copier,
+  modifier et partager le jeu sans but commercial.
+- **À garder dans chaque copie** : la licence et la ligne de copyright.
+- **Usage commercial** (vendre le jeu, l'inclure dans une offre payante) : il faut une licence
+  séparée, payante, accordée par l'auteur. La demander par une
+  [discussion sur GitHub](https://github.com/scorpheus/LaPierreDesMots/issues), qui est publique.
+
+Les polices gardent leur propre licence, la SIL Open Font License 1.1 : voir
+[OFL.txt](client/public/polices/OFL.txt). Les bibliothèques gardent aussi la leur.

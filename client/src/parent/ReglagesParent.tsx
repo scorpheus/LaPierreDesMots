@@ -128,7 +128,7 @@ export function ReglagesParent({ surChangement }: ProprietesReglagesParent): Rea
           // mesuraient 32 x 32 px (2 rem), mesure de l'audit QA :  input « » 32x32.
           // Le `label` portait bien `--cible-min`, mais c'est la CASE qu'on vise du doigt,
           // pas son etiquette. `--cible-min` vaut 64px (styles/global.css:114).
-          style={{ inlineSize: 'var(--cible-min)', blockSize: 'var(--cible-min)' }}
+          style={{ inlineSize: 'var(--cible-min)', blockSize: 'var(--cible-min)', flexShrink: 0 }}
         />
         Animations calmes
       </label>
@@ -146,7 +146,7 @@ export function ReglagesParent({ surChangement }: ProprietesReglagesParent): Rea
           // mesuraient 32 x 32 px (2 rem), mesure de l'audit QA :  input « » 32x32.
           // Le `label` portait bien `--cible-min`, mais c'est la CASE qu'on vise du doigt,
           // pas son etiquette. `--cible-min` vaut 64px (styles/global.css:114).
-          style={{ inlineSize: 'var(--cible-min)', blockSize: 'var(--cible-min)' }}
+          style={{ inlineSize: 'var(--cible-min)', blockSize: 'var(--cible-min)', flexShrink: 0 }}
         />
         Gobi parle (bouton « Écouter » et répliques)
       </label>

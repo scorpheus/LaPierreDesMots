@@ -179,7 +179,8 @@
 .ecran-profils > :is([role='status'], [role='alert'], p) { position: fixed; inset: auto auto 1rem 50%; z-index: 2; margin: 0; padding: 0.6rem 1.2rem; translate: -50% 0; border: 3px solid var(--trait); border-radius: 1.2rem; background: var(--parchemin); }
 .ecran-profils > .zone-lecture:not(.creation-profil) { grid-row: 2; align-self: center; border-radius: var(--rayon-carte); }
 
-.pied-profils { grid-row: 3; justify-self: end; }
+.pied-profils { grid-row: 3; justify-self: stretch; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.pied-profils__auteur { margin: 0; padding: 0.25rem 0.9rem; border-radius: 1rem; background: var(--parchemin); font-size: 1rem; }
 .pied-profils > .cible { padding: 0.35rem 1rem; border-width: 3px; font-size: 1rem; }
 
 /* Téléphone couché, ou peu de hauteur : l'invitation et le nom du jeu laissent la place aux joueurs. */

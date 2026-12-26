@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "description": "La Pierre des Mots — application de lecture hors-ligne pour un enfant de CE1, servie en local sur le LAN.",
-  "license": "UNLICENSED",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Thomas Simonnet (https://github.com/scorpheus)",
   "type": "module",
   "engines": {
     "node": ">=24.13.0"
