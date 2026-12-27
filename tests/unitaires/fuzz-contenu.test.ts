@@ -662,7 +662,7 @@ function habillageAvecCeSeulCalque(habillage: Habillage, idCalque: string): Habi
 // ═══════════════════════════════════════════ 8. rien ne plante — le corpus hostile intégral
 
 describe('rien ne plante — ni la validation, ni le moteur', () => {
-  it('une valeur hostile à CHAQUE pointeur de CHAQUE exercice : aucune exception', () => {
+  it('une valeur hostile à CHAQUE pointeur de CHAQUE exercice : aucune exception', async () => {
     const debut = repere();
     // Les DEUX étages sont éprouvés au même endroit. `validerExercice` ne regarde pas
     // `jeu.contenu` (il est déclaré `true` dans l'enveloppe) : sans `validerBlocJeu`, la
@@ -671,6 +671,9 @@ describe('rien ne plante — ni la validation, ni le moteur', () => {
     let cas = 0;
     let casDeBloc = 0;
     for (const { chemin, exercice } of EXERCICES) {
+      // Rendre la main entre deux exercices : d'un seul tenant, le cas dure 77 s sous couverture, et Vitest déclare
+      // perdu tout processus muet plus de 60 s (« Timeout calling "onTaskUpdate" », 27 déc. 2026).
+      await new Promise<void>((suite) => { setImmediate(suite); });
       const habillage = HABILLAGES.get(exercice.jeu.habillage);
       for (const pointeur of pointeursDe(exercice)) {
         for (const hostile of VALEURS_HOSTILES) {
