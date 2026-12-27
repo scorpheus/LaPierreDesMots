@@ -107,6 +107,10 @@ commandes ne voyait pas qu'un lien ouvre une page : il le croyait muet, le retap
 et gardait 415 pages ouvertes (109 Go). L'audit attend maintenant la page, le harnais la referme, et les navigateurs
 de test n'atteignent plus que cette machine.
 
+Mesuré ensuite à 10, machine vide, tout vert, aucune connexion refusée : `verifier` 940 s (1 137 s à 4), dont parcours
+397 s (606 s) et qualité 444 s (459 s, presque aucun gain : c'est là qu'il reste à chercher). `verifier:complet` : 1 990 s,
+2 304 parcours et 1 165 contrôles d'affichage.
+
 ## Parallélisme de la recette navigateur
 
 Dix travailleurs ont produit `ERR_NO_BUFFER_SPACE` sur Windows. Un seul travailleur a évité la
