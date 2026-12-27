@@ -583,6 +583,8 @@ export function EcranNoeud(): ReactElement {
         <FournisseurRepereEtape fente={fenteEtape}>
           <FournisseurExplicationRefus recevoir={fixerExplication}>
             <ComposantMoteurMonte
+              // Un autre exercice du même jeu est un autre montage : l'ordre tiré au montage ne lui survit pas.
+              key={paquet.noeud.id}
               contenu={paquet.exercice.jeu.contenu}
               habillage={paquet.habillage}
               etat={etatMoteur}

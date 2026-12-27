@@ -120,7 +120,9 @@ body {
 *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+    /* 0 s, pas 1 ms : `transition-property` vaut `all` partout, et une durée même infime retardait d'une image
+       toute mise en page (mots de la pêche coupés à l'ouverture, 27 déc. 2026). */
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }

@@ -57,6 +57,11 @@ Reste à faire :
   - [ ] vérification complète, puis envoi sur GitHub : T77, T92 et T93 ensemble.
     Trouvé en route : `attendreGeometrieStable` attendait trois images, un plateau de paires se redécoupe à la quatrième
     après une rotation (`galeries-11`, 4 échecs sur 20 ; six images : 0 sur 80). Défaut du test, pas du jeu.
+    27 déc. : ouverture d'un exercice qui sautait. Animations réduites, `transition-duration: 1ms !important` sur tout
+    élément retardait d'une image chaque mise en page (`transition-property` vaut `all`). Passé à 0 s. Sonde sur 264
+    ouvertures, processeur ralenti quatre fois : 52 bougeaient, 4 après. Le cadre commun (`useMesureCadre`) se mesure avant la peinture.
+    Trou de contrôle fermé : enchaînés sans autre écran, sept des huit exercices d'attrape s'ouvraient vides, et la garde du
+    socle les jugeait verts (`key` par nœud dans `EcranNoeud`). Elle a alors trouvé des dessins de 93 px au lieu de 96, corrigés.
 - T87 (phrases rangées lisibles, aide qui vise la suite) et T89 (erreur en une demi-seconde) : commités le 24 décembre.
 - T86 publié à la demande du parent avant la fin des parcours (« publish quand meme et on verra les tests plus tard
   quand la machine sera libre ») : 3 886 tests Vitest verts au commit, le reste à rejouer sur machine libre :

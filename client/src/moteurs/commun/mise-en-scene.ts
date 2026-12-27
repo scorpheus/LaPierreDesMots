@@ -33,7 +33,7 @@
  * ══════════════════════════════════════════════════════════════════════════════════════════════
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { MutableRefObject } from 'react';
 
 import type { Habillage } from '@pierre/partage';
@@ -93,7 +93,9 @@ export function useMesureCadre(hauteurBandeRepli = HAUTEUR_BANDE_DE_REPLI): Mesu
   const [cadre, fixerCadre] = useState<Cadre>(CADRE_DE_REPLI);
   const [hauteurBande, fixerHauteurBande] = useState(hauteurBandeRepli);
 
-  useEffect(() => {
+  // Mesuré AVANT la peinture : sinon la première image montre le cadre de repli, plus large qu'un téléphone,
+  // et les mots coupés se rangent sous les yeux de l'enfant (pêche, 27 déc. 2026).
+  useLayoutEffect(() => {
     const noeud = racine.current;
     if (noeud === null) return undefined;
 

@@ -42,6 +42,9 @@
 }
 
 /* Le dessin garde son côté court à 96 px au moins ; sa taille exacte vient du moteur. */
+/* La garniture comptée par `GARNITURE_CIBLE_X` et `_Y`, en pixels : en `rem`, elle dépassait et rognait le dessin de 3 px. */
+[data-moteur='attrape'] .attrape-cible:has(> img) { padding: 12px 20px; }
+
 .attrape-cible > img {
   display: block;
   max-inline-size: 100%;

@@ -39,7 +39,7 @@
  *   - **toute cible fait au moins 64 px** — la classe `.cible` le pose, jamais un nombre recopié.
  */
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 import { tirerOrdreCibles } from '@pierre/partage';
 import type { ActionAttrape, ContenuAttrape, EtatAttrape } from '@pierre/partage';
@@ -460,7 +460,7 @@ export function MoteurAttrape(
   // une hauteur minimale (le filet du téléphone), la scène jamais — sa hauteur vient de l'écran.
   // Mesurer la zone ferait une boucle : la grille grandit la zone, qui annonce plus de place.
   const [hauteurScene, fixerHauteurScene] = useState(0);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const scene = racine.current?.parentElement;
     if (scene === null || scene === undefined) return undefined;
     const relever = (): void => {
