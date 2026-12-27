@@ -230,6 +230,8 @@ export default defineConfig({
     // R10 et R4 : aucun appel sortant. Toute requête hors du serveur local est coupée, et
     // le test qui en dépendrait échouera au lieu de réussir grâce au réseau.
     serviceWorkers: "block",
+    // Le jeu est hors ligne : un navigateur de test n'atteint que cette machine, même par un lien des crédits.
+    launchOptions: { args: ["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost"] },
   },
   projects: [
     {

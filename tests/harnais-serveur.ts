@@ -341,6 +341,12 @@ export const test = base.extend<FixturesCas, FixturesTravailleur>({
 
   baseURL: async ({ serveurIsole }, use) => {
     await use(serveurIsole.url);
+  },
+
+  // Une page ouverte par un lien (crédits, licence) se referme aussitôt : gardées, elles prenaient toute la mémoire.
+  page: async ({ page }, use) => {
+    page.on('popup', (ouverte) => { void ouverte.close().catch(() => undefined); });
+    await use(page);
   }
 });
 

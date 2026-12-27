@@ -134,11 +134,12 @@ if (!['verifier', 'complet'].includes(PALIER)) {
 }
 
 /**
- * Travailleurs Playwright et Vitest. Plafond de 4, plancher de 2 (consigne du 9 octobre : la
- * machine est partagée avec d'autres projets). `--travailleurs=N` le règle pour toute la campagne.
+ * Travailleurs Playwright et Vitest. 4 par défaut, plancher de 2 (consigne du 9 octobre : la machine est
+ * partagée avec d'autres projets). `--travailleurs=N` le règle, jusqu'à 12 quand le parent laisse toute la
+ * machine (27 déc. 2026). Vitest reste à 8 au plus : au-delà, ses fichiers se gênent.
  */
 const TRAVAILLEURS_DEMANDES = Number(process.argv.find((a) => a.startsWith('--travailleurs='))?.slice('--travailleurs='.length) ?? 4);
-const NOMBRE_TRAVAILLEURS = String(Math.min(4, Math.max(2, Number.isInteger(TRAVAILLEURS_DEMANDES) ? TRAVAILLEURS_DEMANDES : 4)));
+const NOMBRE_TRAVAILLEURS = String(Math.min(12, Math.max(2, Number.isInteger(TRAVAILLEURS_DEMANDES) ? TRAVAILLEURS_DEMANDES : 4)));
 const TRAVAILLEURS = { e2e: NOMBRE_TRAVAILLEURS, qualite: NOMBRE_TRAVAILLEURS };
 
 /** La rotation de l'échantillon : un compteur par campagne `verifier`, hors git. */
@@ -374,7 +375,7 @@ const VARIABLES_PALIER = {
   PIERRE_PALIER: PALIER,
   ...(ROTATION === null ? {} : { PIERRE_ROTATION: String(ROTATION) }),
   PIERRE_CLIENT_TEST: 'tests/rapports/client-fige',
-  PIERRE_TRAVAILLEURS_VITEST: NOMBRE_TRAVAILLEURS
+  PIERRE_TRAVAILLEURS_VITEST: String(Math.min(8, Number(NOMBRE_TRAVAILLEURS)))
 };
 
 async function executerEtape(etape) {

@@ -249,6 +249,10 @@ test.describe('QA — réactions des commandes inventoriées', () => {
           const telechargement = codeExport !== undefined &&
             await page.locator(`[data-export="${codeExport}"]`).count() === 1
             ? page.waitForEvent('download') : null;
+          // Un lien vers l'extérieur ne change rien à l'écran : son effet est la page qu'il ouvre. Sans l'attendre,
+          // l'audit le croyait muet et le retapait après chaque autre commande (415 pages, 27 déc. 2026).
+          const adresse = reperes.find(([nom]) => nom === 'href')?.[1] ?? '';
+          const pageOuverte = /^https?:/u.test(adresse) ? page.waitForEvent('popup') : null;
           const observation = await taperCommandeReperee(page, cible);
           if (observation === null) return null;
           if (telechargement !== null) {
@@ -256,13 +260,14 @@ test.describe('QA — réactions des commandes inventoriées', () => {
             expect(fichier.suggestedFilename()).toBe(`pierre-${codeExport}.csv`);
             expect(await fichier.failure()).toBeNull();
           }
+          if (pageOuverte !== null) await pageOuverte;
           await deuxImages(page);
           const apresDom = await page.evaluate(() => document.body.innerHTML);
           const apresCouleurs = await empreintesCouleurs(page);
           const apresFormulaires = await valeursFormulaires(page);
           return {
             cible,
-            effet: telechargement !== null || observation.avantDom !== apresDom ||
+            effet: telechargement !== null || pageOuverte !== null || observation.avantDom !== apresDom ||
               JSON.stringify(apresCouleurs) !== JSON.stringify(avantCouleurs) ||
               JSON.stringify(apresFormulaires) !== JSON.stringify(avantFormulaires) ||
               await ecranCourant(page) !== avantEcran ||

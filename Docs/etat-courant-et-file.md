@@ -54,7 +54,7 @@ Reste à faire :
   - [x] vérification complète verte depuis une copie propre, `main` poussé et site publié (`af2d7ee`) ;
   - [x] T77 : la règle commune du mélange aussi dans `eclair` et `attrape` (25 déc.).
   - [x] T92 (licence, crédits) et T93 (reprendre ce qu’on a posé en maths), le 26 décembre ;
-  - [ ] vérification complète, puis envoi sur GitHub : T77, T92 et T93 ensemble.
+  - [x] vérification complète verte (15 étapes, 27 déc. 17 h 58), envoyé sur GitHub : T77, T92 et T93 ensemble. Site à jour.
     Trouvé en route : `attendreGeometrieStable` attendait trois images, un plateau de paires se redécoupe à la quatrième
     après une rotation (`galeries-11`, 4 échecs sur 20 ; six images : 0 sur 80). Défaut du test, pas du jeu.
     27 déc. : ouverture d'un exercice qui sautait. Animations réduites, `transition-duration: 1ms !important` sur tout

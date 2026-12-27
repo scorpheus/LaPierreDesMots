@@ -96,6 +96,17 @@ de composant retient volontairement la première réponse, démarre logiquement 
 puis la libère ; la campagne des 75 nœuds vérifie ensuite que toutes les récompenses sont réellement
 portées par le serveur.
 
+## Ajout du 27 décembre 2026 : jusqu'à 12 navigateurs quand la machine est libre
+
+`npm run verifier -- --travailleurs=N` accepte jusqu'à 12 (4 par défaut, inchangé : machine partagée).
+Mesuré machine vide, à 12 : 1 283 parcours en six minutes environ, un seul `ERR_NO_BUFFER_SPACE`. Le plafond
+de 4 venait surtout de campagnes de septembre.
+
+Ce qui prenait la mémoire n'était pas le nombre de navigateurs. Depuis les liens des crédits (T92), l'audit des
+commandes ne voyait pas qu'un lien ouvre une page : il le croyait muet, le retapait après chaque autre commande,
+et gardait 415 pages ouvertes (109 Go). L'audit attend maintenant la page, le harnais la referme, et les navigateurs
+de test n'atteignent plus que cette machine.
+
 ## Parallélisme de la recette navigateur
 
 Dix travailleurs ont produit `ERR_NO_BUFFER_SPACE` sur Windows. Un seul travailleur a évité la
