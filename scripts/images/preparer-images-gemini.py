@@ -32,6 +32,9 @@ PLEINES = {
     'campement-debout': ('campement/campement-debout.webp', (1280, 2048)),
     'coffre-dedans': ('coffre/coffre-dedans.webp', (1536, 1536)),
     'jardin-campement': ('jardin/jardin-campement.webp', (2496, 1664)),
+    'chemin-formes': ('mathematiques/chemins/formes.webp', (1536, 864)),
+    'chemin-village': ('mathematiques/chemins/village.webp', (1536, 864)),
+    'chemin-histoires': ('mathematiques/chemins/histoires.webp', (1536, 864)),
 }
 BOUTONS = ('campement', 'histoire', 'joueurs', 'clairiere', 'galeries', 'marais', 'foret', 'volcan', 'cite', 'vallee')
 PLANTES = ('radis', 'tulipe', 'carotte', 'marguerite', 'salade', 'tournesol', 'tomate', 'citrouille')
@@ -39,10 +42,17 @@ OUTILS = ('becher', 'planter', 'arroser', 'recolter')
 PHRASES = ('luciole-jaune', 'cadeau', 'abeille-fleur-rouge', 'chat-gris-table', 'gateau-fete', 'canard', 'poisson-orange',
            'orage', 'enfant-ballon-rouge', 'oncle-manteau', 'nid-feuilles', 'ours-hiver', 'arbres-automne',
            'noix-champignons', 'voiture-jaune-gare', 'cle-rouge', 'filou-lunettes')
+# 30 déc. 2026 : un mot, son dessin (`client/src/scene-jeu/DessinDuMot.tsx`), et trois objets de la cour (E04).
+# `joues` n'y est pas : l'image montre un visage, et l'exercice écrit « tu joues », du verbe jouer.
+MOTS = ('bol', 'poule', 'noix', 'dos', 'barbe', 'tortue', 'moulin', 'papier', 'lavabo', 'domino', 'sirene', 'sardine', 'serpent',
+        'moustique', 'mouton', 'savon', 'agneau', 'chemin', 'moto', 'velo', 'tele', 'danse', 'soleil', 'ballon', 'parapluie')
+# Cartes du jeu des paires, sur leur papier blanc (E23). « pain » existait : `cartes/marais/pain.png`.
+CARTES = ('bain', 'boule', 'poule', 'bol', 'pot')
 # On voit le fond à travers : l'anse, l'anneau de la clé, les pieds de la table.
 AJOURES = {'jardin-outil-arroser', 'jardin-outil-recolter', 'cle-rouge', 'chat-gris-table', 'jardin-tomate', 'arbres-automne',
            'jardin-tulipe', 'jardin-carotte', 'jardin-citrouille', 'jardin-tournesol', 'objet-carotte', 'jardin-radis',
-           'objet-tulipe', 'objet-tournesol', 'objet-tomate', 'noix-champignons', 'nid-feuilles', 'voiture-jaune-gare'}
+           'objet-tulipe', 'objet-tournesol', 'objet-tomate', 'noix-champignons', 'nid-feuilles', 'voiture-jaune-gare',
+           'tele', 'velo', 'moto', 'moustique', 'moulin', 'danse', 'sirene', 'soleil'}
 
 
 def lire(nom: str) -> Image.Image:
@@ -136,6 +146,17 @@ def objet(nom: str, cote: int) -> Image.Image:
     return image
 
 
+def carte(nom: str, cote: int = 512, marge: float = 0.08) -> Image.Image:
+    """L'objet centré sur son papier blanc, à la même place d'une carte à l'autre."""
+    image = lire(nom)
+    g, h, d, b = image.convert('L').point(lambda v: 255 if v < 238 else 0).getbbox()
+    plein = image.crop((g, h, d, b))
+    plein.thumbnail((round(cote * (1 - 2 * marge)),) * 2, Image.LANCZOS)
+    toile = Image.new('RGB', (cote, cote), 'white')
+    toile.paste(plein, ((cote - plein.width) // 2, (cote - plein.height) // 2))
+    return toile
+
+
 def au_carre(image: Image.Image) -> Image.Image:
     cote = max(image.size)
     carre = Image.new('RGBA', (cote, cote), (0, 0, 0, 0))
@@ -192,7 +213,10 @@ def main(voulus) -> None:
     for nom in OUTILS:
         if voulu(f'jardin-outil-{nom}'):
             ecrire(au_carre(objet(f'jardin-outil-{nom}', 320)), f'jardin/outil-{nom}.webp')
-    for nom in PHRASES:
+    for nom in CARTES:
+        if voulu(nom):
+            ecrire(carte(nom), f'cartes/galeries/{nom}.webp')
+    for nom in (*PHRASES, *MOTS):
         if voulu(nom):
             ecrire(objet(nom, 520), f'decoupes/{nom}.webp')
 

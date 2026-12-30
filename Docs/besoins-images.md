@@ -57,8 +57,8 @@ Filou et Roc. Le fond doit rester blanc uni : c'est lui qui permet le détourage
   uni) : **bain** (une baignoire avec de la mousse), **boule** (une balle), **poule** (une poule
   entière), **bol** (un bol vide), **pot** (un pot en terre ou de confiture). « pain » existe déjà
   (`contenu/assets/cartes/marais/pain.png`). « bas » et « pas » : difficiles à dessiner sans
-  ambiguïté, paire retirée, accord du parent le 25 déc. 2026. Prompts écrits dans
-  `Docs/prompts-images-gemini.md` ; l'exercice change quand les cinq dessins sont là.
+  ambiguïté, paire retirée, accord du parent le 25 déc. 2026. Fait le
+  30 déc. 2026 : cinq dessins reçus (`contenu/assets/cartes/galeries/`), exercice en mots et images.
 - E64, E74 : textes réécrits le 18 déc. sur les images existantes : aucune image nécessaire.
 - Pose joyeuse de Gobi déclinée sur 10 stades (L-7 du bilan d'octobre) : à préciser.
 
@@ -330,11 +330,10 @@ Les 38 prompts restants (refonte de la carte, de l’histoire, du campement et d
 page privée où chacun se copie et se coche : https://claude.ai/artifact/JbyCrAyQqK14CXxdMWyHTd. Texte complet et noms :
 [prompts-images-gemini.md](prompts-images-gemini.md). Les images reçues : `contenu/brouillons/images-gemini/<nom>.jpeg`.
 
-## 6. Trois décors pour les nouveaux chemins de maths (30 déc. 2026, facultatif)
+## 6. Trois décors pour les nouveaux chemins de maths (30 déc. 2026, reçus et dans le jeu)
 
 Aussi sur la page à cocher : https://claude.ai/artifact/JbyCrAyQqK14CXxdMWyHTd (32 images à faire, 30 déc.).
-Les chemins empruntent pour l'instant un décor de région de lecture. Images à déposer dans
-`contenu/brouillons/images-gemini/<nom>.jpeg`.
+Reçus le 30 décembre : `contenu/assets/mathematiques/chemins/{formes,village,histoires}.webp`.
 
 **Les formes** (`chemin-formes`)
 

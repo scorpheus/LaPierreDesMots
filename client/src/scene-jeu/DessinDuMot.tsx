@@ -2,8 +2,8 @@
  * LE DESSIN D'UN MOT — partagé par `grave` et `assemble`, T88 (24 décembre 2026).
  *
  * Le contenu ne dit que le mot : cette table dit quel dessin du dépôt le montre VRAIMENT. Un mot qui n'y est
- * pas n'a pas de dessin, et le jeu ne montre jamais une image approchante (`noix-champignons` montre surtout
- * des feuilles : « noix » n'a donc pas de dessin ; `chat-gris-table` est surtout une table). Une image de plus = une ligne de plus.
+ * pas n'a pas de dessin, et le jeu ne montre jamais une image approchante (`chat-gris-table` est surtout une table ;
+ * « joues » est ici le verbe jouer, pas les joues d'un visage). Une image de plus = une ligne de plus.
  */
 import { useEffect } from 'react';
 import type { ReactElement } from 'react';
@@ -29,21 +29,26 @@ const carte = (nom: string): Dessin => ({ carte: `assets/cartes/${nom}.png` });
 const DESSINS: Readonly<Record<string, Dessin>> = {
   ballon: decoupe('ballon'), cadeau: decoupe('cadeau'), cartable: decoupe('cartable'),
   citron: decoupe('citron'), cochon: decoupe('cochon'), gâteau: decoupe('gateau-fete'), lapin: decoupe('lapin'),
-  tomate: decoupe('tomate'), radis: { image: 'assets/jardin/objet-radis.webp' },
+  tomate: decoupe('tomate'), agneau: decoupe('agneau'), barbe: decoupe('barbe'), bol: decoupe('bol'), chemin: decoupe('chemin'),
+  danse: decoupe('danse'), domino: decoupe('domino'), dos: decoupe('dos'), lavabo: decoupe('lavabo'), moto: decoupe('moto'),
+  moulin: decoupe('moulin'), moustique: decoupe('moustique'), mouton: decoupe('mouton'), noix: decoupe('noix'), papier: decoupe('papier'),
+  poule: decoupe('poule'), sardine: decoupe('sardine'), savon: decoupe('savon'), serpent: decoupe('serpent'), sirène: decoupe('sirene'),
+  télé: decoupe('tele'), tortue: decoupe('tortue'), vélo: decoupe('velo'), radis: { image: 'assets/jardin/objet-radis.webp' },
   chevaux: { ...decoupe('cheval'), fois: 2 }, pommes: { ...carte('cite/pomme-panier'), fois: 2 },
   bille: carte('volcan/bille'), dame: carte('cite/maitresse'), dauphin: carte('volcan/dauphin'), école: carte('cite/ecole'),
   famille: carte('volcan/famille'), fille: carte('volcan/fille'), jardin: carte('marais/jardin'), matin: carte('marais/matin'),
   quille: carte('volcan/quille'),
   balle: { gravure: 'balle' }, banc: { gravure: 'banc' }, bateau: { gravure: 'bateau' }, bateaux: { gravure: 'bateau', fois: 2 },
-  bol: { gravure: 'bol' }, bus: { gravure: 'bus' }, cabane: { gravure: 'cabane' }, chat: { gravure: 'chat' }, chapeau: { gravure: 'chapeau' },
+  bus: { gravure: 'bus' }, cabane: { gravure: 'cabane' }, chat: { gravure: 'chat' }, chapeau: { gravure: 'chapeau' },
   drapeau: { gravure: 'drapeau' }, jupe: { gravure: 'jupe' }, maison: { gravure: 'toit' }, pic: { gravure: 'pic' },
-  pied: { gravure: 'pied' }, poule: { gravure: 'poule' }, rideau: { gravure: 'rideau' }, robe: { gravure: 'robe' },
+  pied: { gravure: 'pied' }, rideau: { gravure: 'rideau' }, robe: { gravure: 'robe' },
   tapis: { gravure: 'tapis' }, toit: { gravure: 'toit' }, ville: { gravure: 'ville' },
 };
 
+export const MOTS_DESSINES: readonly string[] = Object.keys(DESSINS);
 export const aUnDessin = (mot: string): boolean => Object.hasOwn(DESSINS, mot);
 
-const fichierDe = (mot: string): string | null => {
+export const fichierDe = (mot: string): string | null => {
   const dessin = aUnDessin(mot) ? DESSINS[mot] : undefined;
   if (dessin === undefined || 'gravure' in dessin) return null;
   return 'image' in dessin ? dessin.image : dessin.carte;

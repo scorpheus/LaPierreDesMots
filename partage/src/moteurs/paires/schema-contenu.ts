@@ -67,7 +67,7 @@ export const SCHEMA_CONTENU_PAIRES: SchemaJson = {
       additionalProperties: false,
       required: ['sorte'],
       properties: {
-        sorte: { enum: ['rime', 'lettre', 'feminin', 'pluriel', 'contraire', 'groupe', 'place'] },
+        sorte: { enum: ['rime', 'feminin', 'pluriel', 'contraire', 'groupe', 'place'] },
         phrases: {
           type: 'array',
           minItems: 1,

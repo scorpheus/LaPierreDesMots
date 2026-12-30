@@ -31,9 +31,11 @@ tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
   avec l'accord du parent du 30 décembre (« Oui, finis tout jusqu'au bout ») ;
 - [x] publié le 30 décembre avec l'accord du parent : version `cf13189fed20a319`, source `769c05a`, site contrôlé en
   ligne. Vérification complète verte (15 étapes, 886 parcours, 4 846 tests, 341 contrôles, 13 captures), et `main` envoyé ;
-- [ ] 32 images à faire par le parent, sur la page des prompts : 5 cristaux, 3 décors de chemins, 21 mots, 3 objets ;
+- [x] les 32 images du parent, reçues le 30 décembre : 31 dans le jeu (cinq cristaux de E23, trois décors de chemins,
+  vingt mots, trois objets de E04). `joues` reste de côté : E83 écrit « tu joues », du verbe jouer ;
+- [~] vérification complète avec les images, puis publication à demander au parent ;
 - [ ] retours du parent après essai ;
-- [ ] trois décors à peindre (`besoins-images.md` § 6).
+- [x] trois décors peints (`besoins-images.md` § 6).
 
 **24 décembre — les 55 images du parent dans le jeu, et les exercices au même style (T86).** Originaux dans
 `contenu/brouillons/images-gemini/` (hors de git, une seule copie), versions du jeu fabriquées par
@@ -72,7 +74,7 @@ Reste à faire :
     finale à revoir depuis la Pierre (T54), corrigés ; 21 demandes d'images ajoutées ;
   - [x] accord du parent du 25 décembre (« Oui tu peux changer ») : cinq phrases de E70, « chaise » et « phrase » dans E52,
     sept images de référence du test visuel remplacées par le jeu actuel ;
-  - [ ] E23 : cartes illustrées, accord du parent le 25 déc., attend ses cinq dessins (prompts écrits) ;
+  - [x] E23 : cartes illustrées, accord du parent le 25 déc., dessins reçus et exercice refait le 30 déc. ;
   - [ ] point 7 de T78 (rejouer avec d'autres mots) : plus tard, après ses retours ;
   - [x] planche avant / après des références visuelles, validée par le parent ;
   - [x] publication de `2af9d82`, version `bffa9f2ff3c07515`, le 25 décembre, contrôlée sur le vrai site ;

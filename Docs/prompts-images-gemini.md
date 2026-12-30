@@ -16,6 +16,10 @@ Pierre avait huit creux pour six Éclats : le script en efface deux.
 - Jardin : une planche de trois âges se coupe en trois images, `-1`, `-2` et `-3`, à inscrire dans
   `client/src/jardin/images.ts`. Les huit plantes se remplacent ensemble.
 
+**30 décembre 2026 : les 32 dernières images sont reçues.** 31 sont dans le jeu : cinq cristaux (E23), trois décors de
+chemins, vingt mots, trois objets de E04. `joues` n'est pas utilisée : le dessin montre un visage, et E83 écrit « tu joues »,
+du verbe jouer. Le prompt était mal choisi. Il ne reste aucune image à faire.
+
 ## Liste des noms
 
 - [x] `monde-couleurs` : Le monde en couleurs
@@ -556,7 +560,7 @@ A single object for a French reading game for a 7-year-old child: one red and ye
 A single object for a French reading game for a 7-year-old child: one open red umbrella with a curved brown wooden handle. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
 ```
 
-## Les mots encore sans dessin (21), ajoutés le 24 décembre
+## Les mots sans dessin (21), ajoutés le 24 décembre, reçus le 30
 
 Le jeu marche sans eux : le mot se joue avec sa phrase, sans image. Chaque image reçue se range sous son nom dans
 `contenu/assets/decoupes/`, puis une ligne dans `client/src/scene-jeu/DessinDuMot.tsx` la montre. Les mots qui ne se
@@ -733,8 +737,8 @@ A small picture for a French reading game for a 7-year-old child: two happy chil
 ## Les cristaux qui se répondent (5), ajoutés le 25 décembre
 
 Pour E23 (`galeries-11`), où l'enfant confond « b » et « p ». Le parent, le 25 décembre 2026, sur « remplacer des
-cartes-mots par des cartes-images et retirer la paire bas / pas » : « Je prend tes recommandations ». L'exercice change
-quand les cinq dessins sont là ; d'ici là, il reste comme il est. Le sixième dessin, `pain`, existe déjà. Le bol et le pot
+cartes-mots par des cartes-images et retirer la paire bas / pas » : « Je prend tes recommandations ». L'exercice a
+changé le 30 décembre, avec les cinq dessins. Le sixième dessin, `pain`, existe déjà. Le bol et le pot
 ont des formes et des couleurs bien différentes exprès : l'enfant ne doit hésiter que sur le mot.
 
 ### Le bain (`bain`)

@@ -38,12 +38,12 @@ export interface ConsignePaires {
 }
 
 /**
- * Pourquoi deux cartes vont ensemble (T85). `rime`, `lettre`, `feminin` et `pluriel` se calculent ;
+ * Pourquoi deux cartes vont ensemble (T85). `rime`, `feminin` et `pluriel` se calculent ;
  * `contraire`, `groupe` et `place` ont une phrase vraie par paire. Pour `groupe` et `place`, la
  * première carte écrite de chaque paire est le groupe (« fleur ») ou l'habitant (« oiseau »).
  */
 export type SorteLienPaires =
-  | 'rime' | 'lettre' | 'feminin' | 'pluriel' | 'contraire' | 'groupe' | 'place';
+  | 'rime' | 'feminin' | 'pluriel' | 'contraire' | 'groupe' | 'place';
 
 export interface LienPaires {
   readonly sorte: SorteLienPaires;

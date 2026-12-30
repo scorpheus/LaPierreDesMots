@@ -53,10 +53,6 @@ export function partieAllumee(
   switch (contenu.lien?.sorte) {
     case 'rime':
       return laFin;
-    case 'lettre':
-      // « bain, pain » : ce qui suit la lettre jumelle. « bain, bas » : la lettre, deux fois la même.
-      if (ensemble) return [1, 1 + lettresCommunes(mot.slice(1), autre.libelle.slice(1))];
-      return mot[0] === autre.libelle[0] ? [0, 1] : laFin;
     case 'feminin':
       return ensemble ? [0, lettresCommunes(mot, autre.libelle)] : null;
     case 'pluriel': {
@@ -78,7 +74,6 @@ export function lienDeLaPaire(contenu: ContenuPaires, paire: IdPaire): string {
   const deux = `${a.libelle}, ${b.libelle}`;
   switch (contenu.lien?.sorte) {
     case 'rime': return `${deux} : la même fin, ${finDuMot(a.libelle)}.`;
-    case 'lettre': return `${deux} : un ${a.libelle.charAt(0)}, un ${b.libelle.charAt(0)}.`;
     case 'feminin': return `${deux} : avec un e à la fin.`;
     case 'pluriel': return `${deux} : le même mot.`;
     default: break;
@@ -122,12 +117,6 @@ function refusDeDeuxCartes(contenu: ContenuPaires, a: CartePaires, b: CartePaire
   }
   const [ma, mb] = [a.libelle, b.libelle];
   switch (contenu.lien?.sorte) {
-    case 'lettre':
-      if (ma[0] === mb[0]) {
-        const autre = contenu.cartes.map((carte) => carte.libelle.charAt(0)).find((lettre) => lettre !== ma[0]);
-        return `« ${ma} » et « ${mb} » : deux mots avec ${ma.charAt(0)}. Cherche un ${autre ?? 'autre'}.`;
-      }
-      return `« ${ma} » finit par ${finDuMot(ma)}. « ${mb} » finit par ${finDuMot(mb)}.`;
     case 'rime': return `« ${ma} » finit par ${finDuMot(ma)}. « ${mb} » finit par ${finDuMot(mb)}.`;
     case 'feminin': return `« ${ma} » et « ${mb} », ce n’est pas le même mot.`;
     case 'pluriel':

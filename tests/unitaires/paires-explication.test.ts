@@ -66,13 +66,8 @@ describe('deux cartes qui ne vont pas ensemble', () => {
     expect(vues).toBeGreaterThan(100);
   });
 
-  it('disent vrai sur les lettres, les mots et les groupes', () => {
-    for (const { a, b, contenu, phrase } of refus) {
-      const lettre = /deux mots avec (.)\. Cherche un (.)\./u.exec(phrase);
-      if (lettre !== null) {
-        expect([a.libelle[0], b.libelle[0]]).toEqual([lettre[1], lettre[1]]);
-        expect(lettre[2]).toBe(partenaire(contenu, a).libelle[0]);
-      }
+  it('disent vrai sur les mots et les groupes', () => {
+    for (const { phrase } of refus) {
       const n = /^« (.+) » et « (.+) », ce n’est pas le même mot\.$/u.exec(phrase);
       if (n !== null) expect(n[1], phrase).not.toBe(n[2]);
     }

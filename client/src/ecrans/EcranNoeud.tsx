@@ -559,7 +559,7 @@ export function EcranNoeud(): ReactElement {
           // T19 : la consigne est ce qu'on DEMANDE — thème question du socle, lue en couleurs.
           <p key={etape.id} className="activite-consigne-texte" data-consigne={etape.id} {...ROLE_QUESTION}>
             <TexteColore texte={titreDuLieu(
-              codeMoteur, String(paquet.habillage.id), paquet.exercice.id,
+              codeMoteur, String(paquet.habillage.id),
               // `paires` laisse l'ordre libre : la première consigne porte la règle de tout le plateau.
               // `chrono` : la première consigne dit si l'on range des images ou des phrases.
               codeMoteur === 'paires' || codeMoteur === 'chrono' ? (etapes[0]?.texte ?? etape.texte) : etape.texte,

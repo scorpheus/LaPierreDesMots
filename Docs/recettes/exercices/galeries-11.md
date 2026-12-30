@@ -1,5 +1,8 @@
 # Recette — galeries-11 / galeries-echos-paires-01
 
+> **30 décembre 2026 : l'exercice a changé.** Six mots à relier à leur image (bain, pain, boule, poule, bol, pot), en trois
+> étapes. La recette ci-dessous décrit la version d'avant, en cartes-mots.
+
 Date : 2026-09-03
 Moteur : `paires`
 Habillage : `galeries.echos`

@@ -1,49 +1,164 @@
 {
-  "$commentaire": "À VALIDER PAR LE PARENT AVANT D'ÊTRE JOUÉ. Les quatre paires minimales opposent b et p sans introduire d ni q : bain/pain, bas/pas, boule/poule et bol/pot. Chaque étape contient deux paires disjointes afin que le journal compte réellement deux éléments. Le premier retournement ne juge rien et une fausse paire se referme sans écran d'échec. La métaphore de l'écho reste dans le décor et le titre, mais elle a été retirée de la consigne : pour un enfant de 7 ans, le texte doit nommer directement l'action et le changement de lettre attendus.",
+  "$commentaire": "Six mots qui commencent par b ou par p, chacun relié à son image. Les jumeaux (bain et pain, boule et poule) et bol et pot sont demandés ensemble : pour choisir l'image, il faut lire la première lettre. VERSION 3, 30 déc. 2026 : les cartes-mots reliées entre elles deviennent des mots et des images, et « bas » et « pas » partent (accord du parent du 25 déc., cinq dessins reçus de lui le 30 déc.).",
   "id": "galeries-echos-paires-01",
-  "version": 2,
+  "version": 3,
   "titre": "Les cristaux qui se répondent",
-  "competences": ["gph.miroir.haut-bas"],
+  "competences": [
+    "gph.miroir.haut-bas"
+  ],
   "difficulte": 3,
   "jeu": {
     "moteur": "paires",
     "habillage": "galeries.echos",
     "noeud": "galeries-11",
-    "etoiles": { "sansAide": true, "sansErreur": true },
-    "aideGobi": ["relire-consigne", "souffle-syllabe", "surligne-graphene", "montre-cible"],
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "surligne-graphene",
+      "montre-cible"
+    ],
     "contenu": {
       "consignes": [
         {
           "id": "c1",
-          "texte": "Quels mots se ressemblent ? Relie-les.",
+          "texte": "Lis le mot. Relie-le à son image.",
           "forme": "imperative",
           "audio": null,
-          "aApparier": ["paire-bain", "paire-bas"],
-          "motsCles": ["mots", "ressemblent", "relie"]
+          "aApparier": [
+            "paire-bain",
+            "paire-pain"
+          ],
+          "motsCles": [
+            "lis",
+            "mot",
+            "relie",
+            "image"
+          ]
         },
         {
           "id": "c2",
-          "texte": "Quels mots se ressemblent ? Relie-les.",
+          "texte": "Lis le mot. Relie-le à son image.",
           "forme": "imperative",
           "audio": null,
-          "aApparier": ["paire-boule", "paire-bol"],
-          "motsCles": ["mots", "ressemblent", "relie"]
+          "aApparier": [
+            "paire-boule",
+            "paire-poule"
+          ],
+          "motsCles": [
+            "lis",
+            "mot",
+            "relie",
+            "image"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Lis le mot. Relie-le à son image.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-bol",
+            "paire-pot"
+          ],
+          "motsCles": [
+            "lis",
+            "mot",
+            "relie",
+            "image"
+          ]
         }
       ],
       "cartes": [
-        { "id": "mot-bain", "libelle": "bain", "face": "mot", "asset": null, "paire": "paire-bain" },
-        { "id": "mot-pain", "libelle": "pain", "face": "mot", "asset": null, "paire": "paire-bain" },
-        { "id": "mot-bas", "libelle": "bas", "face": "mot", "asset": null, "paire": "paire-bas" },
-        { "id": "mot-pas", "libelle": "pas", "face": "mot", "asset": null, "paire": "paire-bas" },
-        { "id": "mot-boule", "libelle": "boule", "face": "mot", "asset": null, "paire": "paire-boule" },
-        { "id": "mot-poule", "libelle": "poule", "face": "mot", "asset": null, "paire": "paire-boule" },
-        { "id": "mot-bol", "libelle": "bol", "face": "mot", "asset": null, "paire": "paire-bol" },
-        { "id": "mot-pot", "libelle": "pot", "face": "mot", "asset": null, "paire": "paire-bol" }
+        {
+          "id": "mot-bain",
+          "libelle": "bain",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-bain"
+        },
+        {
+          "id": "image-bain",
+          "libelle": "le bain",
+          "face": "image",
+          "asset": "assets/cartes/galeries/bain.webp",
+          "paire": "paire-bain"
+        },
+        {
+          "id": "mot-pain",
+          "libelle": "pain",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-pain"
+        },
+        {
+          "id": "image-pain",
+          "libelle": "le pain",
+          "face": "image",
+          "asset": "assets/cartes/marais/pain.png",
+          "paire": "paire-pain"
+        },
+        {
+          "id": "mot-boule",
+          "libelle": "boule",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-boule"
+        },
+        {
+          "id": "image-boule",
+          "libelle": "la boule",
+          "face": "image",
+          "asset": "assets/cartes/galeries/boule.webp",
+          "paire": "paire-boule"
+        },
+        {
+          "id": "mot-poule",
+          "libelle": "poule",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-poule"
+        },
+        {
+          "id": "image-poule",
+          "libelle": "la poule",
+          "face": "image",
+          "asset": "assets/cartes/galeries/poule.webp",
+          "paire": "paire-poule"
+        },
+        {
+          "id": "mot-bol",
+          "libelle": "bol",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-bol"
+        },
+        {
+          "id": "image-bol",
+          "libelle": "le bol",
+          "face": "image",
+          "asset": "assets/cartes/galeries/bol.webp",
+          "paire": "paire-bol"
+        },
+        {
+          "id": "mot-pot",
+          "libelle": "pot",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-pot"
+        },
+        {
+          "id": "image-pot",
+          "libelle": "le pot",
+          "face": "image",
+          "asset": "assets/cartes/galeries/pot.webp",
+          "paire": "paire-pot"
+        }
       ],
-      "competence": "gph.miroir.haut-bas",
-      "lien": {
-        "sorte": "lettre"
-      }
+      "competence": "gph.miroir.haut-bas"
     }
   }
 }

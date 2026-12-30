@@ -22,13 +22,13 @@ describe('le titre du bandeau', () => {
     expect(exercices.length).toBeGreaterThanOrEqual(132);
     for (const { id, jeu } of exercices) {
       const consigne = jeu.contenu.consignes?.[0]?.texte ?? 'repli';
-      expect(titreDuLieu(jeu.moteur, jeu.habillage, id, consigne).trim(), id).not.toBe('');
+      expect(titreDuLieu(jeu.moteur, jeu.habillage, consigne).trim(), id).not.toBe('');
     }
   });
 
   it('T47, T63, T83 — la phrase de l’exercice reste quand elle porte la règle', () => {
-    expect(titreDuLieu('paires', 'foret.bestiaire', 'x', 'Relie le mot à son image.')).toBe('Relie le mot à son image.');
-    expect(titreDuLieu('chrono', 'cite.pellicule', 'x', 'Range les phrases.')).toBe('Range les phrases dans l’ordre de l’histoire.');
-    expect(titreDuLieu('phrase', 'clairiere.guirlande', 'x', 'Lis, cache, refais.')).toBe('Lis, cache, refais.');
+    expect(titreDuLieu('paires', 'foret.bestiaire', 'Relie le mot à son image.')).toBe('Relie le mot à son image.');
+    expect(titreDuLieu('chrono', 'cite.pellicule', 'Range les phrases.')).toBe('Range les phrases dans l’ordre de l’histoire.');
+    expect(titreDuLieu('phrase', 'clairiere.guirlande', 'Lis, cache, refais.')).toBe('Lis, cache, refais.');
   });
 });

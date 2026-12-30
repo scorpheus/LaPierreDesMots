@@ -35,13 +35,6 @@ export const GRAVURES = {
       <path d="M14 80h72" strokeWidth="2.5" />
     </>
   ),
-  bol: (
-    <>
-      <ellipse cx="50" cy="50" rx="40" ry="11" fill={CREME} />
-      <path d="M10 50c0 26 16 40 28 42v4h24v-4c12-2 28-16 28-42-8 15-72 15-80 0z" fill={BLEU} />
-      <path d="M18 68q32 14 64 0" fill="none" stroke={CREME} strokeWidth="4" />
-    </>
-  ),
   bus: (
     <>
       <rect x="6" y="28" width="88" height="54" rx="9" fill={JAUNE} />
@@ -106,17 +99,6 @@ export const GRAVURES = {
       <path d="M36 4v44C30 58 14 66 8 78c-5 11 2 18 14 18h50c14 0 18-8 16-22C85 58 72 52 72 40V4z" fill={PEAU} />
       <path d="M12 84q5-7 10 0M23 80q5-7 10 1M34 78q5-6 10 2" fill="none" strokeWidth="3" />
       <circle cx="66" cy="62" r="4" fill="none" strokeWidth="3" />
-    </>
-  ),
-  poule: (
-    <>
-      <path d="M44 84v12M60 84v12M38 96h10M54 96h10" stroke={JAUNE} strokeWidth="5" />
-      <path d="M30 34c2-14 20-16 22-2 1 12 10 14 20 10 8-3 12-12 16-18 8 26 4 62-34 62-30 0-34-26-24-52z" fill={CREME} />
-      <path d="M31 22c-4-10 5-12 7-6 2-8 11-7 9 1 6-2 8 5 3 8" fill={ROUGE} />
-      <path d="M29 34 16 40l14 5z" fill={JAUNE} />
-      <path d="M31 46c-4 8 3 12 6 5z" fill={ROUGE} />
-      <circle cx="38" cy="32" r="2.6" fill={NUIT} stroke="none" />
-      <path d="M48 58q14 18 28 0" fill="none" />
     </>
   ),
   rideau: (

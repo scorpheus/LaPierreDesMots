@@ -58,10 +58,7 @@ const PAR_MOTEUR: Readonly<Record<string, string>> = {
 export const TITRES_DU_LIEU: readonly string[] = [...Object.values(PAR_LIEU), ...Object.values(PAR_MOTEUR)];
 
 /** `consigne` : la phrase de l'exercice. Elle s'affiche telle quelle quand le jeu n'a pas de titre à lui. */
-export function titreDuLieu(moteur: string, habillage: string, exercice: string, consigne: string): string {
-  // T47 : « Trouve les paires » ne disait pas POURQUOI deux mots vont ensemble. La règle s'affiche ;
-  // dans cet exercice-ci, la phrase donnait les réponses.
-  if (exercice === 'galeries-echos-paires-01') return 'Relie les mots comme « bain » et « pain ».';
+export function titreDuLieu(moteur: string, habillage: string, consigne: string): string {
   // T63 : « il n'y a que du texte […] il faut changer l'intitulé ».
   if (moteur === 'chrono' && /phrases/u.test(consigne)) return 'Range les phrases dans l’ordre de l’histoire.';
   // T83 : ces phrases-là se lisent, se cachent, puis se refont.

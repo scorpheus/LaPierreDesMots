@@ -3,7 +3,7 @@
  * bloc, sans déborder, debout comme couchée. Unités : 700 de large.
  */
 import { useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from 'react';
-import type { CodeChemin, CodeLieu, ExerciceDe, TypeExerciceChemin } from '@pierre/partage/mathematiques';
+import type { CodeChemin, ExerciceDe, TypeExerciceChemin } from '@pierre/partage/mathematiques';
 import { lieuDuChemin, textePoids } from '@pierre/partage/mathematiques';
 import { urlAsset } from '../../api/client.js';
 
@@ -44,12 +44,7 @@ export const serie = <T,>(n: number, f: (rang: number) => T): T[] => Array.from(
 export const variables = (v: Readonly<Record<`--${string}`, string>>): CSSProperties => v as CSSProperties;
 
 export const imageChemin = (nom: string): string => urlAsset(`assets/mathematiques/chemins/${nom}.webp`);
-/** Les trois lieux du 30 déc. 2026 empruntent un paysage de région, en attendant le leur (Docs/besoins-images.md). */
-const PAYSAGES_EMPRUNTES: Readonly<Partial<Record<CodeLieu, string>>> = { formes: 'galeries', village: 'clairiere', histoires: 'cite-des-histoires' };
-export function cheminDuPaysage(chemin: CodeChemin): string {
-  const lieu = lieuDuChemin(chemin), region = PAYSAGES_EMPRUNTES[lieu];
-  return region === undefined ? `assets/mathematiques/chemins/${lieu}.webp` : `assets/decors/regions/${region}.webp`;
-}
+export const cheminDuPaysage = (chemin: CodeChemin): string => `assets/mathematiques/chemins/${lieuDuChemin(chemin)}.webp`;
 export const imagePaysage = (chemin: CodeChemin): string => urlAsset(cheminDuPaysage(chemin));
 const OBJETS = ['bille', 'carotte', 'cartable', 'citron', 'pain', 'pomme-panier', 'quille', 'raisin', 'salade', 'tomate'] as const;
 /** Demande d'avance les petites images des exercices : elles sont là quand la pierre s'ouvre. */
