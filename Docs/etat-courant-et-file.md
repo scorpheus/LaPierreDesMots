@@ -1,9 +1,18 @@
 # État courant et file de travail
 
-Mise à jour : 24 décembre 2026. Cette page porte uniquement l'état actif.
+Mise à jour : 30 décembre 2026. Cette page porte uniquement l'état actif.
 Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilitation-site.md).
 
 ## Décision et demande active
+
+**30 décembre — le programme de CE1 en entier (T94, T95, T96), pas encore publié.** Une seule plaque de consigne dans
+tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
+[la proposition devenue construction](maths-programme-ce1-proposition-2026-12-30.md).
+- [x] plaque de consigne (`101a3b0`) ;
+- [x] neuf lieux et quinze chemins (`a955b3b`), base en version 18 ;
+- [x] sept exercices de conjugaison, 139 exercices ;
+- [ ] le parent relit les formes de verbes (`MOTS_DE_CONJUGAISON`) et les phrases, puis publication avec son accord ;
+- [ ] trois décors à peindre (`besoins-images.md` § 6).
 
 **24 décembre — les 55 images du parent dans le jeu, et les exercices au même style (T86).** Originaux dans
 `contenu/brouillons/images-gemini/` (hors de git, une seule copie), versions du jeu fabriquées par

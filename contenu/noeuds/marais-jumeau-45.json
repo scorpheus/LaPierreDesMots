@@ -1,0 +1,10 @@
+{
+  "id": "marais-jumeau-45",
+  "region": "marais-jumeau",
+  "ordre": 22,
+  "exercice": "marais-jumeau-ponton-imparfait-assemble-01",
+  "prerequis": [
+    "marais-jumeau-44"
+  ],
+  "temps": "maitrise"
+}

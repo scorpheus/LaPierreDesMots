@@ -516,6 +516,32 @@ export const MISES_EN_SCENE: Readonly<Record<string, MiseEnScene>> = {
     acteurs: { cour: { dessin: 'cour', point: [40, 92], largeur: 36, attente: { point: [40, 82], largeur: 32 } } },
     morceaux: [['La', ['cour', 'annonce']], ['cour', ['cour', 'entre']], ['est', ['cour', 'hop']], ['grande.', { qui: 'cour', vers: [50, 147], largeur: 110 }]],
   },
+  'Hier, Gobi a joué avec Plume.': {
+    acteurs: {
+      gobi: { dessin: 'gobi', point: [36, 90], largeur: 27 },
+      plume: { dessin: 'plume', point: [66, 88], largeur: 21, entree: 'cote' },
+    },
+    morceaux: [['Hier,', ['gobi', 'annonce']], ['Gobi', ['gobi', 'entre']], ['a joué', ['gobi', 'danse']], ['avec Plume.', ['plume', 'entre', 'danse']]],
+  },
+  'Hier soir, Filou a dansé sous les étoiles.': {
+    acteurs: {
+      petites: { dessin: 'petites-etoiles', point: [50, 58], largeur: 96 },
+      filou: { dessin: 'filou', point: [50, 94], largeur: 25, entree: 'cote' },
+    },
+    morceaux: [['Hier soir,', { fond: 'soir' }], ['Filou', ['filou', 'entre']], ['a dansé', ['filou', 'danse']], ['sous les étoiles.', { fond: 'nuit' }, ['petites', 'entre', 'brille']]],
+  },
+  'Ce matin, Gobi et Plume ont marché sous la pluie.': {
+    acteurs: {
+      plume: { dessin: 'plume', point: [30, 90], largeur: 21, entree: 'cote' },
+      gobi: { dessin: 'gobi', point: [52, 92], largeur: 25, entree: 'cote' },
+    },
+    morceaux: [
+      ['Ce matin,', { fond: 'couleurs' }],
+      ['Gobi et Plume', ['gobi', 'entre'], ['plume', 'entre']],
+      ['ont marché', { qui: 'gobi', vers: [72, 92] }, { qui: 'plume', vers: [48, 90] }],
+      ['sous la pluie.', { fond: 'pluie' }],
+    ],
+  },
   'Dans la ville, une voiture jaune est devant la gare.': {
     acteurs: {
       gare: { dessin: 'voiture-et-gare', point: [42, 96], largeur: 56 },

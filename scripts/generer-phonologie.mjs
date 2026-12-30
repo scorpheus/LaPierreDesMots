@@ -306,6 +306,20 @@ export const MOTS_DES_CHEMINS_MATHS = Object.freeze([
 ]);
 
 /**
+ * LES FORMES DES VERBES, 30 décembre 2026.
+ *
+ * Le parent demande les temps qui manquent au programme de CE1 (« pour le français, je suis tout à fait
+ * d'accord, faut rajouter »). Seulement les formes d'être, d'avoir, de jouer, danser et marcher que les
+ * sept exercices emploient, et les trois mots qui disent quand. À relire par le parent avant publication.
+ */
+export const MOTS_DE_CONJUGAISON = Object.freeze([
+  'hier', 'aujourd', 'hui', 'demain', 'j’',
+  'es', 'étais', 'serai', 'serons', 'ai', 'avons', 'avez', 'avait', 'avaient', 'auras', 'aurons',
+  'jouais', 'joueras', 'jouerons', 'dansent', 'dansions', 'dansaient', 'dansera', 'danserons',
+  'marchais', 'marchions', 'marcheras', 'marchera',
+]);
+
+/**
  * LES MOTS DE LA SUITE DES CHEMINS, 30 décembre 2026.
  *
  * Même règle : les mots de la maquette que le parent a vue et validée (« t'as mon go, tu peux y
@@ -334,6 +348,7 @@ export const LEXIQUE_CE1 = Object.freeze(
   [...new Set([
     ...MOTS_OUTILS, ...NOMS_ET_VERBES, ...VERBES_DE_CONSIGNE, ...MOTS_INSCRITS_PAR_M3,
     ...MOTS_PERMIS_PAR_LE_PARENT, ...MOTS_DES_CHEMINS_MATHS, ...MOTS_DE_LA_SUITE_DES_CHEMINS,
+    ...MOTS_DE_CONJUGAISON,
   ])].sort(),
 );
 

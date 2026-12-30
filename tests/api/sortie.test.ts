@@ -292,7 +292,9 @@ describe('remédiation Galeries avec le contenu livré', () => {
       // reste celui du 9 septembre, avec les mêmes quatre exercices manquants.
       'galeries-40', 'galeries-41', 'galeries-42', 'galeries-43', 'galeries-44', 'galeries-45',
       // Même règle pour l'exercice « placer » ajouté le 24 déc. 2026 (T84), jouable sans préparation.
-      'galeries-46'];
+      'galeries-46',
+      // Et pour le verbe avoir, ajouté le 30 déc. 2026 (temps du programme de CE1).
+      'galeries-47'];
     for (const noeud of acquis) contexte.base.prepare(
       'INSERT INTO progression_noeud VALUES (?, ?, 3, 1, ?)'
     ).run(profil, noeud, '2026-09-01T08:00:00.000Z');

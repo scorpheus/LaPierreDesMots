@@ -176,6 +176,17 @@ describe('T81 — tri', () => {
     }
   });
 
+  it('pour le temps d’un verbe, la phrase se relit avec le mot choisi et la fin du verbe s’allume', () => {
+    const du = (ou: string) => cas.find((c) => c.ou.endsWith(ou))!;
+    const lu = (ou: string): readonly [string, readonly string[]] => { const c = du(ou); return [c.texte, c.allumees.map(([a, b]) => c.mot.slice(a, b))]; };
+    expect(lu('« tu marchais » dans « demain »')).toEqual(['« Demain, tu marchais ». Est-ce que cela va ?', ['ais']]);
+    expect(lu('« nous jouerons » dans « hier »')).toEqual(['« Hier, nous jouerons ». Est-ce que cela va ?', ['erons']]);
+    expect(lu('« ils dansent » dans « hier »')[1]).toEqual(['ent']);
+    // Être et avoir changent tout entiers : le verbe s'allume en entier, sans le petit mot.
+    expect(lu('« j’étais petit » dans « demain »')[1]).toEqual(['étais']);
+    expect(lu('« je serai à l’école » dans « hier »')[1]).toEqual(['serai']);
+  });
+
   it('aucun exercice livré ne tombe sur la phrase de secours', () => {
     expect(cas.filter(({ texte }) => /ici \?$|^Relis bien|lettre par lettre\.$/u.test(texte)).map(({ ou }) => ou)).toEqual([]);
   });

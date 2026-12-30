@@ -1,0 +1,10 @@
+{
+  "id": "volcan-45",
+  "region": "volcan",
+  "ordre": 22,
+  "exercice": "volcan-wagons-temps-tri-01",
+  "prerequis": [
+    "volcan-44"
+  ],
+  "temps": "maitrise"
+}

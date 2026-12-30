@@ -89,7 +89,7 @@ describe('mots, blocs et images à remettre dans l’ordre', () => {
 
 describe('assemble, les intrus', () => {
   const avecIntrus = de('assemble').filter(([, e]) => questions(e, 1).some((q) => q.affiche.length > q.solution.length));
-  it('cinq exercices en montrent', () => { expect(avecIntrus).toHaveLength(5); });
+  it('sept exercices en montrent', () => { expect(avecIntrus).toHaveLength(7); });
   it.each(avecIntrus)('%s : l’intrus n’est pas toujours le dernier', (_id, exercice) => {
     let vus = 0; let derniers = 0; let part = 0;
     for (let graine = 1; graine <= 300; graine += 1) {
@@ -258,11 +258,11 @@ describe('chemin', () => {
 describe('chaque partie a sa disposition, et une seule', () => {
   const MELANGES = de('phrase', 'chrono', 'assemble', 'histoire', 'grave', 'paires', 'tri', 'chemin');
 
-  it('la population est complète : 97 exercices sur les 132 livrés', () => {
+  it('la population est complète : 104 exercices sur les 139 livrés', () => {
     // Les 35 autres : place 7, colorie 8, attrape 8 (`melange-ordres-de-plateau.test.ts`), éclair 9
     // (`eclair-ordre-options.test.ts`), tracé 2 et coloriage libre 1, où il n'y a rien à mélanger.
-    expect(EXERCICES).toHaveLength(132);
-    expect(MELANGES).toHaveLength(97);
+    expect(EXERCICES).toHaveLength(139);
+    expect(MELANGES).toHaveLength(104);
   });
 
   it.each(MELANGES)('%s : même graine, même partie ; autre graine, autre partie', (_id, exercice) => {

@@ -1,0 +1,161 @@
+{
+  "$commentaire": "Écrit le 30 déc. 2026 à la demande du parent : « pour le français, je suis tout à fait d'accord, faut rajouter du coup, s'il manque que c'est dans le programme ». Programme de CE1 : présent, imparfait, futur et passé composé d'être, d'avoir et des verbes en -er. Aucun dessin nouveau. À relire par le parent. Le verbe avoir au présent.",
+  "id": "galeries-echos-avoir-paires-01",
+  "version": 1,
+  "titre": "Le verbe avoir",
+  "competences": [
+    "gph.finale.muette"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "paires",
+    "habillage": "galeries.echos",
+    "noeud": "galeries-47",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "surligne-graphene",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Relie les mots du verbe avoir.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-ai",
+            "paire-avons"
+          ],
+          "motsCles": [
+            "relie",
+            "verbe",
+            "avoir"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Relie les mots du verbe avoir.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-as",
+            "paire-avez"
+          ],
+          "motsCles": [
+            "relie",
+            "verbe",
+            "avoir"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Relie les mots du verbe avoir.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-a",
+            "paire-ont"
+          ],
+          "motsCles": [
+            "relie",
+            "verbe",
+            "avoir"
+          ]
+        }
+      ],
+      "cartes": [
+        {
+          "id": "mot-qui-ai",
+          "libelle": "j’",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-ai"
+        },
+        {
+          "id": "mot-verbe-ai",
+          "libelle": "ai",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-ai"
+        },
+        {
+          "id": "mot-qui-avons",
+          "libelle": "nous",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-avons"
+        },
+        {
+          "id": "mot-verbe-avons",
+          "libelle": "avons",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-avons"
+        },
+        {
+          "id": "mot-qui-as",
+          "libelle": "tu",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-as"
+        },
+        {
+          "id": "mot-verbe-as",
+          "libelle": "as",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-as"
+        },
+        {
+          "id": "mot-qui-avez",
+          "libelle": "vous",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-avez"
+        },
+        {
+          "id": "mot-verbe-avez",
+          "libelle": "avez",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-avez"
+        },
+        {
+          "id": "mot-qui-a",
+          "libelle": "il",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-a"
+        },
+        {
+          "id": "mot-verbe-a",
+          "libelle": "a",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-a"
+        },
+        {
+          "id": "mot-qui-ont",
+          "libelle": "ils",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-ont"
+        },
+        {
+          "id": "mot-verbe-ont",
+          "libelle": "ont",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-ont"
+        }
+      ],
+      "competence": "gph.finale.muette"
+    }
+  }
+}

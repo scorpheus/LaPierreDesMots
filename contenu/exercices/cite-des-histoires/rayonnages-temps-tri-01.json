@@ -1,0 +1,190 @@
+{
+  "$commentaire": "Écrit le 30 déc. 2026 à la demande du parent : « pour le français, je suis tout à fait d'accord, faut rajouter du coup, s'il manque que c'est dans le programme ». Programme de CE1 : présent, imparfait, futur et passé composé d'être, d'avoir et des verbes en -er. Aucun dessin nouveau. À relire par le parent. Être et avoir, à l'imparfait et au futur.",
+  "id": "cite-des-histoires-rayonnages-temps-tri-01",
+  "version": 1,
+  "titre": "Hier ou demain ?",
+  "competences": [
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "cite.rayonnages",
+    "noeud": "cite-des-histoires-44",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Hier ou demain ? Choisis l’étagère.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-jetais-petit",
+            "mot-tu-auras-un-velo"
+          ],
+          "motsCles": [
+            "hier",
+            "demain"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Hier ou demain ? Choisis l’étagère.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-nous-serons-grands",
+            "mot-elle-avait-un-chat"
+          ],
+          "motsCles": [
+            "hier",
+            "demain"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Hier ou demain ? Choisis l’étagère.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-tu-etais-malade",
+            "mot-ils-avaient-froid"
+          ],
+          "motsCles": [
+            "hier",
+            "demain"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Hier ou demain ? Choisis l’étagère.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-je-serai-a-lecole",
+            "mot-nous-aurons-un-chien"
+          ],
+          "motsCles": [
+            "hier",
+            "demain"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "rayon-gauche",
+          "libelle": "l’étagère",
+          "critere": "hier",
+          "zone": [
+            [
+              60,
+              300
+            ],
+            [
+              420,
+              300
+            ],
+            [
+              420,
+              560
+            ],
+            [
+              60,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "rayon-droite",
+          "libelle": "l’étagère",
+          "critere": "demain",
+          "zone": [
+            [
+              540,
+              300
+            ],
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              560
+            ],
+            [
+              540,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-jetais-petit",
+          "libelle": "j’étais petit",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tu-auras-un-velo",
+          "libelle": "tu auras un vélo",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-nous-serons-grands",
+          "libelle": "nous serons grands",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-elle-avait-un-chat",
+          "libelle": "elle avait un chat",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tu-etais-malade",
+          "libelle": "tu étais malade",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-ils-avaient-froid",
+          "libelle": "ils avaient froid",
+          "asset": null,
+          "receptacleAttendu": "rayon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-je-serai-a-lecole",
+          "libelle": "je serai à l’école",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-nous-aurons-un-chien",
+          "libelle": "nous aurons un chien",
+          "asset": null,
+          "receptacleAttendu": "rayon-droite",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "comp.consigne.multiple"
+    }
+  }
+}

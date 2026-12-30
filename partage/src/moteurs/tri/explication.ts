@@ -109,6 +109,16 @@ const SANS_LETTRE = /n’ont pas de ([a-z])$/u;
 const FIN_DU_MOT = /^(?:la dernière lettre est un ([a-z])|les mots avec « ([a-z]+) »)$/u;
 const MEME_SON = /^le même son que dans « (.+) »$/u;
 
+/** Le verbe : le mot qui suit le petit mot (« tu marchais », « j’étais petit »). Sa fin s'allume, ou lui tout entier s'il est trop court. */
+const VERBE = /^(?:j’|\S+\s)(\S+)/u;
+const FIN_DU_VERBE = /^(.{3,}?)(er(?:ai|as|a|ons|ez|ont)|aient|ais|ait|ions|iez|ons|ez|ent|es|e)$/u;
+function finDuVerbe(mot: string): LettresAllumees {
+  const verbe = VERBE.exec(mot);
+  if (verbe?.[1] === undefined) return [];
+  const debut = verbe[0].length - verbe[1].length, radical = FIN_DU_VERBE.exec(verbe[1])?.[1]?.length ?? 0;
+  return [[debut + radical, verbe[0].length]];
+}
+
 function selonLaRegle(mot: string, choisi: string, attendu: string, criteres: readonly string[]): ExplicationTri | null {
   // Une lettre, où qu'elle soit.
   const cherchee = LETTRE_LUE.exec(choisi)?.[1];
@@ -142,6 +152,9 @@ function selonLaRegle(mot: string, choisi: string, attendu: string, criteres: re
     return dire(`Lis le petit mot « ${petitMot} ». ${choisi === 'un' ? 'Il y en a plus d’un.' : 'Il n’y en a pas deux.'}`, [[0, petitMot.length]]);
   }
   if (['un', 'une', 'le', 'la'].includes(choisi)) return dire(`Lis tout haut : « ${choisi} ${mot} ». Est-ce que cela va ?`);
+  if (['hier', 'aujourd’hui', 'demain'].includes(choisi)) {
+    return dire(`« ${majuscule(choisi)}, ${mot} ». Est-ce que cela va ?`, finDuVerbe(mot));
+  }
   if (choisi === 'grand' || choisi === 'grande') {
     return dire(`Lis le petit mot « ${petitMot} ». « ${majuscule(choisi)} » ne va pas avec.`, [[0, petitMot.length]]);
   }

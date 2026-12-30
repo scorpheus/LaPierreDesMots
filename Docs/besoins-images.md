@@ -329,3 +329,26 @@ A small square button picture for a French reading game for a 7-year-old child: 
 Les 38 prompts restants (refonte de la carte, de l’histoire, du campement et du coffre, jardin, boutons) sont sur une
 page privée où chacun se copie et se coche : https://claude.ai/artifact/JbyCrAyQqK14CXxdMWyHTd. Texte complet et noms :
 [prompts-images-gemini.md](prompts-images-gemini.md). Les images reçues : `contenu/brouillons/images-gemini/<nom>.jpeg`.
+
+## 6. Trois décors pour les nouveaux chemins de maths (30 déc. 2026, facultatif)
+
+Les chemins empruntent pour l'instant un décor de région de lecture. Images à déposer dans
+`contenu/brouillons/images-gemini/<nom>.jpeg`.
+
+**Les formes** (`chemin-formes`)
+
+```text
+A wide background picture for a maths game for a 7-year-old child: a sunlit crystal cave whose rocks and crystals naturally look like simple geometric solids, cubes, pyramids, prisms and spheres, with a soft winding sandy path crossing the cave from the lower left to the upper right. Art style: hand-painted children's storybook illustration, soft gouache and watercolour textures, warm gentle light, clean readable shapes, calm uncluttered centre where round stepping stones will be placed over the picture. Wide landscape format, 16:9. No people, no animals, no text, no letters, no numbers.
+```
+
+**Le village** (`chemin-village`)
+
+```text
+A wide background picture for a maths game for a 7-year-old child: a small cheerful village seen slightly from above, with neat rows of colourful little houses, square gardens, a stone bridge over a stream and a big round tree in the village square, and a pale winding path crossing it from the lower left to the upper right. Art style: hand-painted children's storybook illustration, soft gouache and watercolour textures, warm gentle light, clean readable shapes, calm uncluttered centre where round stepping stones will be placed over the picture. Wide landscape format, 16:9. No people, no animals, no text, no letters, no numbers.
+```
+
+**Les histoires** (`chemin-histoires`)
+
+```text
+A wide background picture for a maths game for a 7-year-old child: a cosy open-air library in a meadow, with tall wooden bookshelves under the trees, big closed books used as steps, lanterns and cushions, and a pale winding path crossing it from the lower left to the upper right. Art style: hand-painted children's storybook illustration, soft gouache and watercolour textures, warm gentle light, clean readable shapes, calm uncluttered centre where round stepping stones will be placed over the picture. Wide landscape format, 16:9. No people, no animals, no text, no letters, no numbers.
+```

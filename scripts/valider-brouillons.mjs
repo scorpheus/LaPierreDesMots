@@ -234,7 +234,8 @@ for (const chemin of exercices) {
         signaler(ou, `consigne ${String(consigne.id)} : bloc(s) inconnu(s) ${manquants.join(', ')}`);
         continue;
       }
-      const recompose = (consigne.solution ?? [])
+      // T80 : le début du mot peut être déjà écrit (`debut`), l'enfant pose la fin.
+      const recompose = String(consigne.debut ?? '') + (consigne.solution ?? [])
         .map((id) => String(parId.get(String(id)).libelle))
         .join('');
       if (normaliser(recompose) !== normaliser(String(consigne.mot ?? ''))) {

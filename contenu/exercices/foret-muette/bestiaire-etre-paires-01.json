@@ -1,0 +1,159 @@
+{
+  "$commentaire": "Écrit le 30 déc. 2026 à la demande du parent : « pour le français, je suis tout à fait d'accord, faut rajouter du coup, s'il manque que c'est dans le programme ». Programme de CE1 : présent, imparfait, futur et passé composé d'être, d'avoir et des verbes en -er. Aucun dessin nouveau. À relire par le parent. Le verbe être au présent.",
+  "id": "foret-muette-bestiaire-etre-paires-01",
+  "version": 1,
+  "titre": "Le verbe être",
+  "competences": [
+    "gph.finale.muette"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "paires",
+    "habillage": "foret.bestiaire",
+    "noeud": "foret-muette-45",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Relie les mots du verbe être.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-es",
+            "paire-sommes"
+          ],
+          "motsCles": [
+            "relie",
+            "verbe",
+            "être"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Relie les mots du verbe être.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-est",
+            "paire-etes"
+          ],
+          "motsCles": [
+            "relie",
+            "verbe",
+            "être"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Relie les mots du verbe être.",
+          "forme": "imperative",
+          "audio": null,
+          "aApparier": [
+            "paire-suis",
+            "paire-sont"
+          ],
+          "motsCles": [
+            "relie",
+            "verbe",
+            "être"
+          ]
+        }
+      ],
+      "cartes": [
+        {
+          "id": "mot-qui-es",
+          "libelle": "tu",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-es"
+        },
+        {
+          "id": "mot-verbe-es",
+          "libelle": "es",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-es"
+        },
+        {
+          "id": "mot-qui-sommes",
+          "libelle": "nous",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-sommes"
+        },
+        {
+          "id": "mot-verbe-sommes",
+          "libelle": "sommes",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-sommes"
+        },
+        {
+          "id": "mot-qui-est",
+          "libelle": "il",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-est"
+        },
+        {
+          "id": "mot-verbe-est",
+          "libelle": "est",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-est"
+        },
+        {
+          "id": "mot-qui-etes",
+          "libelle": "vous",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-etes"
+        },
+        {
+          "id": "mot-verbe-etes",
+          "libelle": "êtes",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-etes"
+        },
+        {
+          "id": "mot-qui-suis",
+          "libelle": "je",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-suis"
+        },
+        {
+          "id": "mot-verbe-suis",
+          "libelle": "suis",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-suis"
+        },
+        {
+          "id": "mot-qui-sont",
+          "libelle": "ils",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-sont"
+        },
+        {
+          "id": "mot-verbe-sont",
+          "libelle": "sont",
+          "face": "mot",
+          "asset": null,
+          "paire": "paire-sont"
+        }
+      ],
+      "competence": "gph.finale.muette"
+    }
+  }
+}

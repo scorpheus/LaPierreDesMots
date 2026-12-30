@@ -1,0 +1,126 @@
+{
+  "$commentaire": "Écrit le 30 déc. 2026 à la demande du parent : « pour le français, je suis tout à fait d'accord, faut rajouter du coup, s'il manque que c'est dans le programme ». Programme de CE1 : présent, imparfait, futur et passé composé d'être, d'avoir et des verbes en -er. Aucun dessin nouveau. À relire par le parent. Futur. Les pièges sont la fin d'aujourd'hui et la fin d'hier.",
+  "id": "volcan-train-futur-assemble-01",
+  "version": 1,
+  "titre": "Le train de demain",
+  "competences": [
+    "gph.finale.muette"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "assemble",
+    "habillage": "volcan.train",
+    "noeud": "volcan-46",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Demain, tu …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "joueras",
+          "debut": "jou",
+          "solution": [
+            "bloc-eras"
+          ],
+          "motsCles": [
+            "demain"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Demain, nous …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "danserons",
+          "debut": "dans",
+          "solution": [
+            "bloc-erons"
+          ],
+          "motsCles": [
+            "demain"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Demain, elle …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "marchera",
+          "debut": "march",
+          "solution": [
+            "bloc-era"
+          ],
+          "motsCles": [
+            "demain"
+          ]
+        }
+      ],
+      "competence": "gph.finale.muette",
+      "blocs": [
+        {
+          "id": "bloc-eras",
+          "libelle": "eras",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-erons",
+          "libelle": "erons",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-era",
+          "libelle": "era",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-es",
+          "libelle": "es",
+          "intrus": true,
+          "confusionAvec": "eras"
+        },
+        {
+          "id": "bloc-ais",
+          "libelle": "ais",
+          "intrus": true,
+          "confusionAvec": "eras"
+        },
+        {
+          "id": "bloc-ons",
+          "libelle": "ons",
+          "intrus": true,
+          "confusionAvec": "erons"
+        },
+        {
+          "id": "bloc-ions",
+          "libelle": "ions",
+          "intrus": true,
+          "confusionAvec": "erons"
+        },
+        {
+          "id": "bloc-e",
+          "libelle": "e",
+          "intrus": true,
+          "confusionAvec": "era"
+        },
+        {
+          "id": "bloc-ait",
+          "libelle": "ait",
+          "intrus": true,
+          "confusionAvec": "era"
+        }
+      ]
+    }
+  }
+}

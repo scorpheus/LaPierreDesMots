@@ -1,0 +1,146 @@
+{
+  "$commentaire": "Écrit le 30 déc. 2026 à la demande du parent : « pour le français, je suis tout à fait d'accord, faut rajouter du coup, s'il manque que c'est dans le programme ». Programme de CE1 : présent, imparfait, futur et passé composé d'être, d'avoir et des verbes en -er. Aucun dessin nouveau. À relire par le parent. Passé composé : avoir et le verbe restent ensemble sur la même étiquette.",
+  "id": "cite-des-histoires-banniere-hier-phrase-01",
+  "version": 1,
+  "titre": "Les phrases d’hier",
+  "competences": [
+    "comp.phrase.completee"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "phrase",
+    "habillage": "cite.banniere",
+    "noeud": "cite-des-histoires-45",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "souffle-syllabe",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Hier, Gobi a joué avec Plume.",
+          "ordre": [
+            "plume-1",
+            "plume-2",
+            "plume-3",
+            "plume-4"
+          ],
+          "motsCles": [
+            "phrase",
+            "cache",
+            "refais"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Hier soir, Filou a dansé sous les étoiles.",
+          "ordre": [
+            "etoiles-1",
+            "etoiles-2",
+            "etoiles-3",
+            "etoiles-4"
+          ],
+          "motsCles": [
+            "phrase",
+            "cache",
+            "refais"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Lis, cache et refais la phrase. Elle prend vie !",
+          "forme": "imperative",
+          "audio": null,
+          "phrase": "Ce matin, Gobi et Plume ont marché sous la pluie.",
+          "ordre": [
+            "pluie-1",
+            "pluie-2",
+            "pluie-3",
+            "pluie-4"
+          ],
+          "motsCles": [
+            "phrase",
+            "cache",
+            "refais"
+          ]
+        }
+      ],
+      "etiquettes": [
+        {
+          "id": "plume-1",
+          "mot": "Hier,",
+          "intrus": false
+        },
+        {
+          "id": "plume-2",
+          "mot": "Gobi",
+          "intrus": false
+        },
+        {
+          "id": "plume-3",
+          "mot": "a joué",
+          "intrus": false
+        },
+        {
+          "id": "plume-4",
+          "mot": "avec Plume.",
+          "intrus": false
+        },
+        {
+          "id": "etoiles-1",
+          "mot": "Hier soir,",
+          "intrus": false
+        },
+        {
+          "id": "etoiles-2",
+          "mot": "Filou",
+          "intrus": false
+        },
+        {
+          "id": "etoiles-3",
+          "mot": "a dansé",
+          "intrus": false
+        },
+        {
+          "id": "etoiles-4",
+          "mot": "sous les étoiles.",
+          "intrus": false
+        },
+        {
+          "id": "pluie-1",
+          "mot": "Ce matin,",
+          "intrus": false
+        },
+        {
+          "id": "pluie-2",
+          "mot": "Gobi et Plume",
+          "intrus": false
+        },
+        {
+          "id": "pluie-3",
+          "mot": "ont marché",
+          "intrus": false
+        },
+        {
+          "id": "pluie-4",
+          "mot": "sous la pluie.",
+          "intrus": false
+        }
+      ],
+      "competence": "comp.phrase.completee",
+      "cacherLaPhrase": true
+    }
+  }
+}

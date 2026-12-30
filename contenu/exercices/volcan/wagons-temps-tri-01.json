@@ -1,0 +1,225 @@
+{
+  "$commentaire": "Écrit le 30 déc. 2026 à la demande du parent : « pour le français, je suis tout à fait d'accord, faut rajouter du coup, s'il manque que c'est dans le programme ». Programme de CE1 : présent, imparfait, futur et passé composé d'être, d'avoir et des verbes en -er. Aucun dessin nouveau. À relire par le parent. La fin du verbe dit quand. Exercice montré au parent dans la maquette.",
+  "id": "volcan-wagons-temps-tri-01",
+  "version": 1,
+  "titre": "Hier, aujourd’hui, demain",
+  "competences": [
+    "comp.consigne.multiple"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "tri",
+    "habillage": "volcan.wagons",
+    "noeud": "volcan-45",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Hier, aujourd’hui ou demain ? Choisis le wagon.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-tu-marchais",
+            "mot-nous-jouerons"
+          ],
+          "motsCles": [
+            "hier",
+            "aujourd’hui",
+            "demain"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Hier, aujourd’hui ou demain ? Choisis le wagon.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-ils-dansent",
+            "mot-je-jouais"
+          ],
+          "motsCles": [
+            "hier",
+            "aujourd’hui",
+            "demain"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Hier, aujourd’hui ou demain ? Choisis le wagon.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-tu-marcheras",
+            "mot-nous-marchons"
+          ],
+          "motsCles": [
+            "hier",
+            "aujourd’hui",
+            "demain"
+          ]
+        },
+        {
+          "id": "c4",
+          "texte": "Hier, aujourd’hui ou demain ? Choisis le wagon.",
+          "forme": "imperative",
+          "audio": null,
+          "aRanger": [
+            "mot-elle-dansera",
+            "mot-nous-dansions",
+            "mot-tu-joues"
+          ],
+          "motsCles": [
+            "hier",
+            "aujourd’hui",
+            "demain"
+          ]
+        }
+      ],
+      "receptacles": [
+        {
+          "id": "wagon-gauche",
+          "libelle": "le premier wagon",
+          "critere": "hier",
+          "zone": [
+            [
+              40,
+              300
+            ],
+            [
+              300,
+              300
+            ],
+            [
+              300,
+              560
+            ],
+            [
+              40,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "wagon-milieu",
+          "libelle": "le deuxième wagon",
+          "critere": "aujourd’hui",
+          "zone": [
+            [
+              350,
+              300
+            ],
+            [
+              610,
+              300
+            ],
+            [
+              610,
+              560
+            ],
+            [
+              350,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "wagon-droite",
+          "libelle": "le troisième wagon",
+          "critere": "demain",
+          "zone": [
+            [
+              660,
+              300
+            ],
+            [
+              920,
+              300
+            ],
+            [
+              920,
+              560
+            ],
+            [
+              660,
+              560
+            ]
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": "mot-tu-marchais",
+          "libelle": "tu marchais",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-nous-jouerons",
+          "libelle": "nous jouerons",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-ils-dansent",
+          "libelle": "ils dansent",
+          "asset": null,
+          "receptacleAttendu": "wagon-milieu",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-je-jouais",
+          "libelle": "je jouais",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tu-marcheras",
+          "libelle": "tu marcheras",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-nous-marchons",
+          "libelle": "nous marchons",
+          "asset": null,
+          "receptacleAttendu": "wagon-milieu",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-elle-dansera",
+          "libelle": "elle dansera",
+          "asset": null,
+          "receptacleAttendu": "wagon-droite",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-nous-dansions",
+          "libelle": "nous dansions",
+          "asset": null,
+          "receptacleAttendu": "wagon-gauche",
+          "confusionAvec": null
+        },
+        {
+          "id": "mot-tu-joues",
+          "libelle": "tu joues",
+          "asset": null,
+          "receptacleAttendu": "wagon-milieu",
+          "confusionAvec": null
+        }
+      ],
+      "competence": "comp.consigne.multiple"
+    }
+  }
+}

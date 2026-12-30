@@ -1,5 +1,8 @@
 # Les six chemins de la Vallée : construction (23 déc. 2026)
 
+> Depuis le 30 décembre 2026 : neuf lieux, quinze chemins, 360 calculs. Suite :
+> [le programme de CE1](maths-programme-ce1-proposition-2026-12-30.md).
+
 Accord et mots du parent : `maths-refonte-proposition-2026-12-18.md` § 7 bis à 7 quater. Référence visuelle :
 la maquette `bac-a-sable/redesign-2026-12-23/artefact/` (`exos.js` les règles et dessins, `textes.js` les
 phrases, `jeu.js` l'enchaînement).

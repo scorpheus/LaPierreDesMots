@@ -1,0 +1,126 @@
+{
+  "$commentaire": "Écrit le 30 déc. 2026 à la demande du parent : « pour le français, je suis tout à fait d'accord, faut rajouter du coup, s'il manque que c'est dans le programme ». Programme de CE1 : présent, imparfait, futur et passé composé d'être, d'avoir et des verbes en -er. Aucun dessin nouveau. À relire par le parent. Imparfait. Les pièges sont la fin d'aujourd'hui et la fin de demain.",
+  "id": "marais-jumeau-ponton-imparfait-assemble-01",
+  "version": 1,
+  "titre": "Les planches d’hier",
+  "competences": [
+    "gph.finale.muette"
+  ],
+  "difficulte": 5,
+  "jeu": {
+    "moteur": "assemble",
+    "habillage": "marais.ponton",
+    "noeud": "marais-jumeau-45",
+    "etoiles": {
+      "sansAide": true,
+      "sansErreur": true
+    },
+    "aideGobi": [
+      "relire-consigne",
+      "montre-cible"
+    ],
+    "contenu": {
+      "consignes": [
+        {
+          "id": "c1",
+          "texte": "Hier, je …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "jouais",
+          "debut": "jou",
+          "solution": [
+            "bloc-ais"
+          ],
+          "motsCles": [
+            "hier"
+          ]
+        },
+        {
+          "id": "c2",
+          "texte": "Hier, nous …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "marchions",
+          "debut": "march",
+          "solution": [
+            "bloc-ions"
+          ],
+          "motsCles": [
+            "hier"
+          ]
+        },
+        {
+          "id": "c3",
+          "texte": "Hier, ils …",
+          "forme": "imperative",
+          "audio": null,
+          "mot": "dansaient",
+          "debut": "dans",
+          "solution": [
+            "bloc-aient"
+          ],
+          "motsCles": [
+            "hier"
+          ]
+        }
+      ],
+      "competence": "gph.finale.muette",
+      "blocs": [
+        {
+          "id": "bloc-ais",
+          "libelle": "ais",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-ions",
+          "libelle": "ions",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-aient",
+          "libelle": "aient",
+          "intrus": false,
+          "confusionAvec": null
+        },
+        {
+          "id": "bloc-e",
+          "libelle": "e",
+          "intrus": true,
+          "confusionAvec": "ais"
+        },
+        {
+          "id": "bloc-erai",
+          "libelle": "erai",
+          "intrus": true,
+          "confusionAvec": "ais"
+        },
+        {
+          "id": "bloc-ons",
+          "libelle": "ons",
+          "intrus": true,
+          "confusionAvec": "ions"
+        },
+        {
+          "id": "bloc-erons",
+          "libelle": "erons",
+          "intrus": true,
+          "confusionAvec": "ions"
+        },
+        {
+          "id": "bloc-ent",
+          "libelle": "ent",
+          "intrus": true,
+          "confusionAvec": "aient"
+        },
+        {
+          "id": "bloc-eront",
+          "libelle": "eront",
+          "intrus": true,
+          "confusionAvec": "aient"
+        }
+      ]
+    }
+  }
+}

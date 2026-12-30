@@ -1,0 +1,10 @@
+{
+  "id": "galeries-47",
+  "region": "galeries",
+  "ordre": 23,
+  "exercice": "galeries-echos-avoir-paires-01",
+  "prerequis": [
+    "galeries-46"
+  ],
+  "temps": "maitrise"
+}

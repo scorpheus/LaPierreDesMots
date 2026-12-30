@@ -33,7 +33,7 @@ const panierDe = (contenu: ContenuTri, id: string | undefined): string =>
   contenu.elements.find((e) => e.id === id)?.receptacleAttendu ?? '';
 
 describe('tri — les mots arrivent mélangés, un par un', () => {
-  it('les 23 exercices sont là', () => { expect(TRIS).toHaveLength(23); });
+  it('les 25 exercices sont là', () => { expect(TRIS).toHaveLength(25); });
 
   it.each(TRIS)('%s : chaque étape garde son nombre de mots, et aucun mot ne se perd', (_id, contenu) => {
     for (let graine = 1; graine <= PARTIES; graine += 1) {

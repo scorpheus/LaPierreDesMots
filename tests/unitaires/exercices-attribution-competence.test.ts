@@ -185,7 +185,9 @@ describe("attribution des compétences — ce que le journal recevra", () => {
 // passe de 88 sur 100 à 99 sur 126. Contrôle refait avec 200 graines : les 126 nœuds sont atteints.
 // Mesure du 2026-12-24 : six exercices « placer » ajoutés (T84, « Oui ajoute » du parent). La mesure passe de
 // 99 sur 126 à 104 sur 132. Contrôle refait avec 200 graines : les 132 nœuds sont atteints.
-const NOEUDS_ATTEIGNABLES_MESURES = 104;
+// Mesure du 2026-12-30 : sept exercices de conjugaison ajoutés à la demande du parent. La mesure passe de
+// 104 sur 132 à 106 sur 139. Contrôle refait avec 200 graines : les 139 nœuds sont atteints.
+const NOEUDS_ATTEIGNABLES_MESURES = 106;
 
 /**
  * Graines fixes : la mesure ne doit pas dépendre du tirage. `composerSortie` départage les

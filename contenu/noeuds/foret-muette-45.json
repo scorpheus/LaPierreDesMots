@@ -1,0 +1,10 @@
+{
+  "id": "foret-muette-45",
+  "region": "foret-muette",
+  "ordre": 22,
+  "exercice": "foret-muette-bestiaire-etre-paires-01",
+  "prerequis": [
+    "foret-muette-44"
+  ],
+  "temps": "maitrise"
+}
