@@ -5,19 +5,19 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 
 ## Décision et demande active
 
-**30 décembre — le programme de CE1 en entier (T94, T95, T96), en ligne.** Source `be791e1`, version `cc93c9f4864a4d3c`,
-mode direct, vérifiée sur le vrai site. Une seule plaque de consigne dans
+**30 décembre — le programme de CE1 en entier (T94, T95, T96), en ligne.** Source `769c05a`, version `cf13189fed20a319`,
+vérifiée sur le vrai site. Une seule plaque de consigne dans
 tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
 [la proposition devenue construction](maths-programme-ce1-proposition-2026-12-30.md).
 - [x] plaque de consigne (`101a3b0`) ;
 - [x] neuf lieux et quinze chemins (`a955b3b`), base en version 18 ;
 - [x] sept exercices de conjugaison, 139 exercices ;
 - [x] accord du parent sur les mots ajoutés et les phrases, et sur la publication (« Mais ça me va, mais tu peux publish aussi ») ;
-- [~] vérification complète (30 déc., machine partagée avec une compilation Unreal) : 40 rouges. 19 étaient le compteur
+- [x] première vérification complète (30 déc., machine partagée avec une compilation Unreal) : 40 rouges. 19 étaient le compteur
   d'exercices écrit en dur (131, devenu 138), 3 la garde T94 qui visait un saut en phrases, 15 des délais dépassés ou
   des mesures sous charge. Tous corrigés ou rejoués verts, machine calme (56 et 26 cas), et les 138 exercices joués
   jusqu'à la récompense. Restent les 3 captures de référence du coloriage : l'étape est passée à droite de la consigne
-  (T94), leur remplacement attend l'accord du parent. `main` part ensuite sur GitHub ;
+  (T94) ; elles sont remplacées depuis, avec l'accord du parent ;
 - [x] coloriage et placement : la phrase est dans la plaque du haut (« donc corrige ») ;
 - [x] démarrage allégé : la Vallée est un morceau à part (`partage-vallee`, `client/vite.config.ts`), chargé avec son
   premier écran et gardé hors ligne. Poids initial : 229,4 Ko sur 250, contre 249,5 (mode LAN ; le site publié embarque la
