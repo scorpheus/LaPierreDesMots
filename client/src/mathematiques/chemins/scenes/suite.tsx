@@ -1,7 +1,7 @@
 /** Ce que la suite des six premiers lieux ajoute : casser une dizaine, ranger, lire un nombre, partager, mesurer. */
 import type { ReactElement } from 'react';
 import { BOUT_PLANCHE, CASSER, chiffresDe, colonneCasser, nombreEnLettres, texteMetres } from '@pierre/partage/mathematiques';
-import { BLEU, BLEU_CLAIR, Cellule, Cellules, Dessin, Etiquette, Fraction, GobiSurgit, JAUNE, OR, PECHE, Panneau, PlaceVide, TIRET, TRAIT, Tarte, Touchable, Txt, VERT, dernier, serie, useEtroit, variables, type ProprietesScene } from '../dessins.js';
+import { BLEU, BLEU_CLAIR, Cellule, Cellules, Dessin, Etiquette, Fraction, GobiSurgit, JAUNE, OR, PECHE, Panneau, PlaceVide, TIRET, TRAIT, Tarte, Touchable, Txt, VERT, dernier, imageTrain, serie, useEtroit, variables, type ProprietesScene } from '../dessins.js';
 
 const nombre = (n: number): string => (n >= 1000 ? `${String(Math.floor(n / 1000))} ${String(n % 1000).padStart(3, '0')}` : String(n));
 
@@ -30,18 +30,18 @@ export function SceneCasser({ e, poses, aide, reussi, cible, toucher }: Propriet
   );
 }
 
-/** Le train part quand les cinq wagons sont chargés. */
+/** Le train peint porte les nombres sur des pancartes. Il part quand les cinq wagons sont chargés. */
 export function SceneRanger({ e, poses, aide, reussi, gobi }: ProprietesScene<'ranger'>): ReactElement {
-  const n = e.nombres.length, roue = (x: number): ReactElement => <circle cx={x} cy="206" r="19" fill="#55606e" stroke={TRAIT} strokeWidth="5" />, restent = e.nombres.filter((v) => !poses.includes(v));
+  const n = e.nombres.length, restent = e.nombres.filter((v) => !poses.includes(v));
   const centaines = Math.max(...e.nombres) >= 100;
   return (
     <Dessin l={700} h={380} nom="Le train des nombres">
       <Panneau h={380} /><path d="M20 228H680" stroke="#7a5230" strokeWidth="10" strokeLinecap="round" />
       <Txt x={176} y={62} t={30}>petit</Txt><path d="M232 62H556M540 48l18 14-18 14" fill="none" stroke={TRAIT} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><Txt x={618} y={62} t={30}>grand</Txt>
       <g className={reussi ? 'chemin-train' : undefined} style={variables({ '--dx': '-14px' })}>
-        <path d="M24 196V116H58V66H112V196Z" fill="#e4342b" stroke={TRAIT} strokeWidth="5" strokeLinejoin="round" />{reussi ? <image href={gobi} x="54" y="72" width="60" height="60" /> : <rect x="66" y="80" width="34" height="32" rx="5" fill="#cfeafa" stroke={TRAIT} strokeWidth="4" />}{roue(48)}{roue(94)}
-        {serie(n, (i) => { const x = 122 + i * 113, v = poses[i]; return <g key={i}>{v !== undefined ? <g className={i === poses.length - 1 ? 'chemin-arrive' : undefined}><rect x={x} y="100" width="104" height="96" rx="12" fill={VERT} stroke={TRAIT} strokeWidth="5" /><Txt x={x + 52} y={150} t={v >= 1000 ? 38 : 46}>{nombre(v)}</Txt></g>
-          : i === poses.length ? <PlaceVide x={x} y={100} l={104} h={96} r={12} /> : <rect x={x} y="100" width="104" height="96" rx="12" fill="#fff" stroke="#8e97a8" strokeWidth="5" />}{roue(x + 26)}{roue(x + 78)}</g>; })}
+        <image href={imageTrain('locomotive')} x="4" y="161" width="120" height="64" />{reussi ? <image href={gobi} x="34" y="112" width="60" height="60" /> : null}
+        {serie(n, (i) => { const x = 122 + i * 113, v = poses[i]; return <g key={i}><image href={imageTrain('wagon')} x={x - 4} y="178" width="112" height="47" />{v !== undefined ? <g className={i === poses.length - 1 ? 'chemin-arrive' : undefined}><rect x={x} y="92" width="104" height="92" rx="12" fill={VERT} stroke={TRAIT} strokeWidth="5" /><Txt x={x + 52} y={140} t={v >= 1000 ? 38 : 46}>{nombre(v)}</Txt></g>
+          : i === poses.length ? <PlaceVide x={x} y={92} l={104} h={92} r={12} /> : <rect x={x} y="92" width="104" height="92" rx="12" fill="#fff" stroke="#8e97a8" strokeWidth="5" />}</g>; })}
       </g>
       {aide === 0 ? <path d="M40 300q30-26 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" fill="none" stroke="#8fc07a" strokeWidth="14" strokeLinecap="round" />
         : restent.map((v, i) => { const p = v >= 1000 ? 4 : centaines ? 3 : 2, texte = String(v).padStart(p, ' '), fort = centaines && v < 100 ? 0 : v >= 1000 ? 2 : 1;

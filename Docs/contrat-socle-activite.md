@@ -69,7 +69,7 @@ l'étape en cours, pas sur la page.
 | S1 | **Ce qu'il faut regarder et ce qu'il faut toucher pour l'étape en cours tiennent ensemble à l'écran** : consigne, scène utile, pièces ou choix, bouton d'action | rien de tout cela hors écran à l'ouverture de l'étape |
 | S2 | Défilement de page **seulement s'il y a besoin** | **0 px** aux formats tablette et PC du § 2 ; toléré sur téléphone, avec une disposition adaptée (scène puis choix, empilés) |
 | S3 | Cibles tactiles | ≥ 64 px (R16, inchangé) |
-| S4 | Images de contenu | côté ≥ 96 px (proposé) ; sauf, sur tablette et PC, le lapin, le hibou et le renard du tri et la luciole d'« éclair », qui sont du décor (décision du parent, 24 déc. 2026) |
+| S4 | Images de contenu | côté ≥ 96 px (proposé) ; sauf, sur tablette et PC, le lapin, le hibou et le renard du tri et la luciole d'« éclair », qui sont du décor (décision du parent, 24 déc. 2026). La locomotive, les wagons et les caisses du Volcan aussi, posés en fond : l'enfant y lit l'étiquette, il n'a pas à les reconnaître (point soumis au parent le 31 déc., réponse « Tu peux tout améliorer ») |
 | S5 | Gobi visible, lisible, **au stade du profil** | dessin ≥ 96 px (proposé), `data-stade-gobi` = stade du monde |
 | S6 | Compagnon de la sortie affiché | `data-compagnon` = compagnon de la sortie |
 | S7 | Consigne écoutable | un `[data-clip]` non nul |

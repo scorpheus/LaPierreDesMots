@@ -18,7 +18,7 @@ import { lireMonde, urlAsset } from '../api/client.js';
 import { PortraitDeGobi } from '../composants/Gobi.js';
 import { useEtatJeu, useServices } from '../etat/services.js';
 import { TexteColore } from '../lecture/TexteColore.js';
-import { CREUX_PIERRE, LIEUX_CARTE, PIERRE_CARTE } from '../monde/carte/modele.js';
+import { LIEUX_CARTE } from '../monde/carte/modele.js';
 import { eclatDeRegion } from '../monde/eclats.js';
 import { IMAGE_CAMPEMENT_COUCHE, IMAGE_CAMPEMENT_DEBOUT } from '../monde/campement/decor.js';
 import { IMAGE_MONDE_COULEURS, IMAGE_PIERRE_BRISEE, IMAGE_TROIS_MOTS } from '../monde/images-monde.js';
@@ -36,6 +36,9 @@ const MORCEAU: Readonly<Record<MotAReparer['mot'], Readonly<{ readonly regard: n
   oiseau: { regard: 0.59, fenetre: 'radial-gradient(ellipse 15% 23% at 59% 22%, #000 66%, transparent 100%)' },
   maison: { regard: 0.81, fenetre: 'radial-gradient(ellipse 28% 34% at 81% 57%, #000 72%, transparent 100%)' }
 };
+
+/** Où brillent les six Éclats, en pour cent de la Pierre, du côté de leur lieu sur la carte. Tous tiennent à l'écran, téléphone compris. */
+const AUTOUR_DE_LA_PIERRE: readonly (readonly [number, number])[] = [[-12, 4], [112, 86], [124, 45], [112, 4], [-12, 86], [-24, 45]];
 
 export interface ProprietesEcranOuverture {
   /** Injectée par les tests ; chargée depuis `contenu/monde/ouverture.json` sinon. */
@@ -130,26 +133,25 @@ function Recit({ tableau, rang, texte, geste = null, surSuite = null, libelleSui
   </section>;
 }
 
-/** 1. La Pierre se brise sous le doigt : les couleurs s'en vont, les Éclats s'envolent. */
+/** 1. La Pierre est déjà brisée, un vent gris est passé. L'enfant la touche : elle brille, et les six Éclats répondent de loin (T104). */
 function ScenePierre({ tableau, rang, surSuite }: ProprietesScene): ReactElement {
   const { retour } = useServices();
-  const [brisee, fixerBrisee] = useState(false);
+  const [aidee, fixerAidee] = useState(false);
   return <>
-    <div className="ouverture-toile ouverture-toile--pierre" data-brisee={brisee ? 'oui' : 'non'}>
+    <div className="ouverture-toile ouverture-toile--pierre" data-aidee={aidee ? 'oui' : 'non'}>
       <div className="ouverture-pierre__image" data-cadre="carte" data-gris="oui" style={{ backgroundImage: image(IMAGE_MONDE_COULEURS) }} />
+      <div className="ouverture-pierre__image ouverture-couleurs" data-cadre="carte" data-visible={aidee ? 'oui' : 'non'} style={{ backgroundImage: image(IMAGE_MONDE_COULEURS) }} />
       <div className="ouverture-pierre__image" data-cadre="pierre" style={{ backgroundImage: image(IMAGE_PIERRE_BRISEE) }} />
-      <div className="ouverture-pierre__image ouverture-couleurs" data-cadre="carte" data-visible={brisee ? 'non' : 'oui'} style={{ backgroundImage: image(IMAGE_MONDE_COULEURS) }} />
       <div className="ouverture-pierre__prise">
-        {LIEUX_CARTE.map((lieu, creux) => <img key={String(lieu.code)} src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} className="ouverture-pierre__eclat"
+        {LIEUX_CARTE.map((lieu, rang) => <img key={String(lieu.code)} src={urlAsset(eclatDeRegion(String(lieu.code)).asset)} alt="" draggable={false} className="ouverture-pierre__eclat"
           style={enStyle({
-            left: `${String(50 + (CREUX_PIERRE[creux]![0] / PIERRE_CARTE.taille[0]) * 100)}%`, top: `${String(50 + (CREUX_PIERRE[creux]![1] / PIERRE_CARTE.taille[1]) * 100)}%`,
-            '--dx': String((lieu.rond[0] - PIERRE_CARTE.centre[0]) * 1.7), '--dy': String((lieu.rond[1] - PIERRE_CARTE.centre[1]) * 1.7)
+            left: `${String(AUTOUR_DE_LA_PIERRE[rang]![0])}%`, top: `${String(AUTOUR_DE_LA_PIERRE[rang]![1])}%`
           })} />)}
-        {brisee ? null : <button type="button" className="ouverture-toucher" style={{ minBlockSize: 'var(--cible-min)' }} data-toucher="pierre" aria-label="Toucher la Pierre"
-          onClick={() => { fixerBrisee(true); void retour.palierFranchi('rare'); }} />}
+        {aidee ? null : <button type="button" className="ouverture-toucher" style={{ minBlockSize: 'var(--cible-min)' }} data-toucher="pierre" aria-label="Toucher la Pierre"
+          onClick={() => { fixerAidee(true); void retour.palierFranchi('rare'); }} />}
       </div>
     </div>
-    <Recit tableau={tableau} rang={rang} texte={brisee ? tableau.apres : tableau.texte} geste={brisee ? null : tableau.geste} surSuite={brisee ? surSuite : null} />
+    <Recit tableau={tableau} rang={rang} texte={aidee ? tableau.apres : tableau.texte} geste={aidee ? null : tableau.geste} surSuite={aidee ? surSuite : null} />
   </>;
 }
 

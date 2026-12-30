@@ -1,12 +1,12 @@
 {
-  "$commentaire": "L’histoire du début (T70, 23 déc. 2026 ; maquette « histoire » validée par le parent, « À changer : rien »). Trois scènes où l’enfant touche : la Pierre se brise sous son doigt, il répare trois mots et les couleurs reviennent, il dit bonjour à Gobi et part à la Clairière. Elle répond toujours au constat de D35, « je n’ai pas compris la phrase “le monde t’attend en gris” » : la perte (« Crac ! ») ouvre tout de suite sur ce que l’enfant peut faire. `texte` se lit en arrivant, `geste` dit quoi toucher, `apres` se lit une fois le geste fait, `suite` est le bouton. `ordre` est l’ordre d’affichage des syllabes : il change d’un mot à l’autre pour que la bonne ne soit pas toujours du même côté. Mots relus au lexique CE1 ou validés dans la maquette.",
+  "$commentaire": "L’histoire du début (T70, 23 déc. 2026 ; maquette « histoire » validée par le parent, « À changer : rien »). Trois scènes où l’enfant touche : la Pierre est déjà brisée quand il arrive et il l’aide (T104, 31 déc. 2026, le parent : « c’est carrément de sa faute. Il faut trouver une autre idee »), il répare trois mots et les couleurs reviennent, il dit bonjour à Gobi et part à la Clairière. Elle répond toujours au constat de D35, « je n’ai pas compris la phrase “le monde t’attend en gris” » : la perte (« un vent gris est passé ») ouvre tout de suite sur ce que l’enfant peut faire. `texte` se lit en arrivant, `geste` dit quoi toucher, `apres` se lit une fois le geste fait, `suite` est le bouton. `ordre` est l’ordre d’affichage des syllabes : il change d’un mot à l’autre pour que la bonne ne soit pas toujours du même côté. Mots relus au lexique CE1 ou validés dans la maquette.",
   "passableDesMs": 0,
   "tableaux": [
     {
       "code": "pierre",
-      "texte": "Voici la Pierre des Mots. Elle garde tous les mots du monde.",
+      "texte": "Voici la Pierre des Mots. Un vent gris l’a brisée, mais toi, tu peux l’aider !",
       "geste": "Touche la Pierre.",
-      "apres": "Crac ! La Pierre s’est brisée. Les mots sont partis, et les couleurs aussi.",
+      "apres": "Regarde, elle brille encore ! Elle a besoin de toi pour retrouver ses mots.",
       "suite": "Que faire ?",
       "cleAudio": "ouverture/pierre"
     },

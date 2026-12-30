@@ -225,7 +225,7 @@ export function MoteurAssemble(
             data-fusion={enCours ? 'oui' : 'non'}
             data-restantes={String(restantes.length)}
             data-sans-dessin={consigne === null || aUnDessin(consigne.mot) ? 'non' : 'oui'}
-            style={{ '--pas': ecart.pas, '--largeur': ecart.largeur, '--hauteur': lieu.hauteur } as CSSProperties}
+            style={{ '--pas': ecart.pas, '--largeur': ecart.largeur, '--hauteur': lieu.hauteur, ...(lieu.locomotive === true ? { '--wagon': `url("${urlAsset('assets/decoupes/wagon.webp')}")` } : {}) } as CSSProperties}
           >
             {lieu.locomotive === true ? <span className="assemble-locomotive" aria-hidden="true" style={{ backgroundImage: `url("${urlAsset('assets/decoupes/locomotive.webp')}")` }} /> : null}
             {consigne?.debut === undefined ? null : (

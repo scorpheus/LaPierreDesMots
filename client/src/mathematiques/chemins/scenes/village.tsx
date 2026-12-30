@@ -4,6 +4,7 @@ import {
   COLONNES_PLAN, COMMENT, DEPART_PROGRAMME, EN_ROUTE, ORDRES_MAX, QUI_VIENT, RANGEES_PLAN, chiffresDe, estUnMur, placeDeLaMaison, plusCourtProgramme, suivreProgramme,
   type ExerciceDe, type LieuDuPlan,
 } from '@pierre/partage/mathematiques';
+import { urlAsset } from '../../../api/client.js';
 import { useEtatJeu } from '../../../etat/services.js';
 import { BLEU, BLEU_CLAIR, Cellules, Dessin, Etiquette, GobiSurgit, Image, PARCHEMIN, PECHE, Panneau, TRAIT, Touchable, Txt, VERT, dernier, imageChemin, serie, useEtroit, type ProprietesScene } from '../dessins.js';
 import { BoutonReponse, type ProprietesReserve } from '../reserves.js';
@@ -15,8 +16,8 @@ function Maison({ toit = '#e4342b', allumee = false }: { readonly toit?: string;
 const LIEUX: Readonly<Record<LieuDuPlan, readonly [nom: string, dessin: ReactElement]>> = {
   arbre: ['L’arbre', <><rect x="-9" y="8" width="18" height="34" fill="#7a5230" {...plein} /><circle cy="-14" r="34" fill="#2fae4e" {...plein} /></>],
   école: ['L’école', <><path d="M-52 40V-8H52V40Z" fill="#ffd9b0" {...plein} /><path d="M-60 -8L0 -40L60 -8Z" fill="#1c7fc0" {...plein} /><path d="M0 -40V-58H24L16 -51L24 -44H0" fill="#e4342b" {...plein} /><rect x="-10" y="12" width="20" height="28" fill="#7a5230" /><path d="M-38 6h14v14h-14zM24 6h14v14H24z" fill="#cfeafa" stroke={TRAIT} strokeWidth="3" /></>],
-  pont: ['Le pont', <><path d="M-60 30Q-30 16 0 30T60 30V44H-60Z" fill="#6ec3d8" {...plein} /><path d="M-58 14V-8Q0 -56 58 -8V14H36Q30 -14 0 -16Q-30 -14 -36 14Z" fill="#aab4be" {...plein} /></>],
-  moulin: ['Le moulin', <><path d="M-24 42L-16 -16H16L24 42Z" fill="#fff6e3" {...plein} /><path d="M-20 -16L0 -34L20 -16Z" fill="#8b5cf6" {...plein} /><path d="M-34 -48L34 12M34 -48L-34 12" stroke="#7a5230" strokeWidth="8" strokeLinecap="round" /><circle cy="-18" r="6" fill={TRAIT} /></>],
+  pont: ['Le pont', <image href={urlAsset('assets/decoupes/pont.webp')} x="-60" y="-20" width="120" height="54" />],
+  moulin: ['Le moulin', <image href={urlAsset('assets/decoupes/moulin.webp')} x="-36" y="-54" width="72" height="98" />],
 };
 const TOITS = ['#ff5d8f', '#f5821f', '#8b5cf6', '#e4342b', '#3ddc97', '#2fa8e0', '#ffc93c', '#c8583a', '#5d6b7a'] as const;
 

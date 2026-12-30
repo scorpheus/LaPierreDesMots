@@ -1,7 +1,7 @@
 /** L'horloge : lire l'heure, régler les aiguilles, trouver l'heure d'arrivée. */
 import type { ReactElement } from 'react';
 import { texteDuree, texteHeure } from '@pierre/partage/mathematiques';
-import { Aiguille, Aiguilles, BLEU, BLEU_CLAIR, Cadran, Dessin, Etiquette, JAUNE, OR, PARCHEMIN, Panneau, Secteur, TIRET, TRAIT, Touchable, Txt, dernier, surCercle, variables, type ProprietesScene } from '../dessins.js';
+import { Aiguille, Aiguilles, BLEU, BLEU_CLAIR, Cadran, Dessin, Etiquette, JAUNE, OR, PARCHEMIN, Panneau, Secteur, TIRET, TRAIT, Touchable, Txt, dernier, imageTrain, surCercle, variables, type ProprietesScene } from '../dessins.js';
 
 const AMBRE = '#e8740c';
 
@@ -58,8 +58,7 @@ export function SceneVoyage({ e, essai, aide, reussi }: ProprietesScene<'voyage'
       <path d="M20 372H680" stroke={TRAIT} strokeWidth="7" /><path d="M30 384H672" stroke="#8a5a2b" strokeWidth="9" strokeDasharray="12 16" />
       <g stroke={TRAIT} strokeWidth="5" strokeLinejoin="round"><path d="M548 368V312L592 278L636 312V368Z" fill="#fff" /><path d="M536 316L592 270L648 316Z" fill="#c8583a" /><rect x="580" y="330" width="26" height="38" fill="#8a5a2b" /></g>
       <g className={duree === null ? undefined : reussi ? 'chemin-train' : 'chemin-train chemin-train--revient'} style={variables({ '--dx': `${String(duree === null ? 0 : Math.min(500, 372 * duree / e.duree))}px` })} stroke={TRAIT} strokeWidth="5">
-        <rect x="36" y="318" width="46" height="36" rx="6" fill="#ffc93c" /><rect x="88" y="296" width="36" height="58" rx="6" fill="#2fa8e0" /><rect x="122" y="318" width="42" height="36" rx="8" fill="#2fa8e0" /><path d="M148 318V300" />
-        {[50, 72, 104, 146].map((x) => <circle key={x} cx={x} cy="360" r="10" fill="#fff" />)}
+        <image href={imageTrain('wagon')} x="2" y="338" width="78" height="33" /><image href={imageTrain('locomotive')} width="92" height="49" transform="translate(166 322) scale(-1 1)" />
       </g>
     </Dessin>
   );

@@ -44,6 +44,8 @@ export const serie = <T,>(n: number, f: (rang: number) => T): T[] => Array.from(
 export const variables = (v: Readonly<Record<`--${string}`, string>>): CSSProperties => v as CSSProperties;
 
 export const imageChemin = (nom: string): string => urlAsset(`assets/mathematiques/chemins/${nom}.webp`);
+/** Le train peint du jeu de lecture : la locomotive regarde à gauche. */
+export const imageTrain = (nom: 'locomotive' | 'wagon'): string => urlAsset(`assets/decoupes/${nom}.webp`);
 export const cheminDuPaysage = (chemin: CodeChemin): string => `assets/mathematiques/chemins/${lieuDuChemin(chemin)}.webp`;
 export const imagePaysage = (chemin: CodeChemin): string => urlAsset(cheminDuPaysage(chemin));
 const OBJETS = ['bille', 'carotte', 'cartable', 'citron', 'pain', 'pomme-panier', 'quille', 'raisin', 'salade', 'tomate'] as const;

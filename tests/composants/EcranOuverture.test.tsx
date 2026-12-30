@@ -169,13 +169,15 @@ describe('l’histoire se fait en trois scènes, et chaque scène attend le doig
     expect(suite()?.textContent).toBe(lie(gobi!.suite));
   });
 
-  it('la Pierre touchée se brise : les couleurs partent, les Éclats s’envolent', () => {
+  it('la Pierre est déjà brisée quand l’enfant arrive ; il la touche, elle brille et les Éclats répondent (T104)', () => {
     monter({ sequence: SEQUENCE });
     const couleurs = (): string | null => document.querySelector('.ouverture-toile--pierre .ouverture-couleurs')!.getAttribute('data-visible');
-    expect([couleurs(), document.querySelectorAll('.ouverture-pierre__eclat').length]).toEqual(['oui', 6]);
+    const aidee = (): string | null => document.querySelector('[data-aidee]')!.getAttribute('data-aidee');
+    expect(phrase(), 'ce n’est pas l’enfant qui la casse').toContain('brisée');
+    expect([couleurs(), aidee(), document.querySelectorAll('.ouverture-pierre__eclat').length]).toEqual(['non', 'non', 6]);
     toucher('pierre');
-    expect(couleurs()).toBe('non');
-    expect(document.querySelector('[data-brisee]')?.getAttribute('data-brisee')).toBe('oui');
+    expect([couleurs(), aidee()]).toEqual(['oui', 'oui']);
+    expect(phrase(), 'son geste n’a rien abîmé').not.toMatch(/bris|Crac/u);
     expect(document.querySelector('[data-toucher="pierre"]')).toBeNull();
   });
 

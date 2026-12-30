@@ -38,14 +38,18 @@
 .ouverture-pierre__image { position: absolute; background-repeat: no-repeat; }
 /* `modele.ts` : la Pierre est en (596, 444) d'un dessin de 1200 × 800, et mesure 280 × 190. */
 .ouverture-pierre__image[data-cadre='carte'] { inline-size: var(--l); block-size: calc(var(--l) * 2 / 3); inset: calc(var(--cy) - var(--l) * .37) auto auto calc(50% - var(--l) * .4967); background-size: 100% 100%; }
-/* La Pierre fendue recouvre celle du monde, à la même taille ; son herbe se fond dans le gris. */
-.ouverture-pierre__image[data-cadre='pierre'] { --c: calc(var(--l) * .307); inline-size: var(--c); block-size: var(--c); inset: calc(var(--cy) - var(--c) * .455) auto auto calc(50% - var(--c) * .505); background-size: 100% 100%; mask-image: radial-gradient(ellipse 50% 46% at 50% 50%, #000 80%, transparent 100%); filter: grayscale(.55) brightness(1.05); }
+/* La couleur ne revient d'abord qu'autour de la Pierre : le reste du monde attend. */
+.ouverture-pierre__image.ouverture-couleurs { mask-image: radial-gradient(ellipse 24% 27% at 49.67% 55.5%, #000 45%, transparent 100%); }
+/* La Pierre fendue recouvre celle du monde, à la même taille. */
+.ouverture-pierre__image[data-cadre='pierre'] { --c: calc(var(--l) * .307); inline-size: var(--c); block-size: var(--c); inset: calc(var(--cy) - var(--c) * .455) auto auto calc(50% - var(--c) * .505); background-size: 100% 100%; mask-image: radial-gradient(ellipse 41% 32% at 50% 50%, #000 88%, transparent 100%); filter: grayscale(1) brightness(.92); transition: filter 1.4s ease; }
+[data-aidee='oui'] .ouverture-pierre__image[data-cadre='pierre'] { filter: grayscale(0) brightness(1.14) saturate(1.25); }
 .ouverture-pierre__prise { position: absolute; inset: var(--cy) auto auto 50%; inline-size: calc(var(--l) * .2333); block-size: calc(var(--l) * .1583); transform: translate(-50%, -50%); }
 .ouverture-toucher { position: absolute; inset: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
 .ouverture-toucher::after { content: ''; position: absolute; inset: -3%; border: max(12 * var(--u), 5px) solid var(--soleil); border-radius: 50%; animation: ouverture-onde 1.7s ease-out infinite; }
 @keyframes ouverture-onde { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
-.ouverture-pierre__eclat { position: absolute; inline-size: 15%; transform: translate(-50%, -50%); transition: transform 1.8s cubic-bezier(.3, 0, .7, 1), opacity 1.8s; pointer-events: none; }
-[data-brisee='oui'] .ouverture-pierre__eclat { opacity: 0; transform: translate(calc(-50% + var(--dx) * var(--u)), calc(-50% + var(--dy) * var(--u))) scale(.7); }
+.ouverture-pierre__eclat { position: absolute; inline-size: 15%; opacity: 0; transform: translate(-50%, -50%) scale(.3); transition: transform .9s cubic-bezier(.3, 0, .3, 1.4) .7s, opacity .9s ease .7s; filter: drop-shadow(0 0 calc(16 * var(--u)) #ffe9a8); pointer-events: none; }
+/* Les six Éclats répondent, chacun du côté de son lieu. */
+[data-aidee='oui'] .ouverture-pierre__eclat { opacity: 1; transform: translate(-50%, -50%); }
 
 /* ── 2. Les trois mots : le dessin glisse vers celui qu'on répare ── */
 .ouverture-plan { --plan-l: max(100cqw, 150cqh); position: absolute; inset-block-start: calc((100cqh - var(--plan-l) * 2 / 3) / 2); inset-inline-start: 0; inline-size: var(--plan-l); aspect-ratio: 3 / 2; transform: translateX(clamp(100cqw - var(--plan-l), 50cqw - var(--regard) * var(--plan-l), 0px)); transition: transform 1.4s ease; }

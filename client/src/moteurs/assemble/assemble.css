@@ -84,46 +84,31 @@ span.assemble-case { cursor: default; }
   box-shadow: inset 0 0 0 7px #b98a58, 0 7px 0 #6d4a2b, 0 7px 0 3px var(--trait);
 }
 
-/* Les wagons : une caisse, deux roues, un crochet. */
-[data-forme='wagon'] .assemble-place { position: relative; }
+/* Les wagons : la syllabe est une pancarte, dressée dans le wagon peint. */
+[data-forme='wagon'] .assemble-place { position: relative; isolation: isolate; }
 [data-forme='wagon'] .assemble-case { border-radius: 10px 10px 4px 4px; }
 [data-forme='wagon'] .assemble-case[data-pleine='non'] { border-color: var(--trait); background: rgb(255 255 255 / 60%); }
 [data-forme='wagon'] .assemble-case[data-pleine='non'][data-appelle='oui'] { background: rgb(255 201 60 / 65%); }
 [data-forme='wagon'] .assemble-case[data-pleine='oui'] { box-shadow: inset 0 0 0 6px #6fa39d; }
 [data-forme='wagon'] .assemble-place:nth-child(odd) .assemble-case[data-pleine='oui'] { box-shadow: inset 0 0 0 6px #d8705c; }
-[data-forme='wagon'] .assemble-case::before,
-[data-forme='wagon'] .assemble-case::after {
-  content: '';
-  position: absolute;
-  inset-block-end: -15px;
-  box-sizing: border-box;
-  inline-size: 22px;
-  block-size: 22px;
-  border: 4px solid var(--trait);
-  border-radius: 50%;
-  background: #c9483a;
-}
-[data-forme='wagon'] .assemble-case::before { inset-inline-start: 12%; }
-[data-forme='wagon'] .assemble-case::after { inset-inline-end: 12%; }
-/* Le crochet qui relie chaque wagon à ce qui le tire. */
 [data-forme='wagon'] .assemble-place::before {
   content: '';
   position: absolute;
-  inset-inline-start: -6px;
-  inset-block-end: 14%;
-  inline-size: 16px;
-  block-size: 6px;
-  border-radius: 3px;
-  background: var(--trait);
+  z-index: -1;
+  inset-inline: -7%;
+  inset-block-end: -18px;
+  aspect-ratio: 560 / 237;
+  background: var(--wagon) 0 0 / 100% 100%;
 }
 
 .assemble-locomotive {
   flex: none;
   align-self: flex-end;
-  inline-size: max(72px, 15cqi);
+  /* Aussi haute que ses wagons quand la scène est large ; la place des syllabes passe d'abord. */
+  inline-size: max(84px, 23cqi);
   aspect-ratio: 560 / 299;
   background-size: 100% 100%;
-  margin-block-end: -15px;
+  margin-block-end: -18px;
 }
 
 /* Les cases creusées dans le bois de l'enseigne. */
@@ -167,8 +152,6 @@ span.assemble-case { cursor: default; }
 [data-forme][data-fusion='oui'] .assemble-case { box-shadow: 0 0 22px rgb(255 228 92 / 90%); }
 [data-forme][data-fusion='oui'] .assemble-place { z-index: 0; }
 [data-fusion='oui'][data-sans-dessin='oui'] { scale: 1.35; transition: scale 260ms ease-out; }
-/* Un seul long wagon : le crochet et les roues du milieu s'en vont. */
-[data-fusion='oui'] .assemble-place + .assemble-place::before { display: none; }
 
 .assemble-chose { pointer-events: none; }
 .assemble-chose[data-chose='cachee'] { visibility: hidden; }

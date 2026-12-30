@@ -20,8 +20,8 @@
 | Le coffre | treize trésors de maths | `tresors-1` à `tresors-3`, `ma-pieces` (lanterne) |
 | La cuisine | livre, étagère | `ma-village` |
 
-Sans image nouvelle : les trains (« Range les nombres », le voyage, les wagons de syllabes) reprennent la locomotive et le wagon déjà
-peints, les billes `objet-bille`, le pont et le moulin du plan leurs dessins de mots.
+Sans image nouvelle, fait le 31 décembre : les trains (« Range les nombres », le voyage, les wagons de syllabes) et le pont et le moulin du plan.
+Les billes restent tracées : elles ont cinq couleurs, l'image n'en a qu'une.
 
 ## Ce qui reste tracé
 
@@ -46,7 +46,7 @@ Les 48 décors d'exercice, les neuf de maths et la carte ont été regardés. Di
 | `marais-poissons` | deux poissons qui ne se pêchent pas |
 | `cite-theatre-ombres` | un oiseau sur l'écran, quelle que soit l'histoire |
 
-Sans image nouvelle : le bandeau de la Cité montre une enseigne vide, il peut se recouper dans `cite-banniere`.
+Sans image nouvelle : le bandeau de la Cité montrait une enseigne vide, il est recoupé dans `cite-banniere` (31 déc.).
 
 ## L'histoire du début
 
@@ -57,10 +57,12 @@ Aujourd'hui l'enfant touche la Pierre et elle casse (« Crac ! »). Trois idées
 2. **La Pierre endormie.** Plus personne ne lisait les mots, elle s'est endormie et fendue toute seule. L'enfant la réveille.
 3. **L'œuf de Gobi.** La Pierre s'ouvre exprès pour laisser sortir l'œuf de Gobi. Joyeux, mais il faut alors expliquer le gris autrement.
 
-Textes proposés pour la première, à valider :
+**Choisie et écrite le 31 décembre.** Textes en jeu (`contenu/monde/ouverture.json`) :
 
-- en arrivant : « Voici la Pierre des Mots. Un vent gris est passé, et elle s'est brisée. »
-- le geste : « Touche la Pierre pour l'aider. »
+- en arrivant : « Voici la Pierre des Mots. Un vent gris l'a brisée, mais toi, tu peux l'aider ! »
+- le geste : « Touche la Pierre. »
 - après : « Regarde, elle brille encore ! Elle a besoin de toi pour retrouver ses mots. »
+
+La première phrase a changé depuis la proposition : la garde C7 demande qu'une perte dise aussitôt ce que l'enfant peut faire.
 
 Les deux scènes suivantes (réparer trois mots, dire bonjour à Gobi) ne changent pas.
