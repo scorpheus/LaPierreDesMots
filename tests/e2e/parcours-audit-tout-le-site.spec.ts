@@ -202,7 +202,8 @@ test.describe('QA — réactions des commandes inventoriées', () => {
           if (ecran.attendu === 'dashboard') {
             // Valider un brouillon retire son bouton Rejeter : une simple navigation
             // ne remet pas les données à neuf pour explorer cette autre branche.
-            await page.goto('/');
+            // Et la page a fini d'interroger l'ancien serveur : sinon, elle demandait l'ancien profil au neuf.
+            await page.goto('/', { waitUntil: 'networkidle' });
             await serveurIsole.reinitialiser();
           }
           const noeud = /^noeud\/(\S+)/u.exec(ecran.nom)?.[1];

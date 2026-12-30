@@ -25,6 +25,9 @@ tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
 - [x] serveur du PC : `contenu/` se range une seule fois, au démarrage. Avant, chaque `POST /sortie` simultané relisait
   les 340 fichiers un par un : 10 à 11 s dans les traces, machine chargée. Cinq départs ensemble : 6 ms, machine calme
   (`tests/api/depot-contenu-disque.test.ts`). Le site publié n'est pas concerné, il embarque son contenu ;
+- [~] vérification de `f91976d` : 4 846 tests, 341 contrôles d'affichage et 884 parcours sur 886 verts. Les deux autres,
+  rejoués quatre fois, passent : une connexion refusée par Windows, et l'audit de la zone parent qui changeait de
+  serveur page ouverte (corrigé). Les 3 captures du coloriage attendent l'accord du parent ;
 - [ ] 32 images à faire par le parent, sur la page des prompts : 5 cristaux, 3 décors de chemins, 21 mots, 3 objets ;
 - [ ] retours du parent après essai ;
 - [ ] trois décors à peindre (`besoins-images.md` § 6).
