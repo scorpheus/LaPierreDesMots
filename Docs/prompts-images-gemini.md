@@ -1018,3 +1018,271 @@ Le train des syllabes et le tri dans les wagons.
 ```text
 A picture sheet of three separate drawings, one above the other in three rows, each one centred in its own row, with a wide empty white space between the rows so that they never touch. Top row: a small friendly old steam locomotive seen exactly from the side, facing LEFT, dark blue-grey body, red wheels and red cab roof, one round yellow lamp at the front, no smoke. Middle row: one open wooden goods wagon of the same train, seen exactly from the side, two wheels, wide and low, empty, its wooden side completely plain. Bottom row: one simple square wooden crate seen exactly from the front, plain planks. Each one is whole, with nothing cut off by the edge of the picture. No rails, no scenery, no ground, no shadow on the ground, no frame lines. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
 ```
+
+# Les 32 images demandées le 30 déc. 2026
+
+Paysages à reprendre, puis dessins encore au trait. Les paysages partent d’une image à joindre (celle du dépôt, nommée par le fichier sans `-2`).
+
+## Les paysages à reprendre (10)
+
+### La carte du monde (`monde-couleurs-2`)
+
+La Cité était un désert, le Marais une plage.
+
+```text
+Edit the attached picture. Only two places change. 1. On the left, the orange desert with its rocks, ruins and cactus becomes a small old town of pale stone houses with blue slate roofs, two pointed towers and a paved square, on soft green ground. 2. On the right, the turquoise lagoon with palm trees becomes a calm green pond with tall reeds, cattails, lily pads and a small wooden pontoon, no palm tree and no beach. Everything else stays exactly the same and at exactly the same place: the round carved stone in the middle, the volcano, the violet crystals, the violet forest, the mill and its river, the paths and the sky. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### L’étang aux nénuphars (`marais-nenuphars-2`)
+
+Des feuilles peintes gênent celles du jeu.
+
+```text
+Edit the attached picture. Remove the three lily pads and the frog, and paint calm open water in their place. The reeds on the left, the dragonfly, the far trees and the small green bank on the right stay. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### La coulée de lave (`volcan-coulee-2`)
+
+La lave est un aplat orange posé par le code.
+
+```text
+Edit the attached picture. Remove all the round flat stones. Add a wide calm river of glowing orange lava that starts at the top of the volcano, comes down and gets wider until it fills most of the bottom of the picture, with soft darker crusts and a warm light on its edges. Leave a strip of grey rock on the left edge and on the right edge. Cosy and magical, not frightening. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### Le passage des Galeries (`galeries-passage-2`)
+
+On est dehors, alors que les Galeries sont des grottes.
+
+```text
+Edit the attached picture. Turn this open-air path into a wide passage inside a friendly blue cave: rock walls and a high rock ceiling instead of the sky and the trees, blue and violet crystals that give a soft light, a few small plants, the same lantern on the left and the same two little streams. Remove the three flat stones on the path and leave the path empty. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### Le train du volcan (`volcan-train-2`)
+
+Un train est déjà peint derrière celui du jeu.
+
+```text
+Edit the attached picture. Remove the train and its wagons completely. Keep the tunnel. The rails now come out of the tunnel, turn, and cross the whole lower part of the picture in a straight horizontal line, empty, about one quarter of the height above the bottom edge. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### Les paniers (`clairiere-paniers-2`)
+
+La table est coupée net, le dessin est plus plat que les autres.
+
+```text
+Edit the attached picture. Repaint the picture with the same rich detail as a storybook page: real grass, flowers, bark and leaves with light and shade. Replace the flat white table by a picnic blanket laid on the grass, with soft folds and a natural edge. The green basket on the left and the dark blue basket on the right keep exactly their place, their size and their colour, and are empty. Remove the apple, the pear, the plum and the bowl, and leave the blanket empty between the two baskets. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### Le collier (`clairiere-collier-2`)
+
+Des perles peintes se voient sous celles du mot.
+
+```text
+Edit the attached picture. Remove the three beads and leave the empty string lying in the grass, at the same place, well visible from left to right. The open wooden box stays. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### Les grenouilles (`marais-grenouilles-2`)
+
+Deux petites grenouilles de trop : on croit devoir les nourrir.
+
+```text
+Edit the attached picture. Remove the two small frogs, the one on the stone at the bottom and the one on the right bank. The two big lily pads, the stones, the reeds and the dragonfly stay exactly where they are. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### Sous l’eau (`marais-poissons-2`)
+
+Deux poissons peints ne se pêchent pas.
+
+```text
+Edit the attached picture. Remove the two fish and paint clear water in their place. The water lily, the plants, the bubbles and the stones stay. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+### Le théâtre d’ombres (`cite-theatre-ombres-2`)
+
+L’oiseau reste sur l’écran, quelle que soit l’histoire.
+
+```text
+Edit the attached picture. Remove the shadow of the bird. The big white screen is empty, with its soft warm light in the middle. Keep the same framing, the same proportions, the same place for everything else, the same light and the same hand-painted storybook style with fine brown ink outlines. The added parts must look painted by the same hand. No text, no letters, no numbers, no signature, no frame.
+```
+
+## Le français, encore au trait (6)
+
+### Ce qui porte les mots du chemin (`fr-appuis`)
+
+Nénuphar, pierre, roche du volcan, feuille de liane.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one round green lily pad with a small notch, seen from slightly above, wide and flat. Top right: one flat grey stepping stone with a little moss on its edge, seen from slightly above, wide and flat. Bottom left: one flat slab of dark volcanic rock with a thin warm orange glow in its cracks near the edge, wide and flat. Bottom right: one single big pale green jungle leaf, wide and oval, with a short stem at the top. The middle of each one is large, plain and pale, because a word will be written there later. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les poissons à pêcher (`fr-poissons`)
+
+Ils portent les mots de la pêche.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a friendly orange fish. Top right: a friendly blue fish. Bottom left: a friendly pink fish. Bottom right: a friendly green fish. All four are the same kind of fish, seen exactly from the side, long and wide, looking to the RIGHT, with a small round eye near the nose. The middle of each one is large, plain and pale, because a word will be written there later. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Luciole, étoile, seau, lanterne (`fr-prises`)
+
+Les mots à attraper, et ce qui les reçoit.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a cute firefly seen from the front, with a big round glowing yellow body and two pale wings open on each side, no face on the body. Top right: a golden shooting star with a soft trail that goes to the LEFT, the star on the right. Bottom left: a small blue metal bucket filled with water, with its handle up. Bottom right: an empty glass lantern with a wooden base and a wooden lid, its glass clear and pale yellow. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Coquillage et géode (`fr-coquillages`)
+
+Ils s’ouvrent à chaque paire trouvée.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a closed pink scallop shell seen from the front. Top right: the same pink scallop shell open, with one white pearl inside. Bottom left: a closed round grey geode, like a plain rough stone. Bottom right: the same grey geode open in two halves, with violet crystals shining inside. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les fruits du panier (`fr-fruits`)
+
+Ils tombent dans le panier.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a red apple with one leaf. Top right: a violet plum with one leaf. Bottom left: a yellow pear with one leaf. Bottom right: an orange with one leaf. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les livres de l’étagère (`fr-livres`)
+
+Ils se rangent un par un.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one thick red book standing upright. Top right: one thick blue book standing upright. Bottom left: one thick green book standing upright. Bottom right: one thick yellow book standing upright. Only the spine of each book is seen, exactly from the front, tall and narrow, with two thin golden bands and nothing written on it. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+## Les maths, encore au trait (13)
+
+### La rivière (`ma-riviere`)
+
+Les pierres, la berge, la haie du village.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one flat grey stepping stone seen from slightly above, wide and flat, its top plain. Top right: one flat cream-coloured stepping stone seen from slightly above, wide and flat, its top plain. Bottom left: one block of river bank seen exactly from the front: grass on top, brown earth and small stones below, straight on both sides. Bottom right: one square bush of dense green hedge seen exactly from above. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### L’eau de la rivière (`ma-eau`)
+
+Le fond de la traversée. Une seule image, pleine.
+
+```text
+A calm river surface that fills the whole picture from edge to edge, seen from slightly above: clear blue-green water, a few soft light ripples, a little darker toward the bottom. Nothing else: no bank, no stone, no plant, no fish, no sky. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### La porte, la bourse, la boîte (`ma-porte`)
+
+La porte à ouvrir, le marché, les billes.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a big old grey stone arch with its double wooden door closed, seen exactly from the front. Top right: the same stone arch at the same size with its double wooden door wide open and a warm golden light inside. Bottom left: a small brown leather purse with a golden clasp, closed. Bottom right: an empty open wooden box seen from slightly above, low and wide. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### L’horloge, la gare, le jardin (`ma-horloge`)
+
+Le tour du cadran, l’arrivée du train, les pancartes.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a round clock seen exactly from the front, a carved wooden ring around a plain empty cream face, with NO hands, NO marks and nothing on the face, perfectly circular. Top right: a very small village train station with a red tile roof and one door, seen exactly from the front. Bottom left: a blank wooden garden sign on one straight post, seen exactly from the front, its board plain and wide. Bottom right: a long low strip of brown garden soil seen from the side, straight at both ends. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les graines (`ma-graines`)
+
+Compter les centaines, les dizaines, les unités.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a full beige cloth sack tied with a string, with one large blank cream label in the middle. Top right: a small square wooden crate seen exactly from the front, with one large blank cream label in the middle. Bottom left: one single brown bean seed, plump and shiny. Bottom right: a small full flour sack, beige, tied at the top, with nothing on it. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Le moulin (`ma-moulin`)
+
+Les charrettes de sacs et la tarte à partager.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: an empty low wooden cart seen exactly from the side, wide, with two wooden wheels. Top right: one whole round apricot tart seen exactly from above, perfectly circular, with an even golden top that has no slices and no cuts. Bottom left: one empty round white plate with a thin blue line, seen exactly from above, perfectly circular. Bottom right: one square block of pale grey building stone seen exactly from the front, its face plain. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### La balance (`ma-balance`)
+
+Le code les assemble et fait pencher le bras.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one cast-iron kitchen weight with a handle on top, dark grey, seen exactly from the front, its front face large and plain. Top right: the foot of an old balance: one straight vertical dark metal pole on a wide base, with a golden ball on top, no arms and no pans. Bottom left: one single golden balance pan hanging from three thin chains that meet in one ring at the top, empty, seen from the front. Bottom right: one single straight horizontal wooden beam with a golden ring in its middle and one small hook at each end. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Le chantier (`ma-chantier`)
+
+La planche à clous, le mur, le champ, la planche à scier.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one square board of light wood seen exactly from the front, plain, filling most of its quarter. Top right: one wide piece of pale stone wall seen exactly from the front, straight on its four sides. Bottom left: one square of short green grass seen exactly from above, straight on its four sides. Bottom right: one long horizontal plank of light wood seen exactly from the front, with straight ends and fine grain. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les pièces (`ma-pieces`)
+
+Le code écrit la valeur dessus.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one round golden coin. Top right: one round coin with a silver centre and a golden ring around it. Bottom left: one round coin with a golden centre and a silver ring around it. Bottom right: a small old lantern with a handle and a warm light. The three coins are seen exactly from the front, perfectly circular, with a thin raised edge and a completely plain centre: nothing engraved, no face, no star. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les billets (`ma-billets`)
+
+Des billets de jeu, sans valeur écrite.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one pale grey banknote. Top right: one pale red banknote. Bottom left: one pale blue banknote. Bottom right: one pale orange banknote. They are simple play-money notes for children, all the same size, horizontal, seen exactly from the front, with a thin decorative border, a small drawing of a stone bridge on the right side and a large plain empty space on the left. Not a copy of any real banknote. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les maisons, première planche (`ma-maisons-1`)
+
+Le plan du village.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a tiny house with a red roof. Top right: a tiny house with a blue roof. Bottom left: a tiny house with a yellow roof. Bottom right: a tiny house with a green roof. All four are the same little house of cream walls, one round-topped wooden door in the middle and no window, seen exactly from the front. Only the colour of the roof changes. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les maisons, seconde planche (`ma-maisons-2`)
+
+Le plan du village.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a tiny house with an orange roof. Top right: a tiny house with a pink roof. Bottom left: a tiny house with a violet roof. Bottom right: a tiny house with a dark grey roof. All four are the same little house of cream walls, one round-topped wooden door in the middle and no window, seen exactly from the front. Only the colour of the roof changes. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Le village et la cuisine (`ma-village`)
+
+L’arbre et l’école du plan, le livre et l’étagère de la cuisine.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one round green tree with a short brown trunk. Top right: a small village school with a blue roof, a bell on top and a double door, seen exactly from the front. Bottom left: a thick closed cookbook with a red cover and a golden carrot drawn on it. Bottom right: a small wooden shelf with two boards that carry little jars, bowls and bottles, seen exactly from the front. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+## Les petits trésors (3)
+
+### Les trésors, première planche (`tresors-1`)
+
+Les cadeaux gagnés en maths, dans le coffre.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one plump striped sunflower seed. Top right: one smooth oval blue-grey pebble. Bottom left: one soft white and blue feather. Bottom right: one red ribbon tied in a bow. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les trésors, deuxième planche (`tresors-2`)
+
+Les cadeaux gagnés en maths, dans le coffre.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one small rough pointed stone with golden specks. Top right: one big shining white pearl. Bottom left: one small green watering can. Bottom right: one short wooden plank with two nails. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les trésors, troisième planche (`tresors-3`)
+
+Les cadeaux gagnés en maths, dans le coffre.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one wooden wheel with spokes. Top right: one small wicker basket with a round handle, empty. Bottom left: one single terracotta brick. Bottom right: one ornate golden clock hand, upright, pointing up. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```

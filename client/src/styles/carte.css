@@ -44,6 +44,9 @@
 .carte-monde__gris::after { background: rgb(186 196 206 / 30%); }
 .carte-monde__tache { position: absolute; background-image: var(--image-monde); background-repeat: no-repeat; transition: --p 1.6s ease;
   mask-image: radial-gradient(ellipse calc(50% * var(--p)) calc(50% * var(--p)) at 50% 50%, #000 66%, transparent 100%); }
+/* La Pierre fendue recouvre celle du monde, au même cadrage que dans l'histoire (`ouverture.css`). */
+.carte-monde__pierre { --c: calc(var(--terre-l) * .307); position: absolute; inline-size: var(--c); block-size: var(--c); inset-inline-start: calc(var(--x) - var(--c) * .505); inset-block-start: calc(var(--y) - var(--c) * .455);
+  background-size: 100% 100%; mask-image: radial-gradient(ellipse 50% 46% at 50% 50%, #000 80%, transparent 100%); filter: grayscale(.35); }
 .carte-monde__tout { background: var(--image-monde) 0 0 / 100% 100%; animation: carte-revient 2s ease both; }
 @keyframes carte-revient { from { opacity: 0; } }
 

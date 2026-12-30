@@ -19,7 +19,10 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
   ([le détail](animations-gemini-2026-12-30.md)) ;
 - [x] publié en direct le 30 décembre au soir (« Mais oui publi on veut tester ») : version `39f38b2f94b7628d`, source `9913044`, site contrôlé ;
 - [x] seconde publication directe du soir, avec Nénu et les huit autres images : version `c5b8a4960eeff174`, source `991f01d`, site contrôlé ;
-- [~] vérification complète, puis envoi de `main` ;
+- [x] la Pierre de la carte est fendue tant qu'il manque un Éclat (T103) ;
+- [ ] 32 images demandées au parent (T102) : dix paysages, puis les dessins encore au trait ([le tri](recensement-dessins-2026-12-30.md)) ;
+- [ ] l'histoire du début : le parent choisit l'idée, puis réécriture (T104) ;
+- [ ] vérification complète, puis envoi de `main` : arrêtée le 30 au soir pour corriger la Pierre, à relancer une fois en fin de séance ;
 - [x] Nénu animé avec sa nouvelle planche : les six amis bougent ;
 - [x] récompense : à deux étoiles avec de l'aide, la phrase ne dit plus « tout seul » ;
 - [x] les huit autres images du parent, reçues le soir même : le bac du jardin et ses quatre terres, seize mots, huit dessins de

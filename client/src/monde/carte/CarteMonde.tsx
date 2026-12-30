@@ -7,7 +7,7 @@ import { urlAsset } from '../../api/client.js';
 import { PortraitDeGobi } from '../../composants/Gobi.js';
 import type { StadeAffiche } from '../../composants/Gobi.js';
 import { eclatDeRegion } from '../eclats.js';
-import { IMAGE_MONDE_COULEURS, imageBouton } from '../images-monde.js';
+import { IMAGE_MONDE_COULEURS, IMAGE_PIERRE_BRISEE, imageBouton } from '../images-monde.js';
 import type { MemoireCarte } from './memoire-carte.js';
 import { CREUX_PIERRE, LIEUX_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
 import type { LieuCarte } from './modele.js';
@@ -82,6 +82,8 @@ export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, 
         <div className="carte-monde__gris" data-carte-grisaille="totale" />
         {lieux.map(({ lieu, region }) => partDe(region) <= 0 ? null : <Tache key={String(lieu.code)} lieu={lieu} part={partDe(region)}
           depuis={memoire.partsMontrees.get(String(lieu.code)) ?? partDe(region)} />)}
+        {/* Fendue tant qu'il manque un Éclat ; le monde tout en couleurs, où elle est entière, la recouvre à la fin. */}
+        <div className="carte-monde__pierre" data-pierre-fendue={entiere && eclatEnMain === null ? 'non' : 'oui'} style={{ ...ancre(PIERRE_CARTE.centre), backgroundImage: `url("${urlAsset(IMAGE_PIERRE_BRISEE)}")` }} />
         {entiere && eclatEnMain === null ? <div className="carte-monde__tout" data-monde-en-couleurs="oui" /> : null}
       </div>
       <button type="button" className="carte-pierre" aria-label="La Pierre des Mots" data-pierre="carte"

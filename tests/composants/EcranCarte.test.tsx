@@ -570,6 +570,7 @@ describe('la Pierre porte les Éclats (T70)', () => {
   it('avant les six Éclats, elle dit combien elle en porte et relit l’histoire', async () => {
     const { ouverture } = await monterEtAttendre();
     expect(document.querySelector('[data-conclusion-centrale]')).toBeNull();
+    expect(document.querySelector('[data-pierre-fendue]')?.getAttribute('data-pierre-fendue'), 'il lui manque des Éclats : elle est fendue').toBe('oui');
     fireEvent.click(document.querySelector('[data-pierre="carte"]')!);
     expect(document.querySelector('[data-panneau-pierre]')?.textContent).toContain('Elle a 1 Éclat sur 6.');
     expect(document.querySelector('[data-revoir-fete]')).toBeNull();
@@ -589,6 +590,7 @@ describe('la Pierre porte les Éclats (T70)', () => {
     expect(document.querySelector('[data-fete-finale]')).toBeNull();
     const pierre = document.querySelector('[data-conclusion-centrale="pierre"]');
     expect(poses()).toHaveLength(6);
+    expect(document.querySelector('[data-pierre-fendue]')?.getAttribute('data-pierre-fendue')).toBe('non');
     fireEvent.click(pierre!);
     expect(document.querySelector('[data-conclusion-pierre]')?.textContent).toContain('Elle est entière');
     // La fête se revoit autant qu'on veut, et rien n'est regagné : les six Éclats restent posés.
