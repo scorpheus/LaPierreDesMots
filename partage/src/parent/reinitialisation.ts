@@ -88,7 +88,7 @@ export const TABLES_PAR_DOMAINE: Readonly<Record<string, 'lecture' | 'maths' | '
   sessions_projets_maths: 'maths', progression_projets_maths: 'maths',
   preferences_niveaux_maths: 'maths', pierres_chemins_maths: 'maths',
   // Ses graines viennent de la lecture et des maths : ni l'une ni l'autre seule ne l'efface.
-  gestes_jardin: 'jardin',
+  gestes_jardin: 'jardin', gestes_cuisine: 'jardin',
   // Tables communes sans profil_id : elles doivent être connues, jamais vidées par un reset.
   profils: 'partage', code_parent: 'partage', verrou_parent: 'partage',
   relecture_contenu: 'partage', schema_migrations: 'partage'
@@ -141,7 +141,7 @@ export function pertesDeLaPortee(portee: PorteeReinitialisation): readonly strin
   if (portee === 'lecture') {
     return [...communes, 'la reprise de lecture en cours', 'les graines du jardin gagnées en lecture et pas encore plantées'];
   }
-  const jardin = 'le jardin du campement : les plantes, les récoltes et les graines';
+  const jardin = 'le jardin du campement : les plantes, les récoltes et les graines, et la cuisine qui en vient';
   if (portee === 'progression') return [...communes, 'la reprise de lecture en cours', ...maths, jardin];
   return [
     ...communes,
@@ -165,7 +165,7 @@ export function conservesParLaPortee(portee: PorteeReinitialisation): readonly s
     ...(portee === 'lecture' ? ['le journal et les cadeaux des maths'] : []),
     ...(portee === 'maths' ? ['toute la progression et la reprise de lecture'] : []),
     ...(portee === 'lecture' ? ['toute la progression et la reprise des maths'] : []),
-    ...(portee === 'progression' ? [] : ['ce qui pousse au jardin et ses récoltes'])
+    ...(portee === 'progression' ? [] : ['ce qui pousse au jardin, ses récoltes et le livre de recettes'])
   ];
 }
 

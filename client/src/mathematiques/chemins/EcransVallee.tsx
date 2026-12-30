@@ -1,5 +1,5 @@
 /** L'entrée de la Vallée, le chemin d'un lieu et la pierre finie. Les mots viennent de `phrases.ts`. */
-import type { CSSProperties, ReactElement, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import type { CodeStadeGobi } from '@pierre/partage';
 import {
   CODES_LIEUX, ETOILES_PAR_CHEMIN, ETOILES_PAR_PIERRE, PHRASES_VALLEE, PIERRES_PAR_CHEMIN, aToutesLesEtoiles, cheminCourant, cheminDe, cheminOuvert, estUneSuite, etoilesDePierre, etoilesDuChemin,
@@ -10,6 +10,7 @@ import { urlAsset } from '../../api/client.js';
 import { CadreSceneActivite } from '../../composants/activite/CadreSceneActivite.js';
 import { assetDeStadeGobi } from '../../composants/Gobi.js';
 import { useEtatJeu } from '../../etat/services.js';
+import { BoutonCestQuoi, CestQuoi } from '../explications/CestQuoi.js';
 import { EnteteChemin, Etoiles, PaysageChemin, TRACE_ETOILE } from './Cadre.js';
 import { Couronne, imageChemin, imagePaysage, serie } from './dessins.js';
 import { Confettis, ETOILES_PIERRE, useSonsPierre } from './Fete.js';
@@ -22,10 +23,11 @@ export function EntreeVallee({ pierres, stade, message, dernier, pret, surChoix,
   readonly pret: boolean;
   readonly dernier: CodeChemin; readonly surChoix: (chemin: CodeChemin) => void; readonly surRetour: () => void;
 }): ReactElement {
+  const [carnet, fixerCarnet] = useState(false);
   return (
     <main className="ecran-activite ecran-chemin" data-ecran="mathematiques" data-vue-maths="vallee">
       <EnteteChemin vers="carte" libelle="La carte" nom="Revenir à la carte" surRetour={surRetour} chemin={null}
-        consigne={PHRASES_VALLEE.choisir} suivi={<p className="chemin-lieu">La Vallée des Nombres</p>} />
+        consigne={PHRASES_VALLEE.choisir} suivi={<><p className="chemin-lieu">La Vallée des Nombres</p><BoutonCestQuoi surToucher={() => { fixerCarnet(true); }} /></>} />
       <CadreSceneActivite>
         {message}
         <div className="chemin-portes">
@@ -45,6 +47,7 @@ export function EntreeVallee({ pierres, stade, message, dernier, pret, surChoix,
             </button>); })}
         </div>
       </CadreSceneActivite>
+      {carnet ? <CestQuoi depart={null} surFermer={() => { fixerCarnet(false); }} /> : null}
     </main>
   );
 }

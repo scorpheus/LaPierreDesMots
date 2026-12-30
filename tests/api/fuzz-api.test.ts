@@ -357,6 +357,16 @@ const DESCRIPTEURS: readonly Descripteur[] = [
     statutNominal: 200
   },
   {
+    methode: 'GET', motif: '/api/cuisine',
+    params: () => ({}), query: (c) => ({ profilId: c.profil }), statutNominal: 200
+  },
+  {
+    methode: 'POST', motif: '/api/cuisine',
+    params: () => ({}),
+    corps: (c) => ({ profilId: c.profil, cleGeste: 'fuzz-recette-nominale', geste: 'cuisiner', premier: 'radis', second: 'tulipe' }),
+    statutNominal: 200
+  },
+  {
     methode: 'POST',
     motif: '/api/profils/:id/sortie',
     params: (c) => ({ id: c.profil }),

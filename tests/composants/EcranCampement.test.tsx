@@ -72,7 +72,7 @@ function services() {
   return { ...base, haptique, retour: creerRetourSensoriel({ audio: base.audio, haptique, animationsDesactivees: true, emettreParticules: () => undefined }) };
 }
 
-const PORTES = ['surAllerCarte', 'surAllerCoffre', 'surOuvrirChaudron', 'surOuvrirJardin', 'surAllerMaths'] as const;
+const PORTES = ['surAllerCarte', 'surAllerCoffre', 'surOuvrirCuisine', 'surOuvrirChevalet', 'surOuvrirJardin', 'surAllerMaths'] as const;
 
 function monter(surcharges: Partial<Parameters<typeof EcranCampement>[0]> = {}) {
   const jeu = services();
@@ -108,7 +108,8 @@ describe('un nom écrit mène quelque part', () => {
   it.each([
     ['La carte', 'surAllerCarte'],
     ['Le coffre', 'surAllerCoffre'],
-    ['Le chaudron', 'surOuvrirChaudron'],
+    ['Le chaudron', 'surOuvrirCuisine'],
+    ['Le chevalet', 'surOuvrirChevalet'],
     ['Le jardin', 'surOuvrirJardin']
   ] as const)('« %s » s’ouvre au premier toucher', (nom, porte) => {
     const { portes } = monter();
@@ -120,7 +121,7 @@ describe('un nom écrit mène quelque part', () => {
   });
 
   it('n’offre pas une porte qui ne mène nulle part', () => {
-    monter({ surOuvrirJardin: undefined, surOuvrirChaudron: undefined, surAllerCoffre: undefined, surAllerMaths: undefined } as never);
+    monter({ surOuvrirJardin: undefined, surOuvrirCuisine: undefined, surOuvrirChevalet: undefined, surAllerCoffre: undefined, surAllerMaths: undefined } as never);
     expect(attribut('[data-vers]', 'data-vers')).toEqual(['carte', 'lire']);
     expect(document.querySelector('[data-chaudron-entree]')).toBeNull();
   });

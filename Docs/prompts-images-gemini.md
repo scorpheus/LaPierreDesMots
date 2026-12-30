@@ -18,7 +18,10 @@ Pierre avait huit creux pour six Éclats : le script en efface deux.
 
 **30 décembre 2026 : les 32 dernières images sont reçues.** 31 sont dans le jeu : cinq cristaux (E23), trois décors de
 chemins, vingt mots, trois objets de E04. `joues` n'est pas utilisée : le dessin montre un visage, et E83 écrit « tu joues »,
-du verbe jouer. Le prompt était mal choisi. Il ne reste aucune image à faire.
+du verbe jouer. Le prompt était mal choisi. 
+**30 décembre 2026, plus tard : 17 images pour la cuisine du campement** (à la fin de ce fichier et en haut de la page).
+La cuisine marche sans elles, avec des dessins du code. Images à joindre : `contenu/assets/campement/campement-couche.webp`,
+`campement-debout.webp`, et les portraits de `contenu/assets/compagnons/`.
 
 ## Liste des noms
 
@@ -779,4 +782,152 @@ Pour les paires, E23.
 
 ```text
 A single object for a French reading game for a 7-year-old child: one empty terracotta flower pot, taller than it is wide, with a thick rim and nothing planted in it. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```
+
+## La cuisine du campement (6)
+
+La cuisine marche déjà, avec mes dessins à la place. Tes images les remplaceront une par une, dans l’ordre que tu veux.
+
+### Le chevalet (`chevalet`)
+
+À la place du mien, au campement. Image à joindre : `campement-couche`.
+
+```text
+One wooden painter's easel standing on its three legs, seen slightly from above and slightly from the left, the same viewpoint as the map stand in the attached picture. On the easel, a blank cream-coloured canvas with only three big cheerful brush strokes of paint, blue, yellow and pink. A small wooden shelf under the canvas carries four little open paint pots and two brushes. A few drops of paint on the wooden legs. The whole easel is visible with a wide empty margin on every side, and nothing else in the picture: no grass, no ground, no shadow on the ground. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Le chaudron de cuisine, vide (`chaudron-cuisine`)
+
+Le grand chaudron. Le jeu colore la soupe. Image à joindre : `campement-couche`.
+
+```text
+One big round black cast-iron cauldron standing on three short feet, seen slightly from above so that the whole round opening is visible as a wide ellipse. The cauldron is clean, with no paint and no coloured stains. It is filled almost to the rim with a perfectly plain, flat, very light grey liquid with no reflection, no bubbles, no steam and no ingredients. No spoon. Two small round iron handles, one on each side. The whole cauldron is visible with a wide empty margin on every side, and nothing else in the picture: no grass, no fire, no shadow on the ground. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### La cuillère en bois (`cuillere`)
+
+Celle que l’enfant fait tourner.
+
+```text
+One long wooden cooking spoon, standing perfectly upright, the round bowl of the spoon at the bottom and the long straight handle at the top, seen from the front. Honey-coloured wood with visible grain and a few small marks of use, a thin red ribbon tied near the top of the handle. The whole spoon is visible with a wide empty margin on every side, and nothing else in the picture. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Le coin cuisine, tablette couchée (`coin-cuisine-couche`)
+
+Le décor derrière le chaudron. Image à joindre : `campement-couche`.
+
+```text
+An outdoor camp kitchen corner in the same forest clearing as the attached picture, in the soft light of late afternoon. On the left, a rough wooden table with a cutting board and an empty wicker basket. On the right, a tall wooden shelf between two trees with three completely empty shelves. In the exact centre, an empty round stone fire ring with small glowing embers, and a large free space above it, about one third of the width of the picture, where nothing is drawn except a softly blurred forest. Nobody in the picture, no cauldron, no food, no bottles. The upper fifth of the picture is calm foliage without any important detail. Landscape format 16:10. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Le coin cuisine, tablette debout (`coin-cuisine-debout`)
+
+Le même décor, en hauteur. Image à joindre : `campement-debout`.
+
+```text
+An outdoor camp kitchen corner in the same forest clearing as the attached picture, in the soft light of late afternoon. On the left, a rough wooden table with a cutting board and an empty wicker basket. On the right, a tall wooden shelf between two trees with three completely empty shelves. In the exact centre, an empty round stone fire ring with small glowing embers, and a large free space above it, about half of the width of the picture, where nothing is drawn except a softly blurred forest. Nobody in the picture, no cauldron, no food, no bottles. The upper fifth of the picture is calm foliage without any important detail. Portrait format 10:16, the table and the shelf lower in the picture and the calm foliage above them. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### La fiole de potion, vide (`fiole-vide`)
+
+Une seule fiole. Le jeu change sa couleur pour chaque potion.
+
+```text
+One small round glass potion bottle with a short neck and a cork stopper, tied with a thin piece of string around the neck. The glass is completely clear and the bottle is filled with a perfectly plain, flat, very light grey liquid with no reflection inside it. The whole bottle is visible, standing upright, with a wide empty margin on every side, and nothing else in the picture. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+## Les plats, quatre par image (4)
+
+Je découpe chaque image en quatre. Si deux plats se touchent, relance la même demande.
+
+### Les plats, planche 1 (`plats-1`)
+
+Quatre plats du livre de recettes.
+
+```text
+A picture sheet of four separate dishes arranged in two rows of two, each dish in the middle of its own quarter, all four the same size, seen slightly from above, with a wide empty white space between them so that they never touch. Top left: a small wooden plate of shiny pink radishes with their leaves, one of them bitten. Top right: a bowl of smooth bright orange carrot puree with a small carrot top planted in it. Bottom left: a bowl of thick lumpy dark green mush with two bubbles that look like a toad’s eyes. Bottom right: a bowl of bright red tomato soup with a green basil leaf. Everything looks funny and friendly, never frightening. No table, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les plats, planche 2 (`plats-2`)
+
+Quatre plats du livre de recettes.
+
+```text
+A picture sheet of four separate dishes arranged in two rows of two, each dish in the middle of its own quarter, all four the same size, seen slightly from above, with a wide empty white space between them so that they never touch. Top left: a slice of orange pumpkin cake with cream on top. Top right: a bowl of pale pink soup with little round slices of radish and carrot. Bottom left: a wooden bowl of fresh green salad with slices of radish. Bottom right: a small pot of very red sauce with steam and tiny sparks coming out of it. Everything looks funny and friendly, never frightening. No table, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les plats, planche 3 (`plats-3`)
+
+Quatre plats du livre de recettes.
+
+```text
+A picture sheet of four separate dishes arranged in two rows of two, each dish in the middle of its own quarter, all four the same size, seen slightly from above, with a wide empty white space between them so that they never touch. Top left: a bowl of grey-brown puree with an old striped sock hanging over the edge. Top right: a plate with a tall pile of lettuce leaves and carrots, like a feast for a rabbit. Bottom left: a bowl of glowing orange soup shaped like a little sun with rays drawn in cream. Bottom right: a small glass jar of smooth pale orange cream with a tiny wooden spoon. Everything looks funny and friendly, never frightening. No table, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les plats, planche 4 (`plats-4`)
+
+Trois plats, et le bol fini.
+
+```text
+A picture sheet of four separate dishes arranged in two rows of two, each dish in the middle of its own quarter, all four the same size, seen slightly from above, with a wide empty white space between them so that they never touch. Top left: a plate of sliced red tomatoes and green lettuce. Top right: a bowl of thick brown mud-like soup with a leaf sinking in it. Bottom left: a bowl of orange-red soup with big round soap bubbles floating above it. Bottom right: an empty wooden bowl licked clean, with a wooden spoon inside. Everything looks funny and friendly, never frightening. No table, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+## En bonus : chaque ami qui mange (7)
+
+Facultatif. Joins le portrait de l’ami à la demande, sinon Gemini en invente un autre.
+
+### Gobi mange (`gobi-mange`)
+
+Quand il goûte un plat. Image à joindre : `ami-gobi`.
+
+```text
+Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Filou mange (`filou-mange`)
+
+Quand il goûte un plat. Image à joindre : `ami-filou`.
+
+```text
+Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Roc mange (`roc-mange`)
+
+Quand il goûte un plat. Image à joindre : `ami-roc`.
+
+```text
+Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Plume mange (`plume-mange`)
+
+Quand il goûte un plat. Image à joindre : `ami-plume`.
+
+```text
+Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Bulle mange (`bulle-mange`)
+
+Quand il goûte un plat. Image à joindre : `ami-bulle`.
+
+```text
+Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Nénu mange (`nenu-mange`)
+
+Quand il goûte un plat. Image à joindre : `ami-nenu`.
+
+```text
+Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Braise mange (`braise-mange`)
+
+Quand il goûte un plat. Image à joindre : `ami-braise`.
+
+```text
+Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
 ```

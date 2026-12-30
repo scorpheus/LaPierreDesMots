@@ -1,0 +1,101 @@
+/* Les pouvoirs des potions, sur n'importe quel portrait d'ami. Aucune place ne change : tout est posé par-dessus. */
+[data-pouvoir] { position: relative; isolation: isolate; }
+/* Les couches suivent la silhouette du portrait, cadrée comme lui. */
+.pouvoir-peau {
+  position: absolute;
+  inset: 0;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  pointer-events: none;
+}
+.pouvoir-couche { position: absolute; inset: -3% -8% -2%; pointer-events: none; }
+.pouvoir-couche--derriere { z-index: -1; }
+.pouvoir-couche > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.pouvoir-couche svg [class] { transform-box: fill-box; }
+
+[data-pouvoir='feu'] > img { filter: saturate(1.15) drop-shadow(0 0 6px #ff7a1f); }
+.pouvoir-peau--braise { background: linear-gradient(transparent 35%, #ff8a2a88); mix-blend-mode: overlay; }
+
+[data-pouvoir='glace'] > img { filter: grayscale(.7) brightness(1.2) drop-shadow(0 0 6px #8fdcff); }
+.pouvoir-peau--glace { background: linear-gradient(160deg, #e6f9ff, #58bdf0 58%, #c4eeff); mix-blend-mode: multiply; }
+.pouvoir-peau--givre { background: linear-gradient(115deg, #ffffffb0 12%, transparent 26% 44%, #ffffff80 52%, transparent 62%); mix-blend-mode: screen; }
+
+[data-pouvoir='lumiere'] > img { filter: brightness(1.1) drop-shadow(0 0 7px #ffd84a); }
+.pouvoir-rayons {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  aspect-ratio: 1;
+  block-size: 116%;
+  margin-block: auto;
+  translate: -50% -4%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffdf6b 0 9deg, #ffdf6b33 9deg 22.5deg);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 96%);
+}
+.pouvoir-peau--lueur { background: radial-gradient(circle at 50% 40%, #fff3b0aa, transparent 65%); mix-blend-mode: soft-light; }
+
+[data-pouvoir='eclair'] > img { filter: brightness(1.08) drop-shadow(0 0 7px #4f8dff); }
+.pouvoir-peau--lueur-bleue { background: linear-gradient(200deg, #7ab4ff99, transparent 55%, #7ab4ff77); mix-blend-mode: overlay; }
+
+[data-pouvoir='etoiles'] > img { filter: grayscale(.65) brightness(1.25) drop-shadow(0 0 6px #9a7bff); }
+.pouvoir-peau--nuit { background: linear-gradient(160deg, #8f68f5, #5570e6 55%, #d678e6); mix-blend-mode: multiply; }
+.pouvoir-peau--ciel {
+  background:
+    radial-gradient(circle, #fff 0 5%, transparent 8%) 0 0 / 23% 19%,
+    radial-gradient(circle, #ffe99a 0 4%, transparent 7%) 9% 7% / 31% 27%;
+  mix-blend-mode: screen;
+}
+
+[data-pouvoir='or'] > img { filter: grayscale(1) contrast(1.12) brightness(1.3) drop-shadow(0 0 5px #ffce3a); }
+.pouvoir-peau--or { background: linear-gradient(150deg, #ffe680, #e6a512 55%, #ffdc66); mix-blend-mode: multiply; }
+.pouvoir-peau--reflet { background: linear-gradient(112deg, transparent 43%, #fffbe2 50%, transparent 57%) 62% 0 / 320% 100% no-repeat; mix-blend-mode: screen; }
+
+[data-pouvoir='pois'] > img { filter: grayscale(.85) brightness(1.2); }
+.pouvoir-peau--pois {
+  background:
+    radial-gradient(circle, #3b8f33 0 26%, transparent 29%) 0 0 / 24% 18%,
+    radial-gradient(circle, #3b8f33 0 18%, transparent 21%) 12% 9% / 24% 18%,
+    #b2e46c;
+  mix-blend-mode: multiply;
+}
+[data-pouvoir='mini'] { transform: scale(.45); transform-origin: 50% 100%; }
+[data-pouvoir='ballon'] { transform: scale(1.16, 1); transform-origin: 50% 100%; }
+[data-pouvoir='envers'] { transform: rotate(180deg); }
+[data-pouvoir='envers'] .pouvoir-couche { inset-block: 2% -3%; }
+
+.pouvoir-flamme, .pouvoir-flocon, .pouvoir-bulle { transform-origin: 50% 100%; }
+.pouvoir-eclat { transform-origin: 50% 50%; }
+/* Sans mouvement, chaque flocon et chaque bulle garde une place à lui. */
+.pouvoir-flocon, .pouvoir-bulle { transform: translateY(var(--pose, 30px)); }
+g:nth-child(2n) > .pouvoir-flocon { --pose: 74px; }
+g:nth-child(3n) > .pouvoir-flocon { --pose: 104px; }
+.pouvoir-bulle { --pose: -14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-animations='desactivees']) {
+    .pouvoir-flamme { animation: pouvoir-flamme 720ms ease-in-out var(--decale) infinite alternate; }
+    .pouvoir-flocon { animation: pouvoir-flocon 4.6s linear var(--decale) infinite; }
+    .pouvoir-rayons { animation: pouvoir-tour 22s linear infinite; }
+    .pouvoir-eclair { animation: pouvoir-eclair 1.5s step-end var(--decale) infinite; }
+    .pouvoir-eclat { animation: pouvoir-eclat 2.2s ease-in-out var(--decale) infinite; }
+    .pouvoir-peau--ciel { animation: pouvoir-ciel 1.9s ease-in-out infinite alternate; }
+    .pouvoir-peau--reflet { animation: pouvoir-reflet 3.4s linear infinite; }
+    .pouvoir-bulle { animation: pouvoir-bulle 2.1s ease-out var(--decale) infinite; }
+    [data-pouvoir='hic'] { transform-origin: 50% 100%; animation: pouvoir-hic 2.1s ease-in-out infinite; }
+    [data-pouvoir='ballon'] { animation: pouvoir-ballon 3.4s ease-in-out infinite; }
+    [data-pouvoir='envers'] { animation: pouvoir-envers 1.8s ease-in-out infinite; }
+  }
+}
+@keyframes pouvoir-flamme { from { transform: scaleY(.84) skewX(-5deg); } to { transform: scaleY(1.1) skewX(5deg); } }
+@keyframes pouvoir-flocon { 0% { opacity: 0; transform: translate(0, -8px); } 12%, 82% { opacity: 1; } 50% { transform: translate(5px, 60px) rotate(60deg); } 100% { opacity: 0; transform: translate(0, 128px) rotate(130deg); } }
+@keyframes pouvoir-tour { to { rotate: 1turn; } }
+@keyframes pouvoir-eclair { 0%, 34%, 60% { opacity: 1; } 18%, 46%, 78% { opacity: .08; } }
+@keyframes pouvoir-eclat { 0%, 100% { opacity: .15; transform: scale(.35); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+@keyframes pouvoir-ciel { to { opacity: .45; } }
+@keyframes pouvoir-reflet { from { background-position: 100% 0; } 55%, to { background-position: 0 0; } }
+@keyframes pouvoir-bulle { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46px) scale(1.15); } }
+@keyframes pouvoir-hic { 0%, 62%, 100% { transform: none; } 70% { transform: translateY(-9%) scaleY(1.05); } 80% { transform: scale(1.03, .95); } }
+@keyframes pouvoir-ballon { 0%, 100% { transform: translateY(-4%) scale(1.16, 1); } 50% { transform: translateY(-13%) scale(1.19, 1.02) rotate(2deg); } }
+@keyframes pouvoir-envers { 0%, 100% { transform: rotate(175deg); } 50% { transform: rotate(185deg); } }

@@ -1,8 +1,8 @@
-/** T91 — la peinture du chaudron : des cases trouvées dans le trait, un pinceau qui ne dépasse pas. */
+/** T91 — la peinture du chevalet : des cases trouvées dans le trait, un pinceau qui ne dépasse pas. */
 import { describe, expect, it } from 'vitest';
 import {
   PAPIER, caseAuPoint, encreAPois, encreArcEnCiel, passerLePinceau, peindreEnCouleurs, remplir, traitDeLImage, trouverLesCases,
-} from '@client/chaudron/peinture';
+} from '@client/chevalet/peinture';
 
 const L = 120;
 const H = 60;

@@ -263,7 +263,7 @@ describe('les trois onglets, et la porte qui referme la zone parent', () => {
 
   it('fermer l’espace parent RETIRE le jeton avant de rendre la main', async () => {
     await monterEtAttendre();
-    fireEvent.click(document.querySelector('button.cible-secondaire')!);
+    fireEvent.click(document.querySelector('[data-fermer-parent]')!);
     // L'ordre compte : un rappel appelé sans `fermerZoneParent` laisserait la zone parent
     // ouverte derrière l'écran fermé.
     expect(fermetures).toHaveLength(1);

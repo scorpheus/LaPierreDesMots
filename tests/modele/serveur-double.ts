@@ -56,6 +56,7 @@ import { analyserInstantaneLecture } from '@pierre/partage/reprise-lecture';
 import type { InstantaneRepriseLecture } from '@pierre/partage/reprise-lecture';
 import { etoilesChemin } from '@pierre/partage/mathematiques';
 import type { EtatChemins, EtatMaths, FinirPierre } from '@pierre/partage/mathematiques';
+import { etatDeLaCuisine, type GesteCuisine, type PoserGesteCuisine } from '@pierre/partage/cuisine';
 import { etatDuJardin } from '@pierre/partage/jardin';
 import type { GesteJardin, PoserGesteJardin } from '@pierre/partage/jardin';
 import { REGLAGES_PAR_DEFAUT } from '@pierre/partage/lecture';
@@ -356,6 +357,16 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
     }
     return succesMaths({ generationMaths: courant.generationMaths, pierres: chemins.get(profilId) ?? [] });
   };
+  /** La cuisine : les vraies règles aussi, sur le panier vide d'un jardin qui n'a encore rien donné. */
+  const gestesCuisine = new Map<string, readonly GesteCuisine[]>();
+  const cuisine: Gestionnaire = ({ methode, recherche, corps }) => {
+    const demande = methode === 'POST' ? corps as PoserGesteCuisine | null : null;
+    const profilId = demande?.profilId ?? recherche.get('profilId') ?? '';
+    const gestes = gestesCuisine.get(profilId) ?? [];
+    if (demande !== null) gestesCuisine.set(profilId, [...gestes, { ...demande, faitLe: String(MAINTENANT) }]);
+    return json(etatDeLaCuisine(gestesCuisine.get(profilId) ?? [], {}, String(MAINTENANT)));
+  };
+
   /** Le jardin (T48) : les vraies règles, rejouées depuis les gestes reçus. Trois graines offertes. */
   const gestesJardin = new Map<string, readonly GesteJardin[]>();
   const jardin: Gestionnaire = ({ methode, recherche, corps }) => {
@@ -630,6 +641,7 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
       return gestionnaire({ chemin: sansRequete, methode, parametres: trouve.slice(1), corps, recherche });
     }
     // Hors de `CHEMINS_API.motifs`, comme les clips : `port-http.ts` écrit ce chemin lui-même.
+    if (sansRequete === '/api/cuisine') return cuisine({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (sansRequete === '/api/jardin') return jardin({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (MOTIF_CLIP_AUDIO.test(sansRequete)) {
       // Aucun clip n'est livré au double : 404 est la réponse RÉELLE d'une installation où

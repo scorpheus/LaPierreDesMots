@@ -49,8 +49,11 @@ vi.mock('@client/ecrans/EcranCarte', () => ({
 vi.mock('@client/ecrans/EcranCoffre', () => ({
   EcranCoffre: () => <main data-testid="coffre" data-ecran="coffre" />
 }));
-vi.mock('@client/ecrans/EcranChaudron', () => ({
-  EcranChaudron: () => <main data-testid="chaudron" data-ecran="chaudron" />
+vi.mock('@client/cuisine/EcranCuisine', () => ({
+  EcranCuisine: () => <main data-testid="cuisine" data-ecran="cuisine" />
+}));
+vi.mock('@client/ecrans/EcranChevalet', () => ({
+  EcranChevalet: () => <main data-testid="chevalet" data-ecran="chevalet" />
 }));
 vi.mock('@client/ecrans/EcranReglagesLecture', () => ({
   EcranReglagesLecture: () => <main data-testid="reglages-lecture" data-ecran="reglages-lecture" />
@@ -173,7 +176,7 @@ describe('restauration du joueur et de sa destination', () => {
     expect(screen.getByTestId('debug')).toBeTruthy();
   });
 
-  it.each(['carte', 'coffre', 'chaudron', 'campement', 'reglages-lecture', 'ouverture'])(
+  it.each(['carte', 'coffre', 'chevalet', 'campement', 'reglages-lecture', 'ouverture'])(
     'reprend /%s avec le même joueur et conserve recherche et fragment', async (destination) => {
       const attente = differerProfil();
       const chemin = `/${destination}?reprise=oui#lieu`;

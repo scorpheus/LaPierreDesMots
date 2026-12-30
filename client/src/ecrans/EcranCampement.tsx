@@ -11,11 +11,13 @@ import type { DocumentCampement } from '@pierre/partage/monde';
 import { apiJardin, lireMonde, urlAsset } from '../api/client.js';
 import { PortraitDeGobi } from '../composants/Gobi.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
+import { usePouvoirs } from '../composants/pouvoirs/use-pouvoirs.js';
 import { GOBI_SEUL, lireCompagnonMemorise, memoriserCompagnon } from '../etat/compagnon-memorise.js';
 import { useEtatJeu, useMagasin } from '../etat/services.js';
 import { EntreeJardin } from '../jardin/EntreeJardin.js';
 import { dessinDuButin } from '../monde/Butin.js';
-import { PANCARTES, PLACE_AMI, PLACE_GOBI, PLACE_OBJET } from '../monde/campement/decor.js';
+import { DessinChevalet } from '../monde/campement/Chevalet.js';
+import { PANCARTES, PLACE_AMI, PLACE_CHEVALET, PLACE_GOBI, PLACE_OBJET } from '../monde/campement/decor.js';
 import type { Pancarte } from '../monde/campement/decor.js';
 import { FicheAmi } from '../monde/campement/FicheAmi.js';
 import { SceneCampement } from '../monde/campement/SceneCampement.js';
@@ -38,7 +40,10 @@ export interface ProprietesEcranCampement {
   readonly surAllerMaths?: () => void;
   readonly surReprendreLecture?: (() => void) | undefined;
   readonly surAllerCoffre?: () => void;
-  readonly surOuvrirChaudron?: () => void;
+  /** Le chaudron ouvre la cuisine. */
+  readonly surOuvrirCuisine?: () => void;
+  /** Le chevalet ouvre le coloriage. */
+  readonly surOuvrirChevalet?: () => void;
   /** Ouvre la page du jardin (T48). Sans elle, l'entrée n'existe pas. */
   readonly surOuvrirJardin?: () => void;
   /** Le jardin du profil. Injecté par les tests ; chargé sinon. */
@@ -67,7 +72,8 @@ export function EcranCampement({
   surAllerMaths,
   surReprendreLecture,
   surAllerCoffre,
-  surOuvrirChaudron,
+  surOuvrirCuisine,
+  surOuvrirChevalet,
   surOuvrirJardin,
   jardin: jardinInjecte = null
 }: ProprietesEcranCampement = {}): ReactElement {
@@ -110,6 +116,7 @@ export function EcranCampement({
   const monde = mondeInjecte ?? requeteMonde.data ?? null;
   const { stades } = useDocumentGobi();
   const noeudsFaits = useNoeudsFaits(profil);
+  const pouvoirs = usePouvoirs(idProfil);
 
   // La même règle qu'au départ de la carte : le dernier ami choisi, sinon le premier gagné.
   const amis = (monde?.compagnons ?? []).filter((compagnon) => compagnon.rallieLe !== null);
@@ -137,9 +144,16 @@ export function EcranCampement({
         {surAllerCoffre === undefined ? null : (
           <Panneau pancarte={PANCARTES.coffre} nom="Le coffre" marques={{ 'data-vers': 'coffre' }} surAller={surAllerCoffre} />
         )}
-        {surOuvrirChaudron === undefined ? null : (
+        {surOuvrirCuisine === undefined ? null : (
           <div data-chaudron="oui">
-            <Panneau pancarte={PANCARTES.chaudron} nom="Le chaudron" marques={{ 'data-chaudron-entree': 'oui' }} surAller={surOuvrirChaudron} />
+            <Panneau pancarte={PANCARTES.chaudron} nom="Le chaudron" marques={{ 'data-chaudron-entree': 'oui' }} surAller={surOuvrirCuisine} />
+          </div>
+        )}
+        {surOuvrirChevalet === undefined ? null : (
+          <div data-chevalet="oui">
+            <button type="button" className="cible campement-ami campement-chevalet" data-chevalet-entree="oui" onClick={surOuvrirChevalet} style={mesuresDePlace(PLACE_CHEVALET)}>
+              <DessinChevalet /><b>Le chevalet</b>
+            </button>
           </div>
         )}
         {surOuvrirJardin === undefined ? null : (
@@ -158,7 +172,7 @@ export function EcranCampement({
           return place === undefined ? null : (
             <button key={String(ami.code)} type="button" className="cible campement-ami" data-compagnon={String(ami.code)}
               data-avec={ami === avec ? 'oui' : 'non'} onClick={() => { fixerAmiRegarde(ami); }} style={mesuresDePlace(place)}>
-              <SpriteCompagnon code={ami.code} assetStatique={String(ami.asset)} />
+              <SpriteCompagnon code={ami.code} assetStatique={String(ami.asset)} pouvoir={pouvoirs[ami.code]} />
               <b>{ami.libelle}</b>
             </button>
           );
@@ -167,7 +181,7 @@ export function EcranCampement({
           data-avec={monde !== null && avec === null ? 'oui' : 'non'}
           onClick={() => { demanderOnglet('gobi'); surAllerCoffre?.(); }}
           style={mesuresDePlace(PLACE_GOBI)}>
-          <PortraitDeGobi stade={monde?.gobi.stade ?? null} />
+          <PortraitDeGobi stade={monde?.gobi.stade ?? null} pouvoir={pouvoirs.gobi} />
           <b>Gobi</b>
         </button>
       </SceneCampement>
@@ -196,7 +210,7 @@ export function EcranCampement({
       </footer>
 
       {amiRegarde === null ? null : (
-        <FicheAmi ami={amiRegarde} avec={amiRegarde.code === avec?.code} surFermer={() => { fixerAmiRegarde(null); }}
+        <FicheAmi ami={amiRegarde} avec={amiRegarde.code === avec?.code} pouvoir={pouvoirs[amiRegarde.code]} surFermer={() => { fixerAmiRegarde(null); }}
           surChoisir={() => {
             fixerAmiVoulu(String(amiRegarde.code));
             if (idProfil !== null) memoriserCompagnon(idProfil, String(amiRegarde.code));

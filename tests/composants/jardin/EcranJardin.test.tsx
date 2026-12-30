@@ -38,10 +38,10 @@ async function monter(api: PortApiJardin, { calmes = false } = {}) {
   const services = { ...servicesDeTest(), horloge, haptique: { vibrer(): void {}, disponible: false }, retour } as never;
   const magasin = creerMagasin(services);
   magasin.setState({ animationsDesactivees: calmes });
-  const surRetour = vi.fn(), surJouer = vi.fn();
-  render(<FournisseurJeu valeur={{ services, magasin }}><EcranJardin profil={profil} api={api} surRetour={surRetour} surJouer={surJouer} /></FournisseurJeu>);
+  const surRetour = vi.fn(), surJouer = vi.fn(), surCuisiner = vi.fn();
+  render(<FournisseurJeu valeur={{ services, magasin }}><EcranJardin profil={profil} api={api} surRetour={surRetour} surJouer={surJouer} surCuisiner={surCuisiner} /></FournisseurJeu>);
   await laisser();
-  return { surRetour, surJouer };
+  return { surRetour, surJouer, surCuisiner };
 }
 const laisser = async (ms = 0): Promise<void> => { await act(async () => { await vi.advanceTimersByTimeAsync(ms); }); };
 const parcelle = (rang: number): HTMLElement => document.querySelector<HTMLElement>(`[data-parcelle="${String(rang)}"]`)!;
@@ -149,6 +149,20 @@ describe('une partie de jardin', () => {
     await toucher(parcelle(1));
     expect(document.querySelector('[data-nouvelle-espece]')).toBeNull();
     expect(document.querySelector('[data-choix-espece="salade"]')).not.toBeNull();
+  });
+});
+
+describe('le panier', () => {
+  it('mène au chaudron dès qu’il y a une récolte, pas avant', async () => {
+    const vide = await monter(portDeTest(horloge, 3, []).port);
+    await toucher(document.querySelector<HTMLElement>('[data-outil="panier"]')!);
+    expect(document.querySelector('[data-vers="cuisine"]')).toBeNull();
+    expect(vide.surCuisiner).not.toHaveBeenCalled();
+    cleanup();
+    const { surCuisiner } = await monter(portDeTest(horloge, 3, planteMure(0, 'radis', true)).port);
+    await toucher(document.querySelector<HTMLElement>('[data-outil="panier"]')!);
+    await toucher(document.querySelector<HTMLElement>('[data-vers="cuisine"]')!);
+    expect(surCuisiner).toHaveBeenCalledOnce();
   });
 });
 

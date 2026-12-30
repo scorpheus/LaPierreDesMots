@@ -1114,25 +1114,25 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
     },
   },
   {
-    nom: 'chaudron (coloriage libre)',
-    attendu: 'chaudron',
+    nom: 'chevalet (coloriage libre)',
+    attendu: 'chevalet',
     aller: async (page) => {
       await preparer(page);
       await choisirLeProfil(page);
       await revenirAuCampement(page);
-      await page.locator('[data-chaudron] button').click();
+      await page.locator('[data-chevalet] button').click();
     },
   },
   {
-    nom: 'chaudron (atelier)',
-    attendu: 'chaudron',
+    nom: 'chevalet (atelier)',
+    attendu: 'chevalet',
     aller: async (page) => {
       await preparer(page);
       await choisirLeProfil(page);
       await revenirAuCampement(page);
-      await page.locator('[data-chaudron] button').click();
+      await page.locator('[data-chevalet] button').click();
       await page.locator('[data-dessin="chaudron"]').click();
-      await expect(page.locator('.chaudron-atelier')).toHaveAttribute('data-pret', 'oui');
+      await expect(page.locator('.chevalet-atelier')).toHaveAttribute('data-pret', 'oui');
     },
   },
   {
@@ -1168,6 +1168,18 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
       await revenirAuCampement(page);
       await page.locator('[data-vers="jardin"]').click();
       await expect(page.locator('.jardin-parcelle').first()).toBeVisible();
+    },
+  },
+  {
+    // La cuisine du campement. Le panier ne répond qu'une fois son état lu.
+    nom: 'cuisine',
+    attendu: 'cuisine',
+    aller: async (page) => {
+      await preparer(page);
+      await choisirLeProfil(page);
+      await revenirAuCampement(page);
+      await page.locator('[data-chaudron] button').click();
+      await expect(page.locator('[data-vers="jardin"]')).toBeVisible();
     },
   },
   {

@@ -152,8 +152,11 @@ test.describe('parcours campement — R11', () => {
 
     await page.locator('[data-ecran="jardin"] [data-vers="campement"]').click();
     await page.locator('[data-chaudron-entree="oui"]').click();
-    await expect(page.locator('[data-ecran="chaudron"]')).toBeVisible();
-    await expect(page.locator('[data-activite="libre"]')).toBeVisible();
+    await expect(page.locator('[data-ecran="cuisine"]')).toBeVisible();
+
+    await page.locator('[data-ecran="cuisine"] [data-vers="campement"]').click();
+    await page.locator('[data-chevalet-entree="oui"]').click();
+    await expect(page.locator('[data-ecran="chevalet"][data-activite="libre"]')).toBeVisible();
   });
 
   test('Gobi porte son stade au campement, et le coffre dit ce qui le fait grandir', async ({
@@ -213,7 +216,7 @@ test.describe('parcours campement — R11', () => {
 
     // Il MÈNE quelque part — c'est R25.
     await expect(
-      page.locator('[data-ecran="chaudron"]'),
+      page.locator('[data-ecran="cuisine"]'),
       'le chaudron ne mène nulle part : c’est le défaut que R25 a corrigé'
     ).toBeVisible();
 

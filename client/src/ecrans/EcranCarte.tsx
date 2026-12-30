@@ -12,6 +12,7 @@ import { conclusionCentraleAccessible, regionsOuvertes } from '@pierre/partage/m
 import { lireMonde, lirePaquetNoeud, lireProgression, urlAsset } from '../api/client.js';
 import { PortraitDeGobi } from '../composants/Gobi.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
+import { usePouvoirs } from '../composants/pouvoirs/use-pouvoirs.js';
 import { GOBI_SEUL, lireCompagnonMemorise, memoriserCompagnon } from '../etat/compagnon-memorise.js';
 import { useEtatJeu, useMagasin, useServices } from '../etat/services.js';
 import { repriseDeRegion } from '../monde/reprise.js';
@@ -64,6 +65,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths 
     fixerDepartRefuse(null);
   }, []);
 
+  const pouvoirs = usePouvoirs(idProfil);
   const requeteMonde = useQuery({
     queryKey: ['monde', idProfil],
     queryFn: () => {
@@ -213,7 +215,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths 
           <button type="button" className="cible carte-bt" onClick={() => { void requeteMonde.refetch(); }}>Réessayer</button>
         </div> : <p className="fiche-lieu__dire" role="status">On déplie la carte…</p>}
       </section> : <FicheLieu key={String(destination.region.region)} destination={destination} dAbord={lieuDe(conseillee === destination.region.region ? null : conseillee)} grande={grande}
-        portrait={compagnon === null ? <PortraitDeGobi stade={monde?.gobi.stade ?? null} /> : <SpriteCompagnon code={compagnon.code} assetStatique={String(compagnon.asset)} />}
+        portrait={compagnon === null ? <PortraitDeGobi stade={monde?.gobi.stade ?? null} pouvoir={pouvoirs.gobi} /> : <SpriteCompagnon code={compagnon.code} assetStatique={String(compagnon.asset)} pouvoir={pouvoirs[compagnon.code]} />}
         occupe={enDepart !== null || progressionAttendue} enDepart={enDepart !== null}
         surChoisirCompagnon={() => fixerPanneau('compagnon')} surJouer={(region) => partir({ type: 'sortie', region })}
         surRevisiter={(region, noeud) => partir({ type: 'revisite', region, noeud })} surYAller={choisir} />}
@@ -225,7 +227,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths 
           <button type="button" className="cible carte-bt" data-fermer-panneau="oui" onClick={annulerDemande}>Fermer</button>
         </div>
       </PanneauCarte>}
-      {panneau !== 'compagnon' ? null : <ChoixCompagnon stadeGobi={monde?.gobi.stade ?? null} compagnons={compagnons} choisi={codeCompagnon} surChoisir={choisirCompagnon} surFermer={() => fixerPanneau(null)} />}
+      {panneau !== 'compagnon' ? null : <ChoixCompagnon stadeGobi={monde?.gobi.stade ?? null} compagnons={compagnons} choisi={codeCompagnon} pouvoirs={pouvoirs} surChoisir={choisirCompagnon} surFermer={() => fixerPanneau(null)} />}
       {panneau !== 'pierre' ? null : <PanneauCarte titre="La Pierre des Mots" surFermer={() => fixerPanneau(null)} repere={{ 'data-panneau-pierre': 'oui', ...(entiere ? { 'data-conclusion-pierre': 'oui' } : {}) }}>
         <p data-eclats-poses={String(nbEclats)}>{entiere ? 'Elle est entière\u00A0!' : `Elle a ${String(nbEclats)} Éclat${nbEclats > 1 ? 's' : ''} sur ${String(LIEUX_CARTE.length)}. Finis un lieu pour en gagner un.`}</p>
         <div className="carte-feuille__rang">

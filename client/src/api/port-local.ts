@@ -62,6 +62,7 @@ import {
   ErreurJardin,
   GenerationProgressionPerimee,
   STATUT_HTTP_JARDIN,
+  creerApiCuisine,
   creerApiJardin,
   creerApiMathematiques,
   lireRepriseLecture,
@@ -117,7 +118,7 @@ import {
 } from '@pierre/partage/base';
 import type { AlimentationPedagogique, Base } from '@pierre/partage/base';
 
-import type { DashboardParent, PaquetNoeudAttendu, PortApi, PortApiJardin } from './contrat.js';
+import type { DashboardParent, PaquetNoeudAttendu, PortApi, PortApiCuisine, PortApiJardin } from './contrat.js';
 import { ErreurReseau, lireJetonParent, poserJetonParent } from './commun.js';
 import { migrerBaseAutonome } from '../base/migrations-autonome.js';
 import { creerDepotContenuAutonome, urlAssetAutonome } from '../base/depot-contenu-autonome.js';
@@ -249,6 +250,7 @@ function construireCandidats(
 // ────────────────────────────────────────────────────────────────── le jardin du campement
 
 const jardin = creerApiJardin(garantirBase, horloge);
+const cuisine = creerApiCuisine(garantirBase, horloge);
 
 /** Les mêmes statuts que la route du serveur. */
 async function auJardin<T>(action: () => Promise<T>): Promise<T> {
@@ -263,12 +265,17 @@ const portJardin: PortApiJardin = {
   lireJardin: (profil) => auJardin(() => jardin.lireJardin(profil)),
   poserGesteJardin: (commande) => auJardin(() => jardin.poserGesteJardin(commande)),
 };
+const portCuisine: PortApiCuisine = {
+  lireCuisine: (profil) => auJardin(() => cuisine.lireCuisine(profil)),
+  poserGesteCuisine: (commande) => auJardin(() => cuisine.poserGesteCuisine(commande)),
+};
 
 // ══════════════════════════════════════════════════════════════════════════════════════════
 
 export const portLocal: PortApi = {
   mathematiques: creerApiMathematiques(garantirBase, horloge),
   jardin: portJardin,
+  cuisine: portCuisine,
   repriseLecture: {
     lire: async (profil) => lireRepriseLecture(await garantirBase(), profil),
     ecrire: async (instantane, revision) => ecrireRepriseLecture(await garantirBase(), horloge, instantane, revision),

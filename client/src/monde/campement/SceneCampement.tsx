@@ -6,7 +6,7 @@ import { noterVisitePointCampement, urlAsset } from '../../api/client.js';
 import { useEtatJeu, useServices } from '../../etat/services.js';
 import { direTexte } from '../../services/voix-navigateur.js';
 import { animationDuPoint, classeAnimation } from '../animations-campement.js';
-import { IMAGE_CAMPEMENT_COUCHE, IMAGE_CAMPEMENT_DEBOUT, REPERE_COUCHE, REPERE_DEBOUT } from './decor.js';
+import { IMAGE_CAMPEMENT_COUCHE, IMAGE_CAMPEMENT_DEBOUT, IMAGE_MARMITE_COUCHE, IMAGE_MARMITE_DEBOUT, REPERE_COUCHE, REPERE_DEBOUT } from './decor.js';
 import { mesures } from './mesures.js';
 import { pointTouche } from './toucher.js';
 
@@ -55,6 +55,10 @@ export function SceneCampement({ points, children }: {
           <source media="(min-aspect-ratio: 1/1)" srcSet={urlAsset(IMAGE_CAMPEMENT_COUCHE)} />
           <img className="campement-decor" data-decor-campement="peint" src={urlAsset(IMAGE_CAMPEMENT_DEBOUT)} alt=""
             decoding="sync" fetchPriority="high" draggable={false} />
+        </picture>
+        <picture>
+          <source media="(min-aspect-ratio: 1/1)" srcSet={urlAsset(IMAGE_MARMITE_COUCHE)} />
+          <img className="campement-marmite" src={urlAsset(IMAGE_MARMITE_DEBOUT)} alt="" draggable={false} />
         </picture>
         <div className={calme ? 'campement-ambiant campement-ambiant--calme' : 'campement-ambiant'} aria-hidden="true">
           {(['feu', 'papillon'] as const).map((nom) => (

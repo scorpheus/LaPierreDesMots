@@ -30,7 +30,7 @@
   background: color-mix(in srgb, var(--parchemin) 94%, var(--grisaille));
 }
 
-/* Sans guide (le chaudron), la scène prend toute la largeur. */
+/* Sans guide (le chevalet), la scène prend toute la largeur. */
 .ecran-activite:not(:has(> .gobi)) {
   grid-template-areas: 'entete' 'scene';
   grid-template-columns: minmax(0, 1fr);

@@ -1,4 +1,4 @@
-/** Les dessins au trait du chaudron (T91), et la mémoire de ce que chaque joueur y a peint. */
+/** Les dessins au trait du chevalet (T91), et la mémoire de ce que chaque joueur y a peint. */
 import type { CheminAsset, CouleurColoriage } from '@pierre/partage';
 import { NUANCIER } from '@pierre/partage';
 

@@ -1,13 +1,14 @@
 import type { FastifyInstance, FastifyReply } from 'fastify';
-import { ErreurJardin, STATUT_HTTP_JARDIN, creerApiJardin } from '@pierre/partage/base';
+import { ErreurJardin, STATUT_HTTP_JARDIN, creerApiCuisine, creerApiJardin } from '@pierre/partage/base';
+import type { PoserGesteCuisine } from '@pierre/partage/cuisine';
 import type { PoserGesteJardin } from '@pierre/partage/jardin';
 import { erreurApi } from '../configuration.js';
 import type { ContexteServeur } from '../configuration.js';
 
 const chaine = (valeur: unknown): valeur is string => typeof valeur === 'string' && valeur.length > 0 && valeur.length <= 200;
 
-/** La parcelle, le geste et l'espèce sont contrôlés par le service, commun aux deux ports. */
-function geste(valeur: unknown): valeur is PoserGesteJardin {
+/** Le détail du geste est contrôlé par le service, commun aux deux ports. */
+function geste(valeur: unknown): valeur is { readonly profilId: string; readonly cleGeste: string } {
   if (typeof valeur !== 'object' || valeur === null || Array.isArray(valeur)) return false;
   const corps = valeur as Record<string, unknown>;
   return chaine(corps['profilId']) && chaine(corps['cleGeste']);
@@ -29,5 +30,12 @@ export function enregistrerRoutesJardin(app: FastifyInstance, contexte: Contexte
   app.get<{ Querystring: { profilId?: unknown } }>('/api/jardin', async ({ query: { profilId } }, reponse) =>
     chaine(profilId) ? executer(reponse, () => api.lireJardin(profilId)) : invalide(reponse));
   app.post('/api/jardin', async ({ body }, reponse) =>
-    geste(body) ? executer(reponse, () => api.poserGesteJardin(body)) : invalide(reponse));
+    geste(body) ? executer(reponse, () => api.poserGesteJardin(body as PoserGesteJardin)) : invalide(reponse));
+
+  // La cuisine vit des récoltes : mêmes erreurs, mêmes statuts.
+  const cuisine = creerApiCuisine(async () => contexte.base, contexte.horloge);
+  app.get<{ Querystring: { profilId?: unknown } }>('/api/cuisine', async ({ query: { profilId } }, reponse) =>
+    chaine(profilId) ? executer(reponse, () => cuisine.lireCuisine(profilId)) : invalide(reponse));
+  app.post('/api/cuisine', async ({ body }, reponse) =>
+    geste(body) ? executer(reponse, () => cuisine.poserGesteCuisine(body as PoserGesteCuisine)) : invalide(reponse));
 }

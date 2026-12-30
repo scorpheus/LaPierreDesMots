@@ -123,7 +123,7 @@ test.describe('R18 — le campement se comprend sans lire', () => {
 
     for (const [porte, ecran] of [
       ['[data-vers="carte"]', 'carte'], ['[data-vers="coffre"]', 'coffre'],
-      ['[data-chaudron-entree="oui"]', 'chaudron'], ['[data-vers="jardin"]', 'jardin'],
+      ['[data-chaudron-entree="oui"]', 'cuisine'], ['[data-chevalet-entree="oui"]', 'chevalet'], ['[data-vers="jardin"]', 'jardin'],
     ] as const) {
       const bouton = page.locator(`[data-ecran="campement"] ${porte}`);
       // Le dessin : ce qui reste du bouton au-dessus de son nom.

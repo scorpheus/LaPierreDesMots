@@ -196,6 +196,10 @@ const SEMEURS: Readonly<Record<string, Semeur>> = {
     b.prepare(`INSERT INTO gestes_jardin (profil_id, cle_geste, rang, parcelle, geste, espece, fait_le)
       VALUES (?, ?, 0, 0, 'becher', NULL, ?)`)
       .run(p, `geste-${m}`, INSTANT_DE_REFERENCE),
+  gestes_cuisine: (b, p, m) =>
+    b.prepare(`INSERT INTO gestes_cuisine (profil_id, cle_geste, rang, geste, premier, second, fait_le)
+      VALUES (?, ?, 0, 'cuisiner', 'radis', 'radis', ?)`)
+      .run(p, `recette-${m}`, INSTANT_DE_REFERENCE),
   preferences_niveaux_maths: (b, p, m) =>
     b.prepare(`INSERT INTO preferences_niveaux_maths
       (profil_id, generation_maths, famille, niveau, revision, cle_geste, modifie_le)
@@ -274,8 +278,8 @@ describe('l’inventaire des tables à remettre à zéro', () => {
       'semeurs qui visent une table disparue du schéma'
     ).toEqual([]);
 
-    // 18 tables de lecture/réglages, 10 de la vallée et le jardin.
-    expect(declarees.length).toBe(29);
+    // 18 tables de lecture/réglages, 10 de la vallée, le jardin et sa cuisine.
+    expect(declarees.length).toBe(30);
   });
 });
 
@@ -397,9 +401,9 @@ describe('POST /api/parent/:profil/reinitialiser — portée « complete »', ()
 
     expect(rapport.portee).toBe('complete');
     expect(rapport.prenom).toBe(PRENOM);
-    expect(rapport.lignes).toHaveLength(29);
+    expect(rapport.lignes).toHaveLength(30);
     // Une ligne semée par table : le total EST le nombre de tables.
-    expect(rapport.lignesEffaceesTotal).toBe(29);
+    expect(rapport.lignesEffaceesTotal).toBe(30);
     expect(rapport.tablesConservees).toEqual([]);
   });
 
@@ -471,7 +475,7 @@ describe('POST /api/parent/:profil/reinitialiser — portée « progression »',
 
     const rapport = reponse.json() as { tablesConservees: string[]; lignes: unknown[] };
     expect([...rapport.tablesConservees].sort()).toEqual([...TABLES_CONSERVEES_PAR_PROGRESSION].sort());
-    expect(rapport.lignes).toHaveLength(27);
+    expect(rapport.lignes).toHaveLength(28);
   });
 
   it('les réglages restent lisibles par la route de lecture, inchangés', async () => {
@@ -507,7 +511,7 @@ describe('POST /api/parent/:profil/reinitialiser — domaines séparés', () => 
     expect(rapport.lignesEffaceesTotal).toBe(10);
     for (const { table } of rapport.lignes) expect(compter(contexte.base, table, profil)).toBe(0);
     for (const table of ['tentatives', 'etapes_tentative', 'reprises_lecture',
-      'progression_noeud', 'reglages_lecture', 'gestes_jardin']) {
+      'progression_noeud', 'reglages_lecture', 'gestes_jardin', 'gestes_cuisine']) {
       expect(compter(contexte.base, table, profil)).toBe(1);
     }
     expect(contexte.base.prepare(`SELECT generation_progression, generation_maths
@@ -529,7 +533,7 @@ describe('POST /api/parent/:profil/reinitialiser — domaines séparés', () => 
     expect(rapport.lignesEffaceesTotal).toBe(16);
     for (const { table } of rapport.lignes) expect(compter(contexte.base, table, profil)).toBe(0);
     for (const table of ['sessions_projets_maths', 'instances_maths', 'tentatives_maths',
-      'progression_projets_maths', 'recompenses_maths', 'preferences_niveaux_maths', 'pierres_chemins_maths', 'reglages_lecture', 'gestes_jardin']) {
+      'progression_projets_maths', 'recompenses_maths', 'preferences_niveaux_maths', 'pierres_chemins_maths', 'reglages_lecture', 'gestes_jardin', 'gestes_cuisine']) {
       expect(compter(contexte.base, table, profil)).toBe(1);
     }
     expect(contexte.base.prepare(`SELECT generation_progression, generation_maths
@@ -594,7 +598,7 @@ describe('l’aperçu, avant de confirmer', () => {
       lignes: { table: string; lignesEffacees: number }[];
       pertes: string[];
     };
-    expect(apercu.lignes).toHaveLength(29);
+    expect(apercu.lignes).toHaveLength(30);
     expect(apercu.pertes.length).toBeGreaterThan(0);
     // Le mot du contrat : la portée complète annonce la perte des réglages de lecture.
     expect(apercu.pertes.join(' ')).toContain('réglages de lecture');

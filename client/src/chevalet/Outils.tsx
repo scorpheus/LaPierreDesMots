@@ -25,7 +25,7 @@ export const OUTILS: readonly { readonly code: Outil; readonly nom: string }[] =
 
 export function DessinOutil({ code }: { readonly code: Outil | 'retour' | 'loupe' }): ReactElement {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className={code === 'petit-pinceau' ? 'chaudron-outil__petit' : undefined}>
+    <svg viewBox="0 0 40 40" aria-hidden="true" className={code === 'petit-pinceau' ? 'chevalet-outil__petit' : undefined}>
       <path d={FORMES[code]} fill="var(--parchemin)" stroke="var(--trait)" strokeWidth="3" strokeLinejoin="round" />
     </svg>
   );
@@ -40,9 +40,9 @@ export function Couleurs({ choisie, surChoix, children }: {
   readonly children: ReactNode;
 }): ReactElement {
   return (
-    <div className="chaudron-couleurs" role="group" aria-label="Les couleurs">
+    <div className="chevalet-couleurs" role="group" aria-label="Les couleurs">
       {([...COULEURS, 'arc-en-ciel', 'pois'] as const).map((motif) => (
-        <button key={motif} type="button" className="chaudron-couleur" data-couleur={motif} aria-pressed={choisie === motif}
+        <button key={motif} type="button" className="chevalet-couleur" data-couleur={motif} aria-pressed={choisie === motif}
           aria-label={NOMS_MOTIFS[motif] ?? motif}
           style={motif === 'arc-en-ciel' || motif === 'pois' ? undefined : { backgroundColor: hexDeCouleur(motif) }}
           onClick={() => { surChoix(motif); }} />

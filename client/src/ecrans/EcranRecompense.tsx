@@ -30,6 +30,7 @@ import { EvolutionGobi } from '../composants/EvolutionGobi.js';
 import { FenetreRecompense } from '../composants/FenetreRecompense.js';
 import { PortraitDeGobi } from '../composants/Gobi.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
+import { usePouvoirs } from '../composants/pouvoirs/use-pouvoirs.js';
 import { DessinButin } from '../monde/Butin.js';
 import { IMAGE_MONDE_COULEURS } from '../monde/images-monde.js';
 import { useEtatJeu, useMagasin, useServices } from '../etat/services.js';
@@ -290,6 +291,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
    * ══════════════════════════════════════════════════════════════════════════════════════════
    */
   const region = paquet?.noeud.region ?? null;
+  const pouvoirs = usePouvoirs(profil === null ? null : String(profil.id));
   const requeteMonde = useQuery({
     // MÊME CLÉ que la carte, le campement et le coffre. Une clé différente ferait deux
     // caches du même monde, et l'invalidation d'après-tentative n'en toucherait qu'un :
@@ -589,11 +591,12 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
           <span className="recompense-eclat recompense-eclat--deux">✦</span>
           <span className="recompense-eclat recompense-eclat--trois">✦</span>
           {compagnonDeSortie === null ? (
-            <PortraitDeGobi stade={stadeCourant} />
+            <PortraitDeGobi stade={stadeCourant} pouvoir={pouvoirs.gobi} />
           ) : (
             <SpriteCompagnon
               code={compagnonDeSortie.code}
               assetStatique={String(compagnonDeSortie.asset)}
+              pouvoir={pouvoirs[compagnonDeSortie.code]}
             />
           )}
         </div>

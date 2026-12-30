@@ -7,6 +7,9 @@
  */
 export const IMAGE_CAMPEMENT_COUCHE = 'assets/campement/campement-couche.webp';
 export const IMAGE_CAMPEMENT_DEBOUT = 'assets/campement/campement-debout.webp';
+/** Le chaudron peint, sans ses taches de peinture : la soupe a remplacé les couleurs, parties au chevalet. */
+export const IMAGE_MARMITE_COUCHE = 'assets/campement/marmite-couche.webp';
+export const IMAGE_MARMITE_DEBOUT = 'assets/campement/marmite-debout.webp';
 
 export const REPERE_COUCHE = [1586, 992] as const;
 export const REPERE_DEBOUT = [1000, 1600] as const;
@@ -37,6 +40,9 @@ export const PANCARTES = {
   chaudron: { couche: { zone: [408, 440, 170, 155], nom: 92 }, debout: { zone: [740, 725, 210, 190], nom: 128 } },
   jardin: { couche: { zone: [45, 690, 485, 275], nom: 176 }, debout: { zone: [100, 1095, 460, 270], nom: 176 } }
 } as const satisfies Readonly<Record<string, Pancarte>>;
+
+/** Couché, il cache la petite marmite peinte : une seule cuisine au campement. */
+export const PLACE_CHEVALET: Place = { debout: [205, 690], entre: [480, 672], couche: [1306, 552], hauteurs: [200, 205] };
 
 export const PLACE_GOBI: Place = { debout: [770, 1335], entre: [730, 955], couche: [965, 960], hauteurs: [225, 250] };
 

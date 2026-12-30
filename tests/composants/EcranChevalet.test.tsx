@@ -2,8 +2,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import type { PaquetNoeud } from '@pierre/partage';
-import { EcranChaudron } from '@client/ecrans/EcranChaudron';
-import { DESSINS } from '@client/chaudron/dessins';
+import { EcranChevalet } from '@client/ecrans/EcranChevalet';
+import { DESSINS } from '@client/chevalet/dessins';
 import { creerMagasin } from '@client/etat/magasin';
 import { FournisseurJeu } from '@client/etat/services';
 import { creerHaptiqueMuette } from '@client/gamefeel/haptique-navigateur';
@@ -32,7 +32,7 @@ function monter(surRetour: () => void): void {
   const magasin = creerMagasin(services);
   render(
     <FournisseurJeu valeur={{ services, magasin }}>
-      <EcranChaudron surRetour={surRetour} />
+      <EcranChevalet surRetour={surRetour} />
     </FournisseurJeu>,
   );
 }
@@ -46,7 +46,7 @@ async function ouvrir(dessin: string): Promise<void> {
 
 afterEach(() => cleanup());
 
-describe('activité libre du chaudron', () => {
+describe('activité libre du chevalet', () => {
   it('interdit aussi la journalisation lorsque l’ancien nœud libre est lancé directement', () => {
     const base = servicesDeTest();
     const haptique = creerHaptiqueMuette();
@@ -79,7 +79,7 @@ describe('activité libre du chaudron', () => {
   it('T91 — la loupe attend un endroit, puis rend le dessin entier', async () => {
     monter(vi.fn());
     await ouvrir('cite');
-    const page = () => document.querySelector('.chaudron-page')?.getAttribute('data-loupe');
+    const page = () => document.querySelector('.chevalet-page')?.getAttribute('data-loupe');
     fireEvent.click(screen.getByRole('button', { name: 'Loupe' }));
     expect(page()).toBe('choisir');
     expect(screen.getByText('Touche ce que tu veux voir en grand.')).toBeTruthy();
@@ -102,7 +102,7 @@ describe('activité libre du chaudron', () => {
     fireEvent.click(screen.getByRole('button', { name: 'J’ai fini' }));
 
     expect(document.querySelector('[data-ecran="recompense"]')).toBeNull();
-    expect(document.querySelector('[data-ecran="chaudron"]')?.getAttribute('data-vue')).toBe('fini');
+    expect(document.querySelector('[data-ecran="chevalet"]')?.getAttribute('data-vue')).toBe('fini');
     expect(screen.getByRole('img', { name: 'La forêt' })).toBeDefined();
     expect(surRetour).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Je continue celui-ci' }));

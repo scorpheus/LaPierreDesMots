@@ -80,6 +80,11 @@ export const apiJardin: PortApi['jardin'] = {
   poserGesteJardin: (commande) => activites.ecrire(`jardin:${commande.profilId}:${commande.cleGeste}`,
     () => port.jardin.poserGesteJardin(commande), { erreurIndeterminee: () => false }),
 };
+export const apiCuisine: PortApi['cuisine'] = {
+  lireCuisine: (profil) => port.cuisine.lireCuisine(profil),
+  poserGesteCuisine: (commande) => activites.ecrire(`cuisine:${commande.profilId}:${commande.cleGeste}`,
+    () => port.cuisine.poserGesteCuisine(commande), { erreurIndeterminee: () => false }),
+};
 
 export const lireProfil: PortApi['lireProfil'] = async (id) => {
   try { return await port.lireProfil(id); }

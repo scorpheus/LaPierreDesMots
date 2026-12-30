@@ -78,6 +78,8 @@ import type { AideResolue } from './aide-de-gobi.js';
 import { BoutonEcouter } from './BoutonEcouter.js';
 import { TexteColore } from '../lecture/TexteColore.js';
 import { urlAsset } from '../api/client.js';
+import type { CodeEffet } from '@pierre/partage/cuisine';
+import { CouchesDePouvoir } from './pouvoirs/CouchesDePouvoir.js';
 import { GOBI_VUE } from './gobi-dessin.gen.js';
 import type { PersonnageCite } from '../monde/personnages-cites.js';
 
@@ -185,16 +187,19 @@ export function assetDeStadeGobi(stade: CodeStadeGobi): string {
 export function PortraitDeGobi({
   stade,
   alt = '',
-  classe
+  classe,
+  pouvoir
 }: {
   readonly stade: StadeAffiche;
   readonly alt?: string;
   readonly classe?: string;
+  /** Le pouvoir d'une potion bue à la cuisine : le portrait se cadre alors comme celui d'un compagnon. */
+  readonly pouvoir?: CodeEffet | undefined;
 }): ReactElement {
   if (stade === null) {
     return <span className={classe} data-gobi-chargement="oui" aria-hidden="true" />;
   }
-  return (
+  const portrait = (
     <img
       className={classe}
       src={urlAsset(assetDeStadeGobi(stade))}
@@ -203,6 +208,8 @@ export function PortraitDeGobi({
       draggable={false}
     />
   );
+  return pouvoir === undefined ? portrait
+    : <span className="compagnon-sprite" data-pouvoir={pouvoir}>{portrait}<CouchesDePouvoir effet={pouvoir} image={urlAsset(assetDeStadeGobi(stade))} /></span>;
 }
 
 export function DessinDeGobi({

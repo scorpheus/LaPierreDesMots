@@ -24,6 +24,8 @@
  * que ce soit, et exige d'arriver dans l'activité libre du chaudron.
  * ══════════════════════════════════════════════════════════════════════════════════════════════
  */
+/* Depuis le 30 déc. 2026, le coloriage est au CHEVALET : le chaudron, dont parle le récit ci-dessous, est devenu
+ * la cuisine (demande du parent). Ce que ce garde exige n’a pas changé, seule la porte a bougé. */
 import { readFileSync } from "node:fs";
 
 import { expect, test } from "./invariants.js";
@@ -73,11 +75,11 @@ test.describe("R25 — le chaudron ouvre le coloriage libre", () => {
     await page.locator('[data-vers="campement"]').click();
     await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
 
-    const chaudron = page.locator("[data-chaudron] button");
+    const chaudron = page.locator("[data-chevalet] button");
     await expect(chaudron, "le chaudron n’offre aucun bouton").toBeVisible();
     await chaudron.click();
 
-    await expect(page.locator('[data-ecran="chaudron"][data-activite="libre"]')).toBeVisible();
+    await expect(page.locator('[data-ecran="chevalet"][data-activite="libre"]')).toBeVisible();
   });
 
   test("et c’est bien un coloriage SANS consigne — la sortie de secours, pas un exercice de plus", async ({
@@ -89,18 +91,18 @@ test.describe("R25 — le chaudron ouvre le coloriage libre", () => {
     await preparer(page);
     await choisirLeProfil(page);
     await page.locator('[data-vers="campement"]').click();
-    await page.locator("[data-chaudron] button").click();
+    await page.locator("[data-chevalet] button").click();
     await page.locator('[data-dessin="clairiere"]').click();
-    await expect(page.locator('[data-ecran="chaudron"] [data-moteur="libre"]')).toHaveAttribute("data-pret", "oui");
+    await expect(page.locator('[data-ecran="chevalet"] [data-moteur="libre"]')).toHaveAttribute("data-pret", "oui");
   });
 
   test("T91 — au doigt et à la souris, tout se colorie, rien ne dépasse, et le dessin est gardé", async ({ page }) => {
     await preparer(page);
     await choisirLeProfil(page);
     await page.locator('[data-vers="campement"]').click();
-    await page.locator("[data-chaudron] button").click();
+    await page.locator("[data-chevalet] button").click();
     await page.locator('[data-dessin="clairiere"]').click();
-    await expect(page.locator(".chaudron-atelier")).toHaveAttribute("data-pret", "oui");
+    await expect(page.locator(".chevalet-atelier")).toHaveAttribute("data-pret", "oui");
 
     const toile = page.locator('canvas[data-plateau="regions"]');
     const boite = (await toile.boundingBox())!;
@@ -154,14 +156,14 @@ test.describe("R25 — le chaudron ouvre le coloriage libre", () => {
 
     // Fini : le dessin est encadré, puis il attend sur le mur.
     await page.getByRole("button", { name: "J’ai fini" }).click();
-    await expect(page.locator(".chaudron-cadre img")).toHaveAttribute("src", /^data:image/u);
+    await expect(page.locator(".chevalet-cadre img")).toHaveAttribute("src", /^data:image/u);
     await page.getByRole("button", { name: "Un autre dessin" }).click();
     await expect(page.locator('[data-dessin="clairiere"]')).toHaveAttribute("data-peint", "oui");
     await page.locator('[data-vers="campement"]').click();
-    await page.locator("[data-chaudron] button").click();
+    await page.locator("[data-chevalet] button").click();
     await expect(page.locator('[data-dessin="clairiere"]')).toHaveAttribute("data-peint", "oui");
     await page.locator('[data-dessin="clairiere"]').click();
-    await expect(page.locator(".chaudron-atelier")).toHaveAttribute("data-pret", "oui");
+    await expect(page.locator(".chevalet-atelier")).toHaveAttribute("data-pret", "oui");
     expect(await teinte(...CIEL)).toBe(BLEU);
   });
 
@@ -169,8 +171,8 @@ test.describe("R25 — le chaudron ouvre le coloriage libre", () => {
     await preparer(page);
     await choisirLeProfil(page);
     await page.locator('[data-vers="campement"]').click();
-    await page.locator("[data-chaudron] button").click();
-    await expect(page.locator('[data-ecran="chaudron"]')).toBeVisible();
+    await page.locator("[data-chevalet] button").click();
+    await expect(page.locator('[data-ecran="chevalet"]')).toBeVisible();
 
     const texte = ((await page.locator("body").textContent()) ?? "").toLowerCase();
     for (const interdit of ["erreur", "raté", "échec", "perdu", "mijote encore"]) {

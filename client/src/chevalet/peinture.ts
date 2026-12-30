@@ -1,5 +1,5 @@
 /**
- * LA PEINTURE DU CHAUDRON (T91) — le calcul, sans écran.
+ * LA PEINTURE DU CHEVALET (T91) — le calcul, sans écran.
  *
  * Un dessin est une image au trait. Ses cases sont trouvées dans l'image elle-même : tout blanc entouré de
  * trait est une case, et rien n'est à déclarer. Un nouveau dessin au trait se colorie donc sans travail de plus.

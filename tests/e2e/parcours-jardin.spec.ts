@@ -27,13 +27,13 @@ async function mesurer(page: Page): Promise<readonly string[]> {
     const defauts: string[] = [], html = document.documentElement;
     if (html.scrollWidth > innerWidth) defauts.push(`défile de côté : ${String(html.scrollWidth - innerWidth)} px`);
     if (html.scrollHeight > innerHeight) defauts.push(`défile : ${String(html.scrollHeight - innerHeight)} px`);
-    const racine = document.querySelector('.jardin-panneau') ?? document.querySelector('.ecran-jardin');
+    const racine = document.querySelector('.panneau') ?? document.querySelector('.ecran-jardin');
     if (racine === null) return ['le jardin n’est pas à l’écran'];
-    const suivis = [racine, ...racine.querySelectorAll<HTMLElement>('button, li, .activite-consigne-texte, .jardin-panneau__titre, .jardin-pastille')];
+    const suivis = [racine, ...racine.querySelectorAll<HTMLElement>('button, li, .activite-consigne-texte, .panneau__titre, .jardin-pastille')];
     for (const e of suivis) {
       const r = e.getBoundingClientRect(), nom = `${e.getAttribute('aria-label') ?? ''} ${e.className}`.trim().slice(0, 70);
       if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) defauts.push(`hors écran : ${nom}`);
-      if (e.matches('.activite-consigne-texte, .jardin-panneau__titre, .jardin-espece')) {
+      if (e.matches('.activite-consigne-texte, .panneau__titre, .jardin-espece')) {
         const contenu = document.createRange();
         contenu.selectNodeContents(e);
         const c = contenu.getBoundingClientRect(), cadre = (e.closest('.activite-consigne') ?? e).getBoundingClientRect();

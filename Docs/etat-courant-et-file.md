@@ -5,6 +5,16 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 
 ## Décision et demande active
 
+**30 décembre (soir) — la cuisine du campement et les panneaux « C'est quoi ? » (T97, T98).** Contrat et preuves :
+[la cuisine et les explications](cuisine-construction-2026-12-30.md). Publication directe demandée par le parent
+(« pour tout ce qu'on a demandé […] tu peux passer en publish rapide »).
+- [x] cuisine, onze pouvoirs, chevalet, tests ciblés ;
+- [x] dix-huit explications de maths, dans l'exercice, la Vallée et la zone parent ;
+- [x] 17 images demandées au parent (`prompts-images-gemini.md`, et la page privée) ;
+- [~] publication directe, puis une vérification complète, puis envoi de `main` ;
+- [ ] images du parent à poser à la place des dessins provisoires ;
+- [ ] à décider par le parent : la commande écrite d'un ami, des explications en français.
+
 **30 décembre — le programme de CE1 en entier (T94, T95, T96), en ligne.** Source `769c05a`, version `cf13189fed20a319`,
 vérifiée sur le vrai site. Une seule plaque de consigne dans
 tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
@@ -33,7 +43,7 @@ tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
   ligne. Vérification complète verte (15 étapes, 886 parcours, 4 846 tests, 341 contrôles, 13 captures), et `main` envoyé ;
 - [x] les 32 images du parent, reçues le 30 décembre : 31 dans le jeu (cinq cristaux de E23, trois décors de chemins,
   vingt mots, trois objets de E04). `joues` reste de côté : E83 écrit « tu joues », du verbe jouer ;
-- [~] vérification complète avec les images, puis publication à demander au parent ;
+- [x] images publiées en direct le 30 décembre avec l'accord du parent (« Oui tu publie ») : version `dd55617cb1f14348`, source `3c21109` ;
 - [ ] retours du parent après essai ;
 - [x] trois décors peints (`besoins-images.md` § 6).
 

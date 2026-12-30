@@ -37,6 +37,8 @@
   inline-size: calc(1000 * var(--u));
   block-size: calc(1600 * var(--u));
 }
+/* Le chaudron peint redevient une marmite : sa retouche se pose exactement dessus. */
+.campement-marmite { position: absolute; left: calc(742.2 * var(--u)); top: calc(726.6 * var(--u)); inline-size: calc(203.1 * var(--u)); block-size: calc(187.5 * var(--u)); pointer-events: none; }
 /* La flamme et le papillon restent dans le dessin : jamais devant un nom ni devant un ami. */
 .campement-plan > .campement-ambiant { z-index: 0; }
 .campement-effet { left: calc((var(--x) - 60) * var(--u)); top: calc((var(--y) - 60) * var(--u)); inline-size: calc(120 * var(--u)); aspect-ratio: 1; }
@@ -110,6 +112,7 @@
 .campement-objet { block-size: calc(var(--h) * var(--u)); inline-size: auto; pointer-events: none; }
 .campement-ami { display: grid; justify-items: center; align-content: end; gap: 0; }
 .campement-ami img { display: block; block-size: calc(var(--h) * var(--u)); inline-size: auto; max-inline-size: none; }
+.campement-chevalet > svg { display: block; block-size: calc(var(--h) * var(--u)); inline-size: auto; filter: drop-shadow(0 calc(3 * var(--u)) calc(3 * var(--u)) #24401c66); }
 .campement-ami .compagnon-sprite { display: block; inline-size: auto; block-size: auto; }
 .campement-ami--gobi > [data-gobi-chargement] { block-size: calc(var(--h) * var(--u)); }
 .campement-ami > b {
@@ -181,6 +184,8 @@
 /* Téléphone debout : la largeur commande le dessin, le quai gagne la place qui reste. */
 @media (max-width: 600px) and (min-height: 760px) and (max-aspect-ratio: 1/1) {
   .campement-quai { gap: .8rem; }
+  /* Le chaudron touche le bord droit du dessin coupé : son nom se décale pour rester entier. */
+  .campement-porte[data-chaudron-entree] > b { left: 30%; }
   .campement-jeux { flex-direction: column; gap: .8rem; }
   .campement-jeux > .cible { min-block-size: 5rem; }
 }
@@ -205,6 +210,7 @@
     block-size: calc(var(--hc) * var(--u));
   }
   :is(.campement-porte > b, .campement-jardin > .titre) { top: calc(var(--nc) * var(--u)); }
+  .campement-marmite { left: calc(387.2 * var(--u)); top: calc(456.9 * var(--u)); inline-size: calc(201.3 * var(--u)); block-size: calc(139.4 * var(--u)); }
   .campement-objet, .campement-plan .cible.campement-ami { --h: var(--hc); left: calc(var(--xe) * var(--u)); top: calc(var(--ye) * var(--u)); }
 }
 

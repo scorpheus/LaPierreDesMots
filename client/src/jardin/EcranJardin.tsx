@@ -28,6 +28,8 @@ export interface ProprietesEcranJardin {
   readonly surRetour: () => void;
   /** Vers la carte, où les graines se gagnent. */
   readonly surJouer: () => void;
+  /** Vers le chaudron, où les récoltes se cuisinent. */
+  readonly surCuisiner: () => void;
 }
 type OutilMontre = Exclude<CodeGesteJardin, 'recolter'>;
 type PanneauOuvert = { readonly nom: 'graines'; readonly parcelle: number } | { readonly nom: 'panier' } | { readonly nom: 'jouer' };
@@ -38,7 +40,7 @@ const OUTILS: readonly { readonly code: OutilMontre; readonly nom: string }[] = 
 /** Le son monte d'un cran à chaque étape de la plante. */
 const HAUTEUR: Readonly<Record<EffetParcelle['type'], number>> = { caresse: 1, becher: 1, planter: 2, arroser: 3, grandir: 5, recolter: 6 };
 
-export function EcranJardin({ profil, api = apiJardin, surRetour, surJouer }: ProprietesEcranJardin): ReactElement {
+export function EcranJardin({ profil, api = apiJardin, surRetour, surJouer, surCuisiner }: ProprietesEcranJardin): ReactElement {
   const services = useServices();
   const calme = useEtatJeu((etat) => etat.animationsDesactivees);
   const [effets, fixerEffets] = useState<Readonly<Record<number, EffetParcelle>>>({});
@@ -99,7 +101,7 @@ export function EcranJardin({ profil, api = apiJardin, surRetour, surJouer }: Pr
   const outilUtile = outil !== null && etat?.parcelles.some((p) => gesteAttendu(p) === outil) === true;
   const consigne = nouvelle !== null ? TEXTES_JARDIN.nouvelle
     : attendu === null ? probleme === null ? '' : TEXTES_JARDIN.panneLecture : CONSIGNES_JARDIN[outilUtile ? outil : attendu];
-  const total = Object.values(etat?.recoltes ?? {}).reduce((s, n) => s + n, 0);
+  const total = Object.values(etat?.panier ?? {}).reduce((s, n) => s + n, 0);
 
   return (
     <main className="ecran-jardin" data-ecran="jardin" data-animations={calme ? 'calmes' : 'vives'} data-consigne={outilUtile ? outil : attendu ?? ''}
@@ -144,7 +146,7 @@ export function EcranJardin({ profil, api = apiJardin, surRetour, surJouer }: Pr
       </nav>
 
       {etat === null || panneau === null ? null
-        : panneau.nom === 'panier' ? <PanierDesRecoltes etat={etat} surFermer={fermer} />
+        : panneau.nom === 'panier' ? <PanierDesRecoltes etat={etat} surCuisiner={surCuisiner} surFermer={fermer} />
         : panneau.nom === 'jouer' ? <AllerJouer surJouer={surJouer} surFermer={fermer} />
         : <ChoixDesGraines etat={etat} surFermer={fermer} surChoix={(espece) => {
           fermer();

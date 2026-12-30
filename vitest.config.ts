@@ -67,6 +67,7 @@ const alias = {
   '@pierre/partage/base': racine('./partage/src/base/index.ts'),
   '@pierre/partage/mathematiques': racine('./partage/src/mathematiques/index.ts'),
   '@pierre/partage/jardin': racine('./partage/src/jardin/index.ts'),
+  '@pierre/partage/cuisine': racine('./partage/src/cuisine/index.ts'),
   '@pierre/partage/reprise-lecture': racine('./partage/src/reprise-lecture/index.ts'),
   '@pierre/partage': racine('./partage/src/index.ts'),
   // Réservés aux tests — contrat § 11.3.

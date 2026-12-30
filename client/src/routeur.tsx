@@ -31,8 +31,9 @@ import { useEtatJeu, useMagasin } from './etat/services.js';
 import { memoriserProfil } from './etat/profil-memorise.js';
 import { suivreLesEclats } from './monde/carte/memoire-carte.js';
 
-const chargerEcranChaudron = async () => import('./ecrans/EcranChaudron.js');
-const EcranChaudron = lazy(async () => ({ default: (await chargerEcranChaudron()).EcranChaudron }));
+const chargerEcranChevalet = async () => import('./ecrans/EcranChevalet.js');
+const EcranChevalet = lazy(async () => ({ default: (await chargerEcranChevalet()).EcranChevalet }));
+const EcranCuisine = lazy(async () => ({ default: (await import('./cuisine/EcranCuisine.js')).EcranCuisine }));
 const EcranJardin = lazy(async () => ({ default: (await import('./jardin/EcranJardin.js')).EcranJardin }));
 
 // Les outils parent se chargent à leur ouverture, après le premier écran de jeu.
@@ -93,7 +94,8 @@ export const CHEMINS = {
   debugRecompenses: '/debug/recompenses',
   debugExercice: '/debug/exercice',
   campement: '/campement',
-  chaudron: '/chaudron',
+  chevalet: '/chevalet',
+  cuisine: '/cuisine',
   jardin: '/jardin',
   coffre: '/coffre',
   reglagesLecture: '/reglages-lecture',
@@ -225,9 +227,12 @@ function HoteCampement(): ReactElement {
       surAllerCoffre={() => {
         void naviguer({ to: CHEMINS.coffre });
       }}
-      surOuvrirChaudron={() => {
-        // Le chaudron est une activité libre du campement. Il ne passe pas par `demarrerNoeud`.
-        void naviguer({ to: CHEMINS.chaudron });
+      surOuvrirChevalet={() => {
+        // Le chevalet est une activité libre du campement. Il ne passe pas par `demarrerNoeud`.
+        void naviguer({ to: CHEMINS.chevalet });
+      }}
+      surOuvrirCuisine={() => {
+        void naviguer({ to: CHEMINS.cuisine });
       }}
       surOuvrirJardin={() => {
         void naviguer({ to: CHEMINS.jardin });
@@ -247,7 +252,7 @@ function RacineRouteur(): ReactElement {
   // (hors ligne sans cache) n'empêche rien : le module sera redemandé à l'entrée du nœud.
   useEffect(() => {
     void prechargerEcranNoeud();
-    void chargerEcranChaudron().catch(() => undefined);
+    void chargerEcranChevalet().catch(() => undefined);
   }, []);
   const bancLocal = estHoteLocal() && chemin === CHEMINS.debugRecompenses;
   const indisponible = useEtatJeu((etat) => (!bancLocal && etat.ecran === 'chargement')
@@ -272,11 +277,23 @@ function RouteParent({ children }: { readonly children: ReactNode }): ReactEleme
   return <Suspense fallback={<EcranChargement />}>{children}</Suspense>;
 }
 
-function HoteChaudron(): ReactElement {
+function HoteChevalet(): ReactElement {
   const naviguer = useNavigate();
   // Même frontière que `RouteParent` : sans elle, la page est vide pendant le chargement.
   return <Suspense fallback={<EcranChargement />}>
-    <EcranChaudron surRetour={() => { void naviguer({ to: CHEMINS.campement }); }} />
+    <EcranChevalet surRetour={() => { void naviguer({ to: CHEMINS.campement }); }} />
+  </Suspense>;
+}
+
+/** La cuisine prend ce que le jardin a donné, pour le joueur de la session. */
+function HoteCuisine(): ReactElement {
+  const naviguer = useNavigate();
+  const profil = useEtatJeu((etat) => etat.profil);
+  if (profil === null) return <RacineOuProfils />;
+  return <Suspense fallback={<EcranChargement />}>
+    <EcranCuisine key={String(profil.id)} profil={profil}
+      surRetour={() => { void naviguer({ to: CHEMINS.campement }); }}
+      surJardin={() => { void naviguer({ to: CHEMINS.jardin }); }} />
   </Suspense>;
 }
 
@@ -288,7 +305,8 @@ function HoteJardin(): ReactElement {
   return <Suspense fallback={<EcranChargement />}>
     <EcranJardin key={String(profil.id)} profil={profil}
       surRetour={() => { void naviguer({ to: CHEMINS.campement }); }}
-      surJouer={() => { void naviguer({ to: CHEMIN_PAR_ECRAN.carte }); }} />
+      surJouer={() => { void naviguer({ to: CHEMIN_PAR_ECRAN.carte }); }}
+      surCuisiner={() => { void naviguer({ to: CHEMINS.cuisine }); }} />
   </Suspense>;
 }
 
@@ -816,8 +834,13 @@ function construireRouteur() {
     }),
     createRoute({
       getParentRoute: () => routeRacine,
-      path: CHEMINS.chaudron,
-      component: HoteChaudron
+      path: CHEMINS.chevalet,
+      component: HoteChevalet
+    }),
+    createRoute({
+      getParentRoute: () => routeRacine,
+      path: CHEMINS.cuisine,
+      component: HoteCuisine
     }),
     createRoute({
       getParentRoute: () => routeRacine,

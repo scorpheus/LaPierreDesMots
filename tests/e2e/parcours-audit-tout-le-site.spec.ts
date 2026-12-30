@@ -185,7 +185,7 @@ test.describe('QA — réactions des commandes inventoriées', () => {
   // Les écrans riches en commandes sont partagés en lots : chaque lot rejoue la mise en place et
   // observe une commande sur `total`. Tout l'inventaire reste couvert, avec les mêmes assertions,
   // et aucun cas ne dépasse la minute (le plus long fixait la durée de toute la campagne).
-  const LOTS_PAR_ECRAN: Readonly<Record<string, number>> = { dashboard: 16, chaudron: 6, 'visite-parent': 2 };
+  const LOTS_PAR_ECRAN: Readonly<Record<string, number>> = { dashboard: 16, chevalet: 6, 'visite-parent': 2 };
   // Au palier `verifier`, un seul lot par écran et par campagne, en rotation : chaque commande
   // est observée en quelques campagnes, toutes à chaque `verifier:complet`.
   const rotation = rotationDuPalier();
@@ -224,9 +224,9 @@ test.describe('QA — réactions des commandes inventoriées', () => {
             await expect(page.locator('[data-indicateur="reglages"]')).toBeVisible();
             await expect(page.locator('[data-indicateur="relecture"]')).toBeVisible();
           }
-          if (ecran.attendu === 'chaudron') {
+          if (ecran.attendu === 'chevalet') {
             // T91 : le mur attend la relecture des dessins gardés, l'atelier attend son dessin.
-            await expect(page.locator('.chaudron-mur, .chaudron-atelier')).toHaveAttribute('data-pret', 'oui');
+            await expect(page.locator('.chevalet-mur, .chevalet-atelier')).toHaveAttribute('data-pret', 'oui');
           }
           // Le repli SVG précède l'illustration chargée ; inventorier ses cercles
           // reviendrait à demander ensuite des commandes qui n'ont jamais été livrées.

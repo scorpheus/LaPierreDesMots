@@ -53,8 +53,10 @@ const especesOuvertes = (recoltes: number): readonly CodeEspece[] =>
 /**
  * Rejoue le journal, dans son ordre. Un geste réémis ou impossible est ignoré. Les graines ne
  * sont pas vérifiées ici : si le total gagné baisse, ce qui est déjà planté reste planté.
+ * `cuisinees` : ce que le chaudron a déjà pris.
  */
-export function etatDuJardin(gestes: readonly GesteJardin[], grainesGagnees: number, maintenantIso: string): EtatJardin {
+export function etatDuJardin(gestes: readonly GesteJardin[], grainesGagnees: number, maintenantIso: string,
+  cuisinees: Readonly<Partial<Record<CodeEspece, number>>> = {}): EtatJardin {
   const parcelles = Array.from({ length: NOMBRE_PARCELLES },
     (): Parcelle => ({ terre: 'herbe', espece: null, stade: 0, arroseeLe: null }));
   const recoltes: Partial<Record<CodeEspece, number>> = {};
@@ -88,6 +90,10 @@ export function etatDuJardin(gestes: readonly GesteJardin[], grainesGagnees: num
     }),
     graines: Math.max(0, grainesGagnees - plantees),
     recoltes,
+    panier: Object.fromEntries(CODES_ESPECES.flatMap((espece) => {
+      const reste = (recoltes[espece] ?? 0) - (cuisinees[espece] ?? 0);
+      return reste > 0 ? [[espece, reste]] : [];
+    })),
     especesOuvertes: especesOuvertes(recoltees),
   };
 }

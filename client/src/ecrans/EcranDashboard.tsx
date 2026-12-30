@@ -51,6 +51,7 @@ import { CreditsJeu } from '../parent/CreditsJeu.js';
 import { FileRelecture } from '../parent/FileRelecture.js';
 import { ReglagesParent } from '../parent/ReglagesParent.js';
 import { TopConfusions } from '../parent/TopConfusions.js';
+import { CestQuoi } from '../mathematiques/explications/CestQuoi.js';
 import '../styles/parent.css';
 import { EtatStockagePwa } from '../pwa/EtatStockagePwa.js';
 import { SauvegardePwa } from '../pwa/SauvegardePwa.js';
@@ -123,6 +124,8 @@ export function EcranDashboard({
   surProfilReinitialise
 }: ProprietesEcranDashboard): ReactElement {
   const clientRequetes = useQueryClient();
+  /** Les techniques de maths expliquées, à lire avec l'enfant. */
+  const [carnet, fixerCarnet] = useState(false);
   const [onglet, fixerOnglet] = useState<OngletParent>('suivi');
 
   const dashboard = useQuery({
@@ -190,11 +193,15 @@ export function EcranDashboard({
             Visite des écrans
           </button>
         )}
-        <button type="button" className="cible cible-secondaire" onClick={sortir}>
+        <button type="button" className="cible cible-secondaire" data-explications-maths="oui" onClick={() => { fixerCarnet(true); }}>
+          Expliquer les maths
+        </button>
+        <button type="button" className="cible cible-secondaire" data-fermer-parent="oui" onClick={sortir}>
           Fermer l’espace parent
         </button>
       </header>
 
+      {carnet ? <CestQuoi depart={null} surFermer={() => { fixerCarnet(false); }} /> : null}
       <EtatStockagePwa />
       <PanneauMiseAJourPwa />
       <SauvegardePwa />

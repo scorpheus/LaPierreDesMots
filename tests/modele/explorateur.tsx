@@ -413,7 +413,8 @@ export async function explorer(options: OptionsExploration): Promise<RapportExpl
   // dans cette liste ne ment pas : l'écran d'attente s'affiche, et un plafond atteint est signalé.
   await Promise.all([
     prechargerEcranNoeud(),
-    import('@client/ecrans/EcranChaudron'),
+    import('@client/ecrans/EcranChevalet'),
+    import('@client/cuisine/EcranCuisine'),
     import('@client/ecrans/EcranDashboard'),
     import('@client/ecrans/EcranGalerieParent'),
     import('@client/mathematiques/chemins/ParcoursChemins'),

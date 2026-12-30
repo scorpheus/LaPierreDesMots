@@ -1,5 +1,5 @@
 /**
- * L'ATELIER DU CHAUDRON (T91) — on touche ou on frotte, à la souris comme au doigt, et tout se colorie.
+ * L'ATELIER DU CHEVALET (T91) — on touche ou on frotte, à la souris comme au doigt, et tout se colorie.
  * Rien n'est juste ni faux ici. Le pinceau reste dans la case où il s'est posé : on ne « dépasse » jamais.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -194,9 +194,9 @@ export function Atelier({ dessin, depart, animationsDesactivees, surPeint, surFi
   };
 
   return (
-    <div className="chaudron-atelier" data-moteur="libre" data-pret={pret ? 'oui' : 'non'}>
-      <div className="chaudron-feuille">
-        <div className="chaudron-page" data-loupe={loupe === null ? 'non' : loupe === 'choisir' ? 'choisir' : 'oui'}
+    <div className="chevalet-atelier" data-moteur="libre" data-pret={pret ? 'oui' : 'non'}>
+      <div className="chevalet-feuille">
+        <div className="chevalet-page" data-loupe={loupe === null ? 'non' : loupe === 'choisir' ? 'choisir' : 'oui'}
           style={Array.isArray(loupe) ? { transform: `scale(${String(GROSSISSEMENT)})`, transformOrigin: `${String(loupe[0])}% ${String(loupe[1])}%` } : undefined}>
           <canvas ref={toile} width={L} height={H} data-plateau="regions" data-raster-couche="couleurs" role="img" aria-label={`${dessin.titre}, à colorier`}
             data-outil={outil} onPointerDown={poser}
@@ -204,30 +204,30 @@ export function Atelier({ dessin, depart, animationsDesactivees, surPeint, surFi
             onPointerUp={lever} onPointerCancel={lever} />
           <img src={urlAsset(dessin.image)} alt="" aria-hidden="true" draggable={false} />
           {goutte === null || animationsDesactivees ? null : (
-            <i key={goutte.rang} className="chaudron-goutte" aria-hidden="true" style={{ left: `${String(goutte.x)}%`, top: `${String(goutte.y)}%` }} />
+            <i key={goutte.rang} className="chevalet-goutte" aria-hidden="true" style={{ left: `${String(goutte.x)}%`, top: `${String(goutte.y)}%` }} />
           )}
         </div>
-        {loupe === 'choisir' ? <p role="status" className="chaudron-absent">Touche ce que tu veux voir en grand.</p> : null}
-        {absent ? <p role="status" className="chaudron-absent">Ce dessin n’est pas là. Choisis un autre dessin.</p> : null}
+        {loupe === 'choisir' ? <p role="status" className="chevalet-absent">Touche ce que tu veux voir en grand.</p> : null}
+        {absent ? <p role="status" className="chevalet-absent">Ce dessin n’est pas là. Choisis un autre dessin.</p> : null}
       </div>
-      <div className="chaudron-outils">
-        <div className="chaudron-rangee" role="group" aria-label="Les outils">
+      <div className="chevalet-outils">
+        <div className="chevalet-rangee" role="group" aria-label="Les outils">
           {OUTILS.map(({ code, nom }) => (
-            <button key={code} type="button" className="chaudron-outil" data-outil={code} aria-pressed={outil === code}
+            <button key={code} type="button" className="chevalet-outil" data-outil={code} aria-pressed={outil === code}
               onClick={() => { fixerOutil(code); if (loupe === 'choisir') fixerLoupe(null); }}>
               <DessinOutil code={code} /><span>{nom}</span>
             </button>
           ))}
-          <button type="button" className="chaudron-outil" data-action="loupe" aria-pressed={loupe !== null}
+          <button type="button" className="chevalet-outil" data-action="loupe" aria-pressed={loupe !== null}
             onClick={() => { fixerLoupe((avant) => (avant === null ? 'choisir' : null)); }}>
             <DessinOutil code="loupe" /><span>{Array.isArray(loupe) ? 'Tout voir' : 'Loupe'}</span>
           </button>
-          <button type="button" className="chaudron-outil" data-action="defaire" disabled={nombreRetours === 0} onClick={defaire}>
+          <button type="button" className="chevalet-outil" data-action="defaire" disabled={nombreRetours === 0} onClick={defaire}>
             <DessinOutil code="retour" /><span>Annuler</span>
           </button>
         </div>
         <Couleurs choisie={motif} surChoix={choisir}>
-          <button type="button" className="cible chaudron-fini" data-action="terminer" onClick={() => { garderMaintenant(); surFini(); }}>J’ai fini</button>
+          <button type="button" className="cible chevalet-fini" data-action="terminer" onClick={() => { garderMaintenant(); surFini(); }}>J’ai fini</button>
         </Couleurs>
       </div>
     </div>

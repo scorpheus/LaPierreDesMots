@@ -144,7 +144,8 @@ export const ETATS: readonly EtatModele[] = [
     ]
   },
   { code: 'campement', nature: 'jouable', role: 'le campement de Gobi' },
-  { code: 'chaudron', nature: 'jouable', role: 'l’activité libre de coloriage' },
+  { code: 'cuisine', nature: 'jouable', role: 'les récoltes du jardin deviennent des plats et des potions' },
+  { code: 'chevalet', nature: 'jouable', role: 'l’activité libre de coloriage' },
   { code: 'jardin', nature: 'jouable', role: 'bêcher, planter, arroser, récolter (T48)' },
   { code: 'coffre', nature: 'jouable', role: 'les collections' },
   { code: 'ouverture', nature: 'jouable', role: 'la séquence d’ouverture (D35)' },
@@ -435,23 +436,42 @@ export const TRANSITIONS: readonly TransitionModele[] = [
   },
   {
     depuis: 'campement',
-    vers: 'chaudron',
-    prise: { selecteur: '[data-chaudron-entree="oui"]' },
-    motif: 'R25 — le chaudron ouvre son activité libre depuis le campement'
+    vers: 'chevalet',
+    prise: { selecteur: '[data-chevalet-entree="oui"]' },
+    motif: 'R25 — le coloriage libre s’ouvre depuis le campement, au chevalet depuis le 30 déc. 2026'
   },
-  // ── depuis le chaudron ──────────────────────────────────────────────────────────────
+  // ── depuis le chevalet ──────────────────────────────────────────────────────────────
   {
-    depuis: 'chaudron',
+    depuis: 'chevalet',
     vers: 'campement',
     prise: { selecteur: '[data-vers="campement"]' },
     motif: 'R25 — revenir au campement depuis l’activité libre'
+  },
+  // ── la cuisine ──────────────────────────────────────────────────────────────────────
+  {
+    depuis: 'campement',
+    vers: 'cuisine',
+    prise: { selecteur: '[data-chaudron-entree="oui"]' },
+    motif: 'demande du parent, 30 déc. 2026 — le chaudron du campement est la cuisine'
+  },
+  {
+    depuis: 'cuisine',
+    vers: 'campement',
+    prise: { selecteur: '[data-vers="campement"]' },
+    motif: 'revenir au campement depuis la cuisine'
+  },
+  {
+    depuis: 'cuisine',
+    vers: 'jardin',
+    prise: { selecteur: '[data-vers="jardin"]' },
+    motif: 'un panier vide mène au jardin, où poussent les récoltes'
   },
   // ── le jardin ───────────────────────────────────────────────────────────────────────
   {
     depuis: 'campement',
     vers: 'jardin',
     prise: { selecteur: '[data-vers="jardin"]' },
-    motif: 'T48 — le jardin s’ouvre depuis le campement, comme le chaudron'
+    motif: 'T48 — le jardin s’ouvre depuis le campement, comme la cuisine'
   },
   {
     depuis: 'jardin',

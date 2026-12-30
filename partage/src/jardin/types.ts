@@ -37,6 +37,8 @@ export interface EtatJardin {
   readonly graines: number;
   /** Nombre de récoltes par espèce, depuis toujours. */
   readonly recoltes: Readonly<Partial<Record<CodeEspece, number>>>;
+  /** Ce qu'il en reste dans le panier, une fois passé par le chaudron. */
+  readonly panier: Readonly<Partial<Record<CodeEspece, number>>>;
   /** Espèces qu'on peut planter, dans l'ordre de `CODES_ESPECES`. */
   readonly especesOuvertes: readonly CodeEspece[];
 }

@@ -22,6 +22,8 @@ import { urlAsset } from '../../api/client.js';
 import { CadreSceneActivite } from '../../composants/activite/CadreSceneActivite.js';
 import { Gobi, assetDeStadeGobi } from '../../composants/Gobi.js';
 import { useEtatJeu, useServices } from '../../etat/services.js';
+import { BoutonCestQuoi, CestQuoi } from '../explications/CestQuoi.js';
+import { notionDeLExercice, type CodeNotion } from '../explications/notions.js';
 import { EnteteChemin, PaysageChemin } from './Cadre.js';
 import { chiffreDuClavier } from './clavier.js';
 import { ReserveChemin, SceneChemin, seTape, seToucheDansLaScene } from './PlateauChemin.js';
@@ -60,6 +62,8 @@ export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie 
   const animationsDesactivees = useEtatJeu((etat) => etat.animationsDesactivees);
   const [partie, fixerPartie] = useState<PartieChemin>(() => creerPartieChemin(chemin, rang, pierre));
   const [refusVu, fixerRefusVu] = useState(true);
+  /** La technique expliquée à côté de l'exercice, qui attend sans rien perdre. */
+  const [explication, fixerExplication] = useState<CodeNotion | null>(null);
   const [fente, brancherFente] = useState<HTMLElement | null>(null);
   const [fenteRegle, brancherRegle] = useState<HTMLElement | null>(null);
   const partieRef = useRef(partie);
@@ -108,7 +112,7 @@ export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie 
     return () => { window.clearTimeout(attente); };
   }, [partie, e, jouer]);
 
-  const auClavier = seTape(e, partie.poses);
+  const auClavier = explication === null && seTape(e, partie.poses);
   useEffect(() => {
     if (!auClavier) return undefined;
     const ecouter = (evenement: KeyboardEvent): void => {
@@ -138,14 +142,14 @@ export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie 
   const reserve = <ReserveChemin key={`${String(partie.index)}-${String(marqueRefus ?? 0)}`} {...plateau} refusee={refus?.essai ?? null} />;
   // Le dernier geste réussi ne change plus la règle : il n'y a plus rien à faire dans cet exercice.
   const avantFin = partie.reussi ? partie.poses.slice(0, -1) : partie.poses;
-  const touchesDansLaScene = seToucheDansLaScene(e);
+  const touchesDansLaScene = seToucheDansLaScene(e), notion = notionDeLExercice(e);
 
   return (
     <main className="ecran-activite ecran-chemin" data-ecran="mathematiques" data-vue-maths="pierre" data-chemin={chemin} data-pierre={String(rang)}
       data-exercice={e.type} data-index={String(partie.index)} data-poses={partie.poses.join('-')} data-refus={montre ? 'oui' : 'non'}
       data-reussi={partie.reussi ? 'oui' : 'non'} data-aide={String(partie.aide)} data-animations={animationsDesactivees ? 'calmes' : 'vives'}>
       <EnteteChemin vers="chemin" libelle="Le chemin" nom="Revenir au chemin" surRetour={surQuitter} chemin={chemin}
-        consigne={consigneChemin(e.type)} brancherRegle={brancherRegle} suivi={<FenteRepereEtape brancher={brancherFente} />} />
+        consigne={consigneChemin(e.type)} brancherRegle={brancherRegle} suivi={<><FenteRepereEtape brancher={brancherFente} />{notion === null ? null : <BoutonCestQuoi surToucher={() => { fixerExplication(notion); }} />}</>} />
       <CadreSceneActivite decor={<PaysageChemin chemin={chemin} part={0.16 + 0.84 * (partie.index + (partie.reussi ? 1 : 0)) / total} />}>
         <FournisseurRepereEtape fente={fente} fenteRegle={fenteRegle}>
           <RepereEtape moteur="chemin" rang={partie.index + 1} total={total} animationsDesactivees={animationsDesactivees} />
@@ -160,6 +164,7 @@ export function EcranPierre({ chemin, rang, pierre, stade, surQuitter, surFinie 
         animation={partie.reussi ? 'joie' : montre ? 'hesitation' : 'repos'}
         aideResolue={texte === null ? null : { texte, cle: null, source: 'strategie' }}
         surDemande={() => { jouer({ type: 'aide' }); }} />
+      {explication === null ? null : <CestQuoi depart={explication} surFermer={() => { fixerExplication(null); }} />}
     </main>
   );
 }

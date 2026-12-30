@@ -1,0 +1,17 @@
+/* « C'est quoi ? » : trois dessins côte à côte, une phrase chacun, et un mot pour l'adulte en dessous. */
+.cible.cest-quoi { min-block-size: 64px; padding-inline: .9rem; background: #d3ecfa; font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
+.entete-suivi:has(.cest-quoi) { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; }
+.entete-suivi:has(.cest-quoi) .chemin-lieu { white-space: nowrap; }
+@media (max-width: 600px) { .entete-suivi:has(.cest-quoi) .chemin-lieu { font-size: 1rem; letter-spacing: 0; } }
+.explication-etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: clamp(8px, 1.6vmin, 18px); margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+.explication-etapes > li { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 6px; padding: 14px 12px 10px; border: 3px solid var(--trait); border-radius: 24px; background: #fff; counter-increment: etape; }
+.explication-etapes > li::before { content: counter(etape); position: absolute; inset: -6px auto auto -6px; display: grid; place-items: center; inline-size: 2.2rem; aspect-ratio: 1; border: 3px solid var(--trait); border-radius: 50%; background: var(--soleil); font: 700 1.2rem/1 var(--font-lecture); }
+.explication-etapes svg { display: block; inline-size: 100%; max-block-size: 32dvh; font-family: var(--font-lecture); font-weight: 700; }
+.explication-etapes p { margin: 0; font-family: var(--font-lecture); font-size: clamp(1.15rem, 2.7vmin, 1.5rem); line-height: 1.55; text-align: center; text-wrap: pretty; }
+.explication-grands { margin-block: clamp(10px, 2vmin, 20px); padding: 12px 18px 14px; border-inline-start: 8px solid #1c7fc0; border-radius: 12px; background: #e6f3fb; }
+.explication-grands > h3 { margin: 0 0 4px; font-family: var(--font-titre); font-size: 1.2rem; }
+.explication-grands > p { max-inline-size: 100ch; margin: 0; font-size: 1.125rem; line-height: 1.55; }
+.cible.explication-toutes { min-block-size: 66px; padding-inline: 1.4rem; font-size: 1.125rem; }
+.explication-carnet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: clamp(8px, 1.4vmin, 14px); }
+.cible.explication-porte { display: grid; grid-template-columns: 4.9rem minmax(0, 1fr); align-items: center; gap: .7rem; min-block-size: 76px; padding: 8px 12px; font-family: var(--font-lecture); font-size: 1.15rem; font-weight: 700; line-height: 1.3; text-align: start; }
+.explication-porte > b { display: grid; place-items: center; min-block-size: 54px; border-radius: 14px; background: #ffe9a8; font-size: 1.35rem; white-space: nowrap; }
