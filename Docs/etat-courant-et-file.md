@@ -29,6 +29,8 @@ tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
   rejoués quatre fois, passent : une connexion refusée par Windows, et l'audit de la zone parent qui changeait de
   serveur page ouverte (corrigé). Les 3 captures du coloriage sont remplacées,
   avec l'accord du parent du 30 décembre (« Oui, finis tout jusqu'au bout ») ;
+- [x] publié le 30 décembre avec l'accord du parent : version `cf13189fed20a319`, source `769c05a`, site contrôlé en
+  ligne. Vérification complète verte (15 étapes, 886 parcours, 4 846 tests, 341 contrôles, 13 captures), et `main` envoyé ;
 - [ ] 32 images à faire par le parent, sur la page des prompts : 5 cristaux, 3 décors de chemins, 21 mots, 3 objets ;
 - [ ] retours du parent après essai ;
 - [ ] trois décors à peindre (`besoins-images.md` § 6).
