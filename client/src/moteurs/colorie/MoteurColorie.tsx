@@ -17,7 +17,9 @@ import type { ActionColorie, ContenuColorie, EtatColorie } from '@pierre/partage
 import type { ProprietesMoteur } from '../types.js';
 import { DispositionMoteur } from '../../activite/DispositionMoteur.js';
 import { useExplicationRefus } from '../../activite/ExplicationRefus.js';
+import { CadreQuestion } from '../../activite/Question.js';
 import { RepereEtape } from '../../activite/RepereEtape.js';
+import { TexteColore } from '../../lecture/TexteColore.js';
 import { DUREE_ERREUR_MS } from '../commun/refus-nouveau.js';
 import { CadreColoriage } from './CadreColoriage.js';
 import { nuancierDansLOrdreCommun } from './nuancier.js';
@@ -117,8 +119,8 @@ export function MoteurColorie(
     return cible === undefined ? null : cible.couleur;
   }, [regionEnDemonstration, etatConsigne]);
 
-  /** La couleur que montre la pastille, à côté de la phrase : celle du prochain coloriage. */
-  const prochaineCouleur = etatConsigne?.ciblesRestantes[0]?.couleur ?? null;
+  /** La phrase à lire ; la dernière quand tout est colorié. */
+  const consigneLue = (contenu.consignes[etat.indexConsigne] ?? contenu.consignes.at(-1))?.texte ?? '';
 
   const peindre = useCallback(
     (region: IdRegionSvg) => {
@@ -197,6 +199,22 @@ export function MoteurColorie(
           )}
         />
       }
+      // T94 (parent, 30 déc. 2026) : la phrase écrite pour l'exercice (T80) se lit dans la plaque du haut, plus
+      // au-dessus des couleurs. À la fin, la dernière reste : la plaque ne se replie pas sous les yeux.
+      regle={
+        <CadreQuestion
+          cle={etat.indexConsigne}
+          animationsDesactivees={animationsDesactivees}
+          className="regle-du-moment"
+          data-regle-du-moment="colorie"
+          data-cible-colorie="oui"
+          role="status"
+          aria-live="polite"
+          aria-label={consigneLue}
+        >
+          <TexteColore texte={consigneLue} />
+        </CadreQuestion>
+      }
       reserve={
         <>
         {/* T10 — le repère commun, affiché sous la consigne de l'écran. */}
@@ -214,7 +232,6 @@ export function MoteurColorie(
           couleurChoisie={etat.couleurChoisie}
           niveauAide={etatConsigne === undefined ? 'aucune' : etatConsigne.niveauAide}
           couleurEnDemonstration={couleurEnDemonstration}
-          prochaineCouleur={prochaineCouleur}
           animationsDesactivees={animationsDesactivees}
           onChoisir={choisir}
         />

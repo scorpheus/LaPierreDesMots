@@ -258,6 +258,8 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks(id) {
             const chemin = id.replaceAll('\\', '/');
+            // La Vallée n'arrive qu'avec son premier écran : 20 Ko au démarrage sans servir (parent, 30 déc. 2026 : « trouve comment alléger aussi le départ »).
+            if (chemin.includes('/partage/src/mathematiques/')) return 'partage-vallee';
             if (chemin.includes('/partage/src/')) return 'partage';
             // La PWA partage aussi ces documents entre le port local et les écrans.
             if (chemin.includes('/contenu/monde/') || chemin.includes('/contenu/referentiel/')) {

@@ -191,7 +191,8 @@ describe('l’écran du nœud a une sortie, et elle mène ailleurs (M2)', () => 
     fireEvent.click(sortie);
     await waitFor(() => expect(depot.ecrire).toHaveBeenCalledTimes(2));
     expect(magasin.getState().ecran).toBe('noeud');
-    expect(document.querySelector('[role="status"]')?.textContent).toContain('On garde ta partie');
+    // La règle du moment est aussi un `status`, dans l'en-tête (T94) : on cherche le message, pas le premier.
+    expect([...document.querySelectorAll('[role="status"]')].map((s) => s.textContent)).toContain('On garde ta partie…');
 
     await act(async () => { refuser(new Error('SQLite indisponible')); });
     await waitFor(() => expect(document.querySelector('[role="alert"]')?.textContent)

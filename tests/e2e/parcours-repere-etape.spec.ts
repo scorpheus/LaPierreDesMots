@@ -96,11 +96,11 @@ for (const moteur of [...AVEC_RANG, ...SANS_RANG]) {
 /**
  * T94 — UN SEUL ENDROIT À LIRE (parent, 30 déc. 2026 : « trouver un bon design pour que les gens lisent
  * peut-être qu'à un seul endroit »). La règle du moment touche la consigne, dans la même plaque, et rien ne
- * se glisse entre les deux. `place` et `histoire` gardent leur phrase près de ce qu'on touche, et les sauts
+ * se glisse entre les deux. `histoire` garde sa phrase près de ce qu'on touche, et les sauts
  * dont les cases sont des phrases aussi (cite-des-histoires-07, vérifié à part).
  */
 const SAUTS_EN_PHRASES = 'cite-des-histoires-07';
-for (const moteur of ['assemble', 'attrape', 'chemin', 'eclair', 'grave', 'tri'] as const) {
+for (const moteur of ['assemble', 'attrape', 'chemin', 'colorie', 'eclair', 'grave', 'place', 'tri'] as const) {
   for (const [largeur, hauteur] of [[1280, 720], [800, 1100], [390, 800]] as const) {
     test(`T94 — ${moteur} en ${String(largeur)} : la règle du moment touche la consigne, dans la même plaque`, async ({ page }) => {
       await ouvrir(page, NOEUDS.find((n) => n.moteur === moteur && n.id !== SAUTS_EN_PHRASES)!.id);

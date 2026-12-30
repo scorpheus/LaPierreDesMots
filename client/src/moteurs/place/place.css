@@ -12,7 +12,7 @@
 
 .place-scene [data-zone-cible] { cursor: pointer; }
 
-/* ── La réserve : cible de l'étape, puis les objets ─────────────────────────────────────── */
+/* ── La réserve : les objets ─────────────────────────────────────── */
 
 .place-reserve {
   display: flex;
@@ -38,7 +38,7 @@
   grid-template-columns: repeat(3, minmax(calc(var(--socle-image-min) + 0.5rem), 1fr));
 }
 
-/* Sous les dessins : la règle du moment doit les toucher, sans un second cadre entre les deux (T30). */
+/* Sous les dessins : au-dessus, ce serait un second texte à lire avant de jouer (T94). */
 .place-jetons__compteur {
   grid-column: 1 / -1;
   order: 1;

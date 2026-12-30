@@ -34,7 +34,7 @@ test('foret-muette-08 — les sept objets visibles du tapis se colorient sur tab
   }
 
   for (const [index, etape] of ETAPES.entries()) {
-    await expect(moteur.locator('[data-cible-colorie]')).toContainText(etape.texte);
+    await expect(page.locator('.activite-consigne [data-cible-colorie]')).toContainText(etape.texte);
     const prise = scene.locator(`[data-region-svg="${etape.region}"]`);
     await expect(prise).toHaveAttribute('data-active', 'oui');
     await moteur.locator(`[data-godet="${etape.couleur}"]`).click();

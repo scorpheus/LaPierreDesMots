@@ -332,6 +332,7 @@ page privée où chacun se copie et se coche : https://claude.ai/artifact/JbyCrA
 
 ## 6. Trois décors pour les nouveaux chemins de maths (30 déc. 2026, facultatif)
 
+Aussi sur la page à cocher : https://claude.ai/artifact/JbyCrAyQqK14CXxdMWyHTd (32 images à faire, 30 déc.).
 Les chemins empruntent pour l'instant un décor de région de lecture. Images à déposer dans
 `contenu/brouillons/images-gemini/<nom>.jpeg`.
 

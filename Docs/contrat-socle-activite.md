@@ -330,8 +330,8 @@ HORS de la scène parce que les moteurs mesurent la scène pour y ranger leurs c
 
 La règle de l'exercice et la règle du moment tiennent sur **une seule plaque**, dans l'en-tête : la règle au-dessus, en
 jaune pâle, la règle du moment dessous, plus grande, en jaune vif. Rien d'autre n'est jaune au milieu de l'écran. Le
-parent : « les gens ont tendance à voir celui qui est au milieu et pas celui qui est tout en haut ». 
+parent : « les gens ont tendance à voir celui qui est au milieu et pas celui qui est tout en haut ».
 
-Exceptions, la phrase reste près de ce qu'on touche : `colorie` (au-dessus des couleurs), `place` (au-dessus de la
-réserve), `phrase`, `histoire` et les sauts en phrases (`regleSurPlace`, cite-des-histoires-07). Au coloriage et au
-placement, il reste donc deux endroits à lire : à revoir avec le parent.
+Le coloriage et le placement l'ont rejointe le même jour, à la demande du parent : la phrase n'est plus au-dessus des
+couleurs ni des dessins (T30). Exceptions, parce que la phrase y est l'exercice lui-même : `phrase`, `histoire` et les
+sauts en phrases (`regleSurPlace`, cite-des-histoires-07).

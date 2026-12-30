@@ -195,7 +195,10 @@ describe('MoteurPlace — la règle du moment (T30)', () => {
   it('dit chaque étape en une phrase, au-dessus des dessins, sans répéter la relation', () => {
     render(<Harnais />);
     const regle = (): string => (document.querySelector('[data-regle-du-moment="place"]')?.textContent ?? '').replace(/\s+/gu, ' ');
-    expect(document.querySelector('[data-regle-du-moment="place"] + [data-reserve="place"]')).not.toBeNull();
+    // T94 (30 déc. 2026) : un seul endroit à lire. La règle est au-dessus du jeu, plus contre les dessins (T30).
+    expect(document.querySelectorAll('[data-regle-du-moment="place"]')).toHaveLength(1);
+    expect(document.querySelector('.disposition-moteur__regle > [data-regle-du-moment="place"]')).not.toBeNull();
+    expect(document.querySelector('.place-reserve .regle-du-moment')).toBeNull();
     expect(regle()).toBe('Place un soleil dans le ciel.');
     taperElement('soleil');
     taperZone('ciel');

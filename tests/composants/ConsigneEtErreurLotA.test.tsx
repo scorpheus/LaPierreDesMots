@@ -180,8 +180,10 @@ describe('colorie', () => {
   const ECOLE = ['clairiere/ecole-01', 'clairiere/ecole'] as const;
   const PULL = '[data-region-svg="pull-maitresse"]';
 
-  it('la phrase écrite, au-dessus des couleurs', () => {
+  it('la phrase écrite, dans la règle du moment, plus au-dessus des couleurs (T94)', () => {
     const racine = monter(...ECOLE);
+    expect(racine.querySelectorAll('.disposition-moteur__regle > [data-cible-colorie]')).toHaveLength(1);
+    expect(racine.querySelector('.pierre-palette [data-theme-role="question"]')).toBeNull();
     expect(lu(racine.querySelector('[data-cible-colorie]'))).toBe('Colorie le pull de la maîtresse en bleu.');
     // T88 : la couleur se lit, elle ne se montre pas à côté de la phrase.
     expect(racine.querySelector('.pierre-cible-colorie__couleur')).toBeNull();

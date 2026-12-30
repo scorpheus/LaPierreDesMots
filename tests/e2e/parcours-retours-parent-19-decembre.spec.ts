@@ -44,7 +44,7 @@ for (const [largeur, hauteur] of FORMATS) {
     await expect(rangeDans(second.panier, second.id)).toHaveCount(1);
   });
 
-  test(`T30 — place ${format} : la règle du moment est plus grande que la consigne et touche les dessins`, async ({ page }) => {
+  test(`T30 — place ${format} : la règle du moment est plus grande que la consigne et la touche (T94)`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: hauteur });
     await appliquerReglagesLectureReels(page, 'Regle');
     await entrerDansLeNoeud(page, 'clairiere-04', 'Regle');
@@ -56,12 +56,11 @@ for (const [largeur, hauteur] of FORMATS) {
         regle: corps('[data-regle-du-moment]'),
         consigne: corps('.activite-consigne-texte'),
         lignes: Math.round((boite.height - 8) / (corps('[data-regle-du-moment]') * 1.35)),
-        ecart: document.querySelector('[data-reserve="place"] [data-element]')!.getBoundingClientRect().top - boite.bottom,
+        ecart: boite.top - document.querySelector('.activite-consigne-texte')!.getBoundingClientRect().bottom,
       };
     });
     expect(m.regle).toBeGreaterThan(m.consigne);
-    expect(m.ecart, 'rien ne sépare la règle des dessins').toBeGreaterThanOrEqual(0);
-    expect(m.ecart, 'rien ne sépare la règle des dessins').toBeLessThanOrEqual(24);
+    expect(Math.abs(m.ecart), 'rien ne sépare la règle de la consigne').toBeLessThanOrEqual(1);
     if (largeur < hauteur) expect(m.lignes, 'une seule ligne en vertical').toBe(1);
   });
 }

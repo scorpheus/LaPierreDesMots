@@ -17,8 +17,12 @@ tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
   d'exercices écrit en dur (131, devenu 138), 3 la garde T94 qui visait un saut en phrases, 15 des délais dépassés ou
   des mesures sous charge. Tous corrigés ou rejoués verts, machine calme (56 et 26 cas), et les 138 exercices joués
   jusqu'à la récompense. Restent les 3 captures de référence du coloriage : l'étape est passée à droite de la consigne
-  (T94), leur remplacement attend l'accord du parent. `main` part ensuite sur GitHub. Poids initial : 249,5 Ko sur 250 ;
-- [ ] coloriage et placement : la phrase est encore au milieu, à décider avec le parent (T94) ;
+  (T94), leur remplacement attend l'accord du parent. `main` part ensuite sur GitHub ;
+- [x] coloriage et placement : la phrase est dans la plaque du haut (« donc corrige ») ;
+- [x] démarrage allégé : la Vallée est un morceau à part (`partage-vallee`, `client/vite.config.ts`), chargé avec son
+  premier écran et gardé hors ligne. Poids initial : 229,4 Ko sur 250, contre 249,5 (mode LAN ; le site publié embarque la
+  base locale et charge encore ce morceau au départ) ;
+- [ ] 32 images à faire par le parent, sur la page des prompts : 5 cristaux, 3 décors de chemins, 21 mots, 3 objets ;
 - [ ] retours du parent après essai ;
 - [ ] trois décors à peindre (`besoins-images.md` § 6).
 

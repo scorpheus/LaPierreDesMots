@@ -105,9 +105,7 @@
 }
 
 /* Texte à déchiffrer : police et corps de lecture du profil, aucune animation (v2 § 9.3). */
-.pierre-indice-colorie,
-/* T19 : fond, bord, police et corps viennent du thème question du socle (activite/questions.css). */
-.pierre-cible-colorie {
+.pierre-indice-colorie {
   padding: 0.55rem 0.8rem;
   line-height: 1.35;
   text-align: center;
@@ -120,14 +118,6 @@
   border-radius: 6px;
   background: var(--soleil, #FFC93C);
   color: inherit;
-}
-
-.pierre-cible-colorie {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  font-weight: 700;
 }
 
 .pierre-palette__godets {

@@ -16,8 +16,6 @@ import type { ReactElement, ReactNode } from 'react';
 import type { CouleurColoriage, NiveauAide } from '@pierre/partage';
 import { hexDeCouleur } from '@pierre/partage';
 import type { ConsigneColorie } from '@pierre/partage';
-import { ROLE_QUESTION } from '../../activite/Question.js';
-import { TexteColore } from '../../lecture/TexteColore.js';
 
 /**
  * Les mots-clés de la consigne courante, SEULS — au palier `indice`.
@@ -48,8 +46,6 @@ export interface ProprietesPaletteConsigne {
   readonly niveauAide: NiveauAide;
   /** Godet que la démonstration fait pulser, ou `null`. */
   readonly couleurEnDemonstration: CouleurColoriage | null;
-  /** Couleur du prochain coloriage, pour la pastille qui suit la phrase ; `null` quand tout est fait. */
-  readonly prochaineCouleur: CouleurColoriage | null;
   readonly animationsDesactivees: boolean;
   onChoisir(couleur: CouleurColoriage): void;
 }
@@ -63,7 +59,6 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
     couleurChoisie,
     niveauAide,
     couleurEnDemonstration,
-    prochaineCouleur,
     animationsDesactivees,
     onChoisir
   } = proprietes;
@@ -133,20 +128,6 @@ export function PaletteConsigne(proprietes: ProprietesPaletteConsigne): ReactEle
           {motsClesEnIndice(consigneCourante.motsCles)}
         </div>
       ) : null}
-
-      {/* T80 : la phrase écrite pour l'exercice (« Colorie le banc en brun. »), à la place
-          que le parent a vue marcher (T30), juste au-dessus des couleurs. T88 : plus de pastille à côté,
-          elle donnait la couleur sans lire. */}
-      {prochaineCouleur === null || consigneCourante === undefined ? null : (
-        <div
-          className="pierre-cible-colorie"
-          {...ROLE_QUESTION}
-          data-cible-colorie
-          aria-label={consigneCourante.texte}
-        >
-          <span><TexteColore texte={consigneCourante.texte} /></span>
-        </div>
-      )}
 
       <div
         role="group"

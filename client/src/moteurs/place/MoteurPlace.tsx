@@ -361,6 +361,10 @@ export function MoteurPlace(
             onDeposer={deposer}
           />
         }
+        // T94 (parent, 30 déc. 2026) : un seul endroit à lire. La règle du moment (T30) rejoint la plaque du haut.
+        regle={
+          <RegleDuMoment moteur="place" cle={etat.indexConsigne} texte={cibleCourante} animationsDesactivees={animationsDesactivees} />
+        }
         reserve={
           <div className="place-reserve" ref={reservePlace}>
             {/* T10 — le rang de l'étape, dans le repère commun sous la consigne de l'écran ; la
@@ -369,14 +373,6 @@ export function MoteurPlace(
               moteur="place"
               rang={etat.indexConsigne + 1}
               total={etat.consignes.length}
-              animationsDesactivees={animationsDesactivees}
-            />
-            {/* T30 — la règle du moment est collée à ce que l'enfant va toucher, comme au
-                coloriage (« il l'a trouvé tout de suite »). En haut, en petit, il ne la voyait pas. */}
-            <RegleDuMoment
-              moteur="place"
-              cle={etat.indexConsigne}
-              texte={cibleCourante}
               animationsDesactivees={animationsDesactivees}
             />
             <Reserve

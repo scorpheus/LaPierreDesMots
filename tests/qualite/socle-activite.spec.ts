@@ -211,6 +211,8 @@ for (const format of FORMATS) {
           (window as unknown as { __test: { allerAuNoeud(i: string): Promise<void> } }).__test.allerAuNoeud(id), noeud.id);
         const ecran = page.locator(`[data-ecran="noeud"][data-noeud="${noeud.id}"]`);
         await expect(ecran).toHaveAttribute('data-test-pret', 'oui');
+        // Tant que le dessin du coloriage charge, des ronds provisoires le remplacent : on juge le vrai dessin.
+        await expect(ecran.locator('.pierre-scene[data-decor="repli"]')).toHaveCount(0);
         await page.evaluate(async () => document.fonts.ready);
         await deuxImages(page);
         await deuxImages(page);

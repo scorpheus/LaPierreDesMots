@@ -96,7 +96,8 @@ const SONDES_PAR_MOTEUR: Readonly<Record<string, readonly string[]>> = {
   // T94 : la règle est dans la plaque de l'en-tête (gardée par parcours-repere-etape.spec.ts).
   chemin: ['[data-plateau="cases"]'],
   chrono: ['[data-plateau="vignettes"]', '[data-plateau="histoire"]', '[data-fente]'],
-  colorie: ['svg.pierre-scene', '.pierre-palette', '[data-cible-colorie]'],
+  // T94 : la phrase du coloriage est dans la plaque de l'en-tête (gardée par `parcours-repere-etape`).
+  colorie: ['svg.pierre-scene', '.pierre-palette'],
   // T88 : chaque lieu a sa source de lumière (luciole, lampe de Roc ou nuage).
   eclair: ['.eclair-nuit', '[data-plateau="options"]', '.eclair-luciole, .eclair-roc, .eclair-nuage'],
   grave: ['[data-mot-central="oui"]', '[data-plateau="clavier"]'],
