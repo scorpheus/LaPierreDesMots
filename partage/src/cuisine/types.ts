@@ -10,7 +10,7 @@ export type CodeConvive = CodeCompagnon | 'gobi';
 export const CODES_CONVIVES = ['gobi', 'filou', 'roc', 'plume', 'bulle', 'nenu', 'braise'] as const satisfies readonly CodeConvive[];
 
 /** Les six beaux pouvoirs, puis les cinq farces d'une potion ratée. */
-export type CodeEffet = 'feu' | 'glace' | 'lumiere' | 'eclair' | 'etoiles' | 'or' | 'hic' | 'mini' | 'pois' | 'ballon' | 'envers';
+export type CodeEffet = 'fete' | 'neige' | 'lumiere' | 'arc' | 'etoiles' | 'or' | 'hic' | 'mini' | 'pois' | 'ballon' | 'envers';
 
 export type SorteRecette = 'plat' | 'drole' | 'pouvoir' | 'farce';
 

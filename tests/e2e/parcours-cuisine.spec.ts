@@ -163,7 +163,7 @@ for (const format of FORMATS) {
     await etat('6-etagere');
     await page.locator('[data-pret="tulipe-tulipe"]').tap();
     await donner('filou');
-    await expect(page.locator('[data-panneau="gouter"] [data-pouvoir="feu"]')).toBeVisible();
+    await expect(page.locator('[data-panneau="gouter"] [data-pouvoir="fete"]')).toBeVisible();
     await etat('7-pouvoir');
     await page.locator('[data-encore]').tap();
     await cuisiner('marguerite', 'marguerite');
@@ -180,8 +180,8 @@ for (const format of FORMATS) {
     await expect(page.locator('.chaudron')).toHaveAttribute('data-pret', 'oui');
 
     await page.locator('[data-ecran="cuisine"] [data-vers="campement"]').tap();
-    await expect(page.locator('[data-compagnon="filou"] [data-pouvoir="feu"]')).toBeVisible();
-    await expect(page.locator('.campement-ami--gobi [data-pouvoir="glace"]')).toBeVisible();
+    await expect(page.locator('[data-compagnon="filou"] [data-pouvoir="fete"]')).toBeVisible();
+    await expect(page.locator('.campement-ami--gobi [data-pouvoir="neige"]')).toBeVisible();
     if (DOSSIER !== undefined) await page.screenshot({ path: `${DOSSIER}/${format.nom}-9-campement.png` });
     await page.locator('[data-ecran="campement"] [data-vers="carte"]').tap();
     await expect(page.locator('[data-ecran="carte"]')).toBeVisible();

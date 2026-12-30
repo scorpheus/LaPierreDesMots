@@ -19,9 +19,9 @@ const SIX_PREMIERS: readonly Chemin[] = [
       ] },
       { type: 'pont', exercices: [
         { type: 'pont', a: 8, reste: 5, choix: [4, 6, 5] },
-        { type: 'pont', a: 30, reste: 20, choix: [20, 15, 25] },
-        { type: 'pont', a: 45, reste: 15, choix: [10, 15, 20] },
-        { type: 'pont', a: 60, reste: 40, choix: [50, 30, 40] },
+        { type: 'pont', a: 30, reste: 20, choix: [20, 10, 15] },
+        { type: 'pont', a: 45, reste: 15, choix: [25, 15, 20] },
+        { type: 'pont', a: 60, reste: 40, choix: [20, 30, 40] },
       ] },
       { type: 'pierre-vide', exercices: [
         { type: 'pierre-vide', a: 10, signe: '+', b: 4, trou: 2 },
@@ -182,10 +182,10 @@ const SIX_PREMIERS: readonly Chemin[] = [
         { type: 'charrettes', charrettes: 5, sacs: 3 },
       ] },
       { type: 'partage', exercices: [
-        { type: 'partage', total: 18, charrettes: 3, choix: [5, 6, 7] },
-        { type: 'partage', total: 20, charrettes: 4, choix: [6, 5, 4] },
-        { type: 'partage', total: 24, charrettes: 3, choix: [9, 8, 7] },
-        { type: 'partage', total: 16, charrettes: 4, choix: [3, 4, 5] },
+        { type: 'partage', total: 18, charrettes: 3, choix: [5, 7, 6] },
+        { type: 'partage', total: 20, charrettes: 4, choix: [5, 7, 6] },
+        { type: 'partage', total: 24, charrettes: 3, choix: [6, 8, 7] },
+        { type: 'partage', total: 16, charrettes: 4, choix: [4, 5, 6] },
       ] },
       { type: 'parts', exercices: [
         { type: 'parts', choix: [[3, 4], [1, 4], [3, 5]] },
@@ -200,10 +200,10 @@ const SIX_PREMIERS: readonly Chemin[] = [
         { type: 'charrettes', charrettes: 3, sacs: 9 },
       ] },
       { type: 'partage', exercices: [
-        { type: 'partage', total: 28, charrettes: 4, choix: [7, 6, 8] },
+        { type: 'partage', total: 28, charrettes: 4, choix: [5, 7, 6] },
         { type: 'partage', total: 27, charrettes: 3, choix: [9, 10, 8] },
-        { type: 'partage', total: 32, charrettes: 4, choix: [7, 8, 9] },
-        { type: 'partage', total: 21, charrettes: 3, choix: [6, 7, 8] },
+        { type: 'partage', total: 32, charrettes: 4, choix: [10, 9, 8] },
+        { type: 'partage', total: 21, charrettes: 3, choix: [9, 7, 8] },
       ] },
       { type: 'parts', exercices: [
         { type: 'parts', choix: [[3, 4], [2, 4], [3, 8]], somme: [1, 2] },

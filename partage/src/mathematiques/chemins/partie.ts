@@ -45,12 +45,20 @@ export const ilFautCasser = (e: { readonly a: number; readonly b: number }): boo
 /** La planche à scier finit au bout de la règle, à 10 cm. */
 export const BOUT_PLANCHE = 10;
 
-/** Les trois pierres proposées ; leur ordre dépend du calcul, pas du hasard. */
+/** De combien les deux autres pierres se trompent : la bonne est tantôt au milieu, tantôt la plus petite ou la plus grande. */
+const ECARTS = [[1, -2], [1, 2], [-1, -2]] as const;
+/** Les trois pierres proposées ; leur ordre et leurs écarts dépendent du calcul, pas du hasard. */
 export function pierresProposees(e: { readonly a: number; readonly signe: '+' | '-'; readonly b: number }): readonly number[] {
   const juste = resultatEgalite(e);
-  const tour = (e.a + e.b) % 3;
-  const valeurs = [juste, juste + 1, juste - 2];
+  const tour = e.b % 3, [un, deux] = ECARTS[(e.a + e.b) % 3]!;
+  const valeurs = [juste, juste + un, juste + deux];
   return valeurs.map((_, rang) => valeurs[(rang + tour) % 3]!);
+}
+
+/** Les tartes proposées, par leur rang dans `choix`. La bonne y est écrite en premier : sa place à l'écran dépend de l'exercice. */
+export function tartesProposees(e: Extract<ExerciceChemin, { type: 'parts' }>): readonly number[] {
+  const [parts, total] = e.choix[0]!, tour = (total + Math.floor(parts / 2)) % e.choix.length;
+  return e.choix.map((_, rang) => (rang + tour) % e.choix.length);
 }
 
 export function regleDe(e: ExerciceChemin): RegleExercice {

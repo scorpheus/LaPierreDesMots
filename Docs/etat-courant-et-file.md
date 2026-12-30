@@ -12,6 +12,7 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] dix-huit explications de maths, dans l'exercice, la Vallée et la zone parent ;
 - [x] 17 images demandées au parent (`prompts-images-gemini.md`, et la page privée) ;
 - [x] publié en direct le 30 décembre : version `3dcee0d3edb8e6ed`, source `aab3d07`, site contrôlé en ligne ;
+- [x] retours en séance : appui long (T99), effets des potions (T100), place des bonnes réponses en maths (T101) ;
 - [~] vérification complète, puis envoi de `main` ;
 - [ ] images du parent à poser à la place des dessins provisoires ;
 - [ ] à décider par le parent : la commande écrite d'un ami, des explications en français.

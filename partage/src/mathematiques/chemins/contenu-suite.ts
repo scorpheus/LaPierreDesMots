@@ -124,7 +124,7 @@ export const CHEMINS_AJOUTES: readonly Chemin[] = [
       pierre('voyage', { instant: 540, duree: 90, choix: [30, 90, 60] }, { instant: 600, duree: 75, choix: [75, 45, 105] }, { instant: 870, duree: 60, choix: [30, 90, 60] }, { instant: 795, duree: 90, choix: [90, 60, 120] }),
       pierre('lire-heure', { instant: 490, choix: [490, 500, 550] }, { instant: 685, choix: [625, 685, 695] }, { instant: 865, choix: [145, 925, 865] }, { instant: 1255, choix: [1255, 535, 1195] }),
       pierre('voyage', { instant: 990, duree: 120, choix: [60, 90, 120] }, { instant: 945, duree: 105, choix: [105, 75, 45] }, { instant: 1125, duree: 90, choix: [60, 90, 30] }, { instant: 705, duree: 75, choix: [105, 45, 75] }),
-      pierre('lire-heure', { instant: 503, choix: [503, 520, 563] }, { instant: 672, choix: [612, 662, 672] }, { instant: 877, choix: [877, 157, 937] }, { instant: 1181, choix: [461, 1191, 1181] }),
+      pierre('lire-heure', { instant: 503, choix: [503, 520, 563] }, { instant: 672, choix: [612, 662, 672] }, { instant: 877, choix: [157, 877, 937] }, { instant: 1181, choix: [461, 1191, 1181] }),
     ],
   },
   {
@@ -146,9 +146,9 @@ export const CHEMINS_AJOUTES: readonly Chemin[] = [
       pierre('charrettes', { charrettes: 6, sacs: 7 }, { charrettes: 5, sacs: 9 }, { charrettes: 6, sacs: 8 }, { charrettes: 7, sacs: 7 }),
       pierre('boites', { total: 18, par: 6 }, { total: 30, par: 6 }, { total: 26, par: 6 }, { total: 34, par: 10 }),
       pierre('comparer', { choix: [[1, 4], [3, 4], [2, 4]] }, { choix: [[4, 6], [1, 6], [5, 6]] }, { choix: [[1, 2], [1, 4], [1, 8]] }, { choix: [[1, 5], [1, 3], [1, 6]] }),
-      pierre('partage', { total: 35, charrettes: 5, choix: [6, 7, 8] }, { total: 36, charrettes: 4, choix: [9, 8, 10] }, { total: 30, charrettes: 6, choix: [4, 6, 5] }, { total: 40, charrettes: 5, choix: [8, 9, 7] }),
+      pierre('partage', { total: 35, charrettes: 5, choix: [6, 7, 8] }, { total: 36, charrettes: 4, choix: [9, 7, 8] }, { total: 30, charrettes: 6, choix: [7, 6, 5] }, { total: 40, charrettes: 5, choix: [8, 9, 7] }),
       pierre('charrettes', { charrettes: 7, sacs: 8 }, { charrettes: 6, sacs: 9 }, { charrettes: 8, sacs: 8 }, { charrettes: 7, sacs: 9 }),
-      pierre('comparer', { choix: [[1, 2], [3, 4], [1, 4]] }, { choix: [[2, 3], [1, 2], [1, 6]] }, { choix: [[3, 8], [1, 2], [1, 4]] }, { choix: [[3, 5], [1, 2], [3, 10]] }),
+      pierre('comparer', { choix: [[1, 2], [3, 4], [1, 4]] }, { choix: [[2, 3], [1, 2], [1, 6]] }, { choix: [[3, 8], [1, 2], [1, 4]] }, { choix: [[1, 2], [3, 10], [3, 5]] }),
     ],
   },
   {

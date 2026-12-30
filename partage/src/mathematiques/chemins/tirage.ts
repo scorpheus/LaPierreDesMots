@@ -10,6 +10,7 @@
 import type { Alea } from '../../alea.js';
 import { COLONNES_PLAN, ORDRES_MAX, RANGEES_PLAN, casesDuMiroir, estDeLaForme, plusCourtProgramme } from './figures.js';
 import { resultatHistoire } from './histoires.js';
+import { bienMelangee } from './melange.js';
 import { cheminDe } from './partie.js';
 import type { CodeChemin, ExerciceChemin, ExerciceDe, FigurePlane, PierreChemin, SolideAPeindre } from './types.js';
 
@@ -24,7 +25,9 @@ function tirer<T>(essai: () => T, convient: (valeur: T) => boolean): T {
   throw new Error('Aucun calcul ne convient à ces bornes.');
 }
 const differents = (valeurs: readonly number[]): boolean => new Set(valeurs).size === valeurs.length;
-const autour = (alea: Alea, juste: number, pas: number): readonly number[] => alea.melanger([juste - pas, juste, juste + pas]);
+/** Trois réponses voisines, mélangées. La bonne n'est pas toujours celle du milieu : elle serait trouvée sans calculer. */
+const autour = (alea: Alea, juste: number, pas: number, max = Infinity): readonly number[] =>
+  alea.melanger(alea.choisir([[-1, 0, 1], [0, 1, 2], [-2, -1, 0]].map((l) => l.map((n) => juste + n * pas)).filter((l) => Math.min(...l) >= 2 && Math.max(...l) <= max)));
 
 // ── La rivière ─────────────────────────────────────────────────────────────────────────────
 function egalite(alea: Alea, e: ExerciceDe<'pierres' | 'pierre-vide'>): Pick<typeof e, 'a' | 'b'> {
@@ -46,7 +49,7 @@ function pont(alea: Alea, e: ExerciceDe<'pont'>): ExerciceDe<'pont'> {
     : e.a + e.reste === 100 ? ((reste) => [100 - reste, reste, 10])(entre(alea, 30, 70, 10))
     : e.a % 10 === 5 ? [entre(alea, 25, 55, 10), entre(alea, 15, 25, 10), 5]
     : [entre(alea, 20, 50, 10), entre(alea, 20, 30, 10), 5];
-  return { type: 'pont', a: a!, reste: reste!, choix: autour(alea, reste!, pas!) };
+  return { type: 'pont', a: a!, reste: reste!, choix: autour(alea, reste!, pas!, Math.floor((a! + reste!) * 1.17) - a!) };
 }
 function pose(alea: Alea, e: ExerciceDe<'pose'>): ExerciceDe<'pose'> {
   const retenue = ({ a, b }: { readonly a: number; readonly b: number }): boolean => a % 10 + b % 10 >= 10;
@@ -382,10 +385,12 @@ function varier(alea: Alea, e: ExerciceChemin, facile: boolean): ExerciceChemin 
 export function retirerPierre(chemin: CodeChemin, rang: number, alea: Alea): PierreChemin {
   const modele = cheminDe(chemin).pierres[rang];
   if (modele === undefined) throw new Error(`Le chemin ${chemin} n’a pas de pierre ${String(rang + 1)}.`);
-  const vus = new Set<string>();
-  return { type: modele.type, exercices: modele.exercices.map((e) => {
-    const neuf = tirer(() => varier(alea, e, rang < 3), (candidat) => !vus.has(JSON.stringify(candidat)));
-    vus.add(JSON.stringify(neuf));
-    return neuf;
-  }) };
+  return { type: modele.type, exercices: tirer(() => {
+    const vus = new Set<string>();
+    return modele.exercices.map((e) => {
+      const neuf = tirer(() => varier(alea, e, rang < 3), (candidat) => !vus.has(JSON.stringify(candidat)));
+      vus.add(JSON.stringify(neuf));
+      return neuf;
+    });
+  }, bienMelangee) };
 }

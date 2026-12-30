@@ -13,6 +13,8 @@ l'instant, 2 ingrédients, c'est pas mal […] fais-moi un truc bien propre et b
   un légume une farce. Une récolte se reprend tant qu'on n'a pas remué.
 - **Règles** : `partage/src/cuisine/` (`recettes.ts`, `regles.ts`). Un pouvoir dure 12 heures, une farce 10 minutes. Chaque ami, sauf
   Gobi, a un plat préféré. Tout se recalcule depuis deux journaux, `gestes_jardin` et `gestes_cuisine` (migration 019).
+- **Un effet ne doit jamais avoir l'air de faire mal** (parent, 30 déc. : « On dirait qu'on est en train de le cuire […] ça reste des
+  enfants ») : ni feu, ni glace, ni foudre sur un ami. D'où la fête, la neige et l'arc-en-ciel.
 - **Écran** : `client/src/cuisine/`, route `/cuisine`. Les onze pouvoirs se voient partout où l'ami paraît
   (`client/src/composants/pouvoirs/`) : campement, carte, fiche, récompense.
 - **Le coloriage libre** est passé du chaudron au **chevalet** (`/chevalet`, `client/src/chevalet/`). La base IndexedDB garde son

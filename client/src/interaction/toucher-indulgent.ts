@@ -47,8 +47,11 @@ export function rendreToucherIndulgent(documentCible: Document): () => void {
       bouton.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, detail: 1, clientX, clientY, view: documentCible.defaultView }));
     }
   };
-  /** Un appui long sur l'image d'un bouton ouvrirait le menu du navigateur à la place du jeu. */
-  const sansMenu = (evenement: Event): void => { if (appuis.size > 0 && boutonDe(evenement.target) !== null) evenement.preventDefault(); };
+  /** Un appui long ouvrirait le menu de la tablette par-dessus le jeu. Le clic droit d'une souris et les champs où l'on écrit le gardent. */
+  const sansMenu = (evenement: Event): void => {
+    const souris = appuis.size === 0 && (evenement as PointerEvent).pointerType === 'mouse';
+    if (!souris && !(evenement.target instanceof Element && evenement.target.closest('input, textarea') !== null)) evenement.preventDefault();
+  };
 
   documentCible.addEventListener('touchstart', commencer, { capture: true, passive: true });
   documentCible.addEventListener('touchend', terminer, { capture: true, passive: false });

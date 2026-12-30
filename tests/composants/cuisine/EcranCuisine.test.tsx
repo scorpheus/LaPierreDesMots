@@ -96,7 +96,7 @@ describe('la cuisine', () => {
     await cuisiner('tulipe', 'tulipe');
     expect(un('[role="alert"]').textContent).toContain(TEXTES_CUISINE.panneEcriture);
     await act(async () => { fireEvent.click(un('[role="alert"] button')); });
-    expect(un('[data-panneau="servir"]').textContent).toContain('La potion de feu');
+    expect(un('[data-panneau="servir"]').textContent).toContain('La potion de fête');
     expect(clefs[0]).toBe(clefs[1]);
     expect(recues).toHaveLength(1);
   });
@@ -109,8 +109,8 @@ describe('la cuisine', () => {
     await toucher('[data-ouvrir="etagere"]');
     await toucher('[data-pret="marguerite-marguerite"]');
     await toucher('[data-convive="gobi"]');
-    expect(document.querySelector('[data-panneau="gouter"] [data-pouvoir="glace"]')).not.toBeNull();
-    expect(etat().pouvoirs).toMatchObject([{ convive: 'gobi', effet: 'glace' }]);
+    expect(document.querySelector('[data-panneau="gouter"] [data-pouvoir="neige"]')).not.toBeNull();
+    expect(etat().pouvoirs).toMatchObject([{ convive: 'gobi', effet: 'neige' }]);
     expect(etat().etagere['marguerite-marguerite'] ?? 0).toBe(0);
   });
 

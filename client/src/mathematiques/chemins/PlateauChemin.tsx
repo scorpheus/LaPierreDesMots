@@ -1,6 +1,6 @@
 /** La scène et la réserve d'un exercice. Le seul endroit qui relie une sorte à son dessin. */
 import type { ReactElement } from 'react';
-import { schemasProposes, texteHeure, textePoids, texteMontant, type ExerciceChemin, type TypeExerciceChemin } from '@pierre/partage/mathematiques';
+import { schemasProposes, tartesProposees, texteHeure, textePoids, texteMontant, type ExerciceChemin, type TypeExerciceChemin } from '@pierre/partage/mathematiques';
 import { Piece, Poids, Sac, dernier, imageChemin, type ProprietesScene } from './dessins.js';
 import { BoutonReponse, Pave, Tuiles } from './reserves.js';
 import { ScenePierreVide, ScenePierres, ScenePont, ScenePorte, ScenePose, dessinPlanche } from './scenes/riviere.js';
@@ -103,13 +103,8 @@ export function ReserveChemin({ e, poses, essai, reussi, cible, toucher, refusee
     case 'pancartes': return <p className="chemin-a-planter"><b>{e.cible}</b></p>;
     case 'recoltes': return <Recoltes valeurs={e.valeurs} faites={poses.length} />;
     case 'partage': return <Tuiles {...p} juste={juste} valeurs={e.choix} nom={(n) => `${String(n)} sacs`} dessin={(n) => <>{n}<svg viewBox="-26 -26 52 52" aria-hidden="true"><Sac x={0} y={0} /></svg></>} />;
-    case 'parts': return <Tuiles {...p} classe="chemin-dessinees" juste={juste} valeurs={ordreDesTartes(e)} nom={(i) => `Tarte ${String(i + 1)}`}
+    case 'parts': return <Tuiles {...p} classe="chemin-dessinees" juste={juste} valeurs={tartesProposees(e)} nom={(i) => `Tarte ${String(i + 1)}`}
       dessin={(i) => <TarteAChoisir part={e.choix[i]!} dite={refuse === i} />} />;
     default: return null;
   }
-}
-/** La bonne tarte est écrite en premier dans le contenu : sa place à l'écran dépend de l'exercice. */
-function ordreDesTartes(e: Extract<ExerciceChemin, { type: 'parts' }>): readonly number[] {
-  const decalage = (e.choix[0]![0] + e.choix[0]![1]) % e.choix.length;
-  return e.choix.map((_, rang) => (rang + decalage) % e.choix.length);
 }

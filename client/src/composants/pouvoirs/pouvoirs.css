@@ -14,12 +14,9 @@
 .pouvoir-couche > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
 .pouvoir-couche svg [class] { transform-box: fill-box; }
 
-[data-pouvoir='feu'] > img { filter: saturate(1.15) drop-shadow(0 0 6px #ff7a1f); }
-.pouvoir-peau--braise { background: linear-gradient(transparent 35%, #ff8a2a88); mix-blend-mode: overlay; }
+[data-pouvoir='fete'] > img { filter: saturate(1.1) drop-shadow(0 0 5px #fff); }
 
-[data-pouvoir='glace'] > img { filter: grayscale(.7) brightness(1.2) drop-shadow(0 0 6px #8fdcff); }
-.pouvoir-peau--glace { background: linear-gradient(160deg, #e6f9ff, #58bdf0 58%, #c4eeff); mix-blend-mode: multiply; }
-.pouvoir-peau--givre { background: linear-gradient(115deg, #ffffffb0 12%, transparent 26% 44%, #ffffff80 52%, transparent 62%); mix-blend-mode: screen; }
+[data-pouvoir='neige'] > img { filter: brightness(1.04) drop-shadow(0 0 5px #d6f1ff); }
 
 [data-pouvoir='lumiere'] > img { filter: brightness(1.1) drop-shadow(0 0 7px #ffd84a); }
 .pouvoir-rayons {
@@ -36,8 +33,7 @@
 }
 .pouvoir-peau--lueur { background: radial-gradient(circle at 50% 40%, #fff3b0aa, transparent 65%); mix-blend-mode: soft-light; }
 
-[data-pouvoir='eclair'] > img { filter: brightness(1.08) drop-shadow(0 0 7px #4f8dff); }
-.pouvoir-peau--lueur-bleue { background: linear-gradient(200deg, #7ab4ff99, transparent 55%, #7ab4ff77); mix-blend-mode: overlay; }
+[data-pouvoir='arc'] > img { filter: saturate(1.08) drop-shadow(0 0 4px #fff); }
 
 [data-pouvoir='etoiles'] > img { filter: grayscale(.65) brightness(1.25) drop-shadow(0 0 6px #9a7bff); }
 .pouvoir-peau--nuit { background: linear-gradient(160deg, #8f68f5, #5570e6 55%, #d678e6); mix-blend-mode: multiply; }
@@ -65,7 +61,7 @@
 [data-pouvoir='envers'] { transform: rotate(180deg); }
 [data-pouvoir='envers'] .pouvoir-couche { inset-block: 2% -3%; }
 
-.pouvoir-flamme, .pouvoir-flocon, .pouvoir-bulle { transform-origin: 50% 100%; }
+.pouvoir-flocon, .pouvoir-bulle { transform-origin: 50% 100%; }
 .pouvoir-eclat { transform-origin: 50% 50%; }
 /* Sans mouvement, chaque flocon et chaque bulle garde une place à lui. */
 .pouvoir-flocon, .pouvoir-bulle { transform: translateY(var(--pose, 30px)); }
@@ -75,10 +71,8 @@ g:nth-child(3n) > .pouvoir-flocon { --pose: 104px; }
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-animations='desactivees']) {
-    .pouvoir-flamme { animation: pouvoir-flamme 720ms ease-in-out var(--decale) infinite alternate; }
     .pouvoir-flocon { animation: pouvoir-flocon 4.6s linear var(--decale) infinite; }
     .pouvoir-rayons { animation: pouvoir-tour 22s linear infinite; }
-    .pouvoir-eclair { animation: pouvoir-eclair 1.5s step-end var(--decale) infinite; }
     .pouvoir-eclat { animation: pouvoir-eclat 2.2s ease-in-out var(--decale) infinite; }
     .pouvoir-peau--ciel { animation: pouvoir-ciel 1.9s ease-in-out infinite alternate; }
     .pouvoir-peau--reflet { animation: pouvoir-reflet 3.4s linear infinite; }
@@ -88,10 +82,8 @@ g:nth-child(3n) > .pouvoir-flocon { --pose: 104px; }
     [data-pouvoir='envers'] { animation: pouvoir-envers 1.8s ease-in-out infinite; }
   }
 }
-@keyframes pouvoir-flamme { from { transform: scaleY(.84) skewX(-5deg); } to { transform: scaleY(1.1) skewX(5deg); } }
 @keyframes pouvoir-flocon { 0% { opacity: 0; transform: translate(0, -8px); } 12%, 82% { opacity: 1; } 50% { transform: translate(5px, 60px) rotate(60deg); } 100% { opacity: 0; transform: translate(0, 128px) rotate(130deg); } }
 @keyframes pouvoir-tour { to { rotate: 1turn; } }
-@keyframes pouvoir-eclair { 0%, 34%, 60% { opacity: 1; } 18%, 46%, 78% { opacity: .08; } }
 @keyframes pouvoir-eclat { 0%, 100% { opacity: .15; transform: scale(.35); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
 @keyframes pouvoir-ciel { to { opacity: .45; } }
 @keyframes pouvoir-reflet { from { background-position: 100% 0; } 55%, to { background-position: 0 0; } }

@@ -75,7 +75,7 @@ describe('le journal de la cuisine', () => {
   it('un beau pouvoir tient la journée, une farce dix minutes, et la dernière potion remplace l’autre', () => {
     const feu = [cuisiner('tulipe', 'tulipe'), donner('tulipe-tulipe', 'filou', 1)];
     const pouvoirs = (gestes: readonly GesteCuisine[], minutes: number) => etatDeLaCuisine(gestes, PLEIN, a(minutes)).pouvoirs;
-    expect(pouvoirs(feu, 2)).toEqual([{ convive: 'filou', effet: 'feu', jusquA: a(721) }]);
+    expect(pouvoirs(feu, 2)).toEqual([{ convive: 'filou', effet: 'fete', jusquA: a(721) }]);
     expect(pouvoirs(feu, 720.9)).toHaveLength(1);
     expect(pouvoirs(feu, 721)).toEqual([]);
     const hic = [...feu, cuisiner('tulipe', 'radis', 5), donner('farce-radis', 'filou', 5)];
