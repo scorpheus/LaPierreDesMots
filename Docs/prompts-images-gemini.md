@@ -931,3 +931,90 @@ Quand il goûte un plat. Image à joindre : `ami-braise`.
 ```text
 Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
 ```
+
+# Demandées le 30 décembre au soir (8 images)
+
+Le parent : « s'il y a besoin d'autres images il faut les noter ». Relevé dans le code : ce sont les dessins faits au trait par
+le programme (`Parcelle.tsx`, `gravures.tsx`, `DessinsTraces.tsx`, `Locomotive.tsx`, `tri/dessins.tsx`). Le jeu marche sans elles.
+La planche de Nénu est à part : [les animations](animations-gemini-2026-12-30.md). Restent dessinés par le code, exprès : la route,
+l'eau, les ondes, les confettis, la lumière (ils s'étirent ou bougent), les livres du tri et les scènes de maths (ils changent de couleur ou de nombre).
+
+## Le bac du jardin (1)
+
+C’est l’image la plus utile : au jardin, tout est peint sauf les bacs. Joins l’image à la demande, pour garder la même forme.
+
+### Le bac, dans ses quatre états (`jardin-bacs`)
+
+L’herbe, la terre bêchée, la terre sèche, la terre arrosée. Image à joindre : `jardin-bac`.
+
+```text
+A picture sheet showing the SAME empty wooden garden bed four times, arranged in two rows of two, each one in the middle of its own quarter, with a wide empty white space between them so that they never touch. The bed is a low rectangular box of light brown planks, wider at the front than at the back, seen from the front and slightly from above, exactly the same shape, angle and proportions as in the attached picture. The four boxes are identical in size, position, angle and planks: only what is inside changes. Top left: the bed is full of short fresh green grass with a few tiny white, yellow and pink wild flowers. Top right: freshly dug brown earth with soft furrows and one small round planting hole in the middle. Bottom left: dry light brown earth with a few thin cracks, a little dusty, nothing sad. Bottom right: dark rich wet earth, freshly watered, with a few small shiny puddles. No vegetable, no plant, no tool, no animal. No scenery, no ground around the box, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+## Les mots encore dessinés par le code (4)
+
+Seize mots des exercices ont un dessin simple, moins beau que tes images. Quatre dessins par image, je découpe.
+
+### Les mots, planche 1 (`mots-1`)
+
+La balle, le banc, le bateau, le bus.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a red and yellow children's ball. Top right: a simple wooden village bench seen slightly from the side. Bottom left: a small wooden sailing boat with one cream sail and a blue hull, without water. Bottom right: a small friendly village bus, orange and cream, seen from the side, with no driver. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les mots, planche 2 (`mots-2`)
+
+La cabane, le chapeau, le chat, le drapeau.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a small wooden garden hut with a plank door and a sloping roof. Top right: a straw hat with a blue ribbon. Bottom left: a sitting ginger cat, seen from the front, calm and friendly. Bottom right: a plain blue and yellow flag waving on a wooden pole, not the flag of any country. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les mots, planche 3 (`mots-3`)
+
+La jupe, le pic de la montagne, le pied, le rideau.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a child's pleated red skirt, alone, laid flat as in a shop window, nobody wearing it. Top right: one single pointed rocky mountain peak with snow on the top. Bottom left: one bare human foot with the ankle, seen from the side, simple and clean, in a cartoon storybook way. Bottom right: a pair of green window curtains hanging from a wooden rod, tied open on both sides. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les mots, planche 4 (`mots-4`)
+
+La robe, le tapis, le toit, la ville.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a child's blue dress with small white dots, alone, laid flat as in a shop window, nobody wearing it. Top right: a small rectangular woven rug with fringes, red and ochre stripes, seen slightly from above. Bottom left: a small village house where the big orange tiled roof is by far the largest and brightest part, the walls pale. Bottom right: a tight little group of tall and small town houses with coloured fronts and one clock tower without any number on its clock. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+## Les phrases qui se jouent (2)
+
+Ces dessins apparaissent quand l’enfant a remis la phrase dans l’ordre.
+
+### Les phrases, planche 1 (`phrases-1`)
+
+Le rat, le feu rouge, la grande porte, le château.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a small friendly grey rat with a pink tail, seen from the side, looking to the right. Top right: a village traffic light on its pole, the red lamp on top brightly lit, the two other lamps dark. Bottom left: one big old castle door of dark wood with iron hinges and a stone arch around it, closed. Bottom right: a small fairy-tale castle of pale stone with two round towers and orange pointed roofs. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+### Les phrases, planche 2 (`phrases-2`)
+
+Le pont, les gants, la boîte, la lune.
+
+```text
+A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: a small curved stone bridge with one arch, seen from the side, with nothing under it and no water. Top right: a pair of red woollen gloves side by side. Bottom left: an open wooden box with its lid tilted back, empty. Bottom right: a thin golden crescent moon with a clear brown outline, without a face. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```
+
+## Le train (1)
+
+La locomotive et le wagon portent les étiquettes à lire : il me faut des flancs tout simples.
+
+### La locomotive, le wagon, la caisse (`train`)
+
+Le train des syllabes et le tri dans les wagons.
+
+```text
+A picture sheet of three separate drawings, one above the other in three rows, each one centred in its own row, with a wide empty white space between the rows so that they never touch. Top row: a small friendly old steam locomotive seen exactly from the side, facing LEFT, dark blue-grey body, red wheels and red cab roof, one round yellow lamp at the front, no smoke. Middle row: one open wooden goods wagon of the same train, seen exactly from the side, two wheels, wide and low, empty, its wooden side completely plain. Bottom row: one simple square wooden crate seen exactly from the front, plain planks. Each one is whole, with nothing cut off by the edge of the picture. No rails, no scenery, no ground, no shadow on the ground, no frame lines. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
+```

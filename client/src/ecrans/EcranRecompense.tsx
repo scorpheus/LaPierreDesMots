@@ -40,6 +40,8 @@ import { jouerEffet } from '../services/audio-tone.js';
 import { effacerParticules } from '../gamefeel/particules.js';
 import '../styles/recompenses.css';
 
+/** Deux étoiles avec l'aide de Gobi : « tout seul » serait faux, la ligne du dessous dit qu'il a aidé. */
+const DEUX_ETOILES_AVEC_AIDE = 'Tu as tout eu du premier coup. Bravo !';
 /** Une phrase par nombre d'étoiles. Aucune ne compare, aucune ne juge, aucune ne regrette. */
 const FELICITATIONS: Readonly<Record<number, string>> = {
   0: 'C’est fait ! Le décor a repris ses couleurs.',
@@ -620,6 +622,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
           <p className="zone-lecture recompense-message">
             {regionTerminee
               ? `Tu as terminé tous les exercices : ${String(progressionRegionale?.total ?? 0)} sur ${String(progressionRegionale?.total ?? 0)} !`
+              : nombreEtoiles === 2 && resume !== null && resume.aideUtilisee !== 'aucune' ? DEUX_ETOILES_AVEC_AIDE
               : FELICITATIONS[nombreEtoiles] ?? FELICITATIONS[1]}
           </p>
         </div>

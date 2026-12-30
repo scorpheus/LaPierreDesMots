@@ -108,6 +108,16 @@ function resume(nbErreurs: number, aideUtilisee: boolean): ResumeTentative {
   } as ResumeTentative;
 }
 
+describe('la phrase sous les étoiles dit la même chose que les trois lignes', () => {
+  it.each([
+    ['avec l’aide de Gobi, sans erreur', 'indice', 0, 'Tu as tout eu du premier coup. Bravo !'],
+    ['sans aide, avec une erreur', 'aucune', 1, 'Tu as tout trouvé tout seul. Bravo !'],
+  ])('deux étoiles %s', (_cas, aideUtilisee, nbErreurs, phrase) => {
+    monter({ etoiles: 2, resume: { ...resume(nbErreurs, false), aideUtilisee } });
+    expect(document.querySelector('.recompense-message')?.textContent).toBe(phrase);
+  });
+});
+
 function monter(etat: Partial<Record<string, unknown>> = {}): Magasin {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const jeu = services();

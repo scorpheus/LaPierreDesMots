@@ -17,9 +17,11 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] vérification complète verte sur `dff93b7` (15 étapes, 4 904 tests), `main` envoyé sur GitHub ;
 - [x] cinq amis animés avec les planches du parent, dix-sept images peintes posées à la cuisine et au campement (T55)
   ([le détail](animations-gemini-2026-12-30.md)) ;
-- [~] publication en direct, puis vérification complète et envoi de `main` ;
+- [x] publié en direct le 30 décembre au soir (« Mais oui publi on veut tester ») : version `39f38b2f94b7628d`, source `9913044`, site contrôlé ;
+- [~] vérification complète, puis envoi de `main` ;
 - [ ] Nénu : une nouvelle planche du parent, prompt corrigé sur la page ;
-- [ ] récompense : à deux étoiles avec de l'aide, l'écran dit « Tu as tout trouvé tout seul » et, dessous, que Gobi a aidé ;
+- [x] récompense : à deux étoiles avec de l'aide, la phrase ne dit plus « tout seul » (pas encore en ligne) ;
+- [ ] huit images demandées au parent : le bac du jardin, seize mots, huit dessins de phrases, le train (`prompts-images-gemini.md`, fin) ;
 - [ ] à décider par le parent : la commande écrite d'un ami, des explications en français.
 
 **30 décembre — le programme de CE1 en entier (T94, T95, T96), en ligne.** Source `769c05a`, version `cf13189fed20a319`,
