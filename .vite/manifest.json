@@ -1,4 +1,20 @@
 {
+  "../contenu/assets/betes/bourdon.webp": {
+    "file": "assets/bourdon-B9TxyCdf.webp",
+    "src": "../contenu/assets/betes/bourdon.webp"
+  },
+  "../contenu/assets/betes/coccinelle.webp": {
+    "file": "assets/coccinelle-BfCM9ZWp.webp",
+    "src": "../contenu/assets/betes/coccinelle.webp"
+  },
+  "../contenu/assets/betes/escargot.webp": {
+    "file": "assets/escargot-C3Zlf4Rv.webp",
+    "src": "../contenu/assets/betes/escargot.webp"
+  },
+  "../contenu/assets/betes/papillon.webp": {
+    "file": "assets/papillon-BLHA6Yg_.webp",
+    "src": "../contenu/assets/betes/papillon.webp"
+  },
   "../contenu/assets/boutons/bientot.webp": {
     "file": "assets/bientot-n1LCZaIH.webp",
     "src": "../contenu/assets/boutons/bientot.webp"
@@ -58,6 +74,10 @@
   "../contenu/assets/campement/campement-debout.webp": {
     "file": "assets/campement-debout-Cfsmq0tY.webp",
     "src": "../contenu/assets/campement/campement-debout.webp"
+  },
+  "../contenu/assets/campement/chevalet.webp": {
+    "file": "assets/chevalet-BaAIHs7K.webp",
+    "src": "../contenu/assets/campement/chevalet.webp"
   },
   "../contenu/assets/campement/marmite-couche.webp": {
     "file": "assets/marmite-couche-pVk1td3S.webp",
@@ -483,6 +503,86 @@
     "file": "assets/filou-BFHZKPPQ.png",
     "src": "../contenu/assets/compagnons/filou.png"
   },
+  "../contenu/assets/compagnons/gestes/braise-attend.webp": {
+    "file": "assets/braise-attend-uzhoHDfz.webp",
+    "src": "../contenu/assets/compagnons/gestes/braise-attend.webp"
+  },
+  "../contenu/assets/compagnons/gestes/braise-bravo.webp": {
+    "file": "assets/braise-bravo-SjRsPcA0.webp",
+    "src": "../contenu/assets/compagnons/gestes/braise-bravo.webp"
+  },
+  "../contenu/assets/compagnons/gestes/braise-cherche.webp": {
+    "file": "assets/braise-cherche-C5qkhXDh.webp",
+    "src": "../contenu/assets/compagnons/gestes/braise-cherche.webp"
+  },
+  "../contenu/assets/compagnons/gestes/braise-table.webp": {
+    "file": "assets/braise-table-thOPa0XV.webp",
+    "src": "../contenu/assets/compagnons/gestes/braise-table.webp"
+  },
+  "../contenu/assets/compagnons/gestes/bulle-attend.webp": {
+    "file": "assets/bulle-attend-HFsL_vDP.webp",
+    "src": "../contenu/assets/compagnons/gestes/bulle-attend.webp"
+  },
+  "../contenu/assets/compagnons/gestes/bulle-bravo.webp": {
+    "file": "assets/bulle-bravo-C43xChsm.webp",
+    "src": "../contenu/assets/compagnons/gestes/bulle-bravo.webp"
+  },
+  "../contenu/assets/compagnons/gestes/bulle-cherche.webp": {
+    "file": "assets/bulle-cherche-NQzP1582.webp",
+    "src": "../contenu/assets/compagnons/gestes/bulle-cherche.webp"
+  },
+  "../contenu/assets/compagnons/gestes/bulle-table.webp": {
+    "file": "assets/bulle-table-6ByO5Wij.webp",
+    "src": "../contenu/assets/compagnons/gestes/bulle-table.webp"
+  },
+  "../contenu/assets/compagnons/gestes/filou-attend.webp": {
+    "file": "assets/filou-attend-BvrmEGWd.webp",
+    "src": "../contenu/assets/compagnons/gestes/filou-attend.webp"
+  },
+  "../contenu/assets/compagnons/gestes/filou-bravo.webp": {
+    "file": "assets/filou-bravo-FjrAIOeD.webp",
+    "src": "../contenu/assets/compagnons/gestes/filou-bravo.webp"
+  },
+  "../contenu/assets/compagnons/gestes/filou-cherche.webp": {
+    "file": "assets/filou-cherche-DGZGNoSE.webp",
+    "src": "../contenu/assets/compagnons/gestes/filou-cherche.webp"
+  },
+  "../contenu/assets/compagnons/gestes/filou-table.webp": {
+    "file": "assets/filou-table-CL0kqk_s.webp",
+    "src": "../contenu/assets/compagnons/gestes/filou-table.webp"
+  },
+  "../contenu/assets/compagnons/gestes/plume-attend.webp": {
+    "file": "assets/plume-attend-DrLuapM6.webp",
+    "src": "../contenu/assets/compagnons/gestes/plume-attend.webp"
+  },
+  "../contenu/assets/compagnons/gestes/plume-bravo.webp": {
+    "file": "assets/plume-bravo-B7f1f50e.webp",
+    "src": "../contenu/assets/compagnons/gestes/plume-bravo.webp"
+  },
+  "../contenu/assets/compagnons/gestes/plume-cherche.webp": {
+    "file": "assets/plume-cherche-CEpPeiuA.webp",
+    "src": "../contenu/assets/compagnons/gestes/plume-cherche.webp"
+  },
+  "../contenu/assets/compagnons/gestes/plume-table.webp": {
+    "file": "assets/plume-table-BKUHVAuB.webp",
+    "src": "../contenu/assets/compagnons/gestes/plume-table.webp"
+  },
+  "../contenu/assets/compagnons/gestes/roc-attend.webp": {
+    "file": "assets/roc-attend-DMia7IG0.webp",
+    "src": "../contenu/assets/compagnons/gestes/roc-attend.webp"
+  },
+  "../contenu/assets/compagnons/gestes/roc-bravo.webp": {
+    "file": "assets/roc-bravo-jD5hhMCi.webp",
+    "src": "../contenu/assets/compagnons/gestes/roc-bravo.webp"
+  },
+  "../contenu/assets/compagnons/gestes/roc-cherche.webp": {
+    "file": "assets/roc-cherche-DN6gu_hF.webp",
+    "src": "../contenu/assets/compagnons/gestes/roc-cherche.webp"
+  },
+  "../contenu/assets/compagnons/gestes/roc-table.webp": {
+    "file": "assets/roc-table-Cqzconw_.webp",
+    "src": "../contenu/assets/compagnons/gestes/roc-table.webp"
+  },
   "../contenu/assets/compagnons/nenu.png": {
     "file": "assets/nenu-BH_g3IIM.png",
     "src": "../contenu/assets/compagnons/nenu.png"
@@ -494,6 +594,118 @@
   "../contenu/assets/compagnons/roc.png": {
     "file": "assets/roc-Dq9kgLSf.png",
     "src": "../contenu/assets/compagnons/roc.png"
+  },
+  "../contenu/assets/cuisine/chaudron.webp": {
+    "file": "assets/chaudron-CRGbVJz5.webp",
+    "src": "../contenu/assets/cuisine/chaudron.webp"
+  },
+  "../contenu/assets/cuisine/coin-couche.webp": {
+    "file": "assets/coin-couche-D1VS5bPy.webp",
+    "src": "../contenu/assets/cuisine/coin-couche.webp"
+  },
+  "../contenu/assets/cuisine/coin-debout.webp": {
+    "file": "assets/coin-debout-06lXSZk1.webp",
+    "src": "../contenu/assets/cuisine/coin-debout.webp"
+  },
+  "../contenu/assets/cuisine/cuillere.webp": {
+    "file": "assets/cuillere-DAYvr4ec.webp",
+    "src": "../contenu/assets/cuisine/cuillere.webp"
+  },
+  "../contenu/assets/cuisine/fiole.webp": {
+    "file": "assets/fiole-Dy4YArK4.webp",
+    "src": "../contenu/assets/cuisine/fiole.webp"
+  },
+  "../contenu/assets/cuisine/mange/braise.webp": {
+    "file": "assets/braise-BThd3qfs.webp",
+    "src": "../contenu/assets/cuisine/mange/braise.webp"
+  },
+  "../contenu/assets/cuisine/mange/bulle.webp": {
+    "file": "assets/bulle-Cgok79EC.webp",
+    "src": "../contenu/assets/cuisine/mange/bulle.webp"
+  },
+  "../contenu/assets/cuisine/mange/filou.webp": {
+    "file": "assets/filou-C8i2U0Kx.webp",
+    "src": "../contenu/assets/cuisine/mange/filou.webp"
+  },
+  "../contenu/assets/cuisine/mange/gobi.webp": {
+    "file": "assets/gobi-BzmdApyj.webp",
+    "src": "../contenu/assets/cuisine/mange/gobi.webp"
+  },
+  "../contenu/assets/cuisine/mange/nenu.webp": {
+    "file": "assets/nenu-BV0igP42.webp",
+    "src": "../contenu/assets/cuisine/mange/nenu.webp"
+  },
+  "../contenu/assets/cuisine/mange/plume.webp": {
+    "file": "assets/plume-STKGVujz.webp",
+    "src": "../contenu/assets/cuisine/mange/plume.webp"
+  },
+  "../contenu/assets/cuisine/mange/roc.webp": {
+    "file": "assets/roc-4DvoLANS.webp",
+    "src": "../contenu/assets/cuisine/mange/roc.webp"
+  },
+  "../contenu/assets/cuisine/plats/bol-fini.webp": {
+    "file": "assets/bol-fini-BJwl_S97.webp",
+    "src": "../contenu/assets/cuisine/plats/bol-fini.webp"
+  },
+  "../contenu/assets/cuisine/plats/carotte-carotte.webp": {
+    "file": "assets/carotte-carotte-DMDEIVVk.webp",
+    "src": "../contenu/assets/cuisine/plats/carotte-carotte.webp"
+  },
+  "../contenu/assets/cuisine/plats/carotte-citrouille.webp": {
+    "file": "assets/carotte-citrouille-D9znWNBx.webp",
+    "src": "../contenu/assets/cuisine/plats/carotte-citrouille.webp"
+  },
+  "../contenu/assets/cuisine/plats/carotte-salade.webp": {
+    "file": "assets/carotte-salade-JBRL2oDG.webp",
+    "src": "../contenu/assets/cuisine/plats/carotte-salade.webp"
+  },
+  "../contenu/assets/cuisine/plats/carotte-tomate.webp": {
+    "file": "assets/carotte-tomate-Cl9daJzD.webp",
+    "src": "../contenu/assets/cuisine/plats/carotte-tomate.webp"
+  },
+  "../contenu/assets/cuisine/plats/citrouille-citrouille.webp": {
+    "file": "assets/citrouille-citrouille-roowktm3.webp",
+    "src": "../contenu/assets/cuisine/plats/citrouille-citrouille.webp"
+  },
+  "../contenu/assets/cuisine/plats/radis-carotte.webp": {
+    "file": "assets/radis-carotte-DedkfR2u.webp",
+    "src": "../contenu/assets/cuisine/plats/radis-carotte.webp"
+  },
+  "../contenu/assets/cuisine/plats/radis-citrouille.webp": {
+    "file": "assets/radis-citrouille-BP-II-Bg.webp",
+    "src": "../contenu/assets/cuisine/plats/radis-citrouille.webp"
+  },
+  "../contenu/assets/cuisine/plats/radis-radis.webp": {
+    "file": "assets/radis-radis-Bpjvfn2l.webp",
+    "src": "../contenu/assets/cuisine/plats/radis-radis.webp"
+  },
+  "../contenu/assets/cuisine/plats/radis-salade.webp": {
+    "file": "assets/radis-salade-BU7a5bJz.webp",
+    "src": "../contenu/assets/cuisine/plats/radis-salade.webp"
+  },
+  "../contenu/assets/cuisine/plats/radis-tomate.webp": {
+    "file": "assets/radis-tomate-BPxgEYFb.webp",
+    "src": "../contenu/assets/cuisine/plats/radis-tomate.webp"
+  },
+  "../contenu/assets/cuisine/plats/salade-citrouille.webp": {
+    "file": "assets/salade-citrouille-DFNnVOaa.webp",
+    "src": "../contenu/assets/cuisine/plats/salade-citrouille.webp"
+  },
+  "../contenu/assets/cuisine/plats/salade-salade.webp": {
+    "file": "assets/salade-salade-D_YSGlFR.webp",
+    "src": "../contenu/assets/cuisine/plats/salade-salade.webp"
+  },
+  "../contenu/assets/cuisine/plats/salade-tomate.webp": {
+    "file": "assets/salade-tomate-Cyt5PdSe.webp",
+    "src": "../contenu/assets/cuisine/plats/salade-tomate.webp"
+  },
+  "../contenu/assets/cuisine/plats/tomate-citrouille.webp": {
+    "file": "assets/tomate-citrouille-DOxgdM5j.webp",
+    "src": "../contenu/assets/cuisine/plats/tomate-citrouille.webp"
+  },
+  "../contenu/assets/cuisine/plats/tomate-tomate.webp": {
+    "file": "assets/tomate-tomate-BQqnOYeH.webp",
+    "src": "../contenu/assets/cuisine/plats/tomate-tomate.webp"
   },
   "../contenu/assets/decors/archives-2026-09-05/brume.png": {
     "file": "assets/brume-DuB9hMM3.png",
@@ -990,6 +1202,22 @@
   "../contenu/assets/decoupes/voiture-jaune-gare.webp": {
     "file": "assets/voiture-jaune-gare-C6dkSwia.webp",
     "src": "../contenu/assets/decoupes/voiture-jaune-gare.webp"
+  },
+  "../contenu/assets/effets/etoiles.webp": {
+    "file": "assets/etoiles-CL7-hNk6.webp",
+    "src": "../contenu/assets/effets/etoiles.webp"
+  },
+  "../contenu/assets/effets/nuage.webp": {
+    "file": "assets/nuage-CXRVeNeD.webp",
+    "src": "../contenu/assets/effets/nuage.webp"
+  },
+  "../contenu/assets/effets/plouf.webp": {
+    "file": "assets/plouf-DQqXuog4.webp",
+    "src": "../contenu/assets/effets/plouf.webp"
+  },
+  "../contenu/assets/effets/vapeur.webp": {
+    "file": "assets/vapeur-RhSGl3gO.webp",
+    "src": "../contenu/assets/effets/vapeur.webp"
   },
   "../contenu/assets/gobi/animation/aide.svg": {
     "file": "assets/aide-p02K0_sd.svg",
@@ -2471,57 +2699,57 @@
     "file": "assets/ductus-minuscules-B8XBqC8V.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_CadreSceneActivite-8b7SSDaz.js": {
-    "file": "assets/CadreSceneActivite-8b7SSDaz.js",
+  "_CadreSceneActivite-DsebfHeA.js": {
+    "file": "assets/CadreSceneActivite-DsebfHeA.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html",
-      "_activites-C2c9MvPO.js"
+      "_activites-BZ3Ekzyg.js"
     ]
   },
-  "_CestQuoi-Cx0FU0XC.js": {
-    "file": "assets/CestQuoi-Cx0FU0XC.js",
+  "_CestQuoi-B3iuM7ux.js": {
+    "file": "assets/CestQuoi-B3iuM7ux.js",
     "name": "CestQuoi",
     "imports": [
       "index.html",
-      "_Panneau-ZgUx3ncx.js",
+      "_Panneau-Uu4Gt_mG.js",
       "_partage-vallee-BgN7aMWT.js"
     ]
   },
-  "_DispositionMoteur-DS1VkfNH.js": {
-    "file": "assets/DispositionMoteur-DS1VkfNH.js",
+  "_DispositionMoteur-BajkG3CF.js": {
+    "file": "assets/DispositionMoteur-BajkG3CF.js",
     "name": "DispositionMoteur",
     "imports": [
       "index.html",
-      "_activites-C2c9MvPO.js"
+      "_activites-BZ3Ekzyg.js"
     ]
   },
-  "_GalerieExercices-5zG9f4nW.js": {
-    "file": "assets/GalerieExercices-5zG9f4nW.js",
+  "_GalerieExercices-D4HdJC9Z.js": {
+    "file": "assets/GalerieExercices-D4HdJC9Z.js",
     "name": "GalerieExercices",
     "imports": [
       "index.html",
       "_partage-aD04-ase.js"
     ]
   },
-  "_MoteurLibre-DwmJ3zCA.js": {
-    "file": "assets/MoteurLibre-DwmJ3zCA.js",
+  "_MoteurLibre-C51EAAm6.js": {
+    "file": "assets/MoteurLibre-C51EAAm6.js",
     "name": "MoteurLibre",
     "imports": [
       "index.html",
       "_partage-aD04-ase.js",
-      "_DispositionMoteur-DS1VkfNH.js"
+      "_DispositionMoteur-BajkG3CF.js"
     ]
   },
-  "_Panneau-ZgUx3ncx.js": {
-    "file": "assets/Panneau-ZgUx3ncx.js",
+  "_Panneau-Uu4Gt_mG.js": {
+    "file": "assets/Panneau-Uu4Gt_mG.js",
     "name": "Panneau",
     "imports": [
       "index.html"
     ]
   },
-  "_activites-C2c9MvPO.js": {
-    "file": "assets/activites-C2c9MvPO.js",
+  "_activites-BZ3Ekzyg.js": {
+    "file": "assets/activites-BZ3Ekzyg.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -2554,7 +2782,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-iMf7lpsE.js",
+    "file": "assets/index-BrcKmqhw.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -2579,7 +2807,7 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-CDl8IzSN.js",
+    "file": "assets/port-local-6y6an2-z.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
@@ -2876,6 +3104,10 @@
       "assets/vignette-pierre-CWKyRphu.png",
       "assets/vignette-quilles-placees-Dmuaw3uU.png",
       "assets/vignette-quilles-tombees-BBUa1GMQ.png",
+      "assets/bourdon-B9TxyCdf.webp",
+      "assets/coccinelle-BfCM9ZWp.webp",
+      "assets/escargot-C3Zlf4Rv.webp",
+      "assets/papillon-BLHA6Yg_.webp",
       "assets/bientot-n1LCZaIH.webp",
       "assets/campement-1qNEm2nu.webp",
       "assets/cite-BLuwOwv_.webp",
@@ -2889,6 +3121,7 @@
       "assets/volcan-IQiZAWXC.webp",
       "assets/campement-couche-mzXV3KjO.webp",
       "assets/campement-debout-Cfsmq0tY.webp",
+      "assets/chevalet-BaAIHs7K.webp",
       "assets/marmite-couche-pVk1td3S.webp",
       "assets/marmite-debout-B0sv97CO.webp",
       "assets/bain-n7AvcC2C.webp",
@@ -2903,6 +3136,54 @@
       "assets/foret-Cm3_kHCo.webp",
       "assets/marais-CFwBJzgy.webp",
       "assets/volcan-DjXhS8DU.webp",
+      "assets/braise-attend-uzhoHDfz.webp",
+      "assets/braise-bravo-SjRsPcA0.webp",
+      "assets/braise-cherche-C5qkhXDh.webp",
+      "assets/braise-table-thOPa0XV.webp",
+      "assets/bulle-attend-HFsL_vDP.webp",
+      "assets/bulle-bravo-C43xChsm.webp",
+      "assets/bulle-cherche-NQzP1582.webp",
+      "assets/bulle-table-6ByO5Wij.webp",
+      "assets/filou-attend-BvrmEGWd.webp",
+      "assets/filou-bravo-FjrAIOeD.webp",
+      "assets/filou-cherche-DGZGNoSE.webp",
+      "assets/filou-table-CL0kqk_s.webp",
+      "assets/plume-attend-DrLuapM6.webp",
+      "assets/plume-bravo-B7f1f50e.webp",
+      "assets/plume-cherche-CEpPeiuA.webp",
+      "assets/plume-table-BKUHVAuB.webp",
+      "assets/roc-attend-DMia7IG0.webp",
+      "assets/roc-bravo-jD5hhMCi.webp",
+      "assets/roc-cherche-DN6gu_hF.webp",
+      "assets/roc-table-Cqzconw_.webp",
+      "assets/chaudron-CRGbVJz5.webp",
+      "assets/coin-couche-D1VS5bPy.webp",
+      "assets/coin-debout-06lXSZk1.webp",
+      "assets/cuillere-DAYvr4ec.webp",
+      "assets/fiole-Dy4YArK4.webp",
+      "assets/braise-BThd3qfs.webp",
+      "assets/bulle-Cgok79EC.webp",
+      "assets/filou-C8i2U0Kx.webp",
+      "assets/gobi-BzmdApyj.webp",
+      "assets/nenu-BV0igP42.webp",
+      "assets/plume-STKGVujz.webp",
+      "assets/roc-4DvoLANS.webp",
+      "assets/bol-fini-BJwl_S97.webp",
+      "assets/carotte-carotte-DMDEIVVk.webp",
+      "assets/carotte-citrouille-D9znWNBx.webp",
+      "assets/carotte-salade-JBRL2oDG.webp",
+      "assets/carotte-tomate-Cl9daJzD.webp",
+      "assets/citrouille-citrouille-roowktm3.webp",
+      "assets/radis-carotte-DedkfR2u.webp",
+      "assets/radis-citrouille-BP-II-Bg.webp",
+      "assets/radis-radis-Bpjvfn2l.webp",
+      "assets/radis-salade-BU7a5bJz.webp",
+      "assets/radis-tomate-BPxgEYFb.webp",
+      "assets/salade-citrouille-DFNnVOaa.webp",
+      "assets/salade-salade-D_YSGlFR.webp",
+      "assets/salade-tomate-Cyt5PdSe.webp",
+      "assets/tomate-citrouille-DOxgdM5j.webp",
+      "assets/tomate-tomate-BQqnOYeH.webp",
       "assets/monde-couleurs-vgrf_kaD.webp",
       "assets/pierre-brisee-DCYIk9B6.webp",
       "assets/cite-des-histoires-BUW0wLYe.webp",
@@ -2970,6 +3251,10 @@
       "assets/vache-9mt5XckJ.webp",
       "assets/velo-C1ocR2xR.webp",
       "assets/voiture-jaune-gare-C6dkSwia.webp",
+      "assets/etoiles-CL7-hNk6.webp",
+      "assets/nuage-CXRVeNeD.webp",
+      "assets/plouf-DQqXuog4.webp",
+      "assets/vapeur-RhSGl3gO.webp",
       "assets/aide-CT8fvZ95.webp",
       "assets/apparition-BNQtmq3q.webp",
       "assets/hesitation-DurgfMjU.webp",
@@ -3215,57 +3500,57 @@
     "isDynamicEntry": true
   },
   "src/cuisine/EcranCuisine.tsx": {
-    "file": "assets/EcranCuisine-Dc24QzlE.js",
+    "file": "assets/EcranCuisine-D0cpKm3R.js",
     "name": "EcranCuisine",
     "src": "src/cuisine/EcranCuisine.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-aD04-ase.js",
-      "_activites-C2c9MvPO.js",
-      "_Panneau-ZgUx3ncx.js",
+      "_activites-BZ3Ekzyg.js",
+      "_Panneau-Uu4Gt_mG.js",
       "_commun-BGaluCk_.js",
       "_referentiels-jCTccepR.js",
       "_partage-vallee-BgN7aMWT.js"
     ]
   },
   "src/ecrans/EcranChevalet.tsx": {
-    "file": "assets/EcranChevalet-OfiKqQ7x.js",
+    "file": "assets/EcranChevalet-InVBVuGK.js",
     "name": "EcranChevalet",
     "src": "src/ecrans/EcranChevalet.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-aD04-ase.js",
-      "_activites-C2c9MvPO.js",
-      "_MoteurLibre-DwmJ3zCA.js",
+      "_activites-BZ3Ekzyg.js",
+      "_MoteurLibre-C51EAAm6.js",
       "_commun-BGaluCk_.js",
       "_referentiels-jCTccepR.js",
       "_partage-vallee-BgN7aMWT.js",
-      "_DispositionMoteur-DS1VkfNH.js"
+      "_DispositionMoteur-BajkG3CF.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard--XQaO1YS.js",
+    "file": "assets/EcranDashboard-CVXKiH9C.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-5zG9f4nW.js",
+      "_GalerieExercices-D4HdJC9Z.js",
       "_partage-aD04-ase.js",
       "_partage-vallee-BgN7aMWT.js",
-      "_CestQuoi-Cx0FU0XC.js",
+      "_CestQuoi-B3iuM7ux.js",
       "_commun-BGaluCk_.js",
       "_referentiels-jCTccepR.js",
-      "_Panneau-ZgUx3ncx.js"
+      "_Panneau-Uu4Gt_mG.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-SmnKmklG.js",
+    "file": "assets/EcranDebugRecompenses-YTEgj6JU.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
@@ -3278,13 +3563,13 @@
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-VyDz2YXF.js",
+    "file": "assets/EcranGalerieParent-qP_cPHrO.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-5zG9f4nW.js",
+      "_GalerieExercices-D4HdJC9Z.js",
       "_commun-BGaluCk_.js",
       "_partage-aD04-ase.js",
       "_partage-vallee-BgN7aMWT.js",
@@ -3292,7 +3577,7 @@
     ]
   },
   "src/ecrans/EcranNoeud.tsx": {
-    "file": "assets/EcranNoeud-ptoja1Gi.js",
+    "file": "assets/EcranNoeud-C-oQGUFu.js",
     "name": "EcranNoeud",
     "src": "src/ecrans/EcranNoeud.tsx",
     "isDynamicEntry": true,
@@ -3300,49 +3585,49 @@
       "index.html",
       "_partage-aD04-ase.js",
       "_referentiels-jCTccepR.js",
-      "_MoteurLibre-DwmJ3zCA.js",
-      "_DispositionMoteur-DS1VkfNH.js",
-      "_activites-C2c9MvPO.js",
-      "_CadreSceneActivite-8b7SSDaz.js",
+      "_MoteurLibre-C51EAAm6.js",
+      "_DispositionMoteur-BajkG3CF.js",
+      "_activites-BZ3Ekzyg.js",
+      "_CadreSceneActivite-DsebfHeA.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-BgN7aMWT.js"
     ]
   },
   "src/jardin/EcranJardin.tsx": {
-    "file": "assets/EcranJardin-tMDF2u_J.js",
+    "file": "assets/EcranJardin-Bt7aOfxK.js",
     "name": "EcranJardin",
     "src": "src/jardin/EcranJardin.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-aD04-ase.js",
-      "_activites-C2c9MvPO.js",
-      "_Panneau-ZgUx3ncx.js",
+      "_activites-BZ3Ekzyg.js",
+      "_Panneau-Uu4Gt_mG.js",
       "_commun-BGaluCk_.js",
       "_referentiels-jCTccepR.js",
       "_partage-vallee-BgN7aMWT.js"
     ]
   },
   "src/mathematiques/chemins/ParcoursChemins.tsx": {
-    "file": "assets/ParcoursChemins-CW2GCijs.js",
+    "file": "assets/ParcoursChemins-Bl2rWGg_.js",
     "name": "ParcoursChemins",
     "src": "src/mathematiques/chemins/ParcoursChemins.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-vallee-BgN7aMWT.js",
-      "_CestQuoi-Cx0FU0XC.js",
-      "_DispositionMoteur-DS1VkfNH.js",
-      "_CadreSceneActivite-8b7SSDaz.js",
-      "_activites-C2c9MvPO.js",
+      "_CestQuoi-B3iuM7ux.js",
+      "_DispositionMoteur-BajkG3CF.js",
+      "_CadreSceneActivite-DsebfHeA.js",
+      "_activites-BZ3Ekzyg.js",
       "_commun-BGaluCk_.js",
       "_partage-aD04-ase.js",
       "_referentiels-jCTccepR.js",
-      "_Panneau-ZgUx3ncx.js"
+      "_Panneau-Uu4Gt_mG.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-BMj0Rz0r.js",
+    "file": "assets/VisiteDesEcrans-PhN_AiKH.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
@@ -3355,7 +3640,7 @@
     ]
   },
   "style.css": {
-    "file": "assets/style-Dtmji4a4.css",
+    "file": "assets/style-iJPB-MoG.css",
     "src": "style.css"
   }
 }
