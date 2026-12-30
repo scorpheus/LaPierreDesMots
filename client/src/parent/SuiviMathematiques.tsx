@@ -54,7 +54,7 @@ export function SuiviMathematiques({ profil }: { readonly profil: IdProfil }): R
     {!enErreur && (chemins.isPending || historique.isPending) ? <p role="status">Lecture du carnet…</p> : null}
     {enErreur ? <div className="suivi-maths__erreur"><p role="status">Le carnet de maths ne s’ouvre pas pour le moment. Les données ne sont pas remplacées par un carnet vide.</p>
       <button type="button" className="cible" onClick={() => { void chemins.refetch(); void historique.refetch(); }}>Réessayer</button></div> : null}
-    {pierres !== undefined ? <div className="suivi-maths__tableau"><table><caption>Les six chemins de la Vallée</caption><thead><tr>
+    {pierres !== undefined ? <div className="suivi-maths__tableau"><table><caption>Les chemins de la Vallée</caption><thead><tr>
       <th scope="col">Chemin</th><th scope="col">Ce qu’on y travaille</th><th scope="col">Pierres finies</th><th scope="col">Étoiles par pierre</th>
     </tr></thead><tbody>{CHEMINS.map((c) => <tr key={c.code} data-chemin={c.code}>
       <th scope="row">{c.nom}</th><td>{c.invitation}</td><td>{`${String(pierresFiniesDe(pierres, c.code))} sur ${String(PIERRES_PAR_CHEMIN)}`}</td>

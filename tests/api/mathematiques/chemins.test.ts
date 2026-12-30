@@ -59,6 +59,14 @@ describe('les chemins de la vallée', () => {
     expect((await finir('d', { chemin: 'marche', rang: 1 })).statusCode).toBe(400);
   });
 
+  it('la suite d’un lieu s’ouvre quand ses six premières pierres sont finies ; les nouveaux lieux sont ouverts', async () => {
+    expect((await finir('s', { chemin: 'riviere-suite' })).statusCode).toBe(400);
+    for (let rang = 0; rang < 6; rang += 1) expect((await finir(`r${String(rang)}`, { rang })).statusCode).toBe(200);
+    expect((await finir('s', { chemin: 'riviere-suite' })).statusCode).toBe(200);
+    for (const chemin of ['formes', 'village', 'histoires']) expect((await finir(chemin, { chemin })).statusCode, chemin).toBe(200);
+    expect((await finir('m', { chemin: 'marche-suite' })).statusCode).toBe(400);
+  });
+
   it('refuse les demandes mal formées, le profil inconnu et une génération périmée', async () => {
     for (const plus of [{ chemin: 'lune' }, { rang: 6 }, { rang: -1 }, { erreurs: -1 }, { erreurs: 1.5 }, { aideUtilisee: 'oui' }, { cleGeste: '' }]) {
       expect((await finir('x', plus)).statusCode, JSON.stringify(plus)).toBe(400);

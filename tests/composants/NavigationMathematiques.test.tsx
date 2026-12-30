@@ -85,9 +85,9 @@ function monter(chemin: string, souvenir: boolean, magasinPrepare?: ReturnType<t
   return { magasin, file };
 }
 
-/** Les six chemins, une fois la progression lue : avant, aucune carte ne répond. */
+/** Les neuf lieux, une fois la progression lue : avant, aucune carte ne répond. */
 async function valleeOuverte(): Promise<void> {
-  await waitFor(() => { expect(document.querySelectorAll('.chemin-porte:not(:disabled)')).toHaveLength(6); });
+  await waitFor(() => { expect(document.querySelectorAll('.chemin-porte:not(:disabled)')).toHaveLength(9); });
 }
 
 beforeEach(() => {

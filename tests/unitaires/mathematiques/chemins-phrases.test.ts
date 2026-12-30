@@ -2,12 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import { creerAlea } from '../../../partage/src/alea.js';
 import {
-  AIDE_ENTOUREE, CHEMINS, PHRASES_VALLEE, aideChemin, consigneChemin, phraseJouerPierre, phraseResteEtoiles, prochainGeste, refusChemin, regleDe, regleDuMomentChemin, retirerPierre, texteHeure, texteMontant, textePoids,
+  AIDE_ENTOUREE, CHEMINS, lignesHistoire, nombreEnLettres, PHRASES_VALLEE, aideChemin, consigneChemin, phraseJouerPierre, phraseResteEtoiles, prochainGeste, refusChemin, regleDe, regleDuMomentChemin, retirerPierre, texteHeure, texteMontant, textePoids,
 } from '../../../partage/src/mathematiques/index.js';
 import { estAuLexique, estUnNomDuMonde } from '../../../scripts/generer-phonologie.mjs';
 
 const textes = new Set<string>([AIDE_ENTOUREE, ...Object.values(PHRASES_VALLEE), 'Continuer', 'Encore une fois',
-  ...Array.from({ length: 17 }, (_, i) => `${phraseResteEtoiles(i + 1)} Choisis une pierre.`), ...[1, 2, 3, 4, 5, 6].map(phraseJouerPierre), ...CHEMINS.flatMap((c) => [c.nom, c.invitation])]);
+  ...Array.from({ length: 17 }, (_, i) => `${phraseResteEtoiles(i + 1)} Choisis une pierre.`), ...Array.from({ length: 12 }, (_, i) => phraseJouerPierre(i + 1)), ...CHEMINS.flatMap((c) => [c.nom, c.invitation])]);
 // Les calculs du chemin, et ceux d'une pierre qui se rejoue avec d'autres nombres.
 const alea = creerAlea(23);
 const rejouees = CHEMINS.flatMap((c) => c.pierres.flatMap((_, rang) => Array.from({ length: 40 }, () => retirerPierre(c.code, rang, alea)).flatMap((p) => p.exercices)));
@@ -15,7 +15,10 @@ for (const e of [...CHEMINS.flatMap((c) => c.pierres.flatMap((p) => p.exercices)
   textes.add(consigneChemin(e.type));
   const regle = regleDe(e);
   const valeurs = regle.mode === 'suite' ? [0, 1, 2, 5, 12, ...('choix' in e && e.type !== 'parts' ? e.choix : [])].filter((v) => e.type !== 'parts' || v < e.choix.length)
-    : regle.mode === 'somme' ? regle.valeurs : regle.prix.map((_, i) => i);
+    : regle.mode === 'somme' ? regle.valeurs : regle.mode === 'paire' ? regle.prix.map((_, i) => i)
+    : regle.mode === 'ensemble' ? Array.from({ length: regle.places }, (_, i) => i) : regle.mode === 'programme' ? [3] : [0, 24];
+  if (e.type === 'histoire') for (const ligne of lignesHistoire(e)) textes.add(ligne);
+  if (e.type === 'lettres') textes.add(nombreEnLettres(e.nombre).replaceAll('-', ' '));
   const poses: number[] = [];
   for (let g = prochainGeste(e, poses); g !== null && poses.length < (regle.mode === 'paire' ? 2 : 20); g = prochainGeste(e, poses)) {
     textes.add(regleDuMomentChemin(e, poses));

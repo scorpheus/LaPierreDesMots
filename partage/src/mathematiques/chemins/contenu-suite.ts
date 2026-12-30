@@ -1,0 +1,165 @@
+/**
+ * Les neuf chemins du 30 déc. 2026 : les formes, le village, les histoires, puis la suite des six
+ * premiers lieux. Maquette et comparaison au programme : Docs/maths-programme-ce1-proposition-2026-12-30.md.
+ * Le CE2 n'arrive qu'à la dernière pierre d'un chemin.
+ */
+import type { Chemin, ExerciceDe, PierreChemin, TypeExerciceChemin } from './types.js';
+
+type Sans<T extends TypeExerciceChemin> = Omit<ExerciceDe<T>, 'type'>;
+/** Une pierre : quatre calculs de la même sorte. */
+const pierre = <T extends TypeExerciceChemin>(type: T, ...calculs: readonly [Sans<T>, Sans<T>, Sans<T>, Sans<T>]): PierreChemin =>
+  ({ type, exercices: calculs.map((c) => ({ type, ...c }) as unknown as ExerciceDe<T>) });
+
+export const CHEMINS_AJOUTES: readonly Chemin[] = [
+  {
+    code: 'formes', nom: 'Les formes', signe: '△', invitation: 'Trouve et dessine',
+    pierres: [
+      pierre('formes',
+        { cible: 'carre', figures: [['rect', 15], ['carre', 0], ['losange', 0], ['tri', 0], ['carre', 45], ['presque', 0], ['disque', 0], ['carre', 20], ['para', 0], ['rect', 90], ['trid', 0], ['carre', -12]] },
+        { cible: 'triangle-droit', figures: [['tri', 0], ['trid', 0], ['carre', 10], ['trid', 130], ['rect', 0], ['tri', 180], ['para', 10], ['trid', -60], ['losange', 0], ['tri', 40], ['penta', 0], ['trid', 200]] },
+        { cible: 'rectangle', figures: [['para', 0], ['rect', 0], ['trapeze', 0], ['rect', 60], ['losange', 90], ['trid', 90], ['presque', 25], ['para', 90], ['rect', -30], ['penta', 0], ['trapeze', 180], ['tri', 0]] },
+        { cible: 'quatre-cotes', figures: [['trapeze', 0], ['tri', 20], ['losange', 30], ['penta', 0], ['rect', 45], ['disque', 0], ['para', -20], ['trid', 160], ['carre', 30], ['penta', 36], ['tri', 180], ['trapeze', 100]] }),
+      pierre('equerre',
+        { angles: [[20, 52], [125, 125], [200, 90], [300, 60]] },
+        { angles: [[330, 112], [40, 90], [190, 48], [100, 70]] },
+        { angles: [[75, 74], [250, 118], [15, 106], [160, 90]] },
+        { angles: [[50, 90], [210, 76], [290, 104], [130, 66]] }),
+      pierre('points',
+        { points: [[0, 0], [0, 4], [3, 4]] },
+        { points: [[0, 2], [2, 0], [4, 2], [4, 4], [0, 4]] },
+        { points: [[1, 0], [4, 1], [3, 4], [0, 3]] },
+        { points: [[0, 0], [2, 0], [2, 2], [4, 2], [4, 4], [0, 4]] }),
+      pierre('peindre', { solide: 'cube', angle: 35 }, { solide: 'pyramide', angle: 35 }, { solide: 'pave', angle: 30 }, { solide: 'prisme', angle: 40 }),
+      pierre('portrait',
+        { objets: ['carre', 'disque', 'rect', 'losange', 'tri'], indices: ['cotes', 'quatre', 'pareils', 'droits'] },
+        { objets: ['pave', 'boule', 'cube', 'pyramide', 'cylindre'], indices: ['plate', 'roule-pas', 'six', 'carres'] },
+        { objets: ['para', 'tri', 'rect', 'disque', 'carre'], indices: ['cotes', 'quatre', 'droits', 'pas-pareils'] },
+        { objets: ['cone', 'pyramide', 'boule', 'cylindre'], indices: ['plate', 'pointe', 'roule-pas'] }),
+      pierre('miroir',
+        { motif: ['..vv', '.vvv', 'vvvv', '...m', '...m'] },
+        { motif: ['...j', '.bbj', 'bbbj', '.bbj', '...j'] },
+        { motif: ['rr.b', '.jrb', '..rb', '.jrb', 'rr.b'] },
+        { motif: ['b..r', '.brr', '..rj', '.brr', 'b..r'] }),
+    ],
+  },
+  {
+    code: 'village', nom: 'Le village', signe: '↱', invitation: 'Trouve ton chemin',
+    pierres: [
+      pierre('maison',
+        { lieux: [[4, 'arbre'], [2, 'pont']], relation: 'gauche', de: 0 },
+        { lieux: [[1, 'école'], [6, 'moulin']], relation: 'dessous', de: 0 },
+        { lieux: [[3, 'pont'], [5, 'arbre'], [1, 'moulin']], relation: 'entre', de: 0 },
+        { lieux: [[7, 'moulin'], [3, 'école'], [2, 'arbre']], relation: 'droite', de: 0 }),
+      pierre('guider',
+        { murs: ['......', '.####.', '......', '.####.', '......'], depart: [0, 2, 0], but: [4, 2] },
+        { murs: ['..#...', '..#...', '..#...', '.....#', '######'], depart: [0, 3, 0], but: [3, 1] },
+        { murs: ['......', '.###..', '.###..', '......', '..##..'], depart: [0, 0, 1], but: [3, 3] },
+        { murs: ['..#...', '.#....', '.#..#.', '.#..#.', '....#.'], depart: [0, 4, 0], but: [3, 2] }),
+      pierre('croiser',
+        { nombres: [[17, 12], [9, 14], [8, 21]], ligne: 1, colonne: 0 },
+        { nombres: [[17, 12], [9, 14], [8, 21]], ligne: 2, colonne: 1 },
+        { nombres: [[24, 18], [15, 26], [31, 13]], ligne: 0, colonne: 1 },
+        { nombres: [[36, 63], [48, 27], [84, 72]], ligne: 2, colonne: 0 }),
+      pierre('empiler',
+        { tours: [[2, 1], [1, 1]] },
+        { tours: [[2, 1, 1], [1, 1, 0], [1, 0, 0]] },
+        { tours: [[2, 2, 1], [2, 1, 0], [1, 0, 0]] },
+        { tours: [[3, 2, 1], [2, 1, 0], [1, 0, 0]] }),
+      pierre('guider',
+        { murs: ['...#..', '.#.#..', '.#....', '.####.', '......'], depart: [0, 0, 0], but: [4, 2] },
+        { murs: ['...#..', '##.#..', '.....#', '.#.#..', '.#...#'], depart: [0, 0, 0], but: [4, 1] },
+        { murs: ['....##', '.##...', '..#.#.', '#.#.#.', '..#...'], depart: [1, 4, 3], but: [3, 3] },
+        { murs: ['.#....', '.#.##.', '.#.#..', '...#.#', '##....'], depart: [0, 0, 0], but: [3, 0] }),
+      pierre('lire-barres',
+        { pas: 1, valeurs: [['tomate', 4], ['citron', 6], ['carotte', 3]], question: 'plus', de: [1, 1] },
+        { pas: 10, valeurs: [['raisin', 50], ['salade', 20], ['tomate', 40]], question: 'combien', de: [2, 2] },
+        { pas: 5, valeurs: [['carotte', 25], ['tomate', 10], ['citron', 15]], question: 'ecart', de: [0, 1] },
+        { pas: 10, valeurs: [['salade', 30], ['raisin', 60], ['carotte', 20]], question: 'ecart', de: [1, 0] }),
+    ],
+  },
+  {
+    code: 'histoires', nom: 'Les histoires', signe: '?', invitation: 'Lis et calcule',
+    pierres: [
+      pierre('histoire', { modele: 'billes-donne', a: 23, b: 15 }, { modele: 'billes-enleve', a: 40, b: 12 }, { modele: 'bus-monte', a: 34, b: 25 }, { modele: 'pommes-enleve', a: 36, b: 14 }),
+      pierre('histoire', { modele: 'images-ecart', a: 18, b: 12 }, { modele: 'perles-plus', a: 20, b: 13 }, { modele: 'images-ecart', a: 45, b: 30 }, { modele: 'perles-plus', a: 34, b: 28 }),
+      pierre('histoire', { modele: 'sacs', a: 4, b: 5 }, { modele: 'tables', a: 6, b: 4 }, { modele: 'sacs', a: 5, b: 8 }, { modele: 'tables', a: 7, b: 6 }),
+      pierre('histoire', { modele: 'boites', a: 24, b: 6 }, { modele: 'places', a: 20, b: 5 }, { modele: 'boites', a: 36, b: 6 }, { modele: 'places', a: 32, b: 4 }),
+      pierre('histoire', { modele: 'fleurs-deux', a: 12, b: 8, c: 10 }, { modele: 'billes-deux', a: 28, b: 8, c: 5 }, { modele: 'fleurs-deux', a: 25, b: 15, c: 7 }, { modele: 'billes-deux', a: 45, b: 12, c: 13 }),
+      pierre('histoire', { modele: 'achat', a: 14, b: 9 }, { modele: 'rendu', a: 50, b: 32 }, { modele: 'achat-deux', a: 40, b: 3, c: 17 }, { modele: 'achat-deux', a: 100, b: 5, c: 45 }),
+    ],
+  },
+  {
+    code: 'riviere-suite', nom: 'La rivière, la suite', signe: '+ −', invitation: 'Ajoute et enlève',
+    pierres: [
+      pierre('casser', { a: 48, b: 25 }, { a: 53, b: 27 }, { a: 62, b: 38 }, { a: 74, b: 46 }),
+      pierre('pierre-vide', { a: 25, signe: '+', b: 9, trou: 2 }, { a: 47, signe: '+', b: 9, trou: 2 }, { a: 34, signe: '+', b: 19, trou: 2 }, { a: 56, signe: '+', b: 29, trou: 2 }),
+      pierre('pose', { a: 124, b: 235 }, { a: 218, b: 145 }, { a: 347, b: 126 }, { a: 256, b: 172 }),
+      pierre('casser', { a: 60, b: 24 }, { a: 81, b: 35 }, { a: 92, b: 57 }, { a: 70, b: 48 }),
+      pierre('pierre-vide', { a: 60, signe: '+', b: 40, trou: 1 }, { a: 85, signe: '+', b: 15, trou: 1 }, { a: 45, signe: '+', b: 55, trou: 1 }, { a: 72, signe: '+', b: 28, trou: 1 }),
+      pierre('pose', { a: 268, b: 154 }, { a: 375, b: 248 }, { a: 487, b: 236 }, { a: 569, b: 374 }),
+    ],
+  },
+  {
+    code: 'marche-suite', nom: 'Le marché, la suite', signe: '€', invitation: 'Paie et rends la monnaie',
+    pierres: [
+      pierre('payer', { prix: 1250, objet: 'quille', pieces: [1000, 500, 200, 100, 50, 20] }, { prix: 720, objet: 'salade', pieces: [1000, 500, 200, 100, 50, 20] },
+        { prix: 1640, objet: 'pomme-panier', pieces: [1000, 500, 200, 100, 50, 20] }, { prix: 2370, objet: 'cartable', pieces: [2000, 1000, 200, 100, 50, 20] }),
+      pierre('panier', { budget: 43, articles: [['cartable', 28], ['quille', 15], ['salade', 17], ['bille', 24]] }, { budget: 52, articles: [['cartable', 35], ['quille', 26], ['raisin', 17], ['pain', 19]] },
+        { budget: 61, articles: [['cartable', 38], ['quille', 24], ['tomate', 23], ['pain', 39]] }, { budget: 74, articles: [['cartable', 47], ['quille', 29], ['citron', 27], ['pain', 36]] }),
+      pierre('rendre', { donne: 200, prix: 150, objet: 'citron', pieces: [50, 20, 10] }, { donne: 200, prix: 120, objet: 'pain', pieces: [50, 20, 10] },
+        { donne: 500, prix: 350, objet: 'raisin', pieces: [200, 100, 50] }, { donne: 500, prix: 250, objet: 'salade', pieces: [200, 100, 50] }),
+      pierre('payer', { prix: 1890, objet: 'quille', pieces: [1000, 500, 200, 100, 50, 20] }, { prix: 3440, objet: 'cartable', pieces: [2000, 1000, 200, 100, 50, 20] },
+        { prix: 990, objet: 'pomme-panier', pieces: [1000, 500, 200, 100, 50, 20] }, { prix: 2570, objet: 'salade', pieces: [2000, 1000, 500, 100, 50, 20] }),
+      pierre('panier', { budget: 85, articles: [['cartable', 58], ['quille', 37], ['salade', 27], ['bille', 46]] }, { budget: 92, articles: [['cartable', 64], ['quille', 38], ['raisin', 28], ['pain', 45]] },
+        { budget: 100, articles: [['cartable', 73], ['quille', 37], ['tomate', 27], ['pain', 46]] }, { budget: 100, articles: [['cartable', 82], ['quille', 28], ['citron', 18], ['pain', 64]] }),
+      pierre('rendre', { donne: 1000, prix: 650, objet: 'quille', pieces: [200, 100, 50] }, { donne: 1000, prix: 450, objet: 'raisin', pieces: [500, 200, 100, 50] },
+        { donne: 500, prix: 180, objet: 'pain', pieces: [200, 100, 50, 20] }, { donne: 1000, prix: 730, objet: 'tomate', pieces: [200, 100, 50, 20] }),
+    ],
+  },
+  {
+    code: 'horloge-suite', nom: 'L’horloge, la suite', signe: 'h', invitation: 'Lis l’heure du soir',
+    pierres: [
+      pierre('lire-heure', { instant: 900, choix: [180, 900, 840] }, { instant: 1230, choix: [1230, 510, 1290] }, { instant: 995, choix: [1055, 275, 995] }, { instant: 1305, choix: [585, 1305, 1245] }),
+      pierre('regler', { instant: 840 }, { instant: 1170 }, { instant: 975 }, { instant: 1360 }),
+      pierre('voyage', { instant: 540, duree: 90, choix: [30, 90, 60] }, { instant: 600, duree: 75, choix: [75, 45, 105] }, { instant: 870, duree: 60, choix: [30, 90, 60] }, { instant: 795, duree: 90, choix: [90, 60, 120] }),
+      pierre('lire-heure', { instant: 490, choix: [490, 500, 550] }, { instant: 685, choix: [625, 685, 695] }, { instant: 865, choix: [145, 925, 865] }, { instant: 1255, choix: [1255, 535, 1195] }),
+      pierre('voyage', { instant: 990, duree: 120, choix: [60, 90, 120] }, { instant: 945, duree: 105, choix: [105, 75, 45] }, { instant: 1125, duree: 90, choix: [60, 90, 30] }, { instant: 705, duree: 75, choix: [105, 45, 75] }),
+      pierre('lire-heure', { instant: 503, choix: [503, 520, 563] }, { instant: 672, choix: [612, 662, 672] }, { instant: 877, choix: [877, 157, 937] }, { instant: 1181, choix: [461, 1191, 1181] }),
+    ],
+  },
+  {
+    code: 'jardin-suite', nom: 'Le jardin, la suite', signe: '123', invitation: 'Range les grands nombres',
+    pierres: [
+      pierre('ranger', { nombres: [80, 35, 53, 18, 61] }, { nombres: [204, 420, 240, 402, 42] }, { nombres: [507, 75, 570, 157, 705] }, { nombres: [438, 348, 834, 384, 483] }),
+      pierre('pairs', { cible: 'pair', nombres: [4, 7, 12, 9, 16, 21, 30, 25] }, { cible: 'impair', nombres: [13, 18, 27, 40, 35, 22, 51, 64] },
+        { cible: 'pair', nombres: [134, 143, 250, 301, 478, 215, 96, 809] }, { cible: 'impair', nombres: [325, 532, 611, 740, 987, 204, 469, 118] }),
+      pierre('lettres', { nombre: 74 }, { nombre: 92 }, { nombre: 306 }, { nombre: 581 }),
+      pierre('ranger', { nombres: [608, 680, 86, 806, 860] }, { nombres: [919, 199, 991, 190, 901] }, { nombres: [576, 567, 657, 675, 756] }, { nombres: [1000, 989, 998, 899, 909] }),
+      pierre('lettres', { nombre: 499 }, { nombre: 780 }, { nombre: 871 }, { nombre: 996 }),
+      pierre('pancartes', { debut: 1200, pas: 100, vues: [0, 1, 4], cible: 1500 }, { debut: 2000, pas: 1000, vues: [0, 2], cible: 6000 },
+        { debut: 3970, pas: 10, vues: [0, 1, 5], cible: 4010 }, { debut: 5400, pas: 200, vues: [0, 3], cible: 6200 }),
+    ],
+  },
+  {
+    code: 'moulin-suite', nom: 'Le moulin, la suite', signe: '×', invitation: 'Multiplie et partage',
+    pierres: [
+      pierre('charrettes', { charrettes: 6, sacs: 7 }, { charrettes: 5, sacs: 9 }, { charrettes: 6, sacs: 8 }, { charrettes: 7, sacs: 7 }),
+      pierre('boites', { total: 18, par: 6 }, { total: 30, par: 6 }, { total: 26, par: 6 }, { total: 34, par: 10 }),
+      pierre('comparer', { choix: [[1, 4], [3, 4], [2, 4]] }, { choix: [[4, 6], [1, 6], [5, 6]] }, { choix: [[1, 2], [1, 4], [1, 8]] }, { choix: [[1, 5], [1, 3], [1, 6]] }),
+      pierre('partage', { total: 35, charrettes: 5, choix: [6, 7, 8] }, { total: 36, charrettes: 4, choix: [9, 8, 10] }, { total: 30, charrettes: 6, choix: [4, 6, 5] }, { total: 40, charrettes: 5, choix: [8, 9, 7] }),
+      pierre('charrettes', { charrettes: 7, sacs: 8 }, { charrettes: 6, sacs: 9 }, { charrettes: 8, sacs: 8 }, { charrettes: 7, sacs: 9 }),
+      pierre('comparer', { choix: [[1, 2], [3, 4], [1, 4]] }, { choix: [[2, 3], [1, 2], [1, 6]] }, { choix: [[3, 8], [1, 2], [1, 4]] }, { choix: [[3, 5], [1, 2], [3, 10]] }),
+    ],
+  },
+  {
+    code: 'chantier-suite', nom: 'Le chantier, la suite', signe: 'm', invitation: 'Mesure et pèse',
+    pierres: [
+      pierre('metres', { metres: 1, cm: 0 }, { metres: 1, cm: 35 }, { metres: 2, cm: 40 }, { metres: 1, cm: 5 }),
+      pierre('milieu', { debut: 0, longueur: 6 }, { debut: 0, longueur: 10 }, { debut: 2, longueur: 6 }, { debut: 1, longueur: 8 }),
+      pierre('ranger', { nombres: [500, 90, 250, 900, 120], unite: 'g' }, { nombres: [350, 530, 305, 503, 35], unite: 'g' }, { nombres: [710, 170, 701, 107, 71], unite: 'g' }, { nombres: [1000, 980, 890, 908, 1100], unite: 'g' }),
+      pierre('balance', { cible: 1250, poids: [1000, 500, 200, 100, 50] }, { cible: 1700, poids: [1000, 500, 200, 100] }, { cible: 2350, poids: [1000, 500, 200, 100, 50] }, { cible: 3000, poids: [1000, 500, 200] }),
+      pierre('metres', { metres: 3, cm: 8 }, { metres: 4, cm: 75 }, { metres: 6, cm: 50 }, { metres: 9, cm: 9 }),
+      pierre('perimetre', { longueur: 5, largeur: 3 }, { longueur: 8, largeur: 4 }, { longueur: 10, largeur: 6 }, { longueur: 15, largeur: 5 }),
+    ],
+  },
+];

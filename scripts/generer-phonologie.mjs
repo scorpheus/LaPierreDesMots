@@ -306,6 +306,25 @@ export const MOTS_DES_CHEMINS_MATHS = Object.freeze([
 ]);
 
 /**
+ * LES MOTS DE LA SUITE DES CHEMINS, 30 décembre 2026.
+ *
+ * Même règle : les mots de la maquette que le parent a vue et validée (« t'as mon go, tu peux y
+ * aller »), puis les noms des nombres, sans lesquels l'exercice « nombres en lettres » qu'il a
+ * validé n'existe pas. Les autres phrases ont été réécrites pour tenir dans la liste.
+ */
+export const MOTS_DE_LA_SUITE_DES_CHEMINS = Object.freeze([
+  'angle', 'angles', 'bandes', 'blanche', 'cachées', 'cachés', 'calcul', 'carré', 'carrés',
+  'case', 'cases', 'casse', 'celui', 'centimètres', 'cet', 'chacun', 'cinq', 'croisent',
+  'dessous', 'devient', 'dit', 'droit', 'début', 'dépasse', 'face', 'faces', 'fin', 'finir',
+  'formes', 'impair', 'milieu', 'modèle', 'moins', 'montent', 'pair', 'pareils', 'peins', 'peut',
+  'plan', 'plate', 'point', 'pointe', 'points', 'prochain', 'quel', 'restent', 'reviens',
+  'rouler', 'sans', 'se', 'six', 'suite', 'tourne', 'triangle', 'triangles', 'viennent',
+  'village', 'vont', 'ça', 'écrit', 'équerre',
+  // Les nombres en lettres
+  'cinquante', 'huit', 'quarante', 'seize', 'sept', 'soixante', 'trente', 'vingt',
+]);
+
+/**
  * Le lexique CE1 opposable : mots outils + noms et verbes + verbes de consigne + les entrées
  * inscrites par M3 + les mots permis par le parent le 18 déc. 2026 + ceux des chemins de maths.
  *
@@ -314,7 +333,7 @@ export const MOTS_DES_CHEMINS_MATHS = Object.freeze([
 export const LEXIQUE_CE1 = Object.freeze(
   [...new Set([
     ...MOTS_OUTILS, ...NOMS_ET_VERBES, ...VERBES_DE_CONSIGNE, ...MOTS_INSCRITS_PAR_M3,
-    ...MOTS_PERMIS_PAR_LE_PARENT, ...MOTS_DES_CHEMINS_MATHS,
+    ...MOTS_PERMIS_PAR_LE_PARENT, ...MOTS_DES_CHEMINS_MATHS, ...MOTS_DE_LA_SUITE_DES_CHEMINS,
   ])].sort(),
 );
 

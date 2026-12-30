@@ -1,8 +1,8 @@
-/** Les six chemins : où en est l'enfant, ce qu'il ouvre, et l'inscription des pierres finies. */
+/** Les chemins : où en est l'enfant, ce qu'il ouvre, et l'inscription des pierres finies. */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import type { CodeStadeGobi, Profil } from '@pierre/partage';
 import {
-  aToutesLesEtoiles, etoilesChemin, etoilesDePierre, prochainePierre, retirerPierre, type CodeChemin, type EtatChemins, type FinirPierre, type PartieChemin, type PierreChemin, type PortApiMaths,
+  aToutesLesEtoiles, cheminCourant, etoilesChemin, etoilesDePierre, lieuDuChemin, prochainePierre, retirerPierre, type CodeChemin, type EtatChemins, type FinirPierre, type PartieChemin, type PierreChemin, type PortApiMaths,
 } from '@pierre/partage/mathematiques';
 import { apiMathematiques, lireMonde } from '../../api/client.js';
 import { useServices } from '../../etat/services.js';
@@ -118,13 +118,15 @@ export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques
 
   switch (vue.nom) {
     case 'vallee': return <EntreeVallee {...commun} dernier={dernier} pret={etat !== null} surChoix={ouvrir} surRetour={surRetour} />;
-    case 'chemin': return <EcranChemin {...commun} chemin={vue.chemin} surRetour={() => { fixerVue({ nom: 'vallee' }); }}
+    case 'chemin': return <EcranChemin {...commun} chemin={vue.chemin} surRetour={() => { fixerVue({ nom: 'vallee' }); }} surChemin={ouvrir}
       surPierre={(rang) => { jouerPierre(vue.chemin, rang); }} />;
     case 'pierre': return <EcranPierre key={vue.tour} chemin={vue.chemin} rang={vue.rang} pierre={vue.pierre} stade={stade}
       surQuitter={() => { ouvrir(vue.chemin); }} surFinie={(partie) => { finie(vue.chemin, vue.rang, partie); }} />;
     case 'reussite': return <PierreReussie chemin={vue.chemin} etoiles={vue.etoiles} message={message} surContinuer={() => { ouvrir(vue.chemin); }}
       surEncore={() => { jouerPierre(vue.chemin, vue.rang); }} />;
-    case 'chemin-fini': return <CheminFini chemin={vue.chemin} pierres={commun.pierres} message={message} surContinuer={() => { ouvrir(vue.chemin); }}
+    case 'chemin-fini': return <CheminFini chemin={vue.chemin} pierres={commun.pierres} message={message}
+      // Le premier chemin d'un lieu fini : on continue sur sa suite, qui vient de s'ouvrir.
+      surContinuer={() => { ouvrir(aToutesLesEtoiles(commun.pierres, vue.chemin) ? vue.chemin : cheminCourant(commun.pierres, lieuDuChemin(vue.chemin))); }}
       surVallee={() => { fixerVue({ nom: 'vallee' }); }} surPierre={(rang) => { jouerPierre(vue.chemin, rang); }} />;
   }
 }

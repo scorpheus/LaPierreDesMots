@@ -1,5 +1,5 @@
-/** Où en est l'enfant sur les six chemins. Tout se déduit des pierres finies. */
-import { PIERRES_PAR_CHEMIN, type CodeChemin } from './types.js';
+/** Où en est l'enfant sur les chemins. Tout se déduit des pierres finies. */
+import { PIERRES_PAR_CHEMIN, estUneSuite, lieuDuChemin, suiteDuLieu, type CodeChemin, type CodeLieu } from './types.js';
 
 /** Une pierre finie et son meilleur résultat. */
 export interface PierreFinie { readonly chemin: CodeChemin; readonly rang: number; readonly etoiles: number }
@@ -18,9 +18,13 @@ export interface FinirPierre {
 export const etoilesDePierre = (pierres: readonly PierreFinie[], chemin: CodeChemin, rang: number): number =>
   pierres.find((p) => p.chemin === chemin && p.rang === rang)?.etoiles ?? 0;
 
-/** La première pierre est ouverte ; les autres s'ouvrent quand la précédente est finie. */
+/** Un lieu est toujours ouvert ; sa suite s'ouvre quand son premier chemin est fini. */
+export const cheminOuvert = (pierres: readonly PierreFinie[], chemin: CodeChemin): boolean =>
+  !estUneSuite(chemin) || prochainePierre(pierres, lieuDuChemin(chemin)) === null || pierres.some((p) => p.chemin === chemin);
+
+/** La première pierre est ouverte avec son chemin ; les autres s'ouvrent quand la précédente est finie. */
 export const pierreOuverte = (pierres: readonly PierreFinie[], chemin: CodeChemin, rang: number): boolean =>
-  rang === 0 || etoilesDePierre(pierres, chemin, rang) > 0 || etoilesDePierre(pierres, chemin, rang - 1) > 0;
+  (rang === 0 && cheminOuvert(pierres, chemin)) || etoilesDePierre(pierres, chemin, rang) > 0 || (rang > 0 && etoilesDePierre(pierres, chemin, rang - 1) > 0);
 
 export const pierresFiniesDe = (pierres: readonly PierreFinie[], chemin: CodeChemin): number =>
   pierres.filter((p) => p.chemin === chemin).length;
@@ -44,3 +48,11 @@ export function prochainePierre(pierres: readonly PierreFinie[], chemin: CodeChe
   for (let rang = 0; rang < PIERRES_PAR_CHEMIN; rang += 1) if (etoilesDePierre(pierres, chemin, rang) === 0) return rang;
   return null;
 }
+
+/** Le chemin sur lequel un lieu s'ouvre : le premier tant qu'il n'est pas fini, puis sa suite. */
+export function cheminCourant(pierres: readonly PierreFinie[], lieu: CodeLieu): CodeChemin {
+  const suite = suiteDuLieu(lieu);
+  return suite !== null && prochainePierre(pierres, lieu) === null ? suite : lieu;
+}
+/** Le numéro écrit sur la pierre : la suite continue de 7 à 12. */
+export const numeroDePierre = (chemin: CodeChemin, rang: number): number => rang + 1 + (estUneSuite(chemin) ? PIERRES_PAR_CHEMIN : 0);

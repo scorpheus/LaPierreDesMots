@@ -1,4 +1,4 @@
-/** Les pierres finies des six chemins : un journal, et l'état qui s'en déduit. */
+/** Les pierres finies des chemins : un journal, et l'état qui s'en déduit. */
 import type { Base } from '../contrat.js';
 import type { Horloge } from '../../horloge.js';
 import {

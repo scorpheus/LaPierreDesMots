@@ -6,7 +6,7 @@ import { BLEU_CLAIR, Cellules, Dessin, Etiquette, Fraction, JAUNE, OR, Panneau, 
 const roue = (x: number, y: number, r: number): ReactElement => <circle cx={x} cy={y} r={r} fill="#fff" stroke={TRAIT} strokeWidth="5" />;
 
 export function SceneCharrettes({ e, poses, aide }: ProprietesScene<'charrettes'>): ReactElement {
-  const n = e.charrettes, k = e.sacs, co = n > 4 ? 3 : 2, l = 660 / co, h = 268 / Math.ceil(n / co), parRang = Math.min(5, k), pl = (l - 40) / parRang;
+  const n = e.charrettes, k = e.sacs, co = n > 6 ? 4 : n > 4 ? 3 : 2, l = 660 / co, h = 268 / Math.ceil(n / co), parRang = Math.min(5, k), pl = (l - 40) / parRang;
   const t = Math.min(pl / 48, (h - 44) / Math.ceil(k / 5) / 50, 1.35);
   return (
     <Dessin l={700} h={420} nom={`${String(n)} charrettes de ${String(k)} sacs`}>

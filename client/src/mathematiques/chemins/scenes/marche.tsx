@@ -1,6 +1,6 @@
 /** Le marché : payer, rendre la monnaie, choisir deux objets. */
 import type { ReactElement } from 'react';
-import { texteMontant } from '@pierre/partage/mathematiques';
+import { pasDeMonnaie, texteMontant } from '@pierre/partage/mathematiques';
 import { Boite, Dessin, Etiquette, Image, JAUNE, PECHE, Panneau, Piece, PlaceVide, TIRET, TRAIT, Txt, VERT, ZonePosee, imageChemin, serie, somme, type ProprietesScene } from '../dessins.js';
 
 export function ScenePayer({ e, poses, essai, aide, reussi, enlever, vientDePoser }: ProprietesScene<'payer'>): ReactElement {
@@ -21,7 +21,7 @@ export function ScenePayer({ e, poses, essai, aide, reussi, enlever, vientDePose
 /** Le billet donné, dessous le prix : la monnaie remplit l'écart, à la même échelle. */
 export function SceneRendre({ e, poses, essai, aide, reussi, gobi, enlever, vientDePoser }: ProprietesScene<'rendre'>): ReactElement {
   const X = 168, L = 440, u = L / e.donne, ecart = e.donne - e.prix, objet = Math.min(96, e.prix * u - 82), xe = X + e.prix * u, pieces = essai ?? poses;
-  const billet = e.donne === 1000 ? '#f0a79a' : e.donne === 2000 ? '#9cc3ea' : '#f6bd77';
+  const billet = e.donne === 1000 ? '#f0a79a' : e.donne === 2000 ? '#9cc3ea' : e.donne === 5000 ? '#f6bd77' : '#c9d0cf', pas = pasDeMonnaie(e);
   return (
     <Dessin l={700} h={400} nom={`Filou donne ${texteMontant(e.donne)}, l’objet coûte ${texteMontant(e.prix)}`}>
       <Panneau h={400} /><image href={imageChemin('filou')} x="16" y="34" width="146" height="190" />
@@ -36,7 +36,7 @@ export function SceneRendre({ e, poses, essai, aide, reussi, gobi, enlever, vien
           <rect x={x} y="236" width={l} height="118" rx="12" fill={refusee ? PECHE : '#d5f7e7'} stroke={TRAIT} strokeWidth="5" />
           <g transform={`translate(${String(x + l / 2)} 295) scale(${String(Math.min(0.95, (l - 6) / (v >= 500 ? 156 : 96)))})`}><Piece c={v} /></g></g>;
       })}</ZonePosee>
-      {aide === 0 ? null : serie(ecart / 100 + 1, (i) => <line key={i} x1={xe + i * 100 * u} x2={xe + i * 100 * u} y1="356" y2="380" stroke={TRAIT} strokeWidth="5" />)}
+      {aide === 0 ? null : serie(ecart / pas + 1, (i) => <line key={i} x1={xe + i * pas * u} x2={xe + i * pas * u} y1="356" y2="380" stroke={TRAIT} strokeWidth="5" />)}
     </Dessin>
   );
 }

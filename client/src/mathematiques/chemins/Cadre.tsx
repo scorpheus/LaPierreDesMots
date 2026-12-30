@@ -4,17 +4,17 @@ import type { CodeChemin } from '@pierre/partage/mathematiques';
 import { ROLE_QUESTION } from '../../activite/Question.js';
 import { EnteteActivite } from '../../composants/activite/EnteteActivite.js';
 import { TexteColore } from '../../lecture/TexteColore.js';
-import { imageChemin } from './dessins.js';
+import { cheminDuPaysage, imagePaysage } from './dessins.js';
 
-export const decorDuChemin = (chemin: CodeChemin): string => `assets/mathematiques/chemins/${chemin}.webp`;
-
-export function EnteteChemin({ vers, libelle, nom, surRetour, chemin, consigne, suivi }: {
+export function EnteteChemin({ vers, libelle, nom, surRetour, chemin, consigne, suivi, brancherRegle }: {
   readonly vers: 'carte' | 'vallee' | 'chemin'; readonly libelle: string; readonly nom: string; readonly surRetour: () => void;
   readonly chemin: CodeChemin | null; readonly consigne: string; readonly suivi?: ReactNode;
+  readonly brancherRegle?: (noeud: HTMLElement | null) => void;
 }): ReactElement {
   return (
     <EnteteActivite className="barre-consigne" destination={vers} libelleRetour={libelle} nomRetour={nom} surRetour={surRetour}
-      {...(chemin === null ? {} : { decor: decorDuChemin(chemin) })}
+      {...(chemin === null ? {} : { decor: cheminDuPaysage(chemin) })}
+      {...(brancherRegle === undefined ? {} : { brancherRegle })}
       progression={<div className="entete-suivi">{suivi}</div>}>
       <p className="activite-consigne-texte" {...ROLE_QUESTION}><TexteColore texte={consigne} /></p>
     </EnteteActivite>
@@ -23,7 +23,7 @@ export function EnteteChemin({ vers, libelle, nom, surRetour, chemin, consigne, 
 
 /** Le paysage gris reprend ses couleurs à mesure que l'enfant réussit : c'est la barre de progression. */
 export function PaysageChemin({ chemin, part }: { readonly chemin: CodeChemin; readonly part: number }): ReactElement {
-  const image = { backgroundImage: `url("${imageChemin(chemin)}")` };
+  const image = { backgroundImage: `url("${imagePaysage(chemin)}")` };
   return (
     <div className="chemin-paysage" aria-hidden="true" data-part={part.toFixed(2)}>
       <div className="chemin-paysage__gris" style={image} />

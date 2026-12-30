@@ -1,12 +1,13 @@
 /**
- * Le contenu des six chemins : celui de la maquette validée par le parent le 23 déc. 2026.
+ * Le contenu des chemins. Ici, les six premiers : celui de la maquette validée par le parent le 23 déc. 2026.
  * Montants en centimes, heures en minutes, longueurs en cm, poids en g. Programmes : CE1
  * (Docs/reference-programmes-ce1-ce2.md). Chaque exercice est rejoué par
  * tests/unitaires/mathematiques/chemins.test.ts, qui recalcule la réponse de son côté.
  */
+import { CHEMINS_AJOUTES } from './contenu-suite.js';
 import type { Chemin } from './types.js';
 
-export const CHEMINS: readonly Chemin[] = [
+const SIX_PREMIERS: readonly Chemin[] = [
   {
     code: 'riviere', nom: 'La rivière', signe: '+ −', invitation: 'Ajoute et enlève',
     pierres: [
@@ -254,3 +255,5 @@ export const CHEMINS: readonly Chemin[] = [
     ],
   },
 ];
+
+export const CHEMINS: readonly Chemin[] = [...SIX_PREMIERS, ...CHEMINS_AJOUTES];

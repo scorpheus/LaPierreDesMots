@@ -4,7 +4,7 @@ import { creerAlea } from '../../../partage/src/alea.js';
 import {
   CHEMINS, creerPartieChemin, exerciceCourant, jouerChemin, retirerPierre, type ExerciceChemin, type PierreChemin,
 } from '../../../partage/src/mathematiques/index.js';
-import { coupesJustes, gestesJustes, grandsNombres, verifierReponse } from './oracle-chemins.js';
+import { coupesJustes, gestesJustes, grandsNombres, verifierNouveau, verifierReponse } from './oracle-chemins.js';
 
 const PIERRES = CHEMINS.flatMap((c) => c.pierres.map((modele, rang) => ({ chemin: c.code, rang, modele, type: modele.type })));
 const TIRAGES = 300;
@@ -16,7 +16,7 @@ const tirages = (chemin: (typeof PIERRES)[number]['chemin'], rang: number): read
 function verifierDessin(e: ExerciceChemin, nom: string): void {
   const dit = `${nom} ${JSON.stringify(e)}`;
   switch (e.type) {
-    case 'pose': expect(e.a + e.b, dit).toBeLessThan(100); return;
+    case 'pose': expect(e.a + e.b, dit).toBeLessThan(e.a >= 100 ? 1000 : 100); return;
     case 'pierre-vide': expect(e.signe === '+' ? e.a + e.b : e.a - e.b, dit).toBeGreaterThan(9); return;
     case 'porte': expect(e.a + e.b, dit).toBeLessThanOrEqual(18); return;
     case 'pont': expect(Math.min(...e.choix), dit).toBeGreaterThan(0); expect(e.a + Math.max(...e.choix), dit).toBeLessThanOrEqual((e.a + e.reste) * 1.17); return;
@@ -31,11 +31,12 @@ function verifierDessin(e: ExerciceChemin, nom: string): void {
       expect(prix.flatMap((p, i) => prix.slice(i + 1).map((q) => p + q)).filter((s) => s === e.budget), `une seule paire : ${dit}`).toHaveLength(1);
       return;
     }
-    case 'lire-heure': for (const h of e.choix) { expect(h, dit).toBeGreaterThanOrEqual(60); expect(h, dit).toBeLessThan(780); } return;
-    case 'regler': case 'voyage': { const arrivee = e.instant + (e.type === 'voyage' ? 60 : 0); expect(e.instant, dit).toBeGreaterThanOrEqual(60); expect(arrivee, dit).toBeLessThan(780); return; }
+    // Le matin reste avant 13 h ; la suite va jusqu'à 24 h, jamais au-delà.
+    case 'lire-heure': for (const h of e.choix) { expect(h, dit).toBeGreaterThanOrEqual(60); expect(h, dit).toBeLessThan(nom.includes('suite') ? 1440 : 780); } return;
+    case 'regler': case 'voyage': { const arrivee = e.instant + (e.type === 'voyage' ? e.duree : 0); expect(e.instant, dit).toBeGreaterThanOrEqual(60); expect(arrivee, dit).toBeLessThan(nom.includes('suite') ? 1440 : 780); return; }
     case 'graines': expect(e.centaines, dit).toBeLessThanOrEqual(4); expect(e.dizaines, dit).toBeLessThanOrEqual(14); expect(e.unites, dit).toBeLessThanOrEqual(9); return;
-    case 'charrettes': expect(e.charrettes, dit).toBeLessThanOrEqual(6); expect(e.sacs, dit).toBeLessThanOrEqual(9); return;
-    case 'partage': expect(e.charrettes, dit).toBeLessThanOrEqual(4); expect(e.total, dit).toBeLessThanOrEqual(42); expect(Math.min(...e.choix), dit).toBeGreaterThanOrEqual(2); return;
+    case 'charrettes': expect(e.charrettes, dit).toBeLessThanOrEqual(nom.includes('suite') ? 8 : 6); expect(e.sacs, dit).toBeLessThanOrEqual(9); return;
+    case 'partage': expect(e.charrettes, dit).toBeLessThanOrEqual(nom.includes('suite') ? 6 : 4); expect(e.total, dit).toBeLessThanOrEqual(42); expect(Math.min(...e.choix), dit).toBeGreaterThanOrEqual(2); return;
     case 'parts': for (const [p, t] of e.choix) { expect(p, dit).toBeLessThan(t); expect(t, dit).toBeLessThanOrEqual(10); } return;
     default: return;
   }
@@ -50,7 +51,8 @@ describe('rejouer une pierre', () => {
       let partie = creerPartieChemin(chemin, rang, pierre);
       pierre.exercices.forEach((e, i) => {
         verifierReponse(e);
-        for (const n of grandsNombres(e)) expect(n, JSON.stringify(e)).toBeLessThanOrEqual(1000);
+        verifierNouveau(e);
+        for (const n of grandsNombres(e)) expect(n, JSON.stringify(e)).toBeLessThanOrEqual(chemin === 'jardin-suite' && rang === 5 ? 10_000 : 1000);
         verifierDessin(e, `${chemin} ${String(rang)}.${String(i)}`);
         expect(exerciceCourant(partie)).toBe(e);
         // À la scie, chaque coupe juste réussit aussi avec les nombres tirés ; les autres se refusent.

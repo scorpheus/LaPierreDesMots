@@ -1,12 +1,12 @@
 /**
- * Les six chemins à l'écran : choisir, jouer une pierre, se tromper, demander l'aide, garder ses étoiles.
+ * Les chemins à l'écran : choisir, jouer une pierre, se tromper, demander l'aide, garder ses étoiles.
  * La règle est vérifiée ailleurs (`tests/unitaires/mathematiques/chemins.test.ts`) ; ici, ce que l'enfant voit.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Profil } from '@pierre/partage';
 import {
-  CHEMINS, cheminDe, creerPartieChemin, exerciceCourant, jouerChemin, prochainGeste, refusChemin, regleDe,
+  CHEMINS, CODES_LIEUX, cheminDe, creerPartieChemin, exerciceCourant, jouerChemin, prochainGeste, refusChemin, regleDe,
   type CodeChemin, type FinirPierre, type PartieChemin, type PierreFinie, type PortApiMaths,
 } from '@pierre/partage/mathematiques';
 import { EcranPierre } from '@client/mathematiques/chemins/EcranPierre';
@@ -33,6 +33,16 @@ const commande = (valeur: number): Element => {
   const trouvee = document.querySelector(`[data-valeur="${String(valeur)}"]`);
   if (trouvee === null) throw new Error(`Rien à toucher pour ${String(valeur)} (${ecran().dataset['exercice'] ?? '?'})`);
   return trouvee;
+};
+/** Une face cachée d'abord : l'enfant tourne le solide jusqu'à la voir (rien ne se touche derrière). */
+const tournerJusquA = (valeur: number): void => {
+  for (const tour of ['droite', 'droite', 'droite', 'bas', 'droite', 'droite', 'droite', 'droite']) {
+    if (document.querySelector(`[data-valeur="${String(valeur)}"]`) !== null) return;
+    const bouton = document.querySelector(`[data-tourner="${tour}"]`);
+    if (bouton === null) return;
+    fireEvent.click(bouton);
+    act(() => { vi.advanceTimersByTime(600); });
+  }
 };
 /** Avance jusqu'à la prochaine image stable : la scène fête ou montre l'erreur pendant un délai du jeu. */
 const laisserVoir = (): void => { act(() => { vi.runOnlyPendingTimers(); }); };
@@ -69,6 +79,7 @@ describe('une pierre du chemin', () => {
         expect(ecran().dataset['poses']).toBe(avant.join('-'));
       }
       const juste = prochainGeste(e, partie.poses)!;
+      tournerJusquA(juste);
       fireEvent.click(commande(juste));
       partie = jouerChemin(partie, { type: 'toucher', valeur: juste });
       if (!partie.reussi) continue;
@@ -200,8 +211,8 @@ describe('la scie', () => {
   });
 });
 
-describe('les six chemins', () => {
-  const pretes = async (): Promise<void> => { await waitFor(() => { expect(document.querySelectorAll('.chemin-porte:not(:disabled)')).toHaveLength(6); }); };
+describe('les neuf lieux', () => {
+  const pretes = async (): Promise<void> => { await waitFor(() => { expect(document.querySelectorAll('.chemin-porte:not(:disabled)')).toHaveLength(9); }); };
   const etat = (pierres: readonly PierreFinie[] = []) => ({ ok: true as const, valeur: { generationMaths: 2, pierres } });
   const monter = (api: Port, surRetour = vi.fn(), calme = false) => { services = envelopper(<ParcoursChemins profil={profil} surRetour={surRetour} apiMaths={api} chargerStade={async () => 'oeuf'} />, calme); return surRetour; };
   let services: ReturnType<typeof envelopper>;
@@ -220,18 +231,39 @@ describe('les six chemins', () => {
   };
   beforeEach(() => { vi.useRealTimers(); });
 
-  it('l’enfant choisit parmi six chemins ouverts, et revient par le bouton de retour', async () => {
+  it('l’enfant choisit parmi neuf lieux ouverts, et revient par le bouton de retour', async () => {
     const surRetour = monter({ lireChemins: vi.fn(async () => etat()), finirPierre: vi.fn() });
     await pretes();
-    for (const c of CHEMINS) {
-      ouvrir(c.code);
-      expect(document.querySelector('[data-vue-maths="chemin"]')?.getAttribute('data-chemin')).toBe(c.code);
+    for (const code of CODES_LIEUX) {
+      ouvrir(code);
+      expect(document.querySelector('[data-vue-maths="chemin"]')?.getAttribute('data-chemin')).toBe(code);
       expect(document.querySelectorAll('.chemin-pierre')).toHaveLength(6);
       expect(document.querySelectorAll('.chemin-pierre:not(:disabled)')).toHaveLength(1);
+      // La suite ne se montre qu'une fois le chemin fini.
+      expect(document.querySelector('[data-action="autre-moitie"]')).toBeNull();
       fireEvent.click(screen.getByRole('button', { name: 'Revenir à la Vallée' }));
     }
     fireEvent.click(screen.getByRole('button', { name: 'Revenir à la carte' }));
     expect(surRetour).toHaveBeenCalledOnce();
+  });
+
+  it('le chemin fini ouvre sa suite, numérotée à partir de 7, et l’on revient au début quand on veut', async () => {
+    const pierres = Array.from({ length: 6 }, (_, rang) => ({ chemin: 'moulin' as const, rang, etoiles: 3 }));
+    monter({ lireChemins: vi.fn(async () => etat(pierres)), finirPierre: vi.fn() });
+    await pretes();
+    const carte = document.querySelector('.chemin-porte[data-chemin="moulin"]')!;
+    expect(carte.getAttribute('aria-label')).toContain('6 pierres sur 12');
+    ouvrir('moulin');
+    const vueChemin = (): HTMLElement => document.querySelector<HTMLElement>('[data-vue-maths="chemin"]')!;
+    const numeros = (): readonly string[] => [...document.querySelectorAll('.chemin-pierre')].map((n) => /\d+/u.exec(n.textContent ?? '')?.[0] ?? '');
+    expect(vueChemin().dataset['chemin']).toBe('moulin-suite');
+    expect(numeros()[0]).toBe('7');
+    expect(document.querySelectorAll('.chemin-pierre:not(:disabled)')).toHaveLength(1);
+    fireEvent.click(document.querySelector('[data-action="autre-moitie"]')!);
+    expect(vueChemin().dataset['chemin']).toBe('moulin');
+    expect(document.querySelectorAll('.chemin-pierre:not(:disabled)')).toHaveLength(6);
+    fireEvent.click(document.querySelector('[data-action="autre-moitie"]')!);
+    expect(vueChemin().dataset['chemin']).toBe('moulin-suite');
   });
 
   it('une pierre finie s’inscrit une fois, donne ses étoiles et ouvre la suivante', async () => {
@@ -314,7 +346,7 @@ describe('les six chemins', () => {
     expect(document.querySelectorAll('.chemin-porte:not(:disabled)')).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
     await pretes();
-    expect(document.querySelector('.chemin-porte[data-chemin="moulin"]')?.getAttribute('aria-label')).toContain('1 pierre sur 6');
+    expect(document.querySelector('.chemin-porte[data-chemin="moulin"]')?.getAttribute('aria-label')).toContain('1 pierre sur 12');
   });
 
   // ── T74 et T75 : la fête d'une pierre, et celle d'un chemin ──
@@ -405,13 +437,15 @@ describe('les six chemins', () => {
     expect(vue().querySelector('.chemin-pierre__gain')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Revenir à la Vallée' }));
     expect(document.querySelectorAll('.chemin-porte [data-couronne="oui"]')).toHaveLength(1);
-    expect(document.querySelector('.chemin-porte[data-chemin="marche"]')!.getAttribute('aria-label')).toContain('toutes les étoiles');
+    expect(document.querySelector('.chemin-porte[data-chemin="marche"]')!.getAttribute('aria-label')).toContain('une couronne');
   });
 
   it('gagner la dernière étoile en rejouant ouvre la fête de la couronne ; rejouer ensuite reste une pierre ordinaire', async () => {
     monter(carnet(etoilesDe('riviere', 2, 3, 3, 3, 3, 3), 3));
     await pretes();
+    // Le chemin fini ouvre sa suite : l'étoile qui manque est au début.
     ouvrir('riviere');
+    fireEvent.click(document.querySelector('[data-action="autre-moitie"]')!);
     expect(vue().textContent).toContain('Il reste 1 étoile.');
     vi.useFakeTimers();
     const rejouer = async (): Promise<void> => {

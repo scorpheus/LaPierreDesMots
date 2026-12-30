@@ -131,6 +131,32 @@ describe('appliquerMigrations', () => {
     }
   });
 
+  it('018 — les pierres déjà finies passent toutes dans la table à quinze chemins', async () => {
+    // Une base d'avant : les migrations 001 à 017 seules, puis une partie jouée.
+    mkdirSync(DOSSIER_TEMPORAIRE, { recursive: true });
+    for (const { version, nom } of MIGRATIONS_ATTENDUES) if (version < 18) {
+      const fichier = `${String(version).padStart(3, '0')}_${nom}.sql`;
+      cpSync(join(DOSSIER_MIGRATIONS, fichier), join(DOSSIER_TEMPORAIRE, fichier));
+    }
+    await appliquerMigrations(baseAsync, DOSSIER_TEMPORAIRE, horlogeDeTest());
+    base.exec('PRAGMA foreign_keys = OFF;');
+    const ajouter = base.prepare(`INSERT INTO pierres_chemins_maths
+      (profil_id, generation_maths, cle_geste, chemin, rang, erreurs, aide_utilisee, etoiles, termine_le) VALUES (?, 0, ?, ?, ?, ?, ?, ?, '2026-12-24T10:00:00.000Z')`);
+    ajouter.run('alma', 'a', 'riviere', 0, 2, 0, 2);
+    ajouter.run('alma', 'b', 'chantier', 5, 0, 1, 2);
+    const lire = (): unknown => base.prepare('SELECT * FROM pierres_chemins_maths ORDER BY cle_geste').all();
+    const avant = lire();
+    expect(avant).toHaveLength(2);
+    expect(() => { ajouter.run('alma', 'c', 'formes', 0, 0, 0, 3); }).toThrow('CHECK');
+
+    const rapport = await appliquerMigrations(baseAsync, DOSSIER_MIGRATIONS, horlogeDeTest());
+    expect(rapport.appliquees).toEqual(VERSIONS_ATTENDUES.filter((v) => v >= 18));
+    expect(lire()).toEqual(avant);
+    const apres = base.prepare(`INSERT INTO pierres_chemins_maths VALUES ('alma', 0, ?, ?, 0, 0, 0, 3, '2026-12-30T10:00:00.000Z')`);
+    for (const chemin of ['formes', 'village', 'histoires', 'riviere-suite', 'chantier-suite']) apres.run(chemin, chemin);
+    expect(() => { apres.run('x', 'lune'); }).toThrow('CHECK');
+  });
+
   it('horodate avec l’horloge injectée, jamais avec l’heure réelle', async () => {
     await appliquerMigrations(baseAsync, DOSSIER_MIGRATIONS, horlogeDeTest());
     const ligne = base.prepare('SELECT applique_le FROM schema_migrations').get() as {

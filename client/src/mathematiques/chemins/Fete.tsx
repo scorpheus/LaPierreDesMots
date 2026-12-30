@@ -10,7 +10,7 @@
  */
 import { useEffect, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import {
-  ETOILES_PAR_CHEMIN, PHRASES_VALLEE, PIERRES_PAR_CHEMIN, cheminDe, etoilesDePierre, etoilesDuChemin, phraseJouerPierre, phraseResteEtoiles, pierreARejouer,
+  ETOILES_PAR_CHEMIN, PHRASES_VALLEE, PIERRES_PAR_CHEMIN, cheminDe, etoilesDePierre, etoilesDuChemin, numeroDePierre, phraseJouerPierre, phraseResteEtoiles, pierreARejouer,
   type CodeChemin, type PierreFinie,
 } from '@pierre/partage/mathematiques';
 import { CadreSceneActivite } from '../../composants/activite/CadreSceneActivite.js';
@@ -89,7 +89,7 @@ export function CheminFini({ chemin, pierres, message, surContinuer, surVallee, 
         <section className="chemin-reussite chemin-fete">
           {calme ? null : <Confettis debutMs={GRAND_MOMENT_MS} fois={couronne ? 3 : 2} />}
           <ol className="chemin-fete__pierres">
-            {serie(PIERRES_PAR_CHEMIN, (rang) => <li key={rang}><b>{rang + 1}</b>
+            {serie(PIERRES_PAR_CHEMIN, (rang) => <li key={rang}><b>{numeroDePierre(chemin, rang)}</b>
               <Etoiles nombre={etoilesDePierre(pierres, chemin, rang)} arrivee={calme ? undefined : { debutMs: PIERRE_CHEMIN.debutMs + rang * PIERRE_CHEMIN.pasMs, pasMs: PIERRE_CHEMIN.etoileMs }} /></li>)}
           </ol>
           <div className="chemin-fete__milieu">
@@ -107,7 +107,7 @@ export function CheminFini({ chemin, pierres, message, surContinuer, surVallee, 
               <button type="button" className="cible cible-primaire" onClick={surContinuer}>{PHRASES_VALLEE.jouerEncore}</button>
               <button type="button" className="cible" data-action="autre-chemin" onClick={surVallee}>{PHRASES_VALLEE.autreChemin}</button>
             </> : <>
-              <button type="button" className="cible cible-primaire" data-action="pierre-a-rejouer" onClick={() => { surPierre(aRejouer); }}>{phraseJouerPierre(aRejouer + 1)}</button>
+              <button type="button" className="cible cible-primaire" data-action="pierre-a-rejouer" onClick={() => { surPierre(aRejouer); }}>{phraseJouerPierre(numeroDePierre(chemin, aRejouer))}</button>
               <button type="button" className="cible" onClick={surContinuer}>Continuer</button>
             </>}
           </div>

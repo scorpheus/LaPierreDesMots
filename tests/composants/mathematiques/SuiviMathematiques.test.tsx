@@ -34,9 +34,9 @@ describe('SuiviMathematiques', () => {
     lireChemins.mockResolvedValue({ ok: true, valeur: { generationMaths: 1, pierres: [
       { chemin: 'marche', rang: 1, etoiles: 2 }, { chemin: 'marche', rang: 0, etoiles: 3 }] } });
     monter();
-    await screen.findByText('Les six chemins de la Vallée');
+    await screen.findByText('Les chemins de la Vallée');
     const ligne = (chemin: string) => document.querySelector(`tr[data-chemin="${chemin}"]`)?.textContent;
-    expect(document.querySelectorAll('tr[data-chemin]')).toHaveLength(6);
+    expect(document.querySelectorAll('tr[data-chemin]')).toHaveLength(15);
     expect(ligne('marche')).toContain('2 sur 6');
     expect(ligne('marche')).toContain('3 ★, 2 ★');
     expect(ligne('horloge')).toContain('Pas encore commencé');
@@ -65,7 +65,7 @@ describe('SuiviMathematiques', () => {
     vi.stubGlobal('Blob', class { constructor(parties: readonly string[]) { contenu = parties.join(''); } });
     const clic = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
     monter('profil-isole');
-    await screen.findByText('Les six chemins de la Vallée');
+    await screen.findByText('Les chemins de la Vallée');
     expect(telechargement().disabled).toBe(true);
     resoudre(etat([tentative('ponts', 'MAT-PON-01', 'exploration')]));
     await waitFor(() => expect(telechargement().disabled).toBe(false));

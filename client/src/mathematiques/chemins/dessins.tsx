@@ -1,10 +1,10 @@
 /**
- * Les dessins communs aux scènes des six chemins. Tout est en SVG : une scène s'agrandit d'un
+ * Les dessins communs aux scènes des chemins. Tout est en SVG : une scène s'agrandit d'un
  * bloc, sans déborder, debout comme couchée. Unités : 700 de large.
  */
 import { useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from 'react';
-import type { ExerciceDe, TypeExerciceChemin } from '@pierre/partage/mathematiques';
-import { textePoids } from '@pierre/partage/mathematiques';
+import type { CodeChemin, CodeLieu, ExerciceDe, TypeExerciceChemin } from '@pierre/partage/mathematiques';
+import { lieuDuChemin, textePoids } from '@pierre/partage/mathematiques';
 import { urlAsset } from '../../api/client.js';
 
 export const TRAIT = 'var(--trait, #1b2440)';
@@ -44,6 +44,13 @@ export const serie = <T,>(n: number, f: (rang: number) => T): T[] => Array.from(
 export const variables = (v: Readonly<Record<`--${string}`, string>>): CSSProperties => v as CSSProperties;
 
 export const imageChemin = (nom: string): string => urlAsset(`assets/mathematiques/chemins/${nom}.webp`);
+/** Les trois lieux du 30 déc. 2026 empruntent un paysage de région, en attendant le leur (Docs/besoins-images.md). */
+const PAYSAGES_EMPRUNTES: Readonly<Partial<Record<CodeLieu, string>>> = { formes: 'galeries', village: 'clairiere', histoires: 'cite-des-histoires' };
+export function cheminDuPaysage(chemin: CodeChemin): string {
+  const lieu = lieuDuChemin(chemin), region = PAYSAGES_EMPRUNTES[lieu];
+  return region === undefined ? `assets/mathematiques/chemins/${lieu}.webp` : `assets/decors/regions/${region}.webp`;
+}
+export const imagePaysage = (chemin: CodeChemin): string => urlAsset(cheminDuPaysage(chemin));
 const OBJETS = ['bille', 'carotte', 'cartable', 'citron', 'pain', 'pomme-panier', 'quille', 'raisin', 'salade', 'tomate'] as const;
 /** Demande d'avance les petites images des exercices : elles sont là quand la pierre s'ouvre. */
 export function prechargerImagesChemins(): void {
@@ -85,6 +92,11 @@ export function Panneau({ h }: { readonly h: number }): ReactElement {
 }
 export function Image({ nom, x, y, t }: { readonly nom: string; readonly x: number; readonly y: number; readonly t: number }): ReactElement {
   return <image href={imageChemin(nom)} x={x} y={y} width={t} height={t} />;
+}
+
+/** Gobi content surgit dans la scène quand l'exercice est réussi. Il ne se touche pas. */
+export function GobiSurgit({ x, y, t = 180 }: { readonly x: number; readonly y: number; readonly t?: number }): ReactElement {
+  return <g transform={`translate(${String(x)} ${String(y)})`} pointerEvents="none"><g className="chemin-gobi-surgit"><image href={imageChemin('gobi-joie')} x={-t / 2} y={-t / 2} width={t} height={t} /></g></g>;
 }
 
 /** La couronne des dix-huit étoiles : dorée quand elle est gagnée, vide tant qu'il en reste à prendre. */

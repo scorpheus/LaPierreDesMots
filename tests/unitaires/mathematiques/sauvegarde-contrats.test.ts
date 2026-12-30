@@ -108,8 +108,8 @@ describe('contrat des sauvegardes SQLite PWA v14', () => {
         expect(() => verifier()).toThrow('génération');
       } finally { sqlite.exec('ROLLBACK;'); }
     }
-    // La version future est celle d'après la dernière migration livrée (017, 23 déc. 2026).
-    sqlite.exec('UPDATE schema_migrations SET version = 18 WHERE version = 17;');
+    // La version future est celle d'après la dernière migration livrée (018, 30 déc. 2026).
+    sqlite.exec('UPDATE schema_migrations SET version = 19 WHERE version = 18;');
     expect(() => verifier()).toThrow('Version de sauvegarde');
   });
 });
