@@ -13,7 +13,11 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] 17 images demandées au parent (`prompts-images-gemini.md`, et la page privée) ;
 - [x] publié en direct le 30 décembre : version `3dcee0d3edb8e6ed`, source `aab3d07`, site contrôlé en ligne ;
 - [x] retours en séance : appui long (T99), effets des potions (T100), place des bonnes réponses en maths (T101) ;
-- [~] vérification complète, puis envoi de `main` ;
+- [x] retours en ligne : version `52c1cf2ff0c74ffe`, source `dff93b7` ;
+- [x] vérification complète verte sur `dff93b7` (15 étapes, 4 904 tests), `main` envoyé sur GitHub ;
+- [~] animations des amis par Gemini (T55) : page et prompts prêts, le parent fait les deux essais sur Filou
+  ([le détail](animations-gemini-2026-12-30.md)) ;
+- [ ] après l'essai : découpe dans `scripts/sprites/`, puis Filou animé en exercice, au campement et à la cuisine ;
 - [ ] images du parent à poser à la place des dessins provisoires ;
 - [ ] à décider par le parent : la commande écrite d'un ami, des explications en français.
 
