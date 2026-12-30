@@ -42,3 +42,7 @@ exemple, qui s'ouvre avec juste une explication simple […] pas un panneau lié
   À relire par le parent.
 - **Preuves** : `tests/composants/CestQuoi.test.tsx` (chaque technique est ouverte par au moins un exercice, aucun calcul faux),
   `tests/e2e/parcours-cest-quoi.spec.ts` (les 18 panneaux, trois formats, rien de coupé).
+
+**À savoir pour la suite** : `client/public/polices/` et `contenu/audio/` ne sont pas dans git. Une copie de travail (`git worktree`) mesure
+donc la mise en page avec une police de remplacement, moins haute qu'Andika : douze parcours y étaient verts à tort. La mise en page se
+contrôle dans le dépôt principal.

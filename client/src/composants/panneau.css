@@ -16,7 +16,7 @@
   outline: none;
 }
 .panneau--grand { inline-size: min(100%, 1160px); block-size: 100%; }
-.panneau__titre { margin: 0; font-family: var(--font-lecture); font-size: clamp(1.35rem, 3.8vmin, 2.2rem); font-weight: 700; line-height: 1.35; }
+.panneau__titre { margin: 0; font-family: var(--font-lecture); font-size: clamp(1.35rem, 3.8vmin, 2.2rem); font-weight: 700; line-height: 1.6; }
 .panneau__fermer { font-size: 1.6rem; font-weight: 700; }
 .panneau__contenu { grid-column: 1 / -1; align-self: stretch; min-block-size: 0; }
 .panneau--grand > .panneau__contenu { overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 10px; }

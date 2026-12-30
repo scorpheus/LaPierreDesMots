@@ -14,7 +14,7 @@ export interface Etape { readonly dessin: ReactElement; readonly texte: string }
 export interface Notion { readonly code: CodeNotion; readonly nom: string; readonly titre: string; readonly signe: string; readonly etapes: readonly Etape[]; readonly grands: string }
 
 const ORANGE = '#b34700';
-const Vue = ({ children }: { readonly children: ReactNode }): ReactElement => <svg viewBox="0 0 360 220" aria-hidden="true" focusable="false">{children}</svg>;
+const Vue = ({ children }: { readonly children: ReactNode }): ReactElement => <svg viewBox="0 -10 360 240" aria-hidden="true" focusable="false">{children}</svg>;
 const G = ({ x, y, t = 1, children }: { readonly x: number; readonly y: number; readonly t?: number; readonly children: ReactNode }): ReactElement => <g transform={`translate(${String(x)} ${String(y)}) scale(${String(t)})`}>{children}</g>;
 
 /** Un cube vaut 1, une barre 10, une plaque 100 : les mêmes que dans la soustraction du jeu. */
