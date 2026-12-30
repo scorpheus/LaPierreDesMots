@@ -11,7 +11,8 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] cuisine, onze pouvoirs, chevalet, tests ciblés ;
 - [x] dix-huit explications de maths, dans l'exercice, la Vallée et la zone parent ;
 - [x] 17 images demandées au parent (`prompts-images-gemini.md`, et la page privée) ;
-- [~] publication directe, puis une vérification complète, puis envoi de `main` ;
+- [x] publié en direct le 30 décembre : version `3dcee0d3edb8e6ed`, source `aab3d07`, site contrôlé en ligne ;
+- [~] vérification complète, puis envoi de `main` ;
 - [ ] images du parent à poser à la place des dessins provisoires ;
 - [ ] à décider par le parent : la commande écrite d'un ami, des explications en français.
 
