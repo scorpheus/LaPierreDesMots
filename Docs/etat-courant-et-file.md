@@ -18,9 +18,10 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] cinq amis animés avec les planches du parent, dix-sept images peintes posées à la cuisine et au campement (T55)
   ([le détail](animations-gemini-2026-12-30.md)) ;
 - [x] publié en direct le 30 décembre au soir (« Mais oui publi on veut tester ») : version `39f38b2f94b7628d`, source `9913044`, site contrôlé ;
+- [x] seconde publication directe du soir, avec Nénu et les huit autres images : version `c5b8a4960eeff174`, source `991f01d`, site contrôlé ;
 - [~] vérification complète, puis envoi de `main` ;
 - [x] Nénu animé avec sa nouvelle planche : les six amis bougent ;
-- [x] récompense : à deux étoiles avec de l'aide, la phrase ne dit plus « tout seul » (pas encore en ligne) ;
+- [x] récompense : à deux étoiles avec de l'aide, la phrase ne dit plus « tout seul » ;
 - [x] les huit autres images du parent, reçues le soir même : le bac du jardin et ses quatre terres, seize mots, huit dessins de
   phrases, le train. Les dessins au trait correspondants sont retirés du code (`gravures.tsx`, `Locomotive.tsx`) ;
 - [ ] à décider par le parent : la commande écrite d'un ami, des explications en français.
