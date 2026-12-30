@@ -129,7 +129,7 @@ async function stabiliserEtMesurer(page: Page, noeud: (typeof NOEUDS)[number], v
 const PAR_LOT = 22;
 
 test.describe('audit visuel rapide — 75 nœuds', () => {
-  // 131 exercices à deux résolutions ne tiennent plus dans un seul test : des lots, tous joués.
+  // 138 exercices à deux résolutions ne tiennent plus dans un seul test : des lots, tous joués.
   const lots = Array.from({ length: Math.ceil(NOEUDS.length / PAR_LOT) }, (_, rang) => NOEUDS.slice(rang * PAR_LOT, (rang + 1) * PAR_LOT));
   for (const vue of VUES) for (const [rang, lot] of lots.entries()) test(`chaque nœud expose son écran initial — ${vue.nom}, lot ${String(rang + 1)} sur ${String(lots.length)}`, async ({ page }) => {
     test.slow();
@@ -151,7 +151,7 @@ test.describe('audit visuel rapide — 75 nœuds', () => {
     const cartes = mesures.map((m) => `<figure><img src="${m.vue}__${m.id}.png"><figcaption>${m.vue} · ${m.id} · ${m.moteur}</figcaption></figure>`).join('\n');
     writeFileSync(resolve(DOSSIER, `planches-contact-${vue.nom}-${String(rang + 1)}.html`), `<!doctype html><meta charset="utf-8"><title>Audit 75 nœuds</title><style>body{font-family:system-ui;background:#eee}main{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0;background:white;padding:6px}img{display:block;width:100%;height:180px;object-fit:cover}figcaption{font-size:12px;margin-top:5px}</style><h1>Audit visuel — ${mesures.length} écrans</h1><main>${cartes}</main>`);
     // 75 jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 24 (décision du parent « Ajouter, garder »).
-    expect(NOEUDS.length, 'le catalogue doit contenir 131 nœuds pédagogiques').toBe(131);
+    expect(NOEUDS.length, 'le catalogue doit contenir 138 nœuds pédagogiques').toBe(138);
     expect(erreurs, 'règle, cible et débordements sont contrôlés dans mesures.json').toEqual([]);
   });
 });

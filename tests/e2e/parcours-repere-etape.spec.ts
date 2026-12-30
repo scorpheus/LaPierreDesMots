@@ -96,12 +96,14 @@ for (const moteur of [...AVEC_RANG, ...SANS_RANG]) {
 /**
  * T94 — UN SEUL ENDROIT À LIRE (parent, 30 déc. 2026 : « trouver un bon design pour que les gens lisent
  * peut-être qu'à un seul endroit »). La règle du moment touche la consigne, dans la même plaque, et rien ne
- * se glisse entre les deux. `place` et `histoire` gardent leur phrase près de ce qu'on touche.
+ * se glisse entre les deux. `place` et `histoire` gardent leur phrase près de ce qu'on touche, et les sauts
+ * dont les cases sont des phrases aussi (cite-des-histoires-07, vérifié à part).
  */
+const SAUTS_EN_PHRASES = 'cite-des-histoires-07';
 for (const moteur of ['assemble', 'attrape', 'chemin', 'eclair', 'grave', 'tri'] as const) {
   for (const [largeur, hauteur] of [[1280, 720], [800, 1100], [390, 800]] as const) {
     test(`T94 — ${moteur} en ${String(largeur)} : la règle du moment touche la consigne, dans la même plaque`, async ({ page }) => {
-      await ouvrir(page, NOEUDS.find((n) => n.moteur === moteur)!.id);
+      await ouvrir(page, NOEUDS.find((n) => n.moteur === moteur && n.id !== SAUTS_EN_PHRASES)!.id);
       await page.setViewportSize({ width: largeur, height: hauteur });
       await expect(page.locator('.activite-consigne [data-regle-du-moment], .activite-consigne [data-message-chemin]')).toHaveCount(1);
       const m = await page.evaluate(() => {
@@ -160,4 +162,10 @@ test('E05 — finir l’étape 1 allume le cadre du repère, jusqu’au toucher 
   expect(fond).not.toBe('');
   await page.locator('[data-etiquette]:not([hidden])').first().tap();
   await expect(repere).toHaveAttribute('data-nouvelle-etape', 'non');
+});
+
+test('T94 — les sauts en phrases gardent la phrase au-dessus du lieu, une seule fois', async ({ page }) => {
+  await ouvrir(page, SAUTS_EN_PHRASES);
+  await expect(page.locator('.disposition-moteur__regle [data-regle-du-moment], .disposition-moteur__regle [data-message-chemin]')).toHaveCount(1);
+  await expect(page.locator('.activite-consigne [data-regle-du-moment], .activite-consigne [data-message-chemin]')).toHaveCount(0);
 });

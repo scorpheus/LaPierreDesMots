@@ -129,7 +129,7 @@ test.describe('variété d’une sortie', () => {
   test('chaque nœud monte avec son décor, et chaque région en porte assez pour une sortie entière', async ({
     page,
   }) => {
-    test.slow(); // 131 exercices montés un par un, contre 76 quand la durée par défaut a été choisie.
+    test.slow(); // 138 exercices montés un par un, contre 76 quand la durée par défaut a été choisie.
     await preparer(page);
 
     const noeuds = noeudsDuDepot();

@@ -469,7 +469,7 @@ async function jouerNoeud(
 const PAR_LOT = 33;
 
 test.describe('campagne complète — 75 nœuds pédagogiques', () => {
-  // 131 exercices joués en entier ne tiennent plus dans un seul test : des lots, tous joués.
+  // 138 exercices joués en entier ne tiennent plus dans un seul test : des lots, tous joués.
   const lots = Array.from({ length: Math.ceil(NOEUDS.length / PAR_LOT) }, (_, rang) => NOEUDS.slice(rang * PAR_LOT, (rang + 1) * PAR_LOT));
   for (const [rang, lot] of lots.entries()) test(`chaque nœud refuse sans échec puis se joue jusqu’à la récompense — lot ${String(rang + 1)} sur ${String(lots.length)}`, async ({ page }) => {
     test.slow();
@@ -534,7 +534,7 @@ test.describe('campagne complète — 75 nœuds pédagogiques', () => {
     }
 
     // 75 jusqu'au 18 déc. 2026 ; le chantier CE1-CE2 en ajoute 24 (décision du parent « Ajouter, garder »).
-    expect(NOEUDS.length, 'le dénominateur doit rester les 131 nœuds de progression').toBe(131);
+    expect(NOEUDS.length, 'le dénominateur doit rester les 138 nœuds de progression').toBe(138);
     expect(releves.length, 'chaque nœud du lot est joué').toBe(lot.length);
     const echecs = releves.filter((releve) => releve.erreurs.length > 0);
     expect(echecs, `détail complet dans bac-a-sable/audit-75-noeuds/campagne-gestes-${String(rang + 1)}.json`).toEqual([]);
