@@ -1,6 +1,8 @@
 /** Une parcelle : un grand bouton, le carré de terre, la plante et la bulle de ce qu'elle attend. */
 import type { CSSProperties, ReactElement } from 'react';
 import type { CodeEspece, EtatParcelle } from '@pierre/partage/jardin';
+import { urlAsset } from '../api/client.js';
+import { imageBac, type TerreDuBac } from './images.js';
 import { Goutte, Outil } from './outils.js';
 import { Plante, Recolte } from './plantes.js';
 import { gesteAttendu, nomParcelle } from './textes.js';
@@ -25,33 +27,13 @@ export interface ProprietesParcelle {
 const BRUN = '#4a3722';
 const variables = (v: Readonly<Record<`--${string}`, string>>): CSSProperties => v as CSSProperties;
 
-function Brins({ x, y, t = 1, c = '#5fa83a' }: { readonly x: number; readonly y: number; readonly t?: number; readonly c?: string }): ReactElement {
-  return <g transform={`translate(${String(x)} ${String(y)}) scale(${String(t)})`}><path className="jardin-vent" d="M-14 0C-15 -12 -20 -20 -25 -25C-14 -23 -8 -16 -6 -8C-7 -20 -5 -30 1 -38C5 -28 5 -18 4 -8C7 -17 13 -24 22 -26C16 -18 14 -10 14 0Z"
-    fill={c} stroke="#3c7a2b" strokeWidth="2.5" strokeLinejoin="round" /></g>;
-}
-function FleurDesChamps({ x, y, c }: { readonly x: number; readonly y: number; readonly c: string }): ReactElement {
-  return <g transform={`translate(${String(x)} ${String(y)})`}><path d="M0 0V-20" stroke="#3c7a2b" strokeWidth="3" />
-    {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cy="-6.5" rx="4.5" ry="6.5" transform={`translate(0 -22) rotate(${String(a)})`} fill={c} stroke={BRUN} strokeWidth="1.5" />)}<circle cy="-22" r="4" fill="#ffc52e" /></g>;
-}
-
-/** Le carré : planches, terre ou herbe. La terre sèche est claire et fendue, la terre arrosée sombre et brillante. */
+/** Le bac peint : herbe, terre bêchée, terre sèche qui a soif, terre arrosée. */
+const terreDe = (p: EtatParcelle): TerreDuBac => p.terre === 'herbe' ? 'herbe' : p.soif ? 'seche' : p.prochainStadeLe !== null ? 'arrosee' : 'bechee';
 function Carre({ p }: { readonly p: EtatParcelle }): ReactElement {
-  const herbe = p.terre === 'herbe', bu = p.prochainStadeLe !== null;
-  const [fond, sillon] = herbe ? ['#86c24d', '#6fae3f'] : p.soif ? ['#a97b50', '#8a6039'] : bu ? ['#5d3a20', '#452a15'] : ['#7f5230', '#63401f'];
   return (
     <g>
       <ellipse cx="160" cy="240" rx="164" ry="17" fill="#2f4a1b" opacity="0.28" />
-      <path d="M40 144H280L284 160H36Z" fill="#b98046" stroke={BRUN} strokeWidth="3.5" strokeLinejoin="round" />
-      <path d="M50 154H270L300 226H20Z" fill={fond} stroke={BRUN} strokeWidth="3" />
-      {herbe ? null : <path d="M62 170H258M50 188H270M38 206H282" stroke={sillon} strokeWidth="6" strokeLinecap="round" opacity="0.75" />}
-      {p.soif ? <path d="M84 176L96 184L90 196M214 172L226 182L220 192L232 202M126 208L138 214L150 209" fill="none" stroke="#6b4522" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /> : null}
-      {bu ? <g fill="#9bd4f3" opacity="0.8"><ellipse cx="82" cy="180" rx="15" ry="4" /><ellipse cx="236" cy="184" rx="17" ry="4" /><ellipse cx="190" cy="212" rx="13" ry="3.5" /><ellipse cx="104" cy="212" rx="10" ry="3" /></g> : null}
-      {p.terre === 'bechee' ? <g><path d="M106 200Q120 176 142 186L146 200ZM176 200Q200 174 216 200Z" fill="#92623a" stroke="#5a3719" strokeWidth="2.5" strokeLinejoin="round" />
-        <ellipse cx="160" cy="196" rx="36" ry="13" fill="#3a2210" stroke="#5a3719" strokeWidth="3" /><path d="M130 199Q160 212 190 199" fill="none" stroke="#92623a" strokeWidth="4" strokeLinecap="round" /></g> : null}
-      {herbe ? <g><Brins x={78} y={178} t={0.8} c="#78b844" /><Brins x={150} y={174} t={0.9} c="#78b844" /><Brins x={236} y={178} t={0.8} c="#78b844" /><FleurDesChamps x={118} y={190} c="#fff" /><FleurDesChamps x={204} y={186} c="#ffd0e2" />
-        <Brins x={62} y={216} t={1.15} /><Brins x={122} y={220} t={1.2} c="#69b03f" /><Brins x={186} y={220} t={1.25} /><Brins x={250} y={216} t={1.15} c="#69b03f" /><FleurDesChamps x={92} y={222} c="#ffd84d" /></g> : null}
-      <path d="M36 148H50L24 226H8Z" fill="#c48a4e" stroke={BRUN} strokeWidth="3.5" strokeLinejoin="round" /><path d="M284 148H270L296 226H312Z" fill="#c48a4e" stroke={BRUN} strokeWidth="3.5" strokeLinejoin="round" />
-      <rect x="6" y="220" width="308" height="27" rx="6" fill="#d59a5a" stroke={BRUN} strokeWidth="3.5" /><path d="M20 229H122M150 237H298M186 228H262" stroke="#b67c40" strokeWidth="3" strokeLinecap="round" />
+      <image href={urlAsset(imageBac(terreDe(p)))} x="5" y="97" width="310" height="151" preserveAspectRatio="none" />
     </g>
   );
 }
@@ -110,7 +92,7 @@ export function Parcelle({ p, effet, appel, pousse, calme, surToucher }: Proprie
           {[1, 0.86, 0.72, 0.58].map((t) => <ellipse key={t} cx="160" cy="112" rx={158 * t} ry={122 * t} opacity="0.24" />)}</g> : null}
         <g key={p.terre} className="jardin-carre"><Carre p={p} /></g>
         {p.espece === null ? null : (
-          <g transform="translate(160 200)">
+          <g transform="translate(160 190)">
             <g key={`${p.espece}-${String(p.stade)}-${effet?.type === 'caresse' ? String(effet.tour) : ''}`}
               className={effet?.type === 'grandir' ? 'jardin-pousse' : effet?.type === 'caresse' ? 'jardin-caresse' : undefined}>
               <g className={p.soif ? 'jardin-plante jardin-plante--soif' : 'jardin-plante'}><Plante espece={p.espece} stade={p.stade} /></g>

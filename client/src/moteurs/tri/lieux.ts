@@ -11,7 +11,7 @@ import type { PointDuLieu } from '../../scene-jeu/LieuDuJeu.js';
 export type DessinDuReceveur =
   /** Un animal du dépôt, à la largeur donnée (pour cent, ou longueur CSS sur petit écran). Il grossit à chaque mot juste (`GROSSIT`) : repu, il tient encore sous sa règle. `miroir` : il regarde le mot. */
   | { readonly type: 'bete'; readonly image: string; readonly largeur: number | string; readonly miroir?: true }
-  /** Un wagon dessiné en SVG : ceux de l'illustration sont trop petits pour trois règles. */
+  /** Un wagon peint à part : ceux de l'illustration sont trop petits pour trois règles. */
   | { readonly type: 'wagon'; readonly largeur: number | string }
   /** Le panier ou l'étagère est déjà dans l'illustration : rien à ajouter. */
   | { readonly type: 'dessine' };
@@ -107,8 +107,8 @@ const troisWagons: PlacesPetitEcran = {
     const pied = haut + 25;
     return {
       colonne: [1, 99], bas: haut + 25.2, basDeLaRegle: pied, regleACote: { haut, gauche: 39 },
-      pied: [19.5, pied], bouche: [19.5, pied - 11], dessin: { type: 'wagon', largeur: '124px' },
-      places: [...grille([11, 16.7, 22.3, 28], [pied - 12.5]), ...grille([14, 19.5, 25], [pied - 17]), [19.5, pied - 21.5]],
+      pied: [19.5, pied], bouche: [19.5, pied - 8], dessin: { type: 'wagon', largeur: '124px' },
+      places: [...grille([11, 16.7, 22.3, 28], [pied - 9.5]), ...grille([14, 19.5, 25], [pied - 14]), [19.5, pied - 18.5]],
     };
   }),
 };
@@ -191,8 +191,8 @@ const LIEUX: Readonly<Record<string, LieuDuTri>> = {
     petit: { 3: troisWagons },
     mot: [50, 82.5],
     receveurs: {
-      2: [wagon(23, 35, DEUX[0], 39, 50), wagon(74, 35, DEUX[1], 39, 50)],
-      3: TROIS.map(([gauche, droite]) => wagon((gauche + droite) / 2, 28, [gauche, droite], 44, 55)),
+      2: [wagon(23, 35, DEUX[0], 39, 56.5), wagon(74, 35, DEUX[1], 39, 56.5)],
+      3: TROIS.map(([gauche, droite]) => wagon((gauche + droite) / 2, 28, [gauche, droite], 44, 61)),
     },
   },
   'cite.rayonnages': {

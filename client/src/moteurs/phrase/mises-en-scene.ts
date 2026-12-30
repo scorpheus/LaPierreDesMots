@@ -24,10 +24,9 @@ export type Geste = 'hop' | 'remue' | 'danse' | 'ecoute' | 'tremble' | 'balance'
 export type Aspect = 'ombre' | 'gris' | 'noir' | 'couleur';
 export type Entree = 'nait' | 'ciel' | 'cote';
 
-/** Les dessins simples du moteur, faute d'image dans le dépôt (`DessinsTraces.tsx`). */
+/** Les dessins simples du moteur, ce qui s'étire, brille ou ondule (`DessinsTraces.tsx`). */
 export type NomDeTrace =
-  | 'interrogation' | 'rat' | 'feu' | 'feu-rouge' | 'route' | 'pont' | 'eau' | 'porte' | 'chateau'
-  | 'confettis' | 'ondes' | 'lune' | 'petites-etoiles' | 'gants' | 'boite' | 'lumiere';
+  | 'interrogation' | 'route' | 'eau' | 'confettis' | 'ondes' | 'petites-etoiles' | 'lumiere';
 
 interface DessinImage {
   /** Chemin sous `contenu/`. */
@@ -114,20 +113,20 @@ export const DESSINS = {
   },
   oncle: { image: `${D}/oncle-manteau.webp` },
   interrogation: { trace: 'interrogation' },
-  rat: { trace: 'rat' },
-  feu: { trace: 'feu' },
-  'feu-rouge': { trace: 'feu-rouge' },
+  rat: { image: `${D}/rat.webp` },
+  feu: { image: `${D}/feu.webp` },
+  'feu-rouge': { image: `${D}/feu-rouge.webp` },
   route: { trace: 'route' },
-  pont: { trace: 'pont' },
+  pont: { image: `${D}/pont.webp` },
   eau: { trace: 'eau' },
-  porte: { trace: 'porte' },
-  chateau: { trace: 'chateau' },
+  porte: { image: `${D}/porte.webp` },
+  chateau: { image: `${D}/chateau.webp` },
   confettis: { trace: 'confettis' },
   ondes: { trace: 'ondes' },
-  lune: { trace: 'lune' },
+  lune: { image: `${D}/lune.webp` },
   'petites-etoiles': { trace: 'petites-etoiles' },
-  gants: { trace: 'gants' },
-  boite: { trace: 'boite' },
+  gants: { image: `${D}/gants.webp` },
+  boite: { image: `${D}/boite.webp` },
   lumiere: { trace: 'lumiere' },
 } as const satisfies Readonly<Record<string, Dessin>>;
 
@@ -396,14 +395,14 @@ export const MISES_EN_SCENE: Readonly<Record<string, MiseEnScene>> = {
   'Maman range les gants.': {
     acteurs: {
       maman: { dessin: 'maman-et-enfant', point: [30, 101], largeur: 62, attente: { point: [35, 95], largeur: 20 } },
-      gants: { dessin: 'gants', point: [66, 66], largeur: 17 },
-      boite: { dessin: 'boite', point: [66, 95], largeur: 26 },
+      boite: { dessin: 'boite', point: [68, 96], largeur: 27 },
+      gants: { dessin: 'gants', point: [68, 48], largeur: 17 },
     },
     morceaux: [
       ['Maman', ['maman', 'entre']],
       ['range', ['boite', 'entre'], ['maman', 'hop']],
       ['les', ['gants', 'annonce']],
-      ['gants.', ['gants', 'entre'], { qui: 'gants', vers: [66, 87] }],
+      ['gants.', ['gants', 'entre'], { qui: 'gants', vers: [71, 84], largeur: 10 }],
     ],
   },
   'Sur un nénuphar, une grenouille verte écoute le gros canard.': {
@@ -557,8 +556,8 @@ export const MISES_EN_SCENE: Readonly<Record<string, MiseEnScene>> = {
   'Qui a la clé rouge de la grande porte du château ?': {
     acteurs: {
       question: QUESTION,
-      chateau: { dessin: 'chateau', point: [58, 88], largeur: 46 },
-      porte: { dessin: 'porte', point: [58, 88], largeur: 18 },
+      chateau: { dessin: 'chateau', point: [64, 88], largeur: 44 },
+      porte: { dessin: 'porte', point: [64, 88], largeur: 17 },
       cle: { dessin: 'cle', point: [30, 72], largeur: 25 },
     },
     morceaux: [

@@ -19,9 +19,10 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
   ([le détail](animations-gemini-2026-12-30.md)) ;
 - [x] publié en direct le 30 décembre au soir (« Mais oui publi on veut tester ») : version `39f38b2f94b7628d`, source `9913044`, site contrôlé ;
 - [~] vérification complète, puis envoi de `main` ;
-- [ ] Nénu : une nouvelle planche du parent, prompt corrigé sur la page ;
+- [x] Nénu animé avec sa nouvelle planche : les six amis bougent ;
 - [x] récompense : à deux étoiles avec de l'aide, la phrase ne dit plus « tout seul » (pas encore en ligne) ;
-- [ ] huit images demandées au parent : le bac du jardin, seize mots, huit dessins de phrases, le train (`prompts-images-gemini.md`, fin) ;
+- [x] les huit autres images du parent, reçues le soir même : le bac du jardin et ses quatre terres, seize mots, huit dessins de
+  phrases, le train. Les dessins au trait correspondants sont retirés du code (`gravures.tsx`, `Locomotive.tsx`) ;
 - [ ] à décider par le parent : la commande écrite d'un ami, des explications en français.
 
 **30 décembre — le programme de CE1 en entier (T94, T95, T96), en ligne.** Source `769c05a`, version `cf13189fed20a319`,

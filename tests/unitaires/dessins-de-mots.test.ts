@@ -4,6 +4,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { TERRES, imageBac } from '@client/jardin/images';
 import { cheminDuPaysage } from '@client/mathematiques/chemins/dessins';
 import { MOTS_DESSINES, aUnDessin, fichierDe } from '@client/scene-jeu/DessinDuMot';
 import { CHEMINS } from '@pierre/partage/mathematiques';
@@ -21,11 +22,18 @@ describe('les images peintes', () => {
 
   it('les mots illustrés le 30 décembre ont leur dessin, et « tu joues » n’en a pas', () => {
     for (const mot of ['bol', 'poule', 'noix', 'dos', 'barbe', 'tortue', 'moulin', 'papier', 'lavabo', 'domino', 'sirène', 'sardine',
-      'serpent', 'moustique', 'mouton', 'savon', 'agneau', 'chemin', 'moto', 'vélo', 'télé', 'danse']) {
+      'serpent', 'moustique', 'mouton', 'savon', 'agneau', 'chemin', 'moto', 'vélo', 'télé', 'danse', 'balle', 'banc', 'bateau', 'bus',
+      'cabane', 'chapeau', 'chat', 'drapeau', 'jupe', 'pic', 'pied', 'rideau', 'robe', 'tapis', 'toit', 'ville']) {
       expect(fichierDe(mot), mot).toMatch(/^assets\/decoupes\/.+\.webp$/u);
     }
     // L'exercice écrit le verbe jouer : le dessin des joues d'un visage tromperait l'enfant.
     expect(aUnDessin('joues')).toBe(false);
+  });
+
+  it('le bac du jardin a ses quatre terres, le train sa locomotive, son wagon et sa caisse', () => {
+    const peints = [...TERRES.map(imageBac), ...['locomotive', 'wagon', 'caisse'].map((nom) => `assets/decoupes/${nom}.webp`)];
+    expect(peints).toHaveLength(7);
+    expect(peints.filter((f) => !existe(f))).toEqual([]);
   });
 
   it('chaque lieu des maths a son propre paysage', () => {

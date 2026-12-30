@@ -32,7 +32,7 @@ import { DUREE_ERREUR_MS, useRefusNouveau, useUnInstant } from '../commun/refus-
 import { DessinDuMot, Souvenirs, aUnDessin } from '../../scene-jeu/DessinDuMot.js';
 import { useRegionsRallumees, useReussite } from '../../scene-jeu/reussite.js';
 import type { ProprietesMoteur } from '../types.js';
-import { Locomotive } from './Locomotive.js';
+import { urlAsset } from '../../api/client.js';
 import { ecartDesPlaces, lieuAssemble, remonteeDeLaPlace } from './lieux.js';
 import './assemble.css';
 
@@ -227,7 +227,7 @@ export function MoteurAssemble(
             data-sans-dessin={consigne === null || aUnDessin(consigne.mot) ? 'non' : 'oui'}
             style={{ '--pas': ecart.pas, '--largeur': ecart.largeur, '--hauteur': lieu.hauteur } as CSSProperties}
           >
-            {lieu.locomotive === true ? <Locomotive /> : null}
+            {lieu.locomotive === true ? <img className="assemble-locomotive" src={urlAsset('assets/decoupes/locomotive.webp')} alt="" draggable={false} /> : null}
             {consigne?.debut === undefined ? null : (
               <span className="assemble-place">
                 <span className="assemble-case" data-pleine="oui" data-debut-du-mot="oui"><TexteColore texte={consigne.debut} /></span>

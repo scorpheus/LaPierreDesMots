@@ -35,7 +35,7 @@
 .jardin-papillon { position: absolute; inline-size: clamp(38px, 7vmin, 74px); }
 /* Dans l'herbe, entre deux bacs. */
 .jardin-escargot { position: absolute; left: 30.5%; bottom: 17%; inline-size: clamp(40px, 5.4vw, 84px); }
-@media (orientation: portrait) { .jardin-escargot { left: 7%; bottom: 25.5%; inline-size: clamp(44px, 9vmin, 92px); } }
+@media (orientation: portrait) { .jardin-escargot { left: 7%; bottom: 28.5%; inline-size: clamp(44px, 9vmin, 92px); } }
 .jardin-papillon--1 { left: 12%; top: 34%; }
 .jardin-papillon--2 { left: 82%; top: 58%; scale: 0.8; }
 

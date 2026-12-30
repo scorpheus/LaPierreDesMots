@@ -12,16 +12,13 @@ import { urlAsset } from '../api/client.js';
 import { TexteColore } from '../lecture/TexteColore.js';
 import { Place } from './LieuDuJeu.js';
 import type { PointDuLieu } from './LieuDuJeu.js';
-import { Gravure } from './gravures.js';
-import type { NomDeGravure } from './gravures.js';
 import './dessins.css';
 
 type Dessin =
   /** Une découpe sans fond, posée telle quelle. */
   | { readonly image: string; readonly fois?: 2 }
   /** Une carte illustrée, avec son fond clair : elle garde un cadre. */
-  | { readonly carte: string; readonly fois?: 2 }
-  | { readonly gravure: NomDeGravure; readonly fois?: 2 };
+  | { readonly carte: string; readonly fois?: 2 };
 
 const decoupe = (nom: string): Dessin => ({ image: `assets/decoupes/${nom}.webp` });
 const carte = (nom: string): Dessin => ({ carte: `assets/cartes/${nom}.png` });
@@ -38,11 +35,11 @@ const DESSINS: Readonly<Record<string, Dessin>> = {
   bille: carte('volcan/bille'), dame: carte('cite/maitresse'), dauphin: carte('volcan/dauphin'), école: carte('cite/ecole'),
   famille: carte('volcan/famille'), fille: carte('volcan/fille'), jardin: carte('marais/jardin'), matin: carte('marais/matin'),
   quille: carte('volcan/quille'),
-  balle: { gravure: 'balle' }, banc: { gravure: 'banc' }, bateau: { gravure: 'bateau' }, bateaux: { gravure: 'bateau', fois: 2 },
-  bus: { gravure: 'bus' }, cabane: { gravure: 'cabane' }, chat: { gravure: 'chat' }, chapeau: { gravure: 'chapeau' },
-  drapeau: { gravure: 'drapeau' }, jupe: { gravure: 'jupe' }, maison: { gravure: 'toit' }, pic: { gravure: 'pic' },
-  pied: { gravure: 'pied' }, rideau: { gravure: 'rideau' }, robe: { gravure: 'robe' },
-  tapis: { gravure: 'tapis' }, toit: { gravure: 'toit' }, ville: { gravure: 'ville' },
+  balle: decoupe('balle'), banc: decoupe('banc'), bateau: decoupe('bateau'), bateaux: { ...decoupe('bateau'), fois: 2 },
+  bus: decoupe('bus'), cabane: decoupe('cabane'), chat: decoupe('chat'), chapeau: decoupe('chapeau'),
+  drapeau: decoupe('drapeau'), jupe: decoupe('jupe'), maison: decoupe('toit'), pic: decoupe('pic'),
+  pied: decoupe('pied'), rideau: decoupe('rideau'), robe: decoupe('robe'),
+  tapis: decoupe('tapis'), toit: decoupe('toit'), ville: decoupe('ville'),
 };
 
 export const MOTS_DESSINES: readonly string[] = Object.keys(DESSINS);
@@ -50,7 +47,7 @@ export const aUnDessin = (mot: string): boolean => Object.hasOwn(DESSINS, mot);
 
 export const fichierDe = (mot: string): string | null => {
   const dessin = aUnDessin(mot) ? DESSINS[mot] : undefined;
-  if (dessin === undefined || 'gravure' in dessin) return null;
+  if (dessin === undefined) return null;
   return 'image' in dessin ? dessin.image : dessin.carte;
 };
 
@@ -66,7 +63,6 @@ export function usePrechargerDessins(mots: readonly string[]): void {
 }
 
 function UnDessin({ dessin }: { readonly dessin: Dessin }): ReactElement {
-  if ('gravure' in dessin) return <Gravure nom={dessin.gravure} />;
   const estCarte = 'carte' in dessin;
   return (
     <img className={estCarte ? 'dessin-du-mot__carte' : 'dessin-du-mot__image'} alt="" draggable={false}

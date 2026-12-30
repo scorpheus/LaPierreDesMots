@@ -20,7 +20,7 @@ function Graine(): ReactElement {
 /** La plante posée au sol. Le stade 0 : trois graines semées. */
 export function Plante({ espece, stade }: { readonly espece: CodeEspece; readonly stade: StadePlante }): ReactElement {
   if (stade === 0) {
-    return <>{([[-60, 0], [60, 0], [0, 6]] as const).map(([x, y]) => <g key={x} transform={`translate(${String(x)} ${String(y)})`}><Graine /></g>)}</>;
+    return <>{([[-60, -22], [60, -22], [0, -12]] as const).map(([x, y]) => <g key={x} transform={`translate(${String(x)} ${String(y)})`}><Graine /></g>)}</>;
   }
   return <image href={urlAsset(imageStade(espece, stade))} x="-100" y="-182" width="200" height="196" preserveAspectRatio="xMidYMax meet" />;
 }

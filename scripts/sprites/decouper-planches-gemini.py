@@ -20,8 +20,7 @@ ASSETS = RACINE / 'contenu' / 'assets'
 SORTIE_TS = RACINE / 'client' / 'src' / 'composants' / 'gestes' / 'bandes.gen.ts'
 
 CASE = 512
-# Nénu n'y est pas : sa planche du 30 décembre montre une autre grenouille, plus large, que celle du jeu.
-AMIS = {'filou': 'filou-essai-a', 'roc': 'planche-roc', 'plume': 'planche-plume', 'bulle': 'planche-bulle', 'braise': 'planche-braise'}
+AMIS = {'filou': 'filou-essai-a', 'roc': 'planche-roc', 'plume': 'planche-plume', 'bulle': 'planche-bulle', 'braise': 'planche-braise', 'nenu': 'planche-nenu'}
 GESTES = ('attend', 'bravo', 'cherche', 'table')
 DECORS = {'planche-effets': ('effets', ('plouf', 'nuage', 'etoiles', 'vapeur')),
           'planche-betes': ('betes', ('papillon', 'bourdon', 'coccinelle', 'escargot'))}
@@ -29,6 +28,10 @@ DECORS = {'planche-effets': ('effets', ('plouf', 'nuage', 'etoiles', 'vapeur')),
 
 # Le corps ne saute pas d'une pose à l'autre : combien décaler chaque dessin, en pixels de la planche.
 RECALAGES = {'papillon': ((0, 0), (0, 0), (24, 54), (0, 100)), 'escargot': ((0, 0), (38, 0), (70, 0), (65, 0))}
+
+
+# Ce qui flotte à côté de l'ami sur son portrait (les bulles de Nénu) ne compte pas dans sa largeur : x et y du coin.
+A_COTE = {'nenu': (0.93, 0.13)}
 
 
 def detourer(planche: np.ndarray) -> np.ndarray:
@@ -87,7 +90,11 @@ def ami(code: str):
         bande(image, r, boite, f'compagnons/gestes/{code}-{geste}.webp')
     # La première pose se pose exactement sur le portrait : même hauteur, mêmes pieds.
     portrait = Image.open(ASSETS / 'compagnons' / f'{code}.png').convert('RGBA')
-    pg, ph, pd, pb = cadre(np.asarray(portrait)[..., 3])
+    plein = np.asarray(portrait)[..., 3].copy()
+    if code in A_COTE:
+        x, y = A_COTE[code]
+        plein[:round(y * plein.shape[0]), round(x * plein.shape[1]):] = 0
+    pg, ph, pd, pb = cadre(plein)
     g, h, d, b = cases[0][0]
     e = (pb - ph) / (b - h)
     return code, {'portrait': list(portrait.size),

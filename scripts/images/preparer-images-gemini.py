@@ -61,11 +61,18 @@ PLATS = {'plats-1': ('radis-radis', 'carotte-carotte', 'salade-salade', 'tomate-
          'plats-2': ('citrouille-citrouille', 'radis-carotte', 'radis-salade', 'radis-tomate'),
          'plats-3': ('radis-citrouille', 'carotte-salade', 'carotte-tomate', 'carotte-citrouille'),
          'plats-4': ('salade-tomate', 'salade-citrouille', 'tomate-citrouille', 'bol-fini')}
+# Quatre dessins par planche, dans le même ordre (30 déc. 2026, seconde liste) : le mot, ou l'objet d'une phrase.
+QUARTS = {'mots-1': ('balle', 'banc', 'bateau', 'bus'), 'mots-2': ('cabane', 'chapeau', 'chat', 'drapeau'),
+          'mots-3': ('jupe', 'pic', 'pied', 'rideau'), 'mots-4': ('robe', 'tapis', 'toit', 'ville'),
+          'phrases-1': ('rat', 'feu-rouge', 'porte', 'chateau'), 'phrases-2': ('pont', 'gants', 'boite', 'lune')}
+# Le bac du jardin, dans ses quatre états, et le train, une rangée par dessin.
+BACS = ('herbe', 'bechee', 'seche', 'arrosee')
+TRAIN = ('locomotive', 'wagon', 'caisse')
 # On voit le fond à travers : l'anse, l'anneau de la clé, les pieds de la table.
 AJOURES = {'jardin-outil-arroser', 'jardin-outil-recolter', 'cle-rouge', 'chat-gris-table', 'jardin-tomate', 'arbres-automne',
            'jardin-tulipe', 'jardin-carotte', 'jardin-citrouille', 'jardin-tournesol', 'objet-carotte', 'jardin-radis',
            'objet-tulipe', 'objet-tournesol', 'objet-tomate', 'noix-champignons', 'nid-feuilles', 'voiture-jaune-gare',
-           'chevalet', 'chaudron-cuisine', 'cuillere', 'braise-mange', 'nenu-mange', 'tele', 'velo', 'moto', 'moustique', 'moulin', 'danse', 'sirene', 'soleil'}
+           'banc', 'bateau', 'gants', 'rideau', 'feu-rouge', 'locomotive', 'wagon', 'chevalet', 'chaudron-cuisine', 'cuillere', 'braise-mange', 'nenu-mange', 'tele', 'velo', 'moto', 'moustique', 'moulin', 'danse', 'sirene', 'soleil'}
 
 
 def lire(nom: str) -> Image.Image:
@@ -219,6 +226,42 @@ def quatre_plats(planche: str) -> None:
         ecrire(plat, f'cuisine/plats/{code}.webp')
 
 
+def quarts(planche: str) -> None:
+    grand = lire(planche).resize((1536, 1536), Image.LANCZOS)
+    for rang, nom in enumerate(QUARTS[planche]):
+        x, y = rang % 2 * 768, rang // 2 * 768
+        image = serrer(detourer(grand.crop((x, y, x + 768, y + 768)), nom in AJOURES))
+        image.thumbnail((520, 520), Image.LANCZOS)
+        ecrire(image, f'decoupes/{nom}.webp')
+        if nom == 'feu-rouge':  # Le même feu avant que la phrase dise « rouge » : la lampe du haut éteinte.
+            pixels = np.asarray(image, dtype=np.float32).copy()
+            r, v, b = pixels[..., 0], pixels[..., 1], pixels[..., 2]
+            rouge = np.clip((r - np.maximum(v, b) - 20) / 60, 0, 1)[..., None]
+            rouge[image.height // 3:] = 0
+            eteinte = np.stack([28 + r * 0.34, 20 + r * 0.24, 20 + r * 0.24], axis=2)
+            pixels[..., :3] = pixels[..., :3] * (1 - rouge) + eteinte * rouge
+            ecrire(Image.fromarray(pixels.astype(np.uint8), 'RGBA'), 'decoupes/feu.webp')
+
+
+def bacs() -> None:
+    """Le même cadre pour les quatre : la terre change, les planches ne bougent pas."""
+    grand = lire('jardin-bacs').resize((1536, 1536), Image.LANCZOS)
+    for rang, nom in enumerate(BACS):
+        x, y = rang % 2 * 768, rang // 2 * 768
+        ecrire(serrer(detourer(grand.crop((x, y, x + 768, y + 768)), False), 0).resize((640, 384), Image.LANCZOS), f'jardin/bac-{nom}.webp')
+
+
+def train() -> None:
+    grand = lire('train').resize((1536, 1536), Image.LANCZOS)
+    pleines = np.flatnonzero((np.asarray(grand.convert('L')) < 200).sum(axis=1) > 3)
+    rangees = np.split(pleines, np.flatnonzero(np.diff(pleines) > 12) + 1)
+    assert len(rangees) == 3, 'train : trois dessins attendus, l’un sous l’autre'
+    for nom, lignes in zip(TRAIN, rangees):
+        image = serrer(detourer(grand.crop((0, int(lignes[0]) - 14, 1536, int(lignes[-1]) + 14)), nom in AJOURES))
+        image.thumbnail((560, 560), Image.LANCZOS)
+        ecrire(image, f'decoupes/{nom}.webp')
+
+
 def main(voulus) -> None:
     voulu = lambda nom: not voulus or nom in voulus
     for nom, (chemin, taille) in PLEINES.items():
@@ -246,6 +289,13 @@ def main(voulus) -> None:
     for planche in PLATS:
         if voulu(planche):
             quatre_plats(planche)
+    for planche in QUARTS:
+        if voulu(planche):
+            quarts(planche)
+    if voulu('jardin-bacs'):
+        bacs()
+    if voulu('train'):
+        train()
     for nom in CARTES:
         if voulu(nom):
             ecrire(carte(nom), f'cartes/galeries/{nom}.webp')

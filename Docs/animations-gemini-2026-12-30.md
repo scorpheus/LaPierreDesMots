@@ -1,6 +1,6 @@
 # Animations des amis par Gemini
 
-30 décembre 2026. **Dans le jeu pour cinq amis sur six.** Le parent : « d'avoir des prompts qui permettent d'avoir les sprite sheets
+30 décembre 2026. **Dans le jeu pour les six amis.** Le parent : « d'avoir des prompts qui permettent d'avoir les sprite sheets
 ou ce qu'il faut dans le retour d'une seule image ». La recette A (planche déjà posée, fond magenta) a réussi du premier coup :
 seize poses sans chevauchement, attente stable au pixel près. La recette B n'a pas été essayée, elle n'est plus utile.
 Page de travail (privée) : https://claude.ai/artifact/51jwXWWaMjfWfsVzXUzFBi — source `bac-a-sable/animations-2026-12-30/page/`.
@@ -19,8 +19,8 @@ Page de travail (privée) : https://claude.ai/artifact/51jwXWWaMjfWfsVzXUzFBi �
 - Petites bêtes : papillon, bourdon et escargot au jardin. La coccinelle est découpée, pas encore posée.
 - Effets : plouf et vapeur au chaudron, nuage et étoiles quand un plat sort. Rien ne passe sur un texte à lire.
 - `gobi-mange` montre la crête de cristaux : elle sert aux stades « crete » et « couronne » seulement.
-- **Nénu n'est pas animé** : sa planche montre une autre grenouille, plus large (le parent : « en effet, nénu a l'air plus large »).
-  Prompt corrigé ci-dessous. À la réception : le remettre dans `AMIS` et relancer le script.
+- **Nénu** : sa première planche montrait une autre grenouille, plus large (le parent : « en effet, nénu a l'air plus large »). Le prompt
+  corrigé, ci-dessous, a donné la bonne du premier coup. Les bulles de son portrait ne comptent pas dans sa largeur (`A_COTE`).
 
 ## Comment refaire
 

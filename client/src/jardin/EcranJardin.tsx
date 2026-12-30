@@ -4,15 +4,16 @@
  * Toucher une parcelle fait le geste qu'elle attend, montré dans sa bulle ; seule la graine se choisit.
  * Les outils du bas montrent où ils servent, sans rien faire à la place de l'enfant. Rien ne meurt.
  */
-import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import type { Profil } from '@pierre/partage';
 import { DUREE_STADE_MIN, type CodeEspece, type CodeGesteJardin, type EtatJardin, type EtatParcelle, type PortApiJardin } from '@pierre/partage/jardin';
 import { ROLE_QUESTION } from '../activite/Question.js';
-import { apiJardin } from '../api/client.js';
+import { apiJardin, urlAsset } from '../api/client.js';
 import { EnteteActivite } from '../composants/activite/EnteteActivite.js';
 import { useEtatJeu, useServices } from '../etat/services.js';
 import { TexteColore } from '../lecture/TexteColore.js';
 import { DecorJardin } from './Decor.js';
+import { TERRES, imageBac } from './images.js';
 import { Outil } from './outils.js';
 import { AllerJouer, ChoixDesGraines, PanierDesRecoltes } from './Panneaux.js';
 import { Parcelle, type EffetParcelle } from './Parcelle.js';
@@ -48,6 +49,8 @@ export function EcranJardin({ profil, api = apiJardin, surRetour, surJouer, surC
   const [panneau, fixerPanneau] = useState<PanneauOuvert | null>(null);
   const [nouvelle, fixerNouvelle] = useState<CodeEspece | null>(null);
   const tour = useRef(0);
+  // Un coup de bêche change la terre d'un coup : les quatre images sont là avant.
+  useEffect(() => { for (const terre of TERRES) new Image().src = urlAsset(imageBac(terre)); }, []);
 
   const montrer = useCallback((parcelle: number, type: EffetParcelle['type'], espece: CodeEspece | null): void => {
     tour.current += 1;

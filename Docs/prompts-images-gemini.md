@@ -932,10 +932,10 @@ Quand il goûte un plat. Image à joindre : `ami-braise`.
 Exactly the same character as in the attached picture: same face, same colours, same proportions, same clothes and accessories, same drawing style. The character is sitting or standing and eating happily from a small wooden bowl held close to the mouth, with a wooden spoon in the other hand or paw, cheeks round and full, eyes half closed with pleasure, a tiny drop of soup on the chin. The bowl is seen from the side, so that the food inside is hidden. The whole character is visible from head to feet, with a wide empty margin on every side, and nothing else in the picture: no table, no ground, no shadow. Plain pure white background. Portrait format 2:3. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
 ```
 
-# Demandées le 30 décembre au soir (8 images)
+# Demandées le 30 décembre au soir (8 images), reçues et dans le jeu
 
-Le parent : « s'il y a besoin d'autres images il faut les noter ». Relevé dans le code : ce sont les dessins faits au trait par
-le programme (`Parcelle.tsx`, `gravures.tsx`, `DessinsTraces.tsx`, `Locomotive.tsx`, `tri/dessins.tsx`). Le jeu marche sans elles.
+Le parent : « s'il y a besoin d'autres images il faut les noter ». Elles remplacent des dessins faits au trait par le programme.
+`scripts/images/preparer-images-gemini.py` coupe chaque planche (`QUARTS`, `BACS`, `TRAIN`).
 La planche de Nénu est à part : [les animations](animations-gemini-2026-12-30.md). Restent dessinés par le code, exprès : la route,
 l'eau, les ondes, les confettis, la lumière (ils s'étirent ou bougent), les livres du tri et les scènes de maths (ils changent de couleur ou de nombre).
 

@@ -1,8 +1,10 @@
 /**
- * Les petites choses dessinées du tri (T88) : aucune image du dépôt ne les donne. Des formes simples,
+ * Les petites choses dessinées du tri (T88) : des formes simples,
  * au trait de l'encre du jeu. Décor pur : rien ici ne se lit ni ne se touche.
  */
 import type { ReactElement } from 'react';
+
+import { urlAsset } from '../../api/client.js';
 
 const ENCRE = '#1B2440';
 interface Dessin { readonly corps: string; readonly teinte: string }
@@ -38,30 +40,11 @@ export function LivreRange({ rang }: { readonly rang: number }): ReactElement {
   );
 }
 
-const CAISSES: readonly [string, ...string[]] = ['#D49A4E', '#B9793A', '#E0B060'];
-
+/** La caisse et le wagon sont peints. Une caisse sur trois est plus claire ou plus foncée : le tas se compte. */
 export function Caisse({ rang }: { readonly rang: number }): ReactElement {
-  return (
-    <svg viewBox="0 0 40 34" aria-hidden="true">
-      <rect x="1.5" y="1.5" width="37" height="31" rx="3" fill={au(CAISSES, rang)} stroke={ENCRE} strokeWidth="2.4" />
-      <path d="M2 11h36M2 23h36M9 2v30M31 2v30" stroke={ENCRE} strokeOpacity="0.55" strokeWidth="1.8" />
-    </svg>
-  );
+  return <img src={urlAsset('assets/decoupes/caisse.webp')} alt="" draggable={false} data-teinte={String(rang % 3)} />;
 }
 
 export function Wagon(): ReactElement {
-  return (
-    <svg viewBox="0 0 200 108" aria-hidden="true">
-      <path d="M0 76h16M184 76h16" stroke={ENCRE} strokeWidth="7" strokeLinecap="round" />
-      <path d="M8 10h184l-15 72H23Z" fill="#8C6B52" stroke={ENCRE} strokeWidth="4" strokeLinejoin="round" />
-      <path d="M13 34h174M18 58h164" stroke={ENCRE} strokeOpacity="0.45" strokeWidth="2.5" />
-      <path d="M4 6h192v12H4Z M46 18l9 64M154 18l-9 64" fill="#6E7F99" stroke={ENCRE} strokeWidth="4" strokeLinejoin="round" />
-      {[52, 148].map((x) => (
-        <g key={x}>
-          <circle cx={x} cy="88" r="17" fill="#6E7F99" stroke={ENCRE} strokeWidth="4" />
-          <circle cx={x} cy="88" r="5" fill={ENCRE} />
-        </g>
-      ))}
-    </svg>
-  );
+  return <img src={urlAsset('assets/decoupes/wagon.webp')} alt="" draggable={false} />;
 }

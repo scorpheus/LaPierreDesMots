@@ -30,7 +30,7 @@ describe('les gestes peints', () => {
     }
   });
 
-  it('Nénu ne bouge pas : sa planche montrait une autre grenouille', () => { expect(saitBouger('nenu')).toBe(false); });
+  it('les six amis bougent', () => { expect(Object.keys(BANDES).sort()).toEqual(['braise', 'bulle', 'filou', 'nenu', 'plume', 'roc']); });
 
   it.each(Object.entries(TAILLES))('%s : la bande a la taille écrite', (nom, [largeur, hauteur]) => {
     const dossier = existsSync(fichier(`assets/effets/${nom}.webp`)) ? 'effets' : 'betes';

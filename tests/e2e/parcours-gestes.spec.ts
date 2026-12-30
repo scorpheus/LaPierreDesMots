@@ -1,6 +1,6 @@
 /**
  * T55 : les amis peints bougent (planches du parent, 30 déc. 2026). La pose se pose exactement sur le portrait, le
- * geste répond à ce qui arrive, et rien ne bouge quand les animations sont calmes. Nénu n'a pas encore sa planche.
+ * geste répond à ce qui arrive, et rien ne bouge quand les animations sont calmes.
  */
 import { readFileSync } from 'node:fs';
 import type { Locator, Page } from '@playwright/test';
@@ -56,12 +56,11 @@ for (const [nom, width, height] of [['paysage', 1280, 800], ['portrait', 800, 11
     await choisirLeProfil(page, `gestes ${nom}`);
     await page.locator('[data-vers="campement"]').click();
     const amis = page.locator('[data-ecran="campement"] .compagnon-sprite[data-bouge="oui"]');
-    await expect(amis).toHaveCount(5);
+    await expect(amis).toHaveCount(6);
     for (const ami of await amis.all()) {
       expect(await ecart(ami), await ami.getAttribute('data-compagnon-sprite') ?? '').toBeLessThanOrEqual(1);
       expect(await joue(ami)).toBe('geste-attend');
     }
-    await expect(page.locator('[data-compagnon="nenu"] .geste'), 'Nénu garde son portrait').toHaveCount(0);
     await photo(page, `campement-${nom}`);
 
     await page.locator('[data-compagnon="filou"]').click();
@@ -133,7 +132,7 @@ test('gestes : animations calmes, chacun garde sa pose et l’ami de la fiche n�
   await page.evaluate(() => { (window as unknown as FenetreTest).__test.sauterAnimations(); });
   await expect(page.locator('html')).toHaveAttribute('data-animations', 'desactivees');
   const amis = page.locator('[data-ecran="campement"] .compagnon-sprite[data-bouge="oui"]');
-  await expect(amis).toHaveCount(5);
+  await expect(amis).toHaveCount(6);
   for (const ami of await amis.all()) expect(await joue(ami)).toBe('none');
   await page.locator('[data-compagnon="roc"]').click();
   await expect(page.locator('[data-fiche-compagnon="roc"] .geste[data-geste="attend"]')).toHaveCount(1);

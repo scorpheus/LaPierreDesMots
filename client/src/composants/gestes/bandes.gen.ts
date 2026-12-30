@@ -7,6 +7,7 @@ export const BANDES = {
   plume: { portrait: [432, 589], pose: [-45.7, -43.3, 500.1, 617.0] },
   bulle: { portrait: [454, 598], pose: [-7.9, -35.5, 547.0, 636.2] },
   braise: { portrait: [503, 600], pose: [-4.2, -29.6, 530.1, 622.8] },
+  nenu: { portrait: [401, 600], pose: [-79.0, -30.6, 520.9, 623.9] },
 } as const;
 
 /** La taille d’une pose, pour les effets et les petites bêtes. */
