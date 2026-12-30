@@ -1,7 +1,7 @@
 # Maths : le programme de CE1 face au jeu (30 déc. 2026)
 
 **Accord du parent le 30 décembre (« Donc très bien, t'as mon go, tu peux y aller »). Construit dans le jeu le même
-jour (T94 à T96), pas encore publié.** Ce qui a été construit est à la fin.
+jour (T94 à T96), en ligne le soir même.** Ce qui a été construit est à la fin.
 
 Demande du parent (début de phrase perdu) : « on programme de CE1 de cette année, voire début CE2, et de voir du
 côté géométrie, mathématiques, si d'autres trucs qu'on a oubliés, qu'il faudrait rajouter ou pas, si on a tout bon

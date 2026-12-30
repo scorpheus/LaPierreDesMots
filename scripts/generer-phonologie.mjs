@@ -310,7 +310,7 @@ export const MOTS_DES_CHEMINS_MATHS = Object.freeze([
  *
  * Le parent demande les temps qui manquent au programme de CE1 (« pour le français, je suis tout à fait
  * d'accord, faut rajouter »). Seulement les formes d'être, d'avoir, de jouer, danser et marcher que les
- * sept exercices emploient, et les trois mots qui disent quand. À relire par le parent avant publication.
+ * sept exercices emploient, et les trois mots qui disent quand. Acceptées par le parent (« ça me va »).
  */
 export const MOTS_DE_CONJUGAISON = Object.freeze([
   'hier', 'aujourd', 'hui', 'demain', 'j’',

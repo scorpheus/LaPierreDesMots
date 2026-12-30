@@ -5,13 +5,16 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 
 ## Décision et demande active
 
-**30 décembre — le programme de CE1 en entier (T94, T95, T96), pas encore publié.** Une seule plaque de consigne dans
+**30 décembre — le programme de CE1 en entier (T94, T95, T96), en ligne.** Source `be791e1`, version `cc93c9f4864a4d3c`,
+mode direct, vérifiée sur le vrai site. Une seule plaque de consigne dans
 tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
 [la proposition devenue construction](maths-programme-ce1-proposition-2026-12-30.md).
 - [x] plaque de consigne (`101a3b0`) ;
 - [x] neuf lieux et quinze chemins (`a955b3b`), base en version 18 ;
 - [x] sept exercices de conjugaison, 139 exercices ;
-- [ ] le parent relit les formes de verbes (`MOTS_DE_CONJUGAISON`) et les phrases, puis publication avec son accord ;
+- [x] accord du parent sur les mots ajoutés et les phrases, et sur la publication (« Mais ça me va, mais tu peux publish aussi ») ;
+- [ ] vérification complète, différée par le mode direct ;
+- [ ] retours du parent après essai ;
 - [ ] trois décors à peindre (`besoins-images.md` § 6).
 
 **24 décembre — les 55 images du parent dans le jeu, et les exercices au même style (T86).** Originaux dans
