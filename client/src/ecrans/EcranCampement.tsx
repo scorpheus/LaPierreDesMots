@@ -16,8 +16,7 @@ import { GOBI_SEUL, lireCompagnonMemorise, memoriserCompagnon } from '../etat/co
 import { useEtatJeu, useMagasin } from '../etat/services.js';
 import { EntreeJardin } from '../jardin/EntreeJardin.js';
 import { dessinDuButin } from '../monde/Butin.js';
-import { DessinChevalet } from '../monde/campement/Chevalet.js';
-import { PANCARTES, PLACE_AMI, PLACE_CHEVALET, PLACE_GOBI, PLACE_OBJET } from '../monde/campement/decor.js';
+import { IMAGE_CHEVALET, PANCARTES, PLACE_AMI, PLACE_CHEVALET, PLACE_GOBI, PLACE_OBJET } from '../monde/campement/decor.js';
 import type { Pancarte } from '../monde/campement/decor.js';
 import { FicheAmi } from '../monde/campement/FicheAmi.js';
 import { SceneCampement } from '../monde/campement/SceneCampement.js';
@@ -152,7 +151,7 @@ export function EcranCampement({
         {surOuvrirChevalet === undefined ? null : (
           <div data-chevalet="oui">
             <button type="button" className="cible campement-ami campement-chevalet" data-chevalet-entree="oui" onClick={surOuvrirChevalet} style={mesuresDePlace(PLACE_CHEVALET)}>
-              <DessinChevalet /><b>Le chevalet</b>
+              <img src={urlAsset(IMAGE_CHEVALET)} alt="" draggable={false} /><b>Le chevalet</b>
             </button>
           </div>
         )}
@@ -167,12 +166,12 @@ export function EcranCampement({
               src={urlAsset(dessinDuButin(String(objet.code)).asset)} alt={objet.libelle} draggable={false} style={mesuresDePlace(place)} />
           );
         })}
-        {amis.map((ami) => {
+        {amis.map((ami, rang) => {
           const place = PLACE_AMI[String(ami.code)];
           return place === undefined ? null : (
             <button key={String(ami.code)} type="button" className="cible campement-ami" data-compagnon={String(ami.code)}
               data-avec={ami === avec ? 'oui' : 'non'} onClick={() => { fixerAmiRegarde(ami); }} style={mesuresDePlace(place)}>
-              <SpriteCompagnon code={ami.code} assetStatique={String(ami.asset)} pouvoir={pouvoirs[ami.code]} />
+              <SpriteCompagnon code={ami.code} assetStatique={String(ami.asset)} pouvoir={pouvoirs[ami.code]} geste="attend" rang={rang} />
               <b>{ami.libelle}</b>
             </button>
           );

@@ -112,7 +112,7 @@
 .campement-objet { block-size: calc(var(--h) * var(--u)); inline-size: auto; pointer-events: none; }
 .campement-ami { display: grid; justify-items: center; align-content: end; gap: 0; }
 .campement-ami img { display: block; block-size: calc(var(--h) * var(--u)); inline-size: auto; max-inline-size: none; }
-.campement-chevalet > svg { display: block; block-size: calc(var(--h) * var(--u)); inline-size: auto; filter: drop-shadow(0 calc(3 * var(--u)) calc(3 * var(--u)) #24401c66); }
+.campement-chevalet > img { filter: drop-shadow(0 calc(3 * var(--u)) calc(3 * var(--u)) #24401c66); }
 .campement-ami .compagnon-sprite { display: block; inline-size: auto; block-size: auto; }
 .campement-ami--gobi > [data-gobi-chargement] { block-size: calc(var(--h) * var(--u)); }
 .campement-ami > b {

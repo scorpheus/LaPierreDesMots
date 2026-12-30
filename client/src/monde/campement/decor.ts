@@ -11,6 +11,9 @@ export const IMAGE_CAMPEMENT_DEBOUT = 'assets/campement/campement-debout.webp';
 export const IMAGE_MARMITE_COUCHE = 'assets/campement/marmite-couche.webp';
 export const IMAGE_MARMITE_DEBOUT = 'assets/campement/marmite-debout.webp';
 
+/** Le chevalet peint du parent, un dessin commencé dessus. */
+export const IMAGE_CHEVALET = 'assets/campement/chevalet.webp';
+
 export const REPERE_COUCHE = [1586, 992] as const;
 export const REPERE_DEBOUT = [1000, 1600] as const;
 

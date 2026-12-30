@@ -43,6 +43,9 @@
   background: color-mix(in srgb, var(--soleil) 17%, transparent);
 }
 
+/* Le cadre de l'ami a la taille de son dessin : ses poses se posent dessus. */
+.recompense-gobi .compagnon-sprite { inline-size: min(100%, 300px); block-size: auto; }
+
 .recompense-gobi img {
   position: relative;
   inline-size: min(100%, 300px);

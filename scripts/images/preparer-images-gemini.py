@@ -32,6 +32,8 @@ PLEINES = {
     'campement-debout': ('campement/campement-debout.webp', (1280, 2048)),
     'coffre-dedans': ('coffre/coffre-dedans.webp', (1536, 1536)),
     'jardin-campement': ('jardin/jardin-campement.webp', (2496, 1664)),
+    'coin-cuisine-couche': ('cuisine/coin-couche.webp', (2048, 1280)),
+    'coin-cuisine-debout': ('cuisine/coin-debout.webp', (1280, 2048)),
     'chemin-formes': ('mathematiques/chemins/formes.webp', (1536, 864)),
     'chemin-village': ('mathematiques/chemins/village.webp', (1536, 864)),
     'chemin-histoires': ('mathematiques/chemins/histoires.webp', (1536, 864)),
@@ -48,11 +50,22 @@ MOTS = ('bol', 'poule', 'noix', 'dos', 'barbe', 'tortue', 'moulin', 'papier', 'l
         'moustique', 'mouton', 'savon', 'agneau', 'chemin', 'moto', 'velo', 'tele', 'danse', 'soleil', 'ballon', 'parapluie')
 # Cartes du jeu des paires, sur leur papier blanc (E23). « pain » existait : `cartes/marais/pain.png`.
 CARTES = ('bain', 'boule', 'poule', 'bol', 'pot')
+# La cuisine (30 déc. 2026) : un objet, son fichier, son plus grand côté.
+CUISINE = {'chevalet': ('campement/chevalet', 640), 'chaudron-cuisine': ('cuisine/chaudron', 1000), 'cuillere': ('cuisine/cuillere', 760),
+           'fiole-vide': ('cuisine/fiole', 460), **{f'{ami}-mange': (f'cuisine/mange/{ami}', 720) for ami in
+                                                    ('gobi', 'filou', 'roc', 'plume', 'bulle', 'nenu', 'braise')}}
+# Le gris du liquide devient blanc : le jeu y pose la couleur de la soupe ou de la potion (gris peint, boîte dans l'image reçue).
+LIQUIDES = {'chaudron-cuisine': (206, (490, 610, 1560, 840)), 'fiole-vide': (223, (660, 1030, 1380, 1520))}
+# Quatre plats par planche, de gauche à droite puis de haut en bas : le code de la recette.
+PLATS = {'plats-1': ('radis-radis', 'carotte-carotte', 'salade-salade', 'tomate-tomate'),
+         'plats-2': ('citrouille-citrouille', 'radis-carotte', 'radis-salade', 'radis-tomate'),
+         'plats-3': ('radis-citrouille', 'carotte-salade', 'carotte-tomate', 'carotte-citrouille'),
+         'plats-4': ('salade-tomate', 'salade-citrouille', 'tomate-citrouille', 'bol-fini')}
 # On voit le fond à travers : l'anse, l'anneau de la clé, les pieds de la table.
 AJOURES = {'jardin-outil-arroser', 'jardin-outil-recolter', 'cle-rouge', 'chat-gris-table', 'jardin-tomate', 'arbres-automne',
            'jardin-tulipe', 'jardin-carotte', 'jardin-citrouille', 'jardin-tournesol', 'objet-carotte', 'jardin-radis',
            'objet-tulipe', 'objet-tournesol', 'objet-tomate', 'noix-champignons', 'nid-feuilles', 'voiture-jaune-gare',
-           'tele', 'velo', 'moto', 'moustique', 'moulin', 'danse', 'sirene', 'soleil'}
+           'chevalet', 'chaudron-cuisine', 'cuillere', 'braise-mange', 'nenu-mange', 'tele', 'velo', 'moto', 'moustique', 'moulin', 'danse', 'sirene', 'soleil'}
 
 
 def lire(nom: str) -> Image.Image:
@@ -140,6 +153,11 @@ def serrer(image: Image.Image, marge: int = 6) -> Image.Image:
 
 def objet(nom: str, cote: int) -> Image.Image:
     grand = lire(nom)
+    if nom in LIQUIDES:
+        gris, boite = LIQUIDES[nom]
+        zone = np.asarray(grand.crop(boite), dtype=np.float32)
+        plat = np.abs(zone - gris).max(axis=2, keepdims=True) < 16
+        grand.paste(Image.fromarray(np.where(plat, np.clip(zone * 245 / gris, 0, 245), zone).astype(np.uint8)), boite[:2])
     grand.thumbnail((1024, 1024), Image.LANCZOS)
     image = serrer(detourer(grand, nom in AJOURES))
     image.thumbnail((cote, cote), Image.LANCZOS)
@@ -192,6 +210,15 @@ def trois_ages(plante: str) -> None:
         ecrire(toile, f'jardin/{plante}-{rang}.webp')
 
 
+def quatre_plats(planche: str) -> None:
+    grand = lire(planche).resize((1536, 1536), Image.LANCZOS)
+    for rang, code in enumerate(PLATS[planche]):
+        x, y = rang % 2 * 768, rang // 2 * 768
+        plat = serrer(detourer(grand.crop((x, y, x + 768, y + 768)), False))
+        plat.thumbnail((480, 480), Image.LANCZOS)
+        ecrire(plat, f'cuisine/plats/{code}.webp')
+
+
 def main(voulus) -> None:
     voulu = lambda nom: not voulus or nom in voulus
     for nom, (chemin, taille) in PLEINES.items():
@@ -213,6 +240,12 @@ def main(voulus) -> None:
     for nom in OUTILS:
         if voulu(f'jardin-outil-{nom}'):
             ecrire(au_carre(objet(f'jardin-outil-{nom}', 320)), f'jardin/outil-{nom}.webp')
+    for nom, (chemin, cote) in CUISINE.items():
+        if voulu(nom):
+            ecrire(objet(nom, cote), f'{chemin}.webp')
+    for planche in PLATS:
+        if voulu(planche):
+            quatre_plats(planche)
     for nom in CARTES:
         if voulu(nom):
             ecrire(carte(nom), f'cartes/galeries/{nom}.webp')

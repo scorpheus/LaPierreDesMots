@@ -4,6 +4,7 @@
  */
 import { useRef, useState, type CSSProperties, type PointerEvent, type ReactElement } from 'react';
 import type { CodeEspece } from '@pierre/partage/jardin';
+import { Vignette } from '../composants/gestes/Gestes.js';
 import { CADRE_CHAUDRON, DessinChaudron, DessinCuillere, Ingredient, TOUR_CUILLERE } from './dessins.js';
 import { UN_INGREDIENT } from './textes.js';
 
@@ -56,6 +57,7 @@ export function Chaudron({ flottants, couleur, tours, pret, surReprendre, surTou
     <div ref={cadre} className="chaudron" data-pret={pret ? 'oui' : 'non'} data-tours={String(tours)}
       onPointerDown={prendre} onPointerMove={tourner} onPointerUp={lacher} onPointerCancel={lacher}>
       <DessinChaudron couleur={couleur} vif={flottants.length > 0} />
+      {pret ? null : <Vignette nom="vapeur" className="chaudron-vapeur" />}
       {[0, 1].map((rang) => {
         const f = flottants[rang];
         return f === undefined ? <span key={`libre-${String(rang)}`} className={`chaudron-place chaudron-place--${String(rang)}`} aria-hidden="true" />
@@ -64,7 +66,7 @@ export function Chaudron({ flottants, couleur, tours, pret, surReprendre, surTou
               aria-label={`Reprendre ${UN_INGREDIENT[f.espece]}`} onClick={() => { if (!dejaTourne.current) surReprendre(f.cle); }}
               style={{ '--dx': `${String(Math.round(f.depart[0]))}px`, '--dy': `${String(Math.round(f.depart[1]))}px` } as CSSProperties}>
               <span className="chaudron-saut"><Ingredient espece={f.espece} /></span>
-              <i className="chaudron-plouf" aria-hidden="true" />
+              <Vignette nom="plouf" className="chaudron-plouf" />
             </button>
           );
       })}

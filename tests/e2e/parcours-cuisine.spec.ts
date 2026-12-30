@@ -152,7 +152,11 @@ for (const format of FORMATS) {
     await page.locator('[data-encore]').tap();
 
     await cuisiner('radis', 'tomate');
-    await donner('roc');
+    // Roc mange sur ses propres poses, puis fait sa grimace.
+    await page.locator('[data-convive="roc"]').tap();
+    await expect(page.locator('[data-humeur="mange"] [data-bouge="oui"] .geste[data-geste="mange"]')).toHaveCount(1);
+    if (DOSSIER !== undefined) await page.screenshot({ path: `${DOSSIER}/${format.nom}-4-mange.png` });
+    await expect(page.locator('[data-humeur="grimace"] [data-bouge="oui"] .geste[data-geste="grimace"]')).toHaveCount(1);
     await etat('5-grimace');
     await page.locator('[data-encore]').tap();
 

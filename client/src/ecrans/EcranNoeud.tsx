@@ -611,6 +611,7 @@ export function EcranNoeud(): ReactElement {
         // T81 : pendant l'explication, la bulle garde sa place pour la phrase (elle était coupée debout).
         personnages={explication === null ? personnages : []}
         explication={explication}
+        reussites={serie}
         stade={requeteMonde.data?.gobi.stade ?? null}
       />
     </main>

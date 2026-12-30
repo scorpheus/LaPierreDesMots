@@ -28,25 +28,23 @@ export const TEINTES: Readonly<Record<CodeEspece, string>> = {
   salade: '#86c64c', tournesol: '#ffcd45', tomate: '#e34d38', citrouille: '#eb9d35',
 };
 
-export type FormePlat = 'soupe' | 'puree' | 'assiette' | 'gateau';
-interface Mine { readonly nom: string; readonly couleur: string; readonly forme?: FormePlat }
-/** `forme` : pour les plats. Une potion est toujours dans sa fiole. */
+interface Mine { readonly nom: string; readonly couleur: string }
 const MINES: Readonly<Record<string, Mine>> = {
-  'radis-radis': { nom: 'Les radis qui croquent', couleur: '#f6b9cf', forme: 'assiette' },
-  'carotte-carotte': { nom: 'La purée de carottes', couleur: '#f79c3f', forme: 'puree' },
-  'tomate-tomate': { nom: 'La soupe de tomates', couleur: '#df4a34', forme: 'soupe' },
-  'citrouille-citrouille': { nom: 'Le gâteau de citrouille', couleur: '#e99a38', forme: 'gateau' },
-  'radis-carotte': { nom: 'La soupe rose', couleur: '#f39a98', forme: 'soupe' },
-  'radis-salade': { nom: 'La salade du jardin', couleur: '#a9d873', forme: 'assiette' },
-  'carotte-salade': { nom: 'Le repas du lapin', couleur: '#cfe08a', forme: 'assiette' },
-  'carotte-tomate': { nom: 'La soupe du soleil', couleur: '#f6862f', forme: 'soupe' },
-  'carotte-citrouille': { nom: 'La crème orange', couleur: '#f8b455', forme: 'puree' },
-  'salade-tomate': { nom: 'La salade de tomates', couleur: '#d5e59a', forme: 'assiette' },
-  'salade-salade': { nom: 'La bouillie de crapaud', couleur: '#7ea83a', forme: 'puree' },
-  'radis-tomate': { nom: 'La sauce qui pique', couleur: '#d92f27', forme: 'soupe' },
-  'radis-citrouille': { nom: 'La purée de chaussette', couleur: '#b39a78', forme: 'puree' },
-  'salade-citrouille': { nom: 'La soupe de boue', couleur: '#8a7244', forme: 'soupe' },
-  'tomate-citrouille': { nom: 'La soupe à bulles', couleur: '#ea7145', forme: 'soupe' },
+  'radis-radis': { nom: 'Les radis qui croquent', couleur: '#f6b9cf' },
+  'carotte-carotte': { nom: 'La purée de carottes', couleur: '#f79c3f' },
+  'tomate-tomate': { nom: 'La soupe de tomates', couleur: '#df4a34' },
+  'citrouille-citrouille': { nom: 'Le gâteau de citrouille', couleur: '#e99a38' },
+  'radis-carotte': { nom: 'La soupe rose', couleur: '#f39a98' },
+  'radis-salade': { nom: 'La salade du jardin', couleur: '#a9d873' },
+  'carotte-salade': { nom: 'Le repas du lapin', couleur: '#cfe08a' },
+  'carotte-tomate': { nom: 'La soupe du soleil', couleur: '#f6862f' },
+  'carotte-citrouille': { nom: 'La crème orange', couleur: '#f8b455' },
+  'salade-tomate': { nom: 'La salade de tomates', couleur: '#d5e59a' },
+  'salade-salade': { nom: 'La bouillie de crapaud', couleur: '#7ea83a' },
+  'radis-tomate': { nom: 'La sauce qui pique', couleur: '#d92f27' },
+  'radis-citrouille': { nom: 'La purée de chaussette', couleur: '#b39a78' },
+  'salade-citrouille': { nom: 'La soupe de boue', couleur: '#8a7244' },
+  'tomate-citrouille': { nom: 'La soupe à bulles', couleur: '#ea7145' },
   'tulipe-tulipe': { nom: 'La potion de fête', couleur: '#ff5f9e' },
   'marguerite-marguerite': { nom: 'La potion de neige', couleur: '#8adcff' },
   'tournesol-tournesol': { nom: 'La potion de lumière', couleur: '#ffdb4d' },

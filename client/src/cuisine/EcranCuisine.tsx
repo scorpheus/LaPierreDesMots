@@ -15,7 +15,6 @@ import { EnteteActivite } from '../composants/activite/EnteteActivite.js';
 import { CLE_CUISINE, parConvive, type Pouvoirs } from '../composants/pouvoirs/use-pouvoirs.js';
 import { useEtatJeu, useServices } from '../etat/services.js';
 import { TexteColore } from '../lecture/TexteColore.js';
-import { IMAGE_CAMPEMENT_COUCHE } from '../monde/campement/decor.js';
 import { Chaudron, type Flottant } from './Chaudron.js';
 import { DessinEtagere, DessinLivre, Ingredient } from './dessins.js';
 import { Etagere, Gouter, Livre, Servir, type Convive, type Tablee } from './Panneaux.js';
@@ -114,7 +113,12 @@ export function EcranCuisine({ profil, api = apiCuisine, monde: mondeInjecte = n
 
   return (
     <main className="ecran-cuisine" data-ecran="cuisine" data-vue={vue.nom} data-animations={calme ? 'calmes' : 'vives'} aria-busy={(etat === null && probleme === null) || occupee ? 'true' : undefined}>
-      <div className="cuisine-decor" aria-hidden="true"><div style={{ backgroundImage: `url("${urlAsset(IMAGE_CAMPEMENT_COUCHE)}")` }} />{calme ? null : <><i /><i /><i /><i /><i /></>}</div>
+      <div className="cuisine-decor" aria-hidden="true">
+        <picture>
+          <source media="(orientation: portrait)" srcSet={urlAsset('assets/cuisine/coin-debout.webp')} />
+          <img src={urlAsset('assets/cuisine/coin-couche.webp')} alt="" draggable={false} />
+        </picture>
+        {calme ? null : <><i /><i /><i /><i /><i /></>}</div>
       <EnteteActivite className="cuisine-entete" destination="campement" libelleRetour="Le campement" nomRetour="← Le campement" surRetour={surRetour}>
         <h1 className="lecture-accessible">La cuisine</h1>
         {consigne === '' ? null : <p className="activite-consigne-texte" aria-live="polite" {...ROLE_QUESTION}><TexteColore texte={consigne} /></p>}

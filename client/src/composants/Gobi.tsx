@@ -79,6 +79,7 @@ import { BoutonEcouter } from './BoutonEcouter.js';
 import { TexteColore } from '../lecture/TexteColore.js';
 import { urlAsset } from '../api/client.js';
 import type { CodeEffet } from '@pierre/partage/cuisine';
+import { AmiQuiAide } from './gestes/Gestes.js';
 import { CouchesDePouvoir } from './pouvoirs/CouchesDePouvoir.js';
 import { GOBI_VUE } from './gobi-dessin.gen.js';
 import type { PersonnageCite } from '../monde/personnages-cites.js';
@@ -127,6 +128,8 @@ export interface ProprietesGobi {
   readonly personnages?: readonly PersonnageCite[];
   /** T81 : ce qu'il faut regarder après une erreur. Passe devant l'aide tant que l'enfant n'a pas repris. */
   readonly explication?: string | null;
+  /** Les bonnes réponses de suite : le compagnon saute de joie quand le nombre monte (T55). */
+  readonly reussites?: number;
   /** L'un des 5 états de l'addendum § A.2. */
   readonly animation?: EtatAnimationGobi;
   /** Taille du dessin, en pixels. 64 dans la bulle d'aide, davantage au campement. */
@@ -254,6 +257,7 @@ export function Gobi({
   compagnon = null,
   personnages = [],
   explication = null,
+  reussites = 0,
   animation: animationDemandee = 'repos',
   taille = 64
 }: ProprietesGobi): ReactElement {
@@ -336,9 +340,7 @@ export function Gobi({
       {compagnon === null ? (
         dessinDeGobi
       ) : (
-        <span className="compagnon-portrait compagnon-portrait--aide" data-aideur={compagnon.code}>
-          <img src={urlAsset(compagnon.asset)} alt="" draggable={false} />
-        </span>
+        <AmiQuiAide code={compagnon.code} asset={String(compagnon.asset)} reussites={reussites} parle={aide !== null || explication !== null} />
       )}
 
       <div

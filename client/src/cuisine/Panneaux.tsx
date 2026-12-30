@@ -6,18 +6,26 @@ import type { CodeEspece } from '@pierre/partage/jardin';
 import { PortraitDeGobi, type StadeAffiche } from '../composants/Gobi.js';
 import { Panneau } from '../composants/Panneau.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
+import { Vignette, saitBouger, type Geste } from '../composants/gestes/Gestes.js';
+import { urlAsset } from '../api/client.js';
 import type { Pouvoirs } from '../composants/pouvoirs/use-pouvoirs.js';
 import { TexteColore } from '../lecture/TexteColore.js';
-import { DessinRecette, Ingredient } from './dessins.js';
+import { DessinRecette, Ingredient, imageDuPlat } from './dessins.js';
 import { TEXTES_CUISINE, mineDe, phraseDeGout, questionDeGout } from './textes.js';
 
 export interface Convive { readonly code: CodeConvive; readonly nom: string; readonly ami: Compagnon | null }
 export interface Tablee { readonly convives: readonly Convive[]; readonly stadeGobi: StadeAffiche; readonly pouvoirs: Pouvoirs }
 
-function Portrait({ convive, tablee, pouvoir }: { readonly convive: Convive; readonly tablee: Tablee; readonly pouvoir: Pouvoirs[CodeConvive] }): ReactElement {
+function Portrait({ convive, tablee, pouvoir, geste }: { readonly convive: Convive; readonly tablee: Tablee; readonly pouvoir: Pouvoirs[CodeConvive]; readonly geste?: Geste | undefined }): ReactElement {
   return <span className="cuisine-portrait">{convive.ami === null ? <PortraitDeGobi stade={tablee.stadeGobi} pouvoir={pouvoir} />
-    : <SpriteCompagnon code={convive.ami.code} assetStatique={String(convive.ami.asset)} pouvoir={pouvoir} />}</span>;
+    : <SpriteCompagnon code={convive.ami.code} assetStatique={String(convive.ami.asset)} pouvoir={pouvoir} geste={geste} />}</span>;
 }
+/** L'ami peint pendant qu'il mange (images du parent, 30 déc. 2026). */
+export const imageQuiMange = (code: CodeConvive): string => `assets/cuisine/mange/${code}.webp`;
+/** Gobi y porte sa crête de cristaux : à un autre stade, il garde son portrait, il ne gagne ni ne perd rien. */
+const STADES_DE_L_IMAGE: readonly StadeAffiche[] = ['crete', 'couronne'];
+const GESTES = { mange: 'mange', miam: 'miam', grimace: 'grimace', fete: 'bravo' } as const satisfies Readonly<Record<string, Geste>>;
+
 const Coeur = (): ReactElement => <svg className="cuisine-coeur" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C3 14 1 10 2.500 6.500C4.500 2 10 2.500 12 6.500C14 2.500 19.500 2 21.500 6.500C23 10 21 14 12 21Z" fill="#ff5d8f" stroke="#1b2440" strokeWidth="1.800" /></svg>;
 
 /** Le plat est prêt : on le regarde, et on choisit qui le goûte. Fermer le pose sur l'étagère. */
@@ -32,8 +40,8 @@ export function Servir({ recette, nouvelle, tablee, preferesTrouves, surDonner, 
   return (
     <Panneau nom="servir" titre={mineDe(recette).nom} surFermer={surGarder} className="cuisine-servir">
       <div className="cuisine-plat" data-sorte={recette.sorte}>
-        <i className="cuisine-plat__rayons" aria-hidden="true" /><i className="cuisine-plat__nuage" aria-hidden="true" />
-        <DessinRecette recette={recette} />
+        <i className="cuisine-plat__rayons" aria-hidden="true" /><DessinRecette recette={recette} /><Vignette nom="nuage" className="cuisine-plat__nuage" />
+        {nouvelle ? <Vignette nom="etoiles" className="cuisine-plat__etoiles" /> : null}
         {nouvelle ? <b className="cuisine-nouvelle">Nouvelle recette !</b> : null}
       </div>
       <p className="cuisine-question"><TexteColore texte={questionDeGout(recette)} /></p>
@@ -68,10 +76,16 @@ export function Gouter({ recette, convive, tablee, avant, calme, surGoute, surFe
   const finir = (): void => { fixerFini(true); surGoute(); };
   const prefere = PLAT_PREFERE[convive.code] === recette.code;
   const humeur = !fini ? 'mange' : recette.effet !== null ? 'pouvoir' : prefere ? 'fete' : recette.sorte === 'drole' ? 'grimace' : 'miam';
+  const pouvoir = fini && recette.effet !== null ? recette.effet : avant;
+  // Qui n'a pas de planche, ou ne doit pas bouger, mange sur son image.
+  const surImage = pouvoir === undefined && recette.effet === null && (humeur === 'mange' || humeur === 'miam')
+    && (convive.ami === null ? STADES_DE_L_IMAGE.includes(tablee.stadeGobi) : calme || !saitBouger(convive.code));
   return (
     <Panneau nom="gouter" titre={mineDe(recette).nom} surFermer={surFermer} className="cuisine-gouter">
       <div className="cuisine-scene-gout" data-humeur={humeur} data-recette={recette.code}>
-        <Portrait key={fini ? 'apres' : 'avant'} convive={convive} tablee={tablee} pouvoir={fini && recette.effet !== null ? recette.effet : avant} />
+        {surImage ? <span className="cuisine-portrait"><img src={urlAsset(imageQuiMange(convive.code))} alt="" draggable={false} data-mange={convive.code} /></span>
+          : <Portrait key={recette.effet !== null && fini ? 'apres' : 'avant'} convive={convive} tablee={tablee} pouvoir={pouvoir}
+              geste={recette.effet !== null || humeur === 'pouvoir' ? undefined : GESTES[humeur]} />}
         {fini ? null : <span className="cuisine-bouchees" onAnimationEnd={(e) => { if (e.target === e.currentTarget) finir(); }}><DessinRecette recette={recette} /></span>}
         {humeur !== 'fete' && humeur !== 'miam' ? null : (
           <span className="cuisine-coeurs" aria-hidden="true">{COEURS.slice(0, prefere ? 5 : 2).map(([x, retard]) => <i key={x} style={{ left: `${String(x)}%`, animationDelay: `${String(retard)}ms` }}><Coeur /></i>)}</span>)}
@@ -93,6 +107,7 @@ export function Etagere({ etat, surPrendre, surFermer }: { readonly etat: EtatCu
   return (
     <Panneau nom="etagere" titre={pretes.length === 0 ? TEXTES_CUISINE.etagereVide : TEXTES_CUISINE.etagere} surFermer={surFermer} taille={pretes.length > 8 ? 'grand' : 'petit'}>
       <div className="cuisine-planches">
+        {pretes.length > 0 ? null : <img className="cuisine-bol-fini" src={urlAsset(imageDuPlat('bol-fini'))} alt="" draggable={false} />}
         {pretes.map((recette) => (
           <button key={recette.code} type="button" className="cible cuisine-pret" data-pret={recette.code} onClick={() => { surPrendre(recette); }}>
             <DessinRecette recette={recette} /><span><TexteColore texte={mineDe(recette).nom} /></span>
@@ -116,7 +131,7 @@ function Page({ recette, etat, tablee, surRefaire }: { readonly recette: Recette
       {recette.premier === null ? <b>{connue ? '✿' : '?'}</b> : connue ? <Ingredient espece={recette.premier} className={a(recette.premier, 1)} /> : <b>?</b>}
       <b>+</b><Ingredient espece={recette.second} className={a(recette.second, recette.premier === recette.second ? 2 : 1)} />
     </span>
-    {amateur === undefined ? null : <span className="cuisine-amateur"><Portrait convive={amateur} tablee={tablee} pouvoir={undefined} /><Coeur /></span>}
+    {amateur === undefined ? null : <span className="cuisine-amateur"><img src={urlAsset(imageQuiMange(amateur.code))} alt="" draggable={false} /><Coeur /></span>}
   </>;
   return connue && ingredients !== null
     ? <button type="button" className="cible cuisine-page" data-page={recette.code} data-connue="oui" aria-label={`${nom} : la refaire`} onClick={() => { surRefaire(ingredients); }}>{contenu}</button>

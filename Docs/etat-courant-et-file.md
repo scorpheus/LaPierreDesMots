@@ -15,10 +15,11 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] retours en séance : appui long (T99), effets des potions (T100), place des bonnes réponses en maths (T101) ;
 - [x] retours en ligne : version `52c1cf2ff0c74ffe`, source `dff93b7` ;
 - [x] vérification complète verte sur `dff93b7` (15 étapes, 4 904 tests), `main` envoyé sur GitHub ;
-- [~] animations des amis par Gemini (T55) : page et prompts prêts, le parent fait les deux essais sur Filou
+- [x] cinq amis animés avec les planches du parent, dix-sept images peintes posées à la cuisine et au campement (T55)
   ([le détail](animations-gemini-2026-12-30.md)) ;
-- [ ] après l'essai : découpe dans `scripts/sprites/`, puis Filou animé en exercice, au campement et à la cuisine ;
-- [ ] images du parent à poser à la place des dessins provisoires ;
+- [~] publication en direct, puis vérification complète et envoi de `main` ;
+- [ ] Nénu : une nouvelle planche du parent, prompt corrigé sur la page ;
+- [ ] récompense : à deux étoiles avec de l'aide, l'écran dit « Tu as tout trouvé tout seul » et, dessous, que Gobi a aidé ;
 - [ ] à décider par le parent : la commande écrite d'un ami, des explications en français.
 
 **30 décembre — le programme de CE1 en entier (T94, T95, T96), en ligne.** Source `769c05a`, version `cf13189fed20a319`,

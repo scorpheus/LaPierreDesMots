@@ -597,6 +597,7 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
               code={compagnonDeSortie.code}
               assetStatique={String(compagnonDeSortie.asset)}
               pouvoir={pouvoirs[compagnonDeSortie.code]}
+              geste="bravo"
             />
           )}
         </div>

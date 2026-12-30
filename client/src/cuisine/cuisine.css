@@ -1,5 +1,5 @@
 /*
- * La cuisine du campement : une page pleine, sans défilement. Le campement flou derrière, la lumière du feu,
+ * La cuisine du campement : une page pleine, sans défilement. Le coin cuisine peint derrière, la lumière du feu,
  * le chaudron au milieu entre le livre et l'étagère, et le panier posé sur le plan de travail.
  */
 .ecran-cuisine {
@@ -20,9 +20,14 @@
 .cuisine-entete .activite-retour { font-size: 1.125rem; }
 
 /* ── Le décor ── */
-.cuisine-decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.cuisine-decor > div { position: absolute; inset: -16px; background: 30% 70% / cover no-repeat; filter: blur(7px) saturate(.9) brightness(.62); }
-.cuisine-decor::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 58vmax 46vmax at 50% 74%, #ffb14a8c, #ff8a2a33 45%, transparent 72%), linear-gradient(#0f1a3a59, transparent 40%); }
+/* Du haut de la page au plan de travail. Le rond de pierres du dessin (`--rond`, en part de sa hauteur) reste sous le chaudron. */
+.cuisine-decor { --rapport: 1.6; --rond: .82; --pied: 9cqh; grid-area: 1 / 1 / 3 / 2; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; container-type: size; }
+.cuisine-decor img {
+  --haut: max(100cqw / var(--rapport), (100cqh - var(--pied)) / var(--rond));
+  position: absolute; left: 50%; top: calc(100cqh - var(--pied) - var(--rond) * var(--haut)); translate: -50% 0;
+  block-size: var(--haut); inline-size: auto; max-inline-size: none; aspect-ratio: var(--rapport); filter: brightness(.86) saturate(.95);
+}
+.cuisine-decor::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 58vmax 46vmax at 50% 74%, #ffb14a59, #ff8a2a1f 45%, transparent 72%), linear-gradient(#0f1a3a40, transparent 34%); }
 .cuisine-decor > i { position: absolute; z-index: 1; bottom: 28%; left: 50%; inline-size: 7px; aspect-ratio: 1; border-radius: 50%; background: #ffd37a; box-shadow: 0 0 9px 3px #ff9d2e99; opacity: 0; }
 
 /* ── Le foyer ── */
@@ -32,13 +37,17 @@
 .chaudron-dessin { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
 .chaudron-dessin [class], .chaudron-cuillere [class] { transform-box: fill-box; }
 .chaudron-bouillon, .chaudron-bulle circle { transition: fill 700ms ease; }
-.chaudron-flamme { transform-origin: 50% 100%; }
+/* Le liquide de l'image est blanc : la couleur le teinte et laisse l'ombre du bord. */
+.chaudron-bouillon, .fiole-liquide { mix-blend-mode: multiply; }
+.chaudron-dessin [class='chaudron-feu'] { transform-box: view-box; }
 .chaudron-bulle { transform-origin: 50% 60%; }
 
-.chaudron-flottant, .chaudron-place { position: absolute; top: 14%; inline-size: 27%; aspect-ratio: 1; }
-.chaudron-place--0 { left: 22%; }
-.chaudron-place--1 { left: 51%; }
-.chaudron-place { box-sizing: border-box; top: 24%; block-size: 20%; aspect-ratio: auto; border: 3px dashed #ffffffc9; border-radius: 50%; }
+.chaudron-flottant, .chaudron-place { position: absolute; top: 12%; inline-size: 27%; aspect-ratio: 1; }
+.chaudron-place--0 { left: 24%; }
+.chaudron-place--1 { left: 49%; }
+span.chaudron-place--0 { left: 26%; }
+span.chaudron-place--1 { left: 51%; }
+.chaudron-place { box-sizing: border-box; top: 27%; inline-size: 23%; block-size: 14%; aspect-ratio: auto; border: 3px dashed #ffffffc9; border-radius: 50%; }
 .chaudron-flottant { z-index: 1; min-inline-size: 64px; min-block-size: 64px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .chaudron-flottant:focus-visible { outline: 4px solid var(--soleil); border-radius: 50%; }
 .chaudron-saut { display: block; block-size: 100%; }
@@ -47,7 +56,9 @@
 .chaudron[data-tours='1'] .chaudron-flottant img { transform: translateY(12%) rotate(24deg) scale(.86); opacity: .85; }
 .chaudron[data-tours='2'] .chaudron-flottant img { transform: translateY(24%) rotate(-30deg) scale(.62); opacity: .5; }
 .chaudron[data-tours='3'] .chaudron-flottant img { transform: translateY(30%) scale(.3); opacity: 0; }
-.chaudron-plouf { position: absolute; left: 50%; bottom: 8%; inline-size: 70%; aspect-ratio: 3; border: 4px solid #fff; border-radius: 50%; translate: -50% 0; opacity: 0; pointer-events: none; }
+.chaudron-plouf { position: absolute; left: 50%; bottom: -4%; inline-size: 128%; translate: -50% 0; }
+.chaudron-vapeur { position: absolute; left: 41%; bottom: 66%; inline-size: 18%; }
+:is(.chaudron-plouf, .chaudron-vapeur, .cuisine-plat__nuage, .cuisine-plat__etoiles) > image { opacity: 0; }
 .chaudron[data-tours='0'] .chaudron-flottant::after {
   content: '✕';
   position: absolute;
@@ -71,9 +82,9 @@
 .chaudron-cuillere:focus-visible { outline: 4px dashed var(--soleil); }
 .chaudron[data-pret='oui'], .chaudron[data-pret='oui'] * { touch-action: none; }
 .chaudron[data-pret='oui'] .chaudron-flottant { pointer-events: none; }
-.chaudron[data-pret='oui'][data-tours='0'] .chaudron-flottant { z-index: 2; pointer-events: auto; top: 17%; inline-size: 20%; }
-.chaudron[data-pret='oui'][data-tours='0'] .chaudron-place--0 { left: 19%; }
-.chaudron[data-pret='oui'][data-tours='0'] .chaudron-place--1 { left: 61%; }
+.chaudron[data-pret='oui'][data-tours='0'] .chaudron-flottant { z-index: 2; pointer-events: auto; top: 16%; inline-size: 20%; }
+.chaudron[data-pret='oui'][data-tours='0'] .chaudron-place--0 { left: 21%; }
+.chaudron[data-pret='oui'][data-tours='0'] .chaudron-place--1 { left: 59%; }
 
 /* ── Le livre et l'étagère ── */
 .cible.cuisine-meuble { position: relative; justify-self: end; align-self: end; display: grid; justify-items: center; gap: 0; inline-size: clamp(76px, 17cqmin, 168px); margin-block-end: 5cqh; padding: 4px 6px 6px; border: 0; background: none; box-shadow: none; font-family: var(--font-lecture); font-size: clamp(1rem, 2.6vmin, 1.4rem); font-weight: 700; }
@@ -117,7 +128,8 @@
 .cuisine-plat { position: relative; display: grid; place-items: center; inline-size: 100%; min-block-size: 0; }
 .cuisine-plat > .plat { position: relative; block-size: clamp(110px, 30vmin, 270px); inline-size: auto; max-inline-size: 100%; filter: drop-shadow(0 6px 5px #0003); }
 .cuisine-plat__rayons { position: absolute; left: 50%; top: 50%; inline-size: clamp(190px, 46vmin, 420px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: repeating-conic-gradient(#ffdf6b 0 9deg, transparent 9deg 22.5deg); mask-image: radial-gradient(closest-side, #000 25%, transparent 92%); }
-.cuisine-plat__nuage { position: absolute; z-index: 1; left: 50%; top: 50%; inline-size: clamp(130px, 34vmin, 300px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 34% 40%, #fff 24%, transparent 26%), radial-gradient(circle at 66% 38%, #fff 26%, transparent 28%), radial-gradient(circle at 50% 66%, #fff 30%, transparent 32%); opacity: 0; pointer-events: none; }
+/* Ils tiennent dans la place du plat : rien ne passe sur ce que l'enfant lit. */
+.cuisine-plat__nuage, .cuisine-plat__etoiles { position: absolute; left: 50%; top: 0; block-size: 100%; inline-size: auto; translate: -50% 0; }
 .cuisine-nouvelle { position: absolute; z-index: 2; inset: 0 auto auto 0; padding: .1em .7em .2em; border: 3px solid var(--trait); border-radius: .8em; background: var(--soleil); font: 600 clamp(1.05rem, 3vmin, 1.7rem) / 1.3 var(--font-titre); rotate: -5deg; }
 .cuisine-question { margin: 0; font-family: var(--font-lecture); font-size: clamp(1.25rem, 3.3vmin, 1.9rem); font-weight: 700; line-height: 1.6; text-align: center; }
 .cuisine-convives { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 1.2vmin, 14px); inline-size: 100%; }
@@ -157,11 +169,13 @@
 .cuisine-duo > .cuisine-duo__manque { opacity: .4; }
 .cuisine-duo > b { min-inline-size: 1.1em; font-size: 1.4rem; }
 .cuisine-amateur { position: absolute; inset: 4px 4px auto auto; }
-.cuisine-amateur > .cuisine-portrait { inline-size: 42px; block-size: 46px; }
+.cuisine-amateur > img { display: block; block-size: 58px; }
+.cuisine-bol-fini { inline-size: min(100%, 190px); }
 .cuisine-amateur > .cuisine-coeur { position: absolute; inset: auto -4px -6px auto; inline-size: 1.4rem; }
 
 /* ── Debout ── */
 @media (orientation: portrait) {
+  .cuisine-decor { --rapport: .625; --rond: .75; --pied: 12cqh; }
   .cuisine-entete .activite-consigne { block-size: 5.25rem; }
   .cuisine-scene { grid-template: auto minmax(0, 1fr) / 1fr 1fr; align-items: start; }
   .cuisine-foyer { grid-area: 2 / 1 / 3 / 3; justify-self: center; inline-size: min(100cqw, 78cqh * 1.1, 720px); }
@@ -184,11 +198,12 @@
 /* ── Les mouvements ── */
 @media (prefers-reduced-motion: no-preference) {
   .ecran-cuisine[data-animations='vives'] {
-    .chaudron-flamme { animation: cuisine-flamme 640ms ease-in-out var(--decale) infinite alternate; }
+    .chaudron-feu { animation: cuisine-feu 960ms step-end var(--decale) infinite; }
+    .chaudron-vapeur > image { animation: vignette-passe 2.8s step-end infinite; }
     .chaudron-bulle { animation: cuisine-bulle 2.4s ease-in-out var(--decale) infinite; }
     .chaudron-remous { animation: cuisine-remous 5s ease-in-out infinite alternate; }
     .chaudron-saut { animation: cuisine-saut 640ms cubic-bezier(.3, 0, .7, 1) both; }
-    .chaudron-plouf { animation: cuisine-plouf 620ms ease-out 540ms both; }
+    .chaudron-plouf > image { animation: vignette-passe 560ms step-end 500ms; }
     .chaudron-flottant img { animation: cuisine-flotte 2.8s ease-in-out infinite; }
     .chaudron-place--1.chaudron-flottant img { animation-delay: -1.3s; }
     .chaudron:not([data-tours='0']) .chaudron-flottant img { animation: none; }
@@ -199,10 +214,10 @@
     .cuisine-decor > i:nth-of-type(3) { left: 55%; animation-delay: -2.3s; animation-duration: 6.2s; }
     .cuisine-decor > i:nth-of-type(4) { left: 41%; animation-delay: -3.4s; animation-duration: 5.6s; }
     .cuisine-decor > i:nth-of-type(5) { left: 59%; animation-delay: -4.2s; }
-    .plat-vapeur { animation: cuisine-vapeur 2.2s ease-in-out infinite; }
     .cuisine-pastille { animation: cuisine-pose 320ms cubic-bezier(.2, 1.6, .4, 1); }
     .cuisine-plat > .plat { animation: cuisine-sort 700ms cubic-bezier(.2, 1.5, .4, 1) 180ms both; }
-    .cuisine-plat__nuage { animation: cuisine-nuage 760ms ease-out both; }
+    .cuisine-plat__nuage > image { animation: vignette-passe 720ms step-end; }
+    .cuisine-plat__etoiles > image { animation: vignette-passe 900ms step-end 620ms; }
     .cuisine-plat__rayons { animation: cuisine-rayons 24s linear infinite; }
     .cuisine-nouvelle { animation: cuisine-pose 420ms cubic-bezier(.2, 1.6, .4, 1) 640ms both; }
     .cuisine-bouchees { animation: cuisine-approche 2.3s ease-in-out both; }
@@ -218,19 +233,19 @@
 @media (prefers-reduced-motion: reduce) { .cuisine-bouchees { animation: cuisine-attend 1ms; } }
 
 @keyframes cuisine-attend { to { opacity: 1; } }
-@keyframes cuisine-flamme { from { transform: scaleY(.82) skewX(-5deg); } to { transform: scaleY(1.12) skewX(6deg); } }
+@keyframes cuisine-feu {
+  0% { transform: none; } 12.5% { transform: translate(-256px, 0); } 25% { transform: translate(-512px, 0); } 37.5% { transform: translate(-768px, 0); }
+  50% { transform: translate(0, -256px); } 62.5% { transform: translate(-256px, -256px); } 75% { transform: translate(-512px, -256px); } 87.5% { transform: translate(-768px, -256px); }
+}
 @keyframes cuisine-bulle { 0% { opacity: 0; transform: scale(.2); } 45% { opacity: 1; transform: none; } 78% { opacity: 1; transform: translateY(-7px) scale(1.15); } 88%, 100% { opacity: 0; transform: translateY(-9px) scale(1.5); } }
 @keyframes cuisine-remous { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
 @keyframes cuisine-saut { 0% { transform: translate(var(--dx), var(--dy)) scale(.8); } 55% { transform: translate(calc(var(--dx) * .3), -78%) scale(1.15) rotate(18deg); } 85% { transform: translateY(16%) scale(.95, .9); } 100% { transform: none; } }
-@keyframes cuisine-plouf { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.35); } }
 @keyframes cuisine-flotte { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(5%) rotate(5deg); } }
 @keyframes cuisine-tour { 0%, 100% { transform: none; } 50% { transform: rotate(-9deg) translateY(-5px); } }
 @keyframes cuisine-invite { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg) translateX(10px); } }
 @keyframes cuisine-escarbille { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 60% { opacity: .9; transform: translate(26px, -26vh); } 100% { opacity: 0; transform: translate(-16px, -54vh); } }
-@keyframes cuisine-vapeur { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-4px); } }
 @keyframes cuisine-pose { from { transform: scale(.4); } }
 @keyframes cuisine-sort { from { opacity: 0; transform: translateY(40%) scale(.3) rotate(-14deg); } }
-@keyframes cuisine-nuage { 0% { opacity: 1; transform: scale(.3); } 45% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5) rotate(20deg); } }
 @keyframes cuisine-rayons { to { rotate: 1turn; } }
 @keyframes cuisine-approche { 0% { transform: translate(60%, 10%); } 20%, 86% { transform: none; opacity: 1; } 100% { transform: scale(.4); opacity: 0; } }
 @keyframes cuisine-mange { 0%, 22% { clip-path: circle(120% at 50% 50%); } 23%, 42% { clip-path: circle(88% at 92% 60%); } 43%, 62% { clip-path: circle(62% at 96% 62%); } 63%, 84% { clip-path: circle(36% at 98% 66%); } 85%, 100% { clip-path: circle(0 at 98% 66%); } }

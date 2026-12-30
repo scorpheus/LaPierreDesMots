@@ -24,8 +24,8 @@ export function ChoixCompagnon({ stadeGobi, compagnons, choisi, pouvoirs = {}, s
       <button type="button" className="cible choix-compagnon__tuile" data-choisir-compagnon="gobi" aria-pressed={choisi === null} onClick={() => surChoisir(null)}>
         <span className="choix-compagnon__portrait" aria-hidden="true"><PortraitDeGobi stade={stadeGobi} pouvoir={pouvoirs.gobi} /></span><strong>Gobi</strong>
       </button>
-      {compagnons.map((compagnon) => <button key={String(compagnon.code)} type="button" className="cible choix-compagnon__tuile" data-choisir-compagnon={String(compagnon.code)} aria-pressed={choisi === compagnon.code} onClick={() => surChoisir(compagnon.code)}>
-        <span className="choix-compagnon__portrait" aria-hidden="true"><SpriteCompagnon code={compagnon.code} assetStatique={String(compagnon.asset)} pouvoir={pouvoirs[compagnon.code]} /></span><strong>{compagnon.libelle}</strong>
+      {compagnons.map((compagnon, rang) => <button key={String(compagnon.code)} type="button" className="cible choix-compagnon__tuile" data-choisir-compagnon={String(compagnon.code)} aria-pressed={choisi === compagnon.code} onClick={() => surChoisir(compagnon.code)}>
+        <span className="choix-compagnon__portrait" aria-hidden="true"><SpriteCompagnon code={compagnon.code} assetStatique={String(compagnon.asset)} pouvoir={pouvoirs[compagnon.code]} geste="attend" rang={rang} /></span><strong>{compagnon.libelle}</strong>
       </button>)}
     </div>
     {compagnons.length > 0 ? null : <p>D’autres amis t’attendent sur le chemin.</p>}

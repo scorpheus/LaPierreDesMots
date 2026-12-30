@@ -34,7 +34,7 @@ export function FicheAmi({ ami, avec, pouvoir, surChoisir, surFermer }: {
     <div className="campement-voile" data-fiche-compagnon={String(ami.code)} onClick={surFermer}>
       <div className="campement-fiche" role="dialog" aria-modal="true" aria-label={ami.libelle}
         onClick={(evenement) => { evenement.stopPropagation(); }}>
-        <SpriteCompagnon code={ami.code} assetStatique={String(ami.asset)} classe="campement-fiche__portrait" pouvoir={pouvoir} />
+        <SpriteCompagnon code={ami.code} assetStatique={String(ami.asset)} classe="campement-fiche__portrait" pouvoir={pouvoir} geste="bravo" uneFois />
         <h2 className="titre">{ami.libelle}</h2>
         {phrase === undefined ? null : <p>{phrase}</p>}
         <div className="campement-fiche__actions">

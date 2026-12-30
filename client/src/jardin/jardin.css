@@ -32,7 +32,10 @@
 .jardin-nuage::before { content: ''; position: absolute; inset: -55% 30% 35% 22%; border-radius: 50%; background: inherit; }
 .jardin-nuage--1 { inset: 5% auto auto 18%; }
 .jardin-nuage--2 { inset: 10% auto auto 62%; scale: 0.7; }
-.jardin-papillon { position: absolute; inline-size: clamp(26px, 4vmin, 42px); }
+.jardin-papillon { position: absolute; inline-size: clamp(38px, 7vmin, 74px); }
+/* Dans l'herbe, entre deux bacs. */
+.jardin-escargot { position: absolute; left: 30.5%; bottom: 17%; inline-size: clamp(40px, 5.4vw, 84px); }
+@media (orientation: portrait) { .jardin-escargot { left: 7%; bottom: 25.5%; inline-size: clamp(44px, 9vmin, 92px); } }
 .jardin-papillon--1 { left: 12%; top: 34%; }
 .jardin-papillon--2 { left: 82%; top: 58%; scale: 0.8; }
 
@@ -171,7 +174,6 @@ li.jardin-espece { background: #fff; }
     .jardin-nuage--2 { animation-duration: 62s; animation-direction: alternate-reverse; }
     .jardin-papillon--1 { animation: jardin-vol-1 26s ease-in-out infinite; }
     .jardin-papillon--2 { animation: jardin-vol-2 32s ease-in-out infinite; }
-    .jardin-aile { transform-origin: 0 0; animation: jardin-aile 260ms ease-in-out infinite alternate; }
     .jardin-bulle { animation: jardin-bulle 1.9s ease-in-out infinite; transform-origin: 20% 90%; }
     .jardin-parcelle[data-appel='oui'] .jardin-bulle { animation: jardin-appel 620ms ease-in-out infinite; }
     .jardin-halo { transform-origin: 50% 60%; animation: jardin-halo 2.4s ease-in-out infinite; }
@@ -199,7 +201,6 @@ li.jardin-espece { background: #fff; }
 @keyframes jardin-nuage { to { translate: 16vw 0; } }
 @keyframes jardin-vol-1 { 0%, 100% { translate: 0 0; } 22% { translate: 22vw -12vh; } 46% { translate: 46vw 6vh; } 70% { translate: 28vw 26vh; } 86% { translate: 8vw 14vh; } }
 @keyframes jardin-vol-2 { 0%, 100% { translate: 0 0; } 25% { translate: -24vw -22vh; } 52% { translate: -52vw -8vh; } 78% { translate: -26vw 12vh; } }
-@keyframes jardin-aile { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
 @keyframes jardin-bulle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes jardin-appel { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.13); } }
 @keyframes jardin-halo { 0%, 100% { opacity: 0.3; transform: scale(0.92); } 50% { opacity: 0.7; transform: scale(1.05); } }

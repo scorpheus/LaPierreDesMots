@@ -1,0 +1,59 @@
+/* Les gestes peints : la bande glisse d'une pose à l'autre, sans fondu. Une pose = 100 unités. */
+:is(.compagnon-sprite, .compagnon-portrait--aide):has(> .geste) { position: relative; overflow: visible; }
+.geste { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+.geste > svg { overflow: hidden; }
+.geste image { opacity: 0; }
+[data-bouge='oui'] > img { opacity: 0; }
+[data-bouge='oui'] > .geste image { opacity: 1; }
+
+/* La pose tenue : celle du réglage « animations calmes », et la dernière d'un geste fait une fois. */
+.geste:is([data-geste='bravo'], [data-geste='cherche'], [data-geste='grimace']) image { transform: translateX(-300px); }
+.geste[data-geste='mange'] image { transform: translateX(-100px); }
+.geste[data-geste='miam'] image { transform: translateX(-200px); }
+
+.vignette { display: block; overflow: hidden; pointer-events: none; }
+.vignette[data-vignette='escargot'] image { transform: translateX(-200px); }
+
+/* Tablette couchée, l'ami est au bord droit : il montrerait le vide. Il garde le doigt levé, « j'ai une idée ». */
+@media (orientation: landscape) { .geste[data-geste='cherche'] image { transform: translateX(-200px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-animations='desactivees']) {
+    .geste image { animation: 5.6s step-end infinite; }
+    .geste[data-geste='attend'] image { animation-name: geste-attend; }
+    .geste[data-geste='bravo'] image { animation-name: geste-bravo; animation-duration: 1.7s; }
+    .geste[data-geste='cherche'] image { animation-name: geste-cherche; animation-duration: 3.6s; }
+    @media (orientation: landscape) { .geste[data-geste='cherche'] image { animation-name: geste-idee; } }
+    .geste[data-geste='mange'] image { animation-name: geste-mange; animation-duration: 2.3s; }
+    .geste:is([data-geste='miam'], [data-geste='grimace']) image { animation: none; }
+    .geste[data-une-fois] image { animation-iteration-count: 1; }
+
+    .vignette:is([data-vignette='papillon'], [data-vignette='bourdon']) image { animation: vignette-ailes 520ms step-end infinite; }
+    .vignette[data-vignette='bourdon'] image { animation-duration: 260ms; }
+    .vignette[data-vignette='escargot'] image { animation: vignette-escargot 16s step-end infinite; }
+  }
+}
+/* Le geste fait une fois rend la main tout de suite quand rien ne doit bouger. */
+@media (prefers-reduced-motion: reduce) { .geste[data-geste='bravo'][data-une-fois] image { animation: geste-rien 1ms; } }
+:root[data-animations='desactivees'] { .geste[data-geste='bravo'][data-une-fois] image { animation: geste-rien 1ms; } }
+
+@keyframes geste-rien { to { opacity: 1; } }
+/* Il respire, cligne des yeux, regarde, cligne encore. */
+@keyframes geste-attend {
+  0%, 40.5%, 58%, 88.5% { transform: none; }
+  36%, 39%, 84%, 87% { transform: translateX(-200px); }
+  37.5%, 85.5% { transform: translateX(-300px); }
+  42% { transform: translateX(-100px); }
+}
+@keyframes geste-bravo { 0% { transform: none; } 14% { transform: translateX(-100px); } 25% { transform: translateX(-200px); } 54%, 100% { transform: translateX(-300px); } }
+@keyframes geste-cherche { 0% { transform: none; } 32% { transform: translateX(-100px); } 62% { transform: translateX(-200px); } 82%, 100% { transform: translateX(-300px); } }
+@keyframes geste-idee { 0% { transform: none; } 38% { transform: translateX(-100px); } 76%, 100% { transform: translateX(-200px); } }
+@keyframes geste-mange { 0%, 44%, 72% { transform: none; } 24%, 58%, 86%, 100% { transform: translateX(-100px); } }
+@keyframes vignette-ailes { 0% { transform: none; } 20%, 80% { transform: translateX(-100px); } 40% { transform: translateX(-200px); } 60% { transform: translateX(-300px); } }
+/* Il sort, regarde, avance la tête, puis rentre. */
+@keyframes vignette-escargot { 0%, 92% { transform: none; } 22%, 86% { transform: translateX(-100px); } 28%, 62%, 74% { transform: translateX(-200px); } 48%, 68% { transform: translateX(-300px); } }
+/* Un effet passe une fois et disparaît. */
+@keyframes vignette-passe {
+  0% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translateX(-100px); }
+  50% { opacity: 1; transform: translateX(-200px); } 75% { opacity: 1; transform: translateX(-300px); } 100% { opacity: 0; }
+}

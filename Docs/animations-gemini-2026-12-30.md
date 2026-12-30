@@ -1,26 +1,37 @@
 # Animations des amis par Gemini
 
-30 décembre 2026. **Proposition à l'essai, rien n'est encore dans le jeu.** Le parent : « d'avoir des prompts qui permettent
-d'avoir les sprite sheets ou ce qu'il faut dans le retour d'une seule image […] C'est à tester. »
+30 décembre 2026. **Dans le jeu pour cinq amis sur six.** Le parent : « d'avoir des prompts qui permettent d'avoir les sprite sheets
+ou ce qu'il faut dans le retour d'une seule image ». La recette A (planche déjà posée, fond magenta) a réussi du premier coup :
+seize poses sans chevauchement, attente stable au pixel près. La recette B n'a pas été essayée, elle n'est plus utile.
 Page de travail (privée) : https://claude.ai/artifact/51jwXWWaMjfWfsVzXUzFBi — source `bac-a-sable/animations-2026-12-30/page/`.
 
-## Ce qui est proposé
+## Ce qui est dans le jeu
 
-- Une image par ami, 4 × 4 poses. Une ligne = un geste : il attend, bravo, il cherche avec l'enfant, à table.
-- Quatre poses fortes par geste, tenues plus ou moins longtemps, et non un cycle fluide : un modèle d'image ne sait pas le tenir.
-- Aucun geste triste ou inquiétant. Le texte à lire ne bouge jamais, et le réglage « animations calmes » garde la pose de repos.
-- Deux recettes à départager sur Filou : **A**, une planche déjà posée que Gemini repeint (fond magenta), **B**, le portrait seul
-  (fond transparent). Le vert est exclu : Nénu et la mousse de Roc sont verts.
-- Deux planches de décor : les petites bêtes, les effets de la cuisine.
-- La ligne « à table » remplacerait les images `*-mange` des six amis. Gobi garde la sienne.
-- Plus tard : Gobi sans ses cristaux (ils changent à chaque étape, le jeu les poserait), et la vidéo découpée si les planches déçoivent.
+| Ligne de la planche | Où | Quand |
+|---|---|---|
+| Il attend | campement, « Qui vient avec toi ? » | tout le temps : il respire et cligne des yeux |
+| Bravo | récompense, fiche d'un ami, exercice, plat préféré | dans l'exercice, une fois après chaque bonne réponse |
+| Il cherche | exercice | « Aide-moi ! » ou explication d'une erreur ; couché, il garde le doigt levé au lieu de montrer le bord |
+| À table | cuisine | il sent, mange, se régale ou grimace |
 
-## Ce qui est mesuré
+- Pendant que l'enfant lit, l'ami de l'exercice ne bouge pas. Animations calmes : une pose fixe.
+- Un ami sous le pouvoir d'une potion garde son portrait fixe : la peau du pouvoir épouse cette image-là.
+- Petites bêtes : papillon, bourdon et escargot au jardin. La coccinelle est découpée, pas encore posée.
+- Effets : plouf et vapeur au chaudron, nuage et étoiles quand un plat sort. Rien ne passe sur un texte à lire.
+- `gobi-mange` montre la crête de cristaux : elle sert aux stades « crete » et « couronne » seulement.
+- **Nénu n'est pas animé** : sa planche montre une autre grenouille, plus large (le parent : « en effet, nénu a l'air plus large »).
+  Prompt corrigé ci-dessous. À la réception : le remettre dans `AMIS` et relancer le script.
 
-- Gemini a rendu au parent des images carrées de 2048 × 2048 en JPEG : 512 pixels par pose.
-- L'essayeur de la page retrouve les seize dessins sur des planches simulées à fond magenta, blanc et transparent. Il signale les
-  tailles instables, les poses trop pareilles, les dessins collés et le faux damier. **Aucune vraie planche de Gemini n'y est encore passée.**
-- `filou-8.png` et `plume-8-v2.png` montrent d'anciens dessins : ne pas les réutiliser.
+## Comment refaire
+
+Images reçues dans `contenu/brouillons/images-gemini/` (hors git), puis :
+
+    .venv/Scripts/python.exe scripts/sprites/decouper-planches-gemini.py
+    .venv/Scripts/python.exe scripts/images/preparer-images-gemini.py [nom …]
+
+Le premier écrit les bandes et `client/src/composants/gestes/bandes.gen.ts` ; le composant est `gestes/Gestes.tsx`.
+Contrôles : `tests/unitaires/gestes-peints.test.ts`, `tests/e2e/parcours-gestes.spec.ts`, `tests/e2e/parcours-cuisine.spec.ts`.
+`filou-8.png` et `plume-8-v2.png` montrent d'anciens dessins : ne pas les réutiliser.
 
 ## Essai A, Filou
 
@@ -68,7 +79,7 @@ Every figure stays completely inside its own cell, with empty space all around i
 - **Bulle** : a gentle little girl made of water, long flowing aqua hair and dress made of water, small curl of water on top of the head, dark blue book with a golden clasp. Paint her as fully opaque, nothing shows through her. Ligne 3 : opens the blue book wide and reads it, eyes lowered / turns a page with one finger, head tilted, curious. Ligne 4 : The blue book is closed under one arm in this row.
 - **Roc** : a sturdy, kind stone guardian, round grey stone head with a carved spiral on the forehead, green moss and small leaves on the head and shoulders, brown leather belt, moss-covered satchel. Ligne 3 : scratches the side of his stone head with one finger, eyes looking up / leans forward with one hand above the eyes, looking far away.
 - **Plume** : a cheerful blue messenger bird, blue feather crest on the head, white face and belly, small golden beak, blue wings used like arms, brown leather satchel, thin brown legs. Ligne 3 : opens the satchel with one wing and looks inside / holds a small blank cream envelope in one wing tip and looks at it with curiosity. Ligne 4 : The satchel is closed in this row.
-- **Nénu** : a tall friendly green frog standing on two legs, hat made of a green lily pad with a very pale pink water lily, beige knitted scarf, brown satchel, brass horn. Ligne 3 : holds the brass horn against the side of the head like an ear trumpet and listens / leans to the left side of the picture, still listening with the horn, eyes wide. Ligne 4 : The brass horn hangs from the satchel strap in this row.
+- **Nénu** : a tall, slim, long-legged green frog standing on two legs, with a hat made of one single drooping green leaf that covers the top of the head like a soft bonnet, with a short curled stem on top and jagged edges, a small pink water lily pinned on the LEFT side of the hat (never on top), a long beige knitted scarf that hangs down in front of the chest, a wooden flute tucked under the scarf strap, a narrow brown satchel on the left hip, a brass horn with a round coil held up on the right. Slim body, narrow shoulders, small round cream belly, long thin legs, big webbed feet. Do not make him wider, rounder or bigger than in the attached picture, and do not redesign the hat, the scarf or the horn. Ligne 3 : holds the brass horn against the side of the head like an ear trumpet and listens / leans to the left side of the picture, still listening with the horn, eyes wide. Ligne 4 : The brass horn hangs from the satchel strap in this row.
 - **Braise** : a small orange salamander inventor standing on two legs, darker orange spots, long curled tail on the left side of the picture, brown leather flying cap with round goggles, brown leather apron, satchel, small glowing amber crystal. Ligne 3 : holds the glowing amber crystal up like a small lamp and looks around / has pulled the round goggles down over the eyes and leans forward to look closely. Ligne 4 : The crystal is put away in the satchel in this row.
 
 ## Les petites bêtes
