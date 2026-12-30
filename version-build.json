@@ -1,8 +1,8 @@
 {
-  "version": "cc93c9f4864a4d3c",
+  "version": "cf13189fed20a319",
   "base": "/LaPierreDesMots/",
-  "fichiers": 1027,
-  "octetsTotal": 221164939,
-  "octetsPrecharges": 8704475,
+  "fichiers": 1028,
+  "octetsTotal": 221165759,
+  "octetsPrecharges": 8705295,
   "politiqueCache": "noyau atomique (HTML, JS, CSS, WASM, polices, SVG, JSON, Opus) ; images lourdes a la demande"
 }
