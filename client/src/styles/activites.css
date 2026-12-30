@@ -7,7 +7,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   column-gap: clamp(12px, 2vw, 32px);
   row-gap: 8px;
@@ -70,7 +70,7 @@
 }
 
 .entete-activite > .bouton-ecouter {
-  grid-column: 3;
+  grid-column: 4;
   grid-row: 1 / span 2;
   align-self: center;
 }
@@ -143,6 +143,17 @@
 
   .entete-activite > .bouton-ecouter > span {
     display: none;
+  }
+}
+
+/* T94 : tablette debout, la plaque de consigne prend toute la largeur, sous le retour et l'étape. */
+@media (min-width: 701px) and (orientation: portrait) {
+  .barre-consigne > .activite-retour,
+  .barre-consigne > .bouton-ecouter { grid-row: 1; }
+
+  .barre-consigne > .activite-consigne {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
 

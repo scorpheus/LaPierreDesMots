@@ -82,6 +82,41 @@
   text-wrap: balance;
 }
 
+/*
+ * LA PLAQUE — T94 (parent, 30 déc. 2026) : « trouver un bon design pour que les gens lisent peut-être qu'à
+ * un seul endroit ». Deux textes jaunes séparés par l'étape : on lisait celui du bas, jamais la règle du haut.
+ * Les deux lignes se touchent et partagent un seul bord : la règle de tout l'exercice, puis ce qu'il faut
+ * faire maintenant, plus vif et plus grand (T30). La consigne garde la taille de lecture, en gras : trois
+ * tailles de texte au plus par écran (S9). L'étape est sortie du chemin de lecture, sur le côté.
+ */
+.fente-regle:empty { display: none; }
+
+.activite-consigne:has(> .fente-regle:not(:empty)) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-self: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 4px solid var(--trait);
+  border-radius: calc(var(--question-rayon) + 4px);
+}
+
+.activite-consigne:has(> .fente-regle:not(:empty)) > .activite-consigne-texte {
+  padding: 0.1rem 1rem;
+  border: 0;
+  border-radius: var(--question-rayon) var(--question-rayon) 0 0;
+  line-height: 1.35;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.fente-regle > [data-theme-role='question']:not(.repere-etape) {
+  --question-epaisseur: 0;
+  border-radius: 0 0 var(--question-rayon) var(--question-rayon);
+}
+
 /* Ce qui vient de changer : le CADRE s'allume, jusqu'au toucher suivant. Le texte ne bouge pas. */
 [data-theme-role='question'][data-nouvelle-etape='oui'] {
   background-color: var(--question-fond-signal);

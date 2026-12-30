@@ -349,6 +349,8 @@ export function MoteurChemin(
       data-aide={etat.niveauAide}
       data-etape={etat.etapes[etat.indexEtape]?.identifiant ?? ''}
       data-regions-allumees={String(allumees.length)}
+      // Une phrase d'histoire à lire fait partie du jeu : elle reste au-dessus du lieu (T94).
+      regleSurPlace={enPhrases}
       regle={regle}
       scene={scene}
     />

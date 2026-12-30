@@ -308,6 +308,7 @@ export function MoteurPhrase(
         data-mot-tenu={prisId === null ? 'non' : 'oui'}
         // La récompense attend que la phrase finie ait été vue (`etat/finale.ts`).
         data-finale={regard === null ? 'vue' : 'en-cours'}
+        regleSurPlace
         regle={
           <PlaceDeLaPhrase
             moment={moment}

@@ -17,6 +17,8 @@ interface ProprietesEnteteActivite {
   readonly region?: CodeRegion;
   /** Le paysage d'un chemin de la Vallée, à la même place : le chemin de l'image. */
   readonly decor?: string;
+  /** T94 : reçoit la règle du moment, sous la consigne, dans la même plaque. */
+  readonly brancherRegle?: (noeud: HTMLElement | null) => void;
 }
 
 /** La sortie et l'écoute entourent la consigne ; aucune commande ne recouvre la scène. */
@@ -30,6 +32,7 @@ export function EnteteActivite({
   progression,
   className = '',
   region,
+  brancherRegle,
   decor = region === undefined ? undefined : `assets/decors/regions/${region}.webp`,
 }: ProprietesEnteteActivite): ReactElement {
   return (
@@ -50,7 +53,10 @@ export function EnteteActivite({
         <span aria-hidden="true">←</span>
         <span>{libelleRetour}</span>
       </button>
-      <div className="activite-consigne">{children}</div>
+      <div className="activite-consigne">
+        {children}
+        {brancherRegle === undefined ? null : <div ref={brancherRegle} className="fente-regle" data-fente-regle="oui" />}
+      </div>
       {ecoute}
       {progression}
     </header>

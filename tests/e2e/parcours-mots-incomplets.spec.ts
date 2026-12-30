@@ -45,7 +45,7 @@ for (const format of [{ width: 720, height: 1017 }, { width: 1080, height: 670 }
         const mot = moteur.locator('[data-mot-central]');
         await expect.poll(async () => (await mot.locator('.syllabe').allTextContents()).join('')).toBe(attendu);
         // T88 : le mot entier n'est plus écrit nulle part avant d'être trouvé ; la devinette le désigne.
-        await expect(moteur.locator('[data-regle-du-moment="grave"]')).toContainText(/\p{L}/u);
+        await expect(page.locator('[data-regle-du-moment="grave"]')).toContainText(/\p{L}/u);
         await expect(moteur).not.toContainText(new RegExp(`(?<!\\p{L})${consigne.mot}(?!\\p{L})`, 'u'));
         await expect(moteur.locator('[data-dormeur]')).toHaveAttribute('data-reveille', 'non');
         await mot.scrollIntoViewIfNeeded();

@@ -10,7 +10,8 @@ test('marais-jumeau-04 — le chemin reste lisible sur la tablette réelle', asy
   await entrerDansLeNoeud(page, 'marais-jumeau-04', prenom);
 
   const moteur = page.locator('[data-moteur="chemin"]');
-  const panneau = moteur.locator('[data-message-chemin="oui"]');
+  // T94 : la règle est dans la plaque de l'en-tête, au-dessus du moteur.
+  const panneau = page.locator('[data-message-chemin="oui"]');
   const plateau = moteur.locator('[data-plateau="cases"]');
   await expect(moteur).toBeVisible();
   await expect(panneau).toBeVisible();
@@ -21,7 +22,7 @@ test('marais-jumeau-04 — le chemin reste lisible sur la tablette réelle', asy
 
   const composition = await moteur.evaluate((racine) => {
     const boite = (selecteur: string): DOMRect => {
-      const element = racine.querySelector(selecteur);
+      const element = racine.querySelector(selecteur) ?? document.querySelector(selecteur);
       if (element === null) throw new Error(`sélecteur absent : ${selecteur}`);
       return element.getBoundingClientRect();
     };
@@ -54,7 +55,7 @@ test('marais-jumeau-04 — le chemin reste lisible sur la tablette réelle', asy
   expect(composition.largeurPanneau, 'la règle est grande').toBeGreaterThanOrEqual(composition.largeurCadre / 2);
   expect(composition.hauteurPanneau, 'la règle ne doit plus former la grande bulle de la photo')
     .toBeLessThanOrEqual(100);
-  expect(composition.panneauDansCadre, 'le panneau doit rester dans le moteur').toBe(true);
+  expect(composition.panneauDansCadre, 'le panneau doit rester dans la largeur du moteur ou de l’écran').toBe(true);
   expect(composition.plateauSousPanneau, 'le plateau doit commencer sous le panneau').toBe(true);
   expect(composition.chevauchements, 'les mots du chemin ne doivent pas se recouvrir').toBe(0);
 

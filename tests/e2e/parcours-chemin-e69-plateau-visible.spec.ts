@@ -40,7 +40,7 @@ for (const format of FORMATS) {
 
     const m = await moteur.evaluate((racine) => {
       const cadre = racine.getBoundingClientRect();
-      const panneau = racine.querySelector('[data-message-chemin="oui"]')!.getBoundingClientRect();
+      const panneau = document.querySelector('[data-message-chemin="oui"]')!.getBoundingClientRect();
       const boutons = [...racine.querySelectorAll<HTMLElement>('.chemin__livres button[data-case]')];
       const boites = boutons.map((b) => b.getBoundingClientRect());
       const T = 1;

@@ -219,6 +219,8 @@ export function EcranNoeud(): ReactElement {
   const racine = useRef<HTMLElement | null>(null);
   // T10 — la fente du repère d'étape, sous la consigne : le moteur y rend son repère.
   const [fenteEtape, fixerFenteEtape] = useState<HTMLElement | null>(null);
+  // T94 — et la règle du moment, dans la même plaque que la consigne.
+  const [fenteRegle, fixerFenteRegle] = useState<HTMLElement | null>(null);
   const [pret, fixerPret] = useState(false);
   const [appuye, fixerAppuye] = useState(false);
   const retourVerrouille = useRef(false);
@@ -527,6 +529,7 @@ export function EcranNoeud(): ReactElement {
         libelleRetour="La carte"
         nomRetour="Revenir à la carte"
         surRetour={retourCarte}
+        brancherRegle={fixerFenteRegle}
         ecoute={etapeCourante === null ? null : (
           <BoutonEcouter
             texte={etapeCourante.texte}
@@ -580,7 +583,7 @@ export function EcranNoeud(): ReactElement {
           />
         )}
       >
-        <FournisseurRepereEtape fente={fenteEtape}>
+        <FournisseurRepereEtape fente={fenteEtape} fenteRegle={fenteRegle}>
           <FournisseurExplicationRefus recevoir={fixerExplication}>
             <ComposantMoteurMonte
               // Un autre exercice du même jeu est un autre montage : l'ordre tiré au montage ne lui survit pas.

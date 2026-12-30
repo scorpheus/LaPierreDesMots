@@ -6,7 +6,8 @@
  * dans le style de E03 ; et que l'enfant voie quand elle change.
  *
  * Sur l'application réelle, pour un nœud livré par moteur à étapes (1280×720) :
- *   • exactement un `[data-repere-etape]`, DANS la barre de consigne, SOUS le texte de consigne ;
+ *   • exactement un `[data-repere-etape]`, DANS la barre de consigne, À CÔTÉ du texte de consigne
+ *     (T94, parent, 30 déc. 2026 : entre deux textes à lire, il cachait la règle du haut) ;
  *   • « Étape 1 sur N », N lu dans le contenu servi par l'API, jamais supposé ;
  *   • même fond et même bordure calculés partout ;
  * et sur E05 (`phrase`, « le chat noir ») : finir l'étape 1 allume le cadre du repère.
@@ -48,7 +49,7 @@ async function nombreDEtapes(page: Page, noeud: string): Promise<number> {
 interface Releve {
   readonly nombre: number;
   readonly dansLaBarre: boolean;
-  readonly sousLaConsigne: boolean;
+  readonly aCoteDeLaConsigne: boolean;
   readonly texte: string;
   readonly fond: string;
   readonly bordure: string;
@@ -63,8 +64,8 @@ async function relever(page: Page): Promise<Releve> {
     return {
       nombre: reperes.length,
       dansLaBarre: repere?.closest('.barre-consigne') !== null && repere !== undefined,
-      sousLaConsigne: repere !== undefined && consigne !== null &&
-        repere.getBoundingClientRect().top >= consigne.getBoundingClientRect().bottom - 1,
+      aCoteDeLaConsigne: repere !== undefined && consigne !== null &&
+        repere.getBoundingClientRect().left >= consigne.getBoundingClientRect().right - 1,
       texte: repere?.textContent ?? '',
       fond: style?.backgroundColor ?? '',
       bordure: style === null ? '' : `${style.borderTopWidth} ${style.borderTopStyle} ${style.borderTopColor}`,
@@ -74,14 +75,14 @@ async function relever(page: Page): Promise<Releve> {
 
 for (const moteur of [...AVEC_RANG, ...SANS_RANG]) {
   const noeud = NOEUDS.find((n) => n.moteur === moteur);
-  test(`T10 — ${moteur} : un seul repère, dans la barre, sous la consigne`, async ({ page }) => {
+  test(`T10 — ${moteur} : un seul repère, dans la barre, à côté de la consigne`, async ({ page }) => {
     expect(noeud, `un nœud livré pour ${moteur}`).toBeDefined();
     await ouvrir(page, noeud!.id);
     const total = await nombreDEtapes(page, noeud!.id);
     const r = await relever(page);
     expect(r.nombre).toBe(1);
     expect(r.dansLaBarre, 'dans la barre de consigne').toBe(true);
-    expect(r.sousLaConsigne, 'sous le texte de la consigne').toBe(true);
+    expect(r.aCoteDeLaConsigne, 'à côté du texte de la consigne').toBe(true);
     if ((AVEC_RANG as readonly string[]).includes(moteur) && total > 1) {
       expect(r.texte).toContain(`Étape 1 sur ${String(total)}`);
     } else {
@@ -90,6 +91,33 @@ for (const moteur of [...AVEC_RANG, ...SANS_RANG]) {
     // Le style de E03 : bordure de trait (l'égalité entre moteurs est vérifiée plus bas).
     expect(r.bordure).toMatch(/^2px solid /);
   });
+}
+
+/**
+ * T94 — UN SEUL ENDROIT À LIRE (parent, 30 déc. 2026 : « trouver un bon design pour que les gens lisent
+ * peut-être qu'à un seul endroit »). La règle du moment touche la consigne, dans la même plaque, et rien ne
+ * se glisse entre les deux. `place` et `histoire` gardent leur phrase près de ce qu'on touche.
+ */
+for (const moteur of ['assemble', 'attrape', 'chemin', 'eclair', 'grave', 'tri'] as const) {
+  for (const [largeur, hauteur] of [[1280, 720], [800, 1100], [390, 800]] as const) {
+    test(`T94 — ${moteur} en ${String(largeur)} : la règle du moment touche la consigne, dans la même plaque`, async ({ page }) => {
+      await ouvrir(page, NOEUDS.find((n) => n.moteur === moteur)!.id);
+      await page.setViewportSize({ width: largeur, height: hauteur });
+      await expect(page.locator('.activite-consigne [data-regle-du-moment], .activite-consigne [data-message-chemin]')).toHaveCount(1);
+      const m = await page.evaluate(() => {
+        const consigne = document.querySelector('.activite-consigne-texte')!.getBoundingClientRect();
+        const regle = document.querySelector('.fente-regle > *')!.getBoundingClientRect();
+        const scene = document.querySelector('.disposition-moteur__scene')!.getBoundingClientRect();
+        return { ecart: regle.top - consigne.bottom, largeurs: regle.width - consigne.width, scene: scene.top - regle.bottom,
+          deborde: Math.max(0, regle.right - innerWidth, -regle.left), autres: document.querySelectorAll('.disposition-moteur__regle').length };
+      });
+      expect(Math.abs(m.ecart), 'les deux lignes se touchent').toBeLessThanOrEqual(1);
+      expect(Math.abs(m.largeurs), 'elles ont la même largeur').toBeLessThanOrEqual(1);
+      expect(m.scene, 'le jeu vient dessous').toBeGreaterThanOrEqual(0);
+      expect(m.deborde).toBe(0);
+      expect(m.autres, 'aucune règle ne reste sur la scène').toBe(0);
+    });
+  }
 }
 
 test('T10 — le style calculé du repère est le même pour tous les moteurs', async ({ page }) => {

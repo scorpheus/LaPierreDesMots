@@ -1,6 +1,8 @@
 /* Moteur `chemin` — « On saute jusqu'à la maison » (T88). La disposition vient du socle, les places de lieux.ts. */
 
-.chemin { position: relative; inline-size: 100%; block-size: 100%; min-block-size: 0; --chemin-phrase: max(18px, calc(var(--lecture-corps) * 0.8)); }
+.chemin { position: relative; inline-size: 100%; block-size: 100%; min-block-size: 0; }
+/* La règle s'affiche dans l'en-tête (T94) : elle lit la même taille de phrase, hors du plateau. */
+.chemin, .chemin__regle { --chemin-phrase: max(18px, calc(var(--lecture-corps) * 0.8)); }
 
 .chemin__plateau {
   position: relative;

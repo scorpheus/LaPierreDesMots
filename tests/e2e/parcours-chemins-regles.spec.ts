@@ -45,19 +45,20 @@ for (const format of [{ width: 720, height: 1017 }, { width: 1080, height: 670 }
           for (const mot of ['montagne', 'ligne', 'signe', 'agneau']) {
             await expect(moteur.locator(`[data-case="case-${mot}"]`)).toHaveCount(0);
           }
-          await expect(moteur.locator('[data-regle-courte]')).toHaveText(/^Saute sur les mots où tu n['’]entends pas le même son que dans «\sfille\s»\.$/u);
-          await expect(moteur.locator('[data-grapheme-repere]')).toHaveText('ill');
+          await expect(page.locator('[data-regle-courte]')).toHaveText(/^Saute sur les mots où tu n['’]entends pas le même son que dans «\sfille\s»\.$/u);
+          await expect(page.locator('[data-grapheme-repere]')).toHaveText('ill');
         }
         await deuxImages(page);
-        const panneau = moteur.locator('[data-message-chemin]');
+        // T94 : la règle est dans la plaque de l'en-tête.
+        const panneau = page.locator('[data-message-chemin]');
         const avantAide = (await panneau.boundingBox())!.height;
         await toucherPrise(page.locator('[data-action="aide"]'));
-        await expect(moteur.locator('[data-retour-chemin]')).toContainText('brille en bleu');
+        await expect(page.locator('[data-retour-chemin]')).toContainText('brille en bleu');
         await deuxImages(page);
         expect(Math.abs((await panneau.boundingBox())!.height - avantAide), 'aide sans rétrécir le plateau').toBeLessThanOrEqual(1);
         await annonce.scrollIntoViewIfNeeded();
         const geometrie = await moteur.evaluate((element) => {
-          const panneau = element.querySelector('[data-message-chemin]')!.getBoundingClientRect();
+          const panneau = document.querySelector('[data-message-chemin]')!.getBoundingClientRect();
           const plateau = element.querySelector('[data-plateau="cases"]')!.getBoundingClientRect();
           const cases = [...element.querySelectorAll('[data-case]')].map((c) => c.getBoundingClientRect());
           return { separes: panneau.bottom <= plateau.top + 1,

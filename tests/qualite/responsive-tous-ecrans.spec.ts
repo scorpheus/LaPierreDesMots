@@ -93,7 +93,8 @@ const SONDES_PAR_MOTEUR: Readonly<Record<string, readonly string[]>> = {
   // T10 : le repère d'étape (attrape, eclair, place…) vit dans la barre de consigne de l'écran,
   // hors de la racine du moteur ; il n'est plus une pièce du plateau.
   attrape: ['[data-plateau="cibles"]', '[data-plateau="controles"]'],
-  chemin: ['[data-plateau="cases"]', '[data-message-chemin="oui"]'],
+  // T94 : la règle est dans la plaque de l'en-tête (gardée par parcours-repere-etape.spec.ts).
+  chemin: ['[data-plateau="cases"]'],
   chrono: ['[data-plateau="vignettes"]', '[data-plateau="histoire"]', '[data-fente]'],
   colorie: ['svg.pierre-scene', '.pierre-palette', '[data-cible-colorie]'],
   // T88 : chaque lieu a sa source de lumière (luciole, lampe de Roc ou nuage).
@@ -876,7 +877,7 @@ test('photo tablette — la lampe laisse voir le décor, le repère reste compac
     const boite = (element: Element | null): DOMRect | undefined => element?.getBoundingClientRect();
     const zone = boite(racine.querySelector('.eclair-zone'));
     const etape = boite(document.querySelector('[data-repere-etape="eclair"]'));
-    const regle = boite(racine.querySelector('[data-regle-du-moment="eclair"]'));
+    const regle = boite(document.querySelector('[data-regle-du-moment="eclair"]'));
     const mots = [...racine.querySelectorAll('[data-option]')].map((mot) => mot.getBoundingClientRect());
     const surZone = (r: DOMRect | undefined): number => zone === undefined || r === undefined ? Number.POSITIVE_INFINITY
       : Math.max(0, Math.min(r.right, zone.right) - Math.max(r.left, zone.left)) *

@@ -41,18 +41,26 @@ import { ROLE_QUESTION, useSignalChangement } from './Question.js';
 import './etape.css';
 
 /** `null` : aucun écran ne fournit de fente, le repère se rend sur place. */
-const ContexteFente = createContext<{ readonly fente: HTMLElement | null } | null>(null);
+const ContexteFente = createContext<{ readonly fente: HTMLElement | null; readonly fenteRegle: HTMLElement | null | undefined } | null>(null);
 
 export interface ProprietesFournisseurRepereEtape {
   /** L'élément de la barre de consigne qui reçoit le repère ; `null` tant qu'il n'est pas monté. */
   readonly fente: HTMLElement | null;
+  /** T94 : la seconde ligne de la plaque de consigne, où va la règle du moment. Absente : la règle reste au-dessus de la scène. */
+  readonly fenteRegle?: HTMLElement | null;
   readonly children: ReactNode;
 }
 
 /** Posé par l'écran autour du moteur : le repère du moteur ira dans `fente`. */
-export function FournisseurRepereEtape({ fente, children }: ProprietesFournisseurRepereEtape): ReactElement {
-  return <ContexteFente.Provider value={{ fente }}>{children}</ContexteFente.Provider>;
+export function FournisseurRepereEtape({ fente, fenteRegle, children }: ProprietesFournisseurRepereEtape): ReactElement {
+  return <ContexteFente.Provider value={{ fente, fenteRegle }}>{children}</ContexteFente.Provider>;
 }
+
+/**
+ * T94 — l'enfant lit à UN SEUL endroit. La règle du moment d'un moteur s'affiche dans la plaque de l'en-tête,
+ * collée sous la consigne. `undefined` : pas d'en-tête autour (galerie, tests de moteur), elle se rend sur place.
+ */
+export const useFenteRegle = (): HTMLElement | null | undefined => useContext(ContexteFente)?.fenteRegle;
 
 /**
  * Le service audio du jeu, ou `null` quand le repère est monté hors de `FournisseurJeu`
