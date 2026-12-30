@@ -69,7 +69,8 @@ function identifiantDe(objet: unknown): string | null {
  */
 class DepotContenuDisque {
   readonly #racine: string;
-  #index: Index | null = null;
+  /** La promesse, et non le résultat : des demandes simultanées attendent le même rangement. */
+  #index: Promise<Index> | null = null;
 
   constructor(racine: string) {
     this.#racine = racine;
@@ -89,15 +90,12 @@ class DepotContenuDisque {
     ];
 
     for (const [dossier, cible] of paires) {
-      for (const fichier of await listerJsonRecursif(dossier)) {
-        let objet: unknown;
-        try {
-          objet = await lireJson(fichier);
-        } catch {
-          // Un JSON casse ne doit pas empecher le reste du contenu de se charger. Il sera
-          // signale par `npm run test:contenu`, dont c'est precisement le role (contrat § 9.8).
-          continue;
-        }
+      // Un JSON casse ne doit pas empecher le reste du contenu de se charger. Il sera
+      // signale par `npm run test:contenu`, dont c'est precisement le role (contrat § 9.8).
+      const objets = await Promise.all(
+        (await listerJsonRecursif(dossier)).map((fichier) => lireJson(fichier).catch(() => null))
+      );
+      for (const objet of objets) {
         const id = identifiantDe(objet);
         if (id !== null) {
           cible.set(id, objet);
@@ -109,7 +107,7 @@ class DepotContenuDisque {
   }
 
   async #obtenirIndex(): Promise<Index> {
-    this.#index ??= await this.#construireIndex();
+    this.#index ??= this.#construireIndex();
     return this.#index;
   }
 

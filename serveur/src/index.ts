@@ -57,9 +57,13 @@ async function demarrer(): Promise<void> {
     );
   }
 
+  const contenu = creerDepotContenuDisque(configuration.racineContenu);
+  // Range dès le départ : le premier « Départ » de l'enfant n'attend pas la lecture du disque.
+  void contenu.listerNoeuds();
+
   const application = construireApplication({
     base,
-    contenu: creerDepotContenuDisque(configuration.racineContenu),
+    contenu,
     horloge,
     alea: creerAlea(configuration.graine),
     racineClient: configuration.racineClient

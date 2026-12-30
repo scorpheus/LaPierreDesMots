@@ -58,6 +58,15 @@ function gesteFaux(e: ExerciceChemin, proposes: readonly number[]): number | nul
   // `null` : sur un solide, toutes les faces qu'on voit sont à peindre, aucune n'est fausse.
   return proposes.find((valeur) => jouerChemin(partie, { type: 'toucher', valeur }).retour?.type === 'refus') ?? null;
 }
+/**
+ * Le jeu passe seul à la question suivante au bout de trois secondes. Sur une machine lente, ce délai s'écoulait
+ * entre deux touchers et le test répondait à la mauvaise question : seul `runFor` fait avancer le temps.
+ */
+async function figerLeTemps(page: Page): Promise<void> {
+  await page.clock.install({ time: '2026-12-30T10:00:00Z' });
+  await page.clock.pauseAt('2026-12-30T10:10:00Z');
+}
+
 /** Une face cachée : l'enfant tourne le solide jusqu'à la voir. */
 async function montrer(page: Page, valeur: number): Promise<void> {
   const zone = page.locator(`.ecran-activite [data-valeur="${String(valeur)}"]`);
@@ -103,7 +112,7 @@ for (const format of FORMATS) for (const chemin of CHEMINS) {
     await etat('vallee', chemin.code === 'riviere');
     await page.locator(`.chemin-porte[data-chemin="${lieu}"]`).tap();
     await expect(page.locator('[data-vue-maths="chemin"]')).toHaveAttribute('data-chemin', chemin.code);
-    await page.clock.install();
+    await figerLeTemps(page);
 
     for (const [rang, pierre] of chemin.pierres.entries()) {
       await expect(page.locator('[data-vue-maths="chemin"]')).toBeVisible();
@@ -213,7 +222,7 @@ for (const format of FORMATS) for (const chemin of CHEMINS) {
     await page.locator(`.chemin-porte[data-chemin="${lieu}"]`).tap();
     if (suite !== null && suite !== chemin.code) await page.locator('[data-action="autre-moitie"]').tap();
     await expect(page.locator('[data-vue-maths="chemin"]')).toHaveAttribute('data-chemin', chemin.code);
-    await page.clock.install();
+    await figerLeTemps(page);
     for (const [rang, pierre] of chemin.pierres.entries()) {
       await page.locator(`.chemin-pierre[data-rang="${String(rang)}"]`).tap();
       const ecran = page.locator('[data-vue-maths="pierre"]');
@@ -255,7 +264,7 @@ for (const format of FORMATS) {
     };
     await allerALaVallee(page, format, `couronne ${format.nom}`.slice(0, 20));
     await page.locator(`.chemin-porte[data-chemin="${chemin.code}"]`).tap();
-    await page.clock.install();
+    await figerLeTemps(page);
     const ecran = page.locator('[data-vue-maths="pierre"]');
     for (const [rang, pierre] of chemin.pierres.entries()) {
       await page.locator(`.chemin-pierre[data-rang="${String(rang)}"]`).tap();

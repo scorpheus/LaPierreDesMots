@@ -22,6 +22,9 @@ tous les jeux, quinze chemins de maths, sept exercices de conjugaison. Détail :
 - [x] démarrage allégé : la Vallée est un morceau à part (`partage-vallee`, `client/vite.config.ts`), chargé avec son
   premier écran et gardé hors ligne. Poids initial : 229,4 Ko sur 250, contre 249,5 (mode LAN ; le site publié embarque la
   base locale et charge encore ce morceau au départ) ;
+- [x] serveur du PC : `contenu/` se range une seule fois, au démarrage. Avant, chaque `POST /sortie` simultané relisait
+  les 340 fichiers un par un : 10 à 11 s dans les traces, machine chargée. Cinq départs ensemble : 6 ms, machine calme
+  (`tests/api/depot-contenu-disque.test.ts`). Le site publié n'est pas concerné, il embarque son contenu ;
 - [ ] 32 images à faire par le parent, sur la page des prompts : 5 cristaux, 3 décors de chemins, 21 mots, 3 objets ;
 - [ ] retours du parent après essai ;
 - [ ] trois décors à peindre (`besoins-images.md` § 6).
