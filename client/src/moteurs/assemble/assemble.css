@@ -121,7 +121,8 @@ span.assemble-case { cursor: default; }
   flex: none;
   align-self: flex-end;
   inline-size: max(72px, 15cqi);
-  block-size: auto;
+  aspect-ratio: 560 / 299;
+  background-size: 100% 100%;
   margin-block-end: -15px;
 }
 

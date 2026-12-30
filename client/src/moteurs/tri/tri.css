@@ -42,9 +42,11 @@
 .tri-gain--fruit { inline-size: 5.6%; }
 .tri-gain--livre { inline-size: 2.5%; }
 .tri-gain--caisse { inline-size: 5.6%; }
-.tri-gain--caisse img { display: block; inline-size: 100%; block-size: auto; }
-.tri-gain--caisse img[data-teinte='1'] { filter: brightness(0.86); }
-.tri-gain--caisse img[data-teinte='2'] { filter: brightness(1.12); }
+.tri-peint { display: block; inline-size: 100%; transform-origin: 50% 100%; background-size: 100% 100%; }
+.tri-peint--caisse { aspect-ratio: 317 / 329; }
+.tri-peint--wagon { aspect-ratio: 560 / 237; }
+.tri-peint[data-teinte='1'] { filter: brightness(0.86); }
+.tri-peint[data-teinte='2'] { filter: brightness(1.12); }
 .tri-cadre[data-animations='vives'] .tri-gain--tombe { animation: tri-tombe 420ms ease-in 220ms backwards; }
 @keyframes tri-tombe { from { translate: 0 -5rem; opacity: 0; } 30% { opacity: 1; } 80% { translate: 0 0; } 90% { translate: 0 -0.35rem; } }
 

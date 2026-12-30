@@ -227,7 +227,7 @@ export function MoteurAssemble(
             data-sans-dessin={consigne === null || aUnDessin(consigne.mot) ? 'non' : 'oui'}
             style={{ '--pas': ecart.pas, '--largeur': ecart.largeur, '--hauteur': lieu.hauteur } as CSSProperties}
           >
-            {lieu.locomotive === true ? <img className="assemble-locomotive" src={urlAsset('assets/decoupes/locomotive.webp')} alt="" draggable={false} /> : null}
+            {lieu.locomotive === true ? <span className="assemble-locomotive" aria-hidden="true" style={{ backgroundImage: `url("${urlAsset('assets/decoupes/locomotive.webp')}")` }} /> : null}
             {consigne?.debut === undefined ? null : (
               <span className="assemble-place">
                 <span className="assemble-case" data-pleine="oui" data-debut-du-mot="oui"><TexteColore texte={consigne.debut} /></span>

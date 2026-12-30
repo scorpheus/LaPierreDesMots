@@ -22,7 +22,10 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] la Pierre de la carte est fendue tant qu'il manque un Éclat (T103) ;
 - [ ] 32 images demandées au parent (T102) : dix paysages, puis les dessins encore au trait ([le tri](recensement-dessins-2026-12-30.md)) ;
 - [ ] l'histoire du début : le parent choisit l'idée, puis réécriture (T104) ;
-- [ ] vérification complète, puis envoi de `main` : arrêtée le 30 au soir pour corriger la Pierre, à relancer une fois en fin de séance ;
+- [x] vérification complète de `a52c4a7`, rouge : la locomotive et les wagons peints comptaient comme des images à reconnaître
+  (treize cas du socle, corrigés : ce sont des fonds, comme les autres décors), un accident de serveur rejoué 56 fois vert,
+  et trois captures de référence qui montrent l'ancienne Pierre entière ;
+- [ ] accord du parent pour refaire ces trois captures (`carte-voilee`, `carte-eclat`, `carte-monde-v2`), puis vérification complète et envoi de `main` ;
 - [x] Nénu animé avec sa nouvelle planche : les six amis bougent ;
 - [x] récompense : à deux étoiles avec de l'aide, la phrase ne dit plus « tout seul » ;
 - [x] les huit autres images du parent, reçues le soir même : le bac du jardin et ses quatre terres, seize mots, huit dessins de

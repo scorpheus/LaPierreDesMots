@@ -40,11 +40,11 @@ export function LivreRange({ rang }: { readonly rang: number }): ReactElement {
   );
 }
 
-/** La caisse et le wagon sont peints. Une caisse sur trois est plus claire ou plus foncée : le tas se compte. */
+/** La caisse et le wagon sont peints. Ce sont des fonds, pas des `<img>` : du décor, rien à y reconnaître (contrat du socle, S4). Une caisse sur trois est plus claire ou plus foncée : le tas se compte. */
 export function Caisse({ rang }: { readonly rang: number }): ReactElement {
-  return <img src={urlAsset('assets/decoupes/caisse.webp')} alt="" draggable={false} data-teinte={String(rang % 3)} />;
+  return <span className="tri-peint tri-peint--caisse" style={{ backgroundImage: `url("${urlAsset('assets/decoupes/caisse.webp')}")` }} data-teinte={String(rang % 3)} />;
 }
 
 export function Wagon(): ReactElement {
-  return <img src={urlAsset('assets/decoupes/wagon.webp')} alt="" draggable={false} />;
+  return <span className="tri-peint tri-peint--wagon" style={{ backgroundImage: `url("${urlAsset('assets/decoupes/wagon.webp')}")` }} />;
 }
