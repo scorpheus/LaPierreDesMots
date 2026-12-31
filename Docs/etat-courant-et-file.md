@@ -42,7 +42,7 @@ les premières mesures.
   lieu (281 ms au plus, processeur 4 fois plus lent). Garde : `tests/e2e/parcours-sans-attente.spec.ts`. À essayer sur la vraie tablette ;
 - [~] envoi de `main` : vérification complète de `1b66dde` rouge, quatre cas. Deux délais dépassés sur machine surchargée, rejoués verts ;
   deux de l'explorateur, qui n'attendait pas les sept écrans chargés à part, corrigé (`tests/modele/explorateur.tsx`) ;
-- [ ] trois captures de référence de la carte à refaire avec l'accord du parent : elles montrent l'ancien paysage, l'envoi attend cela ;
+- [x] trois captures de référence de la carte refaites avec l'accord du parent (31 déc., « Oui tu peux ») : le livre, la Cité et le marais y apparaissent ;
 - [~] designs rendus, à décider par le parent, aucun code : mots croisés en français (T105), espace d'anglais (T106) ;
 - [x] livre dont l'enfant est le héros (T107) : deux histoires écrites, relues par un autre agent, corrigées, page privée à lire (`bac-a-sable/livre-heros-2026-12-31/`) ;
 - [x] livre (T107) : six histoires de trois niveaux, relues par un second agent, puis par le chef de chantier à la demande du parent
