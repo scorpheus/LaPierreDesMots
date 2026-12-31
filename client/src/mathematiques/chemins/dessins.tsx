@@ -51,7 +51,7 @@ export const imagePaysage = (chemin: CodeChemin): string => urlAsset(cheminDuPay
 const OBJETS = ['bille', 'carotte', 'cartable', 'citron', 'pain', 'pomme-panier', 'quille', 'raisin', 'salade', 'tomate'] as const;
 /** Les objets peints des scènes (31 déc. 2026). */
 const PEINTS = ['pierre-grise', 'pierre-claire', 'eau', 'berge', 'haie', 'porte-fermee', 'porte-ouverte', 'bourse', 'cadran', 'gare', 'pancarte', 'terre', 'sac-etiquette',
-  'caisse-etiquette', 'graine', 'sac', 'charrette', 'tarte', 'assiette', 'piece-centimes', 'piece-un', 'piece-deux', 'billet-5', 'billet-10', 'billet-20', 'billet-50', 'poids',
+  'caisse-etiquette', 'graine', 'sac-bleu', 'charrette', 'tarte', 'assiette', 'piece-centimes', 'piece-un', 'piece-deux', 'billet-5', 'billet-10', 'billet-20', 'billet-50', 'poids',
   'balance-pied', 'balance-plateau', 'balance-fleau', 'planche-clous', 'mur', 'herbe', 'planche', 'maison-rouge', 'maison-bleue', 'maison-jaune', 'maison-verte', 'maison-orange',
   'maison-rose', 'maison-violette', 'maison-grise', 'arbre', 'ecole'] as const;
 export type ObjetPeint = (typeof PEINTS)[number];
@@ -202,8 +202,9 @@ export function Piece({ c }: { readonly c: number }): ReactElement {
 export function Poids({ g }: { readonly g: number }): ReactElement {
   return <g><Peint nom="poids" x={-54} y={-50} l={108} h={96} /><Txt x={0} y={15} t={g < 1000 ? 30 : 34} fond="#fff">{textePoids(g)}</Txt></g>;
 }
+/** Bleu, pour se détacher du bois des charrettes : beige sur beige, on ne les comptait pas (parent, 31 déc. 2026). `sac.webp` reteint. */
 export function Sac({ x, y, t = 1 }: { readonly x: number; readonly y: number; readonly t?: number }): ReactElement {
-  return <Peint nom="sac" x={x - 18.5 * t} y={y - 24 * t} l={37 * t} h={47 * t} />;
+  return <Peint nom="sac-bleu" x={x - 18.5 * t} y={y - 24 * t} l={37 * t} h={47 * t} />;
 }
 
 // ── Cadrans, centrés sur 0,0, rayon 226 ; angles en degrés depuis midi ──
