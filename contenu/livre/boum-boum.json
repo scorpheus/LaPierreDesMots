@@ -11,12 +11,12 @@
   "pelote": {
    "genre": "objet",
    "nom": "la pelote de fil",
-   "image": "livre/pelote.svg"
+   "image": "livre/pelote.webp"
   },
   "craie": {
    "genre": "objet",
    "nom": "la craie blanche",
-   "image": "livre/craie.svg"
+   "image": "livre/craie.webp"
   },
   "lampe": {
    "genre": "objet",
@@ -31,7 +31,7 @@
   "marteau": {
    "genre": "objet",
    "nom": "le petit marteau de bois",
-   "image": "livre/marteau-bois.svg"
+   "image": "livre/marteau-bois.webp"
   },
   "boite": {
    "genre": "objet",
@@ -122,8 +122,8 @@
     "decor": "decors/exercices/galeries-veine.png",
     "decoupes": [
      "compagnons/roc.png",
-     "livre/pelote.svg",
-     "livre/craie.svg"
+     "livre/pelote.webp",
+     "livre/craie.webp"
     ]
    },
    "choix": [
@@ -392,7 +392,7 @@
     "« On reviendra quand l’eau ne bougera plus », dit Roc."
    ],
    "image": {
-    "decor": "livre/lac-noir.svg",
+    "decor": "livre/lac-noir.webp",
     "decoupes": [
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png",
@@ -425,7 +425,7 @@
     "Mais Roc réfléchit : « Pose la même question dans l’autre sens. Dis les gâteaux d’abord, et les loups après. »"
    ],
    "image": {
-    "decor": "livre/lac-noir.svg",
+    "decor": "livre/lac-noir.webp",
     "decoupes": [
      "compagnons/roc.png",
      "gobi/stades/stade-10.webp"
@@ -457,7 +457,7 @@
     "Tu regardes : les gâteaux, puis les loups. La voix dit toujours le dernier mot ! Tu l’écris dans ton carnet."
    ],
    "image": {
-    "decor": "livre/lac-noir.svg",
+    "decor": "livre/lac-noir.webp",
     "decoupes": [
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
@@ -496,7 +496,7 @@
     "Roc est étonné : « Ici, toutes les pierres brillent. Pourquoi pas elle ? »"
    ],
    "image": {
-    "decor": "livre/lac-noir.svg",
+    "decor": "livre/lac-noir.webp",
     "decoupes": [
      "decoupes/geode.webp",
      "gobi/stades/stade-10.webp",
@@ -529,7 +529,7 @@
     "Et les murs font : boum, boum."
    ],
    "image": {
-    "decor": "livre/lac-noir.svg",
+    "decor": "livre/lac-noir.webp",
     "decoupes": [
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
@@ -572,11 +572,12 @@
     }
    ],
    "image": {
-    "decor": "livre/frise-1.svg",
+    "decor": "livre/frise-1.webp",
+    "entier": true,
     "decoupes": [
      "compagnons/roc.png",
      "gobi/stades/stade-10.webp",
-     "livre/chauve-souris.svg"
+     "livre/chauve-souris.webp"
     ]
    },
    "choix": [
@@ -608,9 +609,10 @@
     "Gobi met la tête en bas, lui aussi, pour comprendre. Et il tombe dans les bras de Roc !"
    ],
    "image": {
-    "decor": "livre/frise-1.svg",
+    "decor": "livre/frise-1.webp",
+    "entier": true,
     "decoupes": [
-     "livre/chauve-souris.svg",
+     "livre/chauve-souris.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -647,11 +649,12 @@
     "— Oui, dit la chauve-souris. Mais cette voix ne parle jamais la première. »"
    ],
    "image": {
-    "decor": "livre/frise-1.svg",
+    "decor": "livre/frise-1.webp",
+    "entier": true,
     "decoupes": [
      "compagnons/roc.png",
      "gobi/stades/stade-10.webp",
-     "livre/chauve-souris.svg"
+     "livre/chauve-souris.webp"
     ]
    },
    "choix": [
@@ -692,11 +695,12 @@
     }
    ],
    "image": {
-    "decor": "livre/frise-1.svg",
+    "decor": "livre/frise-1.webp",
+    "entier": true,
     "decoupes": [
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png",
-     "livre/chauve-souris.svg"
+     "livre/chauve-souris.webp"
     ]
    },
    "choix": [
@@ -769,7 +773,8 @@
     }
    ],
    "image": {
-    "decor": "livre/frise-2.svg",
+    "decor": "livre/frise-2.webp",
+    "entier": true,
     "decoupes": [
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
@@ -794,7 +799,7 @@
    "image": {
     "decor": "decors/exercices/volcan-wagons.png",
     "decoupes": [
-     "livre/taupe.svg",
+     "livre/taupe.webp",
      "decoupes/bocal-lanterne.webp",
      "gobi/stades/stade-10.webp"
     ]
@@ -826,7 +831,7 @@
    "image": {
     "decor": "decors/exercices/volcan-wagons.png",
     "decoupes": [
-     "livre/taupe.svg",
+     "livre/taupe.webp",
      "decoupes/boite.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
@@ -859,7 +864,7 @@
    "image": {
     "decor": "decors/exercices/volcan-wagons.png",
     "decoupes": [
-     "livre/taupe.svg",
+     "livre/taupe.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
     ]
@@ -894,7 +899,7 @@
     "decoupes": [
      "decoupes/wagon.webp",
      "gobi/stades/stade-10.webp",
-     "livre/taupe.svg"
+     "livre/taupe.webp"
     ]
    },
    "choix": [
@@ -919,8 +924,8 @@
    "image": {
     "decor": "decors/exercices/galeries-stalagmites.png",
     "decoupes": [
-     "livre/taupe.svg",
-     "livre/marteau-bois.svg",
+     "livre/taupe.webp",
+     "livre/marteau-bois.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -956,7 +961,7 @@
     "decor": "decors/exercices/galeries-stalagmites.png",
     "decoupes": [
      "gobi/stades/stade-10.webp",
-     "livre/taupe.svg"
+     "livre/taupe.webp"
     ]
    },
    "choix": [
@@ -988,7 +993,7 @@
     "decor": "decors/exercices/galeries-grottes.png",
     "decoupes": [
      "gobi/stades/stade-10.webp",
-     "livre/taupe.svg"
+     "livre/taupe.webp"
     ]
    },
    "enigme": {
@@ -1047,7 +1052,7 @@
    "image": {
     "decor": "decors/exercices/galeries-veine.png",
     "decoupes": [
-     "livre/taupe.svg",
+     "livre/taupe.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -1168,7 +1173,7 @@
     "« Bravo ! dit Roc. La voix ne parle jamais la première. Mais tu lui as donné le bon mot à répéter ! »"
    ],
    "image": {
-    "decor": "livre/mur-ouvert.svg",
+    "decor": "livre/mur-ouvert.webp",
     "decoupes": [
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
@@ -1257,7 +1262,7 @@
     "decor": "decors/exercices/galeries-cristal.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -1286,11 +1291,11 @@
     "Roc entre, tout étonné. « Moi, je retourne à mon wagon », dit la taupe."
    ],
    "image": {
-    "decor": "livre/mur-ouvert.svg",
+    "decor": "livre/mur-ouvert.webp",
     "decoupes": [
      "compagnons/roc.png",
-     "livre/echo.svg",
-     "livre/taupe.svg"
+     "livre/echo.webp",
+     "livre/taupe.webp"
     ]
    },
    "choix": [
@@ -1315,7 +1320,7 @@
     "decor": "decors/exercices/galeries-cristal.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
     ]
@@ -1345,7 +1350,7 @@
     "decor": "decors/exercices/galeries-cristal.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -1391,7 +1396,7 @@
     "decor": "decors/exercices/galeries-cristal.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
     ]
@@ -1456,7 +1461,7 @@
     "decor": "decors/exercices/galeries-cristal.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
     ]
@@ -1498,7 +1503,7 @@
     "decor": "decors/exercices/galeries-cristal.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "compagnons/roc.png",
      "gobi/stades/stade-10.webp"
     ]
@@ -1538,7 +1543,7 @@
     "voile": "nuit",
     "decoupes": [
      "compagnons/roc.png",
-     "livre/echo.svg"
+     "livre/echo.webp"
     ]
    },
    "choix": [
@@ -1558,9 +1563,9 @@
     "« Un écho a besoin de murs, dit Roc. Et dehors, il n’y a pas de murs. Il nous faut une idée ! »"
    ],
    "image": {
-    "decor": "livre/mur-ouvert.svg",
+    "decor": "livre/mur-ouvert.webp",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
     ]
@@ -1599,7 +1604,7 @@
     "decor": "decors/exercices/galeries-cristal.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
     ]
@@ -1660,8 +1665,8 @@
    "image": {
     "decor": "decors/exercices/galeries-frise.png",
     "decoupes": [
-     "livre/echo.svg",
-     "livre/craie.svg",
+     "livre/echo.webp",
+     "livre/craie.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -1687,7 +1692,7 @@
     "voile": "nuit",
     "decoupes": [
      "decoupes/geode.webp",
-     "livre/echo.svg"
+     "livre/echo.webp"
     ]
    },
    "choix": [
@@ -1721,7 +1726,7 @@
     "decoupes": [
      "compagnons/roc.png",
      "gobi/stades/stade-10.webp",
-     "livre/echo.svg"
+     "livre/echo.webp"
     ]
    },
    "fin": {
@@ -1751,10 +1756,10 @@
    "image": {
     "decor": "decors/exercices/galeries-cristal.png",
     "decoupes": [
-     "livre/echo.svg",
-     "livre/marteau-bois.svg",
-     "livre/taupe.svg",
-     "livre/chauve-souris.svg",
+     "livre/echo.webp",
+     "livre/marteau-bois.webp",
+     "livre/taupe.webp",
+     "livre/chauve-souris.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -1786,7 +1791,7 @@
     "decor": "decors/exercices/galeries-passage.png",
     "decoupes": [
      "decoupes/bol.webp",
-     "livre/pelote.svg",
+     "livre/pelote.webp",
      "compagnons/filou.png"
     ]
    },
@@ -1821,7 +1826,7 @@
     "decoupes": [
      "decoupes/pic.webp",
      "decoupes/boite.webp",
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -1852,7 +1857,7 @@
    "image": {
     "decor": "decors/exercices/galeries-frise.png",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"
     ]
@@ -1888,7 +1893,7 @@
      "compagnons/nenu.png",
      "compagnons/plume.png",
      "compagnons/braise.png",
-     "livre/echo.svg"
+     "livre/echo.webp"
     ]
    },
    "fin": {
@@ -1911,7 +1916,7 @@
    "image": {
     "decor": "decors/exercices/galeries-cristal.png",
     "decoupes": [
-     "livre/echo.svg",
+     "livre/echo.webp",
      "decoupes/geode-ouverte.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/roc.png"

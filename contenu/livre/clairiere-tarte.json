@@ -10,7 +10,7 @@
   "loupe": {
    "genre": "objet",
    "nom": "la loupe",
-   "image": "livre/loupe.svg"
+   "image": "livre/loupe.webp"
   },
   "panier": {
    "genre": "objet",
@@ -71,11 +71,11 @@
     "Il te montre une loupe et un panier. Tu peux prendre une seule chose."
    ],
    "image": {
-    "decor": "livre/maison-filou.svg",
+    "decor": "livre/maison-filou.webp",
     "decoupes": [
      "compagnons/filou.png",
      "gobi/stades/stade-10.webp",
-     "livre/loupe.svg",
+     "livre/loupe.webp",
      "mathematiques/chemins/tresor-panier.webp"
     ]
    },
@@ -115,7 +115,7 @@
     "Qui est passé par ici ? À toi de choisir !"
    ],
    "image": {
-    "decor": "livre/maison-filou.svg",
+    "decor": "livre/maison-filou.webp",
     "decoupes": [
      "gobi/stades/stade-10.webp"
     ]
@@ -151,7 +151,7 @@
    "image": {
     "decor": "decors/exercices/clairiere-lianes.png",
     "decoupes": [
-     "livre/poule-ballon.svg",
+     "livre/poule-ballon.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -183,7 +183,7 @@
    "image": {
     "decor": "decors/exercices/foret-souche.png",
     "decoupes": [
-     "livre/ours-arbre.svg",
+     "livre/ours-arbre.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -227,9 +227,9 @@
     "Gobi aime beaucoup les secrets. Il a très envie de tirer..."
    ],
    "image": {
-    "decor": "livre/trou-lapin.svg",
+    "decor": "livre/trou-lapin.webp",
     "decoupes": [
-     "livre/ours-arbre.svg",
+     "livre/ours-arbre.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -269,9 +269,9 @@
     "Le lapin répond : « L’escargot a tout vu. Va le voir, ou va sous le gros arbre ! »"
    ],
    "image": {
-    "decor": "livre/trou-lapin.svg",
+    "decor": "livre/trou-lapin.webp",
     "decoupes": [
-     "livre/lapin-fanions.svg",
+     "livre/lapin-fanions.webp",
      "mathematiques/chemins/gobi-joie.webp"
     ]
    },
@@ -303,7 +303,7 @@
    "image": {
     "decor": "decors/exercices/foret-pas-japonais.png",
     "decoupes": [
-     "livre/escargot-lent.svg",
+     "livre/escargot-lent.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -335,7 +335,7 @@
     "decor": "decors/exercices/foret-pas-japonais.png",
     "voile": "soir",
     "decoupes": [
-     "livre/escargot-lent.svg",
+     "livre/escargot-lent.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -379,7 +379,7 @@
    "image": {
     "decor": "decors/exercices/foret-message.png",
     "decoupes": [
-     "livre/arbre-abricots.svg",
+     "livre/arbre-abricots.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -417,9 +417,9 @@
    "image": {
     "decor": "decors/exercices/foret-message.png",
     "decoupes": [
-     "livre/fourmis-tarte.svg",
+     "livre/fourmis-tarte.webp",
      "gobi/stades/stade-10.webp",
-     "livre/loupe.svg"
+     "livre/loupe.webp"
     ]
    },
    "choix": [
@@ -446,8 +446,8 @@
    "image": {
     "decor": "decors/exercices/foret-message.png",
     "decoupes": [
-     "livre/arbre-abricots.svg",
-     "livre/ours-arbre.svg",
+     "livre/arbre-abricots.webp",
+     "livre/ours-arbre.webp",
      "mathematiques/chemins/tresor-panier.webp",
      "cuisine/mange/gobi.webp"
     ]
@@ -482,7 +482,7 @@
     "Mais toi, tu as compris : si quatre voix parlent, il y a quelqu’un !"
    ],
    "image": {
-    "decor": "livre/maison-filou.svg",
+    "decor": "livre/maison-filou.webp",
     "voile": "nuit",
     "decoupes": [
      "gobi/stades/stade-10.webp"
@@ -511,7 +511,8 @@
     "Tout le monde te regarde. « Oh ! dit Gobi. C’est TOI ! »"
    ],
    "image": {
-    "decor": "livre/grande-surprise.svg",
+    "decor": "livre/grande-surprise.webp",
+    "entier": true,
     "decoupes": [
      "mathematiques/chemins/gobi-joie.webp"
     ]
@@ -534,7 +535,8 @@
     "« C’est tout mou, sous moi... » dit Gobi. Il est assis dessus !"
    ],
    "image": {
-    "decor": "livre/sous-la-table.svg"
+    "decor": "livre/sous-la-table.webp",
+    "entier": true
    },
    "fin": {
     "nom": "On attend qui ?",
@@ -556,8 +558,8 @@
     "decor": "decors/exercices/clairiere-guirlande.png",
     "voile": "soir",
     "decoupes": [
-     "livre/escargot-lent.svg",
-     "livre/ours-arbre.svg",
+     "livre/escargot-lent.webp",
+     "livre/ours-arbre.webp",
      "mathematiques/chemins/tarte.webp",
      "compagnons/filou.png",
      "decoupes/poule.webp",
@@ -584,9 +586,9 @@
     "decor": "decors/exercices/clairiere-guirlande.png",
     "voile": "soir",
     "decoupes": [
-     "livre/fourmis-tarte.svg",
+     "livre/fourmis-tarte.webp",
      "compagnons/filou.png",
-     "livre/loupe.svg",
+     "livre/loupe.webp",
      "decoupes/poule.webp",
      "decoupes/ours.webp",
      "decoupes/lapin.webp",
@@ -609,11 +611,11 @@
     "Tu ne dis rien. Tu lui donnes la loupe : c’est à lui de chercher !"
    ],
    "image": {
-    "decor": "livre/maison-filou.svg",
+    "decor": "livre/maison-filou.webp",
     "voile": "soir",
     "decoupes": [
      "compagnons/filou.png",
-     "livre/loupe.svg",
+     "livre/loupe.webp",
      "decoupes/lapin.webp",
      "decoupes/poule.webp",
      "decoupes/ours.webp",
@@ -640,7 +642,7 @@
     "decor": "decors/exercices/clairiere-guirlande.png",
     "voile": "soir",
     "decoupes": [
-     "livre/ours-arbre.svg",
+     "livre/ours-arbre.webp",
      "mathematiques/chemins/tresor-panier.webp",
      "mathematiques/chemins/tarte.webp",
      "gobi/stades/stade-10.webp"
@@ -674,7 +676,7 @@
      "compagnons/filou.png",
      "decoupes/poule.webp",
      "decoupes/lapin.webp",
-     "livre/escargot-lent.svg",
+     "livre/escargot-lent.webp",
      "cuisine/mange/gobi.webp"
     ]
    },

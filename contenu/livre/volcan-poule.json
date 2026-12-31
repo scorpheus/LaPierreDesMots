@@ -31,7 +31,7 @@
   "glace": {
    "genre": "objet",
    "nom": "la glace",
-   "image": "livre/glace-vanille.svg"
+   "image": "livre/glace-vanille.webp"
   },
   "vache": {
    "genre": "ami",
@@ -233,7 +233,7 @@
     "« Quel petit ? » dit Gobi. Il met le chapeau, et on ne voit plus que ses pieds !"
    ],
    "image": {
-    "decor": "livre/chambre-dragon.svg",
+    "decor": "livre/chambre-dragon.webp",
     "decoupes": [
      "decoupes/chapeau.webp",
      "decoupes/papier.webp",
@@ -268,7 +268,7 @@
     "decor": "decors/regions/volcan.webp",
     "decoupes": [
      "decoupes/vache.webp",
-     "livre/glace-vanille.svg",
+     "livre/glace-vanille.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -445,7 +445,7 @@
    "image": {
     "decor": "decors/exercices/volcan-sable.png",
     "decoupes": [
-     "livre/traces-sable.svg",
+     "livre/traces-sable.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -480,15 +480,15 @@
    "image": {
     "decor": "decors/exercices/volcan-sable.png",
     "decoupes": [
-     "livre/traces-sable.svg",
-     "livre/dragon-nage.svg",
+     "livre/traces-sable.webp",
+     "livre/dragon-nage.webp",
      "gobi/stades/stade-10.webp"
     ],
     "poses": [
      null,
      {
       "h": 0.42,
-      "y": 0.75
+      "y": 1.32
      },
      null
     ]
@@ -571,8 +571,16 @@
    "image": {
     "decor": "decors/exercices/volcan-fresque.png",
     "decoupes": [
-     "livre/dessin-dragon.svg",
-     "gobi/stades/stade-10.webp"
+     "gobi/stades/stade-10.webp",
+     "livre/dessin-dragon.webp"
+    ],
+    "poses": [
+     null,
+     {
+      "h": 1.0,
+      "y": 0.86,
+      "l": 0.62
+     }
     ]
    },
    "choix": [
@@ -604,9 +612,9 @@
     }
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "decoupes": [
-     "livre/poule-couve.svg",
+     "livre/poule-couve.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -637,9 +645,9 @@
     "« C’est dur ! dit Gobi. Je ne veux plus faire le coq ! »"
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "decoupes": [
-     "livre/gobi-coq.svg",
+     "livre/gobi-coq.webp",
      "decoupes/poule.webp"
     ]
    },
@@ -669,9 +677,9 @@
     "Gobi a un biscuit, un seul. Il le cache vite derrière son dos."
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "decoupes": [
-     "livre/poule-couve.svg",
+     "livre/poule-couve.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -719,9 +727,9 @@
     "Tu poses la main sur le caillou. Il est tout chaud, et quelque chose bouge dedans !"
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "decoupes": [
-     "livre/poule-couve.svg",
+     "livre/poule-couve.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -761,10 +769,10 @@
     "— Mon petit va être très beau », dit la poule."
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "soir",
     "decoupes": [
-     "livre/oeuf-lumiere.svg",
+     "livre/oeuf-lumiere.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -822,10 +830,10 @@
     "Et puis, tout bas, on entend : crac !"
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "soir",
     "decoupes": [
-     "livre/poule-couve.svg",
+     "livre/poule-couve.webp",
      "compagnons/braise.png",
      "decoupes/rat.webp",
      "decoupes/vache.webp"
@@ -861,10 +869,10 @@
     "« Cot ! » dit le petit dragon."
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "soir",
     "decoupes": [
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/poule.webp"
     ]
    },
@@ -906,10 +914,10 @@
     "— Vite, une idée ! » dit la poule."
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "soir",
     "decoupes": [
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/poule.webp",
      "gobi/stades/stade-10.webp"
     ]
@@ -954,10 +962,10 @@
     "« Bravo ! dit Gobi. Mais... il n’y a plus de glace pour moi ? »"
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "soir",
     "decoupes": [
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "effets/nuage.webp",
      "gobi/stades/stade-10.webp"
     ]
@@ -981,10 +989,10 @@
     "Le volcan est chaud ! En bas, toute la ville aussi."
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "soir",
     "decoupes": [
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/poule.webp",
      "gobi/stades/stade-10.webp",
      "effets/nuage.webp"
@@ -1015,11 +1023,11 @@
     "Mais le bol de Gobi est encore plein. Ça, c’est très grave ! Où est Gobi ?"
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "nuit",
     "decoupes": [
      "compagnons/braise.png",
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/bol.webp"
     ]
    },
@@ -1057,10 +1065,10 @@
     "Au bord du chemin, un wagon attend. Il va jusqu’à la gare."
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "decoupes": [
      "decoupes/chapeau.webp",
-     "livre/poule-couve.svg",
+     "livre/poule-couve.webp",
      "decoupes/wagon.webp"
     ]
    },
@@ -1089,7 +1097,7 @@
     "decor": "decors/exercices/volcan-train.png",
     "decoupes": [
      "decoupes/wagon.webp",
-     "livre/poule-couve.svg",
+     "livre/poule-couve.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -1116,7 +1124,7 @@
     "decoupes": [
      "decoupes/locomotive.webp",
      "decoupes/chapeau.webp",
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/poule.webp",
      "decoupes/rat.webp"
     ]
@@ -1144,9 +1152,9 @@
     "La dernière va tout droit vers le cochon. « Oh non, un bain ! » dit-il."
    ],
    "image": {
-    "decor": "livre/volcan-bulles.svg",
+    "decor": "livre/volcan-bulles.webp",
     "decoupes": [
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/cochon.webp"
     ]
    },
@@ -1170,11 +1178,11 @@
     }
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "soir",
     "decoupes": [
      "decoupes/vache.webp",
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/bol.webp",
      "gobi/stades/stade-10.webp"
     ]
@@ -1228,10 +1236,16 @@
     "« Cot », dit-il, et il dort."
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/grand-dragon.svg"
+     "livre/grand-dragon.webp"
+    ],
+    "poses": [
+     {
+      "h": 1.45,
+      "l": 0.92
+     }
     ]
    },
    "fin": {
@@ -1262,7 +1276,7 @@
     "La poule regarde le petit dragon qui dort. « Elle dit merci pour le petit, et à bientôt ! »"
    ],
    "image": {
-    "decor": "livre/sommet-volcan.svg",
+    "decor": "livre/sommet-volcan.webp",
     "voile": "nuit",
     "decoupes": [
      "decoupes/bocal-lanterne.webp",
@@ -1297,7 +1311,7 @@
     "decoupes": [
      "decoupes/locomotive.webp",
      "decoupes/poule.webp",
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/wagon.webp",
      "gobi/stades/stade-10.webp"
     ]
@@ -1320,9 +1334,9 @@
     "« Quel chapeau ? » dit la poule. Elle est assise dedans !"
    ],
    "image": {
-    "decor": "livre/chambre-dragon.svg",
+    "decor": "livre/chambre-dragon.webp",
     "decoupes": [
-     "livre/bebe-dragon.svg",
+     "livre/bebe-dragon.webp",
      "decoupes/chapeau.webp",
      "decoupes/poule.webp",
      "decoupes/papier.webp",

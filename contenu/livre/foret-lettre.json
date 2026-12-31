@@ -11,27 +11,27 @@
   "loupe": {
    "genre": "objet",
    "nom": "la loupe",
-   "image": "livre/loupe.svg"
+   "image": "livre/loupe.webp"
   },
   "miel": {
    "genre": "objet",
    "nom": "le pot de miel",
-   "image": "livre/pot-miel.svg"
+   "image": "livre/pot-miel.webp"
   },
   "laine": {
    "genre": "objet",
    "nom": "la boule de laine",
-   "image": "livre/boule-laine.svg"
+   "image": "livre/boule-laine.webp"
   },
   "gant": {
    "genre": "objet",
    "nom": "le gros gant rouge",
-   "image": "livre/gros-gant.svg"
+   "image": "livre/gros-gant.webp"
   },
   "pierre": {
    "genre": "objet",
    "nom": "la pierre aux deux trous",
-   "image": "livre/pierre-deux-trous.svg"
+   "image": "livre/pierre-deux-trous.webp"
   },
   "cle": {
    "genre": "objet",
@@ -108,8 +108,8 @@
     "decor": "decors/exercices/foret-feuilles.png",
     "decoupes": [
      "decoupes/papier.webp",
-     "livre/loupe.svg",
-     "livre/pot-miel.svg"
+     "livre/loupe.webp",
+     "livre/pot-miel.webp"
     ]
    },
    "choix": [
@@ -153,7 +153,7 @@
      "decoupes/mouton.webp",
      "decoupes/porte.webp",
      "decoupes/papier.webp",
-     "livre/flocon.svg"
+     "livre/flocon.webp"
     ],
     "poses": [
      null,
@@ -190,7 +190,7 @@
     "decoupes": [
      "decoupes/mouton.webp",
      "decoupes/papier.webp",
-     "livre/boule-laine.svg"
+     "livre/boule-laine.webp"
     ]
    },
    "choix": [
@@ -229,7 +229,7 @@
     "decoupes": [
      "decoupes/lapin.webp",
      "decoupes/porte.webp",
-     "livre/gros-gant.svg"
+     "livre/gros-gant.webp"
     ]
    },
    "choix": [
@@ -303,7 +303,7 @@
     "decoupes": [
      "decoupes/papier.webp",
      "decoupes/nid-feuilles.webp",
-     "livre/pot-miel.svg",
+     "livre/pot-miel.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -329,7 +329,7 @@
     "decor": "decors/exercices/foret-feuilles.png",
     "decoupes": [
      "decoupes/papier.webp",
-     "livre/boule-laine.svg",
+     "livre/boule-laine.webp",
      "compagnons/plume.png"
     ]
    },
@@ -354,7 +354,7 @@
    "image": {
     "decor": "decors/exercices/foret-feuilles.png",
     "decoupes": [
-     "livre/gros-gant.svg",
+     "livre/gros-gant.webp",
      "gobi/stades/stade-10.webp",
      "compagnons/plume.png"
     ]
@@ -411,7 +411,7 @@
     "decoupes": [
      "decoupes/hibou-gris.webp",
      "decoupes/papier.webp",
-     "livre/pierre-deux-trous.svg"
+     "livre/pierre-deux-trous.webp"
     ]
    },
    "choix": [
@@ -500,7 +500,7 @@
     "voile": "soir",
     "decoupes": [
      "effets/nuage.webp",
-     "livre/flocon.svg",
+     "livre/flocon.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -552,10 +552,10 @@
     "Son manteau reste ouvert, parce qu’il a perdu un bouton."
    ],
    "image": {
-    "decor": "livre/colline-brume.svg",
+    "decor": "livre/colline-brume.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/dame-hiver.svg",
+     "livre/dame-hiver.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -581,12 +581,12 @@
     "« Vite, l’ours va bientôt dormir ! » dit Plume."
    ],
    "image": {
-    "decor": "livre/colline-brume.svg",
+    "decor": "livre/colline-brume.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/dame-hiver.svg",
+     "livre/dame-hiver.webp",
      "decoupes/papier.webp",
-     "livre/flocon.svg"
+     "livre/flocon.webp"
     ]
    },
    "choix": [
@@ -615,11 +615,11 @@
     "Quand le manteau se ferme, la brume s’en va. En bas, tu vois la maison de l’ours !"
    ],
    "image": {
-    "decor": "livre/colline-brume.svg",
+    "decor": "livre/colline-brume.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/dame-hiver.svg",
-     "livre/pierre-deux-trous.svg",
+     "livre/dame-hiver.webp",
+     "livre/pierre-deux-trous.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -659,7 +659,7 @@
     }
    ],
    "image": {
-    "decor": "livre/porte-ours.svg",
+    "decor": "livre/porte-ours.webp",
     "voile": "soir",
     "decoupes": [
      "decoupes/ours.webp",
@@ -715,7 +715,7 @@
     "« Quelqu’un vient me voir chaque année, et moi, je dors ! dit-il. Cette fois, je veux l’attendre ! »"
    ],
    "image": {
-    "decor": "livre/porte-ours.svg",
+    "decor": "livre/porte-ours.webp",
     "voile": "soir",
     "decoupes": [
      "decoupes/ours.webp",
@@ -756,7 +756,7 @@
     }
    ],
    "image": {
-    "decor": "livre/porte-ours.svg",
+    "decor": "livre/porte-ours.webp",
     "voile": "soir",
     "decoupes": [
      "decoupes/ours.webp",
@@ -808,11 +808,11 @@
     "Et là-haut, dans les nuages, quelqu’un tire sur la laine : toc, toc !"
    ],
    "image": {
-    "decor": "livre/porte-ours.svg",
+    "decor": "livre/porte-ours.webp",
     "voile": "soir",
     "decoupes": [
      "decoupes/papier.webp",
-     "livre/boule-laine.svg",
+     "livre/boule-laine.webp",
      "effets/nuage.webp",
      "decoupes/ours.webp"
     ]
@@ -837,7 +837,7 @@
     "« Bonsoir, Dame Hiver ! dit-il au ciel. Cette année, je ne dors pas ! »"
    ],
    "image": {
-    "decor": "livre/porte-ours-neige.svg",
+    "decor": "livre/porte-ours-neige.webp",
     "voile": "soir",
     "decoupes": [
      "decoupes/ours.webp",
@@ -861,7 +861,7 @@
     "« Mais je vais dormir quand mon ami va venir ! » dit-il."
    ],
    "image": {
-    "decor": "livre/porte-ours.svg",
+    "decor": "livre/porte-ours.webp",
     "voile": "soir",
     "decoupes": [
      "decoupes/ours.webp",
@@ -906,9 +906,9 @@
     "« C’était une lettre en neige, dit Plume. Ton ami de chaque année, c’est Dame Hiver ! »"
    ],
    "image": {
-    "decor": "livre/porte-ours.svg",
+    "decor": "livre/porte-ours.webp",
     "decoupes": [
-     "livre/gros-gant.svg",
+     "livre/gros-gant.webp",
      "decoupes/ours.webp",
      "decoupes/papier.webp",
      "compagnons/plume.png"
@@ -973,7 +973,7 @@
     "« Oh non, il dort debout ! dit Gobi. Il faut le réveiller ! »"
    ],
    "image": {
-    "decor": "livre/porte-ours.svg",
+    "decor": "livre/porte-ours.webp",
     "voile": "nuit",
     "decoupes": [
      "decoupes/ours.webp",
@@ -1002,11 +1002,11 @@
     "« Elle était très bonne ! dit-il. Mais elle disait quoi, déjà ? »"
    ],
    "image": {
-    "decor": "livre/porte-ours.svg",
+    "decor": "livre/porte-ours.webp",
     "voile": "nuit",
     "decoupes": [
      "decoupes/ours.webp",
-     "livre/pot-miel.svg"
+     "livre/pot-miel.webp"
     ]
    },
    "choix": [
@@ -1046,11 +1046,11 @@
     "« Miam ! dit l’ours. Encore ! »"
    ],
    "image": {
-    "decor": "livre/porte-ours-neige.svg",
+    "decor": "livre/porte-ours-neige.webp",
     "voile": "nuit",
     "decoupes": [
      "decoupes/ours.webp",
-     "livre/dame-hiver.svg"
+     "livre/dame-hiver.webp"
     ]
    },
    "fin": {
@@ -1102,10 +1102,10 @@
     }
    ],
    "image": {
-    "decor": "livre/porte-ours-neige.svg",
+    "decor": "livre/porte-ours-neige.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/dame-hiver.svg",
+     "livre/dame-hiver.webp",
      "decoupes/ours.webp"
     ]
    },
@@ -1161,12 +1161,12 @@
     "Dessus, il y a ton nom."
    ],
    "image": {
-    "decor": "livre/porte-ours-neige.svg",
+    "decor": "livre/porte-ours-neige.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/loupe.svg",
-     "livre/flocon.svg",
-     "livre/dame-hiver.svg"
+     "livre/loupe.webp",
+     "livre/flocon.webp",
+     "livre/dame-hiver.webp"
     ]
    },
    "fin": {
@@ -1198,11 +1198,11 @@
     "Clic ! Dame Hiver ferme son bouton. Dehors, il neige. Mais ici, il fait bien chaud !"
    ],
    "image": {
-    "decor": "livre/porte-ours-neige.svg",
+    "decor": "livre/porte-ours-neige.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/dame-hiver.svg",
-     "livre/pierre-deux-trous.svg",
+     "livre/dame-hiver.webp",
+     "livre/pierre-deux-trous.webp",
      "decoupes/ours.webp",
      "decoupes/hibou-gris.webp",
      "gobi/stades/stade-10.webp"
@@ -1235,10 +1235,10 @@
     "L’ours se couche. Dehors, la neige écrit par terre : « À l’année prochaine ! »"
    ],
    "image": {
-    "decor": "livre/porte-ours-neige.svg",
+    "decor": "livre/porte-ours-neige.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/dame-hiver.svg",
+     "livre/dame-hiver.webp",
      "decoupes/ours.webp"
     ]
    },
@@ -1259,11 +1259,11 @@
     "— Je peux venir ? » dit l’ours."
    ],
    "image": {
-    "decor": "livre/porte-ours-neige.svg",
+    "decor": "livre/porte-ours-neige.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/dame-hiver.svg",
-     "livre/pierre-deux-trous.svg",
+     "livre/dame-hiver.webp",
+     "livre/pierre-deux-trous.webp",
      "decoupes/ours.webp",
      "gobi/stades/stade-10.webp"
     ]

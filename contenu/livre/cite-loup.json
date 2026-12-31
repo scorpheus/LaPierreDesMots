@@ -10,7 +10,7 @@
   "poivre": {
    "genre": "objet",
    "nom": "le poivre",
-   "image": "livre/pot-poivre.svg"
+   "image": "livre/pot-poivre.webp"
   },
   "parapluie": {
    "genre": "objet",
@@ -24,7 +24,7 @@
   "chapeau": {
    "genre": "ami",
    "nom": "le loup au chapeau",
-   "image": "livre/loup-chapeau.svg"
+   "image": "livre/loup-chapeau.webp"
   },
   "bougies": {
    "genre": "souvenir",
@@ -56,7 +56,7 @@
     "decoupes": [
      "compagnons/bulle.png",
      "gobi/stades/stade-10.webp",
-     "livre/pot-poivre.svg",
+     "livre/pot-poivre.webp",
      "decoupes/parapluie.webp"
     ]
    },
@@ -131,7 +131,7 @@
    "image": {
     "decor": "decors/exercices/foret-message.png",
     "decoupes": [
-     "livre/loup-peur.svg",
+     "livre/loup-peur.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -156,7 +156,7 @@
    "image": {
     "decor": "decors/exercices/foret-message.png",
     "decoupes": [
-     "livre/loup-peur.svg",
+     "livre/loup-peur.webp",
      "decoupes/gateau-fete.webp",
      "gobi/stades/stade-10.webp"
     ]
@@ -190,8 +190,8 @@
    "image": {
     "decor": "decors/exercices/foret-pas-japonais.png",
     "decoupes": [
-     "livre/loup-peur.svg",
-     "livre/loup-chapeau.svg"
+     "livre/loup-peur.webp",
+     "livre/loup-chapeau.webp"
     ]
    },
    "choix": [
@@ -224,7 +224,7 @@
     "decoupes": [
      "decoupes/toit.webp",
      "decoupes/cochon.webp",
-     "livre/loup-souffle.svg",
+     "livre/loup-souffle.webp",
      "effets/nuage.webp"
     ]
    },
@@ -270,8 +270,8 @@
     "decor": "decors/exercices/clairiere-guirlande.png",
     "decoupes": [
      "decoupes/gateau-fete.webp",
-     "livre/loup-souffle.svg",
-     "livre/loup-chapeau.svg",
+     "livre/loup-souffle.webp",
+     "livre/loup-chapeau.webp",
      "gobi/stades/stade-10.webp",
      "decoupes/ours.webp"
     ]
@@ -304,7 +304,7 @@
    "image": {
     "decor": "decors/exercices/clairiere-lianes.png",
     "decoupes": [
-     "livre/loup-souffle.svg",
+     "livre/loup-souffle.webp",
      "decoupes/cochon.webp",
      "decoupes/toit.webp",
      "effets/nuage.webp"
@@ -336,7 +336,7 @@
     "decoupes": [
      "decoupes/toit.webp",
      "decoupes/parapluie.webp",
-     "livre/loup-peur.svg",
+     "livre/loup-peur.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -367,7 +367,7 @@
     "decoupes": [
      "decoupes/toit.webp",
      "decoupes/cochon.webp",
-     "livre/loup-souffle.svg",
+     "livre/loup-souffle.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -400,7 +400,7 @@
     "decor": "decors/exercices/foret-souche.png",
     "voile": "soir",
     "decoupes": [
-     "livre/loup-peur.svg",
+     "livre/loup-peur.webp",
      "gobi/stades/stade-10.webp"
     ]
    },
@@ -433,7 +433,7 @@
      "decoupes/toit.webp",
      "decoupes/porte.webp",
      "decoupes/cochon.webp",
-     "livre/loup-souffle.svg"
+     "livre/loup-souffle.webp"
     ]
    },
    "fin": {
@@ -458,7 +458,7 @@
     "decoupes": [
      "decoupes/toit.webp",
      "decoupes/cochon.webp",
-     "livre/loup-souffle.svg",
+     "livre/loup-souffle.webp",
      "compagnons/bulle.png"
     ]
    },
@@ -483,7 +483,7 @@
     "decoupes": [
      "decoupes/bol.webp",
      "decoupes/cochon.webp",
-     "livre/loup-souffle.svg",
+     "livre/loup-souffle.webp",
      "decoupes/parapluie.webp"
     ]
    },
@@ -509,7 +509,7 @@
     "decoupes": [
      "decoupes/bateau.webp",
      "decoupes/rat.webp",
-     "livre/loup-souffle.svg",
+     "livre/loup-souffle.webp",
      "decoupes/parapluie.webp",
      "decoupes/cochon.webp",
      "decoupes/bol.webp"
@@ -537,7 +537,7 @@
    "image": {
     "decor": "decors/exercices/cite-theatre-ombres.png",
     "decoupes": [
-     "livre/loup-souffle.svg",
+     "livre/loup-souffle.webp",
      "compagnons/bulle.png"
     ]
    },
@@ -565,7 +565,7 @@
     "decor": "decors/exercices/cite-theatre-ombres.png",
     "decoupes": [
      "gobi/stades/stade-10.webp",
-     "livre/loup-peur.svg",
+     "livre/loup-peur.webp",
      "compagnons/bulle.png"
     ]
    },
@@ -592,8 +592,8 @@
    "image": {
     "decor": "decors/exercices/cite-theatre-ombres.png",
     "decoupes": [
-     "livre/loup-souffle.svg",
-     "livre/loup-chapeau.svg",
+     "livre/loup-souffle.webp",
+     "livre/loup-chapeau.webp",
      "decoupes/cochon.webp",
      "decoupes/gateau-fete.webp",
      "compagnons/bulle.png"

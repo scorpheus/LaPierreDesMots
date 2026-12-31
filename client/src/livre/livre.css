@@ -34,6 +34,9 @@
 /* ── L'image, comme un livre animé ── */
 .livre-scene { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #9fb8c4; }
 .livre-scene__decor { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* Le tableau entier : ses bords portent l'histoire, et l'image de la page est presque carrée. */
+.livre-scene__decor[data-entier='oui'] { object-fit: contain; object-position: 50% 22%; }
+.livre-scene__reflet { position: absolute; inset: -6%; inline-size: 112%; max-inline-size: none; block-size: 112%; object-fit: cover; filter: blur(16px) brightness(.82); }
 .livre-voile { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
 .livre-voile[data-voile='nuit'] { background: linear-gradient(#152a66b8, #1a3a6b94); }
 .livre-voile[data-voile='soir'] { background: #f0a05e8c; }
@@ -48,6 +51,10 @@
 .livre-image > .livre-scene { block-size: 100%; aspect-ratio: auto; }
 .livre-feuille { position: relative; display: flex; flex-direction: column; gap: 12px; min-block-size: 0; padding: clamp(12px, 2.6vmin, 28px); overflow-y: auto; overscroll-behavior: contain; }
 .livre-feuille > * { flex: none; }
+/* Posée sur le bas de la page sans lui prendre de place : cachée, elle ne laisse aucun trou. */
+.livre-feuille > .livre-plus-bas { position: sticky; inset-block-end: calc(-1 * clamp(12px, 2.6vmin, 28px)); z-index: 1; margin: -96px calc(-1 * clamp(12px, 2.6vmin, 28px)) calc(-1 * clamp(12px, 2.6vmin, 28px)); block-size: 84px; display: grid; place-items: end center; padding-block-end: 8px; background: linear-gradient(#fff0, var(--parchemin) 45%); pointer-events: none; }
+.livre-plus-bas[data-reste='non'] { visibility: hidden; }
+.ecran-livre .livre-plus-bas > button { pointer-events: auto; inline-size: 64px; block-size: 64px; padding: 0; border: var(--epaisseur-trait) solid var(--trait); border-radius: 50%; background: var(--soleil); color: var(--trait); font: 700 2.4rem/1 var(--font-titre); }
 .livre-feuille h2 { margin: 0; font: 600 clamp(1.4rem, 3.7vmin, 2.2rem) / 1.15 var(--font-titre); text-wrap: balance; }
 .livre-feuille .zone-lecture { padding: 0; background: none; }
 .livre-feuille .zone-lecture-lignes { gap: .45em; }

@@ -5,6 +5,7 @@ export const TEXTES_LIVRE = {
   aucune: 'Finis un lieu de la carte, et son histoire s’ouvre ici !',
   panneLecture: 'Le livre ne s’ouvre pas.',
   panneEcriture: 'Ta page n’est pas gardée.',
+  plusBas: 'La suite est plus bas',
   plein: 'Ton sac est plein !',
   laisser: 'Que laisses-tu ici ?',
   pause: 'Bravo, tu as lu beaucoup de pages !',

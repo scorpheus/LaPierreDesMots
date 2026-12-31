@@ -26,10 +26,12 @@ export interface EnigmeLivre extends GainDePage {
 }
 export interface ImageLivre {
   readonly decor: string;
+  /** Un tableau dont les bords comptent : il se voit en entier, sur son propre reflet flou, au lieu de remplir la page. */
+  readonly entier?: true;
   readonly voile?: 'nuit' | 'soir' | 'pluie';
   readonly decoupes?: readonly string[];
-  /** Quand l'histoire dit « tout petit », « très grand » ou « loin sur la mer » : hauteur et levée, en part de la place des amis. */
-  readonly poses?: readonly ({ readonly h?: number; readonly y?: number } | null)[];
+  /** Quand l'histoire dit « tout petit », « très grand » ou « loin sur la mer » : hauteur, levée et plus grande largeur, en part de la place des amis. */
+  readonly poses?: readonly ({ readonly h?: number; readonly y?: number; readonly l?: number } | null)[];
 }
 export interface FinLivre { readonly nom: string; readonly genre: string; readonly cachee?: boolean }
 export interface PageLivre {

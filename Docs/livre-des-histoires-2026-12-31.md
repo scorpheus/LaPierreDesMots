@@ -20,11 +20,12 @@ Un livre dont l'enfant est le héros. Il est posé sur la carte, contre la Pierr
 | Écrans | `client/src/livre/` |
 | Ce que le jeu lit | `contenu/livre/*.json` |
 | Sources, vérité de chaque histoire, bible | `production/livre/` |
-| Dessins au trait, provisoires | `contenu/assets/livre/`, déclarés dans `contenu/registre-svg.json` |
+| Images peintes (28 reçues, 51 dessins) | `contenu/assets/livre/*.webp`, faites par `scripts/images/preparer-images-gemini.py` (`LIVRE_DECORS`, `LIVRE_PLANCHES`) |
 | Lecture libre du parent | page des parents, onglet « Essayer », rien ne s'écrit dans la partie |
 
-Remplacer un dessin au trait par une image peinte : la poser dans `contenu/assets/livre/`, changer son nom dans l'histoire, retirer
-l'entrée du registre.
+Refaire une image : la poser dans `contenu/brouillons/images-gemini/` sous le même nom, puis relancer le préparateur avec ce nom.
+L'écran montre les décors presque carrés. Un tableau dont les bords portent l'histoire se marque `"entier": true` : il se voit en
+entier, sur son reflet flou (Gobi assis sur la tarte, le mur aux images). `poses` règle hauteur, levée et largeur d'un personnage.
 
 ## Règles d'écriture
 
@@ -39,4 +40,4 @@ l'entrée du registre.
 
 ## Limites
 
-Aucun enfant n'a encore lu ces histoires. Les images sont provisoires. Rien n'a été essayé sur la vraie tablette.
+Aucun enfant n'a encore lu ces histoires. Rien n'a été essayé sur la vraie tablette.

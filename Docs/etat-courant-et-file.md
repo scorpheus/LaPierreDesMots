@@ -48,7 +48,7 @@ les premières mesures.
 - [x] livre (T107) : six histoires de trois niveaux, relues par un second agent, puis par le chef de chantier à la demande du parent
   (« vérifie que c'est bon pour un enfant de 7 ans ») ; codé dans le jeu, contrat : [le livre des histoires](livre-des-histoires-2026-12-31.md) ;
 - [x] page des parents (T108) : maquette validée (« Je valide, la page des parents, elle est trop bien »), codée ;
-- [ ] 28 images du livre à peindre par le parent (51 dessins, page privée des images) ; le jeu montre les dessins au trait en attendant ;
+- [x] 28 images du livre peintes le 31 déc. dans Gemini, avec le compte du parent et à sa demande, puis posées (51 dessins) ;
 - [ ] à décider par le parent : la craie et le marteau dans la grotte de « Boum, boum » ; la première lecture par son enfant dira le reste ;
 - [ ] révisions espacées : elles sont rangées par étape (« c1 »), la même dans tous les exercices, et ne savent donc pas redonner le bon mot.
 

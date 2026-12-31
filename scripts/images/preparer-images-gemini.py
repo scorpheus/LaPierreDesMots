@@ -92,11 +92,25 @@ OBJETS = {
     'tresors-2': ('mathematiques/chemins', ('tresor-caillou', 'tresor-perle', 'tresor-arrosoir', 'tresor-planchette')),
     'tresors-3': ('mathematiques/chemins', ('tresor-roue', 'tresor-panier', 'tresor-brique', 'tresor-aiguille')),
 }
+# Le livre des histoires (31 déc. 2026). Ses décors, puis ses planches : combien de colonnes, et les noms dans l'ordre de lecture.
+LIVRE_DECORS = ('ile-tortue-1', 'ile-tortue-2', 'mer-matin', 'sommet-volcan', 'volcan-bulles', 'chambre-dragon', 'porte-ours', 'porte-ours-neige',
+                'colline-brume', 'lac-noir', 'mur-ouvert', 'maison-filou', 'sous-la-table', 'grande-surprise', 'trou-lapin')
+LIVRE_PLANCHES = {
+    'livre-1-planche-3': (2, ('lampe-bateau', 'petit-caillou')), 'livre-2-planche-1': (2, ('loup-peur', 'loup-souffle', 'loup-chapeau', 'pot-poivre')),
+    'livre-3-planche-2': (2, ('poule-couve', 'bebe-dragon', 'gobi-coq', 'glace-vanille')), 'livre-3-planche-3': (2, ('grand-dragon', 'dessin-dragon')),
+    'livre-3-planche-6': (3, ('traces-sable', 'dragon-nage', 'oeuf-lumiere')),
+    'livre-4-planche-1': (3, ('loupe', 'pot-miel', 'boule-laine', 'gros-gant', 'pierre-deux-trous', 'flocon')),
+    'livre-5-planche-1': (3, ('echo', 'taupe', 'chauve-souris')), 'livre-5-planche-2': (3, ('pelote', 'craie', 'marteau-bois')),
+    'livre-6-planche-1': (2, ('poule-ballon', 'ours-arbre', 'lapin-fanions', 'escargot-lent')),
+    'dame-hiver': (1, ('dame-hiver',)), 'fourmis-tarte': (1, ('fourmis-tarte',)), 'arbre-abricots': (1, ('arbre-abricots',)),
+}
+# Une ombre au sol peinte malgré la demande : son gris pâle part avec le papier.
+OMBRE_PALE = {'oeuf-lumiere': 196}
 # Le bac du jardin, dans ses quatre états, et le train, une rangée par dessin.
 BACS = ('herbe', 'bechee', 'seche', 'arrosee')
 TRAIN = ('locomotive', 'wagon', 'caisse')
 # On voit le fond à travers : l'anse, l'anneau de la clé, les pieds de la table.
-AJOURES = {'seau', 'tresor-lanterne', 'tresor-arrosoir', 'tresor-panier', 'tresor-roue', 'tresor-ruban', 'tresor-aiguille', 'charrette', 'balance-plateau',
+AJOURES = {'pelote', 'boule-laine', 'chauve-souris', 'pot-miel', 'echo', 'flocon', 'dessin-dragon', 'traces-sable', 'fourmis-tarte', 'lampe-bateau', 'lapin-fanions', 'loup-chapeau', 'arbre-abricots', 'seau', 'tresor-lanterne', 'tresor-arrosoir', 'tresor-panier', 'tresor-roue', 'tresor-ruban', 'tresor-aiguille', 'charrette', 'balance-plateau',
            'balance-fleau', 'balance-pied', 'poids', 'bourse', 'cadran', 'gare', 'etagere', 'arbre', 'berge', 'sac', 'jardin-outil-arroser', 'jardin-outil-recolter', 'cle-rouge', 'chat-gris-table', 'jardin-tomate', 'arbres-automne',
            'jardin-tulipe', 'jardin-carotte', 'jardin-citrouille', 'jardin-tournesol', 'objet-carotte', 'jardin-radis',
            'objet-tulipe', 'objet-tournesol', 'objet-tomate', 'noix-champignons', 'nid-feuilles', 'voiture-jaune-gare',
@@ -157,11 +171,11 @@ def composantes(masque: np.ndarray):
         yield points, bord
 
 
-def detourer(image: Image.Image, ajoure: bool) -> Image.Image:
+def detourer(image: Image.Image, ajoure: bool, papier: int = 246) -> Image.Image:
     """Le blanc du papier devient transparent ; un blanc entouré d'encre reste peint, sauf dans un objet ajouré."""
     pixels = np.asarray(image, dtype=np.float32)
     clair = pixels.min(axis=2)
-    blanc = clair >= 246
+    blanc = clair >= papier
     fond = np.zeros_like(blanc)
     for points, bord in composantes(blanc):
         if bord or (ajoure and len(points) > 5):
@@ -323,6 +337,44 @@ def objets(planche: str) -> None:
         ecrire(tour_du_cadran(image) if nom == 'cadran' else image, f'{dossier}/{nom}.webp')
 
 
+def couper(encre: np.ndarray, parts: int) -> list:
+    """Les bords de chaque case : le vide le plus proche du partage égal."""
+    vides, long = np.flatnonzero(~encre), len(encre)
+    bords = [0]
+    for rang in range(1, parts):
+        proche = int(vides[np.abs(vides - long * rang // parts).argmin()])
+        debut = fin = proche
+        while debut > 0 and not encre[debut - 1]:
+            debut -= 1
+        while fin < long - 1 and not encre[fin + 1]:
+            fin += 1
+        bords.append((debut + fin) // 2)
+    return [*bords, long]
+
+
+def planche_du_livre(planche: str) -> None:
+    colonnes, noms = LIVRE_PLANCHES[planche]
+    grand = lire(planche)
+    grand.thumbnail((720 * colonnes,) * 2 if colonnes > 1 else (1100, 1100), Image.LANCZOS)
+    encre = np.asarray(grand.convert('L')) < 225
+    lignes = couper(encre.sum(axis=1) > 3, -(-len(noms) // colonnes))
+    for rang, nom in enumerate(noms):
+        haut, bas = lignes[rang // colonnes], lignes[rang // colonnes + 1]
+        coupes = couper(encre[haut:bas].sum(axis=0) > 3, colonnes)
+        image = serrer(detourer(grand.crop((coupes[rang % colonnes], haut, coupes[rang % colonnes + 1], bas)), nom in AJOURES, OMBRE_PALE.get(nom, 246)), 2)
+        image.thumbnail((720, 720), Image.LANCZOS)
+        ecrire(image, f'livre/{nom}.webp')
+
+
+def frises() -> None:
+    """Deux bandes, l'une sur l'autre : le mur avant, puis après le coup de chiffon."""
+    grand = lire('livre-5-planche-5')
+    blanche = np.asarray(grand.convert('L')).min(axis=1) > 235
+    milieu = np.flatnonzero(blanche[700:1350]) + 700
+    for nom, (haut, bas) in {'frise-1': (0, int(milieu[0])), 'frise-2': (int(milieu[-1]) + 1, grand.height)}.items():
+        ecrire(grand.crop((0, haut, grand.width, bas)), f'livre/{nom}.webp', 84)
+
+
 def decor(nom: str) -> None:
     cible = ASSETS / 'decors' / 'exercices' / f'{nom}.png'
     lire(f'{nom}-2').resize((1536, 1024), Image.LANCZOS).save(cible, optimize=True)
@@ -384,6 +436,14 @@ def main(voulus) -> None:
     for nom in DECORS:
         if voulu(f'{nom}-2'):
             decor(nom)
+    for nom in LIVRE_DECORS:
+        if voulu(nom):
+            ecrire(lire(nom).resize((1536, 1024), Image.LANCZOS), f'livre/{nom}.webp', 82)
+    for planche in LIVRE_PLANCHES:
+        if voulu(planche):
+            planche_du_livre(planche)
+    if voulu('livre-5-planche-5'):
+        frises()
     if voulu('ma-eau'):
         ecrire(lire('ma-eau').crop((16, 16, 2032, 2032)).resize((1024, 1024), Image.LANCZOS), 'mathematiques/chemins/eau.webp', 82)
     if voulu('jardin-bacs'):

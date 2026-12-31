@@ -1,5 +1,5 @@
 /** Une histoire ouverte : l'image à gauche, le parchemin à droite. Le texte ne bouge jamais, les personnages oui. */
-import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactElement, type RefObject } from 'react';
 import {
   chosesDe, choixDe, dernierChoix, derniere, enigmeDe, lignesDe, pageDe, reculer, rejouer, suivre,
   type EnigmeLivre, type EtatLecture, type HistoireLivre, type Lecture as Pas, type PasLivre,
@@ -19,6 +19,28 @@ export interface ProprietesLecture {
   readonly finsTrouvees: readonly string[];
   readonly surGarder: (pas: readonly PasLivre[], fin: string | null) => void;
   readonly surFermer: () => void;
+}
+
+/** La page continue plus bas : sans cette flèche, une page coupée entre deux lignes a l'air finie, et ses choix sont perdus. */
+function PlusBas({ feuille }: { readonly feuille: RefObject<HTMLElement | null> }): ReactElement {
+  const [reste, fixerReste] = useState(false);
+  useEffect(() => {
+    const zone = feuille.current;
+    if (zone === null) return;
+    const mesurer = (): void => { fixerReste(zone.scrollHeight - zone.clientHeight - zone.scrollTop > 24); };
+    mesurer();
+    zone.addEventListener('scroll', mesurer, { passive: true });
+    const taille = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(mesurer);
+    for (const bloc of [zone, ...zone.children]) taille?.observe(bloc);
+    return () => { zone.removeEventListener('scroll', mesurer); taille?.disconnect(); };
+  });
+  const descendre = (): void => {
+    const zone = feuille.current;
+    if (zone === null) return;
+    const vives = zone.closest('[data-animations]')?.getAttribute('data-animations') === 'vives' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    zone.scrollBy({ top: zone.clientHeight - 110, behavior: vives ? 'smooth' : 'auto' });
+  };
+  return <div className="livre-plus-bas" data-reste={reste ? 'oui' : 'non'}><button type="button" className="cible" data-plus-bas="oui" tabIndex={reste ? 0 : -1} aria-label={TEXTES_LIVRE.plusBas} onClick={descendre}><span aria-hidden="true">↓</span></button></div>;
 }
 
 /** Ce que la dernière page a ajouté au sac, au carnet ou à la bande. */
@@ -148,6 +170,7 @@ export function Lecture({ histoire: h, depart, finsTrouvees, surGarder, surFerme
               </div>
             </div>}
           </>}
+          <PlusBas feuille={feuille} />
         </section>
       </div>
       {!pause ? null : <Panneau nom="pause" titre={TEXTES_LIVRE.pause} surFermer={() => { fixerPause(false); }}>

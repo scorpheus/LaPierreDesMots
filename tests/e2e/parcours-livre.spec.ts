@@ -122,6 +122,24 @@ for (const [largeur, hauteur] of [[1200, 752], [752, 1200], [390, 800], [800, 39
   });
 }
 
+test('une page plus longue que l’écran montre qu’elle continue, jusqu’à ses choix', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 752 });
+  await preparer(page, 'Essai');
+  await ouvrirLaZoneParent(page);
+  await page.locator('[data-onglet-parent="essayer"]').click();
+  await page.locator('[data-essayer="livre"]').click();
+  await page.locator('.livre-couverture[data-histoire="boum-boum"]').click();
+  await page.locator('[data-toutes-les-pages]').click();
+  await page.locator('[data-lire-ici="images"]').click();
+  const fleche = page.locator('[data-plus-bas]'), dernier = page.locator('[data-choix]').last();
+  await expect(fleche).toBeVisible();
+  await expect(dernier).not.toBeInViewport();
+  await vue(page, 'plus-bas');
+  await expect(async () => { if (await fleche.isVisible()) await fleche.click({ timeout: 500 }); await expect(fleche).toBeHidden({ timeout: 500 }); }).toPass({ timeout: 8000 });
+  await expect(dernier).toBeInViewport({ ratio: 1 });
+  await vue(page, 'plus-bas-fin');
+});
+
 test('le parent lit tout, à n’importe quelle page, sans rien écrire', async ({ page }) => {
   const ecrits: string[] = [];
   page.on('request', (r) => { if (r.url().includes('/api/livre')) ecrits.push(r.url()); });

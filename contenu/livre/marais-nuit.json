@@ -10,12 +10,12 @@
   "lampe": {
    "genre": "objet",
    "nom": "la lampe",
-   "image": "livre/lampe-bateau.svg"
+   "image": "livre/lampe-bateau.webp"
   },
   "caillou": {
    "genre": "objet",
    "nom": "le gros caillou rond",
-   "image": "livre/petit-caillou.svg"
+   "image": "livre/petit-caillou.webp"
   },
   "canard": {
    "genre": "ami",
@@ -78,8 +78,8 @@
     "decor": "decors/exercices/marais-ponton.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/lampe-bateau.svg",
-     "livre/petit-caillou.svg"
+     "livre/lampe-bateau.webp",
+     "livre/petit-caillou.webp"
     ]
    },
    "choix": [
@@ -114,7 +114,7 @@
     "decor": "decors/exercices/marais-nenuphars.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/lampe-bateau.svg"
+     "livre/lampe-bateau.webp"
     ]
    },
    "choix": [
@@ -150,7 +150,7 @@
     "decor": "decors/exercices/marais-nenuphars.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/petit-caillou.svg"
+     "livre/petit-caillou.webp"
     ]
    },
    "choix": [
@@ -254,7 +254,7 @@
     "Nénu ouvre de grands yeux. « C’est bizarre, dit-elle. Hier, il n’y avait pas d’île ici ! »"
    ],
    "image": {
-    "decor": "livre/ile-tortue-1.svg",
+    "decor": "livre/ile-tortue-1.webp",
     "voile": "nuit"
    },
    "choix": [
@@ -286,7 +286,7 @@
     "« C’est elle qui fait hou ! » dit Gobi."
    ],
    "image": {
-    "decor": "livre/ile-tortue-2.svg",
+    "decor": "livre/ile-tortue-2.webp",
     "voile": "nuit"
    },
    "choix": [
@@ -314,7 +314,7 @@
     "« C’est elle qui fait hou ! » dit Gobi."
    ],
    "image": {
-    "decor": "livre/ile-tortue-2.svg",
+    "decor": "livre/ile-tortue-2.webp",
     "voile": "nuit"
    },
    "choix": [
@@ -350,10 +350,10 @@
     "Et si ce n’était pas un caillou ?"
    ],
    "image": {
-    "decor": "livre/ile-tortue-2.svg",
+    "decor": "livre/ile-tortue-2.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/petit-caillou.svg"
+     "livre/petit-caillou.webp"
     ]
    },
    "choix": [
@@ -385,7 +385,7 @@
     "Mais le caillou est resté là-bas, au bord de l’eau. Tu veux aider la tortue à trouver son petit."
    ],
    "image": {
-    "decor": "livre/ile-tortue-2.svg",
+    "decor": "livre/ile-tortue-2.webp",
     "voile": "nuit"
    },
    "choix": [
@@ -423,7 +423,7 @@
     }
    ],
    "image": {
-    "decor": "livre/ile-tortue-2.svg",
+    "decor": "livre/ile-tortue-2.webp",
     "voile": "nuit",
     "decoupes": [
      "decoupes/tortue.webp"
@@ -459,10 +459,10 @@
     "Sa maman rit : « La nuit, c’est trop difficile ! On ne voit rien ! »"
    ],
    "image": {
-    "decor": "livre/ile-tortue-2.svg",
+    "decor": "livre/ile-tortue-2.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/lampe-bateau.svg",
+     "livre/lampe-bateau.webp",
      "decoupes/tortue.webp"
     ]
    },
@@ -547,7 +547,8 @@
     "Et Nénu ? Le bruit ne la gêne plus du tout : elle danse !"
    ],
    "image": {
-    "decor": "livre/mer-matin.svg"
+    "decor": "livre/mer-matin.webp",
+    "entier": true
    },
    "fin": {
     "nom": "La chanson de la tortue",
@@ -574,7 +575,7 @@
     "« Oh non ! » dit Nénu, et elle rit."
    ],
    "image": {
-    "decor": "livre/ile-tortue-1.svg",
+    "decor": "livre/ile-tortue-1.webp",
     "voile": "nuit",
     "decoupes": [
      "decoupes/tortue.webp"
@@ -604,10 +605,10 @@
     "Et Nénu ? Chut ! Elle dort enfin."
    ],
    "image": {
-    "decor": "livre/ile-tortue-2.svg",
+    "decor": "livre/ile-tortue-2.webp",
     "voile": "nuit",
     "decoupes": [
-     "livre/lampe-bateau.svg",
+     "livre/lampe-bateau.webp",
      "decoupes/tortue.webp",
      "decoupes/bateau.webp"
     ]
@@ -632,7 +633,7 @@
     "decor": "decors/exercices/foret-buee.png",
     "voile": "nuit",
     "decoupes": [
-     "livre/petit-caillou.svg",
+     "livre/petit-caillou.webp",
      "decoupes/tapis.webp"
     ]
    },
@@ -654,7 +655,7 @@
     "Toi, tu ris. Tu sais très bien qui c’est !"
    ],
    "image": {
-    "decor": "livre/ile-tortue-1.svg"
+    "decor": "livre/ile-tortue-1.webp"
    },
    "fin": {
     "nom": "Une île de plus",
