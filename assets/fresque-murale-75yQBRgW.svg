@@ -5,7 +5,7 @@
        Tous les masques sont polygonaux et suivent les objets vus dans fresque-murale-v2.png. -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0 0 L960 0 L960 640 L0 640 Z"/>
-    <image data-fond-illustre="fresque-murale-v2" href="/LaPierreDesMots/assets/fresque-coloriage-v3-DAZL4yYP.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid meet"/>
+    <image data-fond-illustre="fresque-murale-v2" href="/LaPierreDesMots/assets/fresque-coloriage-v3-DAZL4yYP.avif" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <!-- Identifiants historiques conservés ; les libellés décrivent désormais les vrais objets du raster v2. -->

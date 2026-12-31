@@ -1,0 +1,1 @@
+const l=o=>`pierre.compagnon.${o}`,n="gobi";function e(o){try{const t=globalThis.localStorage?.getItem(l(o))??null;return t===null||t.trim()===""?null:t}catch{return null}}function r(o,t){try{globalThis.localStorage?.setItem(l(o),t)}catch{}}export{n as G,e as l,r as m};

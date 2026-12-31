@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/volcan-coulee-DYDGPkpz.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/volcan-coulee-DYDGPkpz.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-de-braise" class="zone" data-region-svg="ciel-de-braise" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,148 L933.3,151.8 L906.7,155.1 L880,157.5 L853.3,158.8 L826.7,158.8 L800,157.5 L773.3,155.1 L746.7,151.8 L720,148 L693.3,144.2 L666.7,140.9 L640,138.5 L613.3,137.2 L586.7,137.2 L560,138.5 L533.3,140.9 L506.7,144.2 L480,148 L453.3,151.8 L426.7,155.1 L400,157.5 L373.3,158.8 L346.7,158.8 L320,157.5 L293.3,155.1 L266.7,151.8 L240,148 L213.3,144.2 L186.7,140.9 L160,138.5 L133.3,137.2 L106.7,137.2 L80,138.5 L53.3,140.9 L26.7,144.2 L0,148 Z"/>

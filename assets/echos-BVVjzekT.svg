@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-echos-Bdf6LJTF.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-echos-Bdf6LJTF.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="paroi-du-fond" class="zone" data-region-svg="paroi-du-fond" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,148 L933.3,153 L906.7,156.7 L880,158 L853.3,156.7 L826.7,153 L800,148 L773.3,143 L746.7,139.3 L720,138 L693.3,139.3 L666.7,143 L640,148 L613.3,153 L586.7,156.7 L560,158 L533.3,156.7 L506.7,153 L480,148 L453.3,143 L426.7,139.3 L400,138 L373.3,139.3 L346.7,143 L320,148 L293.3,153 L266.7,156.7 L240,158 L213.3,156.7 L186.7,153 L160,148 L133.3,143 L106.7,139.3 L80,138 L53.3,139.3 L26.7,143 L0,148 Z"/>

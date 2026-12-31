@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-frise-7H2du2aN.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-frise-7H2du2aN.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="paroi-du-haut" class="zone" data-region-svg="paroi-du-haut" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,120 L933.3,125.1 L906.7,127.9 L880,126.9 L853.3,122.7 L826.7,117.3 L800,113.1 L773.3,112.1 L746.7,114.9 L720,120 L693.3,125.1 L666.7,127.9 L640,126.9 L613.3,122.7 L586.7,117.3 L560,113.1 L533.3,112.1 L506.7,114.9 L480,120 L453.3,125.1 L426.7,127.9 L400,126.9 L373.3,122.7 L346.7,117.3 L320,113.1 L293.3,112.1 L266.7,114.9 L240,120 L213.3,125.1 L186.7,127.9 L160,126.9 L133.3,122.7 L106.7,117.3 L80,113.1 L53.3,112.1 L26.7,114.9 L0,120 Z"/>

@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/cite-rayonnages-CaNaCS6Q.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/cite-rayonnages-CaNaCS6Q.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="mur-de-la-salle" class="zone" data-region-svg="mur-de-la-salle" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,128 L933.3,132 L906.7,134.9 L880,136 L853.3,134.9 L826.7,132 L800,128 L773.3,124 L746.7,121.1 L720,120 L693.3,121.1 L666.7,124 L640,128 L613.3,132 L586.7,134.9 L560,136 L533.3,134.9 L506.7,132 L480,128 L453.3,124 L426.7,121.1 L400,120 L373.3,121.1 L346.7,124 L320,128 L293.3,132 L266.7,134.9 L240,136 L213.3,134.9 L186.7,132 L160,128 L133.3,124 L106.7,121.1 L80,120 L53.3,121.1 L26.7,124 L0,128 Z"/>

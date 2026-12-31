@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/cite-banniere-DBEtGIQb.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/cite-banniere-DBEtGIQb.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-de-la-cite" class="zone" data-region-svg="ciel-de-la-cite" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,128 L933.3,132.5 L906.7,135.8 L880,137 L853.3,135.8 L826.7,132.5 L800,128 L773.3,123.5 L746.7,120.2 L720,119 L693.3,120.2 L666.7,123.5 L640,128 L613.3,132.5 L586.7,135.8 L560,137 L533.3,135.8 L506.7,132.5 L480,128 L453.3,123.5 L426.7,120.2 L400,119 L373.3,120.2 L346.7,123.5 L320,128 L293.3,132.5 L266.7,135.8 L240,137 L213.3,135.8 L186.7,132.5 L160,128 L133.3,123.5 L106.7,120.2 L80,119 L53.3,120.2 L26.7,123.5 L0,128 Z"/>

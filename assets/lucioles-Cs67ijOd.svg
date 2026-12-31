@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-lucioles-DnTlsZqG.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-lucioles-DnTlsZqG.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="nuit-claire" class="zone" data-region-svg="nuit-claire" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,258 L933.3,266 L906.7,271.9 L880,274 L853.3,271.9 L826.7,266 L800,258 L773.3,250 L746.7,244.1 L720,242 L693.3,244.1 L666.7,250 L640,258 L613.3,266 L586.7,271.9 L560,274 L533.3,271.9 L506.7,266 L480,258 L453.3,250 L426.7,244.1 L400,242 L373.3,244.1 L346.7,250 L320,258 L293.3,266 L266.7,271.9 L240,274 L213.3,271.9 L186.7,266 L160,258 L133.3,250 L106.7,244.1 L80,242 L53.3,244.1 L26.7,250 L0,258 Z"/>

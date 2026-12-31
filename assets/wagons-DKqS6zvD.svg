@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/volcan-wagons-Dl67Duap.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/volcan-wagons-Dl67Duap.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="paroi" class="zone" data-region-svg="paroi" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,188 L933.3,193 L906.7,196.7 L880,198 L853.3,196.7 L826.7,193 L800,188 L773.3,183 L746.7,179.3 L720,178 L693.3,179.3 L666.7,183 L640,188 L613.3,193 L586.7,196.7 L560,198 L533.3,196.7 L506.7,193 L480,188 L453.3,183 L426.7,179.3 L400,178 L373.3,179.3 L346.7,183 L320,188 L293.3,193 L266.7,196.7 L240,198 L213.3,196.7 L186.7,193 L160,188 L133.3,183 L106.7,179.3 L80,178 L53.3,179.3 L26.7,183 L0,188 Z"/>

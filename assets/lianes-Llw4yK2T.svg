@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-lianes-BWmAVtEW.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-lianes-BWmAVtEW.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="jour-entre-branches" class="zone" data-region-svg="jour-entre-branches" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,118 L933.3,124.4 L906.7,127.8 L880,126.7 L853.3,121.4 L826.7,114.6 L800,109.3 L773.3,108.2 L746.7,111.6 L720,118 L693.3,124.4 L666.7,127.8 L640,126.7 L613.3,121.4 L586.7,114.6 L560,109.3 L533.3,108.2 L506.7,111.6 L480,118 L453.3,124.4 L426.7,127.8 L400,126.7 L373.3,121.4 L346.7,114.6 L320,109.3 L293.3,108.2 L266.7,111.6 L240,118 L213.3,124.4 L186.7,127.8 L160,126.7 L133.3,121.4 L106.7,114.6 L80,109.3 L53.3,108.2 L26.7,111.6 L0,118 Z"/>

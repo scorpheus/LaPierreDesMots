@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/foret-pas-japonais-DKUmGWiY.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/foret-pas-japonais-DKUmGWiY.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="canopee-basse" class="zone" data-region-svg="canopee-basse" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,128 L933.3,134.4 L906.7,137.8 L880,136.7 L853.3,131.4 L826.7,124.6 L800,119.3 L773.3,118.2 L746.7,121.6 L720,128 L693.3,134.4 L666.7,137.8 L640,136.7 L613.3,131.4 L586.7,124.6 L560,119.3 L533.3,118.2 L506.7,121.6 L480,128 L453.3,134.4 L426.7,137.8 L400,136.7 L373.3,131.4 L346.7,124.6 L320,119.3 L293.3,118.2 L266.7,121.6 L240,128 L213.3,134.4 L186.7,137.8 L160,136.7 L133.3,131.4 L106.7,124.6 L80,119.3 L53.3,118.2 L26.7,121.6 L0,128 Z"/>

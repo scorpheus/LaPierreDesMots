@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="tapis" href="/LaPierreDesMots/assets/tapis-objets-v2-CCJxXpZ8.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid meet"/>
+    <image data-fond-illustre="tapis" href="/LaPierreDesMots/assets/tapis-objets-v2-CCJxXpZ8.avif" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-entre-troncs" class="zone" data-region-svg="ciel-entre-troncs" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,64 L933.3,68.5 L906.7,70.9 L880,70.1 L853.3,66.4 L826.7,61.6 L800,57.9 L773.3,57.1 L746.7,59.5 L720,64 L693.3,68.5 L666.7,70.9 L640,70.1 L613.3,66.4 L586.7,61.6 L560,57.9 L533.3,57.1 L506.7,59.5 L480,64 L453.3,68.5 L426.7,70.9 L400,70.1 L373.3,66.4 L346.7,61.6 L320,57.9 L293.3,57.1 L266.7,59.5 L240,64 L213.3,68.5 L186.7,70.9 L160,70.1 L133.3,66.4 L106.7,61.6 L80,57.9 L53.3,57.1 L26.7,59.5 L0,64 Z"/>

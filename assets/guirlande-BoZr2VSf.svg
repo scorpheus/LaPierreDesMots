@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-guirlande-DzAoxgPR.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-guirlande-DzAoxgPR.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-de-fete" class="zone" data-region-svg="ciel-de-fete" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,140 L933.3,145.5 L906.7,150.3 L880,153.9 L853.3,155.8 L826.7,155.8 L800,153.9 L773.3,150.3 L746.7,145.5 L720,140 L693.3,134.5 L666.7,129.7 L640,126.1 L613.3,124.2 L586.7,124.2 L560,126.1 L533.3,129.7 L506.7,134.5 L480,140 L453.3,145.5 L426.7,150.3 L400,153.9 L373.3,155.8 L346.7,155.8 L320,153.9 L293.3,150.3 L266.7,145.5 L240,140 L213.3,134.5 L186.7,129.7 L160,126.1 L133.3,124.2 L106.7,124.2 L80,126.1 L53.3,129.7 L26.7,134.5 L0,140 Z"/>

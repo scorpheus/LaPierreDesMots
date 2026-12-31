@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/foret-souche-CNy-1hql.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/foret-souche-CNy-1hql.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="canopee-sombre" class="zone" data-region-svg="canopee-sombre" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,158 L933.3,164 L906.7,168.4 L880,170 L853.3,168.4 L826.7,164 L800,158 L773.3,152 L746.7,147.6 L720,146 L693.3,147.6 L666.7,152 L640,158 L613.3,164 L586.7,168.4 L560,170 L533.3,168.4 L506.7,164 L480,158 L453.3,152 L426.7,147.6 L400,146 L373.3,147.6 L346.7,152 L320,158 L293.3,164 L266.7,168.4 L240,170 L213.3,168.4 L186.7,164 L160,158 L133.3,152 L106.7,147.6 L80,146 L53.3,147.6 L26.7,152 L0,158 Z"/>

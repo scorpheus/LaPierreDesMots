@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-veillee-BlHaOuM8.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-veillee-BlHaOuM8.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-etoile" class="zone" data-region-svg="ciel-etoile" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,300 L933.3,304.8 L906.7,309 L880,312.1 L853.3,313.8 L826.7,313.8 L800,312.1 L773.3,309 L746.7,304.8 L720,300 L693.3,295.2 L666.7,291 L640,287.9 L613.3,286.2 L586.7,286.2 L560,287.9 L533.3,291 L506.7,295.2 L480,300 L453.3,304.8 L426.7,309 L400,312.1 L373.3,313.8 L346.7,313.8 L320,312.1 L293.3,309 L266.7,304.8 L240,300 L213.3,295.2 L186.7,291 L160,287.9 L133.3,286.2 L106.7,286.2 L80,287.9 L53.3,291 L26.7,295.2 L0,300 Z"/>

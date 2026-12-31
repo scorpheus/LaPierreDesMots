@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/marais-orage-DSRg5KQU.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/marais-orage-DSRg5KQU.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-d-orage" class="zone" data-region-svg="ciel-d-orage" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,218 L933.3,223.5 L906.7,228.3 L880,231.9 L853.3,233.8 L826.7,233.8 L800,231.9 L773.3,228.3 L746.7,223.5 L720,218 L693.3,212.5 L666.7,207.7 L640,204.1 L613.3,202.2 L586.7,202.2 L560,204.1 L533.3,207.7 L506.7,212.5 L480,218 L453.3,223.5 L426.7,228.3 L400,231.9 L373.3,233.8 L346.7,233.8 L320,231.9 L293.3,228.3 L266.7,223.5 L240,218 L213.3,212.5 L186.7,207.7 L160,204.1 L133.3,202.2 L106.7,202.2 L80,204.1 L53.3,207.7 L26.7,212.5 L0,218 Z"/>

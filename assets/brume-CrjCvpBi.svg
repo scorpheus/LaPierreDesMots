@@ -3,7 +3,7 @@
   <desc>Un saule, une barque, un ponton, un gros caillou, un escargot et un nénuphar sont séparés dans un marais calme.</desc>
   <!-- BROUILLON. Le raster est 1536 × 1024 (ratio 3:2 exact avec le viewBox). Chaque zone est un polygone fermé qui suit la silhouette observée sur brume-v3.png. -->
   <g id="calque-fond">
-    <image data-fond-illustre="brume-v3" href="/LaPierreDesMots/assets/brume-coloriage-v3-DLaXiTv9.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid meet"/>
+    <image data-fond-illustre="brume-v3" href="/LaPierreDesMots/assets/brume-coloriage-v3-DLaXiTv9.avif" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel" class="zone" data-region-svg="ciel" fill-rule="evenodd" d="M475,0 L960,0 L960,205 L940,204 L920,196 L900,200 L880,191 L858,205 L836,202 L812,214 L790,210 L768,218 L746,211 L722,205 L698,214 L676,201 L654,207 L632,190 L608,185 L588,171 L566,164 L544,176 L522,164 L500,158 L475,150 Z"/>

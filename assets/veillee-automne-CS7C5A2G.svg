@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/foret-veillee-automne-CUNkURXy.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/foret-veillee-automne-CUNkURXy.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-de-nuit" class="zone" data-region-svg="ciel-de-nuit" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,228 L933.3,232.1 L906.7,235.7 L880,238.4 L853.3,239.8 L826.7,239.8 L800,238.4 L773.3,235.7 L746.7,232.1 L720,228 L693.3,223.9 L666.7,220.3 L640,217.6 L613.3,216.2 L586.7,216.2 L560,217.6 L533.3,220.3 L506.7,223.9 L480,228 L453.3,232.1 L426.7,235.7 L400,238.4 L373.3,239.8 L346.7,239.8 L320,238.4 L293.3,235.7 L266.7,232.1 L240,228 L213.3,223.9 L186.7,220.3 L160,217.6 L133.3,216.2 L106.7,216.2 L80,217.6 L53.3,220.3 L26.7,223.9 L0,228 Z"/>

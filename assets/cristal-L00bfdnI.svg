@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-cristal-C2rk7bqz.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-cristal-C2rk7bqz.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="paroi-humide" class="zone" data-region-svg="paroi-humide" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,358 L933.3,366 L906.7,371.9 L880,374 L853.3,371.9 L826.7,366 L800,358 L773.3,350 L746.7,344.1 L720,342 L693.3,344.1 L666.7,350 L640,358 L613.3,366 L586.7,371.9 L560,374 L533.3,371.9 L506.7,366 L480,358 L453.3,350 L426.7,344.1 L400,342 L373.3,344.1 L346.7,350 L320,358 L293.3,366 L266.7,371.9 L240,374 L213.3,371.9 L186.7,366 L160,358 L133.3,350 L106.7,344.1 L80,342 L53.3,344.1 L26.7,350 L0,358 Z"/>

@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-echo-conte-ClQW-PQU.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-echo-conte-ClQW-PQU.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="sol-des-echos" class="zone" data-region-svg="sol-des-echos" fill="#8E97A8" fill-rule="evenodd" d="M0,520 L26.7,526.4 L53.3,529.8 L80,528.7 L106.7,523.4 L133.3,516.6 L160,511.3 L186.7,510.2 L213.3,513.6 L240,520 L266.7,526.4 L293.3,529.8 L320,528.7 L346.7,523.4 L373.3,516.6 L400,511.3 L426.7,510.2 L453.3,513.6 L480,520 L506.7,526.4 L533.3,529.8 L560,528.7 L586.7,523.4 L613.3,516.6 L640,511.3 L666.7,510.2 L693.3,513.6 L720,520 L746.7,526.4 L773.3,529.8 L800,528.7 L826.7,523.4 L853.3,516.6 L880,511.3 L906.7,510.2 L933.3,513.6 L960,520 L960,600 L0,600 Z"/>

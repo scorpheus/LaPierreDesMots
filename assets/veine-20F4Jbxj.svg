@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-veine-BIMRiqof.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/galeries-veine-BIMRiqof.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="paroi-de-la-mine" class="zone" data-region-svg="paroi-de-la-mine" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,168 L933.3,173.8 L906.7,176.9 L880,175.8 L853.3,171.1 L826.7,164.9 L800,160.2 L773.3,159.1 L746.7,162.2 L720,168 L693.3,173.8 L666.7,176.9 L640,175.8 L613.3,171.1 L586.7,164.9 L560,160.2 L533.3,159.1 L506.7,162.2 L480,168 L453.3,173.8 L426.7,176.9 L400,175.8 L373.3,171.1 L346.7,164.9 L320,160.2 L293.3,159.1 L266.7,162.2 L240,168 L213.3,173.8 L186.7,176.9 L160,175.8 L133.3,171.1 L106.7,164.9 L80,160.2 L53.3,159.1 L26.7,162.2 L0,168 Z"/>

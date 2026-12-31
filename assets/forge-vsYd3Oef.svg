@@ -3,7 +3,7 @@
   <desc>Une forge ouverte sur la montagne : une grande enclume sur son billot, un marteau, un feu, un seau, une lanterne et deux cristaux clairement séparés.</desc>
   <g id="calque-fond">
     <path fill="#fff6e3" d="M0 0 L960 0 L960 640 L0 640 Z"/>
-    <image data-fond-illustre="forge" href="/LaPierreDesMots/assets/forge-coloriage-v3-CXSiLROy.png" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid meet"/>
+    <image data-fond-illustre="forge" href="/LaPierreDesMots/assets/forge-coloriage-v3-CXSiLROy.avif" x="0" y="0" width="960" height="640" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <g id="calque-zones" fill="#8e97a8" stroke="#1b2440" stroke-width="3" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <!-- Tous les contours sont des silhouettes polygonales relevées sur le raster 1536×1024. -->

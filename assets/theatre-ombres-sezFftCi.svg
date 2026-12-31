@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/cite-theatre-ombres-Ov4ABdJ7.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/cite-theatre-ombres-Ov4ABdJ7.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="fond-de-salle" class="zone" data-region-svg="fond-de-salle" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,108 L933.3,112 L906.7,114.9 L880,116 L853.3,114.9 L826.7,112 L800,108 L773.3,104 L746.7,101.1 L720,100 L693.3,101.1 L666.7,104 L640,108 L613.3,112 L586.7,114.9 L560,116 L533.3,114.9 L506.7,112 L480,108 L453.3,104 L426.7,101.1 L400,100 L373.3,101.1 L346.7,104 L320,108 L293.3,112 L266.7,114.9 L240,116 L213.3,114.9 L186.7,112 L160,108 L133.3,104 L106.7,101.1 L80,100 L53.3,101.1 L26.7,104 L0,108 Z"/>

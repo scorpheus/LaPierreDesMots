@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/marais-roseaux-rZhKsWDQ.png" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/marais-roseaux-rZhKsWDQ.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-du-soir" class="zone" data-region-svg="ciel-du-soir" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,148 L933.3,151.4 L906.7,154.4 L880,156.7 L853.3,157.8 L826.7,157.8 L800,156.7 L773.3,154.4 L746.7,151.4 L720,148 L693.3,144.6 L666.7,141.6 L640,139.3 L613.3,138.2 L586.7,138.2 L560,139.3 L533.3,141.6 L506.7,144.6 L480,148 L453.3,151.4 L426.7,154.4 L400,156.7 L373.3,157.8 L346.7,157.8 L320,156.7 L293.3,154.4 L266.7,151.4 L240,148 L213.3,144.6 L186.7,141.6 L160,139.3 L133.3,138.2 L106.7,138.2 L80,139.3 L53.3,141.6 L26.7,144.6 L0,148 Z"/>
