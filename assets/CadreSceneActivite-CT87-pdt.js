@@ -1,1 +1,0 @@
-import{j as e}from"./index-C9LyFg5e.js";function i({children:s,decor:r,pause:t}){return e.jsxs("div",{className:"scene-noeud cadre-scene-activite",children:[r,e.jsx("div",{className:"porteur-moteur",children:s}),t]})}export{i as C};
