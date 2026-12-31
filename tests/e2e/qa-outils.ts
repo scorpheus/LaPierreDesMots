@@ -69,6 +69,7 @@ import { fileURLToPath } from 'node:url';
 import { expect } from '@playwright/test';
 
 import type { Locator, Page } from '@playwright/test';
+import type { EtatMonde } from '../../partage/src/index.js';
 
 const RACINE = new URL('../../', import.meta.url);
 
@@ -843,6 +844,27 @@ export async function revoirLHistoire(page: Page): Promise<void> {
 }
 
 /** Le profil ouvre la carte ; les accès du campement passent donc par son retour explicite. */
+/** Tous les lieux finis : les six histoires sont ouvertes, et les trois lieux qui arrivent plus tard se sont présentés. */
+export async function toutFini(page: Page): Promise<void> {
+  await page.route(/\/monde(?:\?.*)?$/u, async (route) => {
+    if (route.request().method() !== 'GET') { await route.continue(); return; }
+    const reponse = await route.fetch(), monde = await reponse.json() as EtatMonde;
+    await route.fulfill({ response: reponse, json: { ...monde, carte: { ...monde.carte, regions: monde.carte.regions.map((r) => ({ ...r, ouverte: true, eclatObtenuLe: r.eclatObtenuLe ?? '2026-01-01T08:00:00.000Z' })) } } });
+  });
+  // La préparation lève les interceptions : le monde se relit donc après elle, et le joueur retrouve son campement, animations coupées comme elle.
+  await page.reload();
+  await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
+  await page.evaluate(() => { (window as unknown as FenetreTest).__test.sauterAnimations(); });
+  await page.locator('[data-ecran="campement"] [data-vers="carte"]').click();
+  await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
+  await fermerLesNouveautes(page);
+}
+/** Chaque lieu nouveau a sa petite fenêtre, une seule fois : « Plus tard », puis la suivante. */
+export async function fermerLesNouveautes(page: Page, codes: readonly string[] = ['cabane', 'livre', 'montgolfiere']): Promise<void> {
+  for (const code of codes) await page.locator(`[data-nouveau-lieu="${code}"] [data-fermer-panneau]`).click();
+  await expect(page.locator('[data-nouveau-lieu]')).toHaveCount(0);
+}
+
 async function revenirAuCampement(page: Page): Promise<void> {
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
   await page.locator('[data-vers="campement"]').click();
@@ -1176,9 +1198,31 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
     attendu: 'livre',
     aller: async (page) => {
       await preparer(page);
-      await choisirLeProfil(page);
+      await toutFini(page);
       await page.locator('[data-destination="livre"] button').click();
       await expect(page.locator('[data-histoire]').first()).toBeVisible();
+    },
+  },
+  {
+    // Les mots croisés, en haut à gauche de la carte.
+    nom: 'Cabane des mots',
+    attendu: 'mots-croises',
+    aller: async (page) => {
+      await preparer(page);
+      await toutFini(page);
+      await page.locator('[data-destination="cabane"] button').click();
+      await expect(page.locator('[data-taille]').first()).toBeVisible();
+    },
+  },
+  {
+    // Les leçons d'anglais, à droite de la Vallée.
+    nom: 'Montgolfière',
+    attendu: 'anglais',
+    aller: async (page) => {
+      await preparer(page);
+      await toutFini(page);
+      await page.locator('[data-destination="montgolfiere"] button').click();
+      await expect(page.locator('[data-lecon]').first()).toBeVisible();
     },
   },
   {

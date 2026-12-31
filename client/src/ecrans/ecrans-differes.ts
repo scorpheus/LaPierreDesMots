@@ -55,6 +55,8 @@ export const EcranCodeParent = ecranDiffere(async () => (await import('./EcranCo
 export const EcranReglagesLecture = ecranDiffere(async () => (await import('./EcranReglagesLecture.js')).EcranReglagesLecture);
 export const EcranChevalet = ecranDiffere(async () => (await import('./EcranChevalet.js')).EcranChevalet);
 export const EcranLivre = ecranDiffere(async () => (await import('../livre/EcranLivre.js')).EcranLivre);
+export const EcranCabane = ecranDiffere(async () => (await import('../mots-croises/EcranCabane.js')).EcranCabane);
+export const EcranMontgolfiere = ecranDiffere(async () => (await import('../anglais/EcranMontgolfiere.js')).EcranMontgolfiere);
 export const EcranCuisine = ecranDiffere(async () => (await import('../cuisine/EcranCuisine.js')).EcranCuisine);
 export const EcranJardin = ecranDiffere(async () => (await import('../jardin/EcranJardin.js')).EcranJardin);
 export const ParcoursChemins = ecranDiffere(async () => (await import('../mathematiques/chemins/ParcoursChemins.js')).ParcoursChemins);
@@ -74,5 +76,5 @@ export async function prechargerEcrans(): Promise<void> {
  * chaque fois, et React garde un écran d'attente au moins 300 ms, même quand la suite est prête en 10 (31 déc. 2026).
  */
 export async function prechargerLieux(): Promise<void> {
-  await Promise.all([ParcoursChemins, EcranLivre, EcranJardin, EcranCuisine, EcranChevalet].map((ecran) => ecran.preload()));
+  await Promise.all([ParcoursChemins, EcranLivre, EcranCabane, EcranMontgolfiere, EcranJardin, EcranCuisine, EcranChevalet].map((ecran) => ecran.preload()));
 }

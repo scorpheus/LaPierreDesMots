@@ -7,9 +7,9 @@ import { urlAsset } from '../../api/client.js';
 import { PortraitDeGobi } from '../../composants/Gobi.js';
 import type { StadeAffiche } from '../../composants/Gobi.js';
 import { eclatDeRegion } from '../eclats.js';
-import { IMAGE_MONDE_COULEURS, IMAGE_LIVRE, IMAGE_PIERRE_BRISEE, imageBouton } from '../images-monde.js';
+import { IMAGE_CABANE, IMAGE_LIVRE, IMAGE_MONDE_COULEURS, IMAGE_MONTGOLFIERE, IMAGE_PIERRE_BRISEE, imageBouton } from '../images-monde.js';
 import type { MemoireCarte } from './memoire-carte.js';
-import { CREUX_PIERRE, LIEUX_CARTE, LIVRE_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
+import { CABANE_CARTE, CREUX_PIERRE, LIEUX_CARTE, LIVRE_CARTE, MONTGOLFIERE_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
 import type { LieuCarte } from './modele.js';
 import { PictoJouer } from './pictos.js';
 
@@ -62,9 +62,21 @@ export interface ProprietesCarteMonde {
   readonly surPierre: () => void;
   readonly surAllerMaths?: (() => void) | undefined;
   readonly surOuvrirLivre?: (() => void) | undefined;
+  readonly surAllerCabane?: (() => void) | undefined;
+  readonly surAllerMontgolfiere?: (() => void) | undefined;
 }
 
-export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, eclatPose, entiere, surChoisir, surPierre, surAllerMaths, surOuvrirLivre }: ProprietesCarteMonde): ReactElement {
+/** Un objet posé sur la carte, sans rond : on y va quand on veut, il ne compte pas pour la Pierre. */
+function Objet({ code, nom, dit, image, ou, surAller }: { readonly code: string; readonly nom: string; readonly dit: string; readonly image: string; readonly ou: readonly [number, number]; readonly surAller: (() => void) | undefined }): ReactElement | null {
+  return surAller === undefined ? null : <div className="carte-lieu carte-lieu--objet" data-destination={code} style={ancre(ou)}>
+    <button type="button" className="carte-lieu__prise" style={CIBLE} data-vers={code} aria-label={dit} onClick={surAller}>
+      <span className="carte-lieu__rond" style={{ backgroundImage: `url("${urlAsset(image)}")` }} />
+      <span className="carte-lieu__nom">{nom}</span>
+    </button>
+  </div>;
+}
+
+export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, eclatPose, entiere, surChoisir, surPierre, surAllerMaths, surOuvrirLivre, surAllerCabane, surAllerMontgolfiere }: ProprietesCarteMonde): ReactElement {
   const parCode = new Map(regions.map((region) => [String(region.region), region]));
   const lieux = LIEUX_CARTE.flatMap((lieu) => {
     const region = parCode.get(String(lieu.code));
@@ -116,12 +128,9 @@ export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, 
           <span className="carte-lieu__nom">La Vallée des Nombres</span>
         </button>
       </div>}
-      {surOuvrirLivre === undefined ? null : <div className="carte-lieu" data-destination="livre" style={ancre(LIVRE_CARTE)}>
-        <button type="button" className="carte-lieu__prise" style={CIBLE} data-vers="livre" aria-label="Ouvrir le livre des histoires" onClick={surOuvrirLivre}>
-          <span className="carte-lieu__rond" style={{ backgroundImage: `url("${urlAsset(IMAGE_LIVRE)}")` }} />
-          <span className="carte-lieu__nom">Le livre</span>
-        </button>
-      </div>}
+      <Objet code="livre" nom="Le livre" dit="Ouvrir le livre des histoires" image={IMAGE_LIVRE} ou={LIVRE_CARTE} surAller={surOuvrirLivre} />
+      <Objet code="cabane" nom="La Cabane des mots" dit="Entrer dans la Cabane des mots" image={IMAGE_CABANE} ou={CABANE_CARTE} surAller={surAllerCabane} />
+      <Objet code="montgolfiere" nom="La Montgolfière" dit="Monter dans la Montgolfière" image={IMAGE_MONTGOLFIERE} ou={MONTGOLFIERE_CARTE} surAller={surAllerMontgolfiere} />
       {marche === undefined ? null : <span className="carte-marcheur" data-cote={marche.rond[0] < 300 ? 'droite' : 'gauche'} style={ancre(marche.rond)} aria-hidden="true"><PortraitDeGobi stade={stadeGobi} /></span>}
     </div>
   </section>;

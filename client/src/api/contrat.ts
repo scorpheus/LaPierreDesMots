@@ -10,6 +10,7 @@ import type { ComparaisonTypographie, ReglagesLecture } from '@pierre/partage/le
 import type { PortApiMaths } from '@pierre/partage/mathematiques';
 import type { PortApiCuisine } from '@pierre/partage/cuisine';
 import type { PortApiLivre } from '@pierre/partage/livre';
+import type { PortApiGrilles } from '@pierre/partage/mots-croises';
 import type { PortApiJardin } from '@pierre/partage/jardin';
 import type { DepotRepriseLecture } from '../etat/reprise-lecture-depot.js';
 import type { CodeCompagnon, EtatMaitrise, ItemLeitner, PlanSortie } from '@pierre/partage/pedagogie';
@@ -45,6 +46,7 @@ export interface PortApi {
   readonly jardin: PortApiJardin;
   readonly cuisine: PortApiCuisine;
   readonly livre: PortApiLivre;
+  readonly grilles: PortApiGrilles;
   readonly repriseLecture: DepotRepriseLecture;
   lireSante(): Promise<ReponseSante>;
 

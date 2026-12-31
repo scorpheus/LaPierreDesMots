@@ -19,8 +19,8 @@ import { LANCEMENT_PARENT } from '@pierre/partage/parent';
 import type { EntreeGalerie, OptionsLancement, RapportReinitialisation } from '@pierre/partage/parent';
 import { fermerZoneParent, jetonParentPose, lirePaquetNoeud, lireProfil, listerProfils, marquerOuvertureVue } from './api/client.js';
 import {
-  EcranCampement, EcranCarte, EcranChevalet, EcranCodeParent, EcranCoffre, EcranCuisine, EcranDashboard, EcranGalerieParent, EcranJardin,
-  EcranLivre, EcranOuverture, EcranRecompense, EcranReglagesLecture, ParcoursChemins, prechargerEcrans, prechargerLieux, VisiteDesEcrans
+  EcranCabane, EcranCampement, EcranCarte, EcranChevalet, EcranCodeParent, EcranCoffre, EcranCuisine, EcranDashboard, EcranGalerieParent, EcranJardin,
+  EcranLivre, EcranMontgolfiere, EcranOuverture, EcranRecompense, EcranReglagesLecture, ParcoursChemins, prechargerEcrans, prechargerLieux, VisiteDesEcrans
 } from './ecrans/ecrans-differes.js';
 import { laisserVoirLaFin } from './etat/finale.js';
 import { EcranNoeud, prechargerEcranNoeud } from './ecrans/EcranNoeudDiffere.js';
@@ -79,6 +79,8 @@ function estHoteLocal(): boolean {
  */
 export const CHEMINS = {
   livre: '/livre',
+  cabane: '/cabane-des-mots',
+  montgolfiere: '/montgolfiere',
   debugRecompenses: '/debug/recompenses',
   debugExercice: '/debug/exercice',
   campement: '/campement',
@@ -187,6 +189,8 @@ function HoteCarte(): ReactElement {
         void naviguer({ to: CHEMINS.ouverture });
       }}
       surOuvrirLivre={() => { void naviguer({ to: CHEMINS.livre }); }}
+      surAllerCabane={() => { void naviguer({ to: CHEMINS.cabane }); }}
+      surAllerMontgolfiere={() => { void naviguer({ to: CHEMINS.montgolfiere }); }}
     />
   );
 }
@@ -303,6 +307,24 @@ function HoteLivre(): ReactElement {
   if (profil === null) return <RacineOuProfils />;
   return <Suspense fallback={<EcranChargement />}>
     <EcranLivre key={String(profil.id)} profil={profil} surRetour={() => { void naviguer({ to: CHEMIN_PAR_ECRAN.carte }); }} />
+  </Suspense>;
+}
+
+/** Les mots croisés et l'anglais s'ouvrent depuis la carte, et y ramènent. */
+function HoteCabane(): ReactElement {
+  const naviguer = useNavigate();
+  const profil = useEtatJeu((etat) => etat.profil);
+  if (profil === null) return <RacineOuProfils />;
+  return <Suspense fallback={<EcranChargement />}>
+    <EcranCabane key={String(profil.id)} profil={profil} surRetour={() => { void naviguer({ to: CHEMIN_PAR_ECRAN.carte }); }} />
+  </Suspense>;
+}
+function HoteMontgolfiere(): ReactElement {
+  const naviguer = useNavigate();
+  const profil = useEtatJeu((etat) => etat.profil);
+  if (profil === null) return <RacineOuProfils />;
+  return <Suspense fallback={<EcranChargement />}>
+    <EcranMontgolfiere key={String(profil.id)} profil={profil} surRetour={() => { void naviguer({ to: CHEMIN_PAR_ECRAN.carte }); }} />
   </Suspense>;
 }
 
@@ -891,6 +913,16 @@ function construireRouteur() {
       getParentRoute: () => routeRacine,
       path: CHEMINS.livre,
       component: avecSonEcran(HoteLivre, EcranLivre)
+    }),
+    createRoute({
+      getParentRoute: () => routeRacine,
+      path: CHEMINS.cabane,
+      component: avecSonEcran(HoteCabane, EcranCabane)
+    }),
+    createRoute({
+      getParentRoute: () => routeRacine,
+      path: CHEMINS.montgolfiere,
+      component: avecSonEcran(HoteMontgolfiere, EcranMontgolfiere)
     }),
     createRoute({
       getParentRoute: () => routeRacine,

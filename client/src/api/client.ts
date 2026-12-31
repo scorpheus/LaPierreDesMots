@@ -85,6 +85,11 @@ export const apiCuisine: PortApi['cuisine'] = {
   poserGesteCuisine: (commande) => activites.ecrire(`cuisine:${commande.profilId}:${commande.cleGeste}`,
     () => port.cuisine.poserGesteCuisine(commande), { erreurIndeterminee: () => false }),
 };
+export const apiGrilles: PortApi['grilles'] = {
+  lireGrilles: (profil) => port.grilles.lireGrilles(profil),
+  garderGrille: (commande) => activites.ecrire(`grilles:${commande.profilId}:${commande.grille}`,
+    () => port.grilles.garderGrille(commande), { erreurIndeterminee: () => false }),
+};
 export const apiLivre: PortApi['livre'] = {
   lireLivre: (profil) => port.livre.lireLivre(profil),
   garderPage: (commande) => activites.ecrire(`livre:${commande.profilId}:${commande.histoire}`,

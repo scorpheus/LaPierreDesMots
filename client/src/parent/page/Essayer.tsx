@@ -4,13 +4,13 @@ import type { ReactElement } from 'react';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import type { Profil } from '@pierre/partage';
 import { lireMonde, urlAsset } from '../../api/client.js';
-import { EcranCuisine, EcranJardin, EcranLivre, ParcoursChemins } from '../../ecrans/ecrans-differes.js';
+import { EcranCabane, EcranCuisine, EcranJardin, EcranLivre, EcranMontgolfiere, ParcoursChemins } from '../../ecrans/ecrans-differes.js';
 import { useServices } from '../../etat/services.js';
-import { IMAGE_LIVRE } from '../../monde/images-monde.js';
-import { cheminsDEssai, cuisineDEssai, jardinDEssai, livreDEssai } from '../essais.js';
+import { IMAGE_CABANE, IMAGE_LIVRE, IMAGE_MONTGOLFIERE } from '../../monde/images-monde.js';
+import { cheminsDEssai, cuisineDEssai, grillesDEssai, jardinDEssai, livreDEssai } from '../essais.js';
 import { Carte, imageChemin, imageLieu } from './commun.js';
 
-export type CodeEssai = 'maths' | 'jardin' | 'cuisine' | 'livre';
+export type CodeEssai = 'maths' | 'jardin' | 'cuisine' | 'livre' | 'cabane' | 'montgolfiere';
 
 export function Essayer({ prenom, surEssai, surExercices, surMoments }: {
   readonly prenom: string; readonly surEssai: ((essai: CodeEssai) => void) | undefined;
@@ -25,6 +25,10 @@ export function Essayer({ prenom, surEssai, surExercices, surMoments }: {
         {surEssai === undefined ? null : <>
         <Carte image={urlAsset(IMAGE_LIVRE)} titre="Le livre des histoires" texte="Toutes les histoires ouvertes, avec chaque page et chaque fin à relire.">
           <button type="button" className="cible" data-essayer="livre" onClick={() => { surEssai('livre'); }}>Ouvrir le livre</button></Carte>
+        <Carte image={urlAsset(IMAGE_CABANE)} titre="Les mots croisés" texte="La Cabane des mots : trois tailles, vingt grilles chacune.">
+          <button type="button" className="cible" data-essayer="cabane" onClick={() => { surEssai('cabane'); }}>Entrer dans la cabane</button></Carte>
+        <Carte image={urlAsset(IMAGE_MONTGOLFIERE)} titre="L’anglais" texte="La Montgolfière : neuf petites leçons. Lisez les mots anglais avec l’enfant.">
+          <button type="button" className="cible" data-essayer="montgolfiere" onClick={() => { surEssai('montgolfiere'); }}>Monter à bord</button></Carte>
         <Carte image={imageChemin('moulin')} titre="Les maths" texte="Tous les chemins et leurs suites, à n’importe quelle étape.">
           <button type="button" className="cible" data-essayer="maths" onClick={() => { surEssai('maths'); }}>Choisir une étape</button></Carte>
         <Carte image={imageChemin('jardin')} titre="Le jardin" texte="Toutes les graines sont ouvertes, et six plantes sont déjà mûres.">
@@ -48,7 +52,7 @@ function Cuisine({ profil, surJardin, surRetour, api }: { readonly profil: Profi
 export function EssaiDuJeu({ depart, profil, surRetour }: { readonly depart: CodeEssai; readonly profil: Profil; readonly surRetour: () => void }): ReactElement {
   const { horloge } = useServices();
   const [essai, fixerEssai] = useState(depart);
-  const [ports] = useState(() => ({ maths: cheminsDEssai(), jardin: jardinDEssai(horloge), cuisine: cuisineDEssai(horloge), livre: livreDEssai(),
+  const [ports] = useState(() => ({ maths: cheminsDEssai(), jardin: jardinDEssai(horloge), cuisine: cuisineDEssai(horloge), livre: livreDEssai(), grilles: grillesDEssai(),
     // Un cache à part : l'essai ne doit jamais se montrer dans la vraie partie.
     cache: new QueryClient({ defaultOptions: { queries: { retry: false } } }) }));
   return (
@@ -56,6 +60,8 @@ export function EssaiDuJeu({ depart, profil, surRetour }: { readonly depart: Cod
       {/* L'attente est celle de la route des parents : un écran entier, jamais une page vide. */}
       {essai === 'maths' ? <ParcoursChemins profil={profil} apiMaths={ports.maths} surRetour={surRetour} />
           : essai === 'livre' ? <EcranLivre profil={profil} api={ports.livre} pourParent libelleRetour="La page des parents" surRetour={surRetour} />
+          : essai === 'cabane' ? <EcranCabane profil={profil} api={ports.grilles} libelleRetour="La page des parents" surRetour={surRetour} />
+          : essai === 'montgolfiere' ? <EcranMontgolfiere profil={profil} api={ports.grilles} libelleRetour="La page des parents" surRetour={surRetour} />
           : essai === 'jardin' ? <EcranJardin profil={profil} api={ports.jardin} surRetour={surRetour} surJouer={surRetour} surCuisiner={() => { fixerEssai('cuisine'); }} />
             : <Cuisine profil={profil} api={ports.cuisine} surRetour={surRetour} surJardin={() => { fixerEssai('jardin'); }} />}
     </QueryClientProvider>

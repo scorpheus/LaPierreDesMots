@@ -5,6 +5,15 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 
 ## Décision et demande active
 
+**31 décembre — mots croisés et anglais (T105, T106, T110).** Contrat : [mots croisés et anglais](mots-croises-et-anglais-2026-12-31.md).
+
+- [x] soixante grilles françaises, neuf leçons d'anglais, sauvegarde, page « Essayer » ;
+- [x] trois lieux qui arrivent un par un sur la carte, avec leur petite fenêtre ;
+- [x] image de la montgolfière, peinte ;
+- [ ] les trois images de contrôle de la carte, à refaire avec l'accord du parent ;
+- [ ] vérification complète, puis envoi de `main` ;
+- [ ] le son des mots anglais : à décider par le parent.
+
 **31 décembre — le site publié allégé (« une passe d'optimisation »).** Mesuré avant et après, tablette simulée
 (processeur ralenti quatre fois), sur le même poste :
 

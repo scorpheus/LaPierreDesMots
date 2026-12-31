@@ -357,6 +357,16 @@ const DESCRIPTEURS: readonly Descripteur[] = [
     statutNominal: 200
   },
   {
+    methode: 'GET', motif: '/api/grilles-mots',
+    params: () => ({}), query: (c) => ({ profilId: c.profil }), statutNominal: 200
+  },
+  {
+    methode: 'POST', motif: '/api/grilles-mots',
+    params: () => ({}),
+    corps: (c) => ({ profilId: c.profil, grille: 'petite-01', trouves: ['lune'], erreurs: 1, aideUtilisee: false, finie: false }),
+    statutNominal: 200
+  },
+  {
     methode: 'GET', motif: '/api/livre',
     params: () => ({}), query: (c) => ({ profilId: c.profil }), statutNominal: 200
   },

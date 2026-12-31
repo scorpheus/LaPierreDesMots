@@ -1,8 +1,9 @@
 import type { FastifyInstance, FastifyReply } from 'fastify';
-import { ErreurJardin, STATUT_HTTP_JARDIN, creerApiCuisine, creerApiJardin, creerApiLivre } from '@pierre/partage/base';
+import { ErreurJardin, STATUT_HTTP_JARDIN, creerApiCuisine, creerApiGrilles, creerApiJardin, creerApiLivre } from '@pierre/partage/base';
 import type { PoserGesteCuisine } from '@pierre/partage/cuisine';
 import type { PoserGesteJardin } from '@pierre/partage/jardin';
 import type { GarderPage } from '@pierre/partage/livre';
+import type { GarderGrille } from '@pierre/partage/mots-croises';
 import { erreurApi } from '../configuration.js';
 import type { ContexteServeur } from '../configuration.js';
 
@@ -47,4 +48,12 @@ export function enregistrerRoutesJardin(app: FastifyInstance, contexte: Contexte
   app.post('/api/livre', async ({ body }, reponse) =>
     typeof body === 'object' && body !== null && chaine((body as Record<string, unknown>)['profilId'])
       ? executer(reponse, () => livre.garderPage(body as GarderPage)) : invalide(reponse));
+
+  // Les mots croisés, en français et en anglais, aussi.
+  const grilles = creerApiGrilles(async () => contexte.base, contexte.horloge);
+  app.get<{ Querystring: { profilId?: unknown } }>('/api/grilles-mots', async ({ query: { profilId } }, reponse) =>
+    chaine(profilId) ? executer(reponse, () => grilles.lireGrilles(profilId)) : invalide(reponse));
+  app.post('/api/grilles-mots', async ({ body }, reponse) =>
+    typeof body === 'object' && body !== null && chaine((body as Record<string, unknown>)['profilId'])
+      ? executer(reponse, () => grilles.garderGrille(body as GarderGrille)) : invalide(reponse));
 }

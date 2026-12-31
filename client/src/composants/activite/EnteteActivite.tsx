@@ -5,7 +5,7 @@ import type { CodeRegion } from '@pierre/partage';
 import { urlAsset } from '../../api/client.js';
 
 interface ProprietesEnteteActivite {
-  readonly destination: 'carte' | 'campement' | 'vallee' | 'chemin';
+  readonly destination: 'carte' | 'campement' | 'vallee' | 'chemin' | 'cabane' | 'montgolfiere';
   readonly libelleRetour: string;
   readonly nomRetour: string;
   readonly surRetour: () => void;

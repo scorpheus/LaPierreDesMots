@@ -15,6 +15,7 @@ export { creerApiMathematiques } from './services/api-mathematiques.js';
 export { ErreurJardin, STATUT_HTTP_JARDIN, creerApiJardin } from './services/jardin.js';
 export { creerApiCuisine } from './services/cuisine.js';
 export { creerApiLivre } from './services/livre.js';
+export { creerApiGrilles } from './services/grilles.js';
 export { lireRepriseLecture, ecrireRepriseLecture, effacerRepriseLecture, ErreurRepriseLecture } from './depots/reprise-lecture.js';
 
 export type { FichierMigration, RapportMigration } from './migrations.js';

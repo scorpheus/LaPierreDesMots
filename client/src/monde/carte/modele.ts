@@ -37,6 +37,9 @@ export const CREUX_PIERRE: readonly (readonly [number, number])[] = [[-70, -48],
 export const VALLEE_CARTE = [600, 178] as const;
 /** Le livre des histoires, posé contre la Pierre. */
 export const LIVRE_CARTE = [352, 436] as const;
+/** Les mots croisés, en haut à gauche, et l'anglais, qui flotte à droite de la Vallée. */
+export const CABANE_CARTE = [345, 150] as const;
+export const MONTGOLFIERE_CARTE = [800, 262] as const;
 
 /** Ce qu'il faut savoir d'un lieu pour en parler et y partir. */
 export interface DestinationRegion {

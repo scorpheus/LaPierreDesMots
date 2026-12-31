@@ -13,6 +13,9 @@ import { lireMonde, lirePaquetNoeud, lireProgression, urlAsset } from '../api/cl
 import { PortraitDeGobi } from '../composants/Gobi.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
 import { usePouvoirs } from '../composants/pouvoirs/use-pouvoirs.js';
+import { lireLieuxAnnonces, memoriserLieuxAnnonces } from '../etat/lieux-annonces.js';
+import { lieuxDecouverts } from '../monde/carte/lieux-a-decouvrir.js';
+import type { CodeLieuADecouvrir, LieuADecouvrir } from '../monde/carte/lieux-a-decouvrir.js';
 import { GOBI_SEUL, lireCompagnonMemorise, memoriserCompagnon } from '../etat/compagnon-memorise.js';
 import { useEtatJeu, useMagasin, useServices } from '../etat/services.js';
 import { repriseDeRegion } from '../monde/reprise.js';
@@ -34,15 +37,19 @@ export interface ProprietesEcranCarte {
   readonly surVoirOuverture?: () => void;
   readonly surAllerMaths?: () => void;
   readonly surOuvrirLivre?: () => void;
+  readonly surAllerCabane?: () => void;
+  readonly surAllerMontgolfiere?: () => void;
 }
 
 type Depart =
   | { readonly type: 'revisite'; readonly region: CodeRegion; readonly noeud: IdNoeud }
   | { readonly type: 'sortie'; readonly region: CodeRegion };
 
+/** Le vol de `carte-eclat-vole` (carte.css), et un temps pour le voir posé. */
+const VOL_ECLAT_MS = 2300;
 const lieuDe = (code: CodeRegion | null): LieuCarte | null => LIEUX_CARTE.find((lieu) => lieu.code === code) ?? null;
 
-export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths, surOuvrirLivre }: ProprietesEcranCarte = {}): ReactElement {
+export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths, surOuvrirLivre, surAllerCabane, surAllerMontgolfiere }: ProprietesEcranCarte = {}): ReactElement {
   const magasin = useMagasin();
   const services = useServices();
   const profil = useEtatJeu((etat) => etat.profil);
@@ -56,7 +63,16 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
   const [enDepart, fixerEnDepart] = useState<Depart | null>(null);
   const [departRefuse, fixerDepartRefuse] = useState<Depart | null>(null);
   const [eclatPose, fixerEclatPose] = useState<CodeRegion | null>(null);
+  /** L'Éclat vole jusqu'à la Pierre : rien ne passe devant pendant ce temps. */
+  const [eclatVole, fixerEclatVole] = useState(false);
+  const [annonces, fixerAnnonces] = useState<readonly string[]>(() => (idProfil === null ? [] : lireLieuxAnnonces(idProfil)));
   const demandeActive = useRef(0);
+
+  useEffect(() => {
+    if (!eclatVole) return undefined;
+    const attente = window.setTimeout(() => { fixerEclatVole(false); }, VOL_ECLAT_MS);
+    return () => { window.clearTimeout(attente); };
+  }, [eclatVole]);
 
   useEffect(() => () => { demandeActive.current += 1; }, []);
 
@@ -180,12 +196,29 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
   const poserEclat = (codes: readonly CodeRegion[]): void => {
     marquerEclatsVus(memoire, codes);
     fixerEclatPose(codes[0] ?? null);
+    fixerEclatVole(!animationsDesactivees);
     void services.retour.palierFranchi('rare');
     memoire.lieuChoisi = null;
     fixerLieuChoisi(null);
   };
 
   const quitter = (suite: (() => void) | undefined): void => { annulerDemande(); suite?.(); };
+
+  // ── Le livre, les mots croisés et l'anglais arrivent un par un, et se présentent la première fois.
+  const decouverts = lieuxDecouverts(monde);
+  const portes: Readonly<Record<CodeLieuADecouvrir, (() => void) | undefined>> = { cabane: surAllerCabane, livre: surOuvrirLivre, montgolfiere: surAllerMontgolfiere };
+  const porteDe = (code: CodeLieuADecouvrir): (() => void) | undefined => {
+    const porte = portes[code];
+    return porte === undefined || !decouverts.some((lieu) => lieu.code === code) ? undefined : () => quitter(porte);
+  };
+  const aPresenter = eclatEnMain !== null || eclatVole || panneau !== null || enDepart !== null || departRefuse !== null ? null
+    : decouverts.find(({ code }) => porteDe(code) !== undefined && !annonces.includes(code)) ?? null;
+  const presenter = (lieu: LieuADecouvrir): void => {
+    // Un lieu qui s'est refermé (remise à zéro) se présentera de nouveau.
+    const vus = [...annonces.filter((code) => decouverts.some((d) => d.code === code)), lieu.code];
+    fixerAnnonces(vus);
+    if (idProfil !== null) memoriserLieuxAnnonces(idProfil, vus);
+  };
   // Sans la progression, « Jouer » proposerait un exercice déjà réussi : on l'attend, sauf si elle manque.
   const progressionAttendue = requeteProgression.isPending && requeteProgression.failureCount === 0;
   const nbEclats = monde === null ? 0 : eclatsDuMonde(monde).length;
@@ -200,7 +233,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
       <CarteMonde regions={regions} memoire={memoire} choisie={choisie} stadeGobi={monde?.gobi.stade ?? null} eclatEnMain={eclatEnMain} eclatPose={eclatPose}
         entiere={entiere} surChoisir={choisir} surPierre={() => fixerPanneau('pierre')}
         surAllerMaths={surAllerMaths === undefined ? undefined : () => quitter(surAllerMaths)}
-        surOuvrirLivre={surOuvrirLivre === undefined ? undefined : () => quitter(surOuvrirLivre)} />
+        surOuvrirLivre={porteDe('livre')} surAllerCabane={porteDe('cabane')} surAllerMontgolfiere={porteDe('montgolfiere')} />
       <header className="entete-carte">
         <button type="button" className="cible carte-bt carte-bt--petit" data-vers="campement" aria-label="Revenir au campement" onClick={() => quitter(surAllerCampement)}>
           <span aria-hidden="true" className="carte-bt__image" style={{ backgroundImage: `url("${urlAsset(imageBouton('campement'))}")` }} />
@@ -229,13 +262,21 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
           <button type="button" className="cible carte-bt" data-fermer-panneau="oui" onClick={annulerDemande}>Fermer</button>
         </div>
       </PanneauCarte>}
+      {aPresenter === null ? null : <PanneauCarte key={aPresenter.code} titre={aPresenter.nom} surFermer={() => presenter(aPresenter)} repere={{ 'data-nouveau-lieu': aPresenter.code }}>
+        <img className="carte-nouveau" src={urlAsset(aPresenter.image)} alt="" />
+        <p>{aPresenter.texte}</p>
+        <div className="carte-feuille__rang">
+          <button type="button" className="cible carte-bt carte-bt--or" data-y-aller="oui" onClick={() => { presenter(aPresenter); porteDe(aPresenter.code)?.(); }}>J’y vais</button>
+          <button type="button" className="cible carte-bt" data-fermer-panneau="oui" onClick={() => presenter(aPresenter)}>Plus tard</button>
+        </div>
+      </PanneauCarte>}
       {panneau !== 'compagnon' ? null : <ChoixCompagnon stadeGobi={monde?.gobi.stade ?? null} compagnons={compagnons} choisi={codeCompagnon} pouvoirs={pouvoirs} surChoisir={choisirCompagnon} surFermer={() => fixerPanneau(null)} />}
       {panneau !== 'pierre' ? null : <PanneauCarte titre="La Pierre des Mots" surFermer={() => fixerPanneau(null)} repere={{ 'data-panneau-pierre': 'oui', ...(entiere ? { 'data-conclusion-pierre': 'oui' } : {}) }}>
         <p data-eclats-poses={String(nbEclats)}>{entiere ? 'Elle est entière\u00A0!' : `Elle a ${String(nbEclats)} Éclat${nbEclats > 1 ? 's' : ''} sur ${String(LIEUX_CARTE.length)}. Finis un lieu pour en gagner un.`}</p>
         <div className="carte-feuille__rang">
           {/* La fin se revoit depuis la Pierre (décision du 4 sept. 2026) : fermer le jeu juste avant la perdait. */}
           {!entiere ? null : <button type="button" className="cible carte-bt carte-bt--or" data-revoir-fete="oui" onClick={() => fixerPanneau('fete')}>Revoir la fête</button>}
-          {surOuvrirLivre === undefined ? null : <button type="button" className="cible carte-bt" data-vers="livre" onClick={() => quitter(surOuvrirLivre)}>Ouvrir le livre</button>}
+          {porteDe('livre') === undefined ? null : <button type="button" className="cible carte-bt" data-vers="livre" onClick={porteDe('livre')}>Ouvrir le livre</button>}
           {surVoirOuverture === undefined ? null : <button type="button" className="cible carte-bt" data-vers="ouverture" onClick={() => quitter(surVoirOuverture)}>Revoir l’histoire</button>}
           <button type="button" className="cible carte-bt" data-fermer-panneau="oui" onClick={() => fixerPanneau(null)}>Fermer</button>
         </div>

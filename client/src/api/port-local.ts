@@ -64,6 +64,7 @@ import {
   GenerationProgressionPerimee,
   STATUT_HTTP_JARDIN,
   creerApiCuisine,
+  creerApiGrilles,
   creerApiLivre,
   creerApiJardin,
   lireRepriseLecture,
@@ -256,6 +257,7 @@ function construireCandidats(
 const jardin = creerApiJardin(garantirBase, horloge);
 const cuisine = creerApiCuisine(garantirBase, horloge);
 const livre = creerApiLivre(garantirBase, horloge);
+const grilles = creerApiGrilles(garantirBase, horloge);
 /** La Vallée ne pèse pas sur le premier écran : ses règles arrivent avec sa première question. */
 const maths = async (): Promise<PortApi['mathematiques']> =>
   (await import('@pierre/partage/base/maths')).creerApiMathematiques(garantirBase, horloge);
@@ -281,6 +283,10 @@ const portLivre: PortApiLivre = {
   lireLivre: (profil) => auJardin(() => livre.lireLivre(profil)),
   garderPage: (commande) => auJardin(() => livre.garderPage(commande)),
 };
+const portGrilles: PortApi['grilles'] = {
+  lireGrilles: (profil) => auJardin(() => grilles.lireGrilles(profil)),
+  garderGrille: (commande) => auJardin(() => grilles.garderGrille(commande)),
+};
 
 // ══════════════════════════════════════════════════════════════════════════════════════════
 
@@ -293,6 +299,7 @@ export const portLocal: PortApi = {
   jardin: portJardin,
   cuisine: portCuisine,
   livre: portLivre,
+  grilles: portGrilles,
   repriseLecture: {
     lire: async (profil) => lireRepriseLecture(await garantirBase(), profil),
     ecrire: async (instantane, revision) => ecrireRepriseLecture(await garantirBase(), horloge, instantane, revision),

@@ -57,6 +57,7 @@ import type { InstantaneRepriseLecture } from '@pierre/partage/reprise-lecture';
 import { etoilesChemin } from '@pierre/partage/mathematiques';
 import type { EtatChemins, EtatMaths, FinirPierre } from '@pierre/partage/mathematiques';
 import { LIVRE_VIDE, garder, type EtatLivre, type GarderPage } from '@pierre/partage/livre';
+import { GRILLES_VIDES, garderGrille, type EtatGrilles, type GarderGrille } from '@pierre/partage/mots-croises';
 import { etatDeLaCuisine, type GesteCuisine, type PoserGesteCuisine } from '@pierre/partage/cuisine';
 import { etatDuJardin } from '@pierre/partage/jardin';
 import type { GesteJardin, PoserGesteJardin } from '@pierre/partage/jardin';
@@ -135,6 +136,13 @@ function mondeNeuf(referentiel: ReferentielMonde): EtatMonde {
       placeLe: null
     }))
   };
+}
+
+/** Le même monde, ses premiers lieux finis : le livre, les mots croisés et l'anglais n'arrivent qu'après. */
+function mondeOuPremiersLieuxFinis(monde: EtatMonde, finis: number): EtatMonde {
+  return finis === 0 ? monde : { ...monde, carte: { ...monde.carte, regions: monde.carte.regions.map((region) => (region.ordre > finis
+    ? { ...region, ouverte: region.ordre <= finis + 2 }
+    : { ...region, ouverte: true, pourcentageColorie: 1, eclatObtenuLe: '2026-01-01T08:00:00.000Z' })) } };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────── le contenu
@@ -225,7 +233,7 @@ export interface DoubleDeReseau {
  * Construit le double. Tout l'état (profils créés, réglages écrits, code parent posé) vit dans
  * la fermeture : deux doubles ne se voient pas, et un test ne pollue pas le suivant.
  */
-export function creerDoubleDeReseau(): DoubleDeReseau {
+export function creerDoubleDeReseau({ lieuxFinis = 0 }: { readonly lieuxFinis?: number } = {}): DoubleDeReseau {
   const referentiel = lireReferentiel();
   const noeuds = indexerParId('contenu/noeuds');
   const exercices = indexerParId('contenu/exercices');
@@ -248,7 +256,7 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
     }
   }
   const habillages = indexerParId('contenu/habillages');
-  const monde = mondeNeuf(referentiel);
+  const monde = mondeOuPremiersLieuxFinis(mondeNeuf(referentiel), lieuxFinis);
 
   const appels: string[] = [];
   const sansGestionnaire: string[] = [];
@@ -357,6 +365,13 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
       chemins.set(profilId, [...autres, { chemin: demande.chemin, rang: demande.rang, etoiles: Math.max(avant, etoilesChemin(demande)) }]);
     }
     return succesMaths({ generationMaths: courant.generationMaths, pierres: chemins.get(profilId) ?? [] });
+  };
+  /** Les mots croisés : les vraies règles, en mémoire. */
+  const grilles = new Map<string, EtatGrilles>();
+  const motsCroises: Gestionnaire = ({ methode, recherche, corps }) => {
+    const demande = methode === 'POST' ? corps as GarderGrille : null, profilId = demande?.profilId ?? recherche.get('profilId') ?? '';
+    if (demande !== null) grilles.set(profilId, garderGrille(grilles.get(profilId) ?? GRILLES_VIDES, demande));
+    return json(grilles.get(profilId) ?? GRILLES_VIDES);
   };
   /** Le livre : les vraies règles, en mémoire. */
   const livres = new Map<string, EtatLivre>();
@@ -654,6 +669,7 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
       return gestionnaire({ chemin: sansRequete, methode, parametres: trouve.slice(1), corps, recherche });
     }
     // Hors de `CHEMINS_API.motifs`, comme les clips : `port-http.ts` écrit ce chemin lui-même.
+    if (sansRequete === '/api/grilles-mots') return motsCroises({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (sansRequete === '/api/livre') return livre({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (sansRequete === '/api/cuisine') return cuisine({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (sansRequete === '/api/jardin') return jardin({ chemin: sansRequete, methode, parametres: [], corps, recherche });

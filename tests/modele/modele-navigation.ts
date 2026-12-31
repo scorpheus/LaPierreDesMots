@@ -146,6 +146,8 @@ export const ETATS: readonly EtatModele[] = [
   { code: 'campement', nature: 'jouable', role: 'le campement de Gobi' },
   { code: 'cuisine', nature: 'jouable', role: 'les récoltes du jardin deviennent des plats et des potions' },
   { code: 'livre', nature: 'jouable', role: 'le livre dont l’enfant est le héros' },
+  { code: 'mots-croises', nature: 'jouable', role: 'les mots croisés avec des dessins (T105)' },
+  { code: 'anglais', nature: 'jouable', role: 'les leçons d’anglais (T106)' },
   { code: 'chevalet', nature: 'jouable', role: 'l’activité libre de coloriage' },
   { code: 'jardin', nature: 'jouable', role: 'bêcher, planter, arroser, récolter (T48)' },
   { code: 'coffre', nature: 'jouable', role: 'les collections' },
@@ -472,6 +474,31 @@ export const TRANSITIONS: readonly TransitionModele[] = [
     vers: 'carte',
     prise: { selecteur: '[data-vers="carte"]' },
     motif: 'refermer le livre ramène à la carte'
+  },
+  // ── les mots croisés et l'anglais ───────────────────────────────────────────────────
+  {
+    depuis: 'carte',
+    vers: 'mots-croises',
+    prise: { selecteur: '[data-destination="cabane"] [data-vers="cabane"]' },
+    motif: 'demande du parent, 31 déc. 2026 (T105) — les mots croisés sont sur la carte'
+  },
+  {
+    depuis: 'mots-croises',
+    vers: 'carte',
+    prise: { selecteur: '[data-vers="carte"]' },
+    motif: 'sortir de la Cabane ramène à la carte'
+  },
+  {
+    depuis: 'carte',
+    vers: 'anglais',
+    prise: { selecteur: '[data-destination="montgolfiere"] [data-vers="montgolfiere"]' },
+    motif: 'demande du parent, 31 déc. 2026 (T106) — un peu d’anglais sur la carte'
+  },
+  {
+    depuis: 'anglais',
+    vers: 'carte',
+    prise: { selecteur: '[data-vers="carte"]' },
+    motif: 'sortir de la Montgolfière ramène à la carte'
   },
   // ── la cuisine ──────────────────────────────────────────────────────────────────────
   {

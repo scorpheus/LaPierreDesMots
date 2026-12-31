@@ -22,8 +22,9 @@ export function EnteteChemin({ vers, libelle, nom, surRetour, chemin, consigne, 
 }
 
 /** Le paysage gris reprend ses couleurs à mesure que l'enfant réussit : c'est la barre de progression. */
-export function PaysageChemin({ chemin, part }: { readonly chemin: CodeChemin; readonly part: number }): ReactElement {
-  const image = { backgroundImage: `url("${imagePaysage(chemin)}")` };
+export const PaysageChemin = ({ chemin, part }: { readonly chemin: CodeChemin; readonly part: number }): ReactElement => <PaysageGris url={imagePaysage(chemin)} part={part} />;
+export function PaysageGris({ url, part }: { readonly url: string; readonly part: number }): ReactElement {
+  const image = { backgroundImage: `url("${url}")` };
   return (
     <div className="chemin-paysage" aria-hidden="true" data-part={part.toFixed(2)}>
       <div className="chemin-paysage__gris" style={image} />

@@ -1,0 +1,17 @@
+/* Les cartes d'une leçon d'anglais. */
+.ecran-chemin .disposition-moteur[data-moteur='anglais'] > .disposition-moteur__scene { container-type: size; }
+.anglais-cartes { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: clamp(8px, 2cqmin, 20px); inline-size: 100%; block-size: 100%; }
+.cible.anglais-carte { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; gap: 4px; inline-size: min(30%, 270px); block-size: min(47%, 300px); min-inline-size: 0; padding: 10px; background: #fff; font-family: var(--font-lecture); }
+.cible.anglais-carte[data-theme-role='reponse'] { inline-size: min(44%, 330px); grid-template-rows: minmax(0, 1fr); }
+.anglais-carte > .dessin-mot { min-block-size: 0; }
+.anglais-carte > span { font-size: 1.25rem; font-weight: 400; line-height: 1.3; min-block-size: 1.3em; }
+.anglais-mot { min-inline-size: 3.4em; padding: 0 .5em .1em; border: 3px solid var(--trait); border-radius: 14px; background: #d3ecfa; font: 700 1.7rem / 1.3 var(--font-lecture); }
+.anglais-carte[data-vu='oui'] { background: #eef9e6; }
+.anglais-carte[data-refusee='oui'] { background: #ffb35c; }
+.anglais-carte[data-juste='oui'] { background: #cdeebb; }
+.cible.anglais-suite { display: block; margin-inline: auto; padding-inline: 2rem; font-size: 1.5rem; font-weight: 700; }
+.anglais-suite:disabled { visibility: hidden; }
+@media (max-width: 600px), (max-height: 500px) {
+  .ecran-chemin .disposition-moteur[data-moteur='anglais'] > .disposition-moteur__scene { container-type: inline-size; }
+  .cible.anglais-carte, .cible.anglais-carte[data-theme-role='reponse'] { inline-size: 46%; block-size: 200px; }
+}

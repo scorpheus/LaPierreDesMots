@@ -13,7 +13,7 @@ type AttributsDonnees = { readonly [cle: `data-${string}`]: string | undefined }
 export interface ProprietesDispositionMoteur
   extends AttributsDonnees, Pick<HTMLAttributes<HTMLDivElement>, 'aria-label' | 'role'> {
   /** Un moteur de lecture, ou un moteur de maths (`calcul`, Docs/maths-calcul-premier-jet-2026-10-09.md). */
-  readonly moteur: CodeMoteur | CodeMoteurMaths;
+  readonly moteur: CodeMoteur | CodeMoteurMaths | 'mots-croises' | 'anglais';
   /** Ce qu'on regarde et où l'on agit : le dessin, le plateau, la phrase. */
   readonly scene: ReactNode;
   /** La règle du moment (`RegleDuMoment`). Elle rejoint la consigne dans la plaque de l'en-tête (T94) ; sans en-tête, au-dessus de la scène. */

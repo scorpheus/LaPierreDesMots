@@ -12,6 +12,8 @@ import { etatDeLaCuisine, gesteCuisinePossible } from '@pierre/partage/cuisine';
 import type { GesteCuisine, PortApiCuisine } from '@pierre/partage/cuisine';
 import { LIVRE_VIDE, garder } from '@pierre/partage/livre';
 import type { EtatLivre, PortApiLivre } from '@pierre/partage/livre';
+import { GRILLES_VIDES, garderGrille } from '@pierre/partage/mots-croises';
+import type { EtatGrilles, PortApiGrilles } from '@pierre/partage/mots-croises';
 import { CODES_CHEMINS, PIERRES_PAR_CHEMIN, etoilesChemin } from '@pierre/partage/mathematiques';
 import type { PierreFinie, PortApiMaths } from '@pierre/partage/mathematiques';
 
@@ -68,6 +70,15 @@ export function livreDEssai(): PortApiLivre {
   return {
     lireLivre: async () => etat,
     garderPage: async (page) => { etat = garder(etat, page); return etat; },
+  };
+}
+
+/** Les mots croisés et l'anglais : les étoiles tiennent le temps de l'essai. */
+export function grillesDEssai(): PortApiGrilles {
+  let etat: EtatGrilles = GRILLES_VIDES;
+  return {
+    lireGrilles: async () => etat,
+    garderGrille: async (commande) => { etat = garderGrille(etat, commande); return etat; },
   };
 }
 

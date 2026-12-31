@@ -5,7 +5,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, test } from './invariants.js';
-import { choisirLeProfil, preparer } from './qa-outils.js';
+import { preparer, toutFini } from './qa-outils.js';
 
 type Fenetre = Window & { attentesVues?: number };
 
@@ -25,7 +25,7 @@ const ATTENTES = async (page: Page): Promise<number | undefined> => page.evaluat
 
 test('du campement à chaque lieu et retour, l’écran d’attente ne se montre pas', async ({ page }) => {
   await preparer(page, 'Pressée');
-  await choisirLeProfil(page, 'Pressée');
+  await toutFini(page);
   if (await page.locator('[data-ecran="campement"]').count() === 0) {
     await page.locator('[data-ecran="carte"]').getByRole('button', { name: /campement/iu }).first().click();
   }

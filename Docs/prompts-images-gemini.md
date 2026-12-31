@@ -1286,3 +1286,11 @@ Les cadeaux gagnés en maths, dans le coffre.
 ```text
 A picture sheet of four separate objects arranged in two rows of two, each one in the middle of its own quarter, all four about the same size, with a wide empty white space between them so that they never touch. Top left: one wooden wheel with spokes. Top right: one small wicker basket with a round handle, empty. Bottom left: one single terracotta brick. Bottom right: one ornate golden clock hand, upright, pointing up. Each one is whole, with a simple strong silhouette that a child recognises at a very small size, and every pale part has a clear brown outline that separates it from the white. No scenery, no ground, no shadow on the ground, no frame lines between the quarters. Plain pure white background. Square format. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette of a small southern mountain village, cozy and kind, not shiny 3D, not flat vector, not photographic. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border.
 ```
+
+### La montgolfière (`montgolfiere`)
+
+Faite le 31 décembre. Posée sur la carte, elle mène à l'anglais.
+
+```text
+A single object for a French reading game for a 7-year-old child: one hot air balloon, a big round cream and red striped balloon with one thin blue band, and a small brown wicker basket under it held by a few short ropes, the basket is empty. The object is alone, centered, fully visible with a clear margin all around it, and easy to recognise at a very small size on a tablet, so its silhouette is simple and strong. Art style: hand-painted children's storybook illustration, soft gouache and watercolor textures, delicate fine brown ink outlines, gentle shading, warm sunny natural palette, cozy and kind, not shiny 3D, not flat vector, not photographic. Plain pure white background, completely empty, with no shadow on the ground, so that it can be cut out automatically; every pale part has a clear brown outline that separates it from the white. No text, no letters, no numbers, no digits, no logo, no signature, no frame, no border. No scenery, no character, no hand, no second object. Square format, 1 by 1.
+```

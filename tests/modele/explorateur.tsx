@@ -272,7 +272,8 @@ function ouvrirSession(): Session {
   // chemin depuis l'accueil, donc sa nouvelle session doit faire de même.
   globalThis.history?.replaceState(null, '', '/');
   poserLAiguillage();
-  doubleCourant = creerDoubleDeReseau();
+  // Deux lieux finis : la carte porte alors tout ce qu'elle peut porter (`lieux-a-decouvrir.ts`).
+  doubleCourant = creerDoubleDeReseau({ lieuxFinis: 2 });
   const file = new QueryClient({
     defaultOptions: {
       queries: { retry: false, networkMode: 'always', staleTime: 0, gcTime: 0 },

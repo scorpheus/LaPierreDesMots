@@ -124,6 +124,10 @@ export const portHttp: PortApi = {
     lireLivre: (profil) => demander(`/api/livre?profilId=${encodeURIComponent(profil)}`),
     garderPage: (commande) => demander('/api/livre', corpsJson(commande)),
   },
+  grilles: {
+    lireGrilles: (profil) => demander(`/api/grilles-mots?profilId=${encodeURIComponent(profil)}`),
+    garderGrille: (commande) => demander('/api/grilles-mots', corpsJson(commande)),
+  },
   repriseLecture: {
     lire: (profil) => demander(cheminRepriseLecture(profil)),
     ecrire: async (instantane, revisionAttendue) => {

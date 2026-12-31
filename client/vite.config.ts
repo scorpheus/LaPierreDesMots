@@ -69,6 +69,7 @@ const ALIAS_PARTAGE = {
   '@pierre/partage/jardin': source('jardin/index.ts'),
   '@pierre/partage/cuisine': source('cuisine/index.ts'),
   '@pierre/partage/livre': source('livre/index.ts'),
+  '@pierre/partage/mots-croises': source('mots-croises/index.ts'),
   '@pierre/partage/reprise-lecture': source('reprise-lecture/index.ts'),
   '@pierre/partage': source('index.ts')
 };

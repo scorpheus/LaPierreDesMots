@@ -1,0 +1,84 @@
+/* Les mots croisés et l'anglais. Le cadre est celui du socle ; la grille se règle sur la place de sa scène. */
+.dessin-mot { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; user-select: none; -webkit-user-select: none; pointer-events: none; }
+/* Certaines cartes ont gardé leur papier : il se fond dans la case. */
+img.dessin-mot[src*='/cartes/'] { filter: brightness(1.07); mix-blend-mode: multiply; }
+
+/* ── La grille ── */
+.grille-cadre { container-type: size; display: grid; place-items: center; inline-size: 100%; block-size: 100%; }
+.grille {
+  --c: min(104px, (100cqi - 6px) / var(--colonnes), (100cqb - 6px) / var(--lignes));
+  display: grid;
+  grid-template: repeat(var(--lignes), var(--c)) / repeat(var(--colonnes), var(--c));
+}
+.grille > * { position: relative; min-inline-size: 0; min-block-size: 0; color: inherit; }
+.grille > button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.grille > button:focus-visible { z-index: 2; outline: 4px solid #1465c0; outline-offset: 1px; }
+.grille-case { display: grid; place-items: center; margin: -1.5px; padding: 0; border: 3px solid var(--trait); border-radius: 5px; background: var(--parchemin); font: 700 calc(var(--c) * .56) / 1 var(--font-lecture); }
+.grille-case[data-etat='active'] { background: #ffeeb0; }
+.grille-case[data-etat='sure'] { background: #cdeebb; }
+.grille-case[data-etat='refusee'] { background: #ffb35c; }
+.grille-case[data-ici='oui'] { box-shadow: inset 0 0 0 calc(var(--c) * .08) var(--soleil); }
+.grille-dessin { margin: -1.5px; padding: 3px; border: 3px solid transparent; border-radius: calc(var(--c) * .2); background-clip: padding-box; background: rgb(255 255 255 / 94%); }
+.grille-dessin[data-actif='oui'] { border-color: var(--trait); background: #ffeeb0; }
+.grille-dessin[data-ecrit='oui'] { background: #cdeebb; cursor: default; }
+/* La flèche montre le sens, collée à la première case. */
+.grille-dessin::after { content: ''; position: absolute; z-index: 1; border: calc(var(--c) * .12) solid transparent; }
+.grille-dessin[data-sens='cote']::after { inset: 50% auto auto calc(100% + 1px); margin-block-start: calc(var(--c) * -.12); border-inline-start-color: var(--trait); }
+.grille-dessin[data-sens='bas']::after { inset: calc(100% + 1px) auto auto 50%; margin-inline-start: calc(var(--c) * -.12); border-block-start-color: var(--trait); }
+
+/* La réserve reste étroite : la place va aux cases. */
+@container scene (aspect-ratio > 1.15) {
+  .disposition-moteur[data-moteur='mots-croises'][data-disposition-socle='auto']:has(> .disposition-moteur__reserve) { grid-template-columns: minmax(0, 1fr) minmax(224px, 26%); }
+}
+
+/* ── Le dessin en grand et les lettres ── */
+.grille-choix { display: flex; align-items: center; gap: 8px; }
+.grille-choix > .grille-modele { flex: 1; min-inline-size: 0; }
+.cible.grille-pas { flex: none; inline-size: 64px; min-inline-size: 0; block-size: 64px; padding: 0 0 4px; background: #d3ecfb; font: 700 2rem / 1 var(--font-lecture); }
+.cible.grille-pas:disabled { opacity: .45; }
+.disposition-moteur[data-moteur='mots-croises'] > .disposition-moteur__reserve { container: reserve / inline-size; }
+.grille-reserve { display: grid; gap: 12px; padding-block-end: 6px; }
+.grille-modele { position: relative; display: grid; place-items: center; block-size: clamp(112px, 25cqh, 190px); padding: 8px; border: 3px solid var(--trait); border-radius: 20px; background: #fff; }
+.grille-modele > .dessin-mot { min-block-size: 0; block-size: 100%; }
+.grille-modele[data-modele='oui'] > .dessin-mot { block-size: calc(100% - 2.6rem); align-self: start; }
+.grille-modele > b { position: absolute; inset-block-end: 4px; font: 700 2.1rem / 1.2 var(--font-lecture); }
+.grille-modele > .cible { position: absolute; inset: auto 4px 4px auto; font-size: 1.125rem; }
+.grille-plateau { display: flex; flex-wrap: wrap; justify-content: center; align-content: start; gap: 8px; min-block-size: 280px; }
+.cible.grille-lettre { inline-size: 64px; min-inline-size: 0; block-size: 64px; padding: 0 0 4px; background: #fff; font: 700 2.2rem / 1 var(--font-lecture); }
+.cible.grille-lettre[data-posee='oui'] { visibility: hidden; }
+@container reserve (min-width: 480px) {
+  .grille-reserve { grid-template-columns: minmax(180px, auto) minmax(0, 1fr); align-items: center; }
+  .grille-modele { block-size: 138px; }
+  .grille-plateau { min-block-size: 138px; align-content: center; }
+}
+@media (max-width: 600px), (max-height: 500px) {
+  .grille-plateau { min-block-size: 0; }
+  .grille-modele { block-size: 112px; }
+  /* La page défile : la grille garde une taille où ses lettres se lisent. */
+  .grille-cadre { block-size: clamp(270px, 38dvh, 330px); }
+}
+
+/* ── Les portes : une taille de grille, ou une leçon ── */
+.mots-portes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2cqmin, 22px); block-size: 100%; margin: 0; padding: clamp(8px, 2.4cqmin, 26px); padding-block-end: clamp(14px, 3cqmin, 32px); list-style: none; }
+.mots-portes > li { display: grid; min-block-size: 0; min-inline-size: 0; }
+.cible.mots-porte { display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); justify-items: center; align-items: center; gap: 4px; min-inline-size: 0; min-block-size: 0; padding: clamp(6px, 1.8cqmin, 18px); font-family: var(--font-lecture); }
+.mots-porte > svg, .mots-porte > .dessin-mot { inline-size: 100%; block-size: 100%; min-block-size: 0; }
+.mots-porte > b { font-size: clamp(1.25rem, 4.6cqmin, 2.3rem); line-height: 1.25; }
+.mots-porte > span { font-size: clamp(1.05rem, 3cqmin, 1.5rem); font-weight: 400; line-height: 1.3; }
+.mots-porte .chemin-etoiles { --etoile: clamp(22px, 4.6cqmin, 36px); }
+@media (orientation: portrait) {
+  .mots-portes[data-nombre='3'] { grid-template: repeat(3, minmax(0, 1fr)) / minmax(0, 1fr); }
+}
+@media (max-width: 600px), (max-height: 500px) {
+  .mots-portes { block-size: auto; }
+  .ecran-chemin:has(.mots-portes, .grille-fin) .porteur-moteur { container-type: inline-size; }
+  .mots-porte > svg, .mots-porte > .dessin-mot { block-size: 110px; }
+}
+
+/* ── La fin : les mots se relisent ── */
+.chemin-reussite.grille-fin { gap: clamp(8px, 2.4cqmin, 22px); background: rgb(255 246 227 / 82%); }
+.grille-fin .chemin-etoiles { --etoile: clamp(48px, 12cqmin, 92px); }
+.grille-relire { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: clamp(4px, 1.4cqmin, 14px) 18px; inline-size: min(94%, 980px); margin: 0; padding: 0; list-style: none; }
+.grille-relire > li { display: flex; align-items: center; gap: 12px; font: 700 clamp(1.2rem, 3.6cqmin, 1.75rem) / 1.3 var(--font-lecture); }
+.grille-relire .dessin-mot { flex: none; inline-size: clamp(56px, 13cqmin, 100px); block-size: clamp(56px, 13cqmin, 100px); }
+.grille-relire small { display: block; font-size: .8em; font-weight: 400; }

@@ -50,7 +50,8 @@ PHRASES = ('luciole-jaune', 'cadeau', 'abeille-fleur-rouge', 'chat-gris-table', 
 # 30 déc. 2026 : un mot, son dessin (`client/src/scene-jeu/DessinDuMot.tsx`), et trois objets de la cour (E04).
 # `joues` n'y est pas : l'image montre un visage, et l'exercice écrit « tu joues », du verbe jouer.
 MOTS = ('bol', 'poule', 'noix', 'dos', 'barbe', 'tortue', 'moulin', 'papier', 'lavabo', 'domino', 'sirene', 'sardine', 'serpent',
-        'moustique', 'mouton', 'savon', 'agneau', 'chemin', 'moto', 'velo', 'tele', 'danse', 'soleil', 'ballon', 'parapluie')
+        'moustique', 'mouton', 'savon', 'agneau', 'chemin', 'moto', 'velo', 'tele', 'danse', 'soleil', 'ballon', 'parapluie',
+        'montgolfiere')  # posée sur la carte, elle mène à l'anglais
 # Cartes du jeu des paires, sur leur papier blanc (E23). « pain » existait : `cartes/marais/pain.png`.
 CARTES = ('bain', 'boule', 'poule', 'bol', 'pot')
 # La cuisine (30 déc. 2026) : un objet, son fichier, son plus grand côté.
@@ -111,7 +112,7 @@ OMBRE_PALE = {'oeuf-lumiere': 196}
 BACS = ('herbe', 'bechee', 'seche', 'arrosee')
 TRAIN = ('locomotive', 'wagon', 'caisse')
 # On voit le fond à travers : l'anse, l'anneau de la clé, les pieds de la table.
-AJOURES = {'pelote', 'boule-laine', 'chauve-souris', 'pot-miel', 'echo', 'flocon', 'dessin-dragon', 'traces-sable', 'fourmis-tarte', 'lampe-bateau', 'lapin-fanions', 'loup-chapeau', 'arbre-abricots', 'seau', 'tresor-lanterne', 'tresor-arrosoir', 'tresor-panier', 'tresor-roue', 'tresor-ruban', 'tresor-aiguille', 'charrette', 'balance-plateau',
+AJOURES = {'montgolfiere', 'pelote', 'boule-laine', 'chauve-souris', 'pot-miel', 'echo', 'flocon', 'dessin-dragon', 'traces-sable', 'fourmis-tarte', 'lampe-bateau', 'lapin-fanions', 'loup-chapeau', 'arbre-abricots', 'seau', 'tresor-lanterne', 'tresor-arrosoir', 'tresor-panier', 'tresor-roue', 'tresor-ruban', 'tresor-aiguille', 'charrette', 'balance-plateau',
            'balance-fleau', 'balance-pied', 'poids', 'bourse', 'cadran', 'gare', 'etagere', 'arbre', 'berge', 'sac', 'jardin-outil-arroser', 'jardin-outil-recolter', 'cle-rouge', 'chat-gris-table', 'jardin-tomate', 'arbres-automne',
            'jardin-tulipe', 'jardin-carotte', 'jardin-citrouille', 'jardin-tournesol', 'objet-carotte', 'jardin-radis',
            'objet-tulipe', 'objet-tournesol', 'objet-tomate', 'noix-champignons', 'nid-feuilles', 'voiture-jaune-gare',

@@ -15,6 +15,8 @@ export const IMAGE_TROIS_MOTS = 'assets/ouverture/trois-mots.webp';
 
 /** Le livre des histoires, posé contre la Pierre. */
 export const IMAGE_LIVRE = 'assets/livre/livre.webp';
+export const IMAGE_CABANE = 'assets/decoupes/cabane.webp';
+export const IMAGE_MONTGOLFIERE = 'assets/decoupes/montgolfiere.webp';
 
 /** Les petits dessins des boutons de la carte. */
 export const imageBouton = (nom: string): string => `assets/boutons/${nom}.webp`;

@@ -203,6 +203,9 @@ const SEMEURS: Readonly<Record<string, Semeur>> = {
   fins_livre: (b, p, m) =>
     b.prepare('INSERT INTO fins_livre (profil_id, histoire, fin, rang, trouvee_le) VALUES (?, ?, ?, 0, ?)')
       .run(p, 'marais-nuit', `fin-${m}`, INSTANT_DE_REFERENCE),
+  grilles_mots: (b, p, m) =>
+    b.prepare('INSERT INTO grilles_mots (profil_id, grille, etoiles, finie_le) VALUES (?, ?, 3, ?)')
+      .run(p, `petite-${m}`, INSTANT_DE_REFERENCE),
   marque_pages_livre: (b, p, m) =>
     b.prepare('INSERT INTO marque_pages_livre (profil_id, histoire, pas, pose_le) VALUES (?, ?, ?, ?)')
       .run(p, `histoire-${m}`, '0 1', INSTANT_DE_REFERENCE),
@@ -284,8 +287,8 @@ describe('l’inventaire des tables à remettre à zéro', () => {
       'semeurs qui visent une table disparue du schéma'
     ).toEqual([]);
 
-    // 18 tables de lecture/réglages, 10 de la vallée, le jardin et sa cuisine, 2 du livre.
-    expect(declarees.length).toBe(32);
+    // 18 tables de lecture/réglages, 10 de la vallée, le jardin et sa cuisine, 2 du livre, 1 des mots croisés.
+    expect(declarees.length).toBe(33);
   });
 });
 
@@ -407,9 +410,9 @@ describe('POST /api/parent/:profil/reinitialiser — portée « complete »', ()
 
     expect(rapport.portee).toBe('complete');
     expect(rapport.prenom).toBe(PRENOM);
-    expect(rapport.lignes).toHaveLength(32);
+    expect(rapport.lignes).toHaveLength(33);
     // Une ligne semée par table : le total EST le nombre de tables.
-    expect(rapport.lignesEffaceesTotal).toBe(32);
+    expect(rapport.lignesEffaceesTotal).toBe(33);
     expect(rapport.tablesConservees).toEqual([]);
   });
 
@@ -481,7 +484,7 @@ describe('POST /api/parent/:profil/reinitialiser — portée « progression »',
 
     const rapport = reponse.json() as { tablesConservees: string[]; lignes: unknown[] };
     expect([...rapport.tablesConservees].sort()).toEqual([...TABLES_CONSERVEES_PAR_PROGRESSION].sort());
-    expect(rapport.lignes).toHaveLength(30);
+    expect(rapport.lignes).toHaveLength(31);
   });
 
   it('les réglages restent lisibles par la route de lecture, inchangés', async () => {
@@ -535,8 +538,8 @@ describe('POST /api/parent/:profil/reinitialiser — domaines séparés', () => 
     const rapport = reponse.json() as {
       lignes: { table: string; lignesEffacees: number }[]; lignesEffaceesTotal: number;
     };
-    expect(rapport.lignes).toHaveLength(18);
-    expect(rapport.lignesEffaceesTotal).toBe(18);
+    expect(rapport.lignes).toHaveLength(19);
+    expect(rapport.lignesEffaceesTotal).toBe(19);
     for (const { table } of rapport.lignes) expect(compter(contexte.base, table, profil)).toBe(0);
     for (const table of ['sessions_projets_maths', 'instances_maths', 'tentatives_maths',
       'progression_projets_maths', 'recompenses_maths', 'preferences_niveaux_maths', 'pierres_chemins_maths', 'reglages_lecture', 'gestes_jardin', 'gestes_cuisine']) {
@@ -604,7 +607,7 @@ describe('l’aperçu, avant de confirmer', () => {
       lignes: { table: string; lignesEffacees: number }[];
       pertes: string[];
     };
-    expect(apercu.lignes).toHaveLength(32);
+    expect(apercu.lignes).toHaveLength(33);
     expect(apercu.pertes.length).toBeGreaterThan(0);
     // Le mot du contrat : la portée complète annonce la perte des réglages de lecture.
     expect(apercu.pertes.join(' ')).toContain('réglages de lecture');

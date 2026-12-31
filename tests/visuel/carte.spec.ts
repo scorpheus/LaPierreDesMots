@@ -135,6 +135,10 @@ test.describe('la carte du monde', () => {
     await expect(page.locator('[data-creux="clairiere"]')).toHaveAttribute('data-pose', 'oui');
     await expect(page.locator('[data-fete-eclat]')).toHaveCount(0);
 
+    // Un lieu fini : la Cabane des mots et le livre arrivent, chacun avec sa petite fenêtre (31 déc. 2026).
+    for (const code of ['cabane', 'livre']) await page.locator(`[data-nouveau-lieu="${code}"] [data-fermer-panneau]`).click();
+    await expect(page.locator('[data-nouveau-lieu]')).toHaveCount(0);
+
     await expect(page.locator('[data-ecran="carte"]')).toHaveScreenshot('carte-eclat.png');
   });
 
