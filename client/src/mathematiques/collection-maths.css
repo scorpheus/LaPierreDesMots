@@ -10,7 +10,7 @@
 .collection-maths-liste > li { background: linear-gradient(140deg, #fffdf4, #f8e4a8); box-shadow: 0 .12rem 0 rgb(36 68 74 / 14%); }
 .collection-maths-liste strong, .collection-maths-liste small { display: block; }
 .collection-maths-liste small { margin-top: .2rem; color: #595b53; font-size: .8rem; line-height: 1.2; }
-.collection-maths-dessin { inline-size: 2.75rem; block-size: 2.75rem; color: #b57034; }
+.collection-maths-dessin { inline-size: 2.75rem; block-size: 2.75rem; object-fit: contain; }
 .collection-maths--campement .collection-maths-liste { grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr)); }
 .collection-maths--campement .collection-maths-liste > li { grid-template-columns: 2.6rem minmax(0, 1fr); min-block-size: 4.2rem; }
 .collection-maths--campement .collection-maths-dessin { inline-size: 2.35rem; block-size: 2.35rem; }

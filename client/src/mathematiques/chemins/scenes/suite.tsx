@@ -1,7 +1,7 @@
 /** Ce que la suite des six premiers lieux ajoute : casser une dizaine, ranger, lire un nombre, partager, mesurer. */
 import type { ReactElement } from 'react';
 import { BOUT_PLANCHE, CASSER, chiffresDe, colonneCasser, nombreEnLettres, texteMetres } from '@pierre/partage/mathematiques';
-import { BLEU, BLEU_CLAIR, Cellule, Cellules, Dessin, Etiquette, Fraction, GobiSurgit, JAUNE, OR, PECHE, Panneau, PlaceVide, TIRET, TRAIT, Tarte, Touchable, Txt, VERT, dernier, imageTrain, serie, useEtroit, variables, type ProprietesScene } from '../dessins.js';
+import { BLEU, BLEU_CLAIR, Bois, Cellule, Cellules, Dessin, Etiquette, Fraction, GobiSurgit, JAUNE, OR, PECHE, Panneau, Peint, PlaceVide, TIRET, TRAIT, Tarte, Touchable, Txt, VERT, dernier, imageTrain, serie, useEtroit, variables, type ProprietesScene } from '../dessins.js';
 
 const nombre = (n: number): string => (n >= 1000 ? `${String(Math.floor(n / 1000))} ${String(n % 1000).padStart(3, '0')}` : String(n));
 
@@ -93,7 +93,7 @@ export function SceneBoites({ e, poses, aide, reussi }: ProprietesScene<'boites'
     <Dessin l={700} h={430} nom={`${String(e.total)} billes`}>
       <Panneau h={430} />
       {range ? serie(boites, (b) => { const x = 350 + (b % parLigne - (parLigne - 1) / 2) * (l + 10) - l / 2, y = (lignes === 1 ? 96 : 26) + Math.floor(b / parLigne) * 138; return <g key={b} className={reussi ? 'chemin-arrive' : undefined}>
-        <rect x={x} y={y} width={l} height="122" rx="14" fill="#c98f52" stroke={TRAIT} strokeWidth="5" />{serie(e.par, (i) => { const X = x + 30 + i % co * 40, Y = y + 34 + Math.floor(i / co) * 54; return b * e.par + i < e.total ? bille(b * e.par + i, X, Y) : <circle key={i} cx={X} cy={Y} r="17" fill="#a87442" />; })}</g>; })
+        <Bois x={x} y={y} l={l} h={122} />{serie(e.par, (i) => { const X = x + 30 + i % co * 40, Y = y + 34 + Math.floor(i / co) * 54; return b * e.par + i < e.total ? bille(b * e.par + i, X, Y) : <circle key={i} cx={X} cy={Y} r="17" fill="#a87442" />; })}</g>; })
         : serie(e.total, (i) => bille(i, 350 + (i % 9 - 4) * 68 + (Math.floor(i / 9) % 2 === 0 ? -10 : 14), 62 + Math.floor(i / 9) * 58, 1.15))}
       <Cellules x={350} y={364} taille={chiffresDe(boites).length} poses={poses} />
       {reussi ? <GobiSurgit x={560} y={358} t={120} /> : null}
@@ -109,7 +109,7 @@ export function SceneComparer({ e, poses, essai, aide, reussi, cible, toucher }:
         <Touchable key={i} valeur={i} nom={`${String(p)} sur ${String(t)}`} cible={cible} toucher={toucher}>
           <rect x={x - 111} y="6" width="222" height="408" rx="26" fill={bon ? VERT : faux === i ? PECHE : '#fff6e3'} stroke={TRAIT} strokeWidth="6" />
           <Fraction x={x} y={montre ? 108 : 210} haut={p} bas={t} t={montre ? 84 : 124} />
-          {montre ? <g transform={`translate(${String(x)} 306)`}><g className={bon ? 'chemin-trouvee' : undefined}><Tarte total={t} couleur={(k) => (k < p ? '#ff9f45' : '#fff')} /></g></g> : null}
+          {montre ? <g transform={`translate(${String(x)} 306)`}><g className={bon ? 'chemin-trouvee' : undefined}><Tarte total={t} part={(k) => k < p} /></g></g> : null}
         </Touchable>); })}
     </Dessin>
   );
@@ -134,7 +134,7 @@ export function SceneMetres({ e, poses, aide, reussi }: ProprietesScene<'metres'
 export function SceneMilieu({ e, poses, essai, aide, reussi, cible, toucher }: ProprietesScene<'milieu'>): ReactElement {
   const etroit = useEtroit(), X = 28, u = etroit ? 78 : 64, L = 10 * u + 60, coupe = dernier(essai) ?? (reussi ? poses[0]! : null), fin = e.debut + e.longueur;
   const droit = (x: number, y: number, contenu: ReactElement): ReactElement => (etroit ? <g transform={`rotate(-90 ${String(x)} ${String(y)})`}>{contenu}</g> : contenu);
-  const bois = (de: number, a: number, dy = 0): ReactElement => <g transform={`translate(0 ${String(dy)})`}><rect x={X + de * u + 3} y="120" width={(a - de) * u - 6} height="84" rx="6" fill="#e0a55a" stroke="#6b431c" strokeWidth="6" /><path d={`M${String(X + de * u + 16)} 148h${String((a - de) * u - 32)}M${String(X + de * u + 16)} 176h${String((a - de) * u - 32)}`} stroke="#c4853d" strokeWidth="5" /></g>;
+  const bois = (de: number, a: number, dy = 0): ReactElement => <g transform={`translate(0 ${String(dy)})`}><Bois x={X + de * u + 3} y={120} l={(a - de) * u - 6} h={84} /></g>;
   return (
     <Dessin l={etroit ? 400 : L} h={etroit ? L : 400} haut={etroit} nom="Une planche et une règle">
       <g transform={etroit ? 'translate(400 0) rotate(90)' : undefined}>
@@ -157,7 +157,7 @@ export function ScenePerimetre({ e, poses, aide, reussi, gobi }: ProprietesScene
   const cote = (cx: number, cy: number, n: number, bleu: boolean): ReactElement => <Txt x={cx} y={cy} t={40} fond={bleu ? BLEU : TRAIT}>{`${String(n)} m`}</Txt>;
   return (
     <Dessin l={700} h={440} nom={`Un champ de ${String(e.longueur)} m sur ${String(e.largeur)} m`}>
-      <Panneau h={440} /><rect x={x} y={y} width={l} height={h} fill="#a8d98a" stroke="#7a5230" strokeWidth="10" strokeDasharray="22 8" />
+      <Panneau h={440} /><Peint nom="herbe" x={x} y={y} l={l} h={h} coupe /><rect x={x} y={y} width={l} height={h} fill="none" stroke="#7a5230" strokeWidth="10" strokeDasharray="22 8" />
       {serie(3, (i) => <path key={i} d={`M${String(x + 26)} ${String(y + h * (i + 1) / 4)}H${String(x + l - 26)}`} stroke="#6fae58" strokeWidth="7" strokeDasharray="4 22" strokeLinecap="round" />)}
       {cote(350, y - 24, e.longueur, false)}{cote(x - 58, 150, e.largeur, false)}
       {aide === 0 ? null : <>{cote(350, y + h + 30, e.longueur, true)}{cote(x + l + 58, 150, e.largeur, true)}</>}

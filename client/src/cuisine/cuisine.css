@@ -89,7 +89,7 @@ span.chaudron-place--1 { left: 51%; }
 /* ── Le livre et l'étagère ── */
 .cible.cuisine-meuble { position: relative; justify-self: end; align-self: end; display: grid; justify-items: center; gap: 0; inline-size: clamp(76px, 17cqmin, 168px); margin-block-end: 5cqh; padding: 4px 6px 6px; border: 0; background: none; box-shadow: none; font-family: var(--font-lecture); font-size: clamp(1rem, 2.6vmin, 1.4rem); font-weight: 700; }
 .cible.cuisine-meuble--etagere { grid-column: 3; justify-self: start; }
-.cuisine-meuble > svg { inline-size: 100%; aspect-ratio: 1; filter: drop-shadow(0 5px 4px #0007); }
+.cuisine-meuble > img { inline-size: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 5px 4px #0007); }
 .cuisine-meuble > span { padding: 0 .6em .1em; border: 3px solid var(--trait); border-radius: .7em; background: var(--parchemin); white-space: nowrap; }
 .cuisine-pastille { position: absolute; inset: -6px -4px auto auto; display: grid; place-items: center; min-inline-size: 2.1rem; block-size: 2.1rem; padding-inline: .4rem; border: 3px solid var(--trait); border-radius: 999px; background: var(--soleil); font-family: var(--font-lecture); font-size: 1.2rem; font-weight: 700; line-height: 1; }
 .cible.cuisine-vers-jardin { position: absolute; inset: auto auto 38% 50%; z-index: 3; translate: -50% 0; min-block-size: 72px; gap: .6rem; padding-inline: 1.4rem; font-size: 1.5rem; font-weight: 700; white-space: nowrap; }
@@ -180,7 +180,7 @@ span.chaudron-place--1 { left: 51%; }
   .cuisine-scene { grid-template: auto minmax(0, 1fr) / 1fr 1fr; align-items: start; }
   .cuisine-foyer { grid-area: 2 / 1 / 3 / 3; justify-self: center; inline-size: min(100cqw, 78cqh * 1.1, 720px); }
   .cible.cuisine-meuble { grid-area: 1 / 1; align-self: start; justify-self: start; inline-size: clamp(108px, 21cqw, 160px); margin: 0; }
-  .cuisine-meuble > svg { inline-size: 84%; }
+  .cuisine-meuble > img { inline-size: 84%; }
   .cible.cuisine-meuble--etagere { grid-area: 1 / 2; justify-self: end; }
   .cuisine-panier { grid-template-columns: repeat(4, minmax(0, 150px)); }
 }

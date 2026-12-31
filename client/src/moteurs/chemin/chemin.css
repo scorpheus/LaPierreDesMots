@@ -15,7 +15,7 @@
 
 .chemin__dessin { position: absolute; inset: 0; }
 
-.chemin__fils, .chemin__lave { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.chemin__fils { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
 .chemin__fils path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .chemin__fil-bord { stroke: var(--trait); stroke-width: 12; stroke-opacity: 0.55; }
 .chemin__fil { stroke: #fff; stroke-width: 6; stroke-dasharray: 3 13; }
@@ -24,8 +24,6 @@
 .chemin__liane-bord { stroke: #2c3a1a; stroke-width: 13; }
 .chemin__liane { stroke: #7d9a3f; stroke-width: 7; }
 
-.chemin__lave-bord { fill: none; stroke: #4a1f1a; stroke-width: 10; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.chemin__lave-reflet { fill: none; stroke: #ffe08a; stroke-width: 5; stroke-linecap: round; stroke-opacity: 0.8; vector-effect: non-scaling-stroke; }
 
 /* ── Les mots : le texte garde la police et les réglages de lecture du profil ───────────── */
 
@@ -40,9 +38,9 @@
   min-block-size: max(64px, 16cqb);
   margin: 0;
   padding: 0 0.35rem;
-  border: 4px solid var(--bord);
+  border: 4px solid var(--trait);
   border-radius: 50%;
-  background: var(--fond);
+  background: var(--lecture-fond, var(--parchemin));
   color: var(--lecture-encre, var(--trait));
   font-family: var(--lecture-famille, var(--font-lecture));
   /* Le corps de lecture du profil, comme partout ; seul un téléphone le réduit. */
@@ -53,24 +51,43 @@
   white-space: nowrap;
   touch-action: manipulation;
 }
-.chemin { --fond: #a9cf8d; --bord: #1f6b35; }
-.chemin[data-appui='liane'] { --fond: #b9d495; --bord: #3f5a22; }
-.chemin[data-appui='pierre'] { --fond: #d3d3cd; --bord: #56564f; }
-.chemin[data-appui='basalte'] { --fond: #c9c1c4; --bord: #3b3036; }
-.chemin[data-appui='livre'] { --fond: var(--lecture-fond, var(--parchemin)); --bord: var(--trait); }
-[data-appui='pierre'] .chemin__case, [data-appui='basalte'] .chemin__case { border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; box-shadow: 0 7px 0 var(--bord); }
-[data-appui='liane'] .chemin__case { border-radius: 60% 40% 60% 40% / 55% 45% 55% 45%; }
+.chemin { --etat: #cfe3b4; }
+.chemin[data-appui='liane'] { --etat: #d8e8bb; }
+.chemin[data-appui='pierre'] { --etat: #dfdcd2; }
+.chemin[data-appui='basalte'] { --etat: #d6cdc8; }
+/* Trois couches : l'appui peint, qui dépasse ; une tache claire au bord fondu, qui dit l'état ; le mot, toujours lisible dessus. */
+.chemin:not([data-appui='livre']) .chemin__case { isolation: isolate; border-color: transparent; background: none; }
+.chemin:not([data-appui='livre']) .chemin__case::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 21% 9%;
+  border-radius: 50%;
+  background: var(--etat);
+  box-shadow: 0 0 9px 9px var(--etat);
+  pointer-events: none;
+}
+.chemin:not([data-appui='livre']) .chemin__case::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: -13px -15px -15px;
+  background: var(--appui) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 3px rgb(20 30 50 / 40%));
+  pointer-events: none;
+}
+.chemin[data-rangees='oui']:not([data-appui='livre']) .chemin__case::before { inset: -10px -8px -12px; }
 
 /* Où l'on peut sauter : jaune, comme les fils y mènent. Tous pareils, le bon comme les autres. */
 /* Assez clair pour les syllabes bleues d'une phrase écrite petit : 4,6 pour 4,5 exigés. */
-.chemin__case[data-statut-chemin='possible'] { background: #ffe8a0; border-color: var(--trait); cursor: pointer; }
-.chemin__case[data-deja-fait='oui'] { background: #8be3bb; border-color: var(--trait); opacity: 1; }
+.chemin__case[data-statut-chemin='possible'] { --etat: #ffe8a0; background: #ffe8a0; border-color: var(--trait); cursor: pointer; }
+.chemin__case[data-deja-fait='oui'] { --etat: #8be3bb; background: #8be3bb; border-color: var(--trait); opacity: 1; }
 /* Un saut déjà passé : le mot laissé de côté s'efface, il ne se touche plus. */
 .chemin__case[data-passe='oui'] { opacity: 0.45; }
 
 .chemin__case[data-aide-cible='oui'] { box-shadow: 0 0 0 6px var(--lagon), 0 0 0 10px var(--parchemin); }
 /* L'erreur : orange, jamais rouge (R14) ; la feuille s'enfonce une demi-seconde, et l'on rejoue aussitôt. */
-.chemin__case[data-refusee='oui'] { background: #ffe3c7; border-color: #e8740c; }
+.chemin__case[data-refusee='oui'] { --etat: #ffcf9e; background: #ffe3c7; border-color: #e8740c; }
 .chemin__case[data-coule='oui'] { animation: chemin-coule 500ms ease-in-out; }
 @keyframes chemin-coule { 45% { translate: 0 18px; scale: 0.94 0.8; opacity: 0.75; } }
 .chemin__case:focus-visible { outline: 5px solid var(--lagon); outline-offset: 3px; }

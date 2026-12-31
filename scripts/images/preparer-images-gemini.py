@@ -21,11 +21,11 @@ ASSETS = RACINE / 'contenu' / 'assets'
 # Le peintre a creusé huit places dans la Pierre ; l'histoire a six Éclats. Celles du haut et du bas
 # s'effacent, et les six qui restent sont celles du jeu. Centre et demi-diagonale, en pixels de l'image.
 CREUX_EN_TROP = {
-    'monde-couleurs': [((1246, 788), 27, 25), ((1247, 1055), 29, 30)],
     'pierre-brisee': [((1028, 571), 66, 66), ((1028, 1347), 72, 80)],
 }
 PLEINES = {
-    'monde-couleurs': ('decors/monde-couleurs.webp', (2400, 1600)),
+    # Repeinte le 31 déc. 2026 depuis l'image du jeu : la Pierre n'y a plus que ses six creux, au même pixel.
+    'monde-couleurs-2': ('decors/monde-couleurs.webp', (2400, 1600)),
     'pierre-brisee': ('decors/pierre-brisee.webp', (1536, 1536)),
     'trois-mots': ('ouverture/trois-mots.webp', (1998, 1332)),
     'campement-couche': ('campement/campement-couche.webp', (2048, 1280)),
@@ -38,6 +38,9 @@ PLEINES = {
     'chemin-village': ('mathematiques/chemins/village.webp', (1536, 864)),
     'chemin-histoires': ('mathematiques/chemins/histoires.webp', (1536, 864)),
 }
+# Les neuf décors d'exercice repeints (31 déc. 2026) gardent leur nom, leur taille et leur format : les habillages les citent.
+DECORS = ('marais-nenuphars', 'volcan-coulee', 'galeries-passage', 'volcan-train', 'clairiere-paniers', 'clairiere-collier',
+          'marais-grenouilles', 'marais-poissons', 'cite-theatre-ombres')
 BOUTONS = ('campement', 'histoire', 'joueurs', 'clairiere', 'galeries', 'marais', 'foret', 'volcan', 'cite', 'vallee')
 PLANTES = ('radis', 'tulipe', 'carotte', 'marguerite', 'salade', 'tournesol', 'tomate', 'citrouille')
 OUTILS = ('becher', 'planter', 'arroser', 'recolter')
@@ -65,11 +68,36 @@ PLATS = {'plats-1': ('radis-radis', 'carotte-carotte', 'salade-salade', 'tomate-
 QUARTS = {'mots-1': ('balle', 'banc', 'bateau', 'bus'), 'mots-2': ('cabane', 'chapeau', 'chat', 'drapeau'),
           'mots-3': ('jupe', 'pic', 'pied', 'rideau'), 'mots-4': ('robe', 'tapis', 'toit', 'ville'),
           'phrases-1': ('rat', 'feu-rouge', 'porte', 'chateau'), 'phrases-2': ('pont', 'gants', 'boite', 'lune')}
+# Les objets encore au trait (31 déc. 2026). Même coupe ; le dossier, puis les quatre noms.
+OBJETS = {
+    'fr-appuis': ('decoupes', ('appui-nenuphar', 'appui-pierre', 'appui-basalte', 'appui-feuille')),
+    'fr-poissons': ('decoupes', ('peche-orange', 'peche-bleu', 'peche-rose', 'peche-vert')),
+    'fr-prises': ('decoupes', ('prise-luciole', 'prise-etoile', 'seau', 'bocal-lanterne')),
+    'fr-coquillages': ('decoupes', ('coquillage', 'coquillage-ouvert', 'geode', 'geode-ouverte')),
+    'fr-fruits': ('decoupes', ('fruit-pomme', 'fruit-prune', 'fruit-poire', 'fruit-orange')),
+    'fr-livres': ('decoupes', ('livre-rouge', 'livre-bleu', 'livre-vert', 'livre-jaune')),
+    'ma-riviere': ('mathematiques/chemins', ('pierre-grise', 'pierre-claire', 'berge', 'haie')),
+    'ma-porte': ('mathematiques/chemins', ('porte-fermee', 'porte-ouverte', 'bourse', 'caisse-basse')),
+    'ma-horloge': ('mathematiques/chemins', ('cadran', 'gare', 'pancarte', 'terre')),
+    'ma-graines': ('mathematiques/chemins', ('sac-etiquette', 'caisse-etiquette', 'graine', 'sac')),
+    'ma-moulin': ('mathematiques/chemins', ('charrette', 'tarte', 'assiette', 'dalle')),
+    'ma-pieces': ('mathematiques/chemins', ('piece-centimes', 'piece-un', 'piece-deux', 'tresor-lanterne')),
+    'ma-billets': ('mathematiques/chemins', ('billet-5', 'billet-10', 'billet-20', 'billet-50')),
+    'ma-balance': ('mathematiques/chemins', ('poids', 'balance-pied', 'balance-plateau', 'balance-fleau')),
+    'ma-chantier': ('mathematiques/chemins', ('planche-clous', 'mur', 'herbe', 'planche')),
+    'ma-maisons-1': ('mathematiques/chemins', ('maison-rouge', 'maison-bleue', 'maison-jaune', 'maison-verte')),
+    'ma-maisons-2': ('mathematiques/chemins', ('maison-orange', 'maison-rose', 'maison-violette', 'maison-grise')),
+    'ma-village': ('mathematiques/chemins', ('arbre', 'ecole', 'livre-recettes', 'etagere')),
+    'tresors-1': ('mathematiques/chemins', ('tresor-graine', 'tresor-galet', 'tresor-plume', 'tresor-ruban')),
+    'tresors-2': ('mathematiques/chemins', ('tresor-caillou', 'tresor-perle', 'tresor-arrosoir', 'tresor-planchette')),
+    'tresors-3': ('mathematiques/chemins', ('tresor-roue', 'tresor-panier', 'tresor-brique', 'tresor-aiguille')),
+}
 # Le bac du jardin, dans ses quatre états, et le train, une rangée par dessin.
 BACS = ('herbe', 'bechee', 'seche', 'arrosee')
 TRAIN = ('locomotive', 'wagon', 'caisse')
 # On voit le fond à travers : l'anse, l'anneau de la clé, les pieds de la table.
-AJOURES = {'jardin-outil-arroser', 'jardin-outil-recolter', 'cle-rouge', 'chat-gris-table', 'jardin-tomate', 'arbres-automne',
+AJOURES = {'seau', 'tresor-lanterne', 'tresor-arrosoir', 'tresor-panier', 'tresor-roue', 'tresor-ruban', 'tresor-aiguille', 'charrette', 'balance-plateau',
+           'balance-fleau', 'balance-pied', 'poids', 'bourse', 'cadran', 'gare', 'etagere', 'arbre', 'berge', 'sac', 'jardin-outil-arroser', 'jardin-outil-recolter', 'cle-rouge', 'chat-gris-table', 'jardin-tomate', 'arbres-automne',
            'jardin-tulipe', 'jardin-carotte', 'jardin-citrouille', 'jardin-tournesol', 'objet-carotte', 'jardin-radis',
            'objet-tulipe', 'objet-tournesol', 'objet-tomate', 'noix-champignons', 'nid-feuilles', 'voiture-jaune-gare',
            'banc', 'bateau', 'gants', 'rideau', 'feu-rouge', 'locomotive', 'wagon', 'chevalet', 'chaudron-cuisine', 'cuillere', 'braise-mange', 'nenu-mange', 'tele', 'velo', 'moto', 'moustique', 'moulin', 'danse', 'sirene', 'soleil'}
@@ -243,6 +271,64 @@ def quarts(planche: str) -> None:
             ecrire(Image.fromarray(pixels.astype(np.uint8), 'RGBA'), 'decoupes/feu.webp')
 
 
+# Des matières : le jeu les étire ou les répète dans un cadre exact, leur bord irrégulier s'en va.
+MATIERES = {'mur', 'herbe', 'planche', 'planche-clous'}
+
+
+def tour_du_cadran(image: Image.Image) -> Image.Image:
+    """Le bois du tour, aminci : de 219 à 239 autour d'un cadran de 226. Les nombres gardent ainsi leur taille au doigt."""
+    source = np.asarray(image, dtype=np.float32)
+    cote, centre = 720, (221, 310)
+    y, x = np.mgrid[0:cote, 0:cote] - (cote - 1) / 2
+    rayon, angle = np.hypot(x, y) * 480 / cote, np.arctan2(y, x)
+    lu = 157 + np.clip((rayon - 219) / 20, 0, 1) * 54
+    u = np.clip(np.rint(centre[0] + lu * np.cos(angle)), 0, source.shape[1] - 1).astype(int)
+    # En haut, l'anneau de la montre touche le tour : on lit le bois juste à côté.
+    v = np.clip(np.rint(centre[1] + lu * np.where((np.abs(np.cos(angle)) < 0.2) & (np.sin(angle) < 0), -np.sin(angle), np.sin(angle))), 0, source.shape[0] - 1).astype(int)
+    sortie = source[v, u]
+    sortie[..., 3] = 255 * np.clip(np.minimum(rayon - 218, 239.6 - rayon), 0, 1)
+    return Image.fromarray(sortie.astype(np.uint8), 'RGBA')
+
+
+def milieu_vide(encre: np.ndarray) -> int:
+    """Le vide le plus proche du milieu : un mur ou un brancard passe parfois la moitié de la feuille."""
+    vides = np.flatnonzero(~encre)
+    centre = len(encre) // 2
+    proche = int(vides[np.abs(vides - centre).argmin()])
+    debut = fin = proche
+    while debut > 0 and not encre[debut - 1]:
+        debut -= 1
+    while fin < len(encre) - 1 and not encre[fin + 1]:
+        fin += 1
+    return (debut + fin) // 2
+
+
+def objets(planche: str) -> None:
+    dossier, noms = OBJETS[planche]
+    grand = lire(planche).resize((1536, 1536), Image.LANCZOS)
+    encre = np.asarray(grand.convert('L')) < 225
+    milieu = milieu_vide(encre.sum(axis=1) > 3)
+    for rang, nom in enumerate(noms):
+        haut, bas = ((0, milieu), (milieu, 1536))[rang // 2]
+        coupe = milieu_vide(encre[haut:bas].sum(axis=0) > 3)
+        gauche, droite = ((0, coupe), (coupe, 1536))[rang % 2]
+        image = serrer(detourer(grand.crop((gauche, haut, droite, bas)), nom in AJOURES), 2)
+        if nom in MATIERES:
+            l, h = image.size
+            bord = round(min(l, h) * 0.07)
+            image = image.crop((bord, bord, l - bord, h - bord)).convert('RGB')
+        if nom == 'appui-feuille':  # Couchée : elle porte un mot, plus large que haut.
+            image = serrer(image.rotate(-58, Image.BICUBIC, expand=True), 2)
+        image.thumbnail((520, 520), Image.LANCZOS)
+        ecrire(tour_du_cadran(image) if nom == 'cadran' else image, f'{dossier}/{nom}.webp')
+
+
+def decor(nom: str) -> None:
+    cible = ASSETS / 'decors' / 'exercices' / f'{nom}.png'
+    lire(f'{nom}-2').resize((1536, 1024), Image.LANCZOS).save(cible, optimize=True)
+    print(f'{cible.name:48s} {cible.stat().st_size // 1024} Ko')
+
+
 def bacs() -> None:
     """Le même cadre pour les quatre : la terre change, les planches ne bougent pas."""
     grand = lire('jardin-bacs').resize((1536, 1536), Image.LANCZOS)
@@ -292,6 +378,14 @@ def main(voulus) -> None:
     for planche in QUARTS:
         if voulu(planche):
             quarts(planche)
+    for planche in OBJETS:
+        if voulu(planche):
+            objets(planche)
+    for nom in DECORS:
+        if voulu(f'{nom}-2'):
+            decor(nom)
+    if voulu('ma-eau'):
+        ecrire(lire('ma-eau').crop((16, 16, 2032, 2032)).resize((1024, 1024), Image.LANCZOS), 'mathematiques/chemins/eau.webp', 82)
     if voulu('jardin-bacs'):
         bacs()
     if voulu('train'):

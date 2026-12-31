@@ -42,7 +42,7 @@ async function mesurer(page: Page, defile: boolean): Promise<readonly string[]> 
     }
     // Le nombre écrit sur une caisse tient dans la caisse, avec de l'air de chaque côté (parent, 23 déc. 2026).
     for (const caisse of document.querySelectorAll('[data-caisse]')) {
-      const bois = caisse.querySelector('rect')!.getBoundingClientRect(), texte = caisse.querySelector('text')!.getBoundingClientRect(), air = bois.width * 0.1;
+      const bois = caisse.querySelector('image')!.getBoundingClientRect(), texte = caisse.querySelector('text')!.getBoundingClientRect(), air = bois.width * 0.1;
       if (texte.left < bois.left + air || texte.right > bois.right - air) defauts.push('le nombre déborde de sa caisse');
     }
     // Une image encore en route garde sa place : sinon le bouton bouge sous le doigt.

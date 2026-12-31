@@ -1,7 +1,7 @@
 /** Le marché : payer, rendre la monnaie, choisir deux objets. */
 import type { ReactElement } from 'react';
 import { pasDeMonnaie, texteMontant } from '@pierre/partage/mathematiques';
-import { Boite, Dessin, Etiquette, Image, JAUNE, PECHE, Panneau, Piece, PlaceVide, TIRET, TRAIT, Txt, VERT, ZonePosee, imageChemin, serie, somme, type ProprietesScene } from '../dessins.js';
+import { Boite, Dessin, Etiquette, Image, JAUNE, PECHE, Panneau, Peint, Piece, PlaceVide, TIRET, TRAIT, Txt, VERT, ZonePosee, imageBillet, imageChemin, serie, somme, type ProprietesScene } from '../dessins.js';
 
 export function ScenePayer({ e, poses, essai, aide, reussi, enlever, vientDePoser }: ProprietesScene<'payer'>): ReactElement {
   const pieces = essai ?? poses, co = Math.max(2, Math.ceil(Math.sqrt(pieces.length))), l = 340 / co, h = 250 / Math.max(2, Math.ceil(pieces.length / co));
@@ -21,12 +21,12 @@ export function ScenePayer({ e, poses, essai, aide, reussi, enlever, vientDePose
 /** Le billet donné, dessous le prix : la monnaie remplit l'écart, à la même échelle. */
 export function SceneRendre({ e, poses, essai, aide, reussi, gobi, enlever, vientDePoser }: ProprietesScene<'rendre'>): ReactElement {
   const X = 168, L = 440, u = L / e.donne, ecart = e.donne - e.prix, objet = Math.min(96, e.prix * u - 82), xe = X + e.prix * u, pieces = essai ?? poses;
-  const billet = e.donne === 1000 ? '#f0a79a' : e.donne === 2000 ? '#9cc3ea' : e.donne === 5000 ? '#f6bd77' : '#c9d0cf', pas = pasDeMonnaie(e);
+  const pas = pasDeMonnaie(e);
   return (
     <Dessin l={700} h={400} nom={`Filou donne ${texteMontant(e.donne)}, l’objet coûte ${texteMontant(e.prix)}`}>
       <Panneau h={400} /><image href={imageChemin('filou')} x="16" y="34" width="146" height="190" />
-      <rect x={X} y="56" width={L} height="118" rx="12" fill={billet} stroke={TRAIT} strokeWidth="6" /><rect x={X + 16} y="72" width={L - 32} height="86" rx="6" fill="none" stroke="#ffffffaa" strokeWidth="5" />
-      <Txt x={X + L / 2} y={117} t={66}>{texteMontant(e.donne)}</Txt>
+      <Peint nom={imageBillet(e.donne)} x={X} y={48} l={L} h={134} />
+      <Txt x={X + L / 2 - 40} y={117} t={66}>{texteMontant(e.donne)}</Txt>
       <rect x={X} y="236" width={e.prix * u} height="118" rx="12" fill="#fff" stroke={TRAIT} strokeWidth="5" /><Image nom={`objet-${e.objet}`} x={X + 6} y={295 - objet / 2} t={objet} />
       <Txt x={X + (e.prix * u + objet) / 2} y={297} t={e.prix * u < 190 ? 40 : 50}>{texteMontant(e.prix)}</Txt><image href={gobi} x="26" y="236" width="116" height="116" />
       <rect x={xe} y="236" width={ecart * u} height="118" rx="12" fill={JAUNE} {...TIRET} />
@@ -52,7 +52,7 @@ export function ScenePanier({ e, poses, essai, reussi, enlever, vientDePoser }: 
   return (
     <Dessin l={700} h={390} nom={`Deux objets pour ${String(e.budget)} €`}>
       <Panneau h={390} />
-      <g transform="translate(126 108)"><path d="M-84 -30Q-84 -52 -60 -52H50Q74 -52 74 -30V56Q74 78 50 78H-60Q-84 78 -84 56Z" fill="#a4623a" stroke={TRAIT} strokeWidth="6" /><path d="M-84 -12H74" stroke={TRAIT} strokeWidth="5" /><circle cx="-4" cy="-12" r="13" fill="#ffc93c" stroke={TRAIT} strokeWidth="5" /></g>
+      <Peint nom="bourse" x={36} y={34} l={170} h={158} />
       <Etiquette x={121} y={250} l={176} h={82} t={56}>{`${String(e.budget)} €`}</Etiquette><Txt x={243} y={150} t={60}>=</Txt>{place(278, 0)}<Txt x={477} y={150} t={60}>+</Txt>{place(500, 1)}
       {essai === null ? null : <Etiquette x={478} y={325} l={190} h={78} t={54} fond={PECHE}>{`${String(somme(essai.map((i) => e.articles[i]![1])))} €`}</Etiquette>}
     </Dessin>

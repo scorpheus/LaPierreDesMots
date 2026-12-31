@@ -90,15 +90,6 @@ export function DessinRecette({ recette, className }: { readonly recette: Recett
   );
 }
 
-export const DessinLivre = (): ReactElement => (
-  <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke={TRAIT} strokeWidth="4" strokeLinejoin="round">
-    <path d="M14 18Q34 8 50 20Q66 8 86 18V82Q66 72 50 84Q34 72 14 82Z" fill="#c4543c" /><path d="M20 20Q36 13 50 24V78Q36 68 20 75Z" fill="#fff6e3" /><path d="M80 20Q64 13 50 24V78Q64 68 80 75Z" fill="#fffdf6" /></g>
-    <path d="M27 34Q36 31 43 35M27 46Q36 43 43 47M27 58Q36 55 43 59" fill="none" stroke="#c9a877" strokeWidth="3.500" strokeLinecap="round" /><path d="M57 46H75Q75 60 66 60T57 46Z" fill="#f0903a" stroke={TRAIT} strokeWidth="2.500" /><path d="M62 41Q59 37 63 33M70 41Q67 37 71 33" fill="none" stroke="#c9a877" strokeWidth="3" strokeLinecap="round" /></svg>
-);
-export const DessinEtagere = (): ReactElement => (
-  <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke={TRAIT} strokeWidth="4" strokeLinejoin="round">
-    <path d="M12 12H88V88H12Z" fill="#8a5a34" /><path d="M18 18H82V46H18ZM18 56H82V82H18Z" fill="#5b3820" /><path d="M8 46H92V56H8ZM8 82H92V92H8Z" fill="#c98d52" /></g>
-    {([['fiole', 21, 17, 22, 31], ['plats/tomate-tomate', 48, 24, 32, 24], ['plats/salade-salade', 22, 59, 32, 25], ['plats/carotte-citrouille', 58, 56, 20, 28]] as const).map(([nom, x, y, l, h]) => (
-      <image key={nom} href={urlAsset(`assets/cuisine/${nom}.webp`)} x={x} y={y} width={l} height={h} preserveAspectRatio="xMidYMax meet" />))}
-  </svg>
-);
+const Objet = ({ nom }: { readonly nom: string }): ReactElement => <img src={urlAsset(`assets/mathematiques/chemins/${nom}.webp`)} alt="" draggable={false} />;
+export const DessinLivre = (): ReactElement => <Objet nom="livre-recettes" />;
+export const DessinEtagere = (): ReactElement => <Objet nom="etagere" />;

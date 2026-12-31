@@ -30,8 +30,8 @@ import { LARGEUR_MAX_CADRE_PLEIN, usePetitEcran } from '../../scene-jeu/petit-ec
 import type { ProprietesMoteur } from '../types.js';
 import { regionsColoriables, useDerniereAllumee, useMesureCadre } from '../commun/mise-en-scene.js';
 import { DUREE_ERREUR_MS, useRefusNouveau, useUnInstant } from '../commun/refus-nouveau.js';
-import { Fils, TraverseeDessinee, lianePendue, lianeTendue } from './Fils.js';
-import { colonneDuSaut, descente, largeurDuMot, lieuDuChemin, placesDuSaut } from './lieux.js';
+import { Fils, lianePendue, lianeTendue } from './Fils.js';
+import { IMAGE_DE_L_APPUI, colonneDuSaut, descente, largeurDuMot, lieuDuChemin, placesDuSaut } from './lieux.js';
 import './chemin.css';
 
 /** Cadence du `battementHorloge`. Le moteur ne connaît aucun `setTimeout` : c'est ici. */
@@ -296,12 +296,11 @@ export function MoteurChemin(
   );
 
   const scene = (
-    <div className="chemin" data-appui={lieu.appui} data-phrases={enPhrases ? 'oui' : 'non'} data-rangees={rangees === null ? undefined : 'oui'} data-animations={animationsDesactivees ? 'calmes' : 'vives'}>
+    <div className="chemin" data-appui={lieu.appui} style={lieu.appui === 'livre' ? undefined : { '--appui': `url("${urlAsset(IMAGE_DE_L_APPUI[lieu.appui])}")` } as CSSProperties} data-phrases={enPhrases ? 'oui' : 'non'} data-rangees={rangees === null ? undefined : 'oui'} data-animations={animationsDesactivees ? 'calmes' : 'vives'}>
       <div className="chemin__plateau" data-plateau="cases" data-finale={etat.termineMs === null ? undefined : rentre ? 'vue' : 'en-cours'}>
         <div ref={racine} className="chemin__dessin" style={rangees === null ? undefined : { blockSize: rangees.hauteur }}>
           <SceneDecor habillage={habillage} allumees={allumees} derniere={null} animationsDesactivees={animationsDesactivees} ajustement={rangees === null ? 'contenir' : 'couvrir'} />
           <LieuDuJeu secousse={erreur} plein={rangees !== null} animationsDesactivees={animationsDesactivees}>
-            {lieu.traversee === undefined ? null : <TraverseeDessinee couchee={rangees !== null} />}
             <Fils
               lianes={lieu.appui !== 'liane' ? [] : colonnes.map((colonne, saut) => (rangees === null
                 ? lianePendue(colonneDuSaut(lieu, saut, nbSauts), placesDuSaut(lieu, saut, nbSauts, colonne.length).at(-1)?.[1] ?? 0)

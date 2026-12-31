@@ -1,7 +1,7 @@
 /** Le chantier : couper une longueur, finir un rectangle, équilibrer la balance. */
 import type { ReactElement } from 'react';
 import { BOUT_PLANCHE, COLONNES_CLOUS, RANGEES_CLOUS, textePoids } from '@pierre/partage/mathematiques';
-import { BLEU, BLEU_CLAIR, Dessin, Etiquette, OR, PECHE, Panneau, Poids, TRAIT, Touchable, Txt, VERT, dernier, useEtroit, serie, somme, variables, ZonePosee, type ProprietesScene } from '../dessins.js';
+import { BLEU, BLEU_CLAIR, Bois, Dessin, Etiquette, OR, PECHE, Panneau, Peint, Poids, TRAIT, Touchable, Txt, VERT, dernier, useEtroit, serie, somme, variables, ZonePosee, type ProprietesScene } from '../dessins.js';
 
 export function SceneScie({ e, poses, essai, aide, reussi, cible, toucher }: ProprietesScene<'scie'>): ReactElement {
   // Au téléphone, la même scène tourne d'un quart : la règle se lit de haut en bas, les nombres restent droits.
@@ -10,13 +10,12 @@ export function SceneScie({ e, poses, essai, aide, reussi, cible, toucher }: Pro
   const coupe = dernier(essai) ?? (reussi ? poses[0]! : null), parLaDroite = reussi && coupe !== null && coupe !== e.debut + e.longueur;
   // Le morceau qui part vers le trou : celui de gauche, ou celui de droite quand c'est lui qui a la bonne longueur (T76).
   const depart = coupe !== null && parLaDroite ? coupe : e.debut, long = coupe === null ? 0 : (parLaDroite ? BOUT_PLANCHE : coupe) - depart;
-  const bois = (x: number, y: number, l: number): ReactElement => <><rect x={x} y={y} width={l} height="72" rx="6" fill="#e0a55a" stroke="#6b431c" strokeWidth="6" />
-    <path d={`M${String(x + 14)} ${String(y + 24)}H${String(x + l - 14)}M${String(x + 14)} ${String(y + 48)}H${String(x + l - 14)}`} stroke="#c4853d" strokeWidth="5" /></>;
+  const bois = (x: number, y: number, l: number): ReactElement => <Bois x={x} y={y} l={l} h={72} />;
   return (
     <Dessin l={etroit ? 430 : L} h={etroit ? L : 430} haut={etroit} nom="Un mur à boucher, une planche et une règle">
       <g transform={etroit ? 'translate(430 0) rotate(90)' : undefined}>
-      <rect x="4" y="4" width={L - 8} height="150" rx="14" fill="#c9bfae" stroke={TRAIT} strokeWidth="6" /><path d={`M8 32H${String(L - 8)}M8 126H${String(L - 8)}`} stroke="#9f937f" strokeWidth="6" />
-      {serie(12, (i) => <path key={i} d={`M${String(40 + i * (L - 28) / 12)} ${i % 2 === 0 ? '128' : '8'}v22`} stroke="#9f937f" strokeWidth="6" />)}
+      {serie(3, (i) => <Peint key={i} nom="mur" x={4 + i * (L - 8) / 3} y={4} l={(L - 8) / 3 + 1} h={150} />)}
+      <rect x="4" y="4" width={L - 8} height="150" rx="8" fill="none" stroke={TRAIT} strokeWidth="6" />
       <rect x={X} y="42" width={e.longueur * u} height="76" rx="6" fill="#4b4438" stroke="#fff" strokeWidth="6" strokeDasharray="14 10" />
       {long > 0 ? <g className={reussi ? 'chemin-morceau' : long < e.longueur ? 'chemin-morceau chemin-morceau--court' : 'chemin-morceau chemin-morceau--long'} style={variables({ '--dx': `${String(depart * u)}px` })}>{bois(X, 44, long * u)}</g> : null}
       {droit(X + e.longueur * u / 2, 80, <Etiquette x={X + e.longueur * u / 2} y={80} l={etroit ? 136 : 150} h={56} t={42}>{`${String(e.longueur)} cm`}</Etiquette>)}
@@ -53,7 +52,7 @@ export function SceneClous({ e, poses, essai, aide, reussi, cible, toucher }: Pr
   const v = dernier(essai) ?? (reussi ? poses[0]! : null), coin: Point | null = v === null ? null : [v % COLONNES_CLOUS, Math.floor(v / COLONNES_CLOUS)];
   return (
     <Dessin l={700} h={h} nom="Une planche à clous">
-      <rect x="4" y="4" width="692" height={h - 8} rx="28" fill="#d9b077" stroke={TRAIT} strokeWidth="6" />
+      <Peint nom="planche-clous" x={4} y={4} l={692} h={h - 8} /><rect x="4" y="4" width="692" height={h - 8} rx="8" fill="none" stroke="#6b431c" strokeWidth="6" />
       {coin === null ? <path d={tracer(place, e.poses)} fill="none" stroke="#7a4bb0" strokeWidth="11" strokeLinejoin="round" strokeLinecap="round" />
         : <path d={`${tracer(place, [...e.poses, coin])}Z`} fill={reussi ? VERT : PECHE} stroke={reussi ? '#1c9c66' : '#e8740c'} strokeWidth="11" strokeLinejoin="round" />}
       {aide > 0 && coin === null ? <AngleDroit place={place} poses={e.poses} /> : null}
@@ -67,14 +66,12 @@ export function SceneClous({ e, poses, essai, aide, reussi, cible, toucher }: Pr
 export function SceneBalance({ e, poses, essai, aide, reussi, enlever, vientDePoser }: ProprietesScene<'balance'>): ReactElement {
   const L = essai ?? poses, t = somme(L), ecart = t - e.cible, angle = Math.max(-13, Math.min(13, ecart / e.cible * 13 + Math.sign(ecart) * 1.5));
   const dy = Math.sin(angle * Math.PI / 180) * 215, co = Math.max(2, Math.ceil(L.length / 2)), s = Math.min(1, 210 / co / 108);
-  const plateau = (x: number): ReactElement => <><path d={`M${String(x)} 74L${String(x - 100)} 262M${String(x)} 74L${String(x + 100)} 262`} stroke={TRAIT} strokeWidth="4" />
-    <path d={`M${String(x - 118)} 262H${String(x + 118)}Q${String(x + 90)} 298 ${String(x)} 298Q${String(x - 90)} 298 ${String(x - 118)} 262Z`} fill="#ffc93c" stroke={TRAIT} strokeWidth="6" /></>;
+  const plateau = (x: number): ReactElement => <Peint nom="balance-plateau" x={x - 122} y={70} l={244} h={236} />;
   return (
     <Dessin l={700} h={420} nom={`Une balance, ${textePoids(e.cible)} à gauche`}>
-      <Panneau h={420} /><path d="M350 74V372M260 380H440" stroke={TRAIT} strokeWidth="16" strokeLinecap="round" />
-      <g className="chemin-bascule" style={{ transform: `rotate(${String(angle)}deg)`, transformOrigin: '350px 74px' }}><path d="M135 74H565" stroke="#8a5a2b" strokeWidth="18" strokeLinecap="round" /></g>
-      <circle cx="350" cy="74" r="17" fill="#ffc93c" stroke={TRAIT} strokeWidth="6" />
-      <g className="chemin-bascule" style={{ transform: `translateY(${String(-dy)}px)` }}>{plateau(135)}<path d="M70 262V196Q70 178 88 178H182Q200 178 200 196V262Z" fill="#b9a68c" stroke={TRAIT} strokeWidth="6" /><Txt x={135} y={222} t={textePoids(e.cible).length > 4 ? 38 : 46}>{textePoids(e.cible)}</Txt></g>
+      <Panneau h={420} /><Peint nom="balance-pied" x={262} y={56} l={176} h={340} />
+      <g className="chemin-bascule" style={{ transform: `rotate(${String(angle)}deg)`, transformOrigin: '350px 74px' }}><Peint nom="balance-fleau" x={112} y={18} l={476} h={110} /></g>
+      <g className="chemin-bascule" style={{ transform: `translateY(${String(-dy)}px)` }}>{plateau(135)}<Peint nom="sac" x={66} y={122} l={138} h={150} /><Txt x={135} y={222} t={textePoids(e.cible).length > 4 ? 38 : 46}>{textePoids(e.cible)}</Txt></g>
       <g className="chemin-bascule" style={{ transform: `translateY(${String(dy)}px)` }}>{plateau(565)}
         <ZonePosee x={447} y={84} l={236} h={214} actif={poses.length > 0 && !reussi} enlever={enlever}>{L.map((g, i) => <g key={i} {...(i < poses.length ? { 'data-enlever': i } : {})} transform={`translate(${String(565 + (i % co - (co - 1) / 2) * 108 * s)} ${String(262 - 46 * s - Math.floor(i / co) * 80 * s)}) scale(${String(s)})`}><g className={i < L.length - 1 ? undefined : essai !== null ? 'chemin-attend-puis-tombe' : vientDePoser ? 'chemin-arrive' : undefined}><Poids g={g} /></g></g>)}</ZonePosee></g>
       {aide === 0 ? null : <><Etiquette x={565} y={372} l={200} h={58} t={38} fond={BLEU_CLAIR}>{`${String(t)} g`}</Etiquette>{e.cible % 1000 === 0 ? <Etiquette x={150} y={372} l={262} h={58} t={30} fond={BLEU_CLAIR}>{`${String(e.cible / 1000)} kg = ${String(e.cible / 1000)} 000 g`}</Etiquette> : null}</>}

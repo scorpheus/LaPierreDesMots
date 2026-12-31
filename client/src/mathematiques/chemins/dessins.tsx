@@ -2,7 +2,7 @@
  * Les dessins communs aux scènes des chemins. Tout est en SVG : une scène s'agrandit d'un
  * bloc, sans déborder, debout comme couchée. Unités : 700 de large.
  */
-import { useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from 'react';
+import { useId, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from 'react';
 import type { CodeChemin, ExerciceDe, TypeExerciceChemin } from '@pierre/partage/mathematiques';
 import { lieuDuChemin, textePoids } from '@pierre/partage/mathematiques';
 import { urlAsset } from '../../api/client.js';
@@ -49,9 +49,15 @@ export const imageTrain = (nom: 'locomotive' | 'wagon'): string => urlAsset(`ass
 export const cheminDuPaysage = (chemin: CodeChemin): string => `assets/mathematiques/chemins/${lieuDuChemin(chemin)}.webp`;
 export const imagePaysage = (chemin: CodeChemin): string => urlAsset(cheminDuPaysage(chemin));
 const OBJETS = ['bille', 'carotte', 'cartable', 'citron', 'pain', 'pomme-panier', 'quille', 'raisin', 'salade', 'tomate'] as const;
+/** Les objets peints des scènes (31 déc. 2026). */
+const PEINTS = ['pierre-grise', 'pierre-claire', 'eau', 'berge', 'haie', 'porte-fermee', 'porte-ouverte', 'bourse', 'cadran', 'gare', 'pancarte', 'terre', 'sac-etiquette',
+  'caisse-etiquette', 'graine', 'sac', 'charrette', 'tarte', 'assiette', 'piece-centimes', 'piece-un', 'piece-deux', 'billet-5', 'billet-10', 'billet-20', 'billet-50', 'poids',
+  'balance-pied', 'balance-plateau', 'balance-fleau', 'planche-clous', 'mur', 'herbe', 'planche', 'maison-rouge', 'maison-bleue', 'maison-jaune', 'maison-verte', 'maison-orange',
+  'maison-rose', 'maison-violette', 'maison-grise', 'arbre', 'ecole'] as const;
+export type ObjetPeint = (typeof PEINTS)[number];
 /** Demande d'avance les petites images des exercices : elles sont là quand la pierre s'ouvre. */
 export function prechargerImagesChemins(): void {
-  for (const nom of [...OBJETS.map((objet) => `objet-${objet}`), 'filou', 'gobi-joie']) new window.Image().src = imageChemin(nom);
+  for (const nom of [...OBJETS.map((objet) => `objet-${objet}`), 'filou', 'gobi-joie', ...PEINTS]) new window.Image().src = imageChemin(nom);
 }
 
 /**
@@ -89,6 +95,15 @@ export function Panneau({ h }: { readonly h: number }): ReactElement {
 }
 export function Image({ nom, x, y, t }: { readonly nom: string; readonly x: number; readonly y: number; readonly t: number }): ReactElement {
   return <image href={imageChemin(nom)} x={x} y={y} width={t} height={t} />;
+}
+
+/** Un objet peint, étiré à la place exacte que la scène lui donne : ce qui se mesure reste juste. `coupe` : il la remplit sans se déformer. */
+export function Peint({ nom, x, y, l, h, coupe = false }: { readonly nom: ObjetPeint; readonly x: number; readonly y: number; readonly l: number; readonly h: number; readonly coupe?: boolean }): ReactElement {
+  return <image href={imageChemin(nom)} x={x} y={y} width={l} height={h} preserveAspectRatio={coupe ? 'xMidYMin slice' : 'none'} />;
+}
+/** Une planche de bois : sa longueur est celle qu'on mesure. */
+export function Bois({ x, y, l, h }: { readonly x: number; readonly y: number; readonly l: number; readonly h: number }): ReactElement {
+  return <><Peint nom="planche" x={x} y={y} l={l} h={h} /><rect x={x} y={y} width={l} height={h} rx="5" fill="none" stroke="#6b431c" strokeWidth="5" /></>;
 }
 
 /** Gobi content surgit dans la scène quand l'exercice est réussi. Il ne se touche pas. */
@@ -176,23 +191,19 @@ export function Cellules({ x, y, taille, poses }: { readonly x: number; readonly
 }
 
 // ── Pièces, billets et poids, centrés sur 0,0 ──
+export const imageBillet = (c: number): ObjetPeint => (c === 500 ? 'billet-5' : c === 1000 ? 'billet-10' : c === 2000 ? 'billet-20' : 'billet-50');
 export function Piece({ c }: { readonly c: number }): ReactElement {
   if (c >= 500) {
-    const fond = c === 500 ? '#c9d0cf' : c === 1000 ? '#f0a79a' : c === 2000 ? '#9cc3ea' : '#f6bd77';
-    return <g><rect x="-76" y="-44" width="152" height="88" rx="8" fill={fond} stroke={TRAIT} strokeWidth="5" />
-      <rect x="-65" y="-33" width="130" height="66" rx="4" fill="none" stroke="#ffffffaa" strokeWidth="4" /><Txt x={0} y={2} t={46}>{`${String(c / 100)} €`}</Txt></g>;
+    return <g><Peint nom={imageBillet(c)} x={-78} y={-46} l={156} h={92} /><text className="chemin-sur-image" x={-8} y={2} fontSize={46} fill={TRAIT} textAnchor="middle" dominantBaseline="central">{`${String(c / 100)} €`}</text></g>;
   }
-  const [coeur, tour] = c === 200 ? ['#f4cf66', '#dfe4e8'] : c === 100 ? ['#dfe4e8', '#f4cf66'] : ['#eebf52', '#f6d27a'];
-  return <g><circle r="46" fill={tour} stroke={TRAIT} strokeWidth="5" /><circle r="33" fill={coeur} />
+  return <g><Peint nom={c === 200 ? 'piece-deux' : c === 100 ? 'piece-un' : 'piece-centimes'} x={-48} y={-48} l={96} h={96} />
     <Txt x={0} y={2} t={c >= 100 ? 32 : 27}>{c >= 100 ? `${String(c / 100)} €` : `${String(c)} c`}</Txt></g>;
 }
 export function Poids({ g }: { readonly g: number }): ReactElement {
-  return <g><path d="M-40 -18H40L52 44H-52Z" fill="#5d6b7a" stroke={TRAIT} strokeWidth="5" strokeLinejoin="round" />
-    <path d="M-14 -20V-34H14V-20" fill="none" stroke={TRAIT} strokeWidth="8" /><Txt x={0} y={15} t={g < 1000 ? 30 : 34} fond="#fff">{textePoids(g)}</Txt></g>;
+  return <g><Peint nom="poids" x={-54} y={-50} l={108} h={96} /><Txt x={0} y={15} t={g < 1000 ? 30 : 34} fond="#fff">{textePoids(g)}</Txt></g>;
 }
 export function Sac({ x, y, t = 1 }: { readonly x: number; readonly y: number; readonly t?: number }): ReactElement {
-  return <path d="M-14 -20Q0 -12 14 -20L10 -10Q26 14 14 22H-14Q-26 14 -10 -10Z" fill="#dfb57a" stroke={TRAIT} strokeLinejoin="round"
-    strokeWidth={3.6 / Math.max(t, 0.8)} transform={`translate(${String(x)} ${String(y)}) scale(${String(t)})`} />;
+  return <Peint nom="sac" x={x - 18.5 * t} y={y - 24 * t} l={37 * t} h={47 * t} />;
 }
 
 // ── Cadrans, centrés sur 0,0, rayon 226 ; angles en degrés depuis midi ──
@@ -208,7 +219,7 @@ export function Aiguilles({ instant, couleur }: { readonly instant: number; read
 export function Cadran({ children, nombre }: { readonly children?: ReactNode; readonly nombre?: (n: number, x: number, y: number) => ReactElement }): ReactElement {
   return (
     <g>
-      <circle r="226" fill="#fff" stroke={TRAIT} strokeWidth="10" />
+      <circle r="228" fill="#fffdf6" /><Peint nom="cadran" x={-240} y={-240} l={480} h={480} />
       {serie(60, (i) => <line key={i} y1="-219" y2={i % 5 === 0 ? -204 : -212} stroke={TRAIT} strokeWidth={i % 5 === 0 ? 5 : 2} transform={`rotate(${String(i * 6)})`} />)}
       {serie(12, (i) => { const [x, y] = surCercle((i + 1) * 30, 176); return <g key={i}>{nombre === undefined ? <Txt x={x} y={y} t={46}>{i + 1}</Txt> : nombre(i + 1, x, y)}</g>; })}
       {children}
@@ -222,8 +233,13 @@ export function Secteur({ de, a, rayon, fond, bord }: { readonly de: number; rea
   const [x, y] = surCercle(de, rayon), [u, v] = surCercle(a, rayon);
   return <path d={`M0 0L${String(x)} ${String(y)}A${String(rayon)} ${String(rayon)} 0 ${a - de > 180 ? '1' : '0'} 1 ${String(u)} ${String(v)}Z`} fill={fond} {...trait} />;
 }
-export function Tarte({ total, couleur }: { readonly total: number; readonly couleur: (part: number) => string }): ReactElement {
-  return <>{serie(total, (i) => <Secteur key={i} de={i * 360 / total} a={(i + 1) * 360 / total} rayon={98} fond={couleur(i)} bord={TRAIT} />)}</>;
+/** Une tarte dans son assiette : `part` dit si la part est là, et la teinte qui la distingue d'une autre. */
+export function Tarte({ total, part }: { readonly total: number; readonly part: (rang: number) => boolean | string }): ReactElement {
+  const id = useId(), angles = (i: number): { readonly de: number; readonly a: number } => ({ de: i * 360 / total, a: (i + 1) * 360 / total });
+  return <><Peint nom="assiette" x={-106} y={-106} l={212} h={212} />
+    <clipPath id={id}>{serie(total, (i) => (part(i) === false ? null : <Secteur key={i} {...angles(i)} rayon={99} fond="#000" />))}</clipPath>
+    <g clipPath={`url(#${id})`}><Peint nom="tarte" x={-99} y={-99} l={198} h={198} /></g>
+    {serie(total, (i) => { const p = part(i); return <g key={i}>{typeof p === 'string' ? <g opacity=".5"><Secteur {...angles(i)} rayon={99} fond={p} /></g> : null}<Secteur {...angles(i)} rayon={99} fond="none" bord={TRAIT} /></g>; })}</>;
 }
 export function Fraction({ x, y, haut, bas, t = 40 }: { readonly x: number; readonly y: number; readonly haut: number; readonly bas: number; readonly t?: number }): ReactElement {
   return <g><Txt x={x} y={y - t * 0.62} t={t}>{haut}</Txt><line x1={x - t / 2} x2={x + t / 2} y1={y} y2={y} stroke={TRAIT} strokeWidth={t / 9} strokeLinecap="round" /><Txt x={x} y={y + t * 0.66} t={t}>{bas}</Txt></g>;

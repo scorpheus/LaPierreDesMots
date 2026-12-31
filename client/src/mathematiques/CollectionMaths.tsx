@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { EtatMaths, PortApiMaths } from '@pierre/partage/mathematiques';
-import { apiMathematiques } from '../api/client.js';
+import { apiMathematiques, urlAsset } from '../api/client.js';
 import './collection-maths.css';
 
 import { COLLECTIBLES_MATHS, type CollectibleMaths } from './collection.js';
@@ -15,26 +15,8 @@ export interface ProprietesCollectionMaths {
   readonly api?: Pick<PortApiMaths, 'lireEtat'>;
 }
 
-function DessinCollectible({ forme }: { readonly forme: CollectibleMaths['forme'] }): ReactElement {
-  const commun = { fill: 'currentColor', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round' as const };
-  const dessins: Readonly<Record<CollectibleMaths['forme'], ReactElement>> = {
-    graine: <path {...commun} d="M24 5C10 15 10 34 24 43 38 34 38 15 24 5Z" />,
-    galet: <path {...commun} d="M9 30c0-12 10-20 22-17 12 3 15 16 7 25-9 8-29 4-29-8Z" />,
-    plume: <path {...commun} d="M37 7C21 8 12 20 12 37l25-30Zm-13 12 7 7M18 26l7 7" fill="none" strokeLinecap="round" />,
-    ruban: <path {...commun} d="M9 12c11-8 19 8 30 0v24c-11 8-19-8-30 0V12Z" />,
-    caillou: <path {...commun} d="m24 7 15 10-4 20H13L9 17 24 7Z" />,
-    perle: <circle {...commun} cx="24" cy="24" r="14" />,
-    arrosoir: <path {...commun} d="M13 20h20v16H13zM33 24h7l-3 7h-4M18 20c0-9 10-9 10 0M16 36l-3 6m15-6 3 6" />,
-    planchette: <path {...commun} d="M8 16h32v16H8zM15 16v7m8-7v4m8-4v7" />,
-    roue: <><circle {...commun} cx="24" cy="24" r="15" fill="none" /><circle {...commun} cx="24" cy="24" r="3" />
-      <path {...commun} d="M24 9v12m0 6v12M9 24h12m6 0h12M13 13l8 8m6 6 8 8M35 13l-8 8m-6 6-8 8" fill="none" /></>,
-    panier: <><path {...commun} d="M10 20h28l-3 20H13l-3-20Z" /><path {...commun} d="M17 20c0-12 14-12 14 0" fill="none" /></>,
-    brique: <path {...commun} d="M7 15h34v20H7zM7 25h34M18 15v10m12 0v10" />,
-    aiguille: <path {...commun} d="m24 6 5 29-5 7-5-7 5-29ZM15 42h18" />,
-    lanterne: <><path {...commun} d="M15 14h18v23H15zM19 14c0-8 10-8 10 0" /><path d="M24 21v9" stroke="var(--soleil)" strokeWidth="5" strokeLinecap="round" /></>,
-  };
-  return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" className="collection-maths-dessin">{dessins[forme]}</svg>;
-}
+const DessinCollectible = ({ forme }: { readonly forme: CollectibleMaths['forme'] }): ReactElement =>
+  <img className="collection-maths-dessin" src={urlAsset(`assets/mathematiques/chemins/tresor-${forme}.webp`)} alt="" draggable={false} />;
 
 function recompenseParId(recompenses: EtatMaths['recompenses']): ReadonlyMap<string, CategorieCollection> {
   return new Map<string, CategorieCollection>(recompenses.map((recompense) => [recompense.cadeauId, recompense.categorie] as const));

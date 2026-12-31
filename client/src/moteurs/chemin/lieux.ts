@@ -14,6 +14,12 @@ import type { PointDuLieu } from '../../scene-jeu/LieuDuJeu.js';
 /** Ce qui porte les mots : l'allure est dans chemin.css. */
 export type AppuiDuSaut = 'feuille' | 'liane' | 'pierre' | 'basalte' | 'livre';
 
+/** L'appui peint, sous le mot (31 déc. 2026). Le livre reste une page de papier. */
+export const IMAGE_DE_L_APPUI: Readonly<Record<Exclude<AppuiDuSaut, 'livre'>, string>> = {
+  feuille: 'assets/decoupes/appui-nenuphar.webp', liane: 'assets/decoupes/appui-feuille.webp',
+  pierre: 'assets/decoupes/appui-pierre.webp', basalte: 'assets/decoupes/appui-basalte.webp',
+};
+
 export interface LieuDuChemin {
   readonly appui: AppuiDuSaut;
   /** `largeurPetitEcran` : en pixels, 96 px de haut quel que soit le téléphone. */
@@ -25,8 +31,6 @@ export interface LieuDuChemin {
   readonly colonnes: readonly [premiere: number, derniere: number];
   /** Le milieu de la rangée la plus haute et de la plus basse : 52 d'écart, soit 64 px par mot sur un téléphone. */
   readonly rangees: readonly [haut: number, bas: number];
-  /** Ce que l'illustration n'a pas et que le jeu dessine : la lave à passer. */
-  readonly traversee?: 'lave';
 }
 
 const GOBI = { image: 'assets/gobi/stades/stade-4.webp', largeur: 17.3, largeurPetitEcran: 98 } as const;
@@ -53,7 +57,6 @@ export const LIEUX_DU_CHEMIN: Readonly<Record<string, LieuDuChemin>> = {
   },
   'volcan.coulee': {
     appui: 'basalte', sauteur: GOBI, depart: [9, 88], maison: [91, 60], colonnes: [29, 71], rangees: [28, 82],
-    traversee: 'lave',
   },
   // Le pont de livres, d'une tour à l'autre : les phrases se choisissent sur la place, en dessous.
   'cite.ponts': {

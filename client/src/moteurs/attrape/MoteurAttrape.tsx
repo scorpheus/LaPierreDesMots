@@ -600,6 +600,7 @@ export function MoteurAttrape(
   });
   const arrivant = [...enVol].at(-1) ?? null;
   const teinteDe = (id: string): string => lieu.teintes[hacher(id) % lieu.teintes.length] as string;
+  const peintDe = (id: string): string => lieu.peints[hacher(id) % lieu.peints.length] as string;
 
   return (
     <DispositionMoteur
@@ -686,7 +687,7 @@ export function MoteurAttrape(
                       ? (lieu.recolte === null
                         ? <EtoilePrise id={cible.id} libelle={cible.libelle} arrive={enVol.has(cible.id)} />
                         : null)
-                      : <HabitDeCible habit={lieu.habit} vivant={!animationsDesactivees} delai={hacher(cible.id) % 2600} />}
+                      : <HabitDeCible habit={lieu.habit} peint={peintDe(cible.id)} vivant={!animationsDesactivees} delai={hacher(cible.id) % 2600} />}
                     <button
                       key={refusee ? `${cible.id}-${String(marqueRefusCourante)}` : cible.id}
                       type="button"
@@ -751,7 +752,7 @@ export function MoteurAttrape(
                 <div key={envol.cle} className="attrape-envol" data-envol={envol.issue} data-habit={lieu.habit} style={place}>
                   {envol.issue === 'pris' && lieu.recolte !== null ? (
                     <span className="attrape-passager">
-                      <HabitDeCible habit={lieu.habit} vivant={false} />
+                      <HabitDeCible habit={lieu.habit} peint={peintDe(envol.cible)} vivant={false} />
                       <span className="attrape-passager__mot">{cible.libelle}</span>
                     </span>
                   ) : null}

@@ -9,22 +9,14 @@ import { urlAsset } from '../../api/client.js';
 import { Place } from '../../scene-jeu/LieuDuJeu.js';
 import type { LieuPaires, ReponsePaires } from './lieux.js';
 
-/** Coquillage et géode manquent au dépôt : deux dessins simples, dont le CSS ouvre les moitiés. */
+/** Fermé puis ouvert : deux dessins peints l'un sur l'autre, le CSS passe du premier au second. */
+const Ouvrable = ({ ferme, ouvert }: { readonly ferme: string; readonly ouvert: string }): ReactElement => (
+  <span className="paires-ouvrable">{[ferme, ouvert].map((nom, rang) => (
+    <i key={nom} data-etat={rang === 0 ? 'ferme' : 'ouvert'} style={{ backgroundImage: `url("${urlAsset(`assets/decoupes/${nom}.webp`)}")` }} />))}</span>
+);
 const DESSINS: Readonly<Partial<Record<ReponsePaires, ReactElement>>> = {
-  coquillage: (
-    <svg viewBox="0 0 100 90">
-      <path className="paires-moitie" d="M10 58C10 78 30 86 50 86C70 86 90 78 90 58C78 66 22 66 10 58Z" fill="#f3c6a2" />
-      <circle className="paires-tresor" cx="50" cy="56" r="13" fill="#fffdf6" />
-      <path className="paires-moitie paires-moitie--haut" d="M50 56C22 56 8 40 10 26C22 4 78 4 90 26C92 40 78 56 50 56Z M50 54V12M50 54L28 16M50 54L72 16M50 54L14 28M50 54L86 28" fill="#f7a98f" />
-    </svg>
-  ),
-  geode: (
-    <svg viewBox="0 0 100 90">
-      <path className="paires-tresor" d="M50 12L62 34L84 40L70 58L72 80L50 72L28 80L30 58L16 40L38 34Z" fill="#9c7cf0" />
-      <path className="paires-moitie paires-moitie--gauche" d="M52 6C22 6 6 28 8 52C10 76 30 86 50 84L44 62L54 44L44 26Z" fill="#7c7a86" />
-      <path className="paires-moitie paires-moitie--droite" d="M52 6C80 8 94 28 92 52C90 76 72 86 50 84L44 62L54 44L44 26Z" fill="#8d8b97" />
-    </svg>
-  ),
+  coquillage: <Ouvrable ferme="coquillage" ouvert="coquillage-ouvert" />,
+  geode: <Ouvrable ferme="geode" ouvert="geode-ouverte" />,
   carte: <><i className="paires-dos" /><i className="paires-face">★</i></>,
 };
 

@@ -4,6 +4,9 @@
 
 ## Ce qui se peint
 
+**31 décembre : les 32 images sont reçues et posées.** Découpe et noms : `scripts/images/preparer-images-gemini.py` (`OBJETS`, `DECORS`).
+Les matières (mur, planche, herbe) remplissent un cadre exact, une longueur à mesurer reste donc juste.
+
 | Où | Encore au trait | Images demandées |
 |---|---|---|
 | Chemins (français) | nénuphars, pierres, basalte, feuilles de liane | `fr-appuis` |

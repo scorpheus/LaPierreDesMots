@@ -94,40 +94,19 @@
   box-shadow: 0 0 0 6px var(--teinte), 0 0 0 8.5px var(--trait), 0 0 1.4rem 0.3rem rgb(255 226 120 / 60%);
 }
 
-/* L'œil du poisson, dans la marge du bouton : jamais sur une lettre. */
-.attrape-porteur:has(> [data-habit='poisson']) .attrape-cible::after,
-.attrape-passager:has(> [data-habit='poisson'])::after {
-  content: '';
-  position: absolute;
-  inset-inline-end: 0.35rem;
-  inset-block-start: 30%;
-  inline-size: 0.6rem;
-  block-size: 0.6rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 60% 35%, #fff 0 22%, var(--trait) 26%);
-}
-
+/* L'habit est une image : le poisson et la feuille dépassent tout autour du mot, qui garde son parchemin. */
+.attrape-porteur:has(> :is([data-habit='poisson'], [data-habit='feuille'])) .attrape-cible { border-width: 2px; box-shadow: 0 0 0 3px rgb(255 253 246 / 55%); }
 .attrape-habit {
   position: absolute;
   inset: calc(-1 * var(--orne-y, 14px)) calc(-1 * var(--orne-x, 28px));
+  background: var(--peint) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 4px rgb(20 30 50 / 40%));
   pointer-events: none;
 }
-.attrape-habit svg { position: absolute; overflow: visible; fill: var(--teinte); stroke: var(--trait); stroke-width: 3; }
-.attrape-habit path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-
-.attrape-queue { inset-inline-start: 0; inset-block: 18%; inline-size: calc(var(--orne-x, 28px) + 4px); block-size: 64%; }
-.attrape-nageoire { inset-block-start: 0; inset-inline-start: 38%; inline-size: 30%; block-size: calc(var(--orne-y, 14px) + 2px); }
-.attrape-aile { inset-block: 12%; inline-size: calc(var(--orne-x, 28px) + 8px); block-size: 76%; }
-.attrape-habit .attrape-aile { fill: rgb(224 243 255 / 90%); }
-.attrape-aile[data-cote='debut'] { inset-inline-start: 0; }
-.attrape-aile[data-cote='fin'] { inset-inline-end: 0; scale: -1 1; }
-.attrape-tige { inset-inline-start: 0; inset-block-end: 0; inline-size: calc(var(--orne-x, 28px) + 6px); block-size: 42%; }
-.attrape-habit .attrape-tige { fill: none; stroke: #6b4a2a; stroke-width: 6; stroke-linecap: round; }
-.attrape-pointe { inset-inline-end: 0; inset-block-end: 6%; inline-size: calc(var(--orne-x, 28px) + 4px); block-size: 46%; }
-.attrape-trainee { inset-inline-start: 0; inset-block: 22%; inline-size: calc(var(--orne-x, 28px) + 4px); block-size: 56%; }
-.attrape-habit .attrape-trainee { stroke-width: 2; fill: #fff3b0; }
-.attrape-etoile { inset-inline-end: 0; inset-block-start: 0; inline-size: max(1.9rem, var(--orne-x, 28px)); }
-
+.attrape-habit[data-habit='feuille'] { filter: sepia(1) saturate(3.4) hue-rotate(-14deg) drop-shadow(0 4px 4px rgb(20 30 50 / 40%)); }
+/* La luciole et l'étoile filante se posent sur un coin du mot, sans cacher une lettre. */
+.attrape-porteur:has(> :is([data-habit='luciole'], [data-habit='etoile'])) .attrape-habit { z-index: 1; }
+.attrape-habit:is([data-habit='luciole'], [data-habit='etoile']) { inset: -1.35rem calc(-0.6 * var(--orne-x, 28px)) auto auto; inline-size: 3.3rem; block-size: 2.15rem; }
 /* Seul l'habit remue : des ailes qui battent, une queue qui nage. Il ne change jamais de place. */
 [data-derive='oui'] { animation: 1.8s ease-in-out var(--habit-delai, 0ms) infinite; }
 [data-derive='oui'][data-habit='poisson'] { animation-name: attrape-nage; }
@@ -157,11 +136,10 @@
   pointer-events: none;
 }
 .attrape-contenant { flex: none; inline-size: 5rem; }
-.attrape-contenant:has(> img) { inline-size: 6.7rem; }
-.attrape-contenant > * { display: block; inline-size: 100%; }
-.attrape-contenant > svg { overflow: visible; stroke: var(--trait); stroke-width: 4; stroke-linejoin: round; filter: drop-shadow(0 0.2rem 0.2rem rgb(20 30 50 / 40%)); }
+.attrape-contenant:has(> [data-contenant='nid']) { inline-size: 6.7rem; }
+.attrape-contenant > img { display: block; inline-size: 100%; max-block-size: 5.2rem; object-fit: contain; filter: drop-shadow(0 0.2rem 0.2rem rgb(20 30 50 / 40%)); }
+.attrape-contenant > [data-contenant='lanterne'][data-plein='oui'] { filter: brightness(1.08) drop-shadow(0 0 0.6rem #ffe45c); }
 .attrape-contenant[data-recoit='oui'] { animation: lieu-miam 420ms ease-in-out calc(var(--arrivee, 640ms)) both; }
-.attrape-verre { filter: drop-shadow(0 0 0.5rem #ffe45c); }
 
 .attrape-mots-pris {
   display: flex;
@@ -188,7 +166,7 @@
 
 .attrape-etoile-prise { display: inline-flex; flex-direction: column; align-items: center; }
 .attrape-etoile-prise[data-arrive='oui'] { animation: lieu-nait 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
-.attrape-etoile-allumee { inline-size: 3rem; fill: #ffd23f; stroke: var(--trait); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 0.8rem #ffe45c); }
+.attrape-etoile-allumee { inline-size: 4rem; aspect-ratio: 520 / 336; background: center / contain no-repeat; filter: drop-shadow(0 0 0.8rem #ffe45c); }
 
 /* ── Ce qui vole : un dessin par-dessus, jamais une prise ────────────────────────────────── */
 
@@ -259,7 +237,7 @@
   100% { inset-inline-start: 3.3rem; inset-block-start: calc(100% - var(--hauteur-recolte) / 2); rotate: 10deg; scale: 0.3; opacity: 0; }
 }
 
-@media (max-width: 480px) { .attrape-contenant:not(:has(> img)) { inline-size: 3.6rem; } }
+@media (max-width: 480px) { .attrape-contenant:not(:has(> [data-contenant='nid'])) { inline-size: 3.6rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   .attrape-habit, .attrape-zone, .attrape-contenant, .attrape-mots-pris li, .attrape-etoile-prise { animation: none !important; }

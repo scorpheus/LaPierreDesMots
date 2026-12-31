@@ -47,6 +47,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { Application } from '@client/Application';
 import { fermerZoneParent } from '@client/api/client';
 import { prechargerEcranNoeud } from '@client/ecrans/EcranNoeudDiffere';
+import { prechargerEcrans } from '@client/ecrans/ecrans-differes';
 import { creerMagasin } from '@client/etat/magasin';
 import { creerHaptiqueMuette } from '@client/gamefeel/haptique-navigateur';
 import { creerRetourSensoriel } from '@client/gamefeel/retour';
@@ -413,6 +414,7 @@ export async function explorer(options: OptionsExploration): Promise<RapportExpl
   // dans cette liste ne ment pas : l'écran d'attente s'affiche, et un plafond atteint est signalé.
   await Promise.all([
     prechargerEcranNoeud(),
+    prechargerEcrans(),
     import('@client/ecrans/EcranChevalet'),
     import('@client/cuisine/EcranCuisine'),
     import('@client/ecrans/EcranDashboard'),

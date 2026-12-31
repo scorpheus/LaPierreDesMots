@@ -36,7 +36,9 @@ les premières mesures.
   Chromium garde l'échec d'un fichier tant que la page vit. La récompense voyage avec l'exercice (`partie.ts`), elle enregistre la réussite ;
 - [x] non retenu : couper la feuille de style par écran. Elle ne retient plus l'affichage, et l'ordre des règles changerait ;
 - [~] vérification complète, puis publication et envoi, accord du 31 déc. (« Fais toutes les améliorations possibles et puis après tu envoies ») ;
-- [ ] ensuite, design seulement : mots croisés en français (T105), espace d'anglais (T106).
+- [~] designs rendus, à décider par le parent, aucun code : mots croisés en français (T105), espace d'anglais (T106) ;
+- [~] le livre dont l'enfant est le héros, idée retenue par le parent (T107) : bible et premières histoires écrites, puis relues par un autre agent ;
+- [ ] ensuite, lecture par le parent, images manquantes, puis code.
 
 **30 décembre (soir) — la cuisine du campement et les panneaux « C'est quoi ? » (T97, T98).** Contrat et preuves :
 [la cuisine et les explications](cuisine-construction-2026-12-30.md). Publication directe demandée par le parent
@@ -53,7 +55,7 @@ les premières mesures.
 - [x] publié en direct le 30 décembre au soir (« Mais oui publi on veut tester ») : version `39f38b2f94b7628d`, source `9913044`, site contrôlé ;
 - [x] seconde publication directe du soir, avec Nénu et les huit autres images : version `c5b8a4960eeff174`, source `991f01d`, site contrôlé ;
 - [x] la Pierre de la carte est fendue tant qu'il manque un Éclat (T103) ;
-- [ ] 32 images demandées au parent (T102) : dix paysages, puis les dessins encore au trait ([le tri](recensement-dessins-2026-12-30.md)) ;
+- [x] 32 images reçues le 31 décembre et posées (T102) : dix paysages, 81 découpes ([le tri](recensement-dessins-2026-12-30.md)) ;
 - [x] l'histoire du début : « le vent gris », accord du 31 déc. (« Tu peux tout améliorer ») (T104) ;
 - [x] vérification complète de `a52c4a7`, rouge : la locomotive et les wagons peints comptaient comme des images à reconnaître
   (treize cas du socle, corrigés : ce sont des fonds, comme les autres décors), un accident de serveur rejoué 56 fois vert,

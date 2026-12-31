@@ -46,21 +46,3 @@ export function Fils({ lianes, fait, depuis, vers, descend = false }: {
     </svg>
   );
 }
-
-/** La lave que l'illustration du volcan n'a pas : une coulée qui descend du cratère et barre le passage. */
-export function TraverseeDessinee({ couchee = false }: { /** Petit écran : on la passe de haut en bas, elle coule donc en travers. */ readonly couchee?: boolean }): ReactElement {
-  return (
-    <svg className="chemin__lave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="chemin-lave" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffd24a" /><stop offset="0.45" stopColor="#ff8a2a" /><stop offset="1" stopColor="#e4481f" />
-        </linearGradient>
-      </defs>
-      <g transform={couchee ? 'matrix(0 1.06 -1.7 0 160 -3)' : undefined}>
-      <path className="chemin__lave-bord" d="M65 15 C67 24 70 30 67 38 C78 46 84 60 82 74 C81 86 86 94 88 101 L12 101 C16 90 20 82 18 70 C17 56 30 46 58 39 C62 32 61 24 64 15 Z" />
-      <path fill="url(#chemin-lave)" d="M65 15 C67 24 70 30 67 38 C78 46 84 60 82 74 C81 86 86 94 88 101 L12 101 C16 90 20 82 18 70 C17 56 30 46 58 39 C62 32 61 24 64 15 Z" />
-      <path className="chemin__lave-reflet" d="M30 60 C40 55 48 62 58 57 M24 78 C36 74 46 82 60 76 M40 92 C52 88 62 94 74 89 M62 46 C66 48 70 47 73 51" />
-      </g>
-    </svg>
-  );
-}

@@ -1,7 +1,7 @@
 /** Le jardin : compter les graines, ranger les nombres, monter les barres. */
 import type { ReactElement } from 'react';
 import { chiffresDe } from '@pierre/partage/mathematiques';
-import { BLEU, BLEU_CLAIR, Boite, Cellules, Dessin, Etiquette, Image, JAUNE, OR, PARCHEMIN, PECHE, Panneau, PlaceVide, Sac, TIRET, TRAIT, Touchable, Txt, VERT, dernier, imageChemin, serie, useEtroit, type ProprietesScene } from '../dessins.js';
+import { BLEU, BLEU_CLAIR, Cellules, Dessin, Etiquette, Image, JAUNE, OR, PECHE, Panneau, Peint, PlaceVide, TIRET, TRAIT, Touchable, Txt, VERT, dernier, imageChemin, serie, useEtroit, type ProprietesScene } from '../dessins.js';
 
 const PAR_RANG = 7;
 export function SceneGraines({ e, poses, aide }: ProprietesScene<'graines'>): ReactElement {
@@ -11,9 +11,9 @@ export function SceneGraines({ e, poses, aide }: ProprietesScene<'graines'>): Re
   return (
     <Dessin l={700} h={440} nom="Des sacs, des caisses et des graines">
       <Panneau h={440} />
-      {serie(e.centaines, (i) => <g key={i}><Sac x={80 + i * 112} y={76} t={2.3} /><Txt x={80 + i * 112} y={88} t={36}>100</Txt></g>)}{total(80, e.centaines * 100)}
-      {serie(e.dizaines, (i) => <g key={i} data-caisse transform={`translate(${String(50 + (i % PAR_RANG) * 74)} ${String(rangs === 1 ? 194 : 167 + Math.floor(i / PAR_RANG) * 52)})`}><rect x="-33" y={-h / 2} width="66" height={h} rx="6" fill="#c98f52" stroke={TRAIT} strokeWidth="4" /><Txt x={0} y={2} t={36}>10</Txt></g>)}{total(194, e.dizaines * 10)}
-      {serie(e.unites, (i) => <ellipse key={i} cx={56 + i * 52} cy="278" rx="14" ry="21" fill="#6d4a2a" stroke={TRAIT} strokeWidth="4" transform={`rotate(18 ${String(56 + i * 52)} 278)`} />)}{total(278, e.unites)}
+      {serie(e.centaines, (i) => <g key={i}><Peint nom="sac-etiquette" x={28 + i * 112} y={14} l={104} h={118} /><Txt x={76 + i * 112} y={94} t={34}>100</Txt></g>)}{total(80, e.centaines * 100)}
+      {serie(e.dizaines, (i) => <g key={i} data-caisse transform={`translate(${String(50 + (i % PAR_RANG) * 74)} ${String(rangs === 1 ? 194 : 167 + Math.floor(i / PAR_RANG) * 52)})`}><Peint nom="caisse-etiquette" x={-35} y={-h / 2} l={70} h={h} /><Txt x={0} y={2} t={36}>10</Txt></g>)}{total(194, e.dizaines * 10)}
+      {serie(e.unites, (i) => <Peint key={i} nom="graine" x={34 + i * 52} y={256} l={44} h={44} />)}{total(278, e.unites)}
       <Cellules x={260} y={372} taille={chiffresDe(e.centaines * 100 + e.dizaines * 10 + e.unites).length} poses={poses} />
     </Dessin>
   );
@@ -24,15 +24,16 @@ export function ScenePancartes({ e, poses, essai, aide, reussi, cible, toucher }
   const etroit = useEtroit(), parLigne = etroit ? 4 : 7, pas = etroit ? 172 : 98;
   const plantee = dernier(essai) ?? (reussi ? poses[0]! : null), x = (i: number): number => (etroit ? 92 : 56) + (i % parLigne) * pas;
   const ligne = (i: number, contenu: ReactElement): ReactElement => <g key={i} transform={`translate(0 ${String(Math.floor(i / parLigne) * 330)})`}>{contenu}</g>;
-  const planche = (i: number, n: number, fond: string): ReactElement => <><path d={`M${String(x(i))} 150V262`} stroke="#8a5a2b" strokeWidth="14" /><Boite x={x(i) - 46} y={92} l={92} h={70} r={12} fond={fond} /><Txt x={x(i)} y={128} t={38}>{n}</Txt></>;
+  const planche = (i: number, n: number, voile?: string): ReactElement => <><Peint nom="pancarte" x={x(i) - 48} y={74} l={96} h={186} />
+    {voile === undefined ? null : <rect x={x(i) - 43} y="94" width="86" height="88" rx="8" fill={voile} opacity=".7" />}<Txt x={x(i)} y={138} t={38}>{n}</Txt></>;
   return (
     <Dessin l={700} h={etroit ? 660 : 330} nom="Des pancartes rangées">
-      {serie(etroit ? 2 : 1, (l) => <g key={l} transform={`translate(0 ${String(l * 330)})`}><rect x="4" y="232" width="692" height="92" rx="26" fill="#8a5f3c" stroke={TRAIT} strokeWidth="6" /><path d="M30 262Q90 246 150 262T270 262T390 262T510 262T670 262" fill="none" stroke="#a87850" strokeWidth="8" /></g>)}
+      {serie(etroit ? 2 : 1, (l) => <g key={l} transform={`translate(0 ${String(l * 330)})`}><Peint nom="terre" x={0} y={222} l={700} h={106} /></g>)}
       {serie(7, (i) => {
-        if (e.vues.includes(i)) return ligne(i, planche(i, e.debut + i * e.pas, PARCHEMIN));
+        if (e.vues.includes(i)) return ligne(i, planche(i, e.debut + i * e.pas));
         if (plantee === i) return ligne(i, <g className={reussi ? 'chemin-arrive' : 'chemin-tombe-cote'}>{planche(i, e.cible, reussi ? VERT : PECHE)}</g>);
         return ligne(i, <Touchable valeur={i} nom={`Place ${String(i + 1)}`} cible={cible} toucher={toucher}>
-          <rect x={x(i) - pas / 2 + 1} y="80" width={pas - 2} height="190" fill="#fff0" /><path d={`M${String(x(i))} 160V262`} {...TIRET} /><PlaceVide x={x(i) - 44} y={92} l={88} h={70} r={12} /></Touchable>);
+          <rect x={x(i) - pas / 2 + 1} y="80" width={pas - 2} height="190" fill="#fff0" /><path d={`M${String(x(i))} 160V262`} {...TIRET} /><PlaceVide x={x(i) - 44} y={94} l={88} h={88} r={12} /></Touchable>);
       })}
       {aide === 0 ? null : serie(6, (i) => ((i + 1) % parLigne === 0
         // Le saut qui passe à la ligne se lit au début de la suivante.

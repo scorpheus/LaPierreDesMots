@@ -1,17 +1,18 @@
 /** La rivière : ajouter et enlever. */
 import type { ReactElement } from 'react';
 import { chiffresDe, colonnePose, pierresProposees, resultatEgalite, type ExerciceDe } from '@pierre/partage/mathematiques';
-import { Boite, CadresDeDix, Cellule, Cellules, Dessin, Etiquette, JAUNE, TIRET, TRAIT, Touchable, Txt, dernier, imageChemin, serie, variables, type ProprietesScene } from '../dessins.js';
+import { Bois, Boite, CadresDeDix, Cellule, Cellules, Dessin, Etiquette, JAUNE, Peint, TIRET, TRAIT, Touchable, Txt, dernier, imageChemin, serie, variables, type ProprietesScene } from '../dessins.js';
 
 const signe = (s: '+' | '-'): string => (s === '+' ? '+' : '−');
 
-/** Une pierre de la rivière, avec son épaisseur. */
-function Pierre({ x, y, fond, children }: { readonly x: number; readonly y: number; readonly fond: string; readonly children?: React.ReactNode }): ReactElement {
-  return <g><ellipse cx={x} cy={y + 16} rx="98" ry="54" fill="#8a95a1" stroke={TRAIT} strokeWidth="6" /><ellipse cx={x} cy={y} rx="98" ry="54" fill={fond} stroke={TRAIT} strokeWidth="6" />{children}</g>;
+/** Une pierre de la rivière : claire quand elle porte un nombre, verte quand c'est la bonne, grise sinon. */
+function Pierre({ x, y, genre, children }: { readonly x: number; readonly y: number; readonly genre: 'claire' | 'bonne' | 'grise'; readonly children?: React.ReactNode }): ReactElement {
+  return <g><Peint nom={genre === 'grise' ? 'pierre-grise' : 'pierre-claire'} x={x - 106} y={y - 58} l={212} h={132} />
+    {genre === 'bonne' ? <ellipse cx={x} cy={y - 4} rx="90" ry="44" fill="#5fd6a0" opacity=".62" /> : null}{children}</g>;
 }
 function Eau(): ReactElement {
-  return <g><rect x="4" y="262" width="692" height="294" rx="30" fill="#6ec3d8" stroke={TRAIT} strokeWidth="6" />
-    <path d="M40 306q22-14 44 0t44 0M560 300q22-14 44 0t44 0M44 520q22-14 44 0t44 0M548 524q22-14 44 0t44 0" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity=".7" /></g>;
+  return <g><clipPath id="chemin-eau"><rect x="4" y="262" width="692" height="294" rx="30" /></clipPath><g clipPath="url(#chemin-eau)"><Peint nom="eau" x={4} y={262} l={692} h={294} coupe /></g>
+    <rect x="4" y="262" width="692" height="294" rx="30" fill="none" stroke={TRAIT} strokeWidth="6" /></g>;
 }
 
 /** Des blocs : barres de dix, carrés d'une unité. `enleves` en pointillé. */
@@ -50,10 +51,10 @@ export function ScenePierres({ e, poses, essai, aide, reussi, cible, toucher, go
       {aide === 0 ? null : <DessinEgalite e={e} />}
       {choix.map((n, i) => (
         <Touchable key={n} valeur={n} nom={`Pierre ${String(n)}`} cible={cible} toucher={toucher}>
-          <g className={refusee === n ? 'chemin-coule' : undefined}><Pierre x={xs[i]!} y={346} fond={reussi && n === juste ? '#8be3bb' : 'var(--parchemin)'}><Txt x={xs[i]!} y={348} t={66}>{n}</Txt></Pierre></g>
+          <g className={refusee === n ? 'chemin-coule' : undefined}><Pierre x={xs[i]!} y={346} genre={reussi && n === juste ? 'bonne' : 'claire'}><Txt x={xs[i]!} y={348} t={66}>{n}</Txt></Pierre></g>
         </Touchable>
       ))}
-      <Pierre x={350} y={504} fond="#aab4be" />
+      <Pierre x={350} y={490} genre="grise" />
       <image className={reussi ? 'chemin-saute' : undefined} style={variables({ '--dx': `${String(xJuste - 350)}px`, '--dy': '-158px' })} href={gobi} x="282" y="384" width="136" height="136" />
     </Dessin>
   );
@@ -71,8 +72,8 @@ export function ScenePierreVide({ e, poses, aide, reussi, gobi }: ProprietesScen
         : <Txt x={230} y={y + 2} t={84}>{`${String(e.a)} ${signe(e.signe)} ${String(e.b)} =`}</Txt>}
       {cases}
       {aide === 0 ? null : <DessinEgalite e={e} />}
-      <Pierre x={180} y={478} fond="#aab4be" />
-      {reussi ? <Pierre x={500} y={420} fond="#8be3bb"><Txt x={500} y={422} t={62}>{nombre}</Txt></Pierre>
+      <Pierre x={180} y={478} genre="grise" />
+      {reussi ? <Pierre x={500} y={420} genre="bonne"><Txt x={500} y={422} t={62}>{nombre}</Txt></Pierre>
         : <ellipse cx="500" cy="420" rx="98" ry="54" fill="#ffffff66" stroke={TRAIT} strokeWidth="6" strokeDasharray="14 10" />}
       <image className={reussi ? 'chemin-saute' : undefined} style={variables({ '--dx': '320px', '--dy': '-58px' })} href={gobi} x="112" y="358" width="136" height="136" />
     </Dessin>
@@ -109,7 +110,7 @@ export function ScenePose({ e, poses, aide, reussi }: ProprietesScene<'pose'>): 
 /** Le pont : la planche choisie se pose vraiment, trop courte elle tombe, trop longue elle dépasse. */
 const uniteDuPont = (e: ExerciceDe<'pont'>): number => 520 / (e.a + e.reste);
 function Planche({ x, l, n }: { readonly x: number; readonly l: number; readonly n: number }): ReactElement {
-  return <g><rect x={x} y="170" width={l} height="80" rx="8" fill="#e0a55a" stroke="#6b431c" strokeWidth="6" /><Txt x={x + l / 2} y={212} t={52}>{n}</Txt></g>;
+  return <g><Bois x={x} y={170} l={l} h={80} /><Txt x={x + l / 2} y={212} t={52}>{n}</Txt></g>;
 }
 export function ScenePont({ e, essai, aide, reussi, gobi }: ProprietesScene<'pont'>): ReactElement {
   const u = uniteDuPont(e), x = 90 + e.a * u, refusee = dernier(essai), pas = e.a + e.reste > 20 ? 10 : 1;
@@ -118,7 +119,7 @@ export function ScenePont({ e, essai, aide, reussi, gobi }: ProprietesScene<'pon
       <Etiquette x={350} y={56} l={420} h={96} />
       <Txt x={210} y={56} t={62}>{e.a}</Txt><Txt x={272} y={56} t={62}>+</Txt><Cellule x={345} y={55} etat={reussi ? 'ok' : 'ici'} l={92} h={78}>{reussi ? e.reste : undefined}</Cellule>
       <Txt x={425} y={56} t={62}>=</Txt><Txt x={500} y={56} t={62}>{e.a + e.reste}</Txt>
-      {[4, 608].map((g) => <rect key={g} x={g} y="170" width="88" height="150" rx="14" fill="#6d8f4e" stroke={TRAIT} strokeWidth="6" />)}
+      {[4, 608].map((g) => <Peint key={g} nom="berge" x={g - 2} y={150} l={94} h={174} />)}
       <Planche x={90} l={e.a * u} n={e.a} />
       <rect x={x} y="170" width={e.reste * u} height="80" rx="8" fill={JAUNE} {...TIRET} />
       {refusee === null ? null : <g className={refusee < e.reste ? 'chemin-planche-courte' : 'chemin-planche-longue'}><Planche x={x} l={refusee * u} n={refusee} /></g>}
@@ -135,19 +136,13 @@ export function dessinPlanche(e: ExerciceDe<'pont'>, n: number): { readonly larg
 
 /** La porte s'ouvre sur Gobi quand le nombre est écrit. */
 export function ScenePorte({ e, poses, aide, reussi }: ProprietesScene<'porte'>): ReactElement {
-  const battant = (x: number): ReactElement => <><rect x={x} y="110" width="150" height="320" fill="#8a95a1" stroke={TRAIT} strokeWidth="6" />
-    <path d={`M${String(x)} 200h150M${String(x)} 290h150M${String(x)} 370h150`} stroke="#6b7682" strokeWidth="6" /></>;
   return (
     <Dessin l={700} h={436} nom="La porte">
       <Etiquette x={350} y={56} l={480} h={104} /><Txt x={230} y={58} t={62}>{`${String(e.a)} + ${String(e.b)} =`}</Txt>
       <Cellules x={415} y={57} taille={chiffresDe(e.a + e.b).length} poses={poses} />
-      <clipPath id="chemin-arche"><path d="M210 430V260A140 140 0 0 1 490 260V430Z" /></clipPath>
-      <g clipPath="url(#chemin-arche)">
-        <rect x="200" y="110" width="300" height="320" fill="#ffd75e" />
-        <image href={imageChemin('gobi-joie')} x="245" y="190" width="210" height="230" />
-        <g className={reussi ? 'chemin-battant chemin-battant--gauche' : undefined}>{battant(200)}</g><g className={reussi ? 'chemin-battant chemin-battant--droite' : undefined}>{battant(350)}</g>
-      </g>
-      <path d="M210 430V260A140 140 0 0 1 490 260V430" fill="none" stroke={TRAIT} strokeWidth="10" />
+      <Peint nom="porte-ouverte" x={192} y={118} l={340} h={314} />
+      <image href={imageChemin('gobi-joie')} x="288" y="236" width="148" height="180" />
+      <g className={reussi ? 'chemin-porte-ouvre' : undefined}><Peint nom="porte-fermee" x={192} y={118} l={340} h={314} /></g>
       {aide === 0 ? null : <><Boite x={4} y={120} l={190} h={210} r={18} fond="#fff" />{serie(e.a + e.b, (i) => <circle key={i} cx={28 + (i % 5) * 35} cy={146 + Math.floor(i / 5) * 40 + (i > 9 ? 12 : 0)} r="14" fill={i < e.a ? '#ffc93c' : '#2fa8e0'} stroke={TRAIT} strokeWidth="3" />)}</>}
     </Dessin>
   );

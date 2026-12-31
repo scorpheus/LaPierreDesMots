@@ -6,20 +6,20 @@ import {
 } from '@pierre/partage/mathematiques';
 import { urlAsset } from '../../../api/client.js';
 import { useEtatJeu } from '../../../etat/services.js';
-import { BLEU, BLEU_CLAIR, Cellules, Dessin, Etiquette, GobiSurgit, Image, PARCHEMIN, PECHE, Panneau, TRAIT, Touchable, Txt, VERT, dernier, imageChemin, serie, useEtroit, type ProprietesScene } from '../dessins.js';
+import { BLEU, BLEU_CLAIR, Cellules, Dessin, Etiquette, GobiSurgit, Image, PARCHEMIN, PECHE, Panneau, Peint, TRAIT, Touchable, Txt, VERT, dernier, imageChemin, serie, useEtroit, type ObjetPeint, type ProprietesScene } from '../dessins.js';
 import { BoutonReponse, type ProprietesReserve } from '../reserves.js';
 
 const plein = { stroke: TRAIT, strokeWidth: 5, strokeLinejoin: 'round' as const };
-function Maison({ toit = '#e4342b', allumee = false }: { readonly toit?: string; readonly allumee?: boolean }): ReactElement {
-  return <><path d="M-32 34V-6H32V34Z" fill="#fff6e3" {...plein} /><path d="M-42 -4L0 -38L42 -4Z" fill={toit} {...plein} /><rect x="-9" y="10" width="18" height="24" fill={allumee ? '#ffc93c' : '#7a5230'} /></>;
+function Maison({ genre = 'maison-rouge', allumee = false }: { readonly genre?: ObjetPeint; readonly allumee?: boolean }): ReactElement {
+  return <><Peint nom={genre} x={-41} y={-42} l={82} h={80} />{allumee ? <rect x="-10" y="9" width="20" height="28" rx="9" fill="#ffd84a" fillOpacity=".85" /> : null}</>;
 }
 const LIEUX: Readonly<Record<LieuDuPlan, readonly [nom: string, dessin: ReactElement]>> = {
-  arbre: ['L’arbre', <><rect x="-9" y="8" width="18" height="34" fill="#7a5230" {...plein} /><circle cy="-14" r="34" fill="#2fae4e" {...plein} /></>],
-  école: ['L’école', <><path d="M-52 40V-8H52V40Z" fill="#ffd9b0" {...plein} /><path d="M-60 -8L0 -40L60 -8Z" fill="#1c7fc0" {...plein} /><path d="M0 -40V-58H24L16 -51L24 -44H0" fill="#e4342b" {...plein} /><rect x="-10" y="12" width="20" height="28" fill="#7a5230" /><path d="M-38 6h14v14h-14zM24 6h14v14H24z" fill="#cfeafa" stroke={TRAIT} strokeWidth="3" /></>],
+  arbre: ['L’arbre', <Peint nom="arbre" x={-48} y={-58} l={96} h={104} />],
+  école: ['L’école', <Peint nom="ecole" x={-53} y={-60} l={106} h={106} />],
   pont: ['Le pont', <image href={urlAsset('assets/decoupes/pont.webp')} x="-60" y="-20" width="120" height="54" />],
   moulin: ['Le moulin', <image href={urlAsset('assets/decoupes/moulin.webp')} x="-36" y="-54" width="72" height="98" />],
 };
-const TOITS = ['#ff5d8f', '#f5821f', '#8b5cf6', '#e4342b', '#3ddc97', '#2fa8e0', '#ffc93c', '#c8583a', '#5d6b7a'] as const;
+const MAISONS = ['maison-rose', 'maison-jaune', 'maison-violette', 'maison-rouge', 'maison-verte', 'maison-bleue', 'maison-orange', 'maison-grise'] as const;
 
 /** Les maisons sont toutes différentes, mais leur couleur ne dit rien : seule la place compte. */
 export function SceneMaison({ e, poses, essai, aide, reussi, cible, toucher, gobi }: ProprietesScene<'maison'>): ReactElement {
@@ -27,14 +27,14 @@ export function SceneMaison({ e, poses, essai, aide, reussi, cible, toucher, gob
   const [x1, y1] = centre(e.relation === 'entre' ? e.lieux[0]![0] : e.lieux[e.de]![0]), [x2, y2] = centre(e.relation === 'entre' ? e.lieux[1]![0] : bonne);
   return (
     <Dessin l={700} h={512} nom="Le plan du village">
-      <rect x="4" y="4" width="692" height="504" rx="28" fill="#a8d98a" stroke={TRAIT} strokeWidth="6" />
+      <Peint nom="herbe" x={4} y={4} l={692} h={504} coupe /><rect x="4" y="4" width="692" height="504" rx="8" fill="none" stroke={TRAIT} strokeWidth="6" />
       <path d="M238 10V502M462 10V502M10 174H690M10 338H690" stroke="#f3e6c4" strokeWidth="20" />
       {serie(9, (p) => {
         const [x, y] = centre(p), lieu = e.lieux.find(([place]) => place === p);
         if (lieu !== undefined) return <g key={p} transform={`translate(${String(x)} ${String(y - 12)})`}><rect x="-98" y="-62" width="196" height="150" rx="18" fill={PARCHEMIN} stroke={TRAIT} strokeWidth="4" />{LIEUX[lieu[1]][1]}<Txt x={0} y={68} t={30}>{LIEUX[lieu[1]][0]}</Txt></g>;
-        const choisie = reussi && poses[0] === p;
-        return <Touchable key={p} valeur={p} nom={`Maison ${String(p + 1)}`} cible={cible} toucher={toucher}><rect x={x - 98} y={y - 74} width="196" height="150" rx="18" fill={choisie ? VERT : faux === p ? PECHE : '#c4e8a9'} />
-          <g transform={`translate(${String(x)} ${String(y + 4)}) scale(1.35)`}><Maison toit={TOITS[p]!} allumee={choisie} /></g></Touchable>;
+        const choisie = reussi && poses[0] === p, rang = p - e.lieux.filter(([place]) => place < p).length;
+        return <Touchable key={p} valeur={p} nom={`Maison ${String(p + 1)}`} cible={cible} toucher={toucher}><rect x={x - 98} y={y - 74} width="196" height="150" rx="18" fill={choisie ? VERT : faux === p ? PECHE : '#e3f3cf'} fillOpacity={choisie || faux === p ? 1 : 0.7} />
+          <g transform={`translate(${String(x)} ${String(y + 4)}) scale(1.35)`}><Maison genre={MAISONS[rang % MAISONS.length]!} allumee={choisie} /></g></Touchable>;
       })}
       {aide === 0 ? null : <g pointerEvents="none"><path d={`M${String(x1)} ${String(y1)}L${String(x2)} ${String(y2)}`} stroke={BLEU} strokeWidth="12" strokeDasharray="4 20" strokeLinecap="round" /><circle cx={x1} cy={y1} r="16" fill={BLEU} stroke="#fff" strokeWidth="5" /></g>}
       {reussi ? <image className="chemin-arrive" href={gobi} x={centre(bonne)[0] - 46} y={centre(bonne)[1] - 12} width="92" height="92" pointerEvents="none" /> : null}
@@ -67,10 +67,9 @@ export function SceneGuider({ e, poses, essai, aide, reussi, gobi }: ProprietesS
   const voie = aide === 0 ? [] : suivreProgramme(e, plusCourtProgramme(e) ?? []).positions, but = place(e.but[0], e.but[1]);
   return (
     <Dessin l={700} h={520} nom="Le plan du village">
-      <rect x="42" y="4" width="616" height="512" rx="26" fill="#a8d98a" stroke={TRAIT} strokeWidth="6" />
+      <Peint nom="herbe" x={42} y={4} l={616} h={512} coupe /><rect x="42" y="4" width="616" height="512" rx="8" fill="none" stroke={TRAIT} strokeWidth="6" />
       {serie(COLONNES_PLAN * RANGEES_PLAN, (i) => { const a = i % COLONNES_PLAN, b = Math.floor(i / COLONNES_PLAN), mur = estUnMur(e.murs, a, b), px = X0 + a * CASE, py = Y0 + b * CASE;
-        return <g key={i}><rect x={px + 3} y={py + 3} width={CASE - 6} height={CASE - 6} rx="14" fill={mur ? '#4f9a4a' : '#f3e6c4'} />
-          {mur ? <g fill="#2f7a3a"><circle cx={px + 32} cy={py + 40} r="19" /><circle cx={px + 62} cy={py + 36} r="21" /><circle cx={px + 48} cy={py + 62} r="21" /></g> : null}</g>; })}
+        return mur ? <Peint key={i} nom="haie" x={px} y={py} l={CASE} h={CASE} /> : <rect key={i} x={px + 3} y={py + 3} width={CASE - 6} height={CASE - 6} rx="14" fill="#f3e6c4" />; })}
       {voie.length === 0 ? null : <path d={`M${voie.map(([a, b]) => place(a, b).join(' ')).join('L')}`} fill="none" stroke={BLEU} strokeWidth="10" strokeDasharray="4 18" strokeLinecap="round" />}
       <g transform={`translate(${String(but[0])} ${String(but[1])})`}><Maison allumee={reussi && rang === fin} /></g>
       <g className="chemin-marcheur" style={{ transform: `translate(${String(cx)}px, ${String(cy)}px)` }}>

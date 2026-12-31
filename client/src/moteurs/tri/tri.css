@@ -29,8 +29,8 @@
 
 /* ── Ce qui reçoit ──────────────────────────────────────────────────────────────────────── */
 
-.tri-dessin > span, .tri-gain > svg { display: block; inline-size: 100%; }
-.tri-dessin img, .tri-dessin svg { display: block; inline-size: 100%; transform-origin: 50% 100%; }
+.tri-dessin > span, .tri-gain > .tri-peint { display: block; inline-size: 100%; }
+.tri-dessin img { display: block; inline-size: 100%; transform-origin: 50% 100%; }
 .tri-dessin img[data-miroir='oui'] { transform: scaleX(-1); }
 .tri-dessin--bete { filter: drop-shadow(0 0.35rem 0.3rem rgb(20 30 60 / 35%)); }
 .tri-dessin--wagon { z-index: 1; }
@@ -43,6 +43,8 @@
 .tri-gain--livre { inline-size: 2.5%; }
 .tri-gain--caisse { inline-size: 5.6%; }
 .tri-peint { display: block; inline-size: 100%; transform-origin: 50% 100%; background-size: 100% 100%; }
+.tri-peint--fruit { aspect-ratio: 1; background-size: contain; background-position: center bottom; background-repeat: no-repeat; }
+.tri-peint--livre { aspect-ratio: 24 / 72; }
 .tri-peint--caisse { aspect-ratio: 317 / 329; }
 .tri-peint--wagon { aspect-ratio: 560 / 237; }
 .tri-peint[data-teinte='1'] { filter: brightness(0.86); }
