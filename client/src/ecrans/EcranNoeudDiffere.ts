@@ -5,7 +5,7 @@
 // écran d'attente ne s'intercale entre la carte et l'exercice.
 import { lazyRouteComponent } from '@tanstack/react-router';
 
-export const EcranNoeud = lazyRouteComponent(async () => import('./EcranNoeud.js'), 'EcranNoeud');
+export const EcranNoeud = lazyRouteComponent(async () => import('./partie.js'), 'EcranNoeud');
 
 /**
  * Rend la main quand l'exercice est prêt à s'afficher. Un échec (hors ligne sans cache) ne bloque

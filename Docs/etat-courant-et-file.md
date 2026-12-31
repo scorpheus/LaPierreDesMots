@@ -32,6 +32,8 @@ les premières mesures.
 - [x] un écran d'attente dans la page elle-même (`client/index.html`), qui reste tant qu'aucun écran n'est posé (`main.tsx`) ;
 - [x] sept écrans, les exercices et les règles de la Vallée arrivent après les joueurs (`ecrans-differes.ts`, `contenu-embarque.ts`,
   `@pierre/partage/base/maths`) ; le HTML annonce dès le début les scripts et la base ; l'installation hors connexion attend la base ;
+- [x] un écran qui n'arrive pas (coupure) reste derrière « La Pierre s'allume… », puis la page se recharge dès que le site répond :
+  Chromium garde l'échec d'un fichier tant que la page vit. La récompense voyage avec l'exercice (`partie.ts`), elle enregistre la réussite ;
 - [x] non retenu : couper la feuille de style par écran. Elle ne retient plus l'affichage, et l'ordre des règles changerait ;
 - [~] vérification complète, puis publication et envoi, accord du 31 déc. (« Fais toutes les améliorations possibles et puis après tu envoies ») ;
 - [ ] ensuite, design seulement : mots croisés en français (T105), espace d'anglais (T106).

@@ -903,7 +903,9 @@ function construireRouteur() {
     basepath: import.meta.env.BASE_URL,
     // Le bouton retour et les URL profondes utilisent le même historique.
     history: createBrowserHistory(),
-    defaultPreload: false
+    defaultPreload: false,
+    // Un écran encore en route laisse voir « La Pierre s'allume… », jamais une page vide.
+    defaultPendingComponent: EcranChargement
   });
 }
 

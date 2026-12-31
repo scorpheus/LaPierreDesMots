@@ -225,6 +225,9 @@ export function monterCrochetsDeTest({
       // où l'application démarre réellement. Voir le point 2 ci-dessus.
       magasin.getState().naviguer('profils');
       await prochaineFrame();
+      // La carte vit dans son propre fichier : si le réseau la fait attendre, l'écran de choix n'a jamais été démonté.
+      // On relit donc la liste, comme `EcranProfils` le fait lui-même après une création.
+      await fileDAttente.invalidateQueries({ queryKey: ['profils'] });
     },
 
     async allerAuNoeud(id: IdNoeud): Promise<void> {
