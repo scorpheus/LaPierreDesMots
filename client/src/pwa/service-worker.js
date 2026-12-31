@@ -2,12 +2,13 @@
  * Service worker de La Pierre des Mots.
  *
  * Ce fichier est un MODELE. `scripts/preparer-publication-pages.mjs --finaliser` remplace les
- * quatre marqueurs puis ecrit `client/dist-pwa/service-worker.js`.
+ * cinq marqueurs puis ecrit `client/dist-pwa/service-worker.js`.
  *
  * Cache hybride, volontairement : le noyau (HTML, JS, WASM, polices, SVG, JSON et voix Opus)
- * est installe avant que ce worker ne devienne actif. Les PNG/WebP/JPEG, environ 187 Mo dans
- * l'etat mesure du depot, sont mis en cache a leur premiere lecture. Ainsi « disponible hors
- * connexion » signifie honnêtement : tout le noyau et tous les ecrans illustres deja visites.
+ * est installe avant que ce worker ne devienne actif. Les images sont mises en cache a leur
+ * premiere lecture, puis prises d'avance en fond quand la page le demande (`images-d-avance.ts`) :
+ * elles ne retardent jamais l'installation. « Disponible hors connexion » signifie donc : tout le
+ * noyau, les ecrans deja visites, et tout le reste une fois le fond termine.
  *
  * Une image inchangee survit aux mises a jour (T71) : son empreinte fait partie de sa cle. Avant, chaque
  * publication vidait ce cache, et chaque decor attendait de nouveau le reseau a sa premiere visite.
@@ -19,6 +20,9 @@ const BASE = '__PIERRE_BASE__';
 const PRECACHE = globalThis.__PIERRE_PRECACHE__;
 /** Chemin public de chaque image → empreinte de son contenu. */
 const EMPREINTES_IMAGES = globalThis.__PIERRE_IMAGES__ ?? {};
+/** Chemin public de chaque fichier du noyau → empreinte de son contenu. */
+const EMPREINTES_NOYAU = globalThis.__PIERRE_NOYAU__ ?? {};
+const CLE_EMPREINTES = `${BASE}__empreintes-noyau.json`;
 const PREFIXE = 'pierre-des-mots-pwa-';
 const CACHE_NOYAU = `${PREFIXE}noyau-${VERSION}`;
 const CACHE_IMAGES = `${PREFIXE}images`;
@@ -55,17 +59,49 @@ async function prechargerRessource(cache, url) {
   }
 }
 
+/** Les noyaux des versions precedentes, avec les empreintes qu'elles ont laissees. */
+async function lireNoyauxPrecedents() {
+  const noms = (await caches.keys()).filter((nom) => nom.startsWith(`${PREFIXE}noyau-`) && nom !== CACHE_NOYAU);
+  const precedents = [];
+  for (const nom of noms) {
+    const cache = await caches.open(nom);
+    const empreintes = await (await cache.match(CLE_EMPREINTES))?.json().catch(() => null);
+    if (empreintes) precedents.push({ cache, empreintes });
+  }
+  return precedents;
+}
+
+/**
+ * Un fichier inchange se recopie de la version precedente au lieu de repasser par le reseau. Seulement sous
+ * `assets/`, ou le nom suit le contenu : ailleurs, un fichier servi en retard par le reseau resterait garde.
+ */
+async function reprendreRessource(cache, url, precedents) {
+  if (!url.startsWith(`${BASE}assets/`) || EMPREINTES_NOYAU[url] === undefined) return false;
+  for (const precedent of precedents) {
+    if (precedent.empreintes[url] !== EMPREINTES_NOYAU[url]) continue;
+    const presente = await precedent.cache.match(url, { ignoreVary: true });
+    if (presente === undefined) continue;
+    await cache.put(url, presente);
+    return true;
+  }
+  return false;
+}
+
 async function mettreEnCacheNoyau() {
   const cache = await caches.open(CACHE_NOYAU);
   try {
+    const precedents = await lireNoyauxPrecedents();
     for (let debut = 0; debut < PRECACHE.length; debut += TAILLE_LOT) {
       const lot = PRECACHE.slice(debut, debut + TAILLE_LOT);
       // Attendre chaque écriture avant le nettoyage : Promise.all rejetait pendant que les
       // autres réponses remplissaient encore le cache que le catch venait de supprimer.
-      const resultats = await Promise.allSettled(lot.map((url) => prechargerRessource(cache, url)));
+      const resultats = await Promise.allSettled(lot.map(async (url) => {
+        if (!await reprendreRessource(cache, url, precedents)) await prechargerRessource(cache, url);
+      }));
       const echec = resultats.find((resultat) => resultat.status === 'rejected');
       if (echec !== undefined) throw echec.reason;
     }
+    if (Object.keys(EMPREINTES_NOYAU).length > 0) await cache.put(CLE_EMPREINTES, new Response(JSON.stringify(EMPREINTES_NOYAU)));
   } catch (cause) {
     await caches.delete(CACHE_NOYAU);
     throw cause;
@@ -89,6 +125,13 @@ function estFenetreDuJeu(client) {
 self.addEventListener('message', (evenement) => {
   const type = evenement.data?.type;
   const port = evenement.ports?.[0];
+  if (port !== undefined && type === 'pierre:images') {
+    evenement.waitUntil(prendreImagesDAvance(evenement.data.lot).then(
+      (restantes) => port.postMessage({ ok: true, restantes }),
+      () => port.postMessage({ ok: false, message: 'Les images attendront le prochain retour du réseau.' })
+    ));
+    return;
+  }
   if (port === undefined || (type !== 'pierre:version' && type !== 'pierre:activer')) return;
 
   evenement.waitUntil((async () => {
@@ -215,6 +258,20 @@ async function lireImage(url) {
   const reponse = await fetch(new Request(url.href, { cache: 'no-cache', credentials: 'same-origin' }));
   if (reponse.ok) await cache.put(cle, reponse.clone());
   return reponse;
+}
+
+/** Une image a la fois : le jeu garde le reseau pour ce que l'enfant regarde. */
+async function prendreImagesDAvance(lot) {
+  const cache = await caches.open(CACHE_IMAGES);
+  const presentes = new Set((await cache.keys()).map((cle) => cle.url));
+  const manquantes = Object.keys(EMPREINTES_IMAGES).map((chemin) => new URL(chemin, self.location.origin))
+    .filter((url) => !presentes.has(cleImage(url)));
+  const prises = manquantes.slice(0, lot);
+  for (const url of prises) {
+    const reponse = await lireImage(url);
+    if (!reponse.ok) throw new Error(`image ${url.pathname} : HTTP ${String(reponse.status)}`);
+  }
+  return manquantes.length - prises.length;
 }
 
 self.addEventListener('fetch', (evenement) => {

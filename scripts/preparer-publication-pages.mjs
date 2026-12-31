@@ -16,6 +16,7 @@ import {
   readdirSync,
   rmSync,
   statSync,
+  unlinkSync,
   writeFileSync
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -152,6 +153,48 @@ function reecrireImagesImbriquees() {
   );
 }
 
+/**
+ * Les PNG du site publié deviennent des WebP : 204 des 229 Mo du site (mesuré le 31 déc. 2026). Le dépôt garde ses
+ * originaux. `contenu/habillages` reste en PNG : le jeu y lit un masque pixel par pixel, une perte le fausserait.
+ */
+export function tableDesImagesAllegees(manifeste) {
+  const table = new Map();
+  const gardes = new Set();
+  for (const [source, entree] of Object.entries(manifeste)) {
+    if (typeof entree?.file !== 'string' || !entree.file.endsWith('.png')) continue;
+    const nom = entree.file.split('/').pop();
+    if (source.replaceAll('\\', '/').includes('/contenu/assets/')) table.set(nom, nom.replace(/\.png$/u, '.webp'));
+    else gardes.add(nom);
+  }
+  for (const nom of gardes) table.delete(nom);
+  return table;
+}
+
+export function remplacerNoms(texte, table) {
+  return texte.replace(/[\w.%-]+\.png/gu, (nom) => table.get(nom) ?? nom);
+}
+
+function allegerImages() {
+  const fichierManifeste = path.join(DIST_PWA, '.vite', 'manifest.json');
+  const table = tableDesImagesAllegees(JSON.parse(readFileSync(fichierManifeste, 'utf8')));
+  const dossier = path.join(DIST_PWA, 'assets');
+  const paires = [...table].map(([avant, apres]) => [path.join(dossier, avant), path.join(dossier, apres)]);
+  for (const [, cible] of paires) exiger(!existsSync(cible), `${path.basename(cible)} existe deja dans le livrable.`);
+  const python = path.join(RACINE, '.venv', ...(process.platform === 'win32' ? ['Scripts', 'python.exe'] : ['bin', 'python']));
+  exiger(existsSync(python), '.venv est absent : lancer npm run preparer avant de construire le site.');
+  const conversion = spawnSync(python, ['-I', path.join(RACINE, 'scripts', 'images', 'alleger-pour-le-site.py')],
+    { input: JSON.stringify(paires), encoding: 'utf8', windowsHide: true });
+  exiger(conversion.status === 0, `La conversion des images a echoue.\n${conversion.stderr ?? ''}`);
+  for (const fichier of listerFichiers(DIST_PWA).filter((item) => /\.(?:css|html|js|json|mjs|svg)$/iu.test(item))) {
+    const source = readFileSync(fichier, 'utf8');
+    const reecrit = remplacerNoms(source, table);
+    if (reecrit !== source) writeFileSync(fichier, reecrit, 'utf8');
+  }
+  for (const [source] of paires) unlinkSync(source);
+  const bilan = JSON.parse(conversion.stdout);
+  console.log(`[pwa] ${String(bilan.images)} images allegees : ${(bilan.avant / 1048576).toFixed(1)} -> ${(bilan.apres / 1048576).toFixed(1)} Mio`);
+}
+
 function urlDeFichier(relatif) {
   return `${BASE_PAGES}${relatif.split('/').map(encodeURIComponent).join('/')}`;
 }
@@ -207,6 +250,7 @@ export function finaliserLivrable() {
   exiger(existsSync(ICONE_SOURCE), 'L asset valide de Gobi destine a l icone est absent.');
 
   reecrireImagesImbriquees();
+  allegerImages();
 
   // Le 404 source transmet la route a index.html via sessionStorage. Il doit rester distinct
   // du point d entree : GitHub Pages l execute avec un statut 404 puis revient a la base.
@@ -232,18 +276,25 @@ export function finaliserLivrable() {
     // Pages peut l'utiliser sans garantir qu'il soit ensuite servi au navigateur :
     // le precacher rendrait alors toute l'installation du service worker atomiquement
     // impossible pour un simple fichier vide.
-    .filter((fichier) => fichier !== '.nojekyll' && !estImageLourde(fichier))
+    // `audio/` double les clips que Vite emet deja sous `assets/`, les seuls que le jeu demande.
+    .filter((fichier) => fichier !== '.nojekyll' && !estImageLourde(fichier) && !/^audio\/.*\.opus$/u.test(fichier))
     .map(urlDeFichier);
   exiger(precache.includes(`${BASE_PAGES}index.html`), 'Le precache ne contient pas index.html.');
 
-  const images = Object.fromEntries(fichiers.map((fichier) => relatifPosix(DIST_PWA, fichier)).filter(estImageLourde)
-    .map((fichier) => [new URL(urlDeFichier(fichier), 'https://jeu.example').pathname, createHash('sha256').update(readFileSync(path.join(DIST_PWA, fichier))).digest('hex').slice(0, 12)]));
+  const empreinte = (fichier) => createHash('sha256').update(readFileSync(path.join(DIST_PWA, fichier))).digest('hex').slice(0, 12);
+  const relatifs = fichiers.map((fichier) => relatifPosix(DIST_PWA, fichier));
+  const images = Object.fromEntries(relatifs.filter(estImageLourde)
+    .map((fichier) => [new URL(urlDeFichier(fichier), 'https://jeu.example').pathname, empreinte(fichier)]));
+  const demandes = new Set(precache);
+  const noyau = Object.fromEntries(relatifs.filter((fichier) => fichier.startsWith('assets/') && demandes.has(urlDeFichier(fichier)))
+    .map((fichier) => [urlDeFichier(fichier), empreinte(fichier)]));
 
   const serviceWorker = modele
     .replace('__PIERRE_VERSION__', version)
     .replace('__PIERRE_BASE__', BASE_PAGES)
     .replace('globalThis.__PIERRE_PRECACHE__', JSON.stringify(precache, null, 2))
-    .replace('globalThis.__PIERRE_IMAGES__', JSON.stringify(images));
+    .replace('globalThis.__PIERRE_IMAGES__', JSON.stringify(images))
+    .replace('globalThis.__PIERRE_NOYAU__', JSON.stringify(noyau));
   exiger(!serviceWorker.includes('__PIERRE_'), 'Un marqueur du service worker n a pas ete remplace.');
   writeFileSync(path.join(DIST_PWA, 'service-worker.js'), serviceWorker, 'utf8');
 
@@ -259,7 +310,7 @@ export function finaliserLivrable() {
     octetsTotal: poidsTotal,
     octetsPrecharges: poidsNoyau,
     politiqueCache:
-      'noyau atomique (HTML, JS, CSS, WASM, polices, SVG, JSON, Opus) ; images lourdes a la demande'
+      'noyau atomique (HTML, JS, CSS, WASM, polices, SVG, JSON, Opus) ; images a la demande puis d avance en fond'
   };
   writeFileSync(
     path.join(DIST_PWA, 'version-build.json'),
@@ -270,7 +321,7 @@ export function finaliserLivrable() {
   console.log(`[pwa] livrable ${version} finalise dans client/dist-pwa`);
   console.log(`[pwa] total : ${(poidsTotal / 1024 / 1024).toFixed(1)} Mio`);
   console.log(`[pwa] precache atomique : ${(poidsNoyau / 1024 / 1024).toFixed(1)} Mio`);
-  console.log('[pwa] les PNG/WebP/JPEG sont caches a leur premiere consultation.');
+  console.log('[pwa] les images sont gardees a leur premiere consultation, puis prises d avance en fond.');
 }
 
 function git(arguments_, options = {}) {

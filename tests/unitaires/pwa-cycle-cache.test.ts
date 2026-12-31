@@ -26,7 +26,7 @@ interface Evenement {
   respondWith(promesse: Promise<Response>): void;
 }
 
-function creerWorker(ressources: string[] = [INDEX], empreintes: Record<string, string> = {}) {
+function creerWorker(ressources: string[] = [INDEX], empreintes: Record<string, string> = {}, noyau: Record<string, string> = {}) {
   const contenus = new Map<string, Map<string, Response>>();
   const cle = (requete: Request | string): string =>
     new URL(typeof requete === 'string' ? requete : requete.url, ORIGINE).href;
@@ -72,7 +72,8 @@ function creerWorker(ressources: string[] = [INDEX], empreintes: Record<string, 
   const source = readFileSync('client/src/pwa/service-worker.js', 'utf8')
     .replace('__PIERRE_VERSION__', 'courant').replace('__PIERRE_BASE__', BASE)
     .replace('globalThis.__PIERRE_PRECACHE__', JSON.stringify(ressources))
-    .replace('globalThis.__PIERRE_IMAGES__', JSON.stringify(empreintes));
+    .replace('globalThis.__PIERRE_IMAGES__', JSON.stringify(empreintes))
+    .replace('globalThis.__PIERRE_NOYAU__', JSON.stringify(noyau));
   runInNewContext(source, {
     self: {
       location: { origin: ORIGINE }, clients, skipWaiting,
@@ -309,5 +310,49 @@ describe('T71 — les images gardées d’une mise à jour à l’autre', () => 
     expect(worker.reseau).toHaveBeenCalledTimes(1);
     expect(worker.reseau.mock.calls[0]![0].cache).toBe('no-cache');
     expect([...worker.contenus.get(IMAGES)!.keys()]).toEqual([`${ORIGINE}${moulin}?empreinte=bbb`]);
+  });
+});
+
+describe('une mise à jour ne redemande que ce qui a changé', () => {
+  const EMPREINTES = `${BASE}__empreintes-noyau.json`;
+  const memeScript = `${BASE}assets/jeu-aaa.js`, autreScript = `${BASE}assets/dessin.svg`;
+
+  it('reprend de la version précédente les fichiers de même empreinte, et eux seuls', async () => {
+    const worker = creerWorker([INDEX, memeScript, autreScript], {}, { [INDEX]: 'i', [memeScript]: 'a', [autreScript]: 'neuf' });
+    for (const url of [INDEX, memeScript, autreScript]) await worker.stocker(ANCIEN, url, 'ancien');
+    await worker.stocker(ANCIEN, EMPREINTES, JSON.stringify({ [INDEX]: 'i', [memeScript]: 'a', [autreScript]: 'vieux' }));
+    await worker.installer();
+    // La page d'entrée garde son nom d'une version à l'autre : elle se redemande toujours.
+    expect(worker.reseau.mock.calls.map(([requete]) => new URL(requete.url).pathname).sort()).toEqual([autreScript, INDEX].sort());
+    await worker.activer();
+    expect(await (await worker.lire(memeScript)).text()).toBe('ancien');
+    expect(await (await worker.lire(autreScript)).text()).toContain('courant:');
+  });
+
+  it('redemande tout quand la version précédente n’a pas laissé d’empreintes', async () => {
+    const worker = creerWorker([INDEX, memeScript], {}, { [memeScript]: 'a' });
+    await worker.stocker(ANCIEN, memeScript, 'ancien');
+    await worker.installer();
+    expect(worker.reseau).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('les images prises d’avance', () => {
+  const images = Object.fromEntries(['a', 'b', 'c'].map((nom) => [`${BASE}assets/${nom}.webp`, nom]));
+
+  it('prend un petit lot, saute celles déjà là, et dit combien il en reste', async () => {
+    const worker = creerWorker([INDEX], images);
+    await worker.stocker('pierre-des-mots-pwa-images', `${BASE}assets/a.webp?empreinte=a`, 'deja la');
+    expect(await worker.envoyer({ type: 'pierre:images', lot: 1 })).toHaveBeenCalledExactlyOnceWith({ ok: true, restantes: 1 });
+    expect(worker.reseau.mock.calls.map(([requete]) => new URL(requete.url).pathname)).toEqual([`${BASE}assets/b.webp`]);
+    expect(await worker.envoyer({ type: 'pierre:images', lot: 5 })).toHaveBeenCalledExactlyOnceWith({ ok: true, restantes: 0 });
+    expect(worker.reseau).toHaveBeenCalledTimes(2);
+  });
+
+  it('s’arrête sans bruit quand le réseau manque', async () => {
+    const worker = creerWorker([INDEX], images);
+    worker.reseau.mockRejectedValue(new TypeError('hors ligne'));
+    expect(await worker.envoyer({ type: 'pierre:images', lot: 2 })).toHaveBeenCalledExactlyOnceWith({ ok: false, message: expect.any(String) });
+    expect(worker.reseau).toHaveBeenCalledTimes(1);
   });
 });

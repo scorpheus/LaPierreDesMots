@@ -1,9 +1,30 @@
 # État courant et file de travail
 
-Mise à jour : 30 décembre 2026. Cette page porte uniquement l'état actif.
+Mise à jour : 31 décembre 2026. Cette page porte uniquement l'état actif.
 Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilitation-site.md).
 
 ## Décision et demande active
+
+**31 décembre — le site publié allégé (« une passe d'optimisation »).** Mesuré avant et après, tablette simulée
+(processeur ralenti quatre fois), sur le même poste :
+
+| | Avant | Après |
+|---|---|---|
+| Poids du site | 229 Mo | 45 Mo |
+| Script de départ (`port-local`, compressé) | 704 Ko | 151 Ko |
+| Premier affichage, 5 Mbit/s | 2,35 s | 1,43 s |
+| Premier affichage, 20 Mbit/s | 1,14 s | 0,90 s |
+
+- [x] 206 PNG de `contenu/assets` deviennent des WebP (qualité 86, sans perte sous 100 Ko) dans `client/dist-pwa` seulement :
+  194 → 19 Mo, écart minimal 34,9 dB. Les originaux du dépôt, le mode PC et l'APK gardent leurs PNG ; `contenu/habillages`
+  aussi, son masque est lu pixel par pixel (`scripts/images/alleger-pour-le-site.py`) ;
+- [x] 298 clips de voix sortis du script de départ, et les `$commentaire` retirés des données (`client/allegement-site.ts`) ;
+- [x] les images se prennent d'avance en fond, quatre par quatre, sauf en économie de données ou en réseau mobile
+  (`client/src/pwa/images-d-avance.ts`) : les 474 se lisent ensuite hors connexion ;
+- [x] une mise à jour recopie les fichiers inchangés de `assets/` au lieu de les redemander. Effet à partir de la deuxième
+  publication : la première n'a pas encore d'empreintes à comparer ;
+- [~] vérification complète ;
+- [ ] publication : accord du parent à demander.
 
 **30 décembre (soir) — la cuisine du campement et les panneaux « C'est quoi ? » (T97, T98).** Contrat et preuves :
 [la cuisine et les explications](cuisine-construction-2026-12-30.md). Publication directe demandée par le parent
@@ -26,7 +47,7 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
   (treize cas du socle, corrigés : ce sont des fonds, comme les autres décors), un accident de serveur rejoué 56 fois vert,
   et trois captures de référence qui montrent l'ancienne Pierre entière ;
 - [x] trois captures de la carte refaites avec le même accord ; seule la zone de la Pierre y change ;
-- [~] vérification complète, puis envoi de `main` ;
+- [x] publié en direct le 31 décembre : version `235970c1f07119da`, source `18b62cb` ; vérification complète verte, `main` envoyé ;
 - [x] Nénu animé avec sa nouvelle planche : les six amis bougent ;
 - [x] récompense : à deux étoiles avec de l'aide, la phrase ne dit plus « tout seul » ;
 - [x] les huit autres images du parent, reçues le soir même : le bac du jardin et ses quatre terres, seize mots, huit dessins de

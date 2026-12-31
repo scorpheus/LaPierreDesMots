@@ -53,7 +53,7 @@ sous-agent de publier directement.
    locale et masque précisément le comportement à vérifier.
 
 Le cache initial est hybride : coquille, code, WASM, polices, SVG, JSON et voix sont préchargés ;
-les PNG, WebP et JPEG sont conservés à leur première consultation. Ne pas promettre tout le jeu
+les images sont conservées à leur première consultation, puis prises d'avance en fond. Ne pas promettre tout le jeu
 illustré hors connexion avant qu'un téléchargement complet explicite ait été implanté.
 
 ### Modification du worker ou de la version du cache

@@ -16,6 +16,8 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwind from '@tailwindcss/vite';
 
+import { incorporerLAsset, retirerCommentaires } from './allegement-site.js';
+
 /** Ports gelés par le contrat § 0. Écrits en clair : aucune lecture d'environnement ici. */
 const PORT_SERVEUR = 8080;
 const PORT_VITE = 5173;
@@ -217,7 +219,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwind(),
-      ...(estPwa ? [adapterCheminsPwa(base)] : [])
+      ...(estPwa ? [retirerCommentaires(), adapterCheminsPwa(base)] : [])
     ],
 
     // Les cinq WOFF2 vivent dans `client/public/polices/` et sont copiés tels quels à la
@@ -248,6 +250,7 @@ export default defineConfig(({ mode }) => {
       // La finalisation PWA emploie ce manifeste pour relier les images imbriquées dans les
       // SVG aux noms empreintés réellement émis par Vite.
       manifest: estPwa,
+      ...(estPwa ? { assetsInlineLimit: incorporerLAsset } : {}),
       target: 'es2022',
       // Sources de débogage dans le build de test uniquement : elles ne doivent jamais
       // peser dans le budget de 250 Ko gzip mesuré sur `dist/` (§ 7.3).

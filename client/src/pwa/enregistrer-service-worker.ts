@@ -1,4 +1,5 @@
 /** Enregistrement du service worker, strictement reserve au build `--mode pwa`. */
+import { prendreLesImagesDAvance } from './images-d-avance.js';
 import { signalerErreurMiseAJour, suivreInscriptionPwa, verifierMiseAJour } from './mise-a-jour.js';
 
 declare global {
@@ -21,7 +22,9 @@ async function enregistrer(): Promise<void> {
     );
     await suivreInscriptionPwa(inscription);
     const verifierAuRetour = (): void => {
-      if (document.visibilityState === 'visible') void verifierMiseAJour();
+      if (document.visibilityState !== 'visible') return;
+      void verifierMiseAJour();
+      void prendreLesImagesDAvance(inscription);
     };
     window.addEventListener('online', verifierAuRetour);
     window.addEventListener('focus', verifierAuRetour);
@@ -31,6 +34,7 @@ async function enregistrer(): Promise<void> {
     window.dispatchEvent(
       new CustomEvent('pierre:pwa-prete', { detail: { portee: inscription.scope } })
     );
+    void prendreLesImagesDAvance(inscription);
   } catch (cause) {
     const message = cause instanceof Error ? cause.message : String(cause);
     console.warn('[pwa] service worker indisponible :', cause);
