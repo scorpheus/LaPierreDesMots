@@ -36,6 +36,8 @@ entier, sur son reflet flou (Gobi assis sur la tarte, le mur aux images). `poses
 - L'enfant n'est jamais accusé, ni fille ni garçon. Aucun ami n'a mal.
 - **Aucun parent en larmes, aucun enfant perdu ni laissé seul, aucune inquiétude qui dure d'une page à l'autre** (parent, 31 déc. 2026).
   Le mystère vient d'un drôle de bruit, d'une farce ou d'un jeu.
+- **Les gestes donnent le bon exemple** (parent, 31 déc. 2026) : ce que fait l'enfant peut se refaire en vrai sans rien abîmer. Dans une grotte,
+  on ne touche ni aux dessins, ni aux murs, ni aux pierres.
 - Chaque chemin se tient : `tests/unitaires/livre-histoires.test.ts` atteint chaque page, vérifie chaque image et 300 lectures au hasard.
 
 ## Limites

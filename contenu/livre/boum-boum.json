@@ -115,7 +115,7 @@
    "texte": [
     "Avant de descendre, Roc te donne un casque et un carnet. « Écris dedans tout ce qui peut nous aider », dit-il.",
     "Sur sa table, il y a une pelote de fil et une craie blanche.",
-    "« En bas, on peut se perdre, dit Roc. Avec le fil, on retrouve son chemin. Avec la craie aussi : on fait des croix sur les murs.",
+    "« En bas, on peut se perdre, dit Roc. Avec le fil, on retrouve son chemin. Avec la craie aussi : on fait de petites croix par terre.",
     "Prends le fil ou la craie. Moi, je garde l’autre ! »"
    ],
    "image": {
@@ -388,7 +388,7 @@
     "Tu arrives au bord d’un lac, sous la montagne. L’eau ne bouge pas, et tu vois des mots dedans !",
     "« Il y a quelqu’un ? crie Gobi.",
     "— Quelqu’un ! » répond la voix. Tiens, on l’entend ici aussi !",
-    "Gobi est si content qu’il saute dans le lac : plouf ! L’eau bouge, et on ne peut plus lire les mots.",
+    "Gobi est si content qu’il danse, et il glisse dans le lac : plouf ! L’eau bouge, et on ne peut plus lire les mots.",
     "« On reviendra quand l’eau ne bougera plus », dit Roc."
    ],
    "image": {
@@ -558,7 +558,7 @@
    "code": "images",
    "titre": "Le couloir des images",
    "texte": [
-    "Dans le couloir noir, des images sont dessinées sur les murs. « Elles racontent une histoire », dit Roc.",
+    "Dans le couloir noir, des images sont dessinées sur les murs. « Elles racontent une histoire, dit Roc. Elles sont très vieilles : on les regarde, mais on ne les touche pas ! »",
     "Sur la première image, tu vois une petite lumière avec un point violet au milieu. Un grand vent gris souffle sur elle.",
     "Sur la deuxième, le vent a fermé la porte de cristal. La petite lumière est derrière, et elle n’a plus son point violet.",
     "Il y a aussi des mots, mais ils sont trop hauts : l’étoile de Gobi n’éclaire pas jusque-là.",
@@ -679,7 +679,7 @@
     },
     {
      "si": "!quatre",
-     "t": "Gobi souffle dessus : atchoum ! La poussière vole, puis elle retombe au même endroit."
+     "t": "Gobi souffle dessus : atchoum ! La poussière vole, puis elle retombe au même endroit. « Il faut souffler plus fort », dit Roc."
     },
     {
      "si": "quatre",
@@ -705,25 +705,9 @@
    },
    "choix": [
     {
-     "texte": "Tu frottes l’image avec la craie, pour mieux la voir.",
+     "texte": "Tu souffles avec Gobi et Roc, tous en même temps.",
      "vers": "poussiere",
-     "si": "craie&!quatre",
-     "gagne": [
-      "quatre"
-     ]
-    },
-    {
-     "texte": "Tu frottes l’image avec la pelote, pour mieux la voir.",
-     "vers": "poussiere",
-     "si": "pelote&!quatre",
-     "gagne": [
-      "quatre"
-     ]
-    },
-    {
-     "texte": "Tu demandes à Roc de frotter l’image.",
-     "vers": "poussiere",
-     "si": "!craie&!pelote&!quatre",
+     "si": "!quatre",
      "gagne": [
       "quatre"
      ]
@@ -752,18 +736,7 @@
    "code": "poussiere",
    "titre": "La dernière image",
    "texte": [
-    {
-     "si": "craie",
-     "t": "Tu frottes avec la craie, et le dessin devient tout blanc. Maintenant, on le voit bien !"
-    },
-    {
-     "si": "pelote",
-     "t": "Tu frottes avec la pelote, et la poussière s’en va. Maintenant, on voit bien le dessin !"
-    },
-    {
-     "si": "!craie&!pelote",
-     "t": "Roc frotte avec la mousse de son bras, et la poussière s’en va. Maintenant, on voit bien le dessin !"
-    },
+    "Un, deux, trois... fff ! La poussière s’en va. Maintenant, on voit bien le dessin !",
     "C’est la suite des autres images : le point violet de la petite lumière est tombé au bord du lac.",
     "Le vent gris l’a couvert, et maintenant, on dirait une pierre.",
     "« Le point violet est caché dedans, dit Gobi, comme un noyau dans une prune ! »",
@@ -917,8 +890,8 @@
    "code": "fond",
    "titre": "Les pierres qui chantent",
    "texte": [
-    "En bas, de longues pierres sortent de la terre. La taupe tape dessus : ding ! dong ! Elles chantent !",
-    "« Tiens, prends mon petit marteau de bois, dit-elle. Il ne casse rien, il fait de la musique. »",
+    "En bas, la taupe a posé trois pierres plates par terre. Elle tape dessus : ding ! dong ! Elles chantent !",
+    "« Ce sont mes pierres à musique, dit-elle. Tiens, prends mon petit marteau de bois. Mais dans la grotte, on ne tape sur rien d’autre ! »",
     "Derrière elle, tu vois les trois trous. Un seul va derrière la porte de cristal."
    ],
    "image": {
@@ -952,7 +925,7 @@
    "code": "musique",
    "titre": "Ding, dong",
    "texte": [
-    "Tu joues trois notes sur les longues pierres : ding, dong, ding.",
+    "Tu joues trois notes sur les pierres de la taupe : ding, dong, ding.",
     "Derrière les murs, quelqu’un joue la même chose : ding, dong, ding !",
     "Tu joues plus vite. L’autre joue plus vite aussi !",
     "« Quelqu’un te copie, dit la taupe. Et toujours juste après toi ! »"
@@ -1023,7 +996,7 @@
     "Tu entres dans le trou, à quatre pattes, avec Gobi et la taupe.",
     {
      "si": "craie",
-     "t": "Avec ta craie, tu fais une croix sur le mur."
+     "t": "Avec ta craie, tu fais une petite croix par terre."
     },
     {
      "si": "pelote",
@@ -1036,7 +1009,7 @@
     "Tu tournes à gauche, encore à gauche, et encore à gauche.",
     {
      "si": "craie",
-     "t": "Tiens, il y a une croix blanche devant toi. C’est la tienne !"
+     "t": "Tiens, il y a une croix blanche par terre, devant toi. C’est la tienne !"
     },
     {
      "si": "pelote",
@@ -1099,7 +1072,7 @@
     },
     {
      "si": "!porte&marteau",
-     "t": "Tu tapes avec ton petit marteau : toc, toc. De l’autre côté, ça fait aussi toc, toc."
+     "t": "Tu frappes à la porte avec ton doigt : toc, toc. De l’autre côté, ça fait aussi toc, toc."
     }
    ],
    "image": {
@@ -1616,7 +1589,7 @@
      "si": "marteau|laisse:marteau"
     },
     {
-     "texte": "Tu écris des mots sur les murs avec la craie.",
+     "texte": "Tu écris des mots par terre avec la craie.",
      "vers": "mots",
      "si": "craie"
     },
@@ -1657,9 +1630,9 @@
    "code": "mots",
    "titre": "Des mots partout",
    "texte": [
-    "Tu écris des mots sur les murs : chat, lune, gâteau, merci, encore, nuage.",
+    "Tu écris des mots par terre, comme dans la cour de l’école : chat, lune, gâteau, merci, encore, nuage.",
     "« Écho, choisis un mot, rien que pour toi ! » dit Roc.",
-    "Écho passe devant « chat ». Elle s’arrête devant « gâteau », comme Gobi, puis elle repart.",
+    "Écho passe au-dessus de « chat ». Elle s’arrête devant « gâteau », comme Gobi, puis elle repart.",
     "Et soudain, un mot s’allume, tout bleu. Elle a choisi !"
    ],
    "image": {
@@ -1739,7 +1712,7 @@
    "code": "fin-concert",
    "titre": "Le concert",
    "texte": [
-    "Ding, dong ! Tu joues sur les cristaux, et Écho joue la même chose, juste après toi.",
+    "La taupe apporte ses pierres à musique. Ding, dong ! Tu joues, et Écho joue la même chose, juste après toi.",
     "Et les cœurs jouent aussi : le petit va vite, le moyen va bien, et le gros arrive quand il veut !",
     {
      "si": "pierre",
@@ -1773,7 +1746,7 @@
    "code": "fin-fil",
    "titre": "Allô ?",
    "texte": [
-    "Tu attaches le fil à un cristal, chez Écho, et tu montes l’escalier avec la pelote.",
+    "Tu laisses un bout du fil chez Écho, et tu montes l’escalier avec la pelote.",
     "Roc met un bol de pierre à chaque bout, et voilà un téléphone !",
     {
      "si": "pierre",
@@ -1852,7 +1825,7 @@
      "t": "Au loin, vers le lac, il y a encore un petit boum. À qui est-il ?"
     },
     "Le soir, tu dis : « À demain !",
-    "— Demain ! » dit Écho. Et sur le mur, son mot brille toute la nuit."
+    "— Demain ! » dit Écho. Et par terre, son mot brille toute la nuit."
    ],
    "image": {
     "decor": "decors/exercices/galeries-frise.png",

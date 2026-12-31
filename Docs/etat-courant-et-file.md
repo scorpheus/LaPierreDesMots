@@ -49,16 +49,17 @@ les premières mesures.
   outils des parents se chargeaient au toucher, et React garde un écran d'attente au moins 300 ms. Ils sont pris d'avance (`prechargerLieux`),
   et le routeur garde l'ancien écran jusqu'au suivant. Même promenade, site construit : 5 attentes de 0,3 s avant, aucune après, de 0 à 51 ms par
   lieu (281 ms au plus, processeur 4 fois plus lent). Garde : `tests/e2e/parcours-sans-attente.spec.ts`. À essayer sur la vraie tablette ;
-- [~] envoi de `main` : vérification complète de `1b66dde` rouge, quatre cas. Deux délais dépassés sur machine surchargée, rejoués verts ;
+- [x] envoi de `main`, fait depuis (`a7fccf3`) : vérification complète de `1b66dde` rouge, quatre cas. Deux délais dépassés sur machine surchargée, rejoués verts ;
   deux de l'explorateur, qui n'attendait pas les sept écrans chargés à part, corrigé (`tests/modele/explorateur.tsx`) ;
 - [x] trois captures de référence de la carte refaites avec l'accord du parent (31 déc., « Oui tu peux ») : le livre, la Cité et le marais y apparaissent ;
-- [~] designs rendus, à décider par le parent, aucun code : mots croisés en français (T105), espace d'anglais (T106) ;
+- [x] mots croisés en français (T105) et espace d'anglais (T106) : maquettes acceptées (« Oui fait les deux »), dans le jeu ;
 - [x] livre dont l'enfant est le héros (T107) : deux histoires écrites, relues par un autre agent, corrigées, page privée à lire (`bac-a-sable/livre-heros-2026-12-31/`) ;
 - [x] livre (T107) : six histoires de trois niveaux, relues par un second agent, puis par le chef de chantier à la demande du parent
   (« vérifie que c'est bon pour un enfant de 7 ans ») ; codé dans le jeu, contrat : [le livre des histoires](livre-des-histoires-2026-12-31.md) ;
 - [x] page des parents (T108) : maquette validée (« Je valide, la page des parents, elle est trop bien »), codée ;
 - [x] 28 images du livre peintes le 31 déc. dans Gemini, avec le compte du parent et à sa demande, puis posées (51 dessins) ;
-- [ ] à décider par le parent : la craie et le marteau dans la grotte de « Boum, boum » ; la première lecture par son enfant dira le reste ;
+- [x] « Boum, boum » donne le bon exemple (parent, 31 déc. : « oui il vaut mieux donner le bon exemple ») : dans la grotte, l'enfant ne touche
+  plus les dessins, n'écrit plus sur les murs et ne tape plus sur les pierres. Relue par la « maîtresse de CE1 ». Une règle pour les prochaines histoires ;
 - [ ] révisions espacées : elles sont rangées par étape (« c1 »), la même dans tous les exercices, et ne savent donc pas redonner le bon mot.
 
 **30 décembre (soir) — la cuisine du campement et les panneaux « C'est quoi ? » (T97, T98).** Contrat et preuves :
