@@ -135,9 +135,10 @@
   box-sizing: border-box;
   pointer-events: none;
 }
-.attrape-contenant { flex: none; inline-size: 5rem; }
+/* Une image, donc 96 px au moins. Posée au bas de la bande, qui peut être plus basse qu'elle. */
+.attrape-contenant { flex: none; align-self: flex-end; margin-block-end: -0.4rem; inline-size: max(5rem, 96px); }
 .attrape-contenant:has(> [data-contenant='nid']) { inline-size: 6.7rem; }
-.attrape-contenant > img { display: block; inline-size: 100%; max-block-size: 5.2rem; object-fit: contain; filter: drop-shadow(0 0.2rem 0.2rem rgb(20 30 50 / 40%)); }
+.attrape-contenant > img { display: block; inline-size: 100%; block-size: 96px; object-fit: contain; filter: drop-shadow(0 0.2rem 0.2rem rgb(20 30 50 / 40%)); }
 .attrape-contenant > [data-contenant='lanterne'][data-plein='oui'] { filter: brightness(1.08) drop-shadow(0 0 0.6rem #ffe45c); }
 .attrape-contenant[data-recoit='oui'] { animation: lieu-miam 420ms ease-in-out calc(var(--arrivee, 640ms)) both; }
 
@@ -237,7 +238,6 @@
   100% { inset-inline-start: 3.3rem; inset-block-start: calc(100% - var(--hauteur-recolte) / 2); rotate: 10deg; scale: 0.3; opacity: 0; }
 }
 
-@media (max-width: 480px) { .attrape-contenant:not(:has(> [data-contenant='nid'])) { inline-size: 3.6rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   .attrape-habit, .attrape-zone, .attrape-contenant, .attrape-mots-pris li, .attrape-etoile-prise { animation: none !important; }

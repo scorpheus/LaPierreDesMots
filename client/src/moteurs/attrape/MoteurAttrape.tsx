@@ -145,7 +145,7 @@ const ORNE_MIN = 6;
 
 /** Hauteur de la récolte, en bas de la zone : deux rangées de mots, trois sur un écran étroit. */
 const HAUTEUR_RECOLTE = 88;
-/** Le nid est une image : 96 px de haut au moins, donc plus de place que le seau ou la lanterne. */
+/** Le nid est large : il lui faut toute sa hauteur. Le seau et la lanterne, étroits, dépassent de 8 px : plus haute, la bande creuserait un trou dans la grille. */
 const HAUTEUR_RECOLTE_NID = 104;
 const HAUTEUR_RECOLTE_ETROITE = 124;
 const ZONE_ETROITE = 480;

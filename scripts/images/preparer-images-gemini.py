@@ -96,6 +96,7 @@ OBJETS = {
 LIVRE_DECORS = ('ile-tortue-1', 'ile-tortue-2', 'mer-matin', 'sommet-volcan', 'volcan-bulles', 'chambre-dragon', 'porte-ours', 'porte-ours-neige',
                 'colline-brume', 'lac-noir', 'mur-ouvert', 'maison-filou', 'sous-la-table', 'grande-surprise', 'trou-lapin')
 LIVRE_PLANCHES = {
+    'livre-histoires': (1, ('livre',)),
     'livre-1-planche-3': (2, ('lampe-bateau', 'petit-caillou')), 'livre-2-planche-1': (2, ('loup-peur', 'loup-souffle', 'loup-chapeau', 'pot-poivre')),
     'livre-3-planche-2': (2, ('poule-couve', 'bebe-dragon', 'gobi-coq', 'glace-vanille')), 'livre-3-planche-3': (2, ('grand-dragon', 'dessin-dragon')),
     'livre-3-planche-6': (3, ('traces-sable', 'dragon-nage', 'oeuf-lumiere')),

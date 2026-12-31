@@ -50,7 +50,8 @@ span.chaudron-place--1 { left: 51%; }
 .chaudron-place { box-sizing: border-box; top: 27%; inline-size: 23%; block-size: 14%; aspect-ratio: auto; border: 3px dashed #ffffffc9; border-radius: 50%; }
 .chaudron-flottant { z-index: 1; min-inline-size: 64px; min-block-size: 64px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .chaudron-flottant:focus-visible { outline: 4px solid var(--soleil); border-radius: 50%; }
-.chaudron-saut { display: block; block-size: 100%; }
+/* En vol, l'image passe devant la cuillère : seul le bouton posé dans le chaudron se touche. */
+.chaudron-saut { display: block; block-size: 100%; pointer-events: none; }
 /* Le bas de la récolte trempe : il s'efface dans le bouillon. */
 .chaudron-flottant img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; mask-image: linear-gradient(#000 70%, transparent 94%); transition: transform 500ms ease, opacity 500ms ease; }
 .chaudron[data-tours='1'] .chaudron-flottant img { transform: translateY(12%) rotate(24deg) scale(.86); opacity: .85; }

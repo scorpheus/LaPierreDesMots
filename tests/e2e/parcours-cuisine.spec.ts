@@ -139,6 +139,21 @@ for (const format of FORMATS) {
     await recolte('tomate').tap();
     await recolte('tomate').tap();
     await expect(page.locator('.chaudron')).toHaveAttribute('data-pret', 'oui');
+    // Pendant que la récolte saute du panier au chaudron, elle passe devant la cuillère : le doigt doit toucher la cuillère (31 déc. 2026).
+    const attrapes = await page.evaluate(() => {
+      const cuillere = document.querySelector('[data-cuillere]')!, r = cuillere.getBoundingClientRect(), pris: string[] = [];
+      for (const saut of document.querySelectorAll('.chaudron-saut')) for (const vol of saut.getAnimations()) {
+        vol.pause();
+        for (let ms = 0; ms <= 640; ms += 20) {
+          vol.currentTime = ms;
+          const touche = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          if (touche === null || !cuillere.contains(touche)) pris.push(`${String(ms)} ms : ${touche?.closest('button')?.getAttribute('aria-label') ?? 'rien'}`);
+        }
+        vol.finish();
+      }
+      return pris;
+    });
+    expect(attrapes, 'ce qui prend le doigt à la place de la cuillère').toEqual([]);
     await etat('2-pret');
     await tournerEnRond(page);
     await expect(page.locator('.chaudron')).toHaveAttribute('data-tours', '1');

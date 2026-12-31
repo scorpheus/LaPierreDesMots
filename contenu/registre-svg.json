@@ -102,12 +102,6 @@
       "consommateur": "client/src/monde/images-monde.ts",
       "symbole": "IMAGE_TROIS_MOTS",
       "raison": "L’arbre, l’oiseau et la maison de la deuxième scène de l’histoire, en attendant l’image « trois-mots »."
-    },
-    {
-      "fichier": "assets/livre/livre.svg",
-      "consommateur": "client/src/monde/images-monde.ts",
-      "symbole": "IMAGE_LIVRE",
-      "raison": "Le livre des histoires posé contre la Pierre, sur la carte et dans l’onglet « Essayer » du parent. Dessin au trait du dépôt, sans image source."
     }
   ],
   "archives": [
