@@ -1839,6 +1839,10 @@
     "file": "assets/lapin-fanions-wOcErR6y.webp",
     "src": "../contenu/assets/livre/lapin-fanions.webp"
   },
+  "../contenu/assets/livre/livre.webp": {
+    "file": "assets/livre-mYo4ryKb.webp",
+    "src": "../contenu/assets/livre/livre.webp"
+  },
   "../contenu/assets/livre/loup-chapeau.webp": {
     "file": "assets/loup-chapeau-C0-Y_e_E.webp",
     "src": "../contenu/assets/livre/loup-chapeau.webp"
@@ -4351,109 +4355,109 @@
     "file": "assets/ductus-minuscules-B8XBqC8V.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_Butin-e3aFjv7n.js": {
-    "file": "assets/Butin-e3aFjv7n.js",
+  "_Butin-ycbbfCMz.js": {
+    "file": "assets/Butin-ycbbfCMz.js",
     "name": "Butin",
     "imports": [
       "index.html"
     ]
   },
-  "_CadreSceneActivite-DyIt_FBw.js": {
-    "file": "assets/CadreSceneActivite-DyIt_FBw.js",
+  "_CadreSceneActivite-ZIBsENG3.js": {
+    "file": "assets/CadreSceneActivite-ZIBsENG3.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html",
-      "_TexteColore--6jaR4_Z.js",
-      "_activites-DcWwV2JX.js"
+      "_TexteColore-hkMiwZsd.js",
+      "_activites-C-jqnJCY.js"
     ]
   },
-  "_CascadeRecompense-r4yEitie.js": {
-    "file": "assets/CascadeRecompense-r4yEitie.js",
+  "_CascadeRecompense-B8dmHtqx.js": {
+    "file": "assets/CascadeRecompense-B8dmHtqx.js",
     "name": "CascadeRecompense",
     "imports": [
       "index.html"
     ]
   },
-  "_CestQuoi-BAYdNip6.js": {
-    "file": "assets/CestQuoi-BAYdNip6.js",
+  "_CestQuoi-Uamsr0po.js": {
+    "file": "assets/CestQuoi-Uamsr0po.js",
     "name": "CestQuoi",
     "imports": [
       "index.html",
-      "_Panneau-Cv5M16y8.js",
-      "_TexteColore--6jaR4_Z.js",
+      "_Panneau-CW2xt0Ja.js",
+      "_TexteColore-hkMiwZsd.js",
       "_partage-vallee-CWZqNx0D.js"
     ]
   },
-  "_DispositionMoteur-7Hy0pBQD.js": {
-    "file": "assets/DispositionMoteur-7Hy0pBQD.js",
+  "_DispositionMoteur-DsoBFg5d.js": {
+    "file": "assets/DispositionMoteur-DsoBFg5d.js",
     "name": "DispositionMoteur",
     "imports": [
       "index.html",
-      "_TexteColore--6jaR4_Z.js",
-      "_activites-DcWwV2JX.js"
+      "_TexteColore-hkMiwZsd.js",
+      "_activites-C-jqnJCY.js"
     ]
   },
-  "_EcranLivre-BrK4MCSP.js": {
-    "file": "assets/EcranLivre-BrK4MCSP.js",
+  "_EcranLivre-DDplxXUW.js": {
+    "file": "assets/EcranLivre-DDplxXUW.js",
     "name": "EcranLivre",
     "isDynamicEntry": true,
     "imports": [
       "_commun-BGaluCk_.js",
       "index.html",
-      "_Panneau-Cv5M16y8.js",
-      "_TexteColore--6jaR4_Z.js",
+      "_Panneau-CW2xt0Ja.js",
+      "_TexteColore-hkMiwZsd.js",
       "_partage-C1A6Ax61.js",
-      "_modele-Cwlkk1aN.js",
-      "_Gobi-DLW-Dqqy.js"
+      "_modele-DRIUUqwZ.js",
+      "_Gobi-Ca7vGhOE.js"
     ],
     "dynamicImports": [
       "src/livre/ToutesLesPages.tsx"
     ]
   },
-  "_Gestes-CQuTWQf5.js": {
-    "file": "assets/Gestes-CQuTWQf5.js",
+  "_Gestes-C-yNL745.js": {
+    "file": "assets/Gestes-C-yNL745.js",
     "name": "Gestes",
     "imports": [
       "index.html"
     ]
   },
-  "_Gobi-DLW-Dqqy.js": {
-    "file": "assets/Gobi-DLW-Dqqy.js",
+  "_Gobi-Ca7vGhOE.js": {
+    "file": "assets/Gobi-Ca7vGhOE.js",
     "name": "Gobi",
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_Gestes-CQuTWQf5.js"
+      "_TexteColore-hkMiwZsd.js",
+      "_Gestes-C-yNL745.js"
     ]
   },
-  "_MoteurLibre-DkGKuqip.js": {
-    "file": "assets/MoteurLibre-DkGKuqip.js",
+  "_MoteurLibre-lEEmxT6S.js": {
+    "file": "assets/MoteurLibre-lEEmxT6S.js",
     "name": "MoteurLibre",
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_DispositionMoteur-7Hy0pBQD.js"
+      "_DispositionMoteur-DsoBFg5d.js"
     ]
   },
-  "_Panneau-Cv5M16y8.js": {
-    "file": "assets/Panneau-Cv5M16y8.js",
+  "_Panneau-CW2xt0Ja.js": {
+    "file": "assets/Panneau-CW2xt0Ja.js",
     "name": "Panneau",
     "imports": [
       "index.html",
-      "_TexteColore--6jaR4_Z.js"
+      "_TexteColore-hkMiwZsd.js"
     ]
   },
-  "_TexteColore--6jaR4_Z.js": {
-    "file": "assets/TexteColore--6jaR4_Z.js",
+  "_TexteColore-hkMiwZsd.js": {
+    "file": "assets/TexteColore-hkMiwZsd.js",
     "name": "TexteColore",
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js"
     ]
   },
-  "_activites-DcWwV2JX.js": {
-    "file": "assets/activites-DcWwV2JX.js",
+  "_activites-C-jqnJCY.js": {
+    "file": "assets/activites-C-jqnJCY.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -4479,24 +4483,24 @@
     "file": "assets/images-BCAhf_SQ.js",
     "name": "images"
   },
-  "_images-monde-CQwB54Zi.js": {
-    "file": "assets/images-monde-CQwB54Zi.js",
+  "_images-monde-BXmIgJNM.js": {
+    "file": "assets/images-monde-BXmIgJNM.js",
     "name": "images-monde"
   },
-  "_modele-Cwlkk1aN.js": {
-    "file": "assets/modele-Cwlkk1aN.js",
+  "_modele-DRIUUqwZ.js": {
+    "file": "assets/modele-DRIUUqwZ.js",
     "name": "modele",
     "imports": [
-      "_images-monde-CQwB54Zi.js"
+      "_images-monde-BXmIgJNM.js"
     ]
   },
-  "_noeuds-faits-B6ALSXYA.js": {
-    "file": "assets/noeuds-faits-B6ALSXYA.js",
+  "_noeuds-faits-dtVpKAbq.js": {
+    "file": "assets/noeuds-faits-dtVpKAbq.js",
     "name": "noeuds-faits",
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_Gobi-DLW-Dqqy.js"
+      "_Gobi-Ca7vGhOE.js"
     ]
   },
   "_nom-region-CXbNQCrP.js": {
@@ -4529,25 +4533,25 @@
       "assets/ductus-minuscules-B8XBqC8V.json"
     ]
   },
-  "_textes-DhV1RVdf.js": {
-    "file": "assets/textes-DhV1RVdf.js",
+  "_textes-Cu0r-Q5W.js": {
+    "file": "assets/textes-Cu0r-Q5W.js",
     "name": "textes",
     "imports": [
       "index.html",
       "_images-BCAhf_SQ.js"
     ]
   },
-  "_use-pouvoirs-BDEbRXlw.js": {
-    "file": "assets/use-pouvoirs-BDEbRXlw.js",
+  "_use-pouvoirs-6txXJiRn.js": {
+    "file": "assets/use-pouvoirs-6txXJiRn.js",
     "name": "use-pouvoirs",
     "imports": [
       "index.html",
-      "_Gestes-CQuTWQf5.js",
-      "_Gobi-DLW-Dqqy.js"
+      "_Gestes-C-yNL745.js",
+      "_Gobi-Ca7vGhOE.js"
     ]
   },
   "index.html": {
-    "file": "assets/index-DHbimuKA.js",
+    "file": "assets/index-C8tpudGk.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -4567,7 +4571,7 @@
       "src/ecrans/partie.ts",
       "src/ecrans/EcranCodeParent.tsx",
       "src/ecrans/EcranChevalet.tsx",
-      "_EcranLivre-BrK4MCSP.js",
+      "_EcranLivre-DDplxXUW.js",
       "src/cuisine/EcranCuisine.tsx",
       "src/jardin/EcranJardin.tsx",
       "src/mathematiques/chemins/ParcoursChemins.tsx",
@@ -4579,7 +4583,7 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-xiLTFRDp.js",
+    "file": "assets/port-local-D2CserX3.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
@@ -5169,6 +5173,7 @@
       "assets/lac-noir-H83EpZNf.webp",
       "assets/lampe-bateau-DfPgGe7o.webp",
       "assets/lapin-fanions-wOcErR6y.webp",
+      "assets/livre-mYo4ryKb.webp",
       "assets/loup-chapeau-C0-Y_e_E.webp",
       "assets/loup-peur-DtVsS6Gq.webp",
       "assets/loup-souffle-BTeBNRjZ.webp",
@@ -5693,87 +5698,87 @@
     "isDynamicEntry": true
   },
   "src/cuisine/EcranCuisine.tsx": {
-    "file": "assets/EcranCuisine-B52ANSfP.js",
+    "file": "assets/EcranCuisine-VtT-28r2.js",
     "name": "EcranCuisine",
     "src": "src/cuisine/EcranCuisine.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_activites-DcWwV2JX.js",
-      "_use-pouvoirs-BDEbRXlw.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_Gestes-CQuTWQf5.js",
+      "_activites-C-jqnJCY.js",
+      "_use-pouvoirs-6txXJiRn.js",
+      "_TexteColore-hkMiwZsd.js",
+      "_Gestes-C-yNL745.js",
       "_images-BCAhf_SQ.js",
-      "_Gobi-DLW-Dqqy.js",
-      "_Panneau-Cv5M16y8.js",
+      "_Gobi-Ca7vGhOE.js",
+      "_Panneau-CW2xt0Ja.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js"
     ]
   },
   "src/ecrans/EcranCampement.tsx": {
-    "file": "assets/EcranCampement-BeXcTCa7.js",
+    "file": "assets/EcranCampement-Cwbnnrk6.js",
     "name": "EcranCampement",
     "src": "src/ecrans/EcranCampement.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_Gobi-DLW-Dqqy.js",
-      "_use-pouvoirs-BDEbRXlw.js",
+      "_Gobi-Ca7vGhOE.js",
+      "_use-pouvoirs-6txXJiRn.js",
       "_compagnon-memorise-C9mOfRMT.js",
-      "_textes-DhV1RVdf.js",
+      "_textes-Cu0r-Q5W.js",
       "_decor-KEEOWJU-.js",
-      "_Butin-e3aFjv7n.js",
-      "_modele-Cwlkk1aN.js",
-      "_noeuds-faits-B6ALSXYA.js",
+      "_Butin-ycbbfCMz.js",
+      "_modele-DRIUUqwZ.js",
+      "_noeuds-faits-dtVpKAbq.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_Gestes-CQuTWQf5.js",
+      "_TexteColore-hkMiwZsd.js",
+      "_Gestes-C-yNL745.js",
       "_images-BCAhf_SQ.js",
-      "_images-monde-CQwB54Zi.js"
+      "_images-monde-BXmIgJNM.js"
     ]
   },
   "src/ecrans/EcranCarte.tsx": {
-    "file": "assets/EcranCarte-DRLTbCF5.js",
+    "file": "assets/EcranCarte-BHkgW_w6.js",
     "name": "EcranCarte",
     "src": "src/ecrans/EcranCarte.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_Gobi-DLW-Dqqy.js",
-      "_use-pouvoirs-BDEbRXlw.js",
+      "_Gobi-Ca7vGhOE.js",
+      "_use-pouvoirs-6txXJiRn.js",
       "_compagnon-memorise-C9mOfRMT.js",
       "_nom-region-CXbNQCrP.js",
       "_eclats-Drj-2MCy.js",
-      "_images-monde-CQwB54Zi.js",
-      "_modele-Cwlkk1aN.js",
+      "_images-monde-BXmIgJNM.js",
+      "_modele-DRIUUqwZ.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_Gestes-CQuTWQf5.js"
+      "_TexteColore-hkMiwZsd.js",
+      "_Gestes-C-yNL745.js"
     ]
   },
   "src/ecrans/EcranChevalet.tsx": {
-    "file": "assets/EcranChevalet-Bij6O9qZ.js",
+    "file": "assets/EcranChevalet-DBRFjKJ9.js",
     "name": "EcranChevalet",
     "src": "src/ecrans/EcranChevalet.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_activites-DcWwV2JX.js",
-      "_MoteurLibre-DkGKuqip.js",
+      "_activites-C-jqnJCY.js",
+      "_MoteurLibre-lEEmxT6S.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js",
-      "_DispositionMoteur-7Hy0pBQD.js",
-      "_TexteColore--6jaR4_Z.js"
+      "_DispositionMoteur-DsoBFg5d.js",
+      "_TexteColore-hkMiwZsd.js"
     ]
   },
   "src/ecrans/EcranCodeParent.tsx": {
-    "file": "assets/EcranCodeParent-V9ao9zkp.js",
+    "file": "assets/EcranCodeParent-m_hqnhdb.js",
     "name": "EcranCodeParent",
     "src": "src/ecrans/EcranCodeParent.tsx",
     "isDynamicEntry": true,
@@ -5785,47 +5790,47 @@
     ]
   },
   "src/ecrans/EcranCoffre.tsx": {
-    "file": "assets/EcranCoffre-D8x63LQS.js",
+    "file": "assets/EcranCoffre-Bg5F6SmV.js",
     "name": "EcranCoffre",
     "src": "src/ecrans/EcranCoffre.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_Gobi-DLW-Dqqy.js",
-      "_Butin-e3aFjv7n.js",
-      "_noeuds-faits-B6ALSXYA.js",
-      "_modele-Cwlkk1aN.js",
+      "_Gobi-Ca7vGhOE.js",
+      "_Butin-ycbbfCMz.js",
+      "_noeuds-faits-dtVpKAbq.js",
+      "_modele-DRIUUqwZ.js",
       "_eclats-Drj-2MCy.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_Gestes-CQuTWQf5.js",
-      "_images-monde-CQwB54Zi.js"
+      "_TexteColore-hkMiwZsd.js",
+      "_Gestes-C-yNL745.js",
+      "_images-monde-BXmIgJNM.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard-D3i6XCn4.js",
+    "file": "assets/EcranDashboard-ENF_6oAS.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_CestQuoi-BAYdNip6.js",
-      "_images-monde-CQwB54Zi.js",
+      "_CestQuoi-Uamsr0po.js",
+      "_images-monde-BXmIgJNM.js",
       "_partage-C1A6Ax61.js",
       "_partage-vallee-CWZqNx0D.js",
-      "_modele-Cwlkk1aN.js",
+      "_modele-DRIUUqwZ.js",
       "_commun-BGaluCk_.js",
-      "_Panneau-Cv5M16y8.js",
-      "_TexteColore--6jaR4_Z.js"
+      "_Panneau-CW2xt0Ja.js",
+      "_TexteColore-hkMiwZsd.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-hN4NEPCP.js",
+    "file": "assets/EcranDebugRecompenses-DgaqRA2J.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
@@ -5833,13 +5838,13 @@
       "index.html",
       "_partage-C1A6Ax61.js",
       "_referentiels-BtUu4FG2.js",
-      "_CascadeRecompense-r4yEitie.js",
+      "_CascadeRecompense-B8dmHtqx.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js"
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-DQQ3MOMI.js",
+    "file": "assets/EcranGalerieParent-BIrimc7c.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
@@ -5851,26 +5856,26 @@
     ]
   },
   "src/ecrans/EcranOuverture.tsx": {
-    "file": "assets/EcranOuverture-DCoKYCpy.js",
+    "file": "assets/EcranOuverture-Tmh5xW0B.js",
     "name": "EcranOuverture",
     "src": "src/ecrans/EcranOuverture.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_Gobi-DLW-Dqqy.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_modele-Cwlkk1aN.js",
+      "_Gobi-Ca7vGhOE.js",
+      "_TexteColore-hkMiwZsd.js",
+      "_modele-DRIUUqwZ.js",
       "_eclats-Drj-2MCy.js",
       "_decor-KEEOWJU-.js",
-      "_images-monde-CQwB54Zi.js",
+      "_images-monde-BXmIgJNM.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js",
-      "_Gestes-CQuTWQf5.js"
+      "_Gestes-C-yNL745.js"
     ]
   },
   "src/ecrans/partie.ts": {
-    "file": "assets/partie-BKyespis.js",
+    "file": "assets/partie-DXyIMD8u.js",
     "name": "partie",
     "src": "src/ecrans/partie.ts",
     "isDynamicEntry": true,
@@ -5878,81 +5883,81 @@
       "index.html",
       "_partage-C1A6Ax61.js",
       "_referentiels-BtUu4FG2.js",
-      "_Gobi-DLW-Dqqy.js",
-      "_CascadeRecompense-r4yEitie.js",
-      "_MoteurLibre-DkGKuqip.js",
-      "_DispositionMoteur-7Hy0pBQD.js",
-      "_activites-DcWwV2JX.js",
-      "_CadreSceneActivite-DyIt_FBw.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_use-pouvoirs-BDEbRXlw.js",
-      "_Butin-e3aFjv7n.js",
-      "_images-monde-CQwB54Zi.js",
+      "_Gobi-Ca7vGhOE.js",
+      "_CascadeRecompense-B8dmHtqx.js",
+      "_MoteurLibre-lEEmxT6S.js",
+      "_DispositionMoteur-DsoBFg5d.js",
+      "_activites-C-jqnJCY.js",
+      "_CadreSceneActivite-ZIBsENG3.js",
+      "_TexteColore-hkMiwZsd.js",
+      "_use-pouvoirs-6txXJiRn.js",
+      "_Butin-ycbbfCMz.js",
+      "_images-monde-BXmIgJNM.js",
       "_nom-region-CXbNQCrP.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js",
-      "_Gestes-CQuTWQf5.js"
+      "_Gestes-C-yNL745.js"
     ]
   },
   "src/jardin/EcranJardin.tsx": {
-    "file": "assets/EcranJardin-V2fQSxdR.js",
+    "file": "assets/EcranJardin-DaGt9RfV.js",
     "name": "EcranJardin",
     "src": "src/jardin/EcranJardin.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_activites-DcWwV2JX.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_Gestes-CQuTWQf5.js",
+      "_activites-C-jqnJCY.js",
+      "_TexteColore-hkMiwZsd.js",
+      "_Gestes-C-yNL745.js",
       "_images-BCAhf_SQ.js",
-      "_textes-DhV1RVdf.js",
-      "_Panneau-Cv5M16y8.js",
+      "_textes-Cu0r-Q5W.js",
+      "_Panneau-CW2xt0Ja.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js"
     ]
   },
   "src/livre/ToutesLesPages.tsx": {
-    "file": "assets/ToutesLesPages-C5zvXmE0.js",
+    "file": "assets/ToutesLesPages-DyVqaMrQ.js",
     "name": "ToutesLesPages",
     "src": "src/livre/ToutesLesPages.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-C1A6Ax61.js",
-      "_EcranLivre-BrK4MCSP.js",
+      "_EcranLivre-DDplxXUW.js",
       "_commun-BGaluCk_.js",
       "_partage-vallee-CWZqNx0D.js",
-      "_Panneau-Cv5M16y8.js",
-      "_TexteColore--6jaR4_Z.js",
-      "_modele-Cwlkk1aN.js",
-      "_images-monde-CQwB54Zi.js",
-      "_Gobi-DLW-Dqqy.js",
-      "_Gestes-CQuTWQf5.js"
+      "_Panneau-CW2xt0Ja.js",
+      "_TexteColore-hkMiwZsd.js",
+      "_modele-DRIUUqwZ.js",
+      "_images-monde-BXmIgJNM.js",
+      "_Gobi-Ca7vGhOE.js",
+      "_Gestes-C-yNL745.js"
     ]
   },
   "src/mathematiques/chemins/ParcoursChemins.tsx": {
-    "file": "assets/ParcoursChemins-BVWyiTQj.js",
+    "file": "assets/ParcoursChemins-M-b3VNIq.js",
     "name": "ParcoursChemins",
     "src": "src/mathematiques/chemins/ParcoursChemins.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_CestQuoi-BAYdNip6.js",
-      "_DispositionMoteur-7Hy0pBQD.js",
-      "_CadreSceneActivite-DyIt_FBw.js",
-      "_Gobi-DLW-Dqqy.js",
-      "_activites-DcWwV2JX.js",
-      "_TexteColore--6jaR4_Z.js",
+      "_CestQuoi-Uamsr0po.js",
+      "_DispositionMoteur-DsoBFg5d.js",
+      "_CadreSceneActivite-ZIBsENG3.js",
+      "_Gobi-Ca7vGhOE.js",
+      "_activites-C-jqnJCY.js",
+      "_TexteColore-hkMiwZsd.js",
       "_partage-vallee-CWZqNx0D.js",
       "_commun-BGaluCk_.js",
       "_partage-C1A6Ax61.js",
-      "_Panneau-Cv5M16y8.js",
-      "_Gestes-CQuTWQf5.js"
+      "_Panneau-CW2xt0Ja.js",
+      "_Gestes-C-yNL745.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-BV89LnUe.js",
+    "file": "assets/VisiteDesEcrans-D33zCN77.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
@@ -5964,7 +5969,7 @@
     ]
   },
   "style.css": {
-    "file": "assets/style-cRrCHvU2.css",
+    "file": "assets/style-COTRaX3h.css",
     "src": "style.css"
   }
 }
