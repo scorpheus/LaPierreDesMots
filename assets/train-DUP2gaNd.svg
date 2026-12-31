@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/volcan-train-B_xek_u6.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/volcan-train-DC5ogulN.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-cendre" class="zone" data-region-svg="ciel-cendre" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,168 L933.3,173 L906.7,176.7 L880,178 L853.3,176.7 L826.7,173 L800,168 L773.3,163 L746.7,159.3 L720,158 L693.3,159.3 L666.7,163 L640,168 L613.3,173 L586.7,176.7 L560,178 L533.3,176.7 L506.7,173 L480,168 L453.3,163 L426.7,159.3 L400,158 L373.3,159.3 L346.7,163 L320,168 L293.3,173 L266.7,176.7 L240,178 L213.3,176.7 L186.7,173 L160,168 L133.3,163 L106.7,159.3 L80,158 L53.3,159.3 L26.7,163 L0,168 Z"/>

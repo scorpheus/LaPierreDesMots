@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-collier-D__M-2d-.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/clairiere-collier-Dc70C0HQ.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-du-matin" class="zone" data-region-svg="ciel-du-matin" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,152 L933.3,159 L906.7,164.1 L880,166 L853.3,164.1 L826.7,159 L800,152 L773.3,145 L746.7,139.9 L720,138 L693.3,139.9 L666.7,145 L640,152 L613.3,159 L586.7,164.1 L560,166 L533.3,164.1 L506.7,159 L480,152 L453.3,145 L426.7,139.9 L400,138 L373.3,139.9 L346.7,145 L320,152 L293.3,159 L266.7,164.1 L240,166 L213.3,164.1 L186.7,159 L160,152 L133.3,145 L106.7,139.9 L80,138 L53.3,139.9 L26.7,145 L0,152 Z"/>

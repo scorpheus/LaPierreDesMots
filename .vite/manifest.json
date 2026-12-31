@@ -776,7 +776,7 @@
     "src": "../contenu/assets/decors/exercices/cite-rayonnages.png"
   },
   "../contenu/assets/decors/exercices/cite-theatre-ombres.png": {
-    "file": "assets/cite-theatre-ombres-Ov4ABdJ7.avif",
+    "file": "assets/cite-theatre-ombres-BRJM9n9_.avif",
     "src": "../contenu/assets/decors/exercices/cite-theatre-ombres.png"
   },
   "../contenu/assets/decors/exercices/cite-vitrail.png": {
@@ -784,7 +784,7 @@
     "src": "../contenu/assets/decors/exercices/cite-vitrail.png"
   },
   "../contenu/assets/decors/exercices/clairiere-collier.png": {
-    "file": "assets/clairiere-collier-D__M-2d-.avif",
+    "file": "assets/clairiere-collier-Dc70C0HQ.avif",
     "src": "../contenu/assets/decors/exercices/clairiere-collier.png"
   },
   "../contenu/assets/decors/exercices/clairiere-guirlande.png": {
@@ -804,7 +804,7 @@
     "src": "../contenu/assets/decors/exercices/clairiere-lucioles.png"
   },
   "../contenu/assets/decors/exercices/clairiere-paniers.png": {
-    "file": "assets/clairiere-paniers-DJfSEfsX.avif",
+    "file": "assets/clairiere-paniers-B4yIVZ0I.avif",
     "src": "../contenu/assets/decors/exercices/clairiere-paniers.png"
   },
   "../contenu/assets/decors/exercices/clairiere-veillee.png": {
@@ -860,7 +860,7 @@
     "src": "../contenu/assets/decors/exercices/galeries-grottes.png"
   },
   "../contenu/assets/decors/exercices/galeries-passage.png": {
-    "file": "assets/galeries-passage-DFw_IRN9.avif",
+    "file": "assets/galeries-passage-BcvUwTIy.avif",
     "src": "../contenu/assets/decors/exercices/galeries-passage.png"
   },
   "../contenu/assets/decors/exercices/galeries-pierre.png": {
@@ -888,11 +888,11 @@
     "src": "../contenu/assets/decors/exercices/marais-coquillages.png"
   },
   "../contenu/assets/decors/exercices/marais-grenouilles.png": {
-    "file": "assets/marais-grenouilles-ClRICqDH.avif",
+    "file": "assets/marais-grenouilles-DE9MIAJU.avif",
     "src": "../contenu/assets/decors/exercices/marais-grenouilles.png"
   },
   "../contenu/assets/decors/exercices/marais-nenuphars.png": {
-    "file": "assets/marais-nenuphars-BlkZeZGG.avif",
+    "file": "assets/marais-nenuphars-bcioQwUd.avif",
     "src": "../contenu/assets/decors/exercices/marais-nenuphars.png"
   },
   "../contenu/assets/decors/exercices/marais-orage.png": {
@@ -900,7 +900,7 @@
     "src": "../contenu/assets/decors/exercices/marais-orage.png"
   },
   "../contenu/assets/decors/exercices/marais-poissons.png": {
-    "file": "assets/marais-poissons-Cf9I4v55.avif",
+    "file": "assets/marais-poissons-2QDJuzIT.avif",
     "src": "../contenu/assets/decors/exercices/marais-poissons.png"
   },
   "../contenu/assets/decors/exercices/marais-ponton.png": {
@@ -912,7 +912,7 @@
     "src": "../contenu/assets/decors/exercices/marais-roseaux.png"
   },
   "../contenu/assets/decors/exercices/volcan-coulee.png": {
-    "file": "assets/volcan-coulee-DYDGPkpz.avif",
+    "file": "assets/volcan-coulee-BI5qYSjF.avif",
     "src": "../contenu/assets/decors/exercices/volcan-coulee.png"
   },
   "../contenu/assets/decors/exercices/volcan-etoiles-filantes.png": {
@@ -932,7 +932,7 @@
     "src": "../contenu/assets/decors/exercices/volcan-sable.png"
   },
   "../contenu/assets/decors/exercices/volcan-train.png": {
-    "file": "assets/volcan-train-B_xek_u6.avif",
+    "file": "assets/volcan-train-DC5ogulN.avif",
     "src": "../contenu/assets/decors/exercices/volcan-train.png"
   },
   "../contenu/assets/decors/exercices/volcan-wagons.png": {
@@ -948,7 +948,7 @@
     "src": "../contenu/assets/decors/fresque-coloriage-v3.png"
   },
   "../contenu/assets/decors/monde-couleurs.webp": {
-    "file": "assets/monde-couleurs-vgrf_kaD.webp",
+    "file": "assets/monde-couleurs-DfbiVOAA.webp",
     "src": "../contenu/assets/decors/monde-couleurs.webp"
   },
   "../contenu/assets/decors/pierre-brisee.webp": {
@@ -956,7 +956,7 @@
     "src": "../contenu/assets/decors/pierre-brisee.webp"
   },
   "../contenu/assets/decors/regions/cite-des-histoires.webp": {
-    "file": "assets/cite-des-histoires-DGkYgnl4.webp",
+    "file": "assets/cite-des-histoires-CGbXB7T6.webp",
     "src": "../contenu/assets/decors/regions/cite-des-histoires.webp"
   },
   "../contenu/assets/decors/regions/clairiere.webp": {
@@ -991,6 +991,22 @@
     "file": "assets/agneau-DZqwtq1v.webp",
     "src": "../contenu/assets/decoupes/agneau.webp"
   },
+  "../contenu/assets/decoupes/appui-basalte.webp": {
+    "file": "assets/appui-basalte-CpP-P0t5.webp",
+    "src": "../contenu/assets/decoupes/appui-basalte.webp"
+  },
+  "../contenu/assets/decoupes/appui-feuille.webp": {
+    "file": "assets/appui-feuille-Ceh7vBPY.webp",
+    "src": "../contenu/assets/decoupes/appui-feuille.webp"
+  },
+  "../contenu/assets/decoupes/appui-nenuphar.webp": {
+    "file": "assets/appui-nenuphar-CjfNomxE.webp",
+    "src": "../contenu/assets/decoupes/appui-nenuphar.webp"
+  },
+  "../contenu/assets/decoupes/appui-pierre.webp": {
+    "file": "assets/appui-pierre-D0Fwb4R1.webp",
+    "src": "../contenu/assets/decoupes/appui-pierre.webp"
+  },
   "../contenu/assets/decoupes/arbres-automne.webp": {
     "file": "assets/arbres-automne-D1zoGSU3.webp",
     "src": "../contenu/assets/decoupes/arbres-automne.webp"
@@ -1014,6 +1030,10 @@
   "../contenu/assets/decoupes/bateau.webp": {
     "file": "assets/bateau-BkJ54KDN.webp",
     "src": "../contenu/assets/decoupes/bateau.webp"
+  },
+  "../contenu/assets/decoupes/bocal-lanterne.webp": {
+    "file": "assets/bocal-lanterne-CkRt1N2m.webp",
+    "src": "../contenu/assets/decoupes/bocal-lanterne.webp"
   },
   "../contenu/assets/decoupes/boite.webp": {
     "file": "assets/boite-OPHZaNgJ.webp",
@@ -1087,6 +1107,14 @@
     "file": "assets/cochon-CPMhuUr6.webp",
     "src": "../contenu/assets/decoupes/cochon.webp"
   },
+  "../contenu/assets/decoupes/coquillage-ouvert.webp": {
+    "file": "assets/coquillage-ouvert-Lug1sD42.webp",
+    "src": "../contenu/assets/decoupes/coquillage-ouvert.webp"
+  },
+  "../contenu/assets/decoupes/coquillage.webp": {
+    "file": "assets/coquillage-B5Gsbdgw.webp",
+    "src": "../contenu/assets/decoupes/coquillage.webp"
+  },
   "../contenu/assets/decoupes/danse.webp": {
     "file": "assets/danse-svNpJhZF.webp",
     "src": "../contenu/assets/decoupes/danse.webp"
@@ -1123,6 +1151,22 @@
     "file": "assets/filou-lunettes-BwhOwbop.webp",
     "src": "../contenu/assets/decoupes/filou-lunettes.webp"
   },
+  "../contenu/assets/decoupes/fruit-orange.webp": {
+    "file": "assets/fruit-orange-BXd9v0fc.webp",
+    "src": "../contenu/assets/decoupes/fruit-orange.webp"
+  },
+  "../contenu/assets/decoupes/fruit-poire.webp": {
+    "file": "assets/fruit-poire-BbaGj1qZ.webp",
+    "src": "../contenu/assets/decoupes/fruit-poire.webp"
+  },
+  "../contenu/assets/decoupes/fruit-pomme.webp": {
+    "file": "assets/fruit-pomme-CIexFXU3.webp",
+    "src": "../contenu/assets/decoupes/fruit-pomme.webp"
+  },
+  "../contenu/assets/decoupes/fruit-prune.webp": {
+    "file": "assets/fruit-prune-DUOuX6J4.webp",
+    "src": "../contenu/assets/decoupes/fruit-prune.webp"
+  },
   "../contenu/assets/decoupes/gants.webp": {
     "file": "assets/gants-DvZOzu4n.webp",
     "src": "../contenu/assets/decoupes/gants.webp"
@@ -1130,6 +1174,14 @@
   "../contenu/assets/decoupes/gateau-fete.webp": {
     "file": "assets/gateau-fete-BHTTkvxo.webp",
     "src": "../contenu/assets/decoupes/gateau-fete.webp"
+  },
+  "../contenu/assets/decoupes/geode-ouverte.webp": {
+    "file": "assets/geode-ouverte-fz0wc4P1.webp",
+    "src": "../contenu/assets/decoupes/geode-ouverte.webp"
+  },
+  "../contenu/assets/decoupes/geode.webp": {
+    "file": "assets/geode-Bj0HErsq.webp",
+    "src": "../contenu/assets/decoupes/geode.webp"
   },
   "../contenu/assets/decoupes/grenouille.webp": {
     "file": "assets/grenouille-DoocMKdb.webp",
@@ -1154,6 +1206,22 @@
   "../contenu/assets/decoupes/lavabo.webp": {
     "file": "assets/lavabo-CQze59bS.webp",
     "src": "../contenu/assets/decoupes/lavabo.webp"
+  },
+  "../contenu/assets/decoupes/livre-bleu.webp": {
+    "file": "assets/livre-bleu-BuJFoMcP.webp",
+    "src": "../contenu/assets/decoupes/livre-bleu.webp"
+  },
+  "../contenu/assets/decoupes/livre-jaune.webp": {
+    "file": "assets/livre-jaune-DPdKUuHr.webp",
+    "src": "../contenu/assets/decoupes/livre-jaune.webp"
+  },
+  "../contenu/assets/decoupes/livre-rouge.webp": {
+    "file": "assets/livre-rouge-DzhE2NkY.webp",
+    "src": "../contenu/assets/decoupes/livre-rouge.webp"
+  },
+  "../contenu/assets/decoupes/livre-vert.webp": {
+    "file": "assets/livre-vert-Dl5BO62M.webp",
+    "src": "../contenu/assets/decoupes/livre-vert.webp"
   },
   "../contenu/assets/decoupes/locomotive.webp": {
     "file": "assets/locomotive-YIs5JCY3.webp",
@@ -1227,6 +1295,22 @@
     "file": "assets/parapluie-CS3BMGbO.webp",
     "src": "../contenu/assets/decoupes/parapluie.webp"
   },
+  "../contenu/assets/decoupes/peche-bleu.webp": {
+    "file": "assets/peche-bleu-DZBkKhim.webp",
+    "src": "../contenu/assets/decoupes/peche-bleu.webp"
+  },
+  "../contenu/assets/decoupes/peche-orange.webp": {
+    "file": "assets/peche-orange-BDogdm4p.webp",
+    "src": "../contenu/assets/decoupes/peche-orange.webp"
+  },
+  "../contenu/assets/decoupes/peche-rose.webp": {
+    "file": "assets/peche-rose-Dg_nuo5e.webp",
+    "src": "../contenu/assets/decoupes/peche-rose.webp"
+  },
+  "../contenu/assets/decoupes/peche-vert.webp": {
+    "file": "assets/peche-vert-Bw82D8-K.webp",
+    "src": "../contenu/assets/decoupes/peche-vert.webp"
+  },
   "../contenu/assets/decoupes/pic.webp": {
     "file": "assets/pic-C0STnt6b.webp",
     "src": "../contenu/assets/decoupes/pic.webp"
@@ -1250,6 +1334,14 @@
   "../contenu/assets/decoupes/poule.webp": {
     "file": "assets/poule-CAV6WtoZ.webp",
     "src": "../contenu/assets/decoupes/poule.webp"
+  },
+  "../contenu/assets/decoupes/prise-etoile.webp": {
+    "file": "assets/prise-etoile-HdtmStXO.webp",
+    "src": "../contenu/assets/decoupes/prise-etoile.webp"
+  },
+  "../contenu/assets/decoupes/prise-luciole.webp": {
+    "file": "assets/prise-luciole-CdfQZLIu.webp",
+    "src": "../contenu/assets/decoupes/prise-luciole.webp"
   },
   "../contenu/assets/decoupes/rat.webp": {
     "file": "assets/rat-C3ZF_Khs.webp",
@@ -1278,6 +1370,10 @@
   "../contenu/assets/decoupes/savon.webp": {
     "file": "assets/savon-yX8ESpzb.webp",
     "src": "../contenu/assets/decoupes/savon.webp"
+  },
+  "../contenu/assets/decoupes/seau.webp": {
+    "file": "assets/seau-RIMBqCEy.webp",
+    "src": "../contenu/assets/decoupes/seau.webp"
   },
   "../contenu/assets/decoupes/serpent.webp": {
     "file": "assets/serpent-HUDQ6IaR.webp",
@@ -1639,9 +1735,85 @@
     "file": "assets/tulipe-3-BShAD1Z8.webp",
     "src": "../contenu/assets/jardin/tulipe-3.webp"
   },
+  "../contenu/assets/mathematiques/chemins/arbre.webp": {
+    "file": "assets/arbre-Bou_1DGe.webp",
+    "src": "../contenu/assets/mathematiques/chemins/arbre.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/assiette.webp": {
+    "file": "assets/assiette-eLKDOKph.webp",
+    "src": "../contenu/assets/mathematiques/chemins/assiette.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/balance-fleau.webp": {
+    "file": "assets/balance-fleau-BJ-Z_GBG.webp",
+    "src": "../contenu/assets/mathematiques/chemins/balance-fleau.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/balance-pied.webp": {
+    "file": "assets/balance-pied-CRehmuGo.webp",
+    "src": "../contenu/assets/mathematiques/chemins/balance-pied.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/balance-plateau.webp": {
+    "file": "assets/balance-plateau-CQ0XohIW.webp",
+    "src": "../contenu/assets/mathematiques/chemins/balance-plateau.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/berge.webp": {
+    "file": "assets/berge-ADc2vTc4.webp",
+    "src": "../contenu/assets/mathematiques/chemins/berge.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/billet-10.webp": {
+    "file": "assets/billet-10-BDrC53ih.webp",
+    "src": "../contenu/assets/mathematiques/chemins/billet-10.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/billet-20.webp": {
+    "file": "assets/billet-20-BGi_F7SN.webp",
+    "src": "../contenu/assets/mathematiques/chemins/billet-20.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/billet-5.webp": {
+    "file": "assets/billet-5-Dan-Jb70.webp",
+    "src": "../contenu/assets/mathematiques/chemins/billet-5.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/billet-50.webp": {
+    "file": "assets/billet-50-Ds3gpKCA.webp",
+    "src": "../contenu/assets/mathematiques/chemins/billet-50.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/bourse.webp": {
+    "file": "assets/bourse-DUtcK-G2.webp",
+    "src": "../contenu/assets/mathematiques/chemins/bourse.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/cadran.webp": {
+    "file": "assets/cadran-CtAof2kv.webp",
+    "src": "../contenu/assets/mathematiques/chemins/cadran.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/caisse-basse.webp": {
+    "file": "assets/caisse-basse-Ban--tfv.webp",
+    "src": "../contenu/assets/mathematiques/chemins/caisse-basse.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/caisse-etiquette.webp": {
+    "file": "assets/caisse-etiquette-X7xLI0Tk.webp",
+    "src": "../contenu/assets/mathematiques/chemins/caisse-etiquette.webp"
+  },
   "../contenu/assets/mathematiques/chemins/chantier.webp": {
     "file": "assets/chantier-DpNwbjKF.webp",
     "src": "../contenu/assets/mathematiques/chemins/chantier.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/charrette.webp": {
+    "file": "assets/charrette-QhK4NZdf.webp",
+    "src": "../contenu/assets/mathematiques/chemins/charrette.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/dalle.webp": {
+    "file": "assets/dalle-Dj8cLEWe.webp",
+    "src": "../contenu/assets/mathematiques/chemins/dalle.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/eau.webp": {
+    "file": "assets/eau-CD6QXOGA.webp",
+    "src": "../contenu/assets/mathematiques/chemins/eau.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/ecole.webp": {
+    "file": "assets/ecole-BmJ4fIBQ.webp",
+    "src": "../contenu/assets/mathematiques/chemins/ecole.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/etagere.webp": {
+    "file": "assets/etagere-Cdk-j4gN.webp",
+    "src": "../contenu/assets/mathematiques/chemins/etagere.webp"
   },
   "../contenu/assets/mathematiques/chemins/filou.webp": {
     "file": "assets/filou-BfWz0YJx.webp",
@@ -1651,9 +1823,25 @@
     "file": "assets/formes-DzcWtPcR.webp",
     "src": "../contenu/assets/mathematiques/chemins/formes.webp"
   },
+  "../contenu/assets/mathematiques/chemins/gare.webp": {
+    "file": "assets/gare-wMr1xvka.webp",
+    "src": "../contenu/assets/mathematiques/chemins/gare.webp"
+  },
   "../contenu/assets/mathematiques/chemins/gobi-joie.webp": {
     "file": "assets/gobi-joie-B_Wkzcx2.webp",
     "src": "../contenu/assets/mathematiques/chemins/gobi-joie.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/graine.webp": {
+    "file": "assets/graine-BgpNq6v2.webp",
+    "src": "../contenu/assets/mathematiques/chemins/graine.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/haie.webp": {
+    "file": "assets/haie-hNbARp32.webp",
+    "src": "../contenu/assets/mathematiques/chemins/haie.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/herbe.webp": {
+    "file": "assets/herbe-B2jrlJZ0.webp",
+    "src": "../contenu/assets/mathematiques/chemins/herbe.webp"
   },
   "../contenu/assets/mathematiques/chemins/histoires.webp": {
     "file": "assets/histoires-DEhkjznj.webp",
@@ -1667,6 +1855,42 @@
     "file": "assets/jardin-ahjHIp95.webp",
     "src": "../contenu/assets/mathematiques/chemins/jardin.webp"
   },
+  "../contenu/assets/mathematiques/chemins/livre-recettes.webp": {
+    "file": "assets/livre-recettes-DEjEwsAi.webp",
+    "src": "../contenu/assets/mathematiques/chemins/livre-recettes.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/maison-bleue.webp": {
+    "file": "assets/maison-bleue-DTj4NtSe.webp",
+    "src": "../contenu/assets/mathematiques/chemins/maison-bleue.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/maison-grise.webp": {
+    "file": "assets/maison-grise-CsTi3BAE.webp",
+    "src": "../contenu/assets/mathematiques/chemins/maison-grise.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/maison-jaune.webp": {
+    "file": "assets/maison-jaune-BcEa94LQ.webp",
+    "src": "../contenu/assets/mathematiques/chemins/maison-jaune.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/maison-orange.webp": {
+    "file": "assets/maison-orange-Ce7b0UrR.webp",
+    "src": "../contenu/assets/mathematiques/chemins/maison-orange.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/maison-rose.webp": {
+    "file": "assets/maison-rose-vHcYqEwN.webp",
+    "src": "../contenu/assets/mathematiques/chemins/maison-rose.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/maison-rouge.webp": {
+    "file": "assets/maison-rouge-DZWMANug.webp",
+    "src": "../contenu/assets/mathematiques/chemins/maison-rouge.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/maison-verte.webp": {
+    "file": "assets/maison-verte-84UN3AZY.webp",
+    "src": "../contenu/assets/mathematiques/chemins/maison-verte.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/maison-violette.webp": {
+    "file": "assets/maison-violette-CNpaGP1I.webp",
+    "src": "../contenu/assets/mathematiques/chemins/maison-violette.webp"
+  },
   "../contenu/assets/mathematiques/chemins/marche.webp": {
     "file": "assets/marche-C4rCXckY.webp",
     "src": "../contenu/assets/mathematiques/chemins/marche.webp"
@@ -1674,6 +1898,10 @@
   "../contenu/assets/mathematiques/chemins/moulin.webp": {
     "file": "assets/moulin-CYGTb2ia.webp",
     "src": "../contenu/assets/mathematiques/chemins/moulin.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/mur.webp": {
+    "file": "assets/mur-BMVfK6UT.webp",
+    "src": "../contenu/assets/mathematiques/chemins/mur.webp"
   },
   "../contenu/assets/mathematiques/chemins/objet-bille.webp": {
     "file": "assets/objet-bille-CjKITk-J.webp",
@@ -1715,9 +1943,121 @@
     "file": "assets/objet-tomate-BZcSYryw.webp",
     "src": "../contenu/assets/mathematiques/chemins/objet-tomate.webp"
   },
+  "../contenu/assets/mathematiques/chemins/pancarte.webp": {
+    "file": "assets/pancarte-DpcCoNvK.webp",
+    "src": "../contenu/assets/mathematiques/chemins/pancarte.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/piece-centimes.webp": {
+    "file": "assets/piece-centimes-DnmV6vsv.webp",
+    "src": "../contenu/assets/mathematiques/chemins/piece-centimes.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/piece-deux.webp": {
+    "file": "assets/piece-deux--xv1IiH-.webp",
+    "src": "../contenu/assets/mathematiques/chemins/piece-deux.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/piece-un.webp": {
+    "file": "assets/piece-un-DBbZSzF6.webp",
+    "src": "../contenu/assets/mathematiques/chemins/piece-un.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/pierre-claire.webp": {
+    "file": "assets/pierre-claire-D8tlonVx.webp",
+    "src": "../contenu/assets/mathematiques/chemins/pierre-claire.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/pierre-grise.webp": {
+    "file": "assets/pierre-grise-DoRG_GzO.webp",
+    "src": "../contenu/assets/mathematiques/chemins/pierre-grise.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/planche-clous.webp": {
+    "file": "assets/planche-clous-BRRXTarG.webp",
+    "src": "../contenu/assets/mathematiques/chemins/planche-clous.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/planche.webp": {
+    "file": "assets/planche-0-DdlEor.webp",
+    "src": "../contenu/assets/mathematiques/chemins/planche.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/poids.webp": {
+    "file": "assets/poids-DXZOTTE3.webp",
+    "src": "../contenu/assets/mathematiques/chemins/poids.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/porte-fermee.webp": {
+    "file": "assets/porte-fermee-DRaD4Rmj.webp",
+    "src": "../contenu/assets/mathematiques/chemins/porte-fermee.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/porte-ouverte.webp": {
+    "file": "assets/porte-ouverte-Dq_4gis9.webp",
+    "src": "../contenu/assets/mathematiques/chemins/porte-ouverte.webp"
+  },
   "../contenu/assets/mathematiques/chemins/riviere.webp": {
     "file": "assets/riviere-DX45jvwD.webp",
     "src": "../contenu/assets/mathematiques/chemins/riviere.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/sac-etiquette.webp": {
+    "file": "assets/sac-etiquette-DHVZgwK6.webp",
+    "src": "../contenu/assets/mathematiques/chemins/sac-etiquette.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/sac.webp": {
+    "file": "assets/sac-VawlL2bH.webp",
+    "src": "../contenu/assets/mathematiques/chemins/sac.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tarte.webp": {
+    "file": "assets/tarte-GX7dsRdf.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tarte.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/terre.webp": {
+    "file": "assets/terre-p4CAl70n.webp",
+    "src": "../contenu/assets/mathematiques/chemins/terre.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-aiguille.webp": {
+    "file": "assets/tresor-aiguille-8XD4yIHU.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-aiguille.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-arrosoir.webp": {
+    "file": "assets/tresor-arrosoir-OyIUCBSa.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-arrosoir.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-brique.webp": {
+    "file": "assets/tresor-brique-C79Bgrke.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-brique.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-caillou.webp": {
+    "file": "assets/tresor-caillou-6NPnN1HJ.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-caillou.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-galet.webp": {
+    "file": "assets/tresor-galet-BsRArZ8y.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-galet.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-graine.webp": {
+    "file": "assets/tresor-graine-D_QyNOAh.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-graine.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-lanterne.webp": {
+    "file": "assets/tresor-lanterne-BaLx_dab.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-lanterne.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-panier.webp": {
+    "file": "assets/tresor-panier-CoIuNIAM.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-panier.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-perle.webp": {
+    "file": "assets/tresor-perle-C__IZFDi.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-perle.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-planchette.webp": {
+    "file": "assets/tresor-planchette-C9HHQrN_.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-planchette.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-plume.webp": {
+    "file": "assets/tresor-plume-CepNwJyd.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-plume.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-roue.webp": {
+    "file": "assets/tresor-roue-Cz19sMBt.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-roue.webp"
+  },
+  "../contenu/assets/mathematiques/chemins/tresor-ruban.webp": {
+    "file": "assets/tresor-ruban-B9cgZ02L.webp",
+    "src": "../contenu/assets/mathematiques/chemins/tresor-ruban.webp"
   },
   "../contenu/assets/mathematiques/chemins/village.webp": {
     "file": "assets/village-DK2LavmJ.webp",
@@ -3803,100 +4143,100 @@
     "file": "assets/ductus-minuscules-B8XBqC8V.json",
     "src": "../contenu/referentiel/ductus-minuscules.json"
   },
-  "_Butin-DQB_KriI.js": {
-    "file": "assets/Butin-DQB_KriI.js",
+  "_Butin-D-WWrq5v.js": {
+    "file": "assets/Butin-D-WWrq5v.js",
     "name": "Butin",
     "imports": [
       "index.html"
     ]
   },
-  "_CadreSceneActivite-CvBlAiYi.js": {
-    "file": "assets/CadreSceneActivite-CvBlAiYi.js",
+  "_CadreSceneActivite-DeWzf1wp.js": {
+    "file": "assets/CadreSceneActivite-DeWzf1wp.js",
     "name": "CadreSceneActivite",
     "imports": [
       "index.html",
-      "_TexteColore-Q88JzjXe.js",
-      "_activites-BcfxtSIL.js"
+      "_TexteColore-D2agk286.js",
+      "_activites-CBQgKTW8.js"
     ]
   },
-  "_CascadeRecompense-Ej6_gtU4.js": {
-    "file": "assets/CascadeRecompense-Ej6_gtU4.js",
+  "_CascadeRecompense-DkRR9bQ2.js": {
+    "file": "assets/CascadeRecompense-DkRR9bQ2.js",
     "name": "CascadeRecompense",
     "imports": [
       "index.html"
     ]
   },
-  "_CestQuoi-BE_V9Pkd.js": {
-    "file": "assets/CestQuoi-BE_V9Pkd.js",
+  "_CestQuoi-DCpTID7s.js": {
+    "file": "assets/CestQuoi-DCpTID7s.js",
     "name": "CestQuoi",
     "imports": [
       "index.html",
-      "_Panneau-Dd78nji_.js",
-      "_TexteColore-Q88JzjXe.js",
+      "_Panneau-IwmyehoC.js",
+      "_TexteColore-D2agk286.js",
       "_partage-vallee-FXaPrdWZ.js"
     ]
   },
-  "_DispositionMoteur-cUM14GX7.js": {
-    "file": "assets/DispositionMoteur-cUM14GX7.js",
+  "_DispositionMoteur-DQi36hNs.js": {
+    "file": "assets/DispositionMoteur-DQi36hNs.js",
     "name": "DispositionMoteur",
     "imports": [
       "index.html",
-      "_TexteColore-Q88JzjXe.js",
-      "_activites-BcfxtSIL.js"
+      "_TexteColore-D2agk286.js",
+      "_activites-CBQgKTW8.js"
     ]
   },
-  "_GalerieExercices-DGt9YCRg.js": {
-    "file": "assets/GalerieExercices-DGt9YCRg.js",
+  "_GalerieExercices-BimPsbQz.js": {
+    "file": "assets/GalerieExercices-BimPsbQz.js",
     "name": "GalerieExercices",
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js"
     ]
   },
-  "_Gestes-CGqripF1.js": {
-    "file": "assets/Gestes-CGqripF1.js",
+  "_Gestes-CtflQWaK.js": {
+    "file": "assets/Gestes-CtflQWaK.js",
     "name": "Gestes",
     "imports": [
       "index.html"
     ]
   },
-  "_Gobi-y5T4Axl1.js": {
-    "file": "assets/Gobi-y5T4Axl1.js",
+  "_Gobi-DVeMWCNf.js": {
+    "file": "assets/Gobi-DVeMWCNf.js",
     "name": "Gobi",
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_TexteColore-Q88JzjXe.js",
-      "_Gestes-CGqripF1.js"
+      "_TexteColore-D2agk286.js",
+      "_Gestes-CtflQWaK.js"
     ]
   },
-  "_MoteurLibre-DfhymPqm.js": {
-    "file": "assets/MoteurLibre-DfhymPqm.js",
+  "_MoteurLibre-_6K5Q0yv.js": {
+    "file": "assets/MoteurLibre-_6K5Q0yv.js",
     "name": "MoteurLibre",
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_DispositionMoteur-cUM14GX7.js"
+      "_DispositionMoteur-DQi36hNs.js"
     ]
   },
-  "_Panneau-Dd78nji_.js": {
-    "file": "assets/Panneau-Dd78nji_.js",
+  "_Panneau-IwmyehoC.js": {
+    "file": "assets/Panneau-IwmyehoC.js",
     "name": "Panneau",
     "imports": [
       "index.html",
-      "_TexteColore-Q88JzjXe.js"
+      "_TexteColore-D2agk286.js"
     ]
   },
-  "_TexteColore-Q88JzjXe.js": {
-    "file": "assets/TexteColore-Q88JzjXe.js",
+  "_TexteColore-D2agk286.js": {
+    "file": "assets/TexteColore-D2agk286.js",
     "name": "TexteColore",
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js"
     ]
   },
-  "_activites-BcfxtSIL.js": {
-    "file": "assets/activites-BcfxtSIL.js",
+  "_activites-CBQgKTW8.js": {
+    "file": "assets/activites-CBQgKTW8.js",
     "name": "activites",
     "imports": [
       "index.html"
@@ -3933,13 +4273,13 @@
       "_images-monde-Bl4xrhHD.js"
     ]
   },
-  "_noeuds-faits-CHR22Vv1.js": {
-    "file": "assets/noeuds-faits-CHR22Vv1.js",
+  "_noeuds-faits-S-7zPEva.js": {
+    "file": "assets/noeuds-faits-S-7zPEva.js",
     "name": "noeuds-faits",
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_Gobi-y5T4Axl1.js"
+      "_Gobi-DVeMWCNf.js"
     ]
   },
   "_nom-region-CXbNQCrP.js": {
@@ -3969,25 +4309,25 @@
       "assets/ductus-minuscules-B8XBqC8V.json"
     ]
   },
-  "_textes-BobNv8GE.js": {
-    "file": "assets/textes-BobNv8GE.js",
+  "_textes-CSM6y70E.js": {
+    "file": "assets/textes-CSM6y70E.js",
     "name": "textes",
     "imports": [
       "index.html",
       "_images-BCAhf_SQ.js"
     ]
   },
-  "_use-pouvoirs-BE_yh7ea.js": {
-    "file": "assets/use-pouvoirs-BE_yh7ea.js",
+  "_use-pouvoirs-B1Tq4aGt.js": {
+    "file": "assets/use-pouvoirs-B1Tq4aGt.js",
     "name": "use-pouvoirs",
     "imports": [
       "index.html",
-      "_Gestes-CGqripF1.js",
-      "_Gobi-y5T4Axl1.js"
+      "_Gestes-CtflQWaK.js",
+      "_Gobi-DVeMWCNf.js"
     ]
   },
   "index.html": {
-    "file": "assets/index-x7awDxQa.js",
+    "file": "assets/index-JAoZbxfm.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -4017,7 +4357,7 @@
     ]
   },
   "src/api/port-local.ts": {
-    "file": "assets/port-local-Mjp6rRCn.js",
+    "file": "assets/port-local-BEw5V49_.js",
     "name": "port-local",
     "src": "src/api/port-local.ts",
     "isDynamicEntry": true,
@@ -4219,14 +4559,14 @@
       "assets/cite-pellicule-_oEUz1If.avif",
       "assets/cite-ponts-utAfVRLm.avif",
       "assets/cite-rayonnages-CaNaCS6Q.avif",
-      "assets/cite-theatre-ombres-Ov4ABdJ7.avif",
+      "assets/cite-theatre-ombres-BRJM9n9_.avif",
       "assets/cite-vitrail-u13Evw3M.avif",
-      "assets/clairiere-collier-D__M-2d-.avif",
+      "assets/clairiere-collier-Dc70C0HQ.avif",
       "assets/clairiere-guirlande-DzAoxgPR.avif",
       "assets/clairiere-lianes-BWmAVtEW.avif",
       "assets/clairiere-luciole-BfieGSDG.avif",
       "assets/clairiere-lucioles-DnTlsZqG.avif",
-      "assets/clairiere-paniers-DJfSEfsX.avif",
+      "assets/clairiere-paniers-B4yIVZ0I.avif",
       "assets/clairiere-veillee-BlHaOuM8.avif",
       "assets/foret-bestiaire-5DNNSg4Y.avif",
       "assets/foret-buee-Bnv0vX5w.avif",
@@ -4240,25 +4580,25 @@
       "assets/galeries-echos-Bdf6LJTF.avif",
       "assets/galeries-frise-7H2du2aN.avif",
       "assets/galeries-grottes-CboQB7_c.avif",
-      "assets/galeries-passage-DFw_IRN9.avif",
+      "assets/galeries-passage-BcvUwTIy.avif",
       "assets/galeries-pierre-UsB7Xt2Z.avif",
       "assets/galeries-stalagmites-DPmDDLsN.avif",
       "assets/galeries-tracer-cristal-CMyEO64J.avif",
       "assets/galeries-tracer-paroi-BifJ7jB7.avif",
       "assets/galeries-veine-BIMRiqof.avif",
       "assets/marais-coquillages-8rmftg8i.avif",
-      "assets/marais-grenouilles-ClRICqDH.avif",
-      "assets/marais-nenuphars-BlkZeZGG.avif",
+      "assets/marais-grenouilles-DE9MIAJU.avif",
+      "assets/marais-nenuphars-bcioQwUd.avif",
       "assets/marais-orage-DSRg5KQU.avif",
-      "assets/marais-poissons-Cf9I4v55.avif",
+      "assets/marais-poissons-2QDJuzIT.avif",
       "assets/marais-ponton-B0a-XLjY.avif",
       "assets/marais-roseaux-rZhKsWDQ.avif",
-      "assets/volcan-coulee-DYDGPkpz.avif",
+      "assets/volcan-coulee-BI5qYSjF.avif",
       "assets/volcan-etoiles-filantes-D35yHbGM.avif",
       "assets/volcan-fresque-C8APKHbC.avif",
       "assets/volcan-geodes-BFs7uq5B.avif",
       "assets/volcan-sable-DLE4FP0j.avif",
-      "assets/volcan-train-B_xek_u6.avif",
+      "assets/volcan-train-DC5ogulN.avif",
       "assets/volcan-wagons-Dl67Duap.avif",
       "assets/forge-coloriage-v3-CXSiLROy.avif",
       "assets/fresque-coloriage-v3-DAZL4yYP.avif",
@@ -4399,9 +4739,9 @@
       "assets/salade-tomate-Cyt5PdSe.webp",
       "assets/tomate-citrouille-DOxgdM5j.webp",
       "assets/tomate-tomate-BQqnOYeH.webp",
-      "assets/monde-couleurs-vgrf_kaD.webp",
+      "assets/monde-couleurs-DfbiVOAA.webp",
       "assets/pierre-brisee-DCYIk9B6.webp",
-      "assets/cite-des-histoires-DGkYgnl4.webp",
+      "assets/cite-des-histoires-CGbXB7T6.webp",
       "assets/clairiere-CM69bVyS.webp",
       "assets/foret-muette-Dw_QXwdV.webp",
       "assets/galeries-DBQ8p6a6.webp",
@@ -4409,12 +4749,17 @@
       "assets/volcan-B9fuMrMo.webp",
       "assets/abeille-fleur-rouge-Dy44nfTE.webp",
       "assets/agneau-DZqwtq1v.webp",
+      "assets/appui-basalte-CpP-P0t5.webp",
+      "assets/appui-feuille-Ceh7vBPY.webp",
+      "assets/appui-nenuphar-CjfNomxE.webp",
+      "assets/appui-pierre-D0Fwb4R1.webp",
       "assets/arbres-automne-D1zoGSU3.webp",
       "assets/balle-CVZSVo9V.webp",
       "assets/ballon-7DNxe1Hp.webp",
       "assets/banc-DTgoMvRD.webp",
       "assets/barbe-DKUgyAmk.webp",
       "assets/bateau-BkJ54KDN.webp",
+      "assets/bocal-lanterne-CkRt1N2m.webp",
       "assets/boite-OPHZaNgJ.webp",
       "assets/bol-Cy0ymjDt.webp",
       "assets/bus-B_Jwk4HV.webp",
@@ -4433,6 +4778,8 @@
       "assets/citron-CWFYsFV6.webp",
       "assets/cle-rouge-BQ8eEKf3.webp",
       "assets/cochon-CPMhuUr6.webp",
+      "assets/coquillage-ouvert-Lug1sD42.webp",
+      "assets/coquillage-B5Gsbdgw.webp",
       "assets/danse-svNpJhZF.webp",
       "assets/domino-CRULAwH0.webp",
       "assets/dos-Q80tGhgQ.webp",
@@ -4442,14 +4789,24 @@
       "assets/feu-rouge-xC4ZMoRI.webp",
       "assets/feu-Zgg2xbn5.webp",
       "assets/filou-lunettes-BwhOwbop.webp",
+      "assets/fruit-orange-BXd9v0fc.webp",
+      "assets/fruit-poire-BbaGj1qZ.webp",
+      "assets/fruit-pomme-CIexFXU3.webp",
+      "assets/fruit-prune-DUOuX6J4.webp",
       "assets/gants-DvZOzu4n.webp",
       "assets/gateau-fete-BHTTkvxo.webp",
+      "assets/geode-ouverte-fz0wc4P1.webp",
+      "assets/geode-Bj0HErsq.webp",
       "assets/grenouille-DoocMKdb.webp",
       "assets/hibou-gris-_zJ15_KH.webp",
       "assets/hibou-XM-9wSYP.webp",
       "assets/jupe-C6Vg9bdI.webp",
       "assets/lapin-BIdNN2FO.webp",
       "assets/lavabo-CQze59bS.webp",
+      "assets/livre-bleu-BuJFoMcP.webp",
+      "assets/livre-jaune-DPdKUuHr.webp",
+      "assets/livre-rouge-DzhE2NkY.webp",
+      "assets/livre-vert-Dl5BO62M.webp",
       "assets/locomotive-YIs5JCY3.webp",
       "assets/luciole-jaune-BAXcXYSb.webp",
       "assets/lune-CCnh69ci.webp",
@@ -4468,12 +4825,18 @@
       "assets/pain-5TwL1t7F.webp",
       "assets/papier-msbUojhM.webp",
       "assets/parapluie-CS3BMGbO.webp",
+      "assets/peche-bleu-DZBkKhim.webp",
+      "assets/peche-orange-BDogdm4p.webp",
+      "assets/peche-rose-Dg_nuo5e.webp",
+      "assets/peche-vert-Bw82D8-K.webp",
       "assets/pic-C0STnt6b.webp",
       "assets/pied-D1S3olvL.webp",
       "assets/poisson-orange-DVp2pP49.webp",
       "assets/pont-CbMz27Tw.webp",
       "assets/porte-zwlxFp_Q.webp",
       "assets/poule-CAV6WtoZ.webp",
+      "assets/prise-etoile-HdtmStXO.webp",
+      "assets/prise-luciole-CdfQZLIu.webp",
       "assets/rat-C3ZF_Khs.webp",
       "assets/renard-Bn5LifQ6.webp",
       "assets/rideau-CUYIe8r4.webp",
@@ -4481,6 +4844,7 @@
       "assets/sapin-Dafi29fZ.webp",
       "assets/sardine-BzSJCyU0.webp",
       "assets/savon-yX8ESpzb.webp",
+      "assets/seau-RIMBqCEy.webp",
       "assets/serpent-HUDQ6IaR.webp",
       "assets/sirene-CWgvUmKE.webp",
       "assets/soleil-BzxkjL3-.webp",
@@ -4556,15 +4920,48 @@
       "assets/tulipe-1-D7fwCV3N.webp",
       "assets/tulipe-2-D3hgWq95.webp",
       "assets/tulipe-3-BShAD1Z8.webp",
+      "assets/arbre-Bou_1DGe.webp",
+      "assets/assiette-eLKDOKph.webp",
+      "assets/balance-fleau-BJ-Z_GBG.webp",
+      "assets/balance-pied-CRehmuGo.webp",
+      "assets/balance-plateau-CQ0XohIW.webp",
+      "assets/berge-ADc2vTc4.webp",
+      "assets/billet-10-BDrC53ih.webp",
+      "assets/billet-20-BGi_F7SN.webp",
+      "assets/billet-5-Dan-Jb70.webp",
+      "assets/billet-50-Ds3gpKCA.webp",
+      "assets/bourse-DUtcK-G2.webp",
+      "assets/cadran-CtAof2kv.webp",
+      "assets/caisse-basse-Ban--tfv.webp",
+      "assets/caisse-etiquette-X7xLI0Tk.webp",
       "assets/chantier-DpNwbjKF.webp",
+      "assets/charrette-QhK4NZdf.webp",
+      "assets/dalle-Dj8cLEWe.webp",
+      "assets/eau-CD6QXOGA.webp",
+      "assets/ecole-BmJ4fIBQ.webp",
+      "assets/etagere-Cdk-j4gN.webp",
       "assets/filou-BfWz0YJx.webp",
       "assets/formes-DzcWtPcR.webp",
+      "assets/gare-wMr1xvka.webp",
       "assets/gobi-joie-B_Wkzcx2.webp",
+      "assets/graine-BgpNq6v2.webp",
+      "assets/haie-hNbARp32.webp",
+      "assets/herbe-B2jrlJZ0.webp",
       "assets/histoires-DEhkjznj.webp",
       "assets/horloge-BGyHniYm.webp",
       "assets/jardin-ahjHIp95.webp",
+      "assets/livre-recettes-DEjEwsAi.webp",
+      "assets/maison-bleue-DTj4NtSe.webp",
+      "assets/maison-grise-CsTi3BAE.webp",
+      "assets/maison-jaune-BcEa94LQ.webp",
+      "assets/maison-orange-Ce7b0UrR.webp",
+      "assets/maison-rose-vHcYqEwN.webp",
+      "assets/maison-rouge-DZWMANug.webp",
+      "assets/maison-verte-84UN3AZY.webp",
+      "assets/maison-violette-CNpaGP1I.webp",
       "assets/marche-C4rCXckY.webp",
       "assets/moulin-CYGTb2ia.webp",
+      "assets/mur-BMVfK6UT.webp",
       "assets/objet-bille-CjKITk-J.webp",
       "assets/objet-carotte-wuenKTBy.webp",
       "assets/objet-cartable-CJU2mxWO.webp",
@@ -4575,7 +4972,35 @@
       "assets/objet-raisin-CucPOk_9.webp",
       "assets/objet-salade-CStVP7hG.webp",
       "assets/objet-tomate-BZcSYryw.webp",
+      "assets/pancarte-DpcCoNvK.webp",
+      "assets/piece-centimes-DnmV6vsv.webp",
+      "assets/piece-deux--xv1IiH-.webp",
+      "assets/piece-un-DBbZSzF6.webp",
+      "assets/pierre-claire-D8tlonVx.webp",
+      "assets/pierre-grise-DoRG_GzO.webp",
+      "assets/planche-clous-BRRXTarG.webp",
+      "assets/planche-0-DdlEor.webp",
+      "assets/poids-DXZOTTE3.webp",
+      "assets/porte-fermee-DRaD4Rmj.webp",
+      "assets/porte-ouverte-Dq_4gis9.webp",
       "assets/riviere-DX45jvwD.webp",
+      "assets/sac-etiquette-DHVZgwK6.webp",
+      "assets/sac-VawlL2bH.webp",
+      "assets/tarte-GX7dsRdf.webp",
+      "assets/terre-p4CAl70n.webp",
+      "assets/tresor-aiguille-8XD4yIHU.webp",
+      "assets/tresor-arrosoir-OyIUCBSa.webp",
+      "assets/tresor-brique-C79Bgrke.webp",
+      "assets/tresor-caillou-6NPnN1HJ.webp",
+      "assets/tresor-galet-BsRArZ8y.webp",
+      "assets/tresor-graine-D_QyNOAh.webp",
+      "assets/tresor-lanterne-BaLx_dab.webp",
+      "assets/tresor-panier-CoIuNIAM.webp",
+      "assets/tresor-perle-C__IZFDi.webp",
+      "assets/tresor-planchette-C9HHQrN_.webp",
+      "assets/tresor-plume-CepNwJyd.webp",
+      "assets/tresor-roue-Cz19sMBt.webp",
+      "assets/tresor-ruban-B9cgZ02L.webp",
       "assets/village-DK2LavmJ.webp",
       "assets/trois-mots-Dg5Itqfz.webp",
       "assets/aide-gobi-montre-cible.normal.16d5cf94-D9FLCR52.opus",
@@ -4993,83 +5418,83 @@
     "isDynamicEntry": true
   },
   "src/cuisine/EcranCuisine.tsx": {
-    "file": "assets/EcranCuisine-DwJ1S9JQ.js",
+    "file": "assets/EcranCuisine-BQQOa16K.js",
     "name": "EcranCuisine",
     "src": "src/cuisine/EcranCuisine.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_activites-BcfxtSIL.js",
-      "_use-pouvoirs-BE_yh7ea.js",
-      "_TexteColore-Q88JzjXe.js",
-      "_Gestes-CGqripF1.js",
+      "_activites-CBQgKTW8.js",
+      "_use-pouvoirs-B1Tq4aGt.js",
+      "_TexteColore-D2agk286.js",
+      "_Gestes-CtflQWaK.js",
       "_images-BCAhf_SQ.js",
-      "_Gobi-y5T4Axl1.js",
-      "_Panneau-Dd78nji_.js",
+      "_Gobi-DVeMWCNf.js",
+      "_Panneau-IwmyehoC.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/ecrans/EcranCampement.tsx": {
-    "file": "assets/EcranCampement-DSKcqNO8.js",
+    "file": "assets/EcranCampement-DNG96d-x.js",
     "name": "EcranCampement",
     "src": "src/ecrans/EcranCampement.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_Gobi-y5T4Axl1.js",
-      "_use-pouvoirs-BE_yh7ea.js",
+      "_Gobi-DVeMWCNf.js",
+      "_use-pouvoirs-B1Tq4aGt.js",
       "_compagnon-memorise-C9mOfRMT.js",
-      "_textes-BobNv8GE.js",
+      "_textes-CSM6y70E.js",
       "_decor-KEEOWJU-.js",
-      "_Butin-DQB_KriI.js",
+      "_Butin-D-WWrq5v.js",
       "_modele-DY09uFhg.js",
-      "_noeuds-faits-CHR22Vv1.js",
+      "_noeuds-faits-S-7zPEva.js",
       "_commun-BGaluCk_.js",
-      "_TexteColore-Q88JzjXe.js",
-      "_Gestes-CGqripF1.js",
+      "_TexteColore-D2agk286.js",
+      "_Gestes-CtflQWaK.js",
       "_images-BCAhf_SQ.js",
       "_images-monde-Bl4xrhHD.js"
     ]
   },
   "src/ecrans/EcranCarte.tsx": {
-    "file": "assets/EcranCarte-C7taLiHD.js",
+    "file": "assets/EcranCarte-BbJpGpiJ.js",
     "name": "EcranCarte",
     "src": "src/ecrans/EcranCarte.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_Gobi-y5T4Axl1.js",
-      "_use-pouvoirs-BE_yh7ea.js",
+      "_Gobi-DVeMWCNf.js",
+      "_use-pouvoirs-B1Tq4aGt.js",
       "_compagnon-memorise-C9mOfRMT.js",
       "_nom-region-CXbNQCrP.js",
       "_eclats-Drj-2MCy.js",
       "_images-monde-Bl4xrhHD.js",
       "_modele-DY09uFhg.js",
       "_commun-BGaluCk_.js",
-      "_TexteColore-Q88JzjXe.js",
-      "_Gestes-CGqripF1.js"
+      "_TexteColore-D2agk286.js",
+      "_Gestes-CtflQWaK.js"
     ]
   },
   "src/ecrans/EcranChevalet.tsx": {
-    "file": "assets/EcranChevalet-CBwMxXHl.js",
+    "file": "assets/EcranChevalet-C1jP1wls.js",
     "name": "EcranChevalet",
     "src": "src/ecrans/EcranChevalet.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_activites-BcfxtSIL.js",
-      "_MoteurLibre-DfhymPqm.js",
+      "_activites-CBQgKTW8.js",
+      "_MoteurLibre-_6K5Q0yv.js",
       "_commun-BGaluCk_.js",
-      "_DispositionMoteur-cUM14GX7.js",
-      "_TexteColore-Q88JzjXe.js"
+      "_DispositionMoteur-DQi36hNs.js",
+      "_TexteColore-D2agk286.js"
     ]
   },
   "src/ecrans/EcranCodeParent.tsx": {
-    "file": "assets/EcranCodeParent-x13r8-MY.js",
+    "file": "assets/EcranCodeParent-BYYsop6o.js",
     "name": "EcranCodeParent",
     "src": "src/ecrans/EcranCodeParent.tsx",
     "isDynamicEntry": true,
@@ -5080,45 +5505,45 @@
     ]
   },
   "src/ecrans/EcranCoffre.tsx": {
-    "file": "assets/EcranCoffre-BP_MwDfK.js",
+    "file": "assets/EcranCoffre-DIRqVIw4.js",
     "name": "EcranCoffre",
     "src": "src/ecrans/EcranCoffre.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_Gobi-y5T4Axl1.js",
-      "_Butin-DQB_KriI.js",
-      "_noeuds-faits-CHR22Vv1.js",
+      "_Gobi-DVeMWCNf.js",
+      "_Butin-D-WWrq5v.js",
+      "_noeuds-faits-S-7zPEva.js",
       "_modele-DY09uFhg.js",
       "_eclats-Drj-2MCy.js",
       "_commun-BGaluCk_.js",
-      "_TexteColore-Q88JzjXe.js",
-      "_Gestes-CGqripF1.js",
+      "_TexteColore-D2agk286.js",
+      "_Gestes-CtflQWaK.js",
       "_images-monde-Bl4xrhHD.js"
     ]
   },
   "src/ecrans/EcranDashboard.tsx": {
-    "file": "assets/EcranDashboard-CZe_G2pw.js",
+    "file": "assets/EcranDashboard-EU13bjDC.js",
     "name": "EcranDashboard",
     "src": "src/ecrans/EcranDashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-DGt9YCRg.js",
+      "_GalerieExercices-BimPsbQz.js",
       "_partage-DOBl_zUd.js",
       "_partage-vallee-FXaPrdWZ.js",
-      "_CestQuoi-BE_V9Pkd.js",
+      "_CestQuoi-DCpTID7s.js",
       "_commun-BGaluCk_.js",
-      "_Panneau-Dd78nji_.js",
-      "_TexteColore-Q88JzjXe.js"
+      "_Panneau-IwmyehoC.js",
+      "_TexteColore-D2agk286.js"
     ],
     "dynamicImports": [
       "src/base/adaptateur-sqlite-wasm.ts"
     ]
   },
   "src/ecrans/EcranDebugRecompenses.tsx": {
-    "file": "assets/EcranDebugRecompenses-BMtkJM9b.js",
+    "file": "assets/EcranDebugRecompenses-DwNEaRL6.js",
     "name": "EcranDebugRecompenses",
     "src": "src/ecrans/EcranDebugRecompenses.tsx",
     "isDynamicEntry": true,
@@ -5126,42 +5551,42 @@
       "index.html",
       "_partage-DOBl_zUd.js",
       "_referentiels-BtUu4FG2.js",
-      "_CascadeRecompense-Ej6_gtU4.js",
+      "_CascadeRecompense-DkRR9bQ2.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/ecrans/EcranGalerieParent.tsx": {
-    "file": "assets/EcranGalerieParent-BdmtV3Ih.js",
+    "file": "assets/EcranGalerieParent-BExlJtMB.js",
     "name": "EcranGalerieParent",
     "src": "src/ecrans/EcranGalerieParent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_GalerieExercices-DGt9YCRg.js",
+      "_GalerieExercices-BimPsbQz.js",
       "_commun-BGaluCk_.js",
       "_partage-DOBl_zUd.js"
     ]
   },
   "src/ecrans/EcranOuverture.tsx": {
-    "file": "assets/EcranOuverture-COnRuH-9.js",
+    "file": "assets/EcranOuverture-BOiz2tlA.js",
     "name": "EcranOuverture",
     "src": "src/ecrans/EcranOuverture.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_Gobi-y5T4Axl1.js",
-      "_TexteColore-Q88JzjXe.js",
+      "_Gobi-DVeMWCNf.js",
+      "_TexteColore-D2agk286.js",
       "_modele-DY09uFhg.js",
       "_eclats-Drj-2MCy.js",
       "_decor-KEEOWJU-.js",
       "_images-monde-Bl4xrhHD.js",
       "_commun-BGaluCk_.js",
-      "_Gestes-CGqripF1.js"
+      "_Gestes-CtflQWaK.js"
     ]
   },
   "src/ecrans/partie.ts": {
-    "file": "assets/partie-D0QTGb_Q.js",
+    "file": "assets/partie-BxDth5ef.js",
     "name": "partie",
     "src": "src/ecrans/partie.ts",
     "isDynamicEntry": true,
@@ -5169,60 +5594,60 @@
       "index.html",
       "_partage-DOBl_zUd.js",
       "_referentiels-BtUu4FG2.js",
-      "_Gobi-y5T4Axl1.js",
-      "_CascadeRecompense-Ej6_gtU4.js",
-      "_MoteurLibre-DfhymPqm.js",
-      "_DispositionMoteur-cUM14GX7.js",
-      "_activites-BcfxtSIL.js",
-      "_CadreSceneActivite-CvBlAiYi.js",
-      "_TexteColore-Q88JzjXe.js",
-      "_use-pouvoirs-BE_yh7ea.js",
-      "_Butin-DQB_KriI.js",
+      "_Gobi-DVeMWCNf.js",
+      "_CascadeRecompense-DkRR9bQ2.js",
+      "_MoteurLibre-_6K5Q0yv.js",
+      "_DispositionMoteur-DQi36hNs.js",
+      "_activites-CBQgKTW8.js",
+      "_CadreSceneActivite-DeWzf1wp.js",
+      "_TexteColore-D2agk286.js",
+      "_use-pouvoirs-B1Tq4aGt.js",
+      "_Butin-D-WWrq5v.js",
       "_images-monde-Bl4xrhHD.js",
       "_nom-region-CXbNQCrP.js",
       "_commun-BGaluCk_.js",
-      "_Gestes-CGqripF1.js"
+      "_Gestes-CtflQWaK.js"
     ]
   },
   "src/jardin/EcranJardin.tsx": {
-    "file": "assets/EcranJardin-DFgWPICf.js",
+    "file": "assets/EcranJardin-BBasaypt.js",
     "name": "EcranJardin",
     "src": "src/jardin/EcranJardin.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_partage-DOBl_zUd.js",
-      "_activites-BcfxtSIL.js",
-      "_TexteColore-Q88JzjXe.js",
-      "_Gestes-CGqripF1.js",
+      "_activites-CBQgKTW8.js",
+      "_TexteColore-D2agk286.js",
+      "_Gestes-CtflQWaK.js",
       "_images-BCAhf_SQ.js",
-      "_textes-BobNv8GE.js",
-      "_Panneau-Dd78nji_.js",
+      "_textes-CSM6y70E.js",
+      "_Panneau-IwmyehoC.js",
       "_commun-BGaluCk_.js"
     ]
   },
   "src/mathematiques/chemins/ParcoursChemins.tsx": {
-    "file": "assets/ParcoursChemins-DmhXoMW_.js",
+    "file": "assets/ParcoursChemins-DFJJbDvE.js",
     "name": "ParcoursChemins",
     "src": "src/mathematiques/chemins/ParcoursChemins.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_CestQuoi-BE_V9Pkd.js",
-      "_DispositionMoteur-cUM14GX7.js",
-      "_CadreSceneActivite-CvBlAiYi.js",
-      "_Gobi-y5T4Axl1.js",
-      "_activites-BcfxtSIL.js",
-      "_TexteColore-Q88JzjXe.js",
+      "_CestQuoi-DCpTID7s.js",
+      "_DispositionMoteur-DQi36hNs.js",
+      "_CadreSceneActivite-DeWzf1wp.js",
+      "_Gobi-DVeMWCNf.js",
+      "_activites-CBQgKTW8.js",
+      "_TexteColore-D2agk286.js",
       "_partage-vallee-FXaPrdWZ.js",
       "_commun-BGaluCk_.js",
       "_partage-DOBl_zUd.js",
-      "_Panneau-Dd78nji_.js",
-      "_Gestes-CGqripF1.js"
+      "_Panneau-IwmyehoC.js",
+      "_Gestes-CtflQWaK.js"
     ]
   },
   "src/parent/VisiteDesEcrans.tsx": {
-    "file": "assets/VisiteDesEcrans-DR_gPDnP.js",
+    "file": "assets/VisiteDesEcrans-Crnmsl9L.js",
     "name": "VisiteDesEcrans",
     "src": "src/parent/VisiteDesEcrans.tsx",
     "isDynamicEntry": true,
@@ -5233,7 +5658,7 @@
     ]
   },
   "style.css": {
-    "file": "assets/style-C4a7aay0.css",
+    "file": "assets/style-D4cMCyIT.css",
     "src": "style.css"
   }
 }

@@ -17,7 +17,7 @@
   -->
   <g id="calque-fond">
     <path class="fond" fill="#FFF6E3" stroke="none" d="M0,0 L960,0 L960,600 L0,600 Z"/>
-    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/marais-poissons-Cf9I4v55.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <image data-fond-illustre="ecole" href="/LaPierreDesMots/assets/marais-poissons-2QDJuzIT.avif" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <g id="calque-zones" fill="#8E97A8" stroke="#1B2440" stroke-width="4" stroke-linejoin="round" opacity="0" aria-hidden="true">
     <path id="ciel-au-dessus" class="zone" data-region-svg="ciel-au-dessus" fill="#8E97A8" fill-rule="evenodd" d="M0,0 L960,0 L960,118 L933.3,123.8 L906.7,126.9 L880,125.8 L853.3,121.1 L826.7,114.9 L800,110.2 L773.3,109.1 L746.7,112.2 L720,118 L693.3,123.8 L666.7,126.9 L640,125.8 L613.3,121.1 L586.7,114.9 L560,110.2 L533.3,109.1 L506.7,112.2 L480,118 L453.3,123.8 L426.7,126.9 L400,125.8 L373.3,121.1 L346.7,114.9 L320,110.2 L293.3,109.1 L266.7,112.2 L240,118 L213.3,123.8 L186.7,126.9 L160,125.8 L133.3,121.1 L106.7,114.9 L80,110.2 L53.3,109.1 L26.7,112.2 L0,118 Z"/>
