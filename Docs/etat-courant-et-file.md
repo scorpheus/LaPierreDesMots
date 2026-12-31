@@ -11,8 +11,8 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] trois lieux qui arrivent un par un sur la carte, avec leur petite fenêtre ;
 - [x] image de la montgolfière, peinte ;
 - [x] les trois images de contrôle de la carte, refaites avec l'accord du parent (« Oui vas y ») ;
-- [ ] vérification complète, puis envoi de `main` ;
-- [ ] le son des mots anglais : à décider par le parent.
+- [x] vérification complète verte (15 étapes sur 15), `main` envoyé (`a7fccf3`) ;
+- [x] le son des mots anglais : refusé par le parent (« Non je ne veux pas de voix dans l app »).
 
 **31 décembre — le site publié allégé (« une passe d'optimisation »).** Mesuré avant et après, tablette simulée
 (processeur ralenti quatre fois), sur le même poste :

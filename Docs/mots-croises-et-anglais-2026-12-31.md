@@ -17,8 +17,8 @@ Accord du parent, 31 décembre 2026 : « Oui fait les deux ». Les maquettes son
 
 - Neuf leçons de cinq mots environ, chacune en trois temps : découvrir les mots, retrouver le bon dessin, les écrire dans une grille.
 - Le mot à écrire se voit, puis se cache à la première lettre. « Revoir le mot » le remontre autant qu'on veut.
-- **Le son manque.** Aucun clip anglais n'existe. En attendant, le panneau dit « Un grand peut te lire le mot ». Une voix anglaise est
-  un téléchargement à demander au parent.
+- **Pas de son, décision du parent** (31 décembre 2026) : « Non je ne veux pas de voix dans l app ». Le panneau dit « Un grand peut te
+  lire le mot ».
 
 ## Quand ces lieux arrivent
 
