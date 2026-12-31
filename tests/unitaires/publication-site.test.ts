@@ -15,7 +15,7 @@ import {
 } from '../../scripts/publier-site.mjs';
 import { empreinteLivrable } from '../../scripts/preparer-publication-pages.mjs';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe('recette des fichiers réellement publiés', () => {
   it('accepte la racine réelle du jeu et vérifie aussi le worker, l’icône et les images', async () => {
@@ -46,6 +46,28 @@ describe('recette des fichiers réellement publiés', () => {
       new URL(adresse).pathname.endsWith('version-build.json')
         ? Response.json({ version: 'nouveau' }) : new Response('<html>Maintenance</html>')));
     await expect(verifierSiteDistant('nouveau', [])).rejects.toThrow(/racine React/u);
+  });
+
+  it.each([
+    ['un 503 passager se redemande', [503, 503, 200], 3, null],
+    ['un 503 qui dure reste un échec', [503, 503, 503, 503, 200], 4, /HTTP 503/u],
+    ['un fichier absent échoue tout de suite', [404, 200], 1, /HTTP 404/u],
+  ] as const)('%s', async (_nom, statuts, demandes, refus) => {
+    vi.useFakeTimers();
+    let rang = 0;
+    vi.stubGlobal('fetch', vi.fn(async (adresse: URL | string) => {
+      const chemin = new URL(adresse).pathname;
+      if (chemin.endsWith('citron.webp')) return new Response('', { status: statuts[rang++] ?? 200 });
+      if (chemin.endsWith('version-build.json')) return Response.json({ version: 'nouveau' });
+      if (chemin.endsWith('service-worker.js')) return new Response("const VERSION = 'nouveau';");
+      if (chemin.endsWith('manifest.webmanifest')) return Response.json({ icons: [{ src: 'icones/gobi.svg' }] });
+      return new Response('<div id="racine"></div>');
+    }));
+    const verdict = verifierSiteDistant('nouveau', ['https://scorpheus.github.io/LaPierreDesMots/assets/citron.webp'])
+      .then(() => null, (erreur: unknown) => String(erreur));
+    await vi.runAllTimersAsync();
+    if (refus === null) expect(await verdict).toBeNull(); else expect(await verdict).toMatch(refus);
+    expect(rang).toBe(demandes);
   });
 
   it('isole les caches de deux workers différents même si les autres fichiers sont identiques', () => {

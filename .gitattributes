@@ -1,0 +1,2 @@
+# Un script qui commence par « #! » ne se charge plus dans Vitest quand Windows lui met des fins de ligne CRLF.
+*.mjs text eol=lf

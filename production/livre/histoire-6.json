@@ -107,7 +107,7 @@
       "fourmi"
     ]
   },
-  "horsListe": {
+  "horsListe": {"rapportée": "rapporter, conjugué", "arrivais": "arriver, à l’imparfait", "devines": "deviner, connu à l’oral, jeu de devinettes", "deviné": "deviner, connu à l’oral", "réfléchit": "réfléchir, mot de la classe", 
     "escargot": "mot nouveau",
     "abricot": "mot nouveau",
     "abricots": "mot nouveau",
@@ -335,7 +335,7 @@
         "La plume était à la poule. Elle est assise sur son nid.",
         "Tu lui demandes : « As-tu vu une tarte ? »",
         "« Non ! dit la poule. Je n’ai pas vu de tarte aux abricots ! »",
-        "Aux abricots ? Comment le sait-elle ? La poule devient toute rouge.",
+        "Aux abricots ? Toi, tu ne l’as pas dit ! Alors, comment le sait-elle ? La poule devient toute rouge.",
         "Elle cache aussi un gros ballon sous son aile. « C’est un œuf ! dit-elle. Va plutôt voir le lapin ! »"
       ],
       "image": {
@@ -419,7 +419,7 @@
         },
         {
           "si": "ours&bonjour",
-          "t": "« Au revoir ! » dit le petit arbre. La poule arrive et lui dit : « Chut ! Un arbre ne parle pas ! »"
+          "t": "« Au revoir ! » dit le petit arbre. Une poule arrive et lui dit : « Chut ! Un arbre ne parle pas ! »"
         },
         {
           "si": "ours&!bonjour",
@@ -585,13 +585,13 @@
         "poule"
       ],
       "evoque": [
-        "filou",
+        "filou", "lapin",
         "escargot"
       ],
       "texte": [
         {
           "si": "direct",
-          "t": "Tu arrives sous le gros arbre. Gobi te demande : « Qui lit très bien, par ici ? » Et toi, as-tu une idée ?"
+          "t": "Tu arrives sous le gros arbre. Gobi réfléchit : « Le lapin a dit : c’est la fête de quelqu’un qui lit très bien. Mais qui ? » Et toi, as-tu une idée ?"
         },
         {
           "si": "presse",
@@ -724,7 +724,7 @@
       "texte": [
         {
           "si": "attendu",
-          "t": "Tu cours chez Filou. Un petit arbre court aussi, et il arrive avant toi !"
+          "t": "Tu cours chez Filou. Un petit arbre court aussi : c’est l’ours, caché derrière ! Il arrive avant toi."
         },
         {
           "si": "retour",
@@ -765,8 +765,8 @@
         "lapin"
       ],
       "texte": [
-        "La lumière revient. « SURPRISE ! » crient tes amis. La tarte est là, sur la table !",
-        "« On a caché la tarte pour te faire une surprise ! » dit la poule. « Et vous ne m’avez rien dit ! » dit Filou en riant.",
+        "La lumière revient. « SURPRISE ! » crient tes amis. La tarte est là, sur la table : l’ours l’a rapportée !",
+        "« Tu arrivais trop tôt ! dit la poule. Alors, j’ai vite caché la tarte, pour que tu ne devines rien. »","« Et moi, je l’ai cherchée partout ! dit Filou en riant. Vous ne m’avez rien dit ! »",
         "« C’est la fête de quelqu’un qui lit très bien, dit le lapin. Quelqu’un qui a rendu ses couleurs à la Clairière. »",
         "« Mais qui ? » demande Gobi.",
         "Tout le monde te regarde. « Oh ! dit Gobi. C’est TOI ! »"
@@ -796,8 +796,8 @@
       "texte": [
         "Tu entres sans bruit. Dans le noir, tes amis se cachent sous la table. Alors, tu te caches avec eux.",
         "Tu demandes tout bas : « On attend qui ? »",
-        "« On t’attend, toi ! dit Filou. C’est ta fête, et c’est une surprise ! »",
-        "Puis il te voit. « Oh non ! » dit-il, et tout le monde rit.",
+        "« On attend quelqu’un qui lit très bien ! dit Filou. C’est sa fête, et c’est une surprise ! »",
+        "Puis il te voit : « Oh non ! C’est toi ! » Et tout le monde rit.",
         "« Et où est la tarte ? » demande le lapin.",
         "« C’est tout mou, sous moi... » dit Gobi. Il est assis dessus !"
       ],
@@ -855,7 +855,7 @@
       "texte": [
         "Un, deux ! Un, deux ! Les fourmis marchent, avec la tarte sur le dos. Le soir, tu arrives chez Filou avec elles.",
         "« Ma tarte revient à pied ! » crie Filou.",
-        "« SURPRISE ! crient tes amis. C’est ta fête ! On a caché la tarte pour ne rien te dire. »",
+        "« SURPRISE ! crient tes amis. C’est ta fête ! On a caché la tarte, pour que tu ne devines rien. »",
         "Tu coupes la tarte. Cent petites voix crient : « Et nous ? »",
         "Alors, avec ta loupe, tu coupes cent parts, toutes petites."
       ],
@@ -892,8 +892,8 @@
       ],
       "texte": [
         "Tu caches la tarte. Où ? Chut, c’est ton secret !",
-        "Le soir, tu entres chez Filou. Tes amis se cachent dans le noir, pour te faire une surprise. Mais tu cries avant eux : « SURPRISE ! »",
-        "Filou saute en l’air, puis il rit : « C’est ta fête ! Et où est ma tarte ? »",
+        "Le soir, tu entres chez Filou. Tes amis se cachent dans le noir, pour te faire une surprise. Mais tu as tout compris : c’est ta fête ! Alors, tu cries avant eux : « SURPRISE ! »",
+        "Filou saute en l’air, puis il rit : « Tu as tout deviné ! Et où est ma tarte ? »",
         "Tu ne dis rien. Tu lui donnes la loupe : c’est à lui de chercher !"
       ],
       "image": {

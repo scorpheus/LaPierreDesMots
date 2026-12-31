@@ -280,8 +280,14 @@ async function attendre(etiquette, lireEtat, accepter, delaiMs = 180_000) {
   throw new Error(`${etiquette} n a pas atteint l etat attendu. Dernier etat : ${JSON.stringify(dernier)}`);
 }
 
+/** GitHub Pages rend parfois un 503 d une seconde sur un seul fichier. Une vraie panne, ou un 404, reste un echec. */
+const ESSAIS_SI_PANNE_PASSAGERE = 4;
 async function fetchOk(url, options = {}) {
-  const reponse = await fetch(url, { cache: 'no-store', ...options });
+  let reponse = await fetch(url, { cache: 'no-store', ...options });
+  for (let essai = 1; reponse.status >= 500 && essai < ESSAIS_SI_PANNE_PASSAGERE; essai += 1) {
+    await new Promise((resoudre) => setTimeout(resoudre, 2_500));
+    reponse = await fetch(url, { cache: 'no-store', ...options });
+  }
   exiger(reponse.ok, `${url} repond HTTP ${String(reponse.status)}.`);
   return reponse;
 }
