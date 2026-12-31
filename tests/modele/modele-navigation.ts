@@ -145,6 +145,7 @@ export const ETATS: readonly EtatModele[] = [
   },
   { code: 'campement', nature: 'jouable', role: 'le campement de Gobi' },
   { code: 'cuisine', nature: 'jouable', role: 'les récoltes du jardin deviennent des plats et des potions' },
+  { code: 'livre', nature: 'jouable', role: 'le livre dont l’enfant est le héros' },
   { code: 'chevalet', nature: 'jouable', role: 'l’activité libre de coloriage' },
   { code: 'jardin', nature: 'jouable', role: 'bêcher, planter, arroser, récolter (T48)' },
   { code: 'coffre', nature: 'jouable', role: 'les collections' },
@@ -244,25 +245,25 @@ export const TRANSITIONS: readonly TransitionModele[] = [
   {
     depuis: 'dashboard',
     vers: 'profils',
-    prise: { selecteur: 'button', libelle: 'Fermer l’espace parent' },
+    prise: { selecteur: '[data-fermer-parent="oui"]' },
     motif: 'le parent rend la main au jeu'
   },
   {
-    // AJOUT V1 — la porte d'entrée de la visite depuis le dashboard.
+    // La visite est une carte de l'onglet « Essayer » (T108) : absente tant qu'il n'est pas ouvert.
     depuis: 'dashboard',
     vers: 'visite-parent',
-    prise: { selecteur: 'button', libelle: 'Visite des écrans' },
+    prise: null,
     motif: 'R38 — le père : « me donner des pages en mode parent juste pour faire des retours »'
   },
   {
-    // La porte du plein écran vit DANS l'onglet « Les exercices » : elle n'existe pas tant
+    // La porte du plein écran vit DANS l'onglet « Essayer » : elle n'existe pas tant
     // que l'onglet n'est pas actif. Mesuré par l'explorateur, qui a rendu `[data-vers=
     // "galerie-parent"] INTROUVABLE` sur le dashboard fraîchement ouvert. Ce n'était pas un
     // défaut de l'application : c'était le modèle qui décrivait un raccourci qui n'existe pas.
     depuis: 'dashboard',
     vers: 'galerie-parent',
     prise: null,
-    motif: 'D34 — la galerie en plein écran, derrière l’onglet « Les exercices »'
+    motif: 'D34 — la galerie en plein écran, derrière l’onglet « Essayer »'
   },
   /**
    * ⚠ CORRIGÉ PAR LE LOT V1, ET C'EST LA MARQUE `defaut` QUI A ATTRAPÉ LE CHANGEMENT.
@@ -280,6 +281,18 @@ export const TRANSITIONS: readonly TransitionModele[] = [
    * `defaut` disparaît ; `tests/unitaires/modele-navigation-coherence.test.ts` en a été averti
    * (son cas « les transitions marquées DÉFAUT » attendait cette entrée nommément).
    */
+  {
+    depuis: 'galerie-parent',
+    vers: 'noeud',
+    prise: { selecteur: '[data-galerie-lancer]' },
+    motif: 'D34 — depuis T108 le catalogue ne vit qu’en plein écran, et c’est là qu’un essai se lance'
+  },
+  {
+    depuis: 'dashboard',
+    vers: 'choix-profil-parent',
+    prise: { selecteur: '[data-changer-enfant="oui"]' },
+    motif: 'T108 — « Changer d’enfant », dans la tête de la page'
+  },
   {
     depuis: 'galerie-parent',
     vers: 'dashboard',
@@ -446,6 +459,19 @@ export const TRANSITIONS: readonly TransitionModele[] = [
     vers: 'campement',
     prise: { selecteur: '[data-vers="campement"]' },
     motif: 'R25 — revenir au campement depuis l’activité libre'
+  },
+  // ── le livre des histoires ──────────────────────────────────────────────────────────
+  {
+    depuis: 'carte',
+    vers: 'livre',
+    prise: { selecteur: '[data-destination="livre"] [data-vers="livre"]' },
+    motif: 'demande du parent, 31 déc. 2026 — le livre est au milieu de la carte'
+  },
+  {
+    depuis: 'livre',
+    vers: 'carte',
+    prise: { selecteur: '[data-vers="carte"]' },
+    motif: 'refermer le livre ramène à la carte'
   },
   // ── la cuisine ──────────────────────────────────────────────────────────────────────
   {
@@ -631,11 +657,21 @@ export const RECETTES: readonly RecetteModele[] = [
    * `galerie-parent` une fois qu'un profil est déjà suivi — deux gestes suffisent désormais.
    */
   {
+    nom: 'ouvrir la visite des écrans',
+    depuis: 'dashboard',
+    vers: 'visite-parent',
+    gestes: [
+      { selecteur: '[data-onglet-parent="essayer"]' },
+      { selecteur: '[data-vers="visite-parent"]' }
+    ],
+    motif: 'R38 — l’onglet « Essayer », puis la carte « Les moments du jeu »'
+  },
+  {
     nom: 'ouvrir la galerie en plein écran',
     depuis: 'dashboard',
     vers: 'galerie-parent',
     gestes: [
-      { selecteur: '[data-onglet-parent="galerie"]' },
+      { selecteur: '[data-onglet-parent="essayer"]' },
       { selecteur: '[data-vers="galerie-parent"]' }
     ],
     motif: 'D34 — l’onglet, puis la porte du plein écran'

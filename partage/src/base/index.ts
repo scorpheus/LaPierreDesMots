@@ -14,6 +14,7 @@ export type { Base, ResultatEcriture } from './contrat.js';
 export { creerApiMathematiques } from './services/api-mathematiques.js';
 export { ErreurJardin, STATUT_HTTP_JARDIN, creerApiJardin } from './services/jardin.js';
 export { creerApiCuisine } from './services/cuisine.js';
+export { creerApiLivre } from './services/livre.js';
 export { lireRepriseLecture, ecrireRepriseLecture, effacerRepriseLecture, ErreurRepriseLecture } from './depots/reprise-lecture.js';
 
 export type { FichierMigration, RapportMigration } from './migrations.js';
@@ -70,6 +71,9 @@ export { validerTentative } from './services/tentatives.js';
 export { NB_TENTATIVES_RECENTES, dernieresTentatives, etatDuProfil, regionsDuProfil } from './services/etat-profil.js';
 
 export { confusionsDuProfil, couvertureDuProfil, latencesDuProfil, regionDuNoeud } from './services/indicateurs.js';
+
+export type { SourcesSuivi } from './services/suivi.js';
+export { suiviDuProfil } from './services/suivi.js';
 
 export type { RapportSuppression } from './services/reinitialisation-profil.js';
 export {

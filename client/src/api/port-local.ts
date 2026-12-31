@@ -56,6 +56,7 @@ import type {
   RapportSuppressionProfil,
   ResumeDashboard,
   StatutRelecture,
+  SuiviParent,
   VerrouParent
 } from '@pierre/partage/parent';
 import {
@@ -63,6 +64,7 @@ import {
   GenerationProgressionPerimee,
   STATUT_HTTP_JARDIN,
   creerApiCuisine,
+  creerApiLivre,
   creerApiJardin,
   lireRepriseLecture,
   ecrireRepriseLecture,
@@ -82,6 +84,7 @@ import {
   estCodeExport,
   estVerrouille,
   etatDuProfil,
+  suiviDuProfil,
   hacherSha256Hex,
   isoDepuisMs,
   latencesDuProfil,
@@ -117,7 +120,7 @@ import {
 } from '@pierre/partage/base';
 import type { AlimentationPedagogique, Base } from '@pierre/partage/base';
 
-import type { DashboardParent, PaquetNoeudAttendu, PortApi, PortApiCuisine, PortApiJardin } from './contrat.js';
+import type { DashboardParent, PaquetNoeudAttendu, PortApi, PortApiCuisine, PortApiJardin, PortApiLivre } from './contrat.js';
 import { ErreurReseau, lireJetonParent, poserJetonParent } from './commun.js';
 import { migrerBaseAutonome } from '../base/migrations-autonome.js';
 import { chargerContenu, creerDepotContenuAutonome, urlAssetAutonome } from '../base/depot-contenu-autonome.js';
@@ -252,6 +255,7 @@ function construireCandidats(
 
 const jardin = creerApiJardin(garantirBase, horloge);
 const cuisine = creerApiCuisine(garantirBase, horloge);
+const livre = creerApiLivre(garantirBase, horloge);
 /** La Vallée ne pèse pas sur le premier écran : ses règles arrivent avec sa première question. */
 const maths = async (): Promise<PortApi['mathematiques']> =>
   (await import('@pierre/partage/base/maths')).creerApiMathematiques(garantirBase, horloge);
@@ -273,6 +277,10 @@ const portCuisine: PortApiCuisine = {
   lireCuisine: (profil) => auJardin(() => cuisine.lireCuisine(profil)),
   poserGesteCuisine: (commande) => auJardin(() => cuisine.poserGesteCuisine(commande)),
 };
+const portLivre: PortApiLivre = {
+  lireLivre: (profil) => auJardin(() => livre.lireLivre(profil)),
+  garderPage: (commande) => auJardin(() => livre.garderPage(commande)),
+};
 
 // ══════════════════════════════════════════════════════════════════════════════════════════
 
@@ -284,6 +292,7 @@ export const portLocal: PortApi = {
   },
   jardin: portJardin,
   cuisine: portCuisine,
+  livre: portLivre,
   repriseLecture: {
     lire: async (profil) => lireRepriseLecture(await garantirBase(), profil),
     ecrire: async (instantane, revision) => ecrireRepriseLecture(await garantirBase(), horloge, instantane, revision),
@@ -652,6 +661,16 @@ export const portLocal: PortApi = {
       relecture: await listerRelecture(base)
     };
     return { ...resume, confusionsEcartees: confusions.ecartees };
+  },
+
+  async lireSuiviParent(profil: IdProfil): Promise<SuiviParent> {
+    exigerJeton();
+    const suivi = await suiviDuProfil(await garantirBase(), profil, {
+      contenu: depotContenu, referentiel: referentielMonde,
+      seuilAcquis: chargerParametresPedagogieAutonome().acquis.seuilP, maintenant: horloge.maintenant()
+    });
+    if (suivi === null) throw new ErreurReseau(404, '(local)', `Profil inconnu : ${profil}`);
+    return suivi;
   },
 
   async lireExportCsv(profil: IdProfil, code: CodeExport): Promise<string> {

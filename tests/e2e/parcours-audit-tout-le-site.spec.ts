@@ -221,6 +221,9 @@ test.describe('QA — réactions des commandes inventoriées', () => {
             await expect(page.locator(`[data-ecran="noeud"][data-noeud="${noeud}"]`)).toHaveAttribute('data-test-pret', 'oui');
           }
           if (ecran.attendu === 'dashboard') {
+            // Les commandes sont dans « Réglages », les données complètes dans leur repli (T108).
+            await page.locator('[data-onglet-parent="reglages"]').click();
+            await page.locator('[data-repli="donnees"] > summary').click();
             await expect(page.locator('[data-indicateur="reglages"]')).toBeVisible();
             await expect(page.locator('[data-indicateur="relecture"]')).toBeVisible();
           }

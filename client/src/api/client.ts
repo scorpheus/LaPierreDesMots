@@ -85,6 +85,11 @@ export const apiCuisine: PortApi['cuisine'] = {
   poserGesteCuisine: (commande) => activites.ecrire(`cuisine:${commande.profilId}:${commande.cleGeste}`,
     () => port.cuisine.poserGesteCuisine(commande), { erreurIndeterminee: () => false }),
 };
+export const apiLivre: PortApi['livre'] = {
+  lireLivre: (profil) => port.livre.lireLivre(profil),
+  garderPage: (commande) => activites.ecrire(`livre:${commande.profilId}:${commande.histoire}`,
+    () => port.livre.garderPage(commande), { erreurIndeterminee: () => false }),
+};
 
 export const lireProfil: PortApi['lireProfil'] = async (id) => {
   try { return await port.lireProfil(id); }
@@ -139,6 +144,7 @@ export const {
   definirCodeParent,
   lireGalerieParent,
   lireDashboardParent,
+  lireSuiviParent,
   lireExportCsv,
   trancherRelectureContenu,
   lireEtatProfilParent,

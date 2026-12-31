@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { IdProfil } from '@pierre/partage';
 import { CHEMINS, PIERRES_PAR_CHEMIN, etoilesDePierre, pierresFiniesDe, type EtatMaths, type PierreFinie, type TentativeMaths } from '@pierre/partage/mathematiques';
@@ -39,6 +39,7 @@ export function SuiviMathematiques({ profil }: { readonly profil: IdProfil }): R
       return resultat.valeur;
     },
   });
+  const [enregistre, fixerEnregistre] = useState(false);
   const pierres = chemins.data;
   const passe = historique.data;
   const enErreur = chemins.isError || historique.isError;
@@ -47,10 +48,11 @@ export function SuiviMathematiques({ profil }: { readonly profil: IdProfil }): R
     <header className="suivi-maths__entete"><div><h2>Le carnet de maths</h2>
       <p>Le carnet décrit ce qui s’est passé, sans attribuer de niveau de maîtrise.</p></div>
       <button type="button" className="cible" disabled={pierres === undefined || passe === undefined}
-        onClick={() => { if (pierres !== undefined && passe !== undefined) telechargerJson(profil, pierres, passe); }}>
+        onClick={() => { if (pierres !== undefined && passe !== undefined) { telechargerJson(profil, pierres, passe); fixerEnregistre(true); } }}>
         Télécharger le journal maths (JSON)
       </button>
     </header>
+    {enregistre ? <p role="status">Le journal est enregistré dans tes téléchargements.</p> : null}
     {!enErreur && (chemins.isPending || historique.isPending) ? <p role="status">Lecture du carnet…</p> : null}
     {enErreur ? <div className="suivi-maths__erreur"><p role="status">Le carnet de maths ne s’ouvre pas pour le moment. Les données ne sont pas remplacées par un carnet vide.</p>
       <button type="button" className="cible" onClick={() => { void chemins.refetch(); void historique.refetch(); }}>Réessayer</button></div> : null}

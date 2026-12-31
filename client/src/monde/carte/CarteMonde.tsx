@@ -7,9 +7,9 @@ import { urlAsset } from '../../api/client.js';
 import { PortraitDeGobi } from '../../composants/Gobi.js';
 import type { StadeAffiche } from '../../composants/Gobi.js';
 import { eclatDeRegion } from '../eclats.js';
-import { IMAGE_MONDE_COULEURS, IMAGE_PIERRE_BRISEE, imageBouton } from '../images-monde.js';
+import { IMAGE_MONDE_COULEURS, IMAGE_LIVRE, IMAGE_PIERRE_BRISEE, imageBouton } from '../images-monde.js';
 import type { MemoireCarte } from './memoire-carte.js';
-import { CREUX_PIERRE, LIEUX_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
+import { CREUX_PIERRE, LIEUX_CARTE, LIVRE_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
 import type { LieuCarte } from './modele.js';
 import { PictoJouer } from './pictos.js';
 
@@ -61,9 +61,10 @@ export interface ProprietesCarteMonde {
   readonly surChoisir: (code: CodeRegion) => void;
   readonly surPierre: () => void;
   readonly surAllerMaths?: (() => void) | undefined;
+  readonly surOuvrirLivre?: (() => void) | undefined;
 }
 
-export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, eclatPose, entiere, surChoisir, surPierre, surAllerMaths }: ProprietesCarteMonde): ReactElement {
+export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, eclatPose, entiere, surChoisir, surPierre, surAllerMaths, surOuvrirLivre }: ProprietesCarteMonde): ReactElement {
   const parCode = new Map(regions.map((region) => [String(region.region), region]));
   const lieux = LIEUX_CARTE.flatMap((lieu) => {
     const region = parCode.get(String(lieu.code));
@@ -113,6 +114,12 @@ export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, 
         <button type="button" className="carte-lieu__prise" style={CIBLE} data-depart="mathematiques" aria-label="Entrer dans la Vallée des Nombres" onClick={surAllerMaths}>
           <span className="carte-lieu__rond" style={{ backgroundImage: `url("${urlAsset(imageBouton('vallee'))}")` }} />
           <span className="carte-lieu__nom">La Vallée des Nombres</span>
+        </button>
+      </div>}
+      {surOuvrirLivre === undefined ? null : <div className="carte-lieu" data-destination="livre" style={ancre(LIVRE_CARTE)}>
+        <button type="button" className="carte-lieu__prise" style={CIBLE} data-vers="livre" aria-label="Ouvrir le livre des histoires" onClick={surOuvrirLivre}>
+          <span className="carte-lieu__rond" style={{ backgroundImage: `url("${urlAsset(IMAGE_LIVRE)}")` }} />
+          <span className="carte-lieu__nom">Le livre</span>
         </button>
       </div>}
       {marche === undefined ? null : <span className="carte-marcheur" data-cote={marche.rond[0] < 300 ? 'droite' : 'gauche'} style={ancre(marche.rond)} aria-hidden="true"><PortraitDeGobi stade={stadeGobi} /></span>}

@@ -1,0 +1,1670 @@
+{
+  "code": "foret-lettre",
+  "niveau": 2,
+  "sac": 3,
+  "titre": "La lettre sans nom",
+  "accroche": "Une lettre est tombée du ciel, et la pluie a effacé le nom. Trouve son ami avant la neige !",
+  "lieu": "foret-muette",
+  "ton": "Voyage d’hiver, tendre et drôle : on frappe à toutes les portes, et chacun ajoute un mot.",
+  "inspiration": [
+    "La Moufle (conte ukrainien) : un gant où dort toute une famille, et « encore une petite place » à la fin.",
+    "Dame Hiver (Frau Holle, frères Grimm, 1812) : la grande dame qui fait tomber la neige sur le monde.",
+    "Les contes de randonnée : la même question de porte en porte, « chaque soir », « dix fois par jour », « chaque matin », « chaque année ».",
+    "La lettre devinette, comme les énigmes des contes anciens : tout y est vrai, mais on l’entend d’abord de travers."
+  ],
+  "verite": "Dame Hiver écrit à tout le monde avec la neige : chaque flocon est une petite lettre. L’ours ne les a jamais lues, il dort dès qu’elle arrive. Cette année, elle lui écrit donc avant, sur du papier, qu’elle laisse tomber du ciel avec la pluie, là où Plume prend les lettres. La pluie efface le nom. En bas, il reste sa marque : une étoile à six branches, un flocon. L’hiver dernier, elle a perdu un bouton de son manteau : c’est la pierre aux deux trous, tombée devant le hibou. Son manteau reste ouvert, et le vent s’en échappe. L’ours a perdu sa clé cet automne sous les feuilles, le renard l’a trouvée : voilà pourquoi l’ours est encore debout ce soir. Le gros gant était le lit de la famille du lapin. Aucun des quatre voisins n’est l’ami de la lettre, mais chacun a une bonne raison de le croire, et ce qu’il écrit est ce qu’il faut à l’ours pour rencontrer l’hiver.",
+  "depart": "lettre",
+  "memoire": {
+    "loupe": {
+      "genre": "objet",
+      "nom": "la loupe",
+      "mots": [
+        "loupe"
+      ],
+      "image": "à peindre : loupe"
+    },
+    "miel": {
+      "genre": "objet",
+      "nom": "le pot de miel",
+      "mots": [
+        "miel"
+      ],
+      "image": "à peindre : pot-miel"
+    },
+    "laine": {
+      "genre": "objet",
+      "nom": "la boule de laine",
+      "mots": [
+        "boule de laine",
+        "ta laine"
+      ],
+      "image": "à peindre : boule-laine"
+    },
+    "gant": {
+      "genre": "objet",
+      "nom": "le gros gant rouge",
+      "mots": [
+        "gant"
+      ],
+      "image": "à peindre : gros-gant"
+    },
+    "pierre": {
+      "genre": "objet",
+      "nom": "la pierre aux deux trous",
+      "mots": [
+        "pierre"
+      ],
+      "image": "à peindre : pierre-deux-trous"
+    },
+    "cle": {
+      "genre": "objet",
+      "nom": "la clé rouge",
+      "mots": [
+        "clé"
+      ],
+      "image": "decoupes/cle-rouge.webp"
+    },
+    "renard": {
+      "genre": "ami",
+      "nom": "le renard",
+      "mots": [],
+      "image": "decoupes/renard.webp"
+    },
+    "motMouton": {
+      "genre": "souvenir",
+      "nom": "le mot du mouton",
+      "mots": []
+    },
+    "motLapin": {
+      "genre": "souvenir",
+      "nom": "le mot du lapin",
+      "mots": []
+    },
+    "motHibou": {
+      "genre": "souvenir",
+      "nom": "le mot du hibou",
+      "mots": []
+    },
+    "motRenard": {
+      "genre": "souvenir",
+      "nom": "le mot du renard",
+      "mots": []
+    },
+    "devine": {
+      "genre": "souvenir",
+      "nom": "avoir deviné l’ours",
+      "mots": []
+    }
+  },
+  "personnages": {
+    "gobi": [
+      "Gobi"
+    ],
+    "plume": [
+      "Plume"
+    ],
+    "mouton": [
+      "mouton"
+    ],
+    "lapin": [
+      "lapin"
+    ],
+    "hibou": [
+      "hibou"
+    ],
+    "renard": [
+      "renard"
+    ],
+    "ours": [
+      "ours"
+    ],
+    "dame": [
+      "Dame Hiver",
+      "grande dame"
+    ],
+    "rat": [
+      "rat"
+    ]
+  },
+  "horsListe": {
+    "effacé": "mot nouveau",
+    "année": "mot nouveau",
+    "laine": "mot nouveau",
+    "attendre": "mot nouveau",
+    "attaches": "mot nouveau",
+    "nœud": "mot nouveau",
+    "tête": "mot nouveau",
+    "rousse": "mot nouveau",
+    "brume": "mot nouveau",
+    "sommeil": "mot nouveau",
+    "colline": "mot nouveau",
+    "flocon": "mot nouveau",
+    "perdu": "mot nouveau",
+    "doucement": "mot nouveau",
+    "voyage": "mot nouveau",
+    "bouge": "mot nouveau",
+    "cerf": "mot nouveau",
+    "volant": "mot nouveau",
+    "bientôt": "mot nouveau",
+    "cœur": "mot nouveau",
+    "printemps": "mot nouveau",
+    "eau": "mot nouveau",
+    "fond": "mot nouveau",
+    "debout": "mot nouveau",
+    "raison": "mot nouveau",
+    "cache": "mot nouveau",
+    "crie": "mot nouveau",
+    "garde": "mot nouveau",
+    "maintenant": "mot nouveau",
+    "dormir": "mot nouveau",
+    "savais": "mot nouveau",
+    "racontes": "mot nouveau",
+    "deviné": "mot nouveau",
+    "écouter": "mot nouveau",
+    "attends": "forme d’un mot de la liste",
+    "attend": "forme d’un mot de la liste",
+    "avais": "forme d’un mot de la liste",
+    "œil": "forme d’un mot de la liste",
+    "était": "forme d’un mot de la liste",
+    "vole": "forme d’un mot de la liste",
+    "voler": "forme d’un mot de la liste",
+    "parle": "forme d’un mot de la liste",
+    "ouvert": "forme d’un mot de la liste",
+    "ouverte": "forme d’un mot de la liste",
+    "ouvrir": "forme d’un mot de la liste",
+    "veux": "forme d’un mot de la liste",
+    "dors": "forme d’un mot de la liste",
+    "dort": "forme d’un mot de la liste",
+    "dormait": "forme d’un mot de la liste",
+    "sait": "forme d’un mot de la liste",
+    "sais": "forme d’un mot de la liste",
+    "vais": "forme d’un mot de la liste",
+    "aller": "forme d’un mot de la liste",
+    "arrive": "forme d’un mot de la liste",
+    "chercher": "forme d’un mot de la liste",
+    "choses": "forme d’un mot de la liste",
+    "mange": "forme d’un mot de la liste",
+    "mangé": "forme d’un mot de la liste",
+    "sort": "forme d’un mot de la liste",
+    "lève": "forme d’un mot de la liste",
+    "prend": "forme d’un mot de la liste",
+    "revient": "forme d’un mot de la liste",
+    "tiens": "forme d’un mot de la liste",
+    "plumes": "forme d’un mot de la liste",
+    "met": "forme d’un mot de la liste",
+    "reprends": "forme d’un mot de la liste",
+    "passe": "forme d’un mot de la liste",
+    "appelles": "forme d’un mot de la liste",
+    "appelez": "forme d’un mot de la liste",
+    "continuez": "forme d’un mot de la liste",
+    "rit": "forme d’un mot de la liste",
+    "vient": "forme d’un mot de la liste",
+    "venir": "forme d’un mot de la liste",
+    "chante": "forme d’un mot de la liste",
+    "vu": "forme d’un mot de la liste",
+    "voit": "forme d’un mot de la liste",
+    "descends": "forme d’un mot de la liste",
+    "ferment": "forme d’un mot de la liste",
+    "laisse": "forme d’un mot de la liste",
+    "redis": "forme d’un mot de la liste",
+    "disait": "forme d’un mot de la liste",
+    "dis": "forme d’un mot de la liste",
+    "faire": "forme d’un mot de la liste",
+    "grosse": "forme d’un mot de la liste",
+    "douce": "forme d’un mot de la liste",
+    "couche": "forme d’un mot de la liste",
+    "beau": "forme d’un mot de la liste",
+    "peux": "forme d’un mot de la liste",
+    "ensemble": "petit mot",
+    "mais": "petit mot",
+    "moi": "petit mot",
+    "te": "petit mot",
+    "peu": "petit mot",
+    "dedans": "petit mot",
+    "dessus": "petit mot",
+    "comme": "petit mot",
+    "rien": "petit mot",
+    "lui": "petit mot",
+    "vrai": "petit mot",
+    "quelqu": "petit mot",
+    "qu": "petit mot",
+    "jamais": "petit mot",
+    "près": "petit mot",
+    "toujours": "petit mot",
+    "me": "petit mot",
+    "dehors": "petit mot",
+    "voilà": "petit mot",
+    "déjà": "petit mot",
+    "eux": "petit mot",
+    "mieux": "petit mot",
+    "donc": "petit mot",
+    "quoi": "petit mot",
+    "merci": "petit mot",
+    "toi": "petit mot",
+    "bonsoir": "petit mot",
+    "clac": "bruit ou cri",
+    "fffou": "bruit ou cri",
+    "crac": "bruit ou cri",
+    "hou": "bruit ou cri",
+    "ouaaah": "bruit ou cri",
+    "clic": "bruit ou cri",
+    "toc": "bruit ou cri",
+    "rrron": "bruit ou cri",
+    "miam": "bruit ou cri"
+  },
+  "pages": [
+    {
+      "numero": 1,
+      "code": "lettre",
+      "titre": "Tombée du ciel",
+      "qui": [
+        "gobi",
+        "plume"
+      ],
+      "texte": [
+        "Dans la forêt, Plume porte les lettres de tout le monde. Mais ce matin, il ne sait plus où aller.",
+        "« Cette lettre est tombée du ciel, dit-il. La pluie a effacé le nom ! »",
+        "Gobi lit : « À lire avant la première neige. »",
+        "« La neige ? Elle arrive ce soir ! » dit Plume."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-feuilles.png",
+        "voile": "pluie",
+        "decoupes": [
+          "compagnons/plume.png",
+          "gobi/stades/stade-10.webp",
+          "decoupes/papier.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu lis la suite de la lettre.",
+          "vers": "mots"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "code": "mots",
+      "titre": "Un gros manteau",
+      "qui": [
+        "gobi",
+        "plume"
+      ],
+      "montre": [
+        "loupe",
+        "miel"
+      ],
+      "texte": [
+        "Tu lis tout haut :",
+        "« Mon ami au gros manteau, chaque année, j’arrive, et tu fermes ta porte. Cette fois, attends-moi ! »",
+        "« Il faut chercher un gros manteau ! » dit Gobi.",
+        "Plume te donne un petit sac : « Prends la loupe, pour voir les petites choses. Ou prends le miel : c’est bon, et ça colle ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-feuilles.png",
+        "decoupes": [
+          "decoupes/papier.webp",
+          "à peindre : loupe",
+          "à peindre : pot-miel"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu prends la loupe.",
+          "vers": "depart",
+          "gagne": [
+            "loupe"
+          ]
+        },
+        {
+          "texte": "Tu prends le pot de miel.",
+          "vers": "depart",
+          "gagne": [
+            "miel"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "code": "depart",
+      "titre": "Un manteau, une porte",
+      "qui": [
+        "gobi",
+        "plume",
+        "mouton"
+      ],
+      "texte": [
+        {
+          "si": "loupe",
+          "t": "Avec la loupe, tu regardes la lettre. Tout en bas, il y a une toute petite étoile, avec six branches."
+        },
+        {
+          "si": "miel",
+          "t": "Gobi touche le miel, juste un peu. Sa main reste collée au pot !"
+        },
+        "À gauche, un mouton mange de l’herbe, dans son gros manteau.",
+        "À droite, une porte fait : clac !",
+        "« Un gros manteau, ou une porte fermée ? » dit Plume."
+      ],
+      "image": {
+        "decor": "decors/regions/foret-muette.webp",
+        "decoupes": [
+          "decoupes/mouton.webp",
+          "decoupes/porte.webp",
+          "decoupes/papier.webp",
+          "à peindre : flocon"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu vas voir le mouton.",
+          "vers": "mouton"
+        },
+        {
+          "texte": "Tu vas voir la porte.",
+          "vers": "lapin"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "code": "mouton",
+      "titre": "Chaque soir",
+      "qui": [
+        "gobi",
+        "plume",
+        "mouton"
+      ],
+      "montre": [
+        "laine"
+      ],
+      "texte": [
+        "« Un gros manteau, c’est moi ! dit le mouton. Et je ferme ma porte chaque soir. »",
+        "« La lettre dit : chaque année », lit Plume.",
+        "« Alors, ce n’est pas moi », dit le mouton, un peu triste.",
+        "Au dos de la lettre, il écrit pour le vrai ami : « Mets de la laine ! »",
+        "Et il te donne une boule de laine, grosse et douce."
+      ],
+      "image": {
+        "decor": "decors/regions/foret-muette.webp",
+        "decoupes": [
+          "decoupes/mouton.webp",
+          "decoupes/papier.webp",
+          "à peindre : boule-laine"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu prends la laine, puis tu vas voir la porte.",
+          "vers": "lapin",
+          "si": "!vu:lapin",
+          "gagne": [
+            "laine",
+            "motMouton"
+          ]
+        },
+        {
+          "texte": "Tu prends la laine, puis tu entres dans la forêt.",
+          "vers": "vent",
+          "gagne": [
+            "laine",
+            "motMouton"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "code": "lapin",
+      "titre": "Dix fois par jour",
+      "qui": [
+        "gobi",
+        "plume",
+        "lapin"
+      ],
+      "evoque": [
+        "mouton"
+      ],
+      "montre": [
+        "gant"
+      ],
+      "texte": [
+        "Un lapin ouvre sa porte, et clac, il la ferme !",
+        "« Je ferme ma porte dix fois par jour ! dit-il derrière la porte. J’ai peur de tout ! »",
+        "« La lettre dit : chaque année », lit Plume.",
+        "Clac ! Le lapin sort, écrit : « N’aie pas peur », et te donne un gros gant rouge.",
+        "« Avant, toute ma famille dormait dedans ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-souche.png",
+        "decoupes": [
+          "decoupes/lapin.webp",
+          "decoupes/porte.webp",
+          "à peindre : gros-gant"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu prends le gant, puis tu vas voir le mouton.",
+          "vers": "mouton",
+          "si": "!vu:mouton",
+          "gagne": [
+            "gant",
+            "motLapin"
+          ]
+        },
+        {
+          "texte": "Tu prends le gant, puis tu entres dans la forêt.",
+          "vers": "vent",
+          "gagne": [
+            "gant",
+            "motLapin"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "code": "vent",
+      "titre": "Crac !",
+      "qui": [
+        "gobi",
+        "plume"
+      ],
+      "texte": [
+        "Dans la forêt, le vent se lève. FFFOU ! Il prend la lettre !",
+        "Elle monte, elle tourne, et crac ! Une branche la coupe en deux.",
+        "Plume te donne les deux bouts : « Vite, le vent revient ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-feuilles.png",
+        "decoupes": [
+          "compagnons/plume.png",
+          "decoupes/papier.webp",
+          "effets/nuage.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu colles les deux bouts avec du miel.",
+          "vers": "colle",
+          "si": "miel"
+        },
+        {
+          "texte": "Tu attaches les deux bouts avec la laine.",
+          "vers": "noeud",
+          "si": "laine"
+        },
+        {
+          "texte": "Tu caches les deux bouts dans le gant.",
+          "vers": "cachette",
+          "si": "gant"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "code": "colle",
+      "titre": "Ça colle !",
+      "qui": [
+        "gobi",
+        "plume"
+      ],
+      "texte": [
+        "Tu mets du miel, et les deux bouts restent collés. Mais une feuille d’arbre colle aussi, puis deux, puis dix !",
+        "« Maintenant, la lettre a un gros manteau ! » dit Gobi.",
+        "FFFOU ! Le vent revient. Mais la lettre est bien trop lourde pour lui."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-feuilles.png",
+        "decoupes": [
+          "decoupes/papier.webp",
+          "decoupes/nid-feuilles.webp",
+          "à peindre : pot-miel",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu continues le chemin.",
+          "vers": "fourche"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "code": "noeud",
+      "titre": "La lettre vole",
+      "qui": [
+        "gobi",
+        "plume"
+      ],
+      "texte": [
+        "Tu fais un gros nœud, et voilà les deux bouts ensemble.",
+        "FFFOU ! Le vent prend la lettre... mais toi, tu tiens la laine ! La lettre vole au-dessus de ta tête.",
+        "« Elle vole comme moi ! » dit Plume.",
+        "Puis le vent part, et la lettre revient dans ta main."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-feuilles.png",
+        "decoupes": [
+          "decoupes/papier.webp",
+          "à peindre : boule-laine",
+          "compagnons/plume.png"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu continues le chemin.",
+          "vers": "fourche"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "code": "cachette",
+      "titre": "Le gant qui garde",
+      "qui": [
+        "gobi",
+        "plume"
+      ],
+      "texte": [
+        "Tu mets les deux bouts dans le gros gant. FFFOU ! Le vent cherche partout, et il ne trouve rien.",
+        "Gobi met la tête dans le gant : « Elle est là, bien au chaud ! »",
+        "« Un gant qui garde les lettres, c’est une bonne idée ! » dit Plume.",
+        "Le vent part, et tu reprends la lettre."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-feuilles.png",
+        "decoupes": [
+          "à peindre : gros-gant",
+          "gobi/stades/stade-10.webp",
+          "compagnons/plume.png"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu continues le chemin.",
+          "vers": "fourche"
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "code": "fourche",
+      "titre": "En haut, en bas",
+      "qui": [
+        "gobi",
+        "plume"
+      ],
+      "texte": [
+        "Dans la forêt, les arbres sont de plus en plus hauts.",
+        "Tout en haut, une voix fait : « Hou ! Hou ! »",
+        "En bas, une belle queue rousse passe derrière un arbre.",
+        "« Encore deux gros manteaux, peut-être ! » dit Gobi."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-souche.png",
+        "decoupes": [
+          "gobi/stades/stade-10.webp",
+          "compagnons/plume.png"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu appelles la voix, tout en haut.",
+          "vers": "hibou"
+        },
+        {
+          "texte": "Tu suis la queue rousse.",
+          "vers": "renard"
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "code": "hibou",
+      "titre": "Chaque matin",
+      "qui": [
+        "gobi",
+        "plume",
+        "hibou"
+      ],
+      "montre": [
+        "pierre"
+      ],
+      "texte": [
+        "Un hibou se pose devant toi : « J’ai un gros manteau de plumes ! Et je ferme ma porte chaque matin, pour dormir. »",
+        "« Pas chaque matin : chaque année ! » dit Gobi.",
+        "Le hibou rit, et il écrit : « Regarde en haut. »",
+        "Puis il te donne une pierre ronde et froide, avec deux petits trous.",
+        "« Elle est tombée du ciel l’hiver dernier », dit-il."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-souche.png",
+        "decoupes": [
+          "decoupes/hibou-gris.webp",
+          "decoupes/papier.webp",
+          "à peindre : pierre-deux-trous"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu prends la pierre, puis tu suis la queue rousse.",
+          "vers": "renard",
+          "si": "!vu:renard",
+          "gagne": [
+            "pierre",
+            "motHibou"
+          ]
+        },
+        {
+          "texte": "Tu prends la pierre, et tu continues le chemin.",
+          "vers": "brume",
+          "gagne": [
+            "pierre",
+            "motHibou"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "code": "renard",
+      "titre": "Toutes les portes",
+      "qui": [
+        "gobi",
+        "plume",
+        "renard"
+      ],
+      "montre": [
+        "cle"
+      ],
+      "texte": [
+        "Un renard lit la lettre avec toi : « J’arrive, et tu fermes ta porte... C’est moi qui ai écrit ça !",
+        "— C’est vrai ? dit Plume.",
+        "— Non. Mais quand j’arrive, tout le monde ferme sa porte. »",
+        "Alors il écrit : « Ouvre ta porte. »",
+        "Il te donne une clé rouge, trouvée sous les feuilles : « Je peux venir ? »"
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-feuilles.png",
+        "decoupes": [
+          "decoupes/renard.webp",
+          "decoupes/papier.webp",
+          "decoupes/cle-rouge.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu dis oui, tu prends la clé, et vous appelez la voix.",
+          "vers": "hibou",
+          "si": "!vu:hibou",
+          "gagne": [
+            "cle",
+            "renard",
+            "motRenard"
+          ]
+        },
+        {
+          "texte": "Tu dis oui, tu prends la clé, et vous continuez.",
+          "vers": "brume",
+          "gagne": [
+            "cle",
+            "renard",
+            "motRenard"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "code": "brume",
+      "titre": "Tout est blanc",
+      "qui": [
+        "gobi",
+        "plume"
+      ],
+      "evoque": [
+        "mouton",
+        "hibou",
+        "ours"
+      ],
+      "texte": [
+        "Le soir arrive, avec la brume. Tu ne vois plus le chemin, et tu donnes la main à Gobi.",
+        {
+          "si": "renard",
+          "t": "Le renard marche tout près de toi."
+        },
+        "« Ouaaah ! » Quelqu’un a très sommeil, là-bas.",
+        {
+          "si": "pierre",
+          "t": "Dans ton sac, la pierre chante : le vent de la colline passe dans les deux trous."
+        },
+        {
+          "si": "loupe&!pierre",
+          "t": "Avec ta loupe, tu vois par terre une étoile à six branches. Puis une autre, vers la colline !"
+        }
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-souche.png",
+        "voile": "soir",
+        "decoupes": [
+          "effets/nuage.webp",
+          "à peindre : flocon",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "enigme": {
+        "question": "Il a un gros manteau. Il ferme sa porte chaque année, et il a très sommeil. Qui est-ce ?",
+        "reponses": [
+          "Le mouton",
+          "Le hibou",
+          "L’ours"
+        ],
+        "bonne": "L’ours",
+        "vers": "porte",
+        "gagne": [
+          "devine"
+        ],
+        "rate": "« Lui, il ne dort pas tout l’hiver ! » dit Gobi.",
+        "aide": "« Moi, je l’ai vu en été, dit Plume. Mais quand il neige, on ne le voit jamais ! »"
+      },
+      "choix": [
+        {
+          "texte": "Tu montes la colline avec la pierre qui chante.",
+          "vers": "colline",
+          "si": "pierre"
+        },
+        {
+          "texte": "Tu suis les petites étoiles sur la colline.",
+          "vers": "colline",
+          "si": "loupe&!pierre"
+        },
+        {
+          "texte": "Tu vas vers le gros bruit.",
+          "vers": "porte"
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "code": "colline",
+      "titre": "Quelqu’un en haut",
+      "qui": [
+        "gobi",
+        "plume",
+        "dame"
+      ],
+      "texte": [
+        "En haut, il n’y a plus de brume.",
+        {
+          "si": "gant",
+          "t": "Gobi a froid : il se cache dans le gros gant."
+        },
+        "Une très grande dame est là, toute blanche, comme une montagne. Son manteau reste ouvert : il manque un bouton.",
+        "« Bonsoir, je suis Dame Hiver, dit-elle. J’ai écrit à un ami, et j’attends. »"
+      ],
+      "image": {
+        "decor": "à peindre : colline-brume",
+        "voile": "nuit",
+        "decoupes": [
+          "à peindre : dame-hiver",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu lui montres la lettre.",
+          "vers": "secret"
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "code": "secret",
+      "titre": "Les lettres blanches",
+      "qui": [
+        "gobi",
+        "plume",
+        "dame"
+      ],
+      "evoque": [
+        "ours"
+      ],
+      "texte": [
+        "« Ma lettre ! Elle est pour l’ours, dit-elle.",
+        "À mes amis, j’écris avec la neige. Chaque flocon est une petite lettre.",
+        {
+          "si": "loupe",
+          "t": "Ton étoile à six branches, c’est un flocon !"
+        },
+        "Mais l’ours dort toujours quand j’arrive. Alors, cette fois, j’ai écrit avant ! »"
+      ],
+      "image": {
+        "decor": "à peindre : colline-brume",
+        "voile": "nuit",
+        "decoupes": [
+          "à peindre : dame-hiver",
+          "decoupes/papier.webp",
+          "à peindre : flocon"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu donnes la pierre à Dame Hiver.",
+          "vers": "bouton",
+          "si": "pierre",
+          "perd": [
+            "pierre"
+          ]
+        },
+        {
+          "texte": "Tu vas vite chez l’ours avec elle.",
+          "vers": "porte"
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "code": "bouton",
+      "titre": "Clic !",
+      "qui": [
+        "gobi",
+        "plume",
+        "dame",
+        "ours"
+      ],
+      "montre": [
+        "pierre"
+      ],
+      "texte": [
+        "Clic ! La pierre va juste sur le manteau de Dame Hiver : c’est un bouton !",
+        "« Je l’ai perdu l’hiver dernier, dit-elle. Depuis, j’ai froid !",
+        "— Froid, toi ? » dit Gobi.",
+        "Le manteau est fermé : plus de vent, plus de brume. En bas, tu vois un ours !"
+      ],
+      "image": {
+        "decor": "à peindre : colline-brume",
+        "voile": "nuit",
+        "decoupes": [
+          "à peindre : dame-hiver",
+          "à peindre : pierre-deux-trous",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu descends vite chez l’ours avec elle.",
+          "vers": "porte"
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "code": "porte",
+      "titre": "Chaque année",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame"
+      ],
+      "montre": [
+        "cle"
+      ],
+      "texte": [
+        {
+          "si": "!vu:secret&!devine",
+          "t": "Sous un arbre, il y a une porte. Et devant la porte, il y a un ours !"
+        },
+        {
+          "si": "devine",
+          "t": "Tu avais raison, c’est l’ours ! Il est devant sa porte, sous un arbre."
+        },
+        {
+          "si": "vu:secret",
+          "t": "L’ours est devant sa porte. Dame Hiver se cache derrière un arbre : elle a un peu peur."
+        },
+        "« Ouaaah ! dit-il. Chaque année, je ferme ma porte, et je dors. Mais j’ai perdu ma clé ! »",
+        "« Chaque année ! » crie Gobi.",
+        {
+          "si": "cle",
+          "t": "Le renard regarde ton sac."
+        }
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours",
+        "voile": "soir",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu donnes la lettre à l’ours.",
+          "vers": "lecture"
+        },
+        {
+          "texte": "Tu donnes la main à Dame Hiver.",
+          "vers": "neige",
+          "si": "vu:secret"
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "code": "lecture",
+      "titre": "Les mots de la forêt",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame"
+      ],
+      "texte": [
+        {
+          "si": "vu:colle",
+          "t": "La lettre colle un peu aux pattes de l’ours."
+        },
+        {
+          "si": "vu:noeud",
+          "t": "L’ours enlève la laine, tout doucement."
+        },
+        {
+          "si": "vu:cachette",
+          "t": "L’ours met les deux bouts côte à côte."
+        },
+        "Il lit la lettre, puis il tourne la feuille :",
+        {
+          "si": "motMouton",
+          "t": "« Mets de la laine ! »"
+        },
+        {
+          "si": "motLapin",
+          "t": "« N’aie pas peur. »"
+        },
+        {
+          "si": "motHibou",
+          "t": "« Regarde en haut. »"
+        },
+        {
+          "si": "motRenard",
+          "t": "« Ouvre ta porte. »"
+        },
+        "« Quelqu’un vient me voir chaque année, et moi, je dors ! » dit-il."
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours",
+        "voile": "soir",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "decoupes/papier.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu appelles Dame Hiver.",
+          "vers": "neige",
+          "si": "vu:secret"
+        },
+        {
+          "texte": "Tu restes avec l’ours.",
+          "vers": "quiarrive",
+          "si": "!vu:secret"
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "code": "quiarrive",
+      "titre": "Mais qui arrive ?",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours"
+      ],
+      "montre": [
+        "cle"
+      ],
+      "texte": [
+        "« Cette fois, je reste debout, dit l’ours. Je veux voir mon ami ! Mais qui est-ce ? Ouaaah ! »",
+        "« La lettre est tombée du ciel », dit Plume.",
+        {
+          "si": "laine",
+          "t": "Gobi regarde ta laine, puis le ciel."
+        },
+        {
+          "si": "cle",
+          "t": "Le renard regarde ta clé, puis la porte."
+        },
+        {
+          "si": "laisse:cle",
+          "t": "« Je sais où est ta clé : demain, j’y vais ! » dit le renard."
+        }
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours",
+        "voile": "soir",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "compagnons/plume.png",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu mets la clé rouge dans la porte.",
+          "vers": "maison",
+          "si": "cle"
+        },
+        {
+          "texte": "Tu fais voler la lettre avec la laine.",
+          "vers": "cerf",
+          "si": "laine"
+        },
+        {
+          "texte": "Tu attends dehors avec l’ours.",
+          "vers": "attente"
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "code": "cerf",
+      "titre": "Le cerf-volant",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "mouton",
+        "lapin",
+        "hibou"
+      ],
+      "texte": [
+        {
+          "si": "vu:colle",
+          "t": "Tu attaches la lettre à la laine, et l’ours écrit dessus : « Je t’attends. »"
+        },
+        {
+          "si": "!vu:colle",
+          "t": "Avec la laine, tu attaches les deux bouts de la lettre, et l’ours écrit dessus : « Je t’attends. »"
+        },
+        "FFFOU ! Voilà un beau cerf-volant !",
+        "« C’est ma laine ! » crie le mouton, au loin.",
+        {
+          "si": "motLapin",
+          "t": "Le lapin ouvre sa porte pour mieux voir, et il ne la ferme plus."
+        },
+        {
+          "si": "motHibou",
+          "t": "Le hibou vole à côté."
+        },
+        "Tout en haut, dans les nuages, quelqu’un tire sur la laine : toc, toc !"
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours",
+        "voile": "soir",
+        "decoupes": [
+          "decoupes/papier.webp",
+          "à peindre : boule-laine",
+          "effets/nuage.webp",
+          "decoupes/ours.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu tires aussi, tout doucement.",
+          "vers": "reponse"
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "code": "reponse",
+      "titre": "La réponse",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame"
+      ],
+      "texte": [
+        "La lettre revient, toute blanche.",
+        "Quelqu’un a écrit dessus, avec de la neige : « J’arrive ! Dame Hiver. »",
+        "« Cette fois, il y a un nom : c’est l’hiver qui t’écrit ! » dit Plume.",
+        "Un flocon tombe sur le nez de l’ours, puis dix, puis mille.",
+        "« Bonsoir, Dame Hiver, dit-il au ciel. Cette année, je ne dors pas ! »"
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours-neige",
+        "voile": "soir",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "decoupes/papier.webp",
+          "compagnons/plume.png"
+        ]
+      },
+      "fin": {
+        "nom": "Cette fois, il y a un nom",
+        "genre": "étonnante"
+      }
+    },
+    {
+      "numero": 22,
+      "code": "maison",
+      "titre": "La première fois",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours"
+      ],
+      "texte": [
+        "La clé tourne, et la porte s’ouvre !",
+        "« Ma clé ! dit l’ours. Entre, renard, entre ! »",
+        "Le renard ne bouge plus : « C’est la première fois qu’on me dit ça. »",
+        "Dedans, il fait bon, et l’ours est déjà dans son lit. « Et mon ami ? dit-il. Ouaaah ! »"
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours",
+        "voile": "soir",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "decoupes/renard.webp",
+          "decoupes/cle-rouge.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu mets le gros gant à la porte, pour les lettres.",
+          "vers": "boite",
+          "si": "gant",
+          "perd": [
+            "gant"
+          ]
+        },
+        {
+          "texte": "Tu attends l’ami avec eux, bien au chaud.",
+          "vers": "lit"
+        }
+      ]
+    },
+    {
+      "numero": 23,
+      "code": "boite",
+      "titre": "Un gant plein",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame",
+        "mouton",
+        "lapin",
+        "hibou"
+      ],
+      "montre": [
+        "gant"
+      ],
+      "texte": [
+        "« J’ai une boîte aux lettres ! » dit l’ours. Il écrit dessus : « Je dors, écris-moi ! »",
+        "Chaque jour, une lettre arrive :",
+        "du renard,",
+        {
+          "si": "motMouton",
+          "t": "du mouton,"
+        },
+        "du lapin,",
+        {
+          "si": "motHibou",
+          "t": "du hibou,"
+        },
+        "et d’une grande dame blanche.",
+        "Au printemps, l’ours a cent lettres... et un peu d’eau au fond du gant.",
+        "« Ça, c’est Dame Hiver, l’amie qui arrive chaque année, dit Plume. Elle écrit avec la neige ! »"
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours",
+        "decoupes": [
+          "à peindre : gros-gant",
+          "decoupes/ours.webp",
+          "decoupes/papier.webp",
+          "compagnons/plume.png"
+        ]
+      },
+      "fin": {
+        "nom": "La boîte aux lettres",
+        "genre": "drôle"
+      }
+    },
+    {
+      "numero": 24,
+      "code": "lit",
+      "titre": "La porte ouverte",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame"
+      ],
+      "texte": [
+        "On laisse la porte ouverte, et on attend... Bientôt, tout le monde dort.",
+        "Alors Dame Hiver arrive, grande et toute blanche : la lettre, c’est elle !",
+        "Cette année, la porte n’est pas fermée !",
+        {
+          "si": "motLapin",
+          "t": "Sur la lettre, elle lit : « N’aie pas peur », et elle entre."
+        },
+        {
+          "si": "!motLapin",
+          "t": "Elle entre, sans faire de bruit."
+        },
+        "Le matin, sur la fenêtre, il y a un cœur de neige."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-buee.png",
+        "voile": "nuit",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "decoupes/renard.webp",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "fin": {
+        "nom": "Un cœur sur la fenêtre",
+        "genre": "tendre"
+      }
+    },
+    {
+      "numero": 25,
+      "code": "attente",
+      "titre": "Debout !",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours"
+      ],
+      "texte": [
+        "La nuit arrive, et l’ours fait tout ce que dit la lettre.",
+        {
+          "si": "laine",
+          "t": "Il met un peu de ta laine sur ses oreilles."
+        },
+        {
+          "si": "motLapin",
+          "t": "Il n’a pas peur du noir."
+        },
+        {
+          "si": "motHibou",
+          "t": "Il regarde en haut."
+        },
+        "Mais ses yeux se ferment... Rrron !",
+        "« Vite, il dort debout ! » dit Gobi."
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours",
+        "voile": "nuit",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu ouvres le pot de miel sous son nez.",
+          "vers": "miam",
+          "si": "miel"
+        },
+        {
+          "texte": "Tu lui racontes tout ton voyage.",
+          "vers": "neige"
+        }
+      ]
+    },
+    {
+      "numero": 26,
+      "code": "miam",
+      "titre": "Miam !",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours"
+      ],
+      "texte": [
+        "Le nez de l’ours bouge. L’ours ouvre un œil, puis l’autre : du miel !",
+        "Il mange le miel. Il mange aussi la lettre, qui est collée à sa patte !",
+        "« Elle était très bonne ! dit-il. Mais elle disait quoi, déjà ? »"
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours",
+        "voile": "nuit",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "à peindre : pot-miel"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu lui redis tous les mots.",
+          "vers": "encore",
+          "perd": [
+            "miel"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 27,
+      "code": "encore",
+      "titre": "Encore !",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame"
+      ],
+      "texte": [
+        "Tu redis tout :",
+        {
+          "si": "motMouton",
+          "t": "de la laine,"
+        },
+        {
+          "si": "motLapin",
+          "t": "pas peur,"
+        },
+        {
+          "si": "motHibou",
+          "t": "regarder en haut,"
+        },
+        {
+          "si": "motRenard",
+          "t": "ouvrir la porte,"
+        },
+        "et attendre son ami !",
+        "L’ours attend, la bouche ouverte, et un flocon tombe dedans.",
+        "Une grande dame blanche arrive : « Je suis Dame Hiver. Chaque flocon est une petite lettre pour toi ! »",
+        "« Miam ! dit l’ours. Encore ! »"
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours-neige",
+        "voile": "nuit",
+        "decoupes": [
+          "decoupes/ours.webp",
+          "à peindre : dame-hiver"
+        ]
+      },
+      "fin": {
+        "nom": "L’ours a mangé la lettre",
+        "genre": "drôle"
+      }
+    },
+    {
+      "numero": 28,
+      "code": "neige",
+      "titre": "Bonsoir !",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame"
+      ],
+      "evoque": [
+        "hibou"
+      ],
+      "montre": [
+        "pierre"
+      ],
+      "texte": [
+        {
+          "si": "!vu:secret",
+          "t": "L’ours ouvre les yeux pour mieux t’écouter, et une grande dame arrive, toute blanche. « La lettre, c’est moi, Dame Hiver ! Chaque année, je t’écris avec la neige, mais tu dors déjà ! »"
+        },
+        {
+          "si": "vu:secret",
+          "t": "Dame Hiver sort de derrière son arbre : « Bonsoir ! Chaque année, j’arrive, et tu dors déjà ! »"
+        },
+        {
+          "si": "vu:lecture",
+          "t": "« Pas cette fois ! » dit l’ours."
+        },
+        {
+          "si": "!vu:lecture",
+          "t": "« Pas cette fois ! » dit l’ours, et tu lui donnes sa lettre."
+        },
+        "Un flocon tombe sur son nez : « C’est donc ça, la neige ! »",
+        {
+          "si": "laisse:pierre&!vu:secret",
+          "t": "Le manteau de Dame Hiver a un bouton rond, avec deux petits trous : c’est la pierre du hibou !"
+        },
+        {
+          "si": "pierre",
+          "t": "Il manque un bouton au manteau de Dame Hiver."
+        },
+        {
+          "si": "vu:bouton",
+          "t": "« Mon manteau est bien chaud, maintenant, dit Dame Hiver."
+        },
+        {
+          "si": "vu:bouton",
+          "t": "— Je peux venir ? » dit l’ours."
+        }
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours-neige",
+        "voile": "nuit",
+        "decoupes": [
+          "à peindre : dame-hiver",
+          "decoupes/ours.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu regardes la neige avec la loupe.",
+          "vers": "flocon",
+          "si": "loupe"
+        },
+        {
+          "texte": "Tu donnes la pierre à Dame Hiver.",
+          "vers": "bouton-neige",
+          "si": "pierre",
+          "perd": [
+            "pierre"
+          ]
+        },
+        {
+          "texte": "Tu entres dans le manteau avec l’ours.",
+          "vers": "manteau",
+          "si": "vu:bouton"
+        },
+        {
+          "texte": "Tu écoutes l’ours et Dame Hiver.",
+          "vers": "bonjour"
+        }
+      ]
+    },
+    {
+      "numero": 29,
+      "code": "flocon",
+      "titre": "Sous la loupe",
+      "qui": [
+        "gobi",
+        "plume",
+        "dame"
+      ],
+      "evoque": [
+        "mouton",
+        "lapin",
+        "hibou"
+      ],
+      "texte": [
+        "Sous la loupe, une étoile à six branches, et des mots tout petits :",
+        {
+          "si": "motMouton",
+          "t": "« Merci pour la laine, mouton ! »"
+        },
+        {
+          "si": "motLapin",
+          "t": "« Moi aussi, j’ai peur, lapin ! »"
+        },
+        {
+          "si": "motHibou",
+          "t": "« Je te vois d’en haut, hibou ! »"
+        },
+        {
+          "si": "motRenard",
+          "t": "« Ma porte est ouverte, renard ! »"
+        },
+        "Le dernier flocon tombe sur ta main.",
+        "Dessus, il y a ton nom."
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours-neige",
+        "voile": "nuit",
+        "decoupes": [
+          "à peindre : loupe",
+          "à peindre : flocon",
+          "à peindre : dame-hiver"
+        ]
+      },
+      "fin": {
+        "nom": "Une lettre pour toi",
+        "genre": "merveilleuse"
+      }
+    },
+    {
+      "numero": 30,
+      "code": "manteau",
+      "titre": "Dans le manteau",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame",
+        "mouton",
+        "lapin",
+        "hibou"
+      ],
+      "texte": [
+        "Toute la forêt arrive, pour voir l’ami au gros manteau.",
+        "L’ours entre,",
+        {
+          "si": "motMouton",
+          "t": "puis le mouton,"
+        },
+        {
+          "si": "motLapin",
+          "t": "puis le lapin,"
+        },
+        {
+          "si": "renard",
+          "t": "puis le renard,"
+        },
+        "et le hibou, tout en haut.",
+        "« Encore une petite place ? » dit Gobi, et il entre avec Plume et toi.",
+        "Clic ! Dehors, la neige tombe sur toute la forêt.",
+        "Mais dans le manteau de Dame Hiver, il fait bien chaud."
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours-neige",
+        "voile": "nuit",
+        "decoupes": [
+          "à peindre : dame-hiver",
+          "à peindre : pierre-deux-trous",
+          "decoupes/ours.webp",
+          "decoupes/hibou-gris.webp",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "fin": {
+        "nom": "Encore une petite place",
+        "genre": "merveilleuse"
+      }
+    },
+    {
+      "numero": 31,
+      "code": "bonjour",
+      "titre": "Toute la nuit",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame"
+      ],
+      "evoque": [
+        "rat"
+      ],
+      "montre": [
+        "gant"
+      ],
+      "texte": [
+        "« C’est beau, la neige, dit l’ours. Et moi, je ne savais pas ! »",
+        "Il parle avec Dame Hiver toute la nuit.",
+        {
+          "si": "cle",
+          "t": "Puis le renard ouvre la porte avec la clé rouge."
+        },
+        {
+          "si": "!cle",
+          "t": "Puis Dame Hiver touche la porte, et la porte s’ouvre."
+        },
+        {
+          "si": "laisse:gant",
+          "t": "Dans la forêt, un petit rat dort bien au chaud, dans un gros gant rouge."
+        },
+        "L’ours se couche, et dehors, la neige écrit : « À l’année prochaine ! »"
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours-neige",
+        "voile": "nuit",
+        "decoupes": [
+          "à peindre : dame-hiver",
+          "decoupes/ours.webp"
+        ]
+      },
+      "fin": {
+        "nom": "À l’année prochaine",
+        "genre": "tendre"
+      }
+    },
+    {
+      "numero": 32,
+      "code": "bouton-neige",
+      "titre": "Un bouton rond",
+      "qui": [
+        "gobi",
+        "plume",
+        "ours",
+        "dame"
+      ],
+      "montre": [
+        "pierre"
+      ],
+      "texte": [
+        "Clic ! La pierre va juste sur le manteau de Dame Hiver : c’est un bouton !",
+        "« Je l’ai perdu l’hiver dernier, dit-elle. Depuis, j’ai froid !",
+        "— Froid, toi ? » dit Gobi.",
+        "« Maintenant, il fait chaud dedans, dit Dame Hiver.",
+        "— Je peux venir ? » dit l’ours."
+      ],
+      "image": {
+        "decor": "à peindre : porte-ours-neige",
+        "voile": "nuit",
+        "decoupes": [
+          "à peindre : dame-hiver",
+          "à peindre : pierre-deux-trous",
+          "decoupes/ours.webp",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu entres dans le manteau avec l’ours.",
+          "vers": "manteau"
+        }
+      ]
+    }
+  ]
+}

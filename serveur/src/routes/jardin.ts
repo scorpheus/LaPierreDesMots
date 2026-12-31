@@ -1,7 +1,8 @@
 import type { FastifyInstance, FastifyReply } from 'fastify';
-import { ErreurJardin, STATUT_HTTP_JARDIN, creerApiCuisine, creerApiJardin } from '@pierre/partage/base';
+import { ErreurJardin, STATUT_HTTP_JARDIN, creerApiCuisine, creerApiJardin, creerApiLivre } from '@pierre/partage/base';
 import type { PoserGesteCuisine } from '@pierre/partage/cuisine';
 import type { PoserGesteJardin } from '@pierre/partage/jardin';
+import type { GarderPage } from '@pierre/partage/livre';
 import { erreurApi } from '../configuration.js';
 import type { ContexteServeur } from '../configuration.js';
 
@@ -38,4 +39,12 @@ export function enregistrerRoutesJardin(app: FastifyInstance, contexte: Contexte
     chaine(profilId) ? executer(reponse, () => cuisine.lireCuisine(profilId)) : invalide(reponse));
   app.post('/api/cuisine', async ({ body }, reponse) =>
     geste(body) ? executer(reponse, () => cuisine.poserGesteCuisine(body as PoserGesteCuisine)) : invalide(reponse));
+
+  // Le livre des histoires partage leur façon de dire non.
+  const livre = creerApiLivre(async () => contexte.base, contexte.horloge);
+  app.get<{ Querystring: { profilId?: unknown } }>('/api/livre', async ({ query: { profilId } }, reponse) =>
+    chaine(profilId) ? executer(reponse, () => livre.lireLivre(profilId)) : invalide(reponse));
+  app.post('/api/livre', async ({ body }, reponse) =>
+    typeof body === 'object' && body !== null && chaine((body as Record<string, unknown>)['profilId'])
+      ? executer(reponse, () => livre.garderPage(body as GarderPage)) : invalide(reponse));
 }

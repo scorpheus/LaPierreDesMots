@@ -42,6 +42,13 @@ export {
   indexerMoteursParCompetence,
 } from './galerie.js';
 
+// ── T108 — la page des parents ──────────────────────────────────────────────────────────────
+export type {
+  ARevoir, Avancee, EtapeSuivie, EtatSon, FaitsSuivi, JourSuivi, LieuSuivi, MaitriseSuivie, PartieSuivie, PierreSuivie, SonSuivi,
+  SuiviParent, VitesseDuMois,
+} from './suivi.js';
+export { DUREE_MAX_PARTIE_MS, calculerSuivi, motDeLEtape } from './suivi.js';
+
 export {
   DUREE_VERROU_MS,
   ECART_ALERTE_COUVERTURE,

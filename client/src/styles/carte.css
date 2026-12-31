@@ -70,6 +70,7 @@
 .carte-lieu__rond { position: relative; display: grid; place-items: center; inline-size: var(--rond); block-size: var(--rond); border: max(6 * var(--u), 3px) solid var(--trait); border-radius: 50%; background: var(--soleil) center / cover no-repeat; }
 .carte-lieu__rond > svg { position: absolute; inset: auto -8% -8% auto; box-sizing: border-box; inline-size: 48%; block-size: 48%; padding: 7%; border: max(4 * var(--u), 2px) solid var(--trait); border-radius: 50%; background: var(--soleil); }
 .carte-lieu__rond > img { inline-size: 82%; block-size: 82%; object-fit: contain; }
+.carte-lieu[data-destination='livre'] .carte-lieu__rond { border-color: transparent; border-radius: 0; background-color: transparent; background-size: contain; scale: 1.3; }
 .carte-lieu__nom { padding: calc(2 * var(--u)) calc(9 * var(--u)) calc(4 * var(--u)); border: max(3 * var(--u), 2px) solid var(--trait); border-radius: calc(14 * var(--u)); background: rgb(255 246 227 / 95%); font-family: var(--font-titre); font-size: max(23 * var(--u), 1rem); font-weight: 600; line-height: 1; text-align: center; text-wrap: balance; }
 .carte-lieu__nom > small { display: block; font-size: .8em; font-weight: 500; }
 .carte-lieu[data-region-etat='voilee'] .carte-lieu__rond { border-width: max(4 * var(--u), 2px); border-style: dashed; background-color: #cfd5de; }

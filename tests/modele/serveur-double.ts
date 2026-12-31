@@ -56,13 +56,14 @@ import { analyserInstantaneLecture } from '@pierre/partage/reprise-lecture';
 import type { InstantaneRepriseLecture } from '@pierre/partage/reprise-lecture';
 import { etoilesChemin } from '@pierre/partage/mathematiques';
 import type { EtatChemins, EtatMaths, FinirPierre } from '@pierre/partage/mathematiques';
+import { LIVRE_VIDE, garder, type EtatLivre, type GarderPage } from '@pierre/partage/livre';
 import { etatDeLaCuisine, type GesteCuisine, type PoserGesteCuisine } from '@pierre/partage/cuisine';
 import { etatDuJardin } from '@pierre/partage/jardin';
 import type { GesteJardin, PoserGesteJardin } from '@pierre/partage/jardin';
 import { REGLAGES_PAR_DEFAUT } from '@pierre/partage/lecture';
 import type { ReglagesLecture } from '@pierre/partage/lecture';
 import { MANIFESTE_VIDE } from '@pierre/partage/voix';
-import { construireCatalogue } from '@pierre/partage/parent';
+import { calculerSuivi, construireCatalogue } from '@pierre/partage/parent';
 import { OUVERTURE_JAMAIS_VUE } from '@pierre/partage/ouverture';
 import {
   campementDuDocument,
@@ -357,6 +358,14 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
     }
     return succesMaths({ generationMaths: courant.generationMaths, pierres: chemins.get(profilId) ?? [] });
   };
+  /** Le livre : les vraies règles, en mémoire. */
+  const livres = new Map<string, EtatLivre>();
+  const livre: Gestionnaire = ({ methode, recherche, corps }) => {
+    const demande = methode === 'POST' ? corps as GarderPage | null : null;
+    const profilId = demande?.profilId ?? recherche.get('profilId') ?? '';
+    if (demande !== null) livres.set(profilId, garder(livres.get(profilId) ?? LIVRE_VIDE, demande));
+    return json(livres.get(profilId) ?? LIVRE_VIDE);
+  };
   /** La cuisine : les vraies règles aussi, sur le panier vide d'un jardin qui n'a encore rien donné. */
   const gestesCuisine = new Map<string, readonly GesteCuisine[]>();
   const cuisine: Gestionnaire = ({ methode, recherche, corps }) => {
@@ -514,6 +523,10 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
       return json({ jeton: 'jeton-double', expireLe: MAINTENANT });
     },
 
+    parentSuivi: () =>
+      json(calculerSuivi({ aujourdhui: MAINTENANT.slice(0, 10), seuilAcquis: 0.9, parties: [], etapes: [], maitrises: [],
+        regions: referentiel.regions.map(({ code: region }) => ({ region, termines: 0, total: 22 })), pierres: [], mots: () => null })),
+
     parentDashboard: () =>
       json({
         latences: [],
@@ -641,6 +654,7 @@ export function creerDoubleDeReseau(): DoubleDeReseau {
       return gestionnaire({ chemin: sansRequete, methode, parametres: trouve.slice(1), corps, recherche });
     }
     // Hors de `CHEMINS_API.motifs`, comme les clips : `port-http.ts` écrit ce chemin lui-même.
+    if (sansRequete === '/api/livre') return livre({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (sansRequete === '/api/cuisine') return cuisine({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (sansRequete === '/api/jardin') return jardin({ chemin: sansRequete, methode, parametres: [], corps, recherche });
     if (MOTIF_CLIP_AUDIO.test(sansRequete)) {

@@ -50,12 +50,14 @@ import type { ContexteServeur } from '../configuration.js';
 import { CODES_ERREUR, erreurApi } from '../configuration.js';
 import {
   etatDuProfil,
+  suiviDuProfil,
   lireProfil,
   previsualiserReinitialisation,
   reinitialiserProfil,
   supprimerProfil,
   tablesNonVidees
 } from '@pierre/partage/base';
+import { chargerParametresPedagogie } from '../referentiels/pedagogie.js';
 import { chargerReferentielMonde } from '../referentiels/monde.js';
 
 interface ParametresProfil {
@@ -94,6 +96,17 @@ export function enregistrerRoutesParentProfil(
         .send(erreurApi(CODES_ERREUR.introuvable, `Profil inconnu : ${requete.params.profil}`));
     }
     return reponse.send(etat);
+  });
+
+  // ───────────────────────────────────── GET /api/parent/:profil/suivi (T108)
+
+  app.get<{ Params: ParametresProfil }>('/api/parent/:profil/suivi', async (requete, reponse) => {
+    if (!jetonValide(requete, reponse)) return reponse;
+    const suivi = await suiviDuProfil(contexte.base, requete.params.profil, {
+      contenu: contexte.contenu, referentiel: chargerReferentielMonde(),
+      seuilAcquis: chargerParametresPedagogie().acquis.seuilP, maintenant: contexte.horloge.maintenant() });
+    if (suivi === null) return reponse.code(404).send(erreurApi(CODES_ERREUR.introuvable, `Profil inconnu : ${requete.params.profil}`));
+    return reponse.send(suivi);
   });
 
   // ──────────────────────────── POST /api/parent/:profil/reinitialiser

@@ -144,15 +144,16 @@ describe('appliquerMigrations', () => {
       (profil_id, generation_maths, cle_geste, chemin, rang, erreurs, aide_utilisee, etoiles, termine_le) VALUES (?, 0, ?, ?, ?, ?, ?, ?, '2026-12-24T10:00:00.000Z')`);
     ajouter.run('alma', 'a', 'riviere', 0, 2, 0, 2);
     ajouter.run('alma', 'b', 'chantier', 5, 0, 1, 2);
-    const lire = (): unknown => base.prepare('SELECT * FROM pierres_chemins_maths ORDER BY cle_geste').all();
+    const lire = (): Record<string, unknown>[] => base.prepare('SELECT * FROM pierres_chemins_maths ORDER BY cle_geste').all();
     const avant = lire();
     expect(avant).toHaveLength(2);
     expect(() => { ajouter.run('alma', 'c', 'formes', 0, 0, 0, 3); }).toThrow('CHECK');
 
     const rapport = await appliquerMigrations(baseAsync, DOSSIER_MIGRATIONS, horlogeDeTest());
     expect(rapport.appliquees).toEqual(VERSIONS_ATTENDUES.filter((v) => v >= 18));
-    expect(lire()).toEqual(avant);
-    const apres = base.prepare(`INSERT INTO pierres_chemins_maths VALUES ('alma', 0, ?, ?, 0, 0, 0, 3, '2026-12-30T10:00:00.000Z')`);
+    // 020 ajoute la durée : inconnue pour ce qui a été fini avant, jamais inventée.
+    expect(lire()).toEqual(avant.map((ligne) => ({ ...ligne, duree_ms: null })));
+    const apres = base.prepare(`INSERT INTO pierres_chemins_maths VALUES ('alma', 0, ?, ?, 0, 0, 0, 3, '2026-12-30T10:00:00.000Z', 60000)`);
     for (const chemin of ['formes', 'village', 'histoires', 'riviere-suite', 'chantier-suite']) apres.run(chemin, chemin);
     expect(() => { apres.run('x', 'lune'); }).toThrow('CHECK');
   });

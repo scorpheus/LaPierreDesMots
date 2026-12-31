@@ -183,7 +183,7 @@ export function EtatProfil({ etat }: ProprietesEtatProfil): ReactElement {
       </div>
 
       <div style={{ display: 'grid', gap: '0.5rem' }}>
-        <h3 style={{ margin: 0, fontSize: '1.125rem' }}>Les dernières fois qu’il a joué</h3>
+        <h3 style={{ margin: 0, fontSize: '1.125rem' }}>Les dernières parties</h3>
         {etat.dernieresTentatives.length === 0 ? (
           <p style={{ margin: 0, color: 'var(--texte-secondaire)' }}>
             Aucun exercice terminé pour l’instant.

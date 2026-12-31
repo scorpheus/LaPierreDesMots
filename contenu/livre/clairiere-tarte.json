@@ -1,0 +1,678 @@
+{
+ "code": "clairiere-tarte",
+ "niveau": 1,
+ "titre": "La tarte a disparu",
+ "accroche": "La tarte de la fête a disparu ! La poule, l’ours et le lapin n’ont rien vu, mais alors, rien du tout. Hum !",
+ "lieu": "clairiere",
+ "verite": "La fête est pour l’enfant : la Clairière a retrouvé ses couleurs. Personne n’a pris la tarte. L’enfant arrivait, alors la poule l’a cachée sous elle, sans rien dire à Filou, qui la cherche pour de vrai, puis l’ours l’a emportée. Depuis, l’ours suit l’enfant derrière un petit arbre, la tarte sous le bras : l’escargot dit vrai, elle est « derrière toi ». Il la pose une minute sous le gros arbre : les fourmis la prennent (avec la loupe) ou il la glisse dans le panier (avec le panier). Sinon, il la rapporte chez Filou, et tous les quatre attendent dans le noir. Gobi est le seul à qui personne n’a rien dit : il répète tout.",
+ "depart": "table",
+ "memoire": {
+  "loupe": {
+   "genre": "objet",
+   "nom": "la loupe",
+   "image": "livre/loupe.svg"
+  },
+  "panier": {
+   "genre": "objet",
+   "nom": "le panier",
+   "image": "mathematiques/chemins/tresor-panier.webp"
+  },
+  "poule": {
+   "genre": "souvenir",
+   "nom": "après la poule"
+  },
+  "ours": {
+   "genre": "souvenir",
+   "nom": "après l’ours"
+  },
+  "tire": {
+   "genre": "souvenir",
+   "nom": "après avoir tiré"
+  },
+  "sage": {
+   "genre": "souvenir",
+   "nom": "sans avoir tiré"
+  },
+  "touche": {
+   "genre": "souvenir",
+   "nom": "après avoir touché l’œuf"
+  },
+  "bonjour": {
+   "genre": "souvenir",
+   "nom": "après le bonjour à l’arbre"
+  },
+  "direct": {
+   "genre": "souvenir",
+   "nom": "en venant du lapin"
+  },
+  "presse": {
+   "genre": "souvenir",
+   "nom": "en venant de l’escargot"
+  },
+  "attendu": {
+   "genre": "souvenir",
+   "nom": "en venant de l’escargot"
+  },
+  "retour": {
+   "genre": "souvenir",
+   "nom": "en venant du gros arbre"
+  }
+ },
+ "pages": [
+  {
+   "numero": 1,
+   "code": "table",
+   "titre": "Partie sans moi !",
+   "texte": [
+    "« Ma tarte est partie sans moi ! » crie Filou.",
+    "Il cherche sous la table, sous le banc, et même sous Gobi.",
+    "« C’est la tarte de la fête ! dit-il.",
+    "— Quelle fête ? dit Gobi.",
+    "— Euh... rien ! Toi, prends ma loupe pour trouver ma tarte, ou mon panier pour la porter. Vite ! »"
+   ],
+   "image": {
+    "decor": "livre/maison-filou.svg",
+    "decoupes": [
+     "compagnons/filou.png",
+     "gobi/stades/stade-10.webp",
+     "livre/loupe.svg",
+     "mathematiques/chemins/tresor-panier.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu prends la loupe.",
+     "vers": "traces",
+     "gagne": [
+      "loupe"
+     ]
+    },
+    {
+     "texte": "Tu prends le panier.",
+     "vers": "traces",
+     "gagne": [
+      "panier"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "code": "traces",
+   "titre": "Par terre",
+   "texte": [
+    {
+     "si": "loupe",
+     "t": "Dans la loupe, la bouche de Gobi est grande comme un four."
+    },
+    {
+     "si": "panier",
+     "t": "Gobi est dans le panier : « En route ! Tu marches, et moi, je regarde ! »"
+    },
+    "Par terre, à gauche, il y a une plume. À droite, il y a de très, très grosses traces de pattes.",
+    "« La plume, c’est bien ! dit Gobi tout bas. C’est petit ! »"
+   ],
+   "image": {
+    "decor": "livre/maison-filou.svg",
+    "decoupes": [
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu suis la plume.",
+     "vers": "poule",
+     "gagne": [
+      "poule"
+     ]
+    },
+    {
+     "texte": "Tu suis les grosses pattes.",
+     "vers": "ours",
+     "gagne": [
+      "ours"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "code": "poule",
+   "titre": "Un drôle d’œuf",
+   "texte": [
+    "« Moi, je n’ai pas vu de tarte aux abricots ! » dit une poule, toute droite sur son nid.",
+    "« Qui a parlé d’abricots ? » dit Gobi.",
+    "La poule devient toute rouge, et elle cache un gros ballon derrière elle.",
+    "« C’est un œuf ! dit-elle. Va voir le lapin ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/clairiere-lianes.png",
+    "decoupes": [
+     "livre/poule-ballon.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu touches l’œuf.",
+     "vers": "trou",
+     "gagne": [
+      "touche"
+     ]
+    },
+    {
+     "texte": "Tu vas voir le lapin.",
+     "vers": "trou"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "code": "ours",
+   "titre": "Un drôle d’arbre",
+   "texte": [
+    "« Je ne suis pas là ! » crie un tout petit arbre.",
+    "Derrière, il y a un très gros ours, avec un chapeau de fête.",
+    "« Et ce chapeau ? dit Gobi.",
+    "— C’est pour le soleil ! Et pour la tarte aux abricots, va voir le lapin ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/foret-souche.png",
+    "decoupes": [
+     "livre/ours-arbre.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu dis bonjour à l’arbre.",
+     "vers": "trou",
+     "gagne": [
+      "bonjour"
+     ]
+    },
+    {
+     "texte": "Tu vas voir le lapin.",
+     "vers": "trou"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "code": "trou",
+   "titre": "Ne tire pas !",
+   "texte": [
+    {
+     "si": "poule&touche",
+     "t": "Tu touches l’œuf, il fait POP, et derrière un petit arbre, un gros ours rit."
+    },
+    {
+     "si": "ours&bonjour",
+     "t": "L’arbre répond à ton bonjour, et une poule lui met vite une aile sur la bouche !"
+    },
+    {
+     "si": "poule&!touche",
+     "t": "Derrière toi, l’œuf de la poule fait POP, et un gros ours rit, derrière un petit arbre."
+    },
+    {
+     "si": "ours&!bonjour",
+     "t": "Derrière toi, un petit arbre marche sur la pointe des pieds, avec une poule dessus."
+    },
+    "Un fil vert sort du trou du lapin.",
+    "« Ne tire pas sur le fil ! crie le lapin, dans son trou.",
+    "— Quel fil ? dit Gobi. Oh, ce fil ? »"
+   ],
+   "image": {
+    "decor": "livre/trou-lapin.svg",
+    "decoupes": [
+     "livre/ours-arbre.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu tires sur le fil.",
+     "vers": "fanions",
+     "gagne": [
+      "tire"
+     ]
+    },
+    {
+     "texte": "Tu ne tires pas sur le fil.",
+     "vers": "fanions",
+     "gagne": [
+      "sage"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "code": "fanions",
+   "titre": "Dix drapeaux",
+   "texte": [
+    {
+     "si": "tire",
+     "t": "Tu tires : un drapeau, deux drapeaux, dix drapeaux... et le lapin !"
+    },
+    {
+     "si": "sage",
+     "t": "Tu ne tires pas, mais Gobi tire : un drapeau, dix drapeaux... et le lapin !"
+    },
+    "« Ce sont mes culottes ! dit le lapin.",
+    "— Tu en as beaucoup, dit Gobi.",
+    "— Euh, non, c’est pour la fête de quelqu’un qui lit très bien. Oh... chut ! »",
+    "Plus loin, un escargot te fait signe, et il y a un gros arbre plein d’abricots."
+   ],
+   "image": {
+    "decor": "livre/trou-lapin.svg",
+    "decoupes": [
+     "livre/lapin-fanions.svg",
+     "mathematiques/chemins/gobi-joie.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas voir l’escargot.",
+     "vers": "escargot"
+    },
+    {
+     "texte": "Tu vas vers le gros arbre.",
+     "vers": "arbre",
+     "gagne": [
+      "direct"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "code": "escargot",
+   "titre": "L’escargot a tout vu",
+   "texte": [
+    "L’escargot ouvre la bouche : « Moi... j’ai... tout... vu ! La... tarte... est... »",
+    "Gobi regarde un nuage, puis ses pieds, puis encore le nuage.",
+    "« Il a fini ? dit-il tout bas.",
+    "— Est... » fait l’escargot."
+   ],
+   "image": {
+    "decor": "decors/exercices/foret-pas-japonais.png",
+    "decoupes": [
+     "livre/escargot-lent.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu attends la fin de sa phrase.",
+     "vers": "attendre"
+    },
+    {
+     "texte": "Tu vas vers le gros arbre.",
+     "vers": "arbre",
+     "gagne": [
+      "presse"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "code": "attendre",
+   "titre": "La suite de la phrase",
+   "texte": [
+    "Gobi attend sur un pied, puis sur l’autre.",
+    "« Der... rière... fait l’escargot.",
+    "— Le derrière de qui ? » dit Gobi.",
+    "Dans ton dos, quelqu’un rit tout bas.",
+    "Le soir arrive, et chez Filou, il n’y a plus de lumière."
+   ],
+   "image": {
+    "decor": "decors/exercices/foret-pas-japonais.png",
+    "voile": "soir",
+    "decoupes": [
+     "livre/escargot-lent.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu attends encore.",
+     "vers": "fin-phrase"
+    },
+    {
+     "texte": "Tu cours chez Filou.",
+     "vers": "maison",
+     "gagne": [
+      "attendu"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "code": "arbre",
+   "titre": "Le gros arbre",
+   "texte": [
+    {
+     "si": "direct",
+     "t": "« Quelqu’un qui lit très bien ? dit Gobi. Je ne vois pas qui ! »"
+    },
+    {
+     "si": "presse",
+     "t": "Loin derrière toi, l’escargot parle encore : « Der... »"
+    },
+    {
+     "si": "loupe",
+     "t": "Sous le gros arbre, il y a des miettes. Avec la loupe, tu vois bien : elles marchent !"
+    },
+    {
+     "si": "panier",
+     "t": "Un abricot tombe dans ton panier, puis deux, puis trois. « On fait une autre tarte ? » dit Gobi."
+    },
+    "Là-bas, chez Filou, quelqu’un ferme vite la porte."
+   ],
+   "image": {
+    "decor": "decors/exercices/foret-message.png",
+    "decoupes": [
+     "livre/arbre-abricots.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu suis les miettes.",
+     "vers": "fourmis",
+     "si": "loupe"
+    },
+    {
+     "texte": "Tu mets des abricots dans ton panier.",
+     "vers": "abricots",
+     "si": "panier"
+    },
+    {
+     "texte": "Tu vas chez Filou.",
+     "vers": "maison",
+     "gagne": [
+      "retour"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "code": "fourmis",
+   "titre": "Cent fourmis",
+   "texte": [
+    "Sous chaque miette, il y a une fourmi. Et devant, cent fourmis portent toute la tarte !",
+    "« L’ours l’a posée ici, et on la cache ! dit une fourmi.",
+    "— Pourquoi ? dit Gobi.",
+    "— Tout le monde la cache, aujourd’hui, alors nous aussi ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/foret-message.png",
+    "decoupes": [
+     "livre/fourmis-tarte.svg",
+     "gobi/stades/stade-10.webp",
+     "livre/loupe.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas chez Filou avec les fourmis.",
+     "vers": "fin-pied"
+    },
+    {
+     "texte": "Tu caches la tarte, toi aussi.",
+     "vers": "fin-cherche"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "code": "abricots",
+   "titre": "Un pour Gobi",
+   "texte": [
+    "Un abricot pour le panier, un abricot pour Gobi. Un abricot pour le panier, trois abricots pour Gobi.",
+    "Derrière toi, un petit arbre marche, sur deux grosses pattes. Il touche ton panier, et il part très vite.",
+    "« Il est lourd, ton panier ! » dit Gobi."
+   ],
+   "image": {
+    "decor": "decors/exercices/foret-message.png",
+    "decoupes": [
+     "livre/arbre-abricots.svg",
+     "livre/ours-arbre.svg",
+     "mathematiques/chemins/tresor-panier.webp",
+     "cuisine/mange/gobi.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu regardes sous les abricots.",
+     "vers": "fin-secret"
+    },
+    {
+     "texte": "Tu portes le panier chez Filou.",
+     "vers": "fin-quatre"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "code": "maison",
+   "titre": "Il n’y a personne",
+   "texte": [
+    {
+     "si": "attendu",
+     "t": "Tu cours, tu cours, mais un petit arbre court plus vite que toi !"
+    },
+    {
+     "si": "retour",
+     "t": "Tu marches vite, et le soir arrive."
+    },
+    "Chez Filou, il fait tout noir. Toc ! Toc !",
+    "« Il n’y a personne ! » crient quatre voix dans la maison.",
+    "« Alors, on revient demain ! » dit Gobi.",
+    "À côté, il y a une toute petite porte, et elle n’est pas fermée."
+   ],
+   "image": {
+    "decor": "livre/maison-filou.svg",
+    "voile": "nuit",
+    "decoupes": [
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu ouvres la grande porte.",
+     "vers": "fin-toi"
+    },
+    {
+     "texte": "Tu entres par la petite porte.",
+     "vers": "fin-noir"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "code": "fin-toi",
+   "titre": "La fête de quelqu’un",
+   "texte": [
+    "« SURPRISE ! » La lumière revient, et la tarte est là, sur la table.",
+    "« On a trop bien caché la tarte : même Filou la cherchait ! dit le lapin.",
+    "— C’est la fête de quelqu’un qui lit très bien, dit Filou. Quelqu’un qui a rendu ses couleurs à la Clairière !",
+    "— Mais qui ça ? dit Gobi. Oh... C’est TOI ! »"
+   ],
+   "image": {
+    "decor": "livre/grande-surprise.svg",
+    "decoupes": [
+     "mathematiques/chemins/gobi-joie.webp"
+    ]
+   },
+   "fin": {
+    "nom": "La fête de quelqu’un qui lit très bien",
+    "genre": "tendre"
+   }
+  },
+  {
+   "numero": 14,
+   "code": "fin-noir",
+   "titre": "Dans le noir",
+   "texte": [
+    "Dans le noir, tu te caches sous la table, entre l’ours et la poule : « On attend qui ? »",
+    "« Chut ! On t’attend, toi, c’est ta fête ! » dit Filou.",
+    "« Oh... SURPRISE ! » crie tout le monde, trop tard.",
+    "« Et la tarte ? dit le lapin.",
+    "— C’est tout mou, sous moi... » dit Gobi."
+   ],
+   "image": {
+    "decor": "livre/sous-la-table.svg"
+   },
+   "fin": {
+    "nom": "On attend qui ?",
+    "genre": "drôle"
+   }
+  },
+  {
+   "numero": 15,
+   "code": "fin-phrase",
+   "titre": "La fin de la phrase",
+   "texte": [
+    "« Der... rière... TOI ! »",
+    "Derrière toi, il y a un petit arbre, et derrière l’arbre, il y a tout le monde !",
+    "« SURPRISE ! C’est ta fête, dit Filou. Et la tarte te suit depuis le début !",
+    "— Moi... aussi... je... veux... de... la... » fait l’escargot.",
+    "Cette fois, tu n’attends pas la fin : tu lui donnes une part."
+   ],
+   "image": {
+    "decor": "decors/exercices/clairiere-guirlande.png",
+    "voile": "soir",
+    "decoupes": [
+     "livre/escargot-lent.svg",
+     "livre/ours-arbre.svg",
+     "mathematiques/chemins/tarte.webp",
+     "compagnons/filou.png",
+     "decoupes/poule.webp",
+     "decoupes/lapin.webp"
+    ]
+   },
+   "fin": {
+    "nom": "La plus longue phrase du monde",
+    "genre": "surprise"
+   }
+  },
+  {
+   "numero": 16,
+   "code": "fin-pied",
+   "titre": "Un, deux ! Un, deux !",
+   "texte": [
+    "Un, deux ! Un, deux ! Le soir, la tarte arrive chez Filou, sur cent petites têtes.",
+    "« Ma tarte revient à pied ! » crie Filou.",
+    "« SURPRISE ! C’est ta fête ! » crient tes amis.",
+    "Tu coupes la première part, et cent petites voix crient : « MOI ! »",
+    "Alors, avec ta loupe, tu coupes cent parts, petites, petites, petites."
+   ],
+   "image": {
+    "decor": "decors/exercices/clairiere-guirlande.png",
+    "voile": "soir",
+    "decoupes": [
+     "livre/fourmis-tarte.svg",
+     "compagnons/filou.png",
+     "livre/loupe.svg",
+     "decoupes/poule.webp",
+     "decoupes/ours.webp",
+     "decoupes/lapin.webp",
+     "mathematiques/chemins/gobi-joie.webp"
+    ]
+   },
+   "fin": {
+    "nom": "La tarte revient à pied",
+    "genre": "drôle"
+   }
+  },
+  {
+   "numero": 17,
+   "code": "fin-cherche",
+   "titre": "C’est toi qui cries",
+   "texte": [
+    "Tu caches la tarte. Où ? Chut !",
+    "Le soir, chez Filou, tout le monde t’attend dans le noir, mais c’est toi qui cries : « SURPRISE ! »",
+    "Filou saute sur la table : « Mais... c’est ta fête, et la surprise, c’est nous ! Où est ma tarte ? »",
+    "Alors, tu lui donnes la loupe."
+   ],
+   "image": {
+    "decor": "livre/maison-filou.svg",
+    "voile": "soir",
+    "decoupes": [
+     "compagnons/filou.png",
+     "livre/loupe.svg",
+     "decoupes/lapin.webp",
+     "decoupes/poule.webp",
+     "decoupes/ours.webp",
+     "mathematiques/chemins/gobi-joie.webp"
+    ]
+   },
+   "fin": {
+    "nom": "À ton tour, Filou !",
+    "genre": "surprise"
+   }
+  },
+  {
+   "numero": 18,
+   "code": "fin-secret",
+   "titre": "Un secret",
+   "texte": [
+    "Sous les abricots, il y a... la tarte !",
+    "« Oh non ! crie l’ours, derrière son petit arbre. C’est pour ta fête, alors, chut ! »",
+    "Le soir, quand tout le monde crie « SURPRISE ! », tu fais des yeux ronds comme des tartes.",
+    "L’ours te dit tout bas : « Tu joues très bien ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/clairiere-guirlande.png",
+    "voile": "soir",
+    "decoupes": [
+     "livre/ours-arbre.svg",
+     "mathematiques/chemins/tresor-panier.webp",
+     "mathematiques/chemins/tarte.webp",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "fin": {
+    "nom": "Un secret avec l’ours",
+    "genre": "tendre"
+   }
+  },
+  {
+   "numero": 19,
+   "code": "fin-quatre",
+   "titre": "Quatre tartes",
+   "texte": [
+    "Le soir, chez Filou, il n’y a plus un seul abricot dans ton panier : Gobi a tout mangé !",
+    "Mais tout en bas, il reste... la tarte de Filou !",
+    "« J’ai fait une autre tarte pour ta fête ! dit Filou.",
+    "— Moi aussi ! » disent la poule et le lapin.",
+    "Quatre tartes, quatre jours de fête... et le dernier jour, l’escargot arrive : « Sur... prise ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/clairiere-guirlande.png",
+    "voile": "soir",
+    "decoupes": [
+     "mathematiques/chemins/tarte.webp",
+     "mathematiques/chemins/tarte.webp",
+     "mathematiques/chemins/tarte.webp",
+     "mathematiques/chemins/tarte.webp",
+     "mathematiques/chemins/tresor-panier.webp",
+     "compagnons/filou.png",
+     "decoupes/poule.webp",
+     "decoupes/lapin.webp",
+     "livre/escargot-lent.svg",
+     "cuisine/mange/gobi.webp"
+    ]
+   },
+   "fin": {
+    "nom": "Quatre tartes, quatre jours",
+    "genre": "drôle"
+   }
+  }
+ ]
+}

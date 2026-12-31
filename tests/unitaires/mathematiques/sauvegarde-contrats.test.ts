@@ -10,7 +10,7 @@ import { verifierIntegriteEtTables } from '@client/base/validation-sauvegarde-sq
 const TABLES_VALLEE = [
   'reprises_lecture', 'sessions_projets_maths', 'instances_maths', 'reprises_maths',
   'actions_maths', 'tentatives_maths', 'progression_maths',
-  'progression_projets_maths', 'recompenses_maths', 'preferences_niveaux_maths', 'pierres_chemins_maths', 'gestes_jardin', 'gestes_cuisine',
+  'progression_projets_maths', 'recompenses_maths', 'preferences_niveaux_maths', 'pierres_chemins_maths', 'gestes_jardin', 'gestes_cuisine', 'fins_livre', 'marque_pages_livre',
 ];
 let sqlite: DatabaseSync;
 function verifier(cible = sqlite): void {
@@ -109,7 +109,7 @@ describe('contrat des sauvegardes SQLite PWA v14', () => {
       } finally { sqlite.exec('ROLLBACK;'); }
     }
     // La version future est celle d'après la dernière migration livrée (018, 30 déc. 2026).
-    sqlite.exec('UPDATE schema_migrations SET version = 20 WHERE version = 19;');
+    sqlite.exec('UPDATE schema_migrations SET version = 22 WHERE version = 21;');
     expect(() => verifier()).toThrow('Version de sauvegarde');
   });
 });

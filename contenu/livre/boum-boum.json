@@ -1,0 +1,1914 @@
+{
+ "code": "boum-boum",
+ "niveau": 3,
+ "sac": 4,
+ "titre": "Boum, boum",
+ "accroche": "Trois boums sous la montagne, un mur sans poignée, et une voix qui répond à tout. Prends ton carnet, et descends !",
+ "lieu": "galeries",
+ "verite": "Les boums sont des cœurs. Écho, une petite lumière qui vit dans les murs, répète tout ce qu’elle entend, même le cœur de ceux qui passent. Elle ne peut dire que la fin de ce qu’on dit, et elle ne commence jamais. Le gros boum lent est le cœur de Roc, qui vient là depuis toujours. Roc ne parle jamais quand il travaille, alors il n’avait jamais entendu la voix. Le matin de l’histoire, l’enfant et Gobi arrivent : deux boums de plus, le moyen (l’enfant) et le petit (Gobi). La taupe a aussi le sien, un tic-tic si léger qu’il ne se compte pas avec les boums. Un jour, le vent gris a fermé la porte de cristal et a fait tomber le cœur d’Écho, le point violet, au bord du lac. Le gris l’a couvert, et il est devenu une pierre grise. Depuis, elle essaie les cœurs des autres. Elle ne répète pas celui de la pierre, parce que c’est le sien. La porte n’obéit qu’au mot « ouvre » dit de l’intérieur, et Écho ne peut pas le dire la première : il faut une phrase qui finit par « ouvre ». Avec son cœur, elle dit enfin un mot que personne n’a dit avant elle : « Moi. »",
+ "depart": "entree",
+ "memoire": {
+  "pelote": {
+   "genre": "objet",
+   "nom": "la pelote de fil",
+   "image": "livre/pelote.svg"
+  },
+  "craie": {
+   "genre": "objet",
+   "nom": "la craie blanche",
+   "image": "livre/craie.svg"
+  },
+  "lampe": {
+   "genre": "objet",
+   "nom": "la lampe de la taupe",
+   "image": "decoupes/bocal-lanterne.webp"
+  },
+  "pierre": {
+   "genre": "objet",
+   "nom": "la pierre grise",
+   "image": "decoupes/geode.webp"
+  },
+  "marteau": {
+   "genre": "objet",
+   "nom": "le petit marteau de bois",
+   "image": "livre/marteau-bois.svg"
+  },
+  "boite": {
+   "genre": "objet",
+   "nom": "la boîte vide",
+   "image": "decoupes/boite.webp"
+  },
+  "toi": {
+   "genre": "indice",
+   "nom": "la réponse de la voix",
+   "note": "Gobi a demandé : « C’est toi ? » La voix a répondu : « C’est toi ! »"
+  },
+  "peur": {
+   "genre": "indice",
+   "nom": "l’ombre",
+   "note": "L’ombre nous a fait peur. Les deux petits boums ont couru, le gros non."
+  },
+  "retard": {
+   "genre": "indice",
+   "nom": "la chanson",
+   "note": "La voix connaît ma chanson, mais elle chante toujours après moi."
+  },
+  "sens": {
+   "genre": "indice",
+   "nom": "les loups et les gâteaux",
+   "note": "Les loups ou les gâteaux ? Les gâteaux ! Les gâteaux ou les loups ? Les loups !"
+  },
+  "tout": {
+   "genre": "indice",
+   "nom": "les mots du lac",
+   "note": "Elle répète tout, même ce que tu ne dis pas."
+  },
+  "porte": {
+   "genre": "indice",
+   "nom": "les mots du mur",
+   "note": "La porte écoute celui qui est chez lui."
+  },
+  "quatre": {
+   "genre": "indice",
+   "nom": "la dernière image",
+   "note": "Le point violet est tombé au bord du lac. Le gris a poussé autour, comme une pierre."
+  },
+  "trouve": {
+   "genre": "souvenir",
+   "nom": "la réponse trouvée"
+  },
+  "vite": {
+   "genre": "indice",
+   "nom": "le wagon",
+   "note": "Dans le wagon, les petits boums sont venus avec nous. Le gros est resté en haut."
+  }
+ },
+ "pages": [
+  {
+   "numero": 1,
+   "code": "entree",
+   "titre": "Boum, boum",
+   "texte": [
+    "Ce matin, tu arrives aux Galeries avec Gobi, et Roc t’attend, la tête contre la pierre.",
+    "« Un gros boum, très lent, vient du fond de ma montagne depuis toujours, dit-il. Mais depuis une minute, il y en a deux autres ! »",
+    "C’est vrai : tu entends un boum moyen, et un tout petit boum qui court.",
+    "« Trois boums, trois personnes derrière la pierre ! dit Gobi. Vite, on va leur dire bonjour ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-passage.png",
+    "decoupes": [
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu entres avec Roc et Gobi.",
+     "vers": "table"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "code": "table",
+   "titre": "La table de Roc",
+   "texte": [
+    "Roc te donne un casque, et un carnet pour écrire tes indices.",
+    "Sur sa table, il y a une pelote de fil et une craie blanche.",
+    "« Là-dessous, tous les chemins se ressemblent, dit-il. Avec le fil, on retrouve la sortie, et avec la craie, on fait des croix sur les murs. Choisis, et moi, je garde l’autre ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-veine.png",
+    "decoupes": [
+     "compagnons/roc.png",
+     "livre/pelote.svg",
+     "livre/craie.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu prends la pelote de fil.",
+     "vers": "escalier",
+     "gagne": [
+      "pelote"
+     ]
+    },
+    {
+     "texte": "Tu prends la craie.",
+     "vers": "escalier",
+     "gagne": [
+      "craie"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "code": "escalier",
+   "titre": "L’escalier",
+   "texte": [
+    "Un escalier descend dans le noir, et tout en bas, quelque chose brille, tout bleu.",
+    "Boum... Boum, boum... Boumboumboum !",
+    "« Je n’ai pas peur, dit Gobi, mais donne-moi la main.",
+    "— On descend sans bruit, ou en chantant ? » dit Roc."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-echo-conte.png",
+    "voile": "nuit",
+    "decoupes": [
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu descends sans un bruit.",
+     "vers": "ombre"
+    },
+    {
+     "texte": "Tu descends en chantant.",
+     "vers": "chanson"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "code": "ombre",
+   "titre": "Sans un bruit",
+   "texte": [
+    "Tu descends sur la pointe des pieds. Soudain, sur le mur, une grande ombre se lève, avec des pointes sur la tête !",
+    "Le boum moyen et le petit boum courent comme des lapins, mais pas le gros.",
+    "Gobi lève une main, et l’ombre aussi. « C’est mon ombre, dit-il, elle fait tout comme moi ! »",
+    "Tu ris, et les boums se calment."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-echo-conte.png",
+    "voile": "nuit",
+    "decoupes": [
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas vers la lumière bleue.",
+     "vers": "mur",
+     "gagne": [
+      "peur"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "code": "chanson",
+   "titre": "La chanson",
+   "texte": [
+    "Tu chantes avec Gobi, très fort : « Promenons-nous dans les bois ! »",
+    "« Dans les bois ! » chante une voix, loin sous la terre.",
+    "Gobi s’arrête, un pied en l’air, puis il chante encore : « Pendant que le loup n’y est pas !",
+    "— N’y est pas ! » chante la voix.",
+    "« Elle chante bien, dit Roc, mais elle est toujours en retard. »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-echo-conte.png",
+    "voile": "nuit",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas vers la lumière bleue.",
+     "vers": "mur",
+     "gagne": [
+      "retard"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "code": "mur",
+   "titre": "Le mur de cristal",
+   "texte": [
+    "En bas, dans une salle ronde, il y a un mur de cristal, haut comme une maison et sans poignée.",
+    "« Qui fait boum ? crie Gobi. C’est toi ?",
+    {
+     "si": "!retard",
+     "t": "— C’est toi ! » répond une voix derrière le mur."
+    },
+    {
+     "si": "retard",
+     "t": "— C’est toi ! » répond la voix de la chanson, derrière le mur."
+    },
+    "« Ah non, ce n’est pas moi ! dit Gobi.",
+    "— Pas moi ! » dit la voix.",
+    "« Elle répond à tout, dit Roc, et on ne sait rien ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-tracer-cristal.png",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu écris sa réponse dans ton carnet.",
+     "vers": "salle",
+     "gagne": [
+      "toi"
+     ]
+    },
+    {
+     "texte": "Tu t’approches du mur, et tu poses la main dessus.",
+     "vers": "mur2"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "code": "salle",
+   "titre": "La salle ronde",
+   "texte": [
+    {
+     "si": "!vu:salle",
+     "t": "Trois chemins partent de la salle ronde."
+    },
+    {
+     "si": "vu:salle",
+     "t": "Te revoilà dans la salle ronde, avec Gobi et Roc."
+    },
+    {
+     "si": "!vu:lac",
+     "t": "À gauche, ça sent l’eau."
+    },
+    {
+     "si": "vu:lac&!tout",
+     "t": "À gauche, plus un bruit : l’eau du lac s’est endormie."
+    },
+    {
+     "si": "!vu:mine",
+     "t": "Au milieu, il y a des rails, et quelqu’un gratte la terre."
+    },
+    {
+     "si": "vu:mine&!vite",
+     "t": "Au milieu, la taupe attend dans son petit wagon."
+    },
+    {
+     "si": "vite",
+     "t": "Au milieu, les rails descendent vers les trois trous."
+    },
+    {
+     "si": "!vu:images",
+     "t": "À droite, il y a un couloir tout noir."
+    },
+    {
+     "si": "vu:images&!quatre",
+     "t": "À droite, le couloir semble moins noir que tout à l’heure."
+    },
+    {
+     "si": "quatre&!porte",
+     "t": "À droite, il reste des mots à lire."
+    },
+    {
+     "si": "!porte",
+     "t": "Et derrière le mur de cristal, les boums continuent."
+    },
+    {
+     "si": "porte",
+     "t": "Et le mur de cristal attend un mot, un seul."
+    }
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-pierre.png",
+    "decoupes": [
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas à gauche, vers l’eau.",
+     "vers": "lac",
+     "si": "!vu:lac"
+    },
+    {
+     "texte": "Tu retournes au lac.",
+     "vers": "lac2",
+     "si": "vu:lac&!tout"
+    },
+    {
+     "texte": "Tu vas chercher la pierre grise.",
+     "vers": "bord",
+     "si": "tout&quatre&!pierre"
+    },
+    {
+     "texte": "Tu suis les rails.",
+     "vers": "mine",
+     "si": "!vu:mine"
+    },
+    {
+     "texte": "Tu retournes voir la taupe.",
+     "vers": "quai",
+     "si": "vu:mine&!vite"
+    },
+    {
+     "texte": "Tu redescends vers les trois trous.",
+     "vers": "trous",
+     "si": "vite"
+    },
+    {
+     "texte": "Tu entres dans le couloir noir.",
+     "vers": "images",
+     "si": "!vu:images"
+    },
+    {
+     "texte": "Tu retournes dans le couloir noir.",
+     "vers": "images2",
+     "si": "vu:images&!quatre|vu:images&!porte"
+    },
+    {
+     "texte": "Tu vas parler au mur de cristal.",
+     "vers": "mur2"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "code": "lac",
+   "titre": "Le lac noir",
+   "texte": [
+    "Sous la montagne, un lac dort. L’eau est si lisse que tu vois des lettres dedans.",
+    "« Il y a quelqu’un ? crie Gobi.",
+    "— Quelqu’un ! » répond la voix, tout autour du lac.",
+    "Gobi saute de joie, et plouf, il n’y a plus de lettres, il n’y a que des ronds.",
+    "« Il faudra revenir quand l’eau dormira », dit Roc."
+   ],
+   "image": {
+    "decor": "livre/lac-noir.svg",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png",
+     "effets/plouf.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu cries, toi aussi.",
+     "vers": "cri"
+    },
+    {
+     "texte": "Tu marches au bord de l’eau.",
+     "vers": "bord"
+    },
+    {
+     "texte": "Tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "code": "cri",
+   "titre": "Une question",
+   "texte": [
+    "« Tu aimes mieux les loups ou les gâteaux ? cries-tu.",
+    "— Les gâteaux ! » dit la voix.",
+    "« Elle est comme moi ! » dit Gobi.",
+    "Roc se gratte la tête, et un peu de mousse tombe : « Demande dans l’autre sens, pour voir. »"
+   ],
+   "image": {
+    "decor": "livre/lac-noir.svg",
+    "decoupes": [
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu demandes dans l’autre sens.",
+     "vers": "cri2",
+     "gagne": [
+      "sens"
+     ]
+    },
+    {
+     "texte": "Tu marches au bord de l’eau.",
+     "vers": "bord"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "code": "cri2",
+   "titre": "Dans l’autre sens",
+   "texte": [
+    "« Tu aimes mieux les gâteaux ou les loups ? cries-tu.",
+    "— Les loups ! » dit la voix.",
+    "« Elle change d’avis tout le temps ! dit Gobi.",
+    "— Ou alors, elle ne choisit pas », dit Roc.",
+    "Tu écris tout dans ton carnet, mot pour mot."
+   ],
+   "image": {
+    "decor": "livre/lac-noir.svg",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu marches au bord de l’eau.",
+     "vers": "bord"
+    },
+    {
+     "texte": "Tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "code": "bord",
+   "titre": "Au bord de l’eau",
+   "texte": [
+    "Tu marches entre les cristaux bleus, et tu comptes les boums : un, deux, trois... et quatre ! Le quatrième est tout petit, tout près.",
+    "Par terre, tout brille, sauf une pierre grise, ronde et lourde.",
+    {
+     "si": "!laisse:pierre&!quatre",
+     "t": "« Elle n’est même pas belle », dit Gobi."
+    },
+    {
+     "si": "laisse:pierre&!quatre",
+     "t": "« Tiens, la revoilà ! » dit Gobi."
+    },
+    {
+     "si": "quatre",
+     "t": "« Regarde, c’est la pierre de la dernière image ! » dit Gobi."
+    },
+    "Roc la regarde longtemps : « Ici, toutes les pierres brillent. Pas elle. »"
+   ],
+   "image": {
+    "decor": "livre/lac-noir.svg",
+    "decoupes": [
+     "decoupes/geode.webp",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu prends la pierre grise.",
+     "vers": "salle",
+     "gagne": [
+      "pierre"
+     ]
+    },
+    {
+     "texte": "Tu laisses la pierre grise au bord de l’eau.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "code": "lac2",
+   "titre": "L’eau dort",
+   "texte": [
+    "Le lac dort, et cette fois, Gobi garde les pieds au sec.",
+    "Au plafond, des mots sont gravés à l’envers, mais l’eau les remet à l’endroit. Tu lis : « Elle répète tout, même ce que tu ne dis pas. »",
+    "« Ce que je ne dis pas ? dit Gobi. Mais ça ne fait aucun bruit ! »",
+    "Boum, boum, font les murs."
+   ],
+   "image": {
+    "decor": "livre/lac-noir.svg",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu écris la phrase, et tu retournes dans la salle ronde.",
+     "vers": "salle",
+     "gagne": [
+      "tout"
+     ]
+    },
+    {
+     "texte": "Tu écris la phrase, et tu marches au bord de l’eau.",
+     "vers": "bord",
+     "si": "!pierre",
+     "gagne": [
+      "tout"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "code": "images",
+   "titre": "Le couloir des images",
+   "texte": [
+    "« Ici, les murs se souviennent, dit Roc. Ce qu’ils voient, ils le dessinent. »",
+    "Sur la première image, un grand vent gris souffle sur une petite lumière, avec un point violet au milieu.",
+    "Sur la deuxième, une porte est fermée, et la petite lumière est derrière, sans son point violet.",
+    "Au-dessus de la porte, il y a des mots, mais c’est trop haut pour l’étoile de Gobi.",
+    {
+     "si": "!lampe",
+     "t": "« Moi, je les lis très bien ! » dit une chauve-souris au plafond."
+    },
+    {
+     "si": "lampe",
+     "t": "Une chauve-souris met son aile sur ses yeux : « Ne lève pas trop ta lampe ! »"
+    }
+   ],
+   "image": {
+    "decor": "livre/frise-1.svg",
+    "decoupes": [
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp",
+     "livre/chauve-souris.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu lèves la lampe pour lire.",
+     "vers": "lu",
+     "si": "lampe",
+     "gagne": [
+      "porte"
+     ]
+    },
+    {
+     "texte": "Tu demandes à la chauve-souris de lire.",
+     "vers": "chauve"
+    },
+    {
+     "texte": "Tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "code": "chauve",
+   "titre": "La tête en bas",
+   "texte": [
+    "La chauve-souris lit, la tête en bas : « Lui chez est qui celui écoute porte la. »",
+    "« Je lis ça tous les soirs, dit-elle, et je n’y comprends rien ! »",
+    "Gobi penche la tête à gauche, puis à droite, et il tombe dans les bras de Roc."
+   ],
+   "image": {
+    "decor": "livre/frise-1.svg",
+    "decoupes": [
+     "livre/chauve-souris.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "enigme": {
+    "question": "Que dit vraiment le mur ?",
+    "reponses": [
+     "« Celui qui est chez lui écoute la porte. »",
+     "« La porte écoute celui qui est chez lui. »",
+     "« La porte est chez celui qui écoute. »"
+    ],
+    "bonne": "« La porte écoute celui qui est chez lui. »",
+    "rate": "« Ce n’est pas ma phrase, dit la chauve-souris. Les mots sont là, mais pas dans mon ordre ! »",
+    "aide": "Gobi rit : « Elle a la tête en bas, alors elle commence par la fin ! »",
+    "vers": "lu",
+    "gagne": [
+     "porte"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 15,
+   "code": "lu",
+   "titre": "Les mots du mur",
+   "texte": [
+    "« La porte écoute celui qui est chez lui. » Voilà ce que dit le mur.",
+    "« Cette porte est polie, dit Roc : elle s’ouvre si on lui dit « ouvre », mais de l’intérieur.",
+    "— Alors, pourquoi la voix ne le dit pas ? » dit Gobi.",
+    "La chauve-souris ferme les yeux : « Elle ne dit jamais rien la première. »"
+   ],
+   "image": {
+    "decor": "livre/frise-1.svg",
+    "decoupes": [
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp",
+     "livre/chauve-souris.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas vite au mur de cristal.",
+     "vers": "mur2"
+    },
+    {
+     "texte": "Tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 16,
+   "code": "images2",
+   "titre": "Sous la poussière",
+   "texte": [
+    {
+     "si": "!quatre",
+     "t": "Tes yeux voient mieux dans le noir, maintenant. Après la porte fermée, il y a une dernière image, sous la poussière."
+    },
+    {
+     "si": "!quatre",
+     "t": "Gobi souffle : atchoum ! La poussière vole, puis elle revient au même endroit."
+    },
+    {
+     "si": "quatre",
+     "t": "Tu as vu toutes les images, mais il reste les mots, au-dessus de la porte."
+    },
+    {
+     "si": "!porte&!lampe",
+     "t": "La chauve-souris attend, la tête en bas : « Alors, je lis ? »"
+    },
+    {
+     "si": "!porte&lampe",
+     "t": "La chauve-souris regarde ta lampe : « Bon, lève-la, je ferme les yeux. »"
+    }
+   ],
+   "image": {
+    "decor": "livre/frise-1.svg",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png",
+     "livre/chauve-souris.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu frottes le mur avec la craie.",
+     "vers": "poussiere",
+     "si": "craie&!quatre",
+     "gagne": [
+      "quatre"
+     ]
+    },
+    {
+     "texte": "Tu frottes le mur avec la pelote.",
+     "vers": "poussiere",
+     "si": "pelote&!quatre",
+     "gagne": [
+      "quatre"
+     ]
+    },
+    {
+     "texte": "Tu demandes à Roc de frotter le mur.",
+     "vers": "poussiere",
+     "si": "!craie&!pelote&!quatre",
+     "gagne": [
+      "quatre"
+     ]
+    },
+    {
+     "texte": "Tu lèves la lampe pour lire les mots.",
+     "vers": "lu",
+     "si": "lampe&!porte",
+     "gagne": [
+      "porte"
+     ]
+    },
+    {
+     "texte": "Tu demandes à la chauve-souris de lire.",
+     "vers": "chauve",
+     "si": "!lampe&!porte"
+    },
+    {
+     "texte": "Tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 17,
+   "code": "poussiere",
+   "titre": "La dernière image",
+   "texte": [
+    {
+     "si": "craie",
+     "t": "La craie passe sur la pierre, et un dessin sort du mur, tout blanc."
+    },
+    {
+     "si": "pelote",
+     "t": "La pelote devient toute grise, et un dessin sort du mur."
+    },
+    {
+     "si": "!craie&!pelote",
+     "t": "Roc frotte avec la mousse de son bras, et un dessin sort du mur."
+    },
+    "Le vent gris a fait tomber le point violet au bord d’un lac. Autour de lui, le gris a poussé, et maintenant, on dirait une pierre.",
+    "« Comme le noyau dans une prune ! » dit Gobi.",
+    {
+     "si": "pierre",
+     "t": "Boum, fait quelque chose dans ton sac, tout petit."
+    }
+   ],
+   "image": {
+    "decor": "livre/frise-2.svg",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu dessines l’image dans ton carnet, et tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 18,
+   "code": "mine",
+   "titre": "La taupe",
+   "texte": [
+    "Au bout des rails, il y a trois wagons et une taupe avec un casque, une patte contre la terre.",
+    "« Chut ! dit-elle. Je ne vois rien, mais mes pattes entendent tout. Tiens, prends ma lampe : elle est comme neuve, je ne l’allume jamais ! »",
+    "Gobi montre son ventre : « Nous, on a déjà mon étoile ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/volcan-wagons.png",
+    "decoupes": [
+     "livre/taupe.svg",
+     "decoupes/bocal-lanterne.webp",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu prends la lampe.",
+     "vers": "mine2",
+     "gagne": [
+      "lampe"
+     ]
+    },
+    {
+     "texte": "Tu laisses la lampe à la taupe.",
+     "vers": "mine2"
+    }
+   ]
+  },
+  {
+   "numero": 19,
+   "code": "mine2",
+   "titre": "Le goûter",
+   "texte": [
+    "« Un biscuit pour chacun ! » dit la taupe, et Roc trouve le sien un peu mou.",
+    "La boîte à biscuits est vide, et Gobi crie dedans : « C’est vide ! »",
+    "La taupe la ferme, compte jusqu’à trois, et l’ouvre. « C’est vide ! » dit la boîte.",
+    "« Elle garde tout, même quand il n’y a rien dedans, dit la taupe. Je te la donne ? »"
+   ],
+   "image": {
+    "decor": "decors/exercices/volcan-wagons.png",
+    "decoupes": [
+     "livre/taupe.svg",
+     "decoupes/boite.webp",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu prends la boîte vide.",
+     "vers": "quai",
+     "gagne": [
+      "boite"
+     ]
+    },
+    {
+     "texte": "Tu laisses la boîte à la taupe.",
+     "vers": "quai"
+    }
+   ]
+  },
+  {
+   "numero": 20,
+   "code": "quai",
+   "titre": "Le petit wagon",
+   "texte": [
+    "« Tout au fond, il y a trois trous, et un seul va derrière le mur, dit la taupe. Montez, c’est moi qui conduis ! »",
+    "Gobi ouvre de grands yeux : « Mais tu ne vois rien !",
+    "— Sur des rails, on ne peut pas se perdre », dit la taupe.",
+    "Roc pose un pied dans le wagon. Crac ! « Je vous attends devant le mur de cristal », dit-il."
+   ],
+   "image": {
+    "decor": "decors/exercices/volcan-wagons.png",
+    "decoupes": [
+     "livre/taupe.svg",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu montes dans le wagon avec Gobi et la taupe.",
+     "vers": "wagon"
+    },
+    {
+     "texte": "Tu retournes dans la salle ronde avec Roc.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 21,
+   "code": "wagon",
+   "titre": "Plus vite !",
+   "texte": [
+    "Le wagon part doucement, puis vite, puis très, très vite !",
+    {
+     "si": "pierre",
+     "t": "« C’est ta pierre grise qui nous tire ! » crie Gobi."
+    },
+    "Boumboumboumboum ! Les petits boums vont aussi vite que le wagon !",
+    "En bas, le wagon s’arrête, et les boums se calment aussi.",
+    "La taupe pose une patte par terre : « Tiens, le gros boum est resté en haut ! Et mon petit tic-tic me suit partout ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/volcan-wagons.png",
+    "decoupes": [
+     "decoupes/wagon.webp",
+     "gobi/stades/stade-10.webp",
+     "livre/taupe.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu descends du wagon.",
+     "vers": "fond",
+     "gagne": [
+      "vite"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 22,
+   "code": "fond",
+   "titre": "Les pierres qui chantent",
+   "texte": [
+    "Au fond de la mine, de longues pierres sortent de la terre. La taupe en touche une : dong ! Elle en touche une autre : ding !",
+    "« Prends mon petit marteau de bois, dit-elle. Il ne casse rien, il fait chanter. »",
+    "Derrière elle, voilà les trois trous noirs."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-stalagmites.png",
+    "decoupes": [
+     "livre/taupe.svg",
+     "livre/marteau-bois.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu prends le petit marteau, et tu joues.",
+     "vers": "musique",
+     "gagne": [
+      "marteau"
+     ]
+    },
+    {
+     "texte": "Tu regardes les trois trous.",
+     "vers": "trous"
+    },
+    {
+     "texte": "Tu remontes avec la taupe.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 23,
+   "code": "musique",
+   "titre": "Ding, dong",
+   "texte": [
+    "Tu joues trois notes sur les longues pierres : ding, dong, ding.",
+    "Dans les murs, quelqu’un joue trois notes : ding, dong, ding !",
+    "Tu joues plus vite, et les murs jouent plus vite.",
+    "« Tu as une élève, dit la taupe. Ou une voisine qui copie ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-stalagmites.png",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "livre/taupe.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu regardes les trois trous.",
+     "vers": "trous"
+    },
+    {
+     "texte": "Tu remontes avec la taupe.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 24,
+   "code": "trous",
+   "titre": "Trois trous",
+   "texte": [
+    "Gobi crie « Hou ! » dans le premier trou, et rien ne revient, sauf du vent.",
+    {
+     "si": "boite",
+     "t": "« C’est vide ! » dit la boîte, dans ton sac."
+    },
+    "Il crie « Hou ! » dans le deuxième. « Hou ! » fait le trou.",
+    "Il crie « Hou ! » dans le troisième, et un petit caillou tombe : plouf, il y a de l’eau !"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-grottes.png",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "livre/taupe.svg"
+    ]
+   },
+   "enigme": {
+    "question": "Quel trou va derrière le mur ?",
+    "reponses": [
+     "Le premier.",
+     "Le deuxième.",
+     "Le troisième."
+    ],
+    "bonne": "Le deuxième.",
+    "rate": "La taupe te retient par le sac : « Non, par là, il n’y a personne ! »",
+    "aide": "Gobi réfléchit : « Nous, on cherche quelqu’un qui répond... »",
+    "vers": "tunnel"
+   },
+   "choix": [
+    {
+     "texte": "Tu remontes avec la taupe.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 25,
+   "code": "tunnel",
+   "titre": "Le tunnel",
+   "texte": [
+    "Tu avances à quatre pattes derrière la taupe, et Gobi te suit.",
+    {
+     "si": "craie",
+     "t": "Avec ta craie, tu fais une croix sur le mur."
+    },
+    {
+     "si": "pelote",
+     "t": "Derrière toi, la pelote roule et laisse son fil."
+    },
+    {
+     "si": "!craie&!pelote",
+     "t": "« Pas besoin de fil, dit la taupe, je connais le chemin. »"
+    },
+    "Tu tournes à gauche, encore à gauche, et encore à gauche.",
+    {
+     "si": "craie",
+     "t": "Tiens, une croix blanche devant toi ! C’est la tienne !"
+    },
+    {
+     "si": "pelote",
+     "t": "Tiens, un fil par terre devant toi ! C’est le tien !"
+    },
+    {
+     "si": "!craie&!pelote",
+     "t": "Tiens, la trace d’un petit pied devant toi ! C’est le pied de Gobi !"
+    },
+    "« On a fait le tour, dit la taupe, c’est mon chemin préféré ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-veine.png",
+    "decoupes": [
+     "livre/taupe.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu tournes à droite, vers une lumière bleue.",
+     "vers": "chambre"
+    }
+   ]
+  },
+  {
+   "numero": 26,
+   "code": "mur2",
+   "titre": "Le mot de la porte",
+   "texte": [
+    "Tu poses la main sur le mur de cristal : boum, boum.",
+    {
+     "si": "!porte",
+     "t": "« Ouvre la porte ! crie Gobi."
+    },
+    {
+     "si": "!porte",
+     "t": "— La porte ! » dit la voix, et rien ne bouge."
+    },
+    {
+     "si": "!porte",
+     "t": "« Il nous manque un indice, dit Roc. Les murs du couloir noir savent beaucoup de choses. »"
+    },
+    {
+     "si": "porte",
+     "t": "La porte écoute celui qui est chez lui : c’est à la voix de dire « ouvre », pas à toi."
+    },
+    {
+     "si": "porte",
+     "t": "« Mais elle ne dit jamais ce qu’on veut ! » dit Gobi."
+    },
+    {
+     "si": "porte&sens",
+     "t": "Dans ton carnet, il y a des loups, des gâteaux, et une voix qui change d’avis."
+    },
+    {
+     "si": "porte&retard",
+     "t": "Tu penses à la chanson de l’escalier, et à cette voix toujours en retard."
+    },
+    {
+     "si": "!porte&marteau",
+     "t": "Ton petit marteau fait toc, toc, et le mur fait toc, toc."
+    }
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-tracer-cristal.png",
+    "decoupes": [
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "enigme": {
+    "si": "porte",
+    "question": "Que cries-tu, pour que la voix dise « ouvre » ?",
+    "reponses": [
+     "« Ouvre, s’il te plaît ! »",
+     "« S’il te plaît, ouvre ! »",
+     "« Ouvre la porte ! »"
+    ],
+    "bonne": "« S’il te plaît, ouvre ! »",
+    "rate": "La voix te répond très bien, mais elle n’a pas dit le bon mot.",
+    "aide": "Gobi compte sur ses doigts : « Le début, elle le perd. La fin, elle la garde ! »",
+    "vers": "ouvre"
+   },
+   "choix": [
+    {
+     "texte": "Tu poses une question à la voix.",
+     "vers": "parler"
+    },
+    {
+     "texte": "Tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 27,
+   "code": "parler",
+   "titre": "Une seule voix",
+   "texte": [
+    "« Il y a trois personnes ici, ou une seule ? demandes-tu.",
+    "— Une seule ! » dit la voix.",
+    "« Alors, à qui sont tous ces boums ? » dit Gobi tout bas.",
+    "Roc pose sa grosse main sur le mur : « On arrive, c’est promis !",
+    "— C’est promis ! » dit la voix, tout doucement."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-tracer-cristal.png",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu cherches encore le mot de la porte.",
+     "vers": "mur2"
+    },
+    {
+     "texte": "Tu retournes dans la salle ronde.",
+     "vers": "salle"
+    }
+   ]
+  },
+  {
+   "numero": 28,
+   "code": "ouvre",
+   "titre": "Le bon mot",
+   "texte": [
+    "« S’il te plaît, ouvre ! cries-tu.",
+    "— Ouvre ! » dit la voix.",
+    "Crrr... Le mur de cristal s’ouvre en deux, et un air tout bleu te touche les joues.",
+    "« Elle ne pouvait pas demander toute seule, dit Roc. Tu lui as prêté le mot ! »"
+   ],
+   "image": {
+    "decor": "livre/mur-ouvert.svg",
+    "decoupes": [
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu entres avec Gobi et Roc.",
+     "vers": "chambre"
+    }
+   ]
+  },
+  {
+   "numero": 29,
+   "code": "chambre",
+   "titre": "Personne ?",
+   "texte": [
+    {
+     "si": "!vu:tunnel",
+     "t": "Derrière le mur, il y a une petite salle toute bleue."
+    },
+    {
+     "si": "vu:tunnel",
+     "t": "Tu sors du tunnel avec Gobi et la taupe, dans une petite salle, juste derrière le mur de cristal."
+    },
+    {
+     "si": "lampe",
+     "t": "Ta lampe éclaire partout : pas de géant, pas de famille, personne !"
+    },
+    {
+     "si": "!lampe",
+     "t": "L’étoile de Gobi éclaire partout : pas de géant, pas de famille, personne !"
+    },
+    {
+     "si": "boite",
+     "t": "« C’est vide ! » dit la boîte, dans ton sac."
+    },
+    "« Elle est partie ? dit Gobi.",
+    "— Partie ! » dit la voix, juste à côté de Gobi.",
+    "« Il y a peut-être trop de lumière... » dit Gobi."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "decoupes": [
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu éteins la lampe, et Gobi cache son étoile.",
+     "vers": "noir",
+     "si": "lampe"
+    },
+    {
+     "texte": "Tu demandes à Gobi de cacher son étoile.",
+     "vers": "noir",
+     "si": "!lampe"
+    }
+   ]
+  },
+  {
+   "numero": 30,
+   "code": "noir",
+   "titre": "Dans le noir",
+   "texte": [
+    "Il fait tout noir. Tu cherches la main de Gobi, et Gobi cherche la tienne.",
+    "Alors, des ronds de lumière s’ouvrent dans l’air, comme quand un caillou tombe dans l’eau.",
+    "Au milieu des ronds, deux grands yeux tout doux te regardent.",
+    {
+     "si": "porte|quatre",
+     "t": "C’est la petite lumière des images !"
+    },
+    {
+     "si": "lampe",
+     "t": "« Ta lampe et mon étoile la cachaient ! » dit Gobi."
+    },
+    {
+     "si": "!lampe",
+     "t": "« Mon étoile la cachait ! » dit Gobi."
+    }
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu lui dis bonjour.",
+     "vers": "rencontre",
+     "si": "!vu:tunnel"
+    },
+    {
+     "texte": "Tu ouvres la bouche pour lui dire bonjour.",
+     "vers": "appel",
+     "si": "vu:tunnel"
+    }
+   ]
+  },
+  {
+   "numero": 31,
+   "code": "appel",
+   "titre": "Et Roc ?",
+   "texte": [
+    "Toc, toc, toc ! De l’autre côté du mur, Roc a beaucoup de patience, mais un peu moins que ce matin.",
+    "« C’est Roc ! crie-t-il. Gobi, ouvre !",
+    "— Ouvre ! » dit la petite lumière.",
+    "Crrr... Le mur s’ouvre en deux, et Roc entre, tout étonné.",
+    "« Moi, je retourne à mes wagons », dit la taupe."
+   ],
+   "image": {
+    "decor": "livre/mur-ouvert.svg",
+    "decoupes": [
+     "compagnons/roc.png",
+     "livre/echo.svg",
+     "livre/taupe.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu dis enfin bonjour à la petite lumière.",
+     "vers": "rencontre"
+    }
+   ]
+  },
+  {
+   "numero": 32,
+   "code": "rencontre",
+   "titre": "Un écho !",
+   "texte": [
+    "« Bonjour ! dis-tu.",
+    "— Jour ! » dit la petite lumière.",
+    "« C’est un écho ! dit Gobi. Un vrai écho, avec des yeux !",
+    "— Des yeux ! » dit Écho, et elle tourne sur elle-même.",
+    "Roc réfléchit, et chez Roc, c’est long : « Un écho ne commence jamais. Alors, qui fait boum ? »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu écoutes, sans bouger.",
+     "vers": "silence"
+    },
+    {
+     "texte": "Tu danses avec Écho.",
+     "vers": "danse"
+    }
+   ]
+  },
+  {
+   "numero": 33,
+   "code": "danse",
+   "titre": "Tout le monde danse",
+   "texte": [
+    "Tu danses avec Écho, de plus en plus vite. Boumboumboumboum, font les murs !",
+    "Tu t’arrêtes pour souffler, et les murs soufflent aussi : boum... boum...",
+    "« Les boums dansent avec nous, dit Gobi. Sauf le gros !",
+    "— Moi, je ne danse pas », dit Roc."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu écoutes, sans bouger.",
+     "vers": "silence"
+    }
+   ]
+  },
+  {
+   "numero": 34,
+   "code": "silence",
+   "titre": "Chut !",
+   "texte": [
+    {
+     "si": "!vu:danse",
+     "t": "Tout le monde se tait, même Gobi."
+    },
+    {
+     "si": "vu:danse",
+     "t": "Tu ne danses plus, et les murs se calment avec toi."
+    },
+    "Un gros boum lent, un boum moyen, un petit boum qui court : ils sont tous là.",
+    {
+     "si": "pierre",
+     "t": "Il y en a même un quatrième, dans ton sac, et celui-là, personne ne le répète."
+    },
+    {
+     "si": "peur",
+     "t": "Tu penses à l’ombre de l’escalier : deux boums ont couru, et pas le gros."
+    },
+    {
+     "si": "vite",
+     "t": "Tu penses au wagon : le gros boum est resté en haut, et Roc aussi."
+    },
+    {
+     "si": "tout",
+     "t": "Tu penses au lac : « Elle répète tout, même ce que tu ne dis pas. »"
+    }
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "enigme": {
+    "question": "Qui fait le boum moyen ?",
+    "reponses": [
+     "Un géant, sous la terre.",
+     "Écho, avec un caillou.",
+     "Mon cœur."
+    ],
+    "bonne": "Mon cœur.",
+    "rate": "Gobi regarde derrière toutes les pierres, et il ne trouve rien du tout.",
+    "aide": "« Cours un peu, puis pose ta main là », dit Gobi, et il touche son étoile.",
+    "vers": "coeur",
+    "gagne": [
+     "trouve"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu demandes à Écho : « C’est toi ? »",
+     "vers": "coeur"
+    },
+    {
+     "texte": "Tu danses avec Écho, pour voir.",
+     "vers": "danse",
+     "si": "!vu:danse"
+    }
+   ]
+  },
+  {
+   "numero": 35,
+   "code": "coeur",
+   "titre": "C’est toi !",
+   "texte": [
+    {
+     "si": "!trouve",
+     "t": "« Le boum moyen, c’est toi ? demandes-tu à Écho."
+    },
+    {
+     "si": "!trouve",
+     "t": "— C’est toi ! » dit-elle."
+    },
+    {
+     "si": "trouve",
+     "t": "« Le boum moyen, c’est mon cœur ! cries-tu."
+    },
+    {
+     "si": "trouve",
+     "t": "— Mon cœur ! » dit Écho."
+    },
+    "Tu poses la main sur ton cœur : boum, boum, et les murs font boum, boum, avec lui !",
+    {
+     "si": "toi",
+     "t": "« C’est écrit dans ton carnet depuis ce matin : c’est toi ! dit Gobi. Et le petit boum qui court, c’est le mien ! »"
+    },
+    {
+     "si": "!toi",
+     "t": "« Elle le disait depuis le début : c’est toi ! dit Gobi. Et le petit boum qui court, c’est le mien ! »"
+    },
+    "« Et le gros ? » dit Roc tout bas, et il touche son ventre de pierre."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu te tournes vers Écho.",
+     "vers": "decision",
+     "perd": [
+      "trouve"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 36,
+   "code": "decision",
+   "titre": "Une vraie réponse",
+   "texte": [
+    "« Elle n’a pas de boum à elle, alors elle essaie les vôtres », dit Roc.",
+    "Gobi réfléchit : « Écho, tu veux rester seule, ou avoir des amis ?",
+    "— Des amis ! » dit Écho.",
+    "« Dans l’autre sens, dit Roc : tu veux avoir des amis, ou rester seule ? »",
+    "Écho ne dit rien, rien du tout : elle ne veut plus rester seule !",
+    {
+     "si": "pierre&quatre&tout",
+     "t": "Et dans ton sac, la pierre grise fait boum : ce boum-là, Écho ne le répète pas !"
+    },
+    {
+     "si": "pierre&!quatre|pierre&!tout",
+     "t": "Et dans ton sac, la pierre grise fait boum : ton carnet n’explique pas tout."
+    },
+    {
+     "si": "!pierre",
+     "t": "Et loin, sous la montagne, un tout petit boum continue : à qui est-il ?"
+    }
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/echo.svg",
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu colles ton oreille contre Roc.",
+     "vers": "oreille"
+    },
+    {
+     "texte": "Tu emmènes Écho voir le ciel.",
+     "vers": "dehors"
+    },
+    {
+     "texte": "Tu restes jouer chez Écho.",
+     "vers": "jeu"
+    },
+    {
+     "texte": "Tu poses la pierre grise devant Écho.",
+     "vers": "pierre",
+     "si": "pierre&quatre&tout"
+    }
+   ]
+  },
+  {
+   "numero": 37,
+   "code": "oreille",
+   "titre": "Pas un bruit",
+   "texte": [
+    "Tu colles ton oreille contre Roc. C’est froid, c’est dur, et ça ne fait aucun bruit.",
+    "« Je suis en pierre, dit-il tout bas. Je n’ai peut-être pas de cœur. »",
+    "Tu attends. Écho attend. Gobi attend, et il s’endort."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "compagnons/roc.png",
+     "livre/echo.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu attends encore.",
+     "vers": "fin-roc"
+    }
+   ]
+  },
+  {
+   "numero": 38,
+   "code": "dehors",
+   "titre": "Il lui faut des murs",
+   "texte": [
+    "« Viens voir le ciel ! dit Gobi.",
+    "— Le ciel ! » dit Écho, mais elle s’arrête à la porte.",
+    "« Sans murs, il n’y a plus d’écho, dit Roc. Il lui faut des murs à emporter, ou un chemin pour sa voix. »"
+   ],
+   "image": {
+    "decor": "livre/mur-ouvert.svg",
+    "decoupes": [
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu ouvres la boîte vide devant Écho.",
+     "vers": "montagne",
+     "si": "boite"
+    },
+    {
+     "texte": "Tu attaches le fil de la pelote à un cristal.",
+     "vers": "fin-fil",
+     "si": "pelote"
+    },
+    {
+     "texte": "Tu reviens jouer chez elle.",
+     "vers": "jeu"
+    }
+   ]
+  },
+  {
+   "numero": 39,
+   "code": "jeu",
+   "titre": "Chez Écho",
+   "texte": [
+    "Chez Écho, il n’y a rien : pas un dessin, pas un mot, pas une chanson.",
+    "« On joue à quoi ? dit Gobi.",
+    "— À quoi ! » dit Écho, et elle saute partout.",
+    {
+     "si": "laisse:marteau",
+     "t": "La taupe passe la tête : « Tu avais oublié ton petit marteau ! »"
+    }
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu joues sur les cristaux avec le petit marteau.",
+     "vers": "fin-concert",
+     "si": "marteau|laisse:marteau"
+    },
+    {
+     "texte": "Tu écris des mots sur les murs avec la craie.",
+     "vers": "mots",
+     "si": "craie"
+    },
+    {
+     "texte": "Tu vas chercher une histoire pour elle.",
+     "vers": "fin-dernier"
+    }
+   ]
+  },
+  {
+   "numero": 40,
+   "code": "montagne",
+   "titre": "En haut",
+   "texte": [
+    "Écho saute dans la boîte, et tu la refermes tout doucement.",
+    "Tu montes, marche après marche. Tu ris, et la boîte rit dans tes bras.",
+    "Tout en haut, il y a du vent, du soleil, et loin, une autre montagne.",
+    "« Maintenant ? dit Gobi.",
+    "— Maintenant ! » dit la boîte."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-tracer-paroi.png",
+    "decoupes": [
+     "decoupes/boite.webp",
+     "gobi/stades/stade-10.webp",
+     "decoupes/pic.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu ouvres la boîte.",
+     "vers": "fin-boite"
+    }
+   ]
+  },
+  {
+   "numero": 41,
+   "code": "mots",
+   "titre": "Des mots partout",
+   "texte": [
+    "Tu écris des mots partout : chat, lune, gâteau, merci, encore, nuage.",
+    "« Choisis un mot rien que pour toi », dit Roc.",
+    "Écho passe devant « chat ». Elle passe deux fois devant « gâteau », comme Gobi.",
+    "Puis un mot s’allume, tout bleu."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-frise.png",
+    "decoupes": [
+     "livre/echo.svg",
+     "livre/craie.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu lis le mot qui brille.",
+     "vers": "fin-encore"
+    }
+   ]
+  },
+  {
+   "numero": 42,
+   "code": "pierre",
+   "titre": "Le quatrième boum",
+   "texte": [
+    "Tu poses la pierre grise devant Écho. Boum, fait la pierre, tout petit.",
+    "Ce n’est pas ton boum, ni celui de Gobi, ni le gros boum lent.",
+    "« Écho répète tout, sauf lui, dit Roc. On ne répète pas ce qui est à soi ! »",
+    "Écho pose ses ronds de lumière sur la pierre, et crac !"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "voile": "nuit",
+    "decoupes": [
+     "decoupes/geode.webp",
+     "livre/echo.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu regardes dans la pierre.",
+     "vers": "fin-moi"
+    }
+   ]
+  },
+  {
+   "numero": 43,
+   "code": "fin-roc",
+   "titre": "Le gros boum",
+   "texte": [
+    "BOUM ! Gobi se réveille d’un coup : « C’était quoi ? »",
+    "« C’est moi ! » dit Roc, et tous les murs font BOUM avec lui.",
+    "« Ils n’étaient pas trois derrière le mur, dit-il. Nous étions trois devant ! »",
+    {
+     "si": "pierre",
+     "t": "Dans ton sac, la pierre grise fait boum, et elle attend toujours."
+    },
+    {
+     "si": "!pierre",
+     "t": "Plus loin, un quatrième boum, tout petit, attend toujours."
+    },
+    "Depuis, Roc travaille encore plus lentement : il écoute son cœur."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "decoupes": [
+     "compagnons/roc.png",
+     "gobi/stades/stade-10.webp",
+     "livre/echo.svg"
+    ]
+   },
+   "fin": {
+    "nom": "Le cœur de Roc",
+    "genre": "tendre"
+   }
+  },
+  {
+   "numero": 44,
+   "code": "fin-concert",
+   "titre": "Le concert",
+   "texte": [
+    "Ding, dong ! Tu joues sur les cristaux, et Écho joue la même chose, juste après toi.",
+    "Le petit boum va vite, le boum moyen va bien, et le gros boum arrive quand il veut.",
+    {
+     "si": "pierre",
+     "t": "Dans ton sac, la pierre grise joue toute seule, tout petit."
+    },
+    {
+     "si": "!pierre",
+     "t": "Très loin, un autre boum, tout petit, joue tout seul."
+    },
+    "La taupe danse, son tic-tic aussi, et une chauve-souris danse au plafond, la tête en bas.",
+    "« Bravo, Écho ! crie Gobi.",
+    "— Écho ! » dit Écho, et c’est la première fois qu’elle dit son nom."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "decoupes": [
+     "livre/echo.svg",
+     "livre/marteau-bois.svg",
+     "livre/taupe.svg",
+     "livre/chauve-souris.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "fin": {
+    "nom": "Le concert sous la terre",
+    "genre": "joyeuse"
+   }
+  },
+  {
+   "numero": 45,
+   "code": "fin-fil",
+   "titre": "Allô ?",
+   "texte": [
+    "Tu attaches le fil à un cristal, et tu montes tout l’escalier avec la pelote.",
+    "Roc met un bol de pierre à chaque bout, et voilà un téléphone !",
+    {
+     "si": "pierre",
+     "t": "La pierre grise, elle, fait boum dans ton sac : elle aussi, elle appelle quelqu’un."
+    },
+    {
+     "si": "!pierre",
+     "t": "Dans le bol, on entend aussi un petit boum, et personne ne sait à qui il est."
+    },
+    "Le soir, Filou crie dedans : « Qui a mangé ma tarte ?",
+    "— Ma tarte ! » dit Écho.",
+    "« Comment ça, TA tarte ? » crie Filou."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-passage.png",
+    "decoupes": [
+     "decoupes/bol.webp",
+     "livre/pelote.svg",
+     "compagnons/filou.png"
+    ]
+   },
+   "fin": {
+    "nom": "Allô, Écho ?",
+    "genre": "drôle"
+   }
+  },
+  {
+   "numero": 46,
+   "code": "fin-boite",
+   "titre": "Bonjour !",
+   "texte": [
+    "Écho voit le ciel, et ses ronds deviennent grands, grands, grands.",
+    "« Bonjour ! crie Gobi.",
+    "— Jour ! » crie Écho.",
+    "Et sur l’autre montagne, un autre écho répond : « Jour ! »",
+    {
+     "si": "pierre",
+     "t": "Dans ton sac, la pierre grise fait boum, comme si elle avait encore quelque chose à dire."
+    },
+    {
+     "si": "!pierre",
+     "t": "Sous tes pieds, très loin, un tout petit boum attend toujours."
+    },
+    "La nuit arrive, et ils se disent encore : « Jour ! Jour ! Jour ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-tracer-paroi.png",
+    "voile": "soir",
+    "decoupes": [
+     "decoupes/pic.webp",
+     "decoupes/boite.webp",
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "fin": {
+    "nom": "Les deux échos",
+    "genre": "surprise"
+   }
+  },
+  {
+   "numero": 47,
+   "code": "fin-encore",
+   "titre": "Le mot qui brille",
+   "texte": [
+    "« Encore ? lis-tu.",
+    "— Encore ! » dit Écho.",
+    "Alors, Gobi chante encore et encore, tu danses encore et encore, et Roc raconte encore la même histoire.",
+    {
+     "si": "pierre",
+     "t": "Et dans ton sac, la pierre grise fait encore boum, toute seule."
+    },
+    {
+     "si": "!pierre",
+     "t": "Et loin, vers le lac, un petit boum continue encore, tout seul."
+    },
+    "Le soir, tu dis : « À demain ! »",
+    "« Demain ! » dit Écho, et sur le mur, son mot brille toute la nuit."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-frise.png",
+    "decoupes": [
+     "livre/echo.svg",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "fin": {
+    "nom": "Encore !",
+    "genre": "tendre"
+   }
+  },
+  {
+   "numero": 48,
+   "code": "fin-dernier",
+   "titre": "Le soir, chez Écho",
+   "texte": [
+    "Le soir, Bulle descend avec un livre, et Filou, Nénu, Plume et Braise descendent derrière elle.",
+    {
+     "si": "pierre",
+     "t": "La pierre grise écoute, dans ton sac : boum, boum. Elle a une histoire, elle aussi."
+    },
+    {
+     "si": "!pierre",
+     "t": "Très loin, un petit boum écoute aussi, et personne ne connaît son histoire."
+    },
+    "« Ils vécurent très heureux, lit Bulle.",
+    "— Très heureux ! » dit Écho.",
+    "Depuis, dans toutes les histoires, c’est Écho qui a le dernier mot."
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "decoupes": [
+     "compagnons/bulle.png",
+     "compagnons/filou.png",
+     "compagnons/nenu.png",
+     "compagnons/plume.png",
+     "compagnons/braise.png",
+     "livre/echo.svg"
+    ]
+   },
+   "fin": {
+    "nom": "Le dernier mot",
+    "genre": "drôle"
+   }
+  },
+  {
+   "numero": 49,
+   "code": "fin-moi",
+   "titre": "Le point violet",
+   "texte": [
+    "Dans la pierre grise, tout est violet, et ça brille.",
+    "C’est le cœur d’Écho ! Il saute au milieu de ses ronds : boum, boum, boum !",
+    "Gobi demande tout bas : « Qui fait boum, maintenant ? »",
+    "Un écho dirait : « Maintenant ! »",
+    "Écho rit, et elle répond : « Moi. »"
+   ],
+   "image": {
+    "decor": "decors/exercices/galeries-cristal.png",
+    "decoupes": [
+     "livre/echo.svg",
+     "decoupes/geode-ouverte.webp",
+     "gobi/stades/stade-10.webp",
+     "compagnons/roc.png"
+    ]
+   },
+   "fin": {
+    "nom": "Moi",
+    "genre": "secrète",
+    "cachee": true
+   }
+  }
+ ]
+}

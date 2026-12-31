@@ -240,7 +240,8 @@ describe('une partie entière, au serveur et sur la tablette', () => {
     });
     const avant = await photo();
     expect((await appliquerMigrations(base, fichiers, INSTANT_DE_REFERENCE)).appliquees).toContain(17);
-    expect(await photo()).toEqual(avant);
+    // La migration 020 ajoute la durée des pierres, inconnue pour celles d'avant.
+    expect(await photo()).toEqual({ ...avant, pierres: avant.pierres.map((pierre) => ({ ...(pierre as object), duree_ms: null })) });
     const temps: Horloge = creerHorlogeFigee(INSTANT_DE_REFERENCE);
     expect((await creerApiJardin(async () => base, temps).lireJardin(PROFIL)).graines).toBe(5);
   });

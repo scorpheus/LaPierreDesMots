@@ -13,5 +13,8 @@ export const IMAGE_PIERRE_BRISEE = 'assets/decors/pierre-brisee.webp';
 /** L'arbre à gauche, l'oiseau au milieu, la maison à droite. */
 export const IMAGE_TROIS_MOTS = 'assets/ouverture/trois-mots.webp';
 
+/** Le livre des histoires, posé contre la Pierre. */
+export const IMAGE_LIVRE = 'assets/livre/livre.svg';
+
 /** Les petits dessins des boutons de la carte. */
 export const imageBouton = (nom: string): string => `assets/boutons/${nom}.webp`;

@@ -9,6 +9,7 @@ import type { CreationProfil, IdExercice, IdNoeud, IdProfil, PaquetNoeud, Profil
 import type { ComparaisonTypographie, ReglagesLecture } from '@pierre/partage/lecture';
 import type { PortApiMaths } from '@pierre/partage/mathematiques';
 import type { PortApiCuisine } from '@pierre/partage/cuisine';
+import type { PortApiLivre } from '@pierre/partage/livre';
 import type { PortApiJardin } from '@pierre/partage/jardin';
 import type { DepotRepriseLecture } from '../etat/reprise-lecture-depot.js';
 import type { CodeCompagnon, EtatMaitrise, ItemLeitner, PlanSortie } from '@pierre/partage/pedagogie';
@@ -26,10 +27,12 @@ import type {
   PorteeReinitialisation,
   RapportReinitialisation,
   RapportSuppressionProfil,
-  ResumeDashboard
+  ResumeDashboard,
+  SuiviParent
 } from '@pierre/partage/parent';
 
 export type { PortApiCuisine } from '@pierre/partage/cuisine';
+export type { PortApiLivre } from '@pierre/partage/livre';
 export type { PortApiJardin } from '@pierre/partage/jardin';
 export type PaquetNoeudAttendu = PaquetNoeud;
 
@@ -41,6 +44,7 @@ export interface PortApi {
   readonly mathematiques: PortApiMaths;
   readonly jardin: PortApiJardin;
   readonly cuisine: PortApiCuisine;
+  readonly livre: PortApiLivre;
   readonly repriseLecture: DepotRepriseLecture;
   lireSante(): Promise<ReponseSante>;
 
@@ -85,6 +89,8 @@ export interface PortApi {
   definirCodeParent(code: string): Promise<OuvertureParent>;
   lireGalerieParent(profil: IdProfil): Promise<CatalogueGalerie>;
   lireDashboardParent(profil: IdProfil): Promise<DashboardParent>;
+  /** T108 — ce que la page des parents raconte. */
+  lireSuiviParent(profil: IdProfil): Promise<SuiviParent>;
   lireExportCsv(profil: IdProfil, code: CodeExport): Promise<string>;
   trancherRelectureContenu(exercice: IdExercice, decision: DecisionRelecture): Promise<EntreeRelecture>;
   lireEtatProfilParent(profil: IdProfil): Promise<EtatProfil>;

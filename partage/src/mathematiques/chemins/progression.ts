@@ -13,6 +13,8 @@ export interface FinirPierre {
   readonly rang: number;
   readonly erreurs: number;
   readonly aideUtilisee: boolean;
+  /** Le temps passé sur la pierre, pour la page des parents. Absent d'une commande d'avant sa mesure. */
+  readonly dureeMs?: number;
 }
 
 export const etoilesDePierre = (pierres: readonly PierreFinie[], chemin: CodeChemin, rang: number): number =>

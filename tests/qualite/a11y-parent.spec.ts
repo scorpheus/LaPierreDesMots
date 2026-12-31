@@ -111,6 +111,12 @@ async function auditerA11y(page: Page, ecran: string): Promise<void> {
   ).toEqual([]);
 }
 
+const ONGLETS = ['semaine', 'francais', 'maths', 'essayer', 'reglages'] as const;
+async function ouvrirOnglet(page: Page, onglet: (typeof ONGLETS)[number]): Promise<void> {
+  await page.locator(`[data-onglet-parent="${onglet}"]`).click();
+  await expect(page.locator(`#panneau-${onglet} h2`).first()).toBeVisible();
+}
+
 test.describe('axe-core sur les deux écrans parent', () => {
   test('écran du code', async ({ page }) => {
     await ouvrirLaPorte(page);
@@ -120,7 +126,10 @@ test.describe('axe-core sur les deux écrans parent', () => {
   test('écran du dashboard', async ({ page }) => {
     await ouvrirLaPorte(page);
     await entrer(page);
-    await auditerA11y(page, 'dashboard');
+    for (const onglet of ONGLETS) {
+      await ouvrirOnglet(page, onglet);
+      await auditerA11y(page, `dashboard, ${onglet}`);
+    }
   });
 });
 
@@ -153,18 +162,21 @@ test.describe('R16 — le pavé du code se tape avec le pouce', () => {
     await ouvrirLaPorte(page);
     await entrer(page);
 
-    const boutons = page.locator('[data-parent="dashboard"] button:visible');
-    const nb = await boutons.count();
-    expect(nb, 'le dashboard doit offrir au moins les exports et la sortie').toBeGreaterThan(0);
-
     const trop: string[] = [];
-    for (let rang = 0; rang < nb; rang += 1) {
-      const element = boutons.nth(rang);
-      const boite = await element.boundingBox();
-      if (!boite) continue;
-      if (boite.width < CIBLE_MINIMALE_PX || boite.height < CIBLE_MINIMALE_PX) {
-        const texte = (await element.textContent())?.trim().slice(0, 30) ?? '(sans texte)';
-        trop.push(`« ${texte} » : ${Math.round(boite.width)}×${Math.round(boite.height)}`);
+    for (const onglet of ONGLETS) {
+      await ouvrirOnglet(page, onglet);
+      const boutons = page.locator('[data-parent="dashboard"] button:visible');
+      const nb = await boutons.count();
+      expect(nb, 'le dashboard doit offrir au moins les exports et la sortie').toBeGreaterThan(0);
+
+      for (let rang = 0; rang < nb; rang += 1) {
+        const element = boutons.nth(rang);
+        const boite = await element.boundingBox();
+        if (!boite) continue;
+        if (boite.width < CIBLE_MINIMALE_PX || boite.height < CIBLE_MINIMALE_PX) {
+          const texte = (await element.textContent())?.trim().slice(0, 30) ?? '(sans texte)';
+          trop.push(`« ${texte} » : ${Math.round(boite.width)}×${Math.round(boite.height)}`);
+        }
       }
     }
     expect(trop, `boutons sous ${CIBLE_MINIMALE_PX} px — R16`).toEqual([]);
@@ -180,7 +192,7 @@ test.describe('R14 s’applique aussi hors du jeu', () => {
     // la zone parent. Sans cette précondition, « 9999 » définissait le code au lieu d'être un
     // code faux, et taper avant la décision du serveur perdait parfois le quatrième chiffre.
     await entrer(page);
-    await page.getByRole('button', { name: 'Fermer l’espace parent' }).click();
+    await page.locator('[data-fermer-parent="oui"]').click();
     await page.locator('[data-acces-parent]').click();
     await expect(page.locator('[data-parent="code"]')).toBeVisible();
     await attendreQueLaPorteAitDecide(page);

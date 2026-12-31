@@ -90,9 +90,8 @@ const DEFILEMENT_TOLERE = new Map<string, DefilementTolere>([
     'dashboard',
     {
       raison:
-        'liste non bornée par nature : le dashboard affiche TOUS les brouillons à valider. ' +
-        'Exiger qu’elle tienne dans 1 200 px reviendrait à exiger qu’il n’y ait jamais plus ' +
-        'de six brouillons.',
+        'page de lecture pour un adulte : la semaine, ce qui avance, la chose à revoir puis les six lieux ' +
+        'se lisent de haut en bas (dessin validé le 31 décembre 2026).',
       scene: 'perpétuelle tant que la liste est non bornée — une pagination l’éteindrait.',
       largeursArbitrees: null,
       date: '2026-08-03'

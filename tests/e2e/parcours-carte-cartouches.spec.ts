@@ -55,8 +55,8 @@ for (const format of FORMATS) {
       };
     });
     expect(mesure.defauts).toEqual([]);
-    // Sur un téléphone, seul le lieu choisi dit son nom sur le dessin (T28) ; la fiche le redit.
-    expect(mesure.nomsVisibles).toBe(format.width < 600 ? 1 : 7);
+    // Les six régions, la Vallée et le livre. Sur un téléphone, seul le lieu choisi dit son nom sur le dessin (T28) ; la fiche le redit.
+    expect(mesure.nomsVisibles).toBe(format.width < 600 ? 1 : 8);
     expect(mesure.avancement, 'l’avancement se lit sans effort').toBeGreaterThanOrEqual(16);
     if (format.width >= 600) expect(mesure.plusPetitNom).toBeGreaterThanOrEqual(16);
   });

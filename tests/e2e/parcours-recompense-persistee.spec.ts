@@ -285,7 +285,8 @@ test.describe("Q3 — ce que l’écran annonce comme gagné existe en base", ()
     await preparer(page, "Q3 parent");
     await ouvrirLaZoneParent(page);
     await expect(page.locator('[data-ecran="dashboard"]')).toBeVisible();
-    await page.locator('[data-onglet-parent="galerie"]').click();
+    await page.locator('[data-onglet-parent="essayer"]').click();
+    await page.locator('[data-vers="galerie-parent"]').click();
     await page.locator("[data-galerie-lancer]").first().click();
     await expect(page.locator('[data-ecran="noeud"]')).toBeVisible();
 

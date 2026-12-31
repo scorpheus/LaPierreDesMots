@@ -1,0 +1,630 @@
+{
+ "code": "marais-nuit",
+ "niveau": 1,
+ "titre": "Qui fait hou dans la nuit ?",
+ "accroche": "Chaque nuit, un drôle de bruit vient du marais. Prends le bateau, et va voir qui fait « Hou ! ».",
+ "lieu": "marais-jumeau",
+ "verite": "La tortue et son petit jouent à cache-cache chaque nuit : « Hou ! Hou ! », c’est elle qui cherche. Personne n’est triste ni perdu (retour du parent, 31 déc. 2026 : la maman qui pleurait était stressante). Il s’est changé en « caillou » au bord de l’eau et s’y est endormi. Si l’enfant l’emporte, il est dans le bateau. Sinon il se réveille pendant la promenade : il vient si une lumière l’appelle, il joue sous l’eau si le poisson orange est libre, et sinon il va dormir chez Nénu.",
+ "depart": "bruit",
+ "memoire": {
+  "lampe": {
+   "genre": "objet",
+   "nom": "la lampe",
+   "image": "livre/lampe-bateau.svg"
+  },
+  "caillou": {
+   "genre": "objet",
+   "nom": "le gros caillou rond",
+   "image": "livre/petit-caillou.svg"
+  },
+  "canard": {
+   "genre": "ami",
+   "nom": "le canard",
+   "image": "decoupes/canard.webp"
+  },
+  "poisson": {
+   "genre": "ami",
+   "nom": "le poisson orange",
+   "image": "decoupes/poisson-orange.webp"
+  },
+  "dos": {
+   "genre": "souvenir",
+   "nom": "après être monté sur l’île"
+  },
+  "hou": {
+   "genre": "souvenir",
+   "nom": "après avoir fait « Hou ! »"
+  }
+ },
+ "pages": [
+  {
+   "numero": 1,
+   "code": "bruit",
+   "titre": "Le bruit",
+   "texte": [
+    "Ce soir, tu es au bord du marais avec Gobi et Nénu.",
+    "« Hou ! Hou ! » Un drôle de bruit vient de l’eau.",
+    "« Ça recommence, dit Nénu. Depuis trois nuits, je ne dors plus ! »",
+    "Nénu te donne un gilet, et Gobi saute dans le bateau : « On y va ! »"
+   ],
+   "image": {
+    "decor": "decors/regions/marais-jumeau.webp",
+    "voile": "nuit",
+    "decoupes": [
+     "compagnons/nenu.png",
+     "gobi/stades/stade-10.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu montes avec Gobi et Nénu.",
+     "vers": "place"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "code": "place",
+   "titre": "Une seule place",
+   "texte": [
+    "Le bateau est petit. Il reste une seule place : pour la lampe, ou pour ce gros caillou rond.",
+    "« La lampe montre le chemin, dit Nénu. Mais avec un caillou bien lourd, le bateau ne danse pas sur l’eau. »",
+    "Gobi touche le caillou : « Il est tout chaud ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/marais-ponton.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/lampe-bateau.svg",
+     "livre/petit-caillou.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu prends la lampe.",
+     "vers": "brume-lampe",
+     "gagne": [
+      "lampe"
+     ]
+    },
+    {
+     "texte": "Tu prends le gros caillou rond.",
+     "vers": "brume-caillou",
+     "gagne": [
+      "caillou"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "code": "brume-lampe",
+   "titre": "Le rond de lumière",
+   "texte": [
+    "Le bateau part dans la brume. La lampe fait un rond jaune sur l’eau noire.",
+    "À gauche, dans les herbes, deux petits yeux te regardent. À droite, plouf !"
+   ],
+   "image": {
+    "decor": "decors/exercices/marais-nenuphars.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/lampe-bateau.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas à gauche, vers les yeux.",
+     "vers": "canard",
+     "gagne": [
+      "canard"
+     ]
+    },
+    {
+     "texte": "Tu vas à droite, vers le plouf.",
+     "vers": "poisson",
+     "gagne": [
+      "poisson"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "code": "brume-caillou",
+   "titre": "Toc ! Toc !",
+   "texte": [
+    "La nuit est bien noire, mais avec le gros caillou, le bateau ne danse pas.",
+    "Toc ! Toc !",
+    "« C’est toi, Gobi ? dit Nénu.",
+    "— Non, ce n’est pas moi ! »",
+    "À gauche, dans les herbes, deux petits yeux te regardent. À droite, plouf !"
+   ],
+   "image": {
+    "decor": "decors/exercices/marais-nenuphars.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/petit-caillou.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas à gauche, vers les yeux.",
+     "vers": "canard",
+     "gagne": [
+      "canard"
+     ]
+    },
+    {
+     "texte": "Tu vas à droite, vers le plouf.",
+     "vers": "poisson",
+     "gagne": [
+      "poisson"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "code": "canard",
+   "titre": "Les deux yeux",
+   "texte": [
+    {
+     "si": "lampe",
+     "t": "Tu lèves la lampe : ce n’est pas un loup, c’est un canard !"
+    },
+    {
+     "si": "caillou",
+     "t": "La lune sort de la brume : ce n’est pas un loup, c’est un canard !"
+    },
+    "« Avec cette brume, je ne trouve plus mon nid, dit-il.",
+    "— Il est juste derrière toi ! » dit Nénu.",
+    "Le canard rit : « Je reste avec vous ! Moi, je vais très vite. »"
+   ],
+   "image": {
+    "decor": "decors/exercices/marais-grenouilles.png",
+    "voile": "nuit",
+    "decoupes": [
+     "decoupes/canard.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas vers le drôle de bruit.",
+     "vers": "ile"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "code": "poisson",
+   "titre": "Le plouf",
+   "texte": [
+    {
+     "si": "lampe",
+     "t": "Tu tournes la lampe vers le bruit."
+    },
+    {
+     "si": "caillou",
+     "t": "La lune sort de la brume."
+    },
+    "Dans un trou d’eau bien trop petit, un poisson orange saute, saute, saute !",
+    "Tu le prends dans tes deux mains et, plouf, il est dans le marais.",
+    "« Merci ! Je reste avec vous, dit-il. Sous l’eau, moi, je vois tout ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/marais-grenouilles.png",
+    "voile": "nuit",
+    "decoupes": [
+     "decoupes/poisson-orange.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu vas vers le drôle de bruit.",
+     "vers": "ile"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "code": "ile",
+   "titre": "L’île",
+   "texte": [
+    {
+     "si": "canard",
+     "t": "Le canard part devant le bateau."
+    },
+    {
+     "si": "poisson",
+     "t": "Le poisson orange part devant le bateau."
+    },
+    "« Hou ! Hou ! » Le bruit est là, dans la brume.",
+    "C’est une petite île, avec de l’herbe et un arbre.",
+    "« Drôle d’île ! dit Nénu. Hier, elle n’était pas là. »"
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-1.svg",
+    "voile": "nuit"
+   },
+   "choix": [
+    {
+     "texte": "Tu montes sur l’île.",
+     "vers": "dos",
+     "gagne": [
+      "dos"
+     ]
+    },
+    {
+     "texte": "Tu fais « Hou ! », toi aussi.",
+     "vers": "reponse",
+     "gagne": [
+      "hou"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "code": "dos",
+   "titre": "Sur l’île",
+   "texte": [
+    "Tu marches dans l’herbe avec Gobi. Mais l’arbre bouge, l’herbe bouge, toute l’île bouge !",
+    "Une grosse tête sort de l’eau : « Qui marche sur mon dos ? »",
+    "Ce n’est pas une île, c’est une tortue, grande comme une maison !"
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-2.svg",
+    "voile": "nuit"
+   },
+   "choix": [
+    {
+     "texte": "Tu écoutes la tortue.",
+     "vers": "perdu-caillou",
+     "si": "caillou"
+    },
+    {
+     "texte": "Tu écoutes la tortue.",
+     "vers": "perdu-lampe",
+     "si": "lampe"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "code": "reponse",
+   "titre": "Hou !",
+   "texte": [
+    "« Hou ! » L’île écoute. Puis elle tourne. Une île qui tourne ?",
+    "Une grosse tête sort de l’eau : « Qui répond, dans la nuit ? »",
+    "Ce n’est pas une île, c’est une tortue, grande comme une maison !"
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-2.svg",
+    "voile": "nuit"
+   },
+   "choix": [
+    {
+     "texte": "Tu écoutes la tortue.",
+     "vers": "perdu-caillou",
+     "si": "caillou"
+    },
+    {
+     "texte": "Tu écoutes la tortue.",
+     "vers": "perdu-lampe",
+     "si": "lampe"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "code": "perdu-caillou",
+   "titre": "Rond comme un caillou",
+   "texte": [
+    {
+     "si": "dos",
+     "t": "La tortue tourne la tête vers toi."
+    },
+    {
+     "si": "hou",
+     "t": "La tortue pose la tête au bord du bateau."
+    },
+    "« Je joue à cache-cache avec mon petit, dit-elle. Quand il ferme sa maison, il est rond comme un caillou. »",
+    "Rond comme un caillou ? Dans le bateau, ton gros caillou fait : toc ! toc !"
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-2.svg",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/petit-caillou.svg"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu donnes le caillou à la tortue.",
+     "vers": "porte",
+     "perd": [
+      "caillou"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "code": "perdu-lampe",
+   "titre": "Le caillou tout chaud",
+   "texte": [
+    {
+     "si": "dos",
+     "t": "La tortue tourne la tête vers toi."
+    },
+    {
+     "si": "hou",
+     "t": "La tortue pose la tête au bord du bateau."
+    },
+    "« Je joue à cache-cache avec mon petit, dit-elle. Quand il ferme sa maison, il est rond comme un caillou.",
+    "— Le gros caillou tout chaud ! dit Nénu. Il est resté au bord de l’eau ! »"
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-2.svg",
+    "voile": "nuit"
+   },
+   "choix": [
+    {
+     "texte": "Tu lèves la lampe, très haut.",
+     "vers": "lumiere"
+    },
+    {
+     "texte": "Tu suis le canard.",
+     "vers": "traces",
+     "si": "canard"
+    },
+    {
+     "texte": "Tu suis le poisson orange.",
+     "vers": "sous-eau",
+     "si": "poisson"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "code": "porte",
+   "titre": "La petite porte",
+   "texte": [
+    "Une patte sort du caillou. Puis deux, puis quatre, puis une petite tête !",
+    "« Tu m’as trouvé ! » dit le caillou, et la grande tortue rit.",
+    {
+     "si": "dos",
+     "t": "« Reste sur mon dos, dit-elle. Cette nuit, je te porte partout ! »"
+    },
+    {
+     "si": "hou",
+     "t": "« Monte sur mon dos, dit-elle. Cette nuit, je te porte partout ! »"
+    }
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-2.svg",
+    "voile": "nuit",
+    "decoupes": [
+     "decoupes/tortue.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu pars voir la mer.",
+     "vers": "fin-mer"
+    },
+    {
+     "texte": "Tu restes dormir sur son dos.",
+     "vers": "fin-dormir"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "code": "lumiere",
+   "titre": "Une petite lune",
+   "texte": [
+    "Tu montes sur la tête de la tortue, et tu lèves la lampe. C’est comme une petite lune !",
+    {
+     "si": "canard",
+     "t": "« Petit, suis la lumière ! » dit le canard dans le ciel."
+    },
+    {
+     "si": "poisson",
+     "t": "« Petit, suis la lumière ! » dit le poisson orange sous l’eau."
+    },
+    "Un caillou arrive sur l’eau. Un caillou avec quatre pattes ! « Maman ! » dit-il."
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-2.svg",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/lampe-bateau.svg",
+     "decoupes/tortue.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu donnes la lampe à la tortue.",
+     "vers": "fin-phare",
+     "perd": [
+      "lampe"
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "code": "traces",
+   "titre": "Les petites traces",
+   "texte": [
+    "Le canard part vers le bord de l’eau, et il revient très vite.",
+    "« Le caillou n’est plus là ! dit-il. Mais des traces de pattes vont vers une maison verte.",
+    "— Verte ? dit Nénu. Mais c’est ma maison ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/marais-nenuphars.png",
+    "voile": "nuit",
+    "decoupes": [
+     "decoupes/canard.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu suis les traces avec ta lampe.",
+     "vers": "fin-lit"
+    }
+   ]
+  },
+  {
+   "numero": 15,
+   "code": "sous-eau",
+   "titre": "Sous l’eau",
+   "texte": [
+    "La tortue te porte, et tu suis le poisson orange. Avec ta lampe, tu regardes sous l’eau.",
+    "Un caillou avec quatre pattes joue avec les poissons !",
+    "« Chut ! dit-il. Je joue à cache-cache avec maman !",
+    "— Et tu gagnes, dit Nénu : elle te cherche partout ! »"
+   ],
+   "image": {
+    "decor": "decors/exercices/marais-poissons.png",
+    "voile": "nuit",
+    "decoupes": [
+     "decoupes/poisson-orange.webp",
+     "decoupes/tortue.webp"
+    ]
+   },
+   "choix": [
+    {
+     "texte": "Tu montres le petit à sa maman.",
+     "vers": "fin-cache"
+    }
+   ]
+  },
+  {
+   "numero": 16,
+   "code": "fin-mer",
+   "titre": "La mer",
+   "texte": [
+    "La tortue marche toute la nuit, avec son petit sur la tête.",
+    {
+     "si": "canard",
+     "t": "Dans le ciel, le canard montre le chemin."
+    },
+    {
+     "si": "poisson",
+     "t": "Dans l’eau, le poisson orange montre le chemin."
+    },
+    "Au matin, plus de brume : devant toi, il y a la mer !",
+    "« Hou ! Hou ! » fait la tortue. Cette fois, c’est une chanson, et Nénu danse !"
+   ],
+   "image": {
+    "decor": "livre/mer-matin.svg"
+   },
+   "fin": {
+    "nom": "La chanson de la tortue",
+    "genre": "merveilleuse"
+   }
+  },
+  {
+   "numero": 17,
+   "code": "fin-dormir",
+   "titre": "Une longue nuit",
+   "texte": [
+    "Sur le dos de la tortue, l’herbe est douce comme un lit. Plus personne ne fait « Hou ! ».",
+    {
+     "si": "canard",
+     "t": "Le canard dort dans l’herbe, à côté de toi."
+    },
+    {
+     "si": "poisson",
+     "t": "Le poisson orange dort sous une feuille."
+    },
+    "« Rrron ! Rrron ! » La tortue ronfle, et son petit aussi !",
+    "« Quatre nuits sans dormir ! » dit Nénu, et elle rit."
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-1.svg",
+    "voile": "nuit",
+    "decoupes": [
+     "decoupes/tortue.webp"
+    ]
+   },
+   "fin": {
+    "nom": "Quatre nuits",
+    "genre": "drôle"
+   }
+  },
+  {
+   "numero": 18,
+   "code": "fin-phare",
+   "titre": "Le phare",
+   "texte": [
+    "Tu poses la lampe dans l’arbre, sur le dos de la tortue.",
+    "Depuis, chaque nuit, une lumière va et vient sur le marais.",
+    {
+     "si": "canard",
+     "t": "Elle montre le chemin au petit, aux bateaux et au canard."
+    },
+    {
+     "si": "poisson",
+     "t": "Elle montre le chemin au petit, aux bateaux et au poisson orange."
+    },
+    "C’est le seul phare du monde qui marche !",
+    "Et Nénu ? Elle dort !"
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-2.svg",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/lampe-bateau.svg",
+     "decoupes/tortue.webp",
+     "decoupes/bateau.webp"
+    ]
+   },
+   "fin": {
+    "nom": "Le phare qui marche",
+    "genre": "merveilleuse"
+   }
+  },
+  {
+   "numero": 19,
+   "code": "fin-lit",
+   "titre": "Chez Nénu",
+   "texte": [
+    "Chez Nénu, il n’y a plus de soupe, et la chaise est tombée. Dans le lit, il y a un caillou qui dort !",
+    "La tortue regarde par la fenêtre : « Chut ! Il rêve ! »",
+    "Nénu n’a plus de lit, mais plus personne ne fait « Hou ! ». Alors elle dort sur le tapis, avec le canard."
+   ],
+   "image": {
+    "decor": "decors/exercices/foret-buee.png",
+    "voile": "nuit",
+    "decoupes": [
+     "livre/petit-caillou.svg",
+     "decoupes/tapis.webp"
+    ]
+   },
+   "fin": {
+    "nom": "Qui dort dans mon lit ?",
+    "genre": "tendre"
+   }
+  },
+  {
+   "numero": 20,
+   "code": "fin-cache",
+   "titre": "Cache-cache",
+   "texte": [
+    "« Trouvé ! » La grande tortue rit : « À mon tour, je me cache ! »",
+    "Gobi compte : un, deux, trois... dix ! Tu cherches partout avec ta lampe, avec le petit et le poisson orange.",
+    "Au matin, Nénu regarde le marais : « Drôle d’île ! Hier, elle n’était pas là. »"
+   ],
+   "image": {
+    "decor": "livre/ile-tortue-1.svg"
+   },
+   "fin": {
+    "nom": "Une île de plus",
+    "genre": "surprise"
+   }
+  }
+ ]
+}

@@ -1,0 +1,774 @@
+{
+  "code": "cite-loup",
+  "titre": "Le loup n’a plus de souffle",
+  "accroche": "Ce soir, la page ne tourne plus : le grand méchant loup ne sait plus souffler. Vite, entre dans le livre !",
+  "lieu": "cite-des-histoires",
+  "ton": "Comique, avec un secret tendre au milieu.",
+  "inspiration": [
+    "Les Trois Petits Cochons (conte anglais, version de Joseph Jacobs, 1890) : la maison de pierre qui ne tombe pas, le loup et la soupe.",
+    "Le Petit Chaperon rouge (Perrault, Grimm) : le loup avec un chapeau de dame. Boucle d’or (conte anglais) : le petit ours.",
+    "Le Petit Poucet (Perrault) : les cailloux blancs. Le Chat botté (Perrault), vu de haut.",
+    "L’histoire de Robert qui s’envole (Heinrich Hoffmann, 1845) : le parapluie emporté par le vent."
+  ],
+  "verite": "Le vent gris du début du jeu est passé dans les livres et a pris le souffle du loup. Sans lui, l’histoire s’arrête. Le souffle revient quand le loup éternue, rit, aide quelqu’un ou s’amuse. Son secret : on lit des histoires de loup partout, mais personne ne lui en a jamais lu une. Entre deux lectures, le loup et les cochons sont des amis qui jouent.",
+  "heures": [
+    "après-midi",
+    "soir"
+  ],
+  "memoire": {
+    "poivre": {
+      "genre": "objet",
+      "nom": "le poivre",
+      "mots": [
+        "poivre"
+      ],
+      "image": "à peindre : pot-poivre"
+    },
+    "parapluie": {
+      "genre": "objet",
+      "nom": "le parapluie",
+      "mots": [
+        "parapluie"
+      ],
+      "image": "decoupes/parapluie.webp"
+    },
+    "gateau": {
+      "genre": "souvenir",
+      "nom": "après avoir posé le gâteau",
+      "mots": []
+    },
+    "chapeau": {
+      "genre": "ami",
+      "nom": "le loup au chapeau",
+      "mots": [],
+      "image": "à peindre : loup-chapeau"
+    },
+    "bougies": {
+      "genre": "souvenir",
+      "nom": "après la fête",
+      "mots": []
+    },
+    "rire": {
+      "genre": "souvenir",
+      "nom": "après le jeu chez les cochons",
+      "mots": []
+    },
+    "arbre": {
+      "genre": "souvenir",
+      "nom": "après avoir regardé derrière l’arbre",
+      "mots": []
+    }
+  },
+  "personnages": {
+    "gobi": [
+      "Gobi"
+    ],
+    "bulle": [
+      "Bulle"
+    ],
+    "chapeau": [
+      "loup au chapeau",
+      "autre loup",
+      "deuxième loup",
+      "deux loups"
+    ],
+    "loup": [
+      "loup"
+    ],
+    "cochons": [
+      "trois cochons",
+      "cochons",
+      "cochon"
+    ],
+    "rat": [
+      "rat"
+    ],
+    "ours": [
+      "petit ours"
+    ]
+  },
+  "horsListe": {
+    "vient": "forme d’un mot de la liste",
+    "viens": "forme d’un mot de la liste",
+    "arrive": "forme d’un mot de la liste",
+    "sort": "forme d’un mot de la liste",
+    "sors": "forme d’un mot de la liste",
+    "mange": "forme d’un mot de la liste",
+    "manges": "forme d’un mot de la liste",
+    "rit": "forme d’un mot de la liste",
+    "était": "forme d’un mot de la liste",
+    "touchent": "forme d’un mot de la liste",
+    "mais": "petit mot",
+    "toi": "petit mot",
+    "te": "petit mot",
+    "me": "petit mot",
+    "moi": "petit mot",
+    "personne": "petit mot",
+    "ah": "petit mot",
+    "votre": "petit mot",
+    "peu": "petit mot",
+    "hop": "bruit ou cri",
+    "fff": "bruit ou cri",
+    "fffou": "bruit ou cri",
+    "hou": "bruit ou cri",
+    "aaa": "bruit ou cri",
+    "atchoum": "bruit ou cri",
+    "plic": "bruit ou cri",
+    "ploc": "bruit ou cri",
+    "cité": "mot nouveau",
+    "bouge": "mot nouveau",
+    "souffle": "mot nouveau",
+    "souffles": "mot nouveau",
+    "soufflent": "mot nouveau",
+    "ans": "mot nouveau",
+    "bougies": "mot nouveau",
+    "bougie": "mot nouveau",
+    "méchant": "mot nouveau",
+    "drôle": "mot nouveau",
+    "pleut": "mot nouveau",
+    "faim": "mot nouveau",
+    "vrai": "mot nouveau",
+    "pris": "forme d’un mot de la liste",
+    "entrent": "forme d’un mot de la liste",
+    "mangent": "forme d’un mot de la liste",
+    "voilà": "petit mot",
+    "lui": "petit mot"
+  },
+  "depart": "tourne",
+  "pages": [
+    {
+      "numero": 1,
+      "code": "tourne",
+      "titre": "La page ne tourne plus",
+      "heure": "après-midi",
+      "arrive": [
+        "gobi",
+        "bulle"
+      ],
+      "evoque": [
+        "loup",
+        "cochons"
+      ],
+      "montre": [
+        "poivre",
+        "parapluie"
+      ],
+      "texte": [
+        "Il est quatre heures, et ce soir, Bulle lit « Les Trois Petits Cochons » à toute la Cité.",
+        "Mais la page ne tourne plus, et sur le dessin, il n’y a pas de loup !",
+        "« Cherche le loup dans le livre, avec Gobi ! dit Bulle. Prends un objet pour la route. Un seul : un livre, c’est petit ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/cite-bibliotheque.png",
+        "decoupes": [
+          "compagnons/bulle.png",
+          "gobi/stades/stade-10.webp",
+          "à peindre : pot-poivre",
+          "decoupes/parapluie.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu prends le poivre.",
+          "vers": "foret",
+          "gagne": [
+            "poivre"
+          ]
+        },
+        {
+          "texte": "Tu prends le parapluie.",
+          "vers": "foret",
+          "gagne": [
+            "parapluie"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "code": "foret",
+      "titre": "Dans la page",
+      "heure": "après-midi",
+      "part": [
+        "bulle"
+      ],
+      "texte": [
+        "Tu touches la page, et hop, tu es dans une forêt, avec Gobi !",
+        {
+          "si": "poivre",
+          "t": "Le poivre est dans ta poche."
+        },
+        {
+          "si": "parapluie",
+          "t": "Le parapluie est sous ton bras."
+        },
+        "Derrière un gros arbre, il y a une queue grise. Elle bouge !",
+        "Gobi ouvre son sac : « J’ai aussi un gâteau... »"
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-message.png",
+        "decoupes": [
+          "gobi/stades/stade-10.webp",
+          "decoupes/gateau-fete.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu regardes derrière l’arbre.",
+          "vers": "peur",
+          "gagne": [
+            "arbre"
+          ]
+        },
+        {
+          "texte": "Tu poses le gâteau devant l’arbre.",
+          "vers": "part",
+          "gagne": [
+            "gateau"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "code": "peur",
+      "titre": "Derrière l’arbre",
+      "heure": "après-midi",
+      "arrive": [
+        "loup"
+      ],
+      "texte": [
+        "C’est le loup ! Il est grand, il est gris, et il a très peur.",
+        "« Ne me mange pas ! dit-il.",
+        "— Mais c’est toi, le loup, c’est toi qui manges les autres ! dit Gobi.",
+        "— Ah oui, c’est moi », dit le loup."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-message.png",
+        "decoupes": [
+          "à peindre : loup-peur",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu donnes la main au loup.",
+          "vers": "souffle"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "code": "part",
+      "titre": "Une part pour deux",
+      "heure": "après-midi",
+      "arrive": [
+        "loup"
+      ],
+      "texte": [
+        "Un nez noir sort de derrière l’arbre. Puis deux grandes oreilles, puis des dents : c’est le loup !",
+        "Il tire le gâteau d’un côté, et Gobi de l’autre.",
+        "« Tu as peur de moi ? dit le loup.",
+        "— Oui, mais j’ai encore plus faim ! » dit Gobi."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-message.png",
+        "decoupes": [
+          "à peindre : loup-peur",
+          "decoupes/gateau-fete.webp",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu fais deux parts de gâteau.",
+          "vers": "souffle"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "code": "souffle",
+      "titre": "Fff...",
+      "heure": "après-midi",
+      "arrive": [
+        "chapeau"
+      ],
+      "evoque": [
+        "ours",
+        "cochons"
+      ],
+      "texte": [
+        {
+          "si": "arbre",
+          "t": "Le loup a encore une feuille sur le nez."
+        },
+        {
+          "si": "gateau",
+          "t": "Le loup a encore du gâteau sur le nez."
+        },
+        "« Le vent gris a pris mon souffle, dit-il. Fff... »",
+        "Son ami arrive, un loup avec un chapeau de dame : « Viens à la fête du petit ours !",
+        "— Et les trois cochons ? dit le loup gris. Ils sont au bout des cailloux blancs ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-pas-japonais.png",
+        "decoupes": [
+          "à peindre : loup-peur",
+          "à peindre : loup-chapeau"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu vas à la fête avec les deux loups.",
+          "vers": "fete",
+          "gagne": [
+            "chapeau"
+          ]
+        },
+        {
+          "texte": "Tu suis les cailloux blancs avec le loup.",
+          "vers": "maison"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "code": "maison",
+      "titre": "Chez les trois cochons",
+      "heure": "après-midi",
+      "part": [
+        "chapeau"
+      ],
+      "arrive": [
+        "cochons"
+      ],
+      "texte": [
+        "Au bout des cailloux blancs, il y a une maison de pierre.",
+        "Trois nez roses sont à la fenêtre. « Enfin, le loup ! dit un cochon. Vite, souffle ! »",
+        "Le loup souffle : fff... La maison ne bouge pas, mais un gros nuage gris arrive."
+      ],
+      "image": {
+        "decor": "decors/exercices/clairiere-lianes.png",
+        "decoupes": [
+          "decoupes/toit.webp",
+          "decoupes/cochon.webp",
+          "à peindre : loup-souffle",
+          "effets/nuage.webp"
+        ]
+      },
+      "choix": [
+        {
+          "si": "poivre",
+          "texte": "Tu ouvres le pot de poivre.",
+          "vers": "atchoum"
+        },
+        {
+          "si": "parapluie",
+          "texte": "Tu ouvres le parapluie.",
+          "vers": "pluie"
+        },
+        {
+          "texte": "Tu souffles avec le loup.",
+          "vers": "ensemble",
+          "gagne": [
+            "rire"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "code": "fete",
+      "titre": "Cent bougies",
+      "heure": "après-midi",
+      "arrive": [
+        "ours"
+      ],
+      "texte": [
+        "Le petit ours a sept ans, mais son gâteau a cent bougies : beaucoup trop pour lui !",
+        "Tu prends la patte du loup : « Un, deux, trois... » FFFOU ! Plus une seule bougie !",
+        {
+          "si": "poivre",
+          "t": "Gobi mange le gâteau avec ton poivre... ATCHOUM !"
+        },
+        {
+          "si": "parapluie",
+          "t": "Le chapeau de l’autre loup tombe dans ton parapluie."
+        },
+        "« Mon souffle est là ! » dit le loup."
+      ],
+      "image": {
+        "decor": "decors/exercices/clairiere-guirlande.png",
+        "decoupes": [
+          "decoupes/gateau-fete.webp",
+          "à peindre : loup-souffle",
+          "à peindre : loup-chapeau",
+          "gobi/stades/stade-10.webp",
+          "decoupes/ours.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu danses avec les deux loups.",
+          "vers": "reve",
+          "gagne": [
+            "bougies"
+          ]
+        },
+        {
+          "texte": "Tu portes du gâteau aux cochons, avec les deux loups.",
+          "vers": "fin-gateau"
+        }
+      ],
+      "evoque": [
+        "cochons"
+      ]
+    },
+    {
+      "numero": 8,
+      "code": "atchoum",
+      "titre": "Aaa... Aaa...",
+      "heure": "après-midi",
+      "texte": [
+        "Le nez du loup bouge : « Aaa... Aaa... ATCHOUM ! »",
+        "La maison part dans le ciel, avec le gros nuage gris !",
+        "« Mon souffle est là ! » dit le loup.",
+        "Les trois cochons sont dans l’herbe, un bol de soupe à la main : « Bravo ! Dans l’histoire, cette maison ne tombe pas ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/clairiere-lianes.png",
+        "decoupes": [
+          "à peindre : loup-souffle",
+          "decoupes/cochon.webp",
+          "decoupes/toit.webp",
+          "effets/nuage.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu cherches la maison.",
+          "vers": "fin-salle"
+        },
+        {
+          "texte": "Tu fais une autre maison avec tes amis.",
+          "vers": "fin-portes"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "code": "pluie",
+      "titre": "Plic, ploc !",
+      "heure": "après-midi",
+      "texte": [
+        "Plic, ploc ! La pluie tombe. Le loup vient sous ton parapluie, et Gobi aussi.",
+        "Puis le vent tire, il tire... et tes pieds ne touchent plus l’herbe !",
+        "« On monte ! dit Gobi. Un vrai parapluie ne fait pas ça ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/clairiere-lianes.png",
+        "voile": "pluie",
+        "decoupes": [
+          "decoupes/toit.webp",
+          "decoupes/parapluie.webp",
+          "à peindre : loup-peur",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu pars dans le ciel avec le parapluie.",
+          "vers": "fin-bateau"
+        },
+        {
+          "texte": "Tu fermes vite le parapluie.",
+          "vers": "fin-soupe"
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "code": "ensemble",
+      "titre": "Tout le monde souffle",
+      "heure": "après-midi",
+      "texte": [
+        "Tu souffles, les trois cochons soufflent, et Gobi fait des bulles !",
+        "« Mais, les cochons, c’est votre maison ! » dit le loup.",
+        "Il rit, il rit, il rit... FFFOU ! Le gros nuage gris part très loin.",
+        "« Mon souffle était derrière mon rire ! » dit-il."
+      ],
+      "image": {
+        "decor": "decors/exercices/clairiere-lianes.png",
+        "decoupes": [
+          "decoupes/toit.webp",
+          "decoupes/cochon.webp",
+          "à peindre : loup-souffle",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Tu joues avec tes amis.",
+          "vers": "reve"
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "code": "reve",
+      "titre": "Le rêve du loup",
+      "heure": "après-midi",
+      "texte": [
+        {
+          "si": "bougies",
+          "t": "La fête est finie, et le soir arrive."
+        },
+        {
+          "si": "rire",
+          "t": "Le jeu est fini, et le soir arrive."
+        },
+        "« On lit des histoires de loup partout, dit le loup. Mais moi, personne ne me lit d’histoire. »",
+        "Gobi te regarde : « Ce soir, le loup de l’histoire, c’est moi ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-souche.png",
+        "voile": "soir",
+        "decoupes": [
+          "à peindre : loup-peur",
+          "gobi/stades/stade-10.webp"
+        ]
+      },
+      "choix": [
+        {
+          "texte": "Ce soir, tu lis pour le loup.",
+          "vers": "fin-lire"
+        },
+        {
+          "texte": "Ce soir, Gobi fait le loup.",
+          "vers": "fin-gobi"
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "code": "fin-portes",
+      "titre": "Les deux portes",
+      "heure": "après-midi",
+      "heureFin": "soir",
+      "arrive": [
+        "bulle"
+      ],
+      "texte": [
+        "Le soir, la maison est finie : une petite porte pour les cochons, une grande porte pour le loup.",
+        "Tu sors du livre, et la page tourne !",
+        "« Il était une fois trois cochons, un loup et une maison... » lit Bulle.",
+        "« Ce n’est plus la même histoire, dit-elle. Elle est encore plus belle ! »"
+      ],
+      "image": {
+        "decor": "decors/exercices/clairiere-lianes.png",
+        "voile": "soir",
+        "decoupes": [
+          "decoupes/toit.webp",
+          "decoupes/porte.webp",
+          "decoupes/cochon.webp",
+          "à peindre : loup-souffle"
+        ]
+      },
+      "fin": {
+        "nom": "La maison aux deux portes",
+        "genre": "tendre"
+      }
+    },
+    {
+      "numero": 13,
+      "code": "fin-salle",
+      "titre": "Chez Bulle",
+      "heure": "après-midi",
+      "heureFin": "soir",
+      "arrive": [
+        "bulle"
+      ],
+      "texte": [
+        "Pas de maison dans la forêt ! Tu sors du livre avec tes amis... et la maison est là, chez Bulle !",
+        "« Elle est sortie du livre ! » dit Bulle.",
+        "Ce soir, on ne lit pas l’histoire : on la joue, avec le loup et les trois cochons !",
+        "Et il y a de la soupe pour toute la Cité !"
+      ],
+      "image": {
+        "decor": "decors/exercices/cite-rayonnages.png",
+        "voile": "soir",
+        "decoupes": [
+          "decoupes/toit.webp",
+          "decoupes/cochon.webp",
+          "à peindre : loup-souffle",
+          "compagnons/bulle.png"
+        ]
+      },
+      "fin": {
+        "nom": "Une maison chez Bulle",
+        "genre": "surprise"
+      }
+    },
+    {
+      "numero": 14,
+      "code": "fin-soupe",
+      "titre": "Entre, il pleut !",
+      "heure": "après-midi",
+      "heureFin": "soir",
+      "arrive": [
+        "bulle"
+      ],
+      "texte": [
+        "Hop, tu es dans l’herbe, et un cochon ouvre la porte : « Entre, loup, il pleut ! »",
+        "La soupe est trop chaude, alors le loup souffle : FFFOU ! Il y a de la soupe sur tous les murs !",
+        "Le soir, tu es avec Bulle, et la page tourne.",
+        "Sur le dessin, il y a trois cochons, un loup... et ton parapluie."
+      ],
+      "image": {
+        "decor": "decors/exercices/foret-buee.png",
+        "decoupes": [
+          "decoupes/bol.webp",
+          "decoupes/cochon.webp",
+          "à peindre : loup-souffle",
+          "decoupes/parapluie.webp"
+        ]
+      },
+      "fin": {
+        "nom": "Trop chaude, la soupe !",
+        "genre": "drôle"
+      }
+    },
+    {
+      "numero": 15,
+      "code": "fin-bateau",
+      "titre": "Tout en haut",
+      "heure": "après-midi",
+      "heureFin": "soir",
+      "arrive": [
+        "rat",
+        "bulle"
+      ],
+      "texte": [
+        "En bas, tu vois un château, un chat avec des bottes... et hop, te voilà sur un bateau !",
+        "« Plus de vent ! » dit un rat.",
+        "Alors le loup souffle, FFFOU, et le bateau part !",
+        "Le soir, la page tourne : un loup est en mer, et trois cochons sont derrière, dans un bol !",
+        "« Drôle d’histoire ! Vite, la suite ! » dit Bulle."
+      ],
+      "image": {
+        "decor": "decors/exercices/marais-coquillages.png",
+        "decoupes": [
+          "decoupes/bateau.webp",
+          "decoupes/rat.webp",
+          "à peindre : loup-souffle",
+          "decoupes/parapluie.webp",
+          "decoupes/cochon.webp",
+          "decoupes/bol.webp"
+        ]
+      },
+      "fin": {
+        "nom": "Le loup part en mer",
+        "genre": "surprise"
+      }
+    },
+    {
+      "numero": 16,
+      "code": "fin-lire",
+      "titre": "C’est toi qui lis",
+      "heure": "soir",
+      "arrive": [
+        "bulle"
+      ],
+      "texte": [
+        "Le soir, la page tourne, et Bulle te donne le livre : c’est toi qui lis !",
+        "Dans sa page, le loup écoute. Puis il souffle, et tu as du vent dans les cheveux !",
+        {
+          "si": "chapeau",
+          "t": "Derrière un arbre du dessin, le loup au chapeau écoute aussi."
+        },
+        "À la fin, le loup fait un petit signe de la patte, juste pour toi."
+      ],
+      "image": {
+        "decor": "decors/exercices/cite-theatre-ombres.png",
+        "decoupes": [
+          "à peindre : loup-souffle",
+          "compagnons/bulle.png"
+        ]
+      },
+      "fin": {
+        "nom": "Une histoire pour le loup",
+        "genre": "tendre"
+      }
+    },
+    {
+      "numero": 17,
+      "code": "fin-gobi",
+      "titre": "Le grand méchant Gobi",
+      "heure": "soir",
+      "arrive": [
+        "bulle"
+      ],
+      "texte": [
+        "Le soir, Bulle lit, et Gobi est dans la page, avec deux oreilles en papier.",
+        "« Hou ! Je suis le grand méchant Gobi ! »",
+        {
+          "si": "chapeau",
+          "t": "Derrière toi, le loup au chapeau mange du gâteau."
+        },
+        "Toute la Cité rit, mais à côté de toi, le loup cherche ta main.",
+        "« J’ai un peu peur, dit-il tout bas. Et après ? »"
+      ],
+      "image": {
+        "decor": "decors/exercices/cite-theatre-ombres.png",
+        "decoupes": [
+          "gobi/stades/stade-10.webp",
+          "à peindre : loup-peur",
+          "compagnons/bulle.png"
+        ]
+      },
+      "fin": {
+        "nom": "Le loup a peur du loup",
+        "genre": "drôle"
+      }
+    },
+    {
+      "numero": 18,
+      "code": "fin-gateau",
+      "titre": "Les loups ont faim",
+      "heure": "après-midi",
+      "heureFin": "soir",
+      "part": [
+        "ours"
+      ],
+      "arrive": [
+        "cochons",
+        "bulle"
+      ],
+      "texte": [
+        "Le soir, tu sors du livre, et la page tourne ! Bulle lit :",
+        {
+          "si": "chapeau",
+          "t": "« Les deux loups entrent chez les trois cochons."
+        },
+        "Ils ont très, très faim, alors ils mangent... »",
+        "Dans la Cité, plus personne ne bouge.",
+        "« Du gâteau ! » dit Bulle, et tout le monde rit."
+      ],
+      "image": {
+        "decor": "decors/exercices/cite-theatre-ombres.png",
+        "decoupes": [
+          "à peindre : loup-souffle",
+          "à peindre : loup-chapeau",
+          "decoupes/cochon.webp",
+          "decoupes/gateau-fete.webp",
+          "compagnons/bulle.png"
+        ]
+      },
+      "fin": {
+        "nom": "Les loups ont très faim",
+        "genre": "drôle"
+      }
+    }
+  ]
+}

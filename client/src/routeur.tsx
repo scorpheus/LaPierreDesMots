@@ -14,9 +14,10 @@ import {
 } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CodeEcran, IdNoeud, Profil } from '@pierre/partage';
+import type { CodeChemin } from '@pierre/partage/mathematiques';
 import { LANCEMENT_PARENT } from '@pierre/partage/parent';
 import type { EntreeGalerie, OptionsLancement, RapportReinitialisation } from '@pierre/partage/parent';
-import { jetonParentPose, lirePaquetNoeud, lireProfil, listerProfils, marquerOuvertureVue } from './api/client.js';
+import { fermerZoneParent, jetonParentPose, lirePaquetNoeud, lireProfil, listerProfils, marquerOuvertureVue } from './api/client.js';
 import {
   EcranCampement, EcranCarte, EcranCodeParent, EcranCoffre, EcranOuverture, EcranRecompense, EcranReglagesLecture, prechargerEcrans
 } from './ecrans/ecrans-differes.js';
@@ -29,6 +30,7 @@ import { suivreLesEclats } from './monde/carte/memoire-carte.js';
 
 const chargerEcranChevalet = async () => import('./ecrans/EcranChevalet.js');
 const EcranChevalet = lazy(async () => ({ default: (await chargerEcranChevalet()).EcranChevalet }));
+const EcranLivre = lazy(async () => ({ default: (await import('./livre/EcranLivre.js')).EcranLivre }));
 const EcranCuisine = lazy(async () => ({ default: (await import('./cuisine/EcranCuisine.js')).EcranCuisine }));
 const EcranJardin = lazy(async () => ({ default: (await import('./jardin/EcranJardin.js')).EcranJardin }));
 
@@ -87,6 +89,7 @@ function estHoteLocal(): boolean {
  * littéral dans chaque `navigate` : c'est la table des routes que le contrat demande.
  */
 export const CHEMINS = {
+  livre: '/livre',
   debugRecompenses: '/debug/recompenses',
   debugExercice: '/debug/exercice',
   campement: '/campement',
@@ -194,6 +197,7 @@ function HoteCarte(): ReactElement {
       surVoirOuverture={() => {
         void naviguer({ to: CHEMINS.ouverture });
       }}
+      surOuvrirLivre={() => { void naviguer({ to: CHEMINS.livre }); }}
     />
   );
 }
@@ -303,6 +307,16 @@ function HoteCuisine(): ReactElement {
   </Suspense>;
 }
 
+/** Le livre des histoires s'ouvre depuis la carte, à côté de la Pierre. */
+function HoteLivre(): ReactElement {
+  const naviguer = useNavigate();
+  const profil = useEtatJeu((etat) => etat.profil);
+  if (profil === null) return <RacineOuProfils />;
+  return <Suspense fallback={<EcranChargement />}>
+    <EcranLivre key={String(profil.id)} profil={profil} surRetour={() => { void naviguer({ to: CHEMIN_PAR_ECRAN.carte }); }} />
+  </Suspense>;
+}
+
 /** Le jardin garde le joueur de la session ; les graines se gagnent sur la carte. */
 function HoteJardin(): ReactElement {
   const naviguer = useNavigate();
@@ -366,10 +380,12 @@ function HoteCodeParent(): ReactElement {
 /** Le parent choisit un profil local à sa zone, sans démarrer une partie enfant. */
 function ChoixProfilParent({
   surChoix,
-  surRetour
+  surRetour,
+  retour = 'Retour au jeu'
 }: {
   readonly surChoix: (profil: Profil) => void;
   readonly surRetour: () => void;
+  readonly retour?: string;
 }): ReactElement {
   const profils = useQuery({ queryKey: ['profils'], queryFn: listerProfils, staleTime: 0 });
   const liste = profils.data ?? [];
@@ -421,7 +437,7 @@ function ChoixProfilParent({
       {/* La sortie existe TOUJOURS — chargement, erreur, liste vide comprises : c'est la
           seule façon qu'aucune de ces trois branches ne devienne une impasse à son tour. */}
       <button type="button" className="cible cible-secondaire" onClick={surRetour}>
-        Retour au jeu
+        {retour}
       </button>
     </main>
   );
@@ -434,6 +450,9 @@ interface ContexteZoneParent {
   readonly visiteEnCours: boolean;
   readonly demarrerVisite: () => void;
   readonly terminerVisite: () => void;
+  /** Le chemin de maths demandé par le parent, ouvert une fois. */
+  readonly cheminDemande: CodeChemin | null;
+  readonly demanderChemin: (chemin: CodeChemin | null) => void;
 }
 
 const ContexteZoneParentReact = createContext<ContexteZoneParent | null>(null);
@@ -449,6 +468,7 @@ function useZoneParent(): ContexteZoneParent {
 function FournisseurZoneParent({ children }: { readonly children: ReactNode }): ReactElement {
   const [profilSuivi, fixerProfilSuivi] = useState<Profil | null>(null);
   const [visiteEnCours, fixerVisiteEnCours] = useState(false);
+  const [cheminDemande, demanderChemin] = useState<CodeChemin | null>(null);
 
   const valeur = useMemo<ContexteZoneParent>(
     () => ({
@@ -460,9 +480,11 @@ function FournisseurZoneParent({ children }: { readonly children: ReactNode }): 
       },
       terminerVisite: () => {
         fixerVisiteEnCours(false);
-      }
+      },
+      cheminDemande,
+      demanderChemin
     }),
-    [profilSuivi, visiteEnCours]
+    [profilSuivi, visiteEnCours, cheminDemande]
   );
 
   return (
@@ -477,8 +499,9 @@ function HoteDashboard(): ReactElement {
   // Le profil suivi par le PARENT. Distinct de celui du jeu, et volontairement : la zone
   // parent « n'emprunte ni le magasin de session, ni les écrans de jeu » (`EcranDashboard`).
   // PARTAGÉ entre les hôtes via `FournisseurZoneParent` — voir l'en-tête ci-dessus.
-  const { profilSuivi, fixerProfilSuivi } = useZoneParent();
+  const { profilSuivi, fixerProfilSuivi, demanderChemin } = useZoneParent();
   const profil = profilDeSession ?? profilSuivi;
+  const [changement, fixerChangement] = useState(false);
   const [relecture, fixerRelecture] = useState<{
     id: Profil['id']; session: boolean; portee: RapportReinitialisation['portee'];
     generationLectureAvant: number; generationMathsAvant: number; erreur: string | null;
@@ -536,20 +559,28 @@ function HoteDashboard(): ReactElement {
     void naviguer({ to: CHEMIN_PAR_ECRAN.profils });
   };
 
-  /** Le lancement parent installe le profil de session et préserve ses options non journalisées. */
-  const lancerUnExercice = (entree: EntreeGalerie, options: OptionsLancement): void => {
-    if (entree.noeud == null) {
-      return;
-    }
-    if (profilDeSession === null && profilSuivi !== null) {
-      magasin.getState().choisirProfil(profilSuivi);
-    }
-    const profilDuDepart = magasin.getState().profil;
-    if (profilDuDepart === null) return;
-    void lirePaquetNoeud(entree.noeud).then((paquet) => {
-      if (magasin.getState().profil !== profilDuDepart) return;
-      magasin.getState().demarrerNoeud(paquet, options);
-    });
+  /** L'enfant va jouer pour de vrai : sa partie s'ouvre, et la page des parents se referme derrière elle. */
+  const ouvrirLaPartie = async (depart: () => void): Promise<void> => {
+    if (profil === null) return;
+    if (magasin.getState().profil?.id !== profil.id) await magasin.getState().chargerProfilEtReprise(profil);
+    if (!monte.current) return;
+    depart();
+    fermerZoneParent();
+  };
+  const jouer = async (noeud: IdNoeud): Promise<void> => {
+    const paquet = await lirePaquetNoeud(noeud);
+    await ouvrirLaPartie(() => { magasin.getState().demarrerNoeud(paquet); });
+  };
+  const jouerMaths = (chemin: CodeChemin): Promise<void> =>
+    ouvrirLaPartie(() => { demanderChemin(chemin); magasin.getState().naviguer('mathematiques'); });
+
+  const changerPour = (choisi: Profil): void => {
+    fixerChangement(false);
+    fixerProfilSuivi(choisi);
+    if (profilDeSession === null || profilDeSession.id === choisi.id) return;
+    // La partie ouverte se range d'abord, puis on revient à la page des parents.
+    magasin.getState().quitterProfil();
+    void naviguer({ to: CHEMINS.parentDashboard });
   };
 
   if (relecture !== null) {
@@ -568,20 +599,26 @@ function HoteDashboard(): ReactElement {
   if (profil === null) {
     return <ChoixProfilParent surChoix={fixerProfilSuivi} surRetour={rendreLaMainAuJeu} />;
   }
+  if (changement) {
+    return <ChoixProfilParent surChoix={changerPour} surRetour={() => { fixerChangement(false); }} retour="Retour" />;
+  }
 
   return (
     <>
     <EcranDashboard
       profil={profil.id}
       prenom={profil.prenom}
+      joueur={profil}
       surSortie={rendreLaMainAuJeu}
+      surChangerEnfant={() => { fixerChangement(true); }}
+      surJouer={jouer}
+      surJouerMaths={jouerMaths}
       surGaleriePleinEcran={() => {
         void naviguer({ to: CHEMINS.parentGalerie });
       }}
       surAllerVisite={() => {
         void naviguer({ to: CHEMINS.parentVisite });
       }}
-      surLancerExercice={lancerUnExercice}
       surProfilReinitialise={apresReinitialisation}
       surProfilSupprime={() => {
         fixerProfilSuivi(null);
@@ -615,6 +652,7 @@ function HoteDashboard(): ReactElement {
  */
 function HoteGalerieParent(): ReactElement {
   const naviguer = useNavigate();
+  const magasin = useMagasin();
   const profilDeSession = useEtatJeu((etat) => etat.profil);
   // PARTAGÉ avec `HoteDashboard` et `HoteVisiteDesEcrans` — voir `FournisseurZoneParent`.
   const { profilSuivi, fixerProfilSuivi } = useZoneParent();
@@ -635,7 +673,16 @@ function HoteGalerieParent(): ReactElement {
     );
   }
 
-  return <EcranGalerieParent profil={profil.id} surRetour={retourAuSuivi} />;
+  /** Un essai du parent : les options reçues empêchent toute écriture dans le journal. */
+  const lancer = (entree: EntreeGalerie, options: OptionsLancement): void => {
+    if (entree.noeud == null) return;
+    if (profilDeSession === null) magasin.getState().choisirProfil(profil);
+    void lirePaquetNoeud(entree.noeud).then((paquet) => {
+      if (magasin.getState().profil?.id === profil.id) magasin.getState().demarrerNoeud(paquet, options);
+    });
+  };
+
+  return <EcranGalerieParent profil={profil.id} surRetour={retourAuSuivi} surLancer={lancer} />;
 }
 
 /** La visite garde son profil local et délègue les chemins à cet hôte. */
@@ -801,8 +848,11 @@ function BandeauRetourVisite(): ReactElement | null {
 function HoteMathematiques(): ReactElement {
   const magasin = useMagasin();
   const profil = useEtatJeu((etat) => etat.profil);
+  const { cheminDemande, demanderChemin } = useZoneParent();
+  const [depart] = useState(cheminDemande);
+  useEffect(() => { demanderChemin(null); }, [demanderChemin]);
   if (profil === null) return <RacineOuProfils />;
-  return <Suspense fallback={<EcranChargement />}><ParcoursChemins key={String(profil.id)} profil={profil}
+  return <Suspense fallback={<EcranChargement />}><ParcoursChemins key={String(profil.id)} profil={profil} depart={depart}
     surRetour={() => { magasin.getState().naviguer('carte'); }} /></Suspense>;
 }
 
@@ -847,6 +897,11 @@ function construireRouteur() {
       getParentRoute: () => routeRacine,
       path: CHEMINS.cuisine,
       component: HoteCuisine
+    }),
+    createRoute({
+      getParentRoute: () => routeRacine,
+      path: CHEMINS.livre,
+      component: HoteLivre
     }),
     createRoute({
       getParentRoute: () => routeRacine,

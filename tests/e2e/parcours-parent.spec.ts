@@ -133,6 +133,11 @@ test.describe('l’écran du dashboard', () => {
 
     await expect(page.locator('[data-parent="dashboard"]')).toBeVisible();
 
+    // Les données complètes sont repliées dans « Réglages » (T108).
+    await page.locator('[data-onglet-parent="reglages"]').click();
+    await page.locator('[data-repli="donnees"] > summary').click();
+    await expect(page.locator('[data-indicateur="confusions"]')).toBeVisible();
+
     // D23 : chaque ligne du top porte UN axe, pris dans un vocabulaire fermé de deux valeurs.
     const lignes = page.locator('[data-confusion-axe]');
     const nb = await lignes.count();

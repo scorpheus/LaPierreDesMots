@@ -26,6 +26,8 @@ type Vue =
 export interface ProprietesParcoursChemins {
   readonly profil: Profil;
   readonly surRetour: () => void;
+  /** Un chemin demandé depuis la page des parents ; sinon, la vallée. */
+  readonly depart?: CodeChemin | null;
   readonly apiMaths?: Pick<PortApiMaths, 'lireChemins' | 'finirPierre'>;
   readonly chargerStade?: (profilId: Profil['id']) => Promise<CodeStadeGobi>;
 }
@@ -42,12 +44,12 @@ const feterLeChemin = (avant: EtatChemins, apres: EtatChemins, chemin: CodeChemi
   (prochainePierre(apres.pierres, chemin) === null && prochainePierre(avant.pierres, chemin) !== null)
   || (aToutesLesEtoiles(apres.pierres, chemin) && !aToutesLesEtoiles(avant.pierres, chemin));
 
-export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques, chargerStade = stadeDuMonde }: ProprietesParcoursChemins): ReactElement {
+export function ParcoursChemins({ profil, surRetour, depart = null, apiMaths = apiMathematiques, chargerStade = stadeDuMonde }: ProprietesParcoursChemins): ReactElement {
   const services = useServices();
   const profilId = String(profil.id);
   const [etat, fixerEtat] = useState<EtatChemins | null>(null);
-  const [vue, fixerVue] = useState<Vue>({ nom: 'vallee' });
-  const [dernier, fixerDernier] = useState<CodeChemin>('riviere');
+  const [vue, fixerVue] = useState<Vue>(depart === null ? { nom: 'vallee' } : { nom: 'chemin', chemin: depart });
+  const [dernier, fixerDernier] = useState<CodeChemin>(depart ?? 'riviere');
   const [stade, fixerStade] = useState<CodeStadeGobi>('oeuf');
   const [probleme, fixerProbleme] = useState<'lecture' | 'ecriture' | null>(null);
   /** Les pierres finies pas encore inscrites, dans l'ordre : la deuxième n'existe qu'après la première. */
@@ -55,6 +57,7 @@ export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques
   const envoi = useRef(false);
   const ordre = useRef(0);
   const tours = useRef(0);
+  const debutMs = useRef(0);
 
   const lire = useCallback(async (): Promise<void> => {
     try {
@@ -93,7 +96,8 @@ export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques
     if (etat === null) return;
     const etoiles = etoilesChemin(partie);
     ordre.current += 1;
-    attente.current.push({ profilId, generationMaths: etat.generationMaths, chemin, rang, erreurs: partie.erreurs, aideUtilisee: partie.aideUtilisee,
+    const dureeMs = Math.max(0, Math.round(services.horloge.maintenantMs() - debutMs.current));
+    attente.current.push({ dureeMs, profilId, generationMaths: etat.generationMaths, chemin, rang, erreurs: partie.erreurs, aideUtilisee: partie.aideUtilisee,
       cleGeste: `chemin:${profilId}:${chemin}:${String(rang)}:${String(ordre.current)}:${String(services.horloge.maintenant())}` });
     const apres = avecPierre(etat, chemin, rang, etoiles);
     fixerEtat(apres);
@@ -111,6 +115,7 @@ export function ParcoursChemins({ profil, surRetour, apiMaths = apiMathematiques
   /** La première fois, les calculs du chemin ; une pierre déjà finie se rejoue avec d'autres nombres. */
   const jouerPierre = (chemin: CodeChemin, rang: number): void => {
     tours.current += 1;
+    debutMs.current = services.horloge.maintenantMs();
     fixerVue({ nom: 'pierre', chemin, rang, tour: tours.current,
       pierre: etoilesDePierre(etat?.pierres ?? [], chemin, rang) > 0 ? retirerPierre(chemin, rang, services.alea) : undefined });
   };

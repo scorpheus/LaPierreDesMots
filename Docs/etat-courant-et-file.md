@@ -35,10 +35,18 @@ les premières mesures.
 - [x] un écran qui n'arrive pas (coupure) reste derrière « La Pierre s'allume… », puis la page se recharge dès que le site répond :
   Chromium garde l'échec d'un fichier tant que la page vit. La récompense voyage avec l'exercice (`partie.ts`), elle enregistre la réussite ;
 - [x] non retenu : couper la feuille de style par écran. Elle ne retient plus l'affichage, et l'ordre des règles changerait ;
-- [~] vérification complète, puis publication et envoi, accord du 31 déc. (« Fais toutes les améliorations possibles et puis après tu envoies ») ;
+- [x] publié en direct le 31 décembre : version `f3e8e816fcdb1a8f` (optimisation), puis `f4e06cf1b5b22393`, source `1b5bd1b` (les 32 images, T102) ;
+- [~] envoi de `main` : vérification complète de `1b66dde` rouge, quatre cas. Deux délais dépassés sur machine surchargée, rejoués verts ;
+  deux de l'explorateur, qui n'attendait pas les sept écrans chargés à part, corrigé (`tests/modele/explorateur.tsx`) ;
+- [ ] trois captures de référence de la carte à refaire avec l'accord du parent : elles montrent l'ancien paysage, l'envoi attend cela ;
 - [~] designs rendus, à décider par le parent, aucun code : mots croisés en français (T105), espace d'anglais (T106) ;
-- [~] le livre dont l'enfant est le héros, idée retenue par le parent (T107) : bible et premières histoires écrites, puis relues par un autre agent ;
-- [ ] ensuite, lecture par le parent, images manquantes, puis code.
+- [x] livre dont l'enfant est le héros (T107) : deux histoires écrites, relues par un autre agent, corrigées, page privée à lire (`bac-a-sable/livre-heros-2026-12-31/`) ;
+- [x] livre (T107) : six histoires de trois niveaux, relues par un second agent, puis par le chef de chantier à la demande du parent
+  (« vérifie que c'est bon pour un enfant de 7 ans ») ; codé dans le jeu, contrat : [le livre des histoires](livre-des-histoires-2026-12-31.md) ;
+- [x] page des parents (T108) : maquette validée (« Je valide, la page des parents, elle est trop bien »), codée ;
+- [ ] 28 images du livre à peindre par le parent (51 dessins, page privée des images) ; le jeu montre les dessins au trait en attendant ;
+- [ ] à décider par le parent : la craie et le marteau dans la grotte de « Boum, boum » ; la première lecture par son enfant dira le reste ;
+- [ ] révisions espacées : elles sont rangées par étape (« c1 »), la même dans tous les exercices, et ne savent donc pas redonner le bon mot.
 
 **30 décembre (soir) — la cuisine du campement et les panneaux « C'est quoi ? » (T97, T98).** Contrat et preuves :
 [la cuisine et les explications](cuisine-construction-2026-12-30.md). Publication directe demandée par le parent

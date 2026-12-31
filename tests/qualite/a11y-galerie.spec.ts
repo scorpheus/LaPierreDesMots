@@ -78,7 +78,8 @@ async function ouvrirLaGalerie(page: Page): Promise<void> {
   }
   await page.locator('[data-valider="code-parent"]').click();
   await expect(page.locator('[data-parent="dashboard"]')).toBeVisible();
-  await page.locator('[data-onglet-parent="galerie"]').click();
+  await page.locator('[data-onglet-parent="essayer"]').click();
+  await page.locator('[data-vers="galerie-parent"]').click();
   await expect(page.locator('[data-indicateur="galerie"]')).toBeVisible();
 }
 
@@ -163,6 +164,8 @@ test.describe('R16 — la galerie se manipule avec le pouce', () => {
    */
   test('les onglets de la zone parent aussi', async ({ page }) => {
     await ouvrirLaGalerie(page);
+    await page.locator('[data-galerie-retour="oui"]').click();
+    await expect(page.locator('[data-parent="dashboard"]')).toBeVisible();
 
     const onglets = page.locator('[data-onglet-parent]');
     const nb = await onglets.count();
@@ -170,10 +173,11 @@ test.describe('R16 — la galerie se manipule avec le pouce', () => {
       elements.map((element) => element.getAttribute('data-onglet-parent') ?? '?')
     );
     expect(codes, 'les onglets déclarés par EcranDashboard').toEqual([
-      'suivi',
+      'semaine',
+      'francais',
       'maths',
-      'galerie',
-      'profil'
+      'essayer',
+      'reglages'
     ]);
 
     const tropPetits: string[] = [];

@@ -1171,6 +1171,17 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
     },
   },
   {
+    // Le livre des histoires, à côté de la Pierre.
+    nom: 'livre',
+    attendu: 'livre',
+    aller: async (page) => {
+      await preparer(page);
+      await choisirLeProfil(page);
+      await page.locator('[data-destination="livre"] button').click();
+      await expect(page.locator('[data-histoire]').first()).toBeVisible();
+    },
+  },
+  {
     // La cuisine du campement. Le panier ne répond qu'une fois son état lu.
     nom: 'cuisine',
     attendu: 'cuisine',
@@ -1214,7 +1225,7 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
       await preparer(page);
       await ouvrirLaZoneParent(page);
       await expect(page.locator('[data-ecran="dashboard"]')).toBeVisible();
-      await page.locator('[data-onglet-parent="galerie"]').click();
+      await page.locator('[data-onglet-parent="essayer"]').click();
       await page.locator('[data-vers="galerie-parent"]').click();
     },
   },
@@ -1238,7 +1249,7 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
    * ── LE CHEMIN, ET IL EST CELUI DU PÈRE ───────────────────────────────────────────────────
    *
    *     accueil → « Espace des parents » → code à 4 chiffres → « Entrer »
-   *            → suivi (dashboard) → « Visite des écrans » (en-tête)
+   *            → page des parents → « Essayer » → « Les moments du jeu »
    *
    * On passe par `ouvrirLaZoneParent`, comme les trois autres recettes parent : elle porte le
    * diagnostic du verrou de 15 minutes et l'attente de la bascule du pavé. Rien n'est injecté —
@@ -1259,9 +1270,9 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
     aller: async (page) => {
       await preparer(page);
       await ouvrirLaZoneParent(page);
-      // On attend l'ÉTAT « le dashboard est monté », jamais un délai : le bouton de la visite
-      // vit dans son en-tête, et `ouvrirLaZoneParent` rend la main dès la validation du code.
+      // On attend l'ÉTAT « la page des parents est montée », jamais un délai : `ouvrirLaZoneParent` rend la main dès la validation du code.
       await expect(page.locator('[data-ecran="dashboard"]')).toBeVisible();
+      await page.locator('[data-onglet-parent="essayer"]').click();
       await page.locator('[data-vers="visite-parent"]').click();
       // La coque de visite précède le catalogue chargé. Le premier bouton de lancement
       // atteste que recherche, filtres et exercices appartiennent tous au même inventaire.

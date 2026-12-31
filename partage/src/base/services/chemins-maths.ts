@@ -30,9 +30,10 @@ const entierPositif = (n: unknown): boolean => typeof n === 'number' && Number.i
 
 /** Inscrit une pierre finie. Réémettre la même clé rend le même état, sans seconde ligne. */
 export async function finirPierreMaths(base: Base, horloge: Horloge, demande: FinirPierre): Promise<EtatChemins> {
-  const { profilId, generationMaths, cleGeste, chemin, rang, erreurs, aideUtilisee } = demande;
+  const { profilId, generationMaths, cleGeste, chemin, rang, erreurs, aideUtilisee, dureeMs } = demande;
   if (typeof cleGeste !== 'string' || cleGeste.trim() === '' || !CODES_CHEMINS.includes(chemin) || !entierPositif(rang) ||
-      rang >= PIERRES_PAR_CHEMIN || !entierPositif(erreurs) || typeof aideUtilisee !== 'boolean') {
+      rang >= PIERRES_PAR_CHEMIN || !entierPositif(erreurs) || typeof aideUtilisee !== 'boolean' ||
+      (dureeMs !== undefined && !entierPositif(dureeMs))) {
     throw new ErreurMathematiques('requete-invalide', 'Cette pierre finie est mal décrite.');
   }
   return base.transaction(async (transaction) => {
@@ -53,10 +54,10 @@ export async function finirPierreMaths(base: Base, horloge: Horloge, demande: Fi
     }
     await transaction.lancer(
       `INSERT INTO pierres_chemins_maths
-       (profil_id, generation_maths, cle_geste, chemin, rang, erreurs, aide_utilisee, etoiles, termine_le)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       (profil_id, generation_maths, cle_geste, chemin, rang, erreurs, aide_utilisee, etoiles, termine_le, duree_ms)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [profilId, generationMaths, cleGeste, chemin, rang, erreurs, aideUtilisee ? 1 : 0,
-        etoilesChemin({ aideUtilisee, erreurs }), String(horloge.maintenant())]);
+        etoilesChemin({ aideUtilisee, erreurs }), String(horloge.maintenant()), dureeMs ?? null]);
     return { generationMaths, pierres: await pierresFinies(transaction, profilId, generationMaths) };
   });
 }

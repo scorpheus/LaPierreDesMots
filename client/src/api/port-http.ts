@@ -32,7 +32,8 @@ import type {
   OuvertureParent,
   PorteeReinitialisation,
   RapportReinitialisation,
-  RapportSuppressionProfil
+  RapportSuppressionProfil,
+  SuiviParent
 } from '@pierre/partage/parent';
 import { ENTETE_JETON_PARENT } from '@pierre/partage/parent';
 
@@ -118,6 +119,10 @@ export const portHttp: PortApi = {
   cuisine: {
     lireCuisine: (profil) => demander(`/api/cuisine?profilId=${encodeURIComponent(profil)}`),
     poserGesteCuisine: (commande) => demander('/api/cuisine', corpsJson(commande)),
+  },
+  livre: {
+    lireLivre: (profil) => demander(`/api/livre?profilId=${encodeURIComponent(profil)}`),
+    garderPage: (commande) => demander('/api/livre', corpsJson(commande)),
   },
   repriseLecture: {
     lire: (profil) => demander(cheminRepriseLecture(profil)),
@@ -245,6 +250,10 @@ export const portHttp: PortApi = {
     return demander<DashboardParent>(CHEMINS_API.parentDashboard(profil), {
       headers: entetesParent()
     });
+  },
+
+  lireSuiviParent(profil: IdProfil): Promise<SuiviParent> {
+    return demander<SuiviParent>(CHEMINS_API.parentSuivi(profil), { headers: entetesParent() });
   },
 
   async lireExportCsv(profil: IdProfil, code: CodeExport): Promise<string> {

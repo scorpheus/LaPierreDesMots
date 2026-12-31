@@ -36,6 +36,7 @@ vi.mock('@client/api/client', async (original) => ({
   reinitialiserProfilParent: api.reinitialiser, apercuReinitialisationProfil: api.apercu,
   lireEtatProfilParent: api.etatProfil, lirePaquetNoeud: api.paquet,
   lireDashboardParent: async () => ({ latences: [], confusions: [], couverture: [], relecture: [], confusionsEcartees: 0 }),
+  lireSuiviParent: (id: IdProfil) => lire(CHEMINS_API.parentSuivi(id)),
   lireGalerieParent: async () => ({ entrees: [], moteursParCompetence: {}, habillagesParMoteur: {} }),
   lireReglagesLecture: async () => ({}), reprendreTentativesEnAttente: async () => 0
 }));
@@ -135,7 +136,8 @@ function monter(session: boolean) {
   return { magasin, conservees };
 }
 async function confirmer(): Promise<void> {
-  fireEvent.click(await screen.findByRole('tab', { name: 'Le profil' }));
+  fireEvent.click(await screen.findByRole('tab', { name: 'Réglages' }));
+  fireEvent.click(screen.getByText('Recommencer ou effacer'));
   fireEvent.change(screen.getByLabelText(/retape le prénom/u), { target: { value: 'Alma' } });
   fireEvent.click(screen.getByRole('button', { name: /Effacer/u }));
   await waitFor(() => expect(api.lireProfil).toHaveBeenCalledWith(profil.id));
@@ -155,11 +157,11 @@ describe('réinitialiser puis rejouer avec le même profil sans recharger la pag
     if (!session) fireEvent.click(await screen.findByRole('button', { name: 'Voir le suivi de Alma' }));
     await confirmer();
     await screen.findByText('La remise à zéro est faite. On recharge le profil…');
-    expect(screen.queryByRole('tab', { name: 'Les exercices' })).toBeNull();
+    expect(screen.queryByRole('tab', { name: 'Essayer' })).toBeNull();
     expect(magasin.getState().profil).toBeNull();
     expect(magasin.getState().resume).toBeNull();
     await act(async () => { autoriserLecture(); });
-    await screen.findByRole('tab', { name: 'Les exercices' });
+    await screen.findByRole('tab', { name: 'Essayer' });
     expect(window.location.pathname).toBe('/parent/dashboard');
     expect(magasin.getState().resume).toBeNull();
     expect(magasin.getState().paquet).toBeNull();
@@ -171,7 +173,8 @@ describe('réinitialiser puis rejouer avec le même profil sans recharger la pag
     }
     expect(await lire(CHEMINS_API.progression(profil.id))).toEqual([]);
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Les exercices' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Essayer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Choisir un exercice' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Essayer l’école' }));
     await screen.findByTestId('activite');
     expect(magasin.getState().profil).toMatchObject({ id: profil.id, generationProgression: 1 });
@@ -203,12 +206,12 @@ describe('réinitialiser puis rejouer avec le même profil sans recharger la pag
     await confirmer();
     const reessayer = await screen.findByRole('button', { name: 'Recharger le profil' });
     expect(screen.getByRole('status').textContent).toContain('La remise à zéro est faite');
-    expect(screen.queryByRole('tab', { name: 'Les exercices' })).toBeNull();
+    expect(screen.queryByRole('tab', { name: 'Essayer' })).toBeNull();
     expect(magasin.getState().profil).toBeNull();
     expect(magasin.getState().resume).toBeNull();
     expect(await lire(CHEMINS_API.progression(profil.id))).toEqual([]);
     fireEvent.click(reessayer);
-    await screen.findByRole('tab', { name: 'Les exercices' });
+    await screen.findByRole('tab', { name: 'Essayer' });
     expect(api.reinitialiser).toHaveBeenCalledTimes(1);
     expect(magasin.getState().profil).toMatchObject({ id: profil.id, generationProgression: 1 });
   });

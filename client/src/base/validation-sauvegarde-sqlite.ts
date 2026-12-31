@@ -15,8 +15,10 @@ export class ErreurWorkerSqlite extends Error {
 
 // À relever avec toute nouvelle migration. Une sauvegarde d'une version antérieure connue sera
 // migrée au rechargement ; une version future est refusée pour ne jamais ouvrir un schéma inconnu.
-export const VERSION_SCHEMA_MAXIMA = 19; // 019 : la cuisine du campement (30 déc. 2026)
+export const VERSION_SCHEMA_MAXIMA = 21; // 021 : le livre dont l'enfant est le héros (31 déc. 2026)
 export const TABLES_REQUISES = [
+  { nom: 'fins_livre', depuis: 21 },
+  { nom: 'marque_pages_livre', depuis: 21 },
   { nom: 'gestes_cuisine', depuis: 19 },
   { nom: 'gestes_jardin', depuis: 17 },
   { nom: 'pierres_chemins_maths', depuis: 16 },

@@ -357,6 +357,16 @@ const DESCRIPTEURS: readonly Descripteur[] = [
     statutNominal: 200
   },
   {
+    methode: 'GET', motif: '/api/livre',
+    params: () => ({}), query: (c) => ({ profilId: c.profil }), statutNominal: 200
+  },
+  {
+    methode: 'POST', motif: '/api/livre',
+    params: () => ({}),
+    corps: (c) => ({ profilId: c.profil, histoire: 'marais-nuit', pas: ['0', '1-lampe'], fin: null }),
+    statutNominal: 200
+  },
+  {
     methode: 'GET', motif: '/api/cuisine',
     params: () => ({}), query: (c) => ({ profilId: c.profil }), statutNominal: 200
   },
@@ -453,6 +463,13 @@ const DESCRIPTEURS: readonly Descripteur[] = [
   {
     methode: 'GET',
     motif: '/api/parent/:profil/etat',
+    params: (c) => ({ profil: c.profil }),
+    entetes: (c) => ({ [ENTETE_JETON_PARENT]: c.jeton }),
+    statutNominal: 200
+  },
+  {
+    methode: 'GET',
+    motif: '/api/parent/:profil/suivi',
     params: (c) => ({ profil: c.profil }),
     entetes: (c) => ({ [ENTETE_JETON_PARENT]: c.jeton }),
     statutNominal: 200

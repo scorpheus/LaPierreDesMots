@@ -103,7 +103,8 @@ async function ouvrirLaGalerie(page: Page): Promise<void> {
   await preparer(page);
   await ouvrirLaZoneParent(page);
   await expect(page.locator('[data-ecran="dashboard"]')).toBeVisible();
-  await page.locator('[data-onglet-parent="galerie"]').click();
+  await page.locator('[data-onglet-parent="essayer"]').click();
+  await page.locator('[data-vers="galerie-parent"]').click();
   await expect(page.locator(`[data-galerie-lancer="${EXERCICE_COLORIE}"]`)).toBeVisible();
 }
 

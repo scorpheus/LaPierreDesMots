@@ -83,7 +83,7 @@ export function ReglagesParent({ surChangement }: ProprietesReglagesParent): Rea
   return (
     <section data-indicateur="reglages" style={{ display: 'grid', gap: '0.75rem' }}>
       <h2 className="titre" style={{ fontSize: '1.5rem', margin: 0 }}>
-        Réglages
+        Pendant le jeu
       </h2>
 
       <label style={{ display: 'grid', gap: '0.25rem' }}>
@@ -162,8 +162,7 @@ export function ReglagesParent({ surChangement }: ProprietesReglagesParent): Rea
       </p>
 
       <p style={{ margin: 0, color: 'var(--texte-secondaire)' }}>
-        Ces quatre réglages sont gardés sur cet appareil. La sauvegarde des données de jeu se
-        fait par les exports ci-dessus.
+        Ces quatre réglages sont gardés sur cet appareil.
       </p>
     </section>
   );

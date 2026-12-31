@@ -95,7 +95,8 @@ async function ouvrirLeSuivi(page: Page): Promise<void> {
 
 async function ouvrirLaGalerie(page: Page): Promise<void> {
   await ouvrirLeSuivi(page);
-  await page.locator('[data-onglet-parent="galerie"]').click();
+  await page.locator('[data-onglet-parent="essayer"]').click();
+  await page.locator('[data-vers="galerie-parent"]').click();
   await expect(page.locator('[data-indicateur="galerie"]')).toBeVisible();
 }
 
@@ -234,9 +235,9 @@ test.describe('la galerie d’exercices — D34', () => {
 
   test('AUCUN ÉTAT SANS ISSUE : on revient toujours au suivi, puis au jeu', async ({ page }) => {
     await ouvrirLaGalerie(page);
-    await page.locator('[data-onglet-parent="suivi"]').click();
-    await expect(page.locator('[data-indicateur="confusions"]')).toBeVisible();
-    await page.getByRole('button', { name: 'Fermer l’espace parent' }).click();
+    await page.locator('[data-galerie-retour="oui"]').click();
+    await expect(page.locator('[data-phrase-semaine="oui"]')).toBeVisible();
+    await page.locator('[data-fermer-parent="oui"]').click();
     await expect(page.locator('[data-ecran="profils"]')).toBeVisible();
   });
 });
@@ -250,7 +251,7 @@ test.describe('la galerie est invisible côté enfant — D34, propriété n° 3
     // L'écran des profils, puis la carte, puis le campement : les trois écrans que l'enfant
     // traverse. On compte les déclencheurs de galerie sur chacun — le compte doit valoir 0.
     const compter = async (): Promise<number> =>
-      (await page.locator('[data-indicateur="galerie"], [data-onglet-parent="galerie"]').count()) +
+      (await page.locator('[data-indicateur="galerie"], [data-vers="galerie-parent"]').count()) +
       (await page.locator('[data-galerie-lancer]').count());
 
     expect(await compter(), 'écran des profils').toBe(0);

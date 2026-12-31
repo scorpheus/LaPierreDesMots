@@ -35,6 +35,8 @@ export const PIERRE_CARTE = { centre: [596, 444], taille: [280, 190] } as const;
 /** Ses six creux peints, un par lieu, en points du dessin comptés depuis son centre. */
 export const CREUX_PIERRE: readonly (readonly [number, number])[] = [[-70, -48], [72, -48], [107, 0], [76, 46], [-72, 46], [-110, 0]];
 export const VALLEE_CARTE = [600, 178] as const;
+/** Le livre des histoires, posé contre la Pierre. */
+export const LIVRE_CARTE = [352, 436] as const;
 
 /** Ce qu'il faut savoir d'un lieu pour en parler et y partir. */
 export interface DestinationRegion {

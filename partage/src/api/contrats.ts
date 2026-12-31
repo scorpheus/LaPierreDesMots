@@ -195,6 +195,9 @@ export const CHEMINS_API = {
   /** N5 — le catalogue de la galerie parent (D34). */
   parentGalerie: (profil: IdProfil): string =>
     `/api/parent/${encodeURIComponent(profil)}/galerie`,
+  /** T108 — les faits de la page des parents, déjà calculés. */
+  parentSuivi: (profil: IdProfil): string =>
+    `/api/parent/${encodeURIComponent(profil)}/suivi`,
 
   // ── H2 — l'état réel d'un profil, et sa remise à zéro ──────────────────────────────────
   /**
@@ -251,6 +254,7 @@ export const CHEMINS_API = {
     parentEtat: '/api/parent/etat',
     parentDefinir: '/api/parent/definir',
     parentGalerie: '/api/parent/:profil/galerie',
+    parentSuivi: '/api/parent/:profil/suivi',
     // ── lot H2 ──────────────────────────────────────────────────────────────────────────
     parentEtatProfil: '/api/parent/:profil/etat',
     parentReinitialiser: '/api/parent/:profil/reinitialiser',

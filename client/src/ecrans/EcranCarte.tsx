@@ -33,6 +33,7 @@ export interface ProprietesEcranCarte {
   readonly surAllerCampement?: () => void;
   readonly surVoirOuverture?: () => void;
   readonly surAllerMaths?: () => void;
+  readonly surOuvrirLivre?: () => void;
 }
 
 type Depart =
@@ -41,7 +42,7 @@ type Depart =
 
 const lieuDe = (code: CodeRegion | null): LieuCarte | null => LIEUX_CARTE.find((lieu) => lieu.code === code) ?? null;
 
-export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths }: ProprietesEcranCarte = {}): ReactElement {
+export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths, surOuvrirLivre }: ProprietesEcranCarte = {}): ReactElement {
   const magasin = useMagasin();
   const services = useServices();
   const profil = useEtatJeu((etat) => etat.profil);
@@ -198,7 +199,8 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths 
       <h1 className="carte-titre">La carte du monde</h1>
       <CarteMonde regions={regions} memoire={memoire} choisie={choisie} stadeGobi={monde?.gobi.stade ?? null} eclatEnMain={eclatEnMain} eclatPose={eclatPose}
         entiere={entiere} surChoisir={choisir} surPierre={() => fixerPanneau('pierre')}
-        surAllerMaths={surAllerMaths === undefined ? undefined : () => quitter(surAllerMaths)} />
+        surAllerMaths={surAllerMaths === undefined ? undefined : () => quitter(surAllerMaths)}
+        surOuvrirLivre={surOuvrirLivre === undefined ? undefined : () => quitter(surOuvrirLivre)} />
       <header className="entete-carte">
         <button type="button" className="cible carte-bt carte-bt--petit" data-vers="campement" aria-label="Revenir au campement" onClick={() => quitter(surAllerCampement)}>
           <span aria-hidden="true" className="carte-bt__image" style={{ backgroundImage: `url("${urlAsset(imageBouton('campement'))}")` }} />
@@ -233,6 +235,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths 
         <div className="carte-feuille__rang">
           {/* La fin se revoit depuis la Pierre (décision du 4 sept. 2026) : fermer le jeu juste avant la perdait. */}
           {!entiere ? null : <button type="button" className="cible carte-bt carte-bt--or" data-revoir-fete="oui" onClick={() => fixerPanneau('fete')}>Revoir la fête</button>}
+          {surOuvrirLivre === undefined ? null : <button type="button" className="cible carte-bt" data-vers="livre" onClick={() => quitter(surOuvrirLivre)}>Ouvrir le livre</button>}
           {surVoirOuverture === undefined ? null : <button type="button" className="cible carte-bt" data-vers="ouverture" onClick={() => quitter(surVoirOuverture)}>Revoir l’histoire</button>}
           <button type="button" className="cible carte-bt" data-fermer-panneau="oui" onClick={() => fixerPanneau(null)}>Fermer</button>
         </div>

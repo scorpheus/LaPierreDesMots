@@ -82,6 +82,7 @@ export const TABLES_PAR_DOMAINE: Readonly<Record<string, 'lecture' | 'maths' | '
   progression_cascade: 'lecture', progression_region: 'lecture', compagnons: 'lecture',
   formes_gobi: 'lecture', stade_gobi: 'lecture', campement: 'lecture', points_visites: 'lecture',
   ouverture_vue: 'lecture', etagere_rang: 'lecture', reprises_lecture: 'lecture',
+  fins_livre: 'lecture', marque_pages_livre: 'lecture',
   reglages_lecture: 'reglages', essais_typographie: 'reglages',
   instances_maths: 'maths', actions_maths: 'maths', reprises_maths: 'maths',
   tentatives_maths: 'maths', progression_maths: 'maths', recompenses_maths: 'maths',
@@ -136,6 +137,7 @@ export function pertesDeLaPortee(portee: PorteeReinitialisation): readonly strin
     'la maîtrise mesurée de chaque compétence, et les révisions en attente',
     'la collection : formes de Gobi, compagnons ralliés, objets du campement',
     'le stade de Gobi, qui redevient celui du premier jour',
+    'le livre des histoires : les fins trouvées et les marque-pages',
     'le journal des tentatives — c’est lui qui fait foi, donc rien ne pourra être reconstruit'
   ];
   if (portee === 'lecture') {

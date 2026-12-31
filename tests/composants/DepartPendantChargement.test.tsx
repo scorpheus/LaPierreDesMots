@@ -109,7 +109,8 @@ it('un écran parent montre l’écran d’attente dès le tap, jamais l’ancie
   await taper('[data-valider="code-parent"]');
   await taper('[data-suivre-profil]');
   await waitFor(() => { expect(ecranAffiche()).toBe('dashboard'); }, { timeout: 60_000 });
-  await taper('button', 'Visite des écrans');
+  await taper('[data-onglet-parent="essayer"]');
+  await taper('[data-vers="visite-parent"]');
   await waitFor(() => { expect(ecranAffiche()).toBe('chargement'); });
   modules.visite.liberer();
   await waitFor(() => { expect(ecranAffiche()).toBe('visite-parent'); }, { timeout: 60_000 });
