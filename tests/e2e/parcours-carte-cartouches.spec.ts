@@ -1,5 +1,5 @@
 import { expect, test } from './invariants.js';
-import { choisirLeProfil, preparer } from './qa-outils.js';
+import { preparer, toutFini } from './qa-outils.js';
 
 /*
  * 18 déc. 2026, le parent sur la carte du monde : « le texte n'est pas à la bonne taille, par
@@ -18,7 +18,8 @@ for (const format of FORMATS) {
   test(`chaque lieu et son nom se lisent, sans chevauchement, en ${format.width}×${format.height}`, async ({ page }) => {
     await page.setViewportSize(format);
     await preparer(page);
-    await choisirLeProfil(page);
+    // La carte la plus pleine : les trois lieux qui arrivent plus tard y sont aussi.
+    await toutFini(page);
     await expect(page.locator('.carte-lieu[data-region]')).toHaveCount(6);
     await expect(page.locator('[data-vue-region]')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
@@ -55,8 +56,8 @@ for (const format of FORMATS) {
       };
     });
     expect(mesure.defauts).toEqual([]);
-    // Les six régions, la Vallée et le livre. Sur un téléphone, seul le lieu choisi dit son nom sur le dessin (T28) ; la fiche le redit.
-    expect(mesure.nomsVisibles).toBe(format.width < 600 ? 1 : 8);
+    // Les six régions, la Vallée, le livre, la Cabane et la Montgolfière. Sur un téléphone, seul le lieu choisi dit son nom sur le dessin (T28) ; la fiche le redit.
+    expect(mesure.nomsVisibles).toBe(format.width < 600 ? 1 : 10);
     expect(mesure.avancement, 'l’avancement se lit sans effort').toBeGreaterThanOrEqual(16);
     if (format.width >= 600) expect(mesure.plusPetitNom).toBeGreaterThanOrEqual(16);
   });

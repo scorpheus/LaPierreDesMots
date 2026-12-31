@@ -790,11 +790,16 @@ export async function poserLesEclats(page: Page, codes: readonly string[]): Prom
     await expect(page.locator(`[data-fete-eclat="${code}"]`)).toHaveCount(0);
   }
   await expect(page.locator('[data-fete-eclat]')).toHaveCount(0);
+  // Un lieu fini fait arriver la Cabane et le livre : leur fenêtre s'ouvre quand l'Éclat a fini son vol.
+  const dejaVus = await page.evaluate(() => Object.keys(localStorage).some((cle) => cle.startsWith('pierre.lieux-annonces.')));
+  if (!dejaVus) await expect(page.locator('[data-nouveau-lieu]')).toHaveCount(1);
+  await fermerLesNouveautes(page);
 }
 
 /** Toucher un lieu de la carte montre sa fiche (T70) ; son départ est dans cette fiche. */
 export async function ouvrirVueRegion(page: Page, region: string): Promise<Locator> {
   await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
+  await fermerLesNouveautes(page);
   const prise = page.locator(`[data-region="${region}"] button`);
   await expect(prise, `la carte doit offrir une prise pour ${region}`).toHaveCount(1);
   await prise.click();
@@ -856,13 +861,21 @@ export async function toutFini(page: Page): Promise<void> {
   await expect(page.locator('[data-ecran="campement"]')).toBeVisible();
   await page.evaluate(() => { (window as unknown as FenetreTest).__test.sauterAnimations(); });
   await page.locator('[data-ecran="campement"] [data-vers="carte"]').click();
-  await expect(page.locator('[data-ecran="carte"]')).toBeVisible();
+  await expect(page.locator('[data-destination="montgolfiere"] button')).toBeVisible();
   await fermerLesNouveautes(page);
 }
-/** Chaque lieu nouveau a sa petite fenêtre, une seule fois : « Plus tard », puis la suivante. */
-export async function fermerLesNouveautes(page: Page, codes: readonly string[] = ['cabane', 'livre', 'montgolfiere']): Promise<void> {
-  for (const code of codes) await page.locator(`[data-nouveau-lieu="${code}"] [data-fermer-panneau]`).click();
-  await expect(page.locator('[data-nouveau-lieu]')).toHaveCount(0);
+/**
+ * Chaque lieu nouveau a sa petite fenêtre, une seule fois par joueur : « Plus tard », puis la suivante. La fenêtre
+ * se dessine en même temps que les lieux : quand ils sont là, elle y est aussi, ou elle a déjà été vue.
+ */
+export async function fermerLesNouveautes(page: Page): Promise<void> {
+  await expect(page.locator('.carte-lieu[data-region]')).toHaveCount(6);
+  const fenetre = page.locator('[data-nouveau-lieu]');
+  while (await fenetre.count() > 0) {
+    const code = await fenetre.getAttribute('data-nouveau-lieu');
+    await fenetre.locator('[data-fermer-panneau]').click();
+    await expect(page.locator(`[data-nouveau-lieu="${code!}"]`)).toHaveCount(0);
+  }
 }
 
 async function revenirAuCampement(page: Page): Promise<void> {
@@ -1215,7 +1228,7 @@ export function recettesDEcrans(noeudsVisites: readonly NoeudLivre[] = noeudsLiv
     },
   },
   {
-    // Les leçons d'anglais, à droite de la Vallée.
+    // Les leçons d'anglais, à droite de la Clairière.
     nom: 'Montgolfière',
     attendu: 'anglais',
     aller: async (page) => {
