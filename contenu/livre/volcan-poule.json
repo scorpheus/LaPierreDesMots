@@ -3,9 +3,9 @@
  "niveau": 2,
  "sac": 3,
  "titre": "La poule du volcan",
- "accroche": "Ce matin, le volcan est froid, et le chocolat aussi. Tout en haut, quelqu’un travaille. Chut !",
+ "accroche": "Ce matin, le volcan est tout froid, et le chocolat aussi. Pourquoi ? Monte tout en haut avec Gobi, et va voir !",
  "lieu": "volcan",
- "verite": "Un très vieux dragon vivait dans le volcan : c’est son souffle qui le chauffait. Il y a trois jours, il est parti vivre à la mer, sur le chemin de sable, en laissant un mot sur son lit et un œuf rond comme un caillou, posé sur le trou, tout en haut. Il pensait que le petit naîtrait le jour même : il est parti un peu trop tôt. Le volcan a refroidi, l’œuf aussi. Une poule qui passait a trouvé ce caillou froid, et s’est assise dessus. Elle ne bouche rien et ne prend rien : c’est elle qui donne le chaud. Le petit dragon naît, dit « Cot » comme elle, et le volcan se rallume avec lui. Personne n’est fâché : le vieux dragon nage, il est très content, et il viendra bientôt voir le petit. Seul le cochon aimait le froid, parce qu’il n’y avait plus de bain. Le caillou de Gobi, lui, personne ne sait.",
+ "verite": "Un grand dragon vit dans le volcan : c’est son souffle qui chauffe toute la ville. Il y a trois jours, il est parti nager à la mer, par le chemin de sable, jusqu’à dimanche. Il a laissé un mot sur son lit, et un œuf rond comme un caillou, tout en haut, au bord du trou. Il pensait que le petit sortirait le jour même : il est parti un peu trop tôt. Le volcan a refroidi, l’œuf aussi. Une poule qui passait a trouvé ce caillou froid, et s’est assise dessus. Elle ne bouche rien et ne prend rien : elle le garde au chaud. Le petit dragon naît, dit « Cot » comme elle, et le volcan se rallume quand il souffle. Personne n’est fâché : le grand dragon est très content, et il revient dimanche. Seul le cochon aimait le froid, parce qu’il n’y avait plus de bain. Le caillou de Gobi, lui, personne ne sait.",
  "depart": "forge",
  "memoire": {
   "gants": {
@@ -69,10 +69,11 @@
    "code": "forge",
    "titre": "Le chocolat est froid",
    "texte": [
-    "Ce matin, le volcan est froid. Tout froid !",
-    "Il n’y a plus de feu à la forge, et même le chocolat chaud est froid.",
-    "« Ça, c’est très grave ! » dit Gobi.",
-    "« Quelque chose bouche le trou, tout en haut, dit Braise. Va voir avec Gobi ! Prends mes gros gants pour le froid, ou ma lampe pour le noir. »"
+    "Tu es chez Braise, au pied du volcan, avec ton ami Gobi.",
+    "D’habitude, le volcan chauffe toute la ville. Mais ce matin, il est tout froid !",
+    "« Et le chocolat chaud est froid aussi ! dit Gobi. Ça, c’est très grave ! »",
+    "Braise te dit : « Monte tout en haut du volcan, et va voir ce qui se passe.",
+    "Prends mes gros gants, parce qu’il fait froid. Ou prends ma lampe, pour les coins noirs. »"
    ],
    "image": {
     "decor": "decors/exercices/volcan-wagons.png",
@@ -103,51 +104,55 @@
   {
    "numero": 2,
    "code": "pied",
-   "titre": "Deux portes et un chemin",
+   "titre": "Par où monter ?",
    "texte": [
     {
      "si": "!vu:pied",
-     "t": "Au pied du volcan, il y a deux portes et un chemin."
+     "t": "Tu cherches par où monter. Devant toi, il y a deux portes et un chemin."
     },
     {
      "si": "!vu:pied",
-     "t": "Derrière la petite porte, quelqu’un chante. La grande porte est plus haute qu’un arbre."
+     "t": "Derrière la petite porte, quelqu’un chante."
     },
     {
      "si": "!vu:pied",
-     "t": "Et au bout du chemin, on entend : « Meuh... »"
+     "t": "La grande porte est plus haute qu’un arbre. Qui peut bien habiter là ?"
+    },
+    {
+     "si": "!vu:pied",
+     "t": "Et au bout du chemin, quelqu’un fait : « Meuh ! »"
     },
     {
      "si": "vu:bain&!vu:porte&savon",
-     "t": "Te voilà au pied du volcan. Derrière la petite porte, le cochon chante encore plus fort !"
+     "t": "Te voilà dehors, avec le savon. Derrière la petite porte, le cochon chante encore plus fort !"
     },
     {
      "si": "vu:bain&!vu:porte&!savon",
-     "t": "Te voilà au pied du volcan. Tu danses encore un peu, et Gobi aussi."
+     "t": "Te voilà dehors. Gobi danse encore un peu, comme le cochon."
     },
     {
      "si": "vu:bain&!vu:porte",
-     "t": "Il reste la grande porte. Et au bout du chemin, on entend toujours : « Meuh... »"
+     "t": "Mais tu ne sais toujours pas par où monter. Il reste la grande porte et le chemin."
     },
     {
      "si": "vu:porte&!vu:bain&chapeau",
-     "t": "Te voilà au pied du volcan. Derrière la grande porte, il n’y a toujours personne."
+     "t": "Te voilà dehors, avec le chapeau de paille sous le bras."
     },
     {
      "si": "vu:porte&!vu:bain&!chapeau",
-     "t": "Te voilà au pied du volcan. Le grand lit était très bon : Gobi dort encore un peu, debout."
+     "t": "Te voilà dehors. Gobi a si bien dormi qu’il marche les yeux fermés !"
     },
     {
      "si": "vu:porte&!vu:bain",
-     "t": "Il reste la petite porte. Et au bout du chemin, on entend toujours : « Meuh... »"
+     "t": "Mais tu ne sais toujours pas par où monter. Il reste la petite porte et le chemin."
     },
     {
      "si": "vu:porte&vu:bain",
-     "t": "Tu as ouvert les deux portes. Il ne reste que le chemin."
+     "t": "Te voilà dehors. Tu as ouvert les deux portes, mais on ne peut pas monter par là."
     },
     {
      "si": "vu:porte&vu:bain",
-     "t": "« MEUH ! » fait quelqu’un, tout au bout. « On arrive ! » dit Gobi."
+     "t": "Il reste le chemin. « Meuh ! » fait quelqu’un, tout au bout."
     }
    ],
    "image": {
@@ -179,7 +184,7 @@
      "si": "!vu:porte"
     },
     {
-     "texte": "Tu vas voir qui fait « Meuh ».",
+     "texte": "Tu prends le chemin, pour voir qui fait « Meuh ! ».",
      "vers": "vache"
     }
    ]
@@ -187,11 +192,12 @@
   {
    "numero": 3,
    "code": "bain",
-   "titre": "Le cochon chante",
+   "titre": "Plus de bain !",
    "texte": [
-    "C’est le bain du volcan. L’eau est froide comme de la neige !",
-    "Au bord, un cochon pas très propre danse : « Plus de bain ! Plus de bain ! »",
-    "« Tiens, voilà mon savon, dit-il. Va le perdre loin, très loin ! »"
+    "Derrière la petite porte, c’est le bain du volcan.",
+    "Mais le volcan ne chauffe plus. Alors, l’eau est froide comme la neige !",
+    "Un cochon très sale danse au bord de l’eau : « Plus de bain ! Plus de bain ! »",
+    "Il est si content qu’il te donne son savon : « Prends-le, et va le perdre très loin ! »"
    ],
    "image": {
     "decor": "decors/exercices/galeries-echo-conte.png",
@@ -203,14 +209,14 @@
    },
    "choix": [
     {
-     "texte": "Tu prends le savon.",
+     "texte": "Tu prends le savon, et tu sors.",
      "vers": "pied",
      "gagne": [
       "savon"
      ]
     },
     {
-     "texte": "Tu danses avec le cochon, sans le savon.",
+     "texte": "Tu danses avec le cochon, et tu sors sans le savon.",
      "vers": "pied"
     }
    ]
@@ -220,10 +226,11 @@
    "code": "porte",
    "titre": "Un lit grand comme un bateau",
    "texte": [
-    "Tu pousses, Gobi pousse, et la porte s’ouvre. Personne !",
-    "Dans un lit grand comme un bateau, il y a un chapeau de paille et un papier.",
-    "Le papier dit : « Je suis à la mer, et je reviens dimanche. Le petit arrive bientôt. »",
-    "« Quel petit ? » dit Gobi. Il met le chapeau, et on ne voit plus Gobi."
+    "Tu pousses la grande porte avec Gobi : il n’y a personne.",
+    "Mais tu vois un lit, grand comme un bateau ! Quelqu’un d’énorme dort ici.",
+    "Sur le lit, il y a un chapeau de paille et un papier. Tu lis :",
+    "« Je suis à la mer. Je reviens dimanche. Attention, le petit arrive bientôt ! »",
+    "« Quel petit ? » dit Gobi. Il met le chapeau, et on ne voit plus que ses pieds !"
    ],
    "image": {
     "decor": "livre/chambre-dragon.svg",
@@ -235,14 +242,14 @@
    },
    "choix": [
     {
-     "texte": "Tu prends le chapeau de paille.",
+     "texte": "Tu prends le chapeau de paille, et tu sors.",
      "vers": "pied",
      "gagne": [
       "chapeau"
      ]
     },
     {
-     "texte": "Tu dors un peu dans le grand lit.",
+     "texte": "Tu dors un peu dans le grand lit, puis tu sors.",
      "vers": "pied"
     }
    ]
@@ -252,9 +259,10 @@
    "code": "vache",
    "titre": "La vache à la vanille",
    "texte": [
-    "La vache a froid, très froid. Son lait sort tout dur, en boules !",
-    "Gobi goûte : « Mmm, de la glace à la vanille ! »",
-    "« De la glace ? Moi, je rêve de chaud », dit la vache."
+    "Au bout du chemin, il y a une vache. Elle a froid, très froid !",
+    "Elle a si froid que son lait sort en boules toutes dures.",
+    "Gobi goûte une boule : « Mmm, de la glace à la vanille ! »",
+    "« Moi, je ne veux pas de glace, dit la vache. Je veux avoir chaud ! »"
    ],
    "image": {
     "decor": "decors/regions/volcan.webp",
@@ -273,7 +281,7 @@
      ]
     },
     {
-     "texte": "Tu emmènes la vache au chaud.",
+     "texte": "Tu emmènes la vache avec toi, pour lui trouver du chaud.",
      "vers": "gare",
      "gagne": [
       "vache"
@@ -284,37 +292,41 @@
   {
    "numero": 6,
    "code": "gare",
-   "titre": "Revenez hier !",
+   "titre": "Le train ne part pas",
    "texte": [
     {
      "si": "laisse:savon",
-     "t": "Derrière toi, la vache regarde ton savon. Elle ne sait pas trop ce que c’est."
+     "t": "Tu as laissé ton savon à la vache. Elle le goûte : « Beurk ! »"
     },
     {
      "si": "laisse:chapeau",
-     "t": "Derrière toi, la vache a mis ton chapeau de paille. Il lui va très bien !"
+     "t": "Tu as laissé ton chapeau de paille à la vache. Il lui va très bien !"
     },
     {
      "si": "laisse:gants",
-     "t": "Derrière toi, la vache a mis tes gants rouges sur ses oreilles. Elle a déjà moins froid !"
+     "t": "Tu as laissé tes gants rouges à la vache. Elle les a mis sur ses oreilles, pour avoir chaud !"
     },
     {
      "si": "laisse:lampe",
-     "t": "Derrière toi, la vache garde ta lampe, pour lire au lit."
+     "t": "Tu as laissé ta lampe à la vache. Elle va lire dans son lit !"
     },
     {
      "si": "laisse:glace",
-     "t": "Derrière toi, la vache mange ta glace. « Tiens, c’est bon ! » dit-elle."
+     "t": "Tu as laissé ta glace à la vache. Elle la goûte : « Tiens, c’est bon ! »"
     },
-    "À la gare, la locomotive est froide. Un rat dort dessus, sous sa casquette.",
-    "« Pas de chaud, pas de train ! dit-il, les yeux fermés. Revenez hier ! »",
+    "Tu arrives à la gare. Ici, un petit train monte en haut du volcan.",
+    "Mais un rat dort sur la locomotive. « Sans feu, pas de train ! » dit-il, sans ouvrir les yeux.",
     {
      "si": "!vache",
-     "t": "À pied, on peut prendre le petit tunnel noir, ou le chemin de sable."
+     "t": "Alors, il faut monter à pied. Il y a un petit tunnel noir, et un chemin de sable, près de la mer."
     },
     {
      "si": "vache",
-     "t": "Le petit tunnel est bien trop petit pour la vache. Il reste le chemin de sable... ou un wagon, si la vache le tire !"
+     "t": "La vache est trop grosse pour le petit tunnel. Mais elle peut tirer un wagon !"
+    },
+    {
+     "si": "vache",
+     "t": "Il y a aussi un chemin de sable, près de la mer."
     }
    ],
    "image": {
@@ -327,7 +339,7 @@
    },
    "choix": [
     {
-     "texte": "Tu montes dans le wagon.",
+     "texte": "Tu montes dans le wagon, et la vache tire.",
      "vers": "meuh",
      "si": "vache"
     },
@@ -347,9 +359,10 @@
    "code": "meuh",
    "titre": "Meuh-tchou !",
    "texte": [
-    "La vache tire le wagon, et ça monte ! « Meuh-tchou ! Meuh-tchou ! »",
-    "Gobi fait un billet pour la vache. Elle le trouve très bon.",
-    "Dans le grand tunnel du train, un vieux dessin passe sur le mur. Tu n’as pas le temps de bien voir."
+    "La vache tire le wagon, et ça monte ! « Meuh-tchou ! Meuh-tchou ! » fait-elle, comme un train.",
+    "Gobi lui donne un billet de train, et elle le mange. « Très bon ! » dit-elle.",
+    "Dans le grand tunnel, il y a un vieux dessin sur le mur.",
+    "Mais le wagon ne s’arrête pas, et tu n’as pas le temps de bien voir."
    ],
    "image": {
     "decor": "decors/exercices/volcan-train.png",
@@ -361,11 +374,11 @@
    },
    "choix": [
     {
-     "texte": "Tu descends voir le dessin.",
+     "texte": "Tu descends du wagon, pour voir le dessin.",
      "vers": "fresque"
     },
     {
-     "texte": "Tu restes dans le wagon.",
+     "texte": "Tu restes dans le wagon, jusqu’en haut.",
      "vers": "sommet"
     }
    ]
@@ -377,18 +390,14 @@
    "texte": [
     {
      "si": "lampe",
-     "t": "Avec ta lampe, tu vois tout : les murs, les cailloux, et le tunnel qui devient petit, tout petit."
+     "t": "Dans le tunnel, tu lèves ta lampe, et tu vois bien le chemin."
     },
     {
      "si": "!lampe",
-     "t": "Il fait tout noir. « Suis mon ventre ! » dit Gobi, et son étoile brille un peu."
+     "t": "Dans le tunnel, il fait tout noir. Mais l’étoile de Gobi brille un peu, sur son ventre."
     },
-    {
-     "si": "!lampe",
-     "t": "Le tunnel devient petit, tout petit."
-    },
-    "Et Gobi ne passe plus ! « Au secours, je suis un bouchon ! »",
-    "Il regarde son ventre : « C’est le chocolat d’hier... »"
+    "Le tunnel devient petit, puis tout petit. Et tout à coup, Gobi ne passe plus !",
+    "« Au secours ! dit-il. J’ai mangé trop de chocolat, et je suis un bouchon ! »"
    ],
    "image": {
     "decor": "decors/exercices/galeries-stalagmites.png",
@@ -398,7 +407,7 @@
    },
    "choix": [
     {
-     "texte": "Tu mets du savon sur le ventre de Gobi.",
+     "texte": "Tu mets du savon sur son ventre, et tu pousses.",
      "vers": "fourche",
      "si": "savon",
      "gagne": [
@@ -422,18 +431,15 @@
   {
    "numero": 9,
    "code": "sable",
-   "titre": "Le monstre à trois doigts",
+   "titre": "Un monstre à trois doigts",
    "texte": [
-    "Dans le sable noir, de très grandes traces vont vers la mer.",
-    "Des petites, avec trois doigts, montent vers le trou du volcan.",
-    "« Un monstre à trois doigts ! » dit Gobi. Il met son pied à côté : le monstre est plus petit que lui.",
+    "Dans le sable, de très grandes traces de pattes vont vers la mer.",
+    "Des petites traces montent vers le haut du volcan. Elles ont trois doigts.",
+    "« Un monstre à trois doigts ! » dit Gobi. Il met son pied à côté, pour comparer.",
+    "« Il est plus petit que moi, dit-il. Alors, ça va ! »",
     {
      "si": "vache",
-     "t": "La vache regarde ses pieds : deux doigts. Ce n’est pas elle !"
-    },
-    {
-     "si": "!vache",
-     "t": "« Alors, ça va ! » dit Gobi."
+     "t": "La vache regarde ses pieds, elle aussi. Non, ce n’est pas elle !"
     }
    ],
    "image": {
@@ -445,11 +451,11 @@
    },
    "choix": [
     {
-     "texte": "Tu suis les petites traces.",
+     "texte": "Tu suis les petites traces, jusqu’en haut.",
      "vers": "sommet"
     },
     {
-     "texte": "Tu suis les grandes traces.",
+     "texte": "Tu suis les grandes traces, jusqu’à la mer.",
      "vers": "plage"
     }
    ]
@@ -459,16 +465,16 @@
    "code": "plage",
    "titre": "Bonjour, là-bas !",
    "texte": [
-    "Les grandes traces entrent dans l’eau, et puis plus rien.",
-    "Mais loin, très loin, quelqu’un nage sur le dos, avec de la fumée dans le nez !",
-    "Gobi fait bonjour. Là-bas, une très grande patte fait bonjour aussi.",
+    "Les grandes traces entrent dans l’eau. Quelqu’un est parti nager !",
+    "Loin, très loin, tu le vois. Il nage sur le dos, et de la fumée sort de son nez !",
+    "Gobi lui fait bonjour. Là-bas, une énorme patte fait bonjour aussi.",
     {
      "si": "vu:porte",
-     "t": "« Je suis à la mer », disait le papier. « C’est lui ! » dit Gobi."
+     "t": "« Il est à la mer, dit Gobi. C’est lui qui a écrit le papier, sur le grand lit ! »"
     },
     {
      "si": "!vu:porte",
-     "t": "« Mais qui est-ce ? » dit Gobi."
+     "t": "« Qui est-ce ? dit Gobi. Il est bien trop gros pour être un poisson ! »"
     }
    ],
    "image": {
@@ -489,7 +495,7 @@
    },
    "choix": [
     {
-     "texte": "Tu suis maintenant les petites traces.",
+     "texte": "Tu reviens, et tu suis les petites traces, jusqu’en haut.",
      "vers": "sommet"
     }
    ]
@@ -497,7 +503,7 @@
   {
    "numero": 11,
    "code": "fourche",
-   "titre": "Pas le petit !",
+   "titre": "Pop !",
    "texte": [
     {
      "si": "glisse",
@@ -505,20 +511,21 @@
     },
     {
      "si": "tire",
-     "t": "Tu tires, tu tires, et POP, voilà Gobi dans tes bras ! Il rentre son ventre, et cette fois, il passe."
+     "t": "Tu tires, tu tires, et POP ! Gobi tombe dans tes bras."
     },
     {
      "si": "!glisse&!tire",
-     "t": "Gobi rit, son ventre bouge, et POP, le bouchon est sorti !"
+     "t": "Gobi rit, son ventre bouge, et POP ! Il passe enfin."
     },
-    "Plus loin, il y a trois trous. « Pas le petit ! » dit Gobi. À gauche, des couleurs brillent sur le mur.",
+    "Plus loin, le tunnel se coupe en deux.",
+    "À gauche, il y a des couleurs sur le mur.",
     {
      "si": "glace",
-     "t": "Tu fais un pas à droite, et ta glace coule : là, il fait chaud !"
+     "t": "À droite, il fait plus chaud, et ta glace commence à couler."
     },
     {
      "si": "!glace",
-     "t": "À droite, on entend un petit bruit : « Cot... Cot... »"
+     "t": "À droite, tu entends un petit bruit : « Cot... Cot... »"
     }
    ],
    "image": {
@@ -549,15 +556,16 @@
    "code": "fresque",
    "titre": "Le vieux dessin",
    "texte": [
-    "Sur le mur, un très grand dragon souffle dans le volcan. Autour, toutes les maisons ont chaud.",
-    "« Un dragon, ici ? Je n’en ai jamais vu ! » dit Gobi.",
+    "Sur le mur, il y a un très vieux dessin.",
+    "Tu vois un grand dragon. Il souffle dans le volcan, et toutes les maisons ont chaud.",
+    "« Alors, c’est un dragon qui chauffe le volcan ! dit Gobi. Mais il est où, maintenant ? »",
     {
      "si": "lampe",
-     "t": "Tu lèves ta lampe : entre ses pattes, le grand dragon garde un gros caillou tout rond."
+     "t": "Tu lèves ta lampe. Entre ses pattes, le dragon garde un gros caillou tout rond."
     },
     {
      "si": "!lampe",
-     "t": "Il y a quelque chose entre ses pattes, mais ce coin est trop noir pour bien voir."
+     "t": "Entre ses pattes, le dragon garde quelque chose. Mais il fait trop noir pour bien voir."
     }
    ],
    "image": {
@@ -569,7 +577,7 @@
    },
    "choix": [
     {
-     "texte": "Tu montes vers le chaud.",
+     "texte": "Tu montes jusqu’en haut du volcan.",
      "vers": "sommet"
     }
    ]
@@ -579,20 +587,20 @@
    "code": "sommet",
    "titre": "Chut !",
    "texte": [
-    "Enfin, tout en haut ! Ici, il fait bon.",
-    "Un gros caillou rond bouche le trou du volcan. Et sur le caillou, il y a... une poule !",
+    "Enfin, te voilà tout en haut ! Tu regardes dans le trou du volcan : pas de feu.",
+    "Au bord du trou, il y a un gros caillou rond. Et sur le caillou, il y a... une poule !",
     {
      "si": "lampe&vu:fresque",
      "t": "Tiens, c’est le caillou du vieux dessin !"
     },
-    "« Chut ! dit-elle. Je travaille. »",
+    "« Chut ! dit la poule. Je travaille. »",
     {
      "si": "vu:sable",
-     "t": "« Trois doigts ! dit Gobi tout bas. Le monstre, c’est elle ! »"
+     "t": "« Elle a trois doigts ! dit Gobi tout bas. Le monstre, c’était elle ! »"
     },
     {
      "si": "!vu:sable",
-     "t": "« Le bouchon du volcan, c’est une poule ! » dit Gobi tout bas."
+     "t": "« Elle travaille ? dit Gobi tout bas. Mais elle ne bouge pas ! »"
     }
    ],
    "image": {
@@ -604,7 +612,7 @@
    },
    "choix": [
     {
-     "texte": "Tu mets un gant rouge sur la tête de Gobi.",
+     "texte": "Tu mets un gant rouge sur la tête de Gobi, pour faire un coq.",
      "vers": "coq",
      "si": "gants"
     },
@@ -623,10 +631,10 @@
    "code": "coq",
    "titre": "Gobi fait le coq",
    "texte": [
-    "Gobi a cinq doigts rouges en l’air, sur la tête : on dirait un coq !",
-    "« Cocorico ! Poule, descends de là ! » dit-il.",
-    "« Un coq ? Enfin ! dit la poule. Je couve depuis trois jours, c’est ton tour ! »",
-    "Et voilà Gobi assis sur le gros caillou. « C’est dur... » dit le coq."
+    "Avec ton gant rouge sur la tête, Gobi est un très beau coq. « Cocorico ! » crie-t-il.",
+    "« Un coq ? Enfin ! dit la poule. Je suis assise là depuis trois jours. C’est ton tour ! »",
+    "Elle se lève, et elle met Gobi sur le gros caillou.",
+    "« C’est dur ! dit Gobi. Je ne veux plus faire le coq ! »"
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -637,7 +645,7 @@
    },
    "choix": [
     {
-     "texte": "Tu demandes à la poule pourquoi elle couve.",
+     "texte": "Tu demandes à la poule pourquoi elle reste assise là.",
      "vers": "travail"
     }
    ]
@@ -649,16 +657,16 @@
    "texte": [
     {
      "si": "!vache",
-     "t": "La poule est toute douce, et on a bien chaud à côté d’elle."
+     "t": "La poule est toute douce. À côté d’elle, tu as bien chaud."
     },
     {
      "si": "vache",
-     "t": "La poule est toute douce, la vache s’assied aussi, et on a bien chaud."
+     "t": "La poule est toute douce. La vache s’assied aussi, et tu as bien chaud."
     },
-    "GRRR ! « Un loup ? dit la poule.",
-    "— Non, c’est mon ventre », dit Gobi.",
-    "« Moi aussi, j’ai faim, dit la poule. Mais je ne me lève pas ! »",
-    "Derrière son dos, Gobi cache un biscuit, un seul."
+    "GRRR ! « C’est un loup ? dit la poule.",
+    "— Non, c’est mon ventre, dit Gobi. J’ai faim ! »",
+    "« Moi aussi, dit la poule. Mais je ne peux pas me lever : je travaille ! »",
+    "Gobi a un biscuit, un seul. Il le cache vite derrière son dos."
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -680,7 +688,7 @@
      ]
     },
     {
-     "texte": "Tu donnes à la poule le biscuit de Gobi.",
+     "texte": "Tu donnes le biscuit de Gobi à la poule.",
      "vers": "travail",
      "gagne": [
       "biscuit"
@@ -691,27 +699,24 @@
   {
    "numero": 16,
    "code": "travail",
-   "titre": "Il avait froid",
+   "titre": "Le travail de la poule",
    "texte": [
     {
      "si": "vu:coq",
-     "t": "« Un coq qui parle, ça couve mal ! » dit la poule. Et elle reprend sa place."
+     "t": "« Un coq qui parle, ça ne sert à rien ! » dit la poule. Et elle reprend sa place."
     },
     {
      "si": "vanille",
-     "t": "La poule a de la vanille partout sur le bec. « Merci ! Et maintenant, je couve. »"
+     "t": "La poule a de la vanille partout sur le bec ! « Merci ! » dit-elle."
     },
     {
      "si": "biscuit",
-     "t": "Gobi regarde partir son biscuit. « Merci, dit la poule, et maintenant, je couve. »"
+     "t": "La poule mange le biscuit. Gobi regarde partir le dernier bout... « Merci ! » dit-elle."
     },
-    {
-     "si": "!vu:coq&!vu:assis",
-     "t": "« Mon travail ? Je couve », dit la poule."
-    },
-    "« Mais c’est un caillou ! dit Gobi.",
+    "« Mon travail, c’est de couver, dit la poule. Je garde ce petit bien au chaud.",
+    "— Mais c’est un caillou ! dit Gobi.",
     "— Peut-être, dit la poule. Mais il avait froid. »",
-    "Alors, tu comprends : s’il fait bon ici, c’est grâce à la poule !"
+    "Tu poses la main sur le caillou. Il est tout chaud, et quelque chose bouge dedans !"
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -722,12 +727,12 @@
    },
    "choix": [
     {
-     "texte": "Tu poses ta lampe derrière le caillou.",
+     "texte": "Tu mets ta lampe derrière le caillou, pour voir dedans.",
      "vers": "dedans",
      "si": "lampe"
     },
     {
-     "texte": "Tu retournes ton chapeau de paille.",
+     "texte": "Tu retournes ton chapeau de paille, pour faire un nid au caillou.",
      "vers": "nid",
      "si": "chapeau"
     },
@@ -740,7 +745,7 @@
      ]
     },
     {
-     "texte": "Tu couves avec la poule.",
+     "texte": "Tu couves avec la poule, pour l’aider.",
      "vers": "tous"
     }
    ]
@@ -748,12 +753,12 @@
   {
    "numero": 17,
    "code": "dedans",
-   "titre": "Derrière le caillou",
+   "titre": "Dans le caillou",
    "texte": [
-    "La lumière passe dans le caillou, et il devient rouge, puis orange.",
-    "Dedans, tu vois une petite tête, une petite patte... et une longue, longue queue. Elle bouge !",
-    "« Mais c’est un œuf ! dit Gobi. Et le poussin a une queue !",
-    "— Il sera très beau », dit la poule."
+    "La lumière de ta lampe passe dans le caillou, et il devient tout orange.",
+    "Dedans, tu vois une petite tête, une petite patte, et une longue queue. Elle bouge !",
+    "« Ce n’est pas un caillou, c’est un œuf ! dit Gobi. Mais une poule n’a pas une queue comme ça !",
+    "— Mon petit va être très beau », dit la poule."
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -765,15 +770,15 @@
    },
    "choix": [
     {
-     "texte": "Tu dis bonjour au petit.",
+     "texte": "Tu restes tout près, et tu dis bonjour au petit.",
      "vers": "crac"
     },
     {
-     "texte": "Tu appelles tout le monde.",
+     "texte": "Tu appelles tout le monde, pour montrer l’œuf.",
      "vers": "tous"
     },
     {
-     "texte": "Tu retournes ton chapeau de paille.",
+     "texte": "Tu retournes ton chapeau de paille, pour faire un nid à l’œuf.",
      "vers": "nid",
      "si": "chapeau"
     }
@@ -786,15 +791,15 @@
    "texte": [
     {
      "si": "chanson",
-     "t": "Tu chantes, et le caillou bouge un peu, comme pour danser."
+     "t": "Tu chantes, et le caillou bouge un peu. On dirait qu’il danse !"
     },
     {
      "si": "!vu:dedans",
-     "t": "Le soir, en bas, il fait si froid que tout le monde monte au chaud !"
+     "t": "Le soir, en bas, il fait très froid. Alors, tout le monde monte, pour avoir chaud avec la poule."
     },
     {
      "si": "vu:dedans",
-     "t": "Tu appelles, et le soir, tout le monde monte voir le petit."
+     "t": "Le soir, tout le monde monte pour voir l’œuf."
     },
     {
      "si": "vache",
@@ -806,15 +811,15 @@
     },
     {
      "si": "laisse:chapeau",
-     "t": "Braise est là, et le rat, et la vache sous ton chapeau : chacun couve à son tour."
+     "t": "Braise et le rat sont là, et la vache aussi, avec ton chapeau. Chacun couve à son tour."
     },
     {
      "si": "laisse:gants",
-     "t": "Braise est là, et le rat, et la vache avec tes gants : chacun couve à son tour."
+     "t": "Braise et le rat sont là, et la vache aussi, avec tes gants. Chacun couve à son tour."
     },
     "« À moi ! dit la vache.",
-    "— NON ! » dit tout le monde.",
-    "Et puis, tout bas, on entend : crac."
+    "— NON ! crie tout le monde. Trop lourde ! »",
+    "Et puis, tout bas, on entend : crac !"
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -836,12 +841,23 @@
   {
    "numero": 19,
    "code": "crac",
-   "titre": "C’est tout moi !",
+   "titre": "Bonjour, petit !",
    "texte": [
-    "CRAC ! Un nez sort, puis deux yeux jaunes, puis une longue queue.",
-    "Il a des dents, et de la fumée dans le nez : c’est un petit dragon !",
+    {
+     "si": "!vu:dedans",
+     "t": "CRAC ! Le caillou s’ouvre. Ce n’était pas un caillou, c’était un œuf !"
+    },
+    {
+     "si": "vu:dedans",
+     "t": "CRAC ! L’œuf s’ouvre enfin."
+    },
+    "Tu vois un nez vert, deux yeux jaunes, des dents, et une longue queue. C’est un petit dragon !",
+    {
+     "si": "vu:porte",
+     "t": "« Le petit du papier, c’est lui ! » dit Gobi."
+    },
     "La poule le regarde longtemps, très longtemps.",
-    "« C’est tout moi ! » dit-elle.",
+    "« Il est comme moi ! » dit-elle.",
     "« Cot ! » dit le petit dragon."
    ],
    "image": {
@@ -858,7 +874,7 @@
      "vers": "hoquet"
     },
     {
-     "texte": "Tu lui fais un lit avec un gros gant.",
+     "texte": "Tu lui fais un lit dans un gros gant.",
      "vers": "hoquet",
      "si": "gants",
      "gagne": [
@@ -873,12 +889,8 @@
    "titre": "HIC !",
    "texte": [
     {
-     "si": "savon&!vu:dedans",
-     "t": "Le petit dragon a encore un bout de caillou sur la tête."
-    },
-    {
-     "si": "savon&vu:dedans",
-     "t": "Le petit dragon a encore un bout de son œuf sur la tête."
+     "si": "savon",
+     "t": "Le petit dragon est très sale, avec un bout de coquille sur la tête."
     },
     {
      "si": "lit&!savon",
@@ -888,9 +900,10 @@
      "si": "lit&savon",
      "t": "Il entre dans le gant rouge, et on ne voit plus que son nez."
     },
-    "« HIC ! » fait le petit dragon, et le volcan répond : « HIC ! »",
-    "Il fait chaud, HIC, il fait froid, HIC, et en bas, tous les bols de chocolat sautent !",
-    "« Mon petit a le hoquet ! dit la poule. Vite, une idée ! »"
+    "« HIC ! » fait le petit dragon. Du feu sort de son nez, et le volcan devient chaud !",
+    "Mais le feu s’arrête, et le volcan redevient froid. HIC ! Et ça recommence !",
+    "« C’est lui qui chauffe le volcan ! dit Gobi. Mais il a le hoquet, alors il souffle mal !",
+    "— Vite, une idée ! » dit la poule."
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -919,7 +932,7 @@
      ]
     },
     {
-     "texte": "Tu lui donnes du lait de la vache.",
+     "texte": "Tu lui donnes le lait de la vache.",
      "vers": "vache-hic",
      "si": "vache"
     },
@@ -934,10 +947,11 @@
    "code": "vanille",
    "titre": "Un nuage à la vanille",
    "texte": [
-    "Le petit dragon mange toute la glace, et plus de HIC !",
-    "Il souffle : « Cooot... » Un gros nuage bien chaud sort du volcan, et il sent la vanille !",
-    "En bas, le feu revient dans la forge.",
-    "« Bravo ! dit Gobi. Mais... il n’y a plus de glace ? »"
+    "Le petit dragon mange toute la glace, et le hoquet s’arrête !",
+    "Alors, il souffle dans le volcan, très fort : « Cooot... »",
+    "Un gros nuage bien chaud sort du trou, et il sent la vanille.",
+    "Le volcan est chaud ! En bas, toute la ville aussi.",
+    "« Bravo ! dit Gobi. Mais... il n’y a plus de glace pour moi ? »"
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -950,7 +964,7 @@
    },
    "choix": [
     {
-     "texte": "Tu attends le chocolat.",
+     "texte": "Tu attends ton chocolat chaud.",
      "vers": "soir"
     }
    ]
@@ -960,10 +974,11 @@
    "code": "bouh",
    "titre": "Qui a peur ?",
    "texte": [
-    "« BOUH ! » fait Gobi.",
-    "« BOUH ! » répond le petit dragon. Et hop, Gobi saute dans les plumes de la poule !",
-    "Le petit dragon rit, rit, rit... et plus de HIC !",
-    "De gros nuages bien chauds sortent du volcan. En bas, le feu revient dans la forge."
+    "« BOUH ! » crie Gobi.",
+    "« BOUH ! » répond le petit dragon, bien plus fort. Et Gobi saute dans les plumes de la poule !",
+    "Le petit dragon rit, il rit... et le hoquet s’arrête !",
+    "Alors, il souffle dans le volcan, très fort, et un gros nuage bien chaud sort du trou.",
+    "Le volcan est chaud ! En bas, toute la ville aussi."
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -977,7 +992,7 @@
    },
    "choix": [
     {
-     "texte": "Tu attends le chocolat.",
+     "texte": "Tu attends ton chocolat chaud.",
      "vers": "soir"
     }
    ]
@@ -987,11 +1002,15 @@
    "code": "soir",
    "titre": "Le bol de Gobi",
    "texte": [
-    "C’est la nuit, le volcan est chaud, et Braise te donne un bol de chocolat.",
-    "Le petit dragon en a jusque sur les oreilles.",
+    "La nuit arrive. Le volcan est chaud, et Braise apporte du chocolat chaud pour tout le monde.",
+    "Le petit dragon en a jusque sur les oreilles !",
     {
      "si": "!vu:porte",
-     "t": "En bas, la grande porte est toujours fermée."
+     "t": "En bas, la grande porte est toujours fermée, et tu ne sais pas qui habite là."
+    },
+    {
+     "si": "lampe&vu:porte|lampe&vu:sable",
+     "t": "Tu penses aussi à quelqu’un d’énorme, parti à la mer."
     },
     "Mais le bol de Gobi est encore plein. Ça, c’est très grave ! Où est Gobi ?"
    ],
@@ -1014,7 +1033,7 @@
      "vers": "grand"
     },
     {
-     "texte": "Tu poses ta lampe face à la mer.",
+     "texte": "Tu fais des signes vers la mer, avec ta lampe.",
      "vers": "lumieres",
      "si": "lampe&vu:porte|lampe&vu:sable"
     }
@@ -1023,19 +1042,19 @@
   {
    "numero": 24,
    "code": "nid",
-   "titre": "Un chapeau à l’envers",
+   "titre": "Un nid de paille",
    "texte": [
-    "Un chapeau de paille à l’envers, c’est un nid !",
+    "Tu retournes ton chapeau de paille. On dirait un nid !",
     {
      "si": "!vu:dedans",
-     "t": "La poule en fait trois fois le tour. Tu poses le caillou dedans, et elle s’assied dessus."
+     "t": "Tu poses le caillou dedans, et la poule s’assied dessus."
     },
     {
      "si": "vu:dedans",
-     "t": "La poule en fait trois fois le tour. Tu poses l’œuf dedans, et elle s’assied dessus."
+     "t": "Tu poses l’œuf dedans, et la poule s’assied dessus."
     },
-    "« Pas mal, dit-elle, mais ici, il y a trop de vent. On descend, et doucement ! »",
-    "Au bord du chemin, un wagon attend."
+    "« C’est très bien, dit-elle. Mais ici, il y a trop de vent. Je veux descendre, et tout doucement ! »",
+    "Au bord du chemin, un wagon attend. Il va jusqu’à la gare."
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -1047,7 +1066,7 @@
    },
    "choix": [
     {
-     "texte": "Tu montes dans le wagon avec la poule.",
+     "texte": "Tu montes dans le wagon avec la poule et le nid.",
      "vers": "descente"
     }
    ]
@@ -1055,16 +1074,16 @@
   {
    "numero": 25,
    "code": "descente",
-   "titre": "Doucement, doucement...",
+   "titre": "Plus vite !",
    "texte": [
-    "Le wagon descend doucement, puis moins doucement, puis plus doucement du tout !",
+    "Le wagon descend tout doucement. Puis un peu vite. Puis très, très vite !",
     {
      "si": "vache",
-     "t": "Avec la vache dedans, il va encore plus vite."
+     "t": "Avec la grosse vache dedans, il va encore plus vite."
     },
-    "« Trop vite ! » dit Gobi.",
-    "« PLUS VITE ! » dit la poule.",
-    "Et dans le chapeau, quelque chose fait : crac."
+    "« Trop vite ! » crie Gobi.",
+    "« PLUS VITE ! » crie la poule.",
+    "Et dans le chapeau, quelque chose fait : crac !"
    ],
    "image": {
     "decor": "decors/exercices/volcan-train.png",
@@ -1084,13 +1103,13 @@
   {
    "numero": 26,
    "code": "arrivee",
-   "titre": "Du chaud à la gare",
+   "titre": "Du feu à la gare",
    "texte": [
-    "Le wagon s’arrête à la gare. Dans le chapeau, il y a un petit dragon !",
-    "La poule le regarde longtemps, très longtemps.",
-    "« C’est tout moi ! » dit-elle.",
-    "« Cot ! » dit le petit dragon, et la locomotive répond : « Tchou ! »",
-    "« Enfin du chaud, dit le rat, mais qui conduit ? »"
+    "Le wagon s’arrête à la gare. Dans le chapeau, il y a une coquille d’œuf... et un petit dragon !",
+    "La poule le regarde longtemps, très longtemps. « Il est comme moi ! » dit-elle.",
+    "« Cot ! » dit le petit dragon, et du feu sort de son nez !",
+    "Il souffle sur la locomotive, et elle devient toute chaude : « Tchou ! »",
+    "« Enfin du feu ! dit le rat. Le train peut partir. Mais qui conduit ? »"
    ],
    "image": {
     "decor": "decors/exercices/volcan-train.png",
@@ -1108,7 +1127,7 @@
      "vers": "conduit"
     },
     {
-     "texte": "Tu ouvres la grande porte au petit dragon.",
+     "texte": "Tu emmènes le petit dragon dans le grand lit, derrière la grande porte.",
      "vers": "papier"
     }
    ]
@@ -1116,12 +1135,13 @@
   {
    "numero": 27,
    "code": "bulles",
-   "titre": "Blop !",
+   "titre": "Un bain pour tous",
    "texte": [
-    "HIC ! Le savon saute, et plouf, il tombe dans le trou du volcan.",
-    "Blop... Blop... BLOUP ! Le volcan fait des bulles, chaudes et grandes comme des maisons !",
-    "Le petit dragon rit : plus de HIC, et le volcan reste chaud ! Les bulles lavent la forge, la gare et la vache.",
-    "La dernière descend tout doucement... vers le cochon. « Oh non ! » dit le cochon."
+    "Tu laves le petit dragon. HIC ! Le savon saute, et il tombe dans le trou du volcan.",
+    "Blop ! Blop ! Le volcan fait des bulles chaudes, grandes comme des maisons !",
+    "Le petit dragon rit, et le hoquet s’arrête. Il souffle, et maintenant, le volcan reste chaud !",
+    "Les bulles descendent, et elles lavent toute la ville.",
+    "La dernière va tout droit vers le cochon. « Oh non, un bain ! » dit-il."
    ],
    "image": {
     "decor": "livre/volcan-bulles.svg",
@@ -1138,16 +1158,16 @@
   {
    "numero": 28,
    "code": "vache-hic",
-   "titre": "Encore un peu",
+   "titre": "Meu-HIC !",
    "texte": [
-    "Le petit dragon boit, boit, boit : plus de HIC, et le volcan reste bien chaud !",
-    "Mais la vache fait : « Meu-HIC ! » Son lait saute dans le ciel, et tombe en bas, dans tous les bols de chocolat.",
+    "Le petit dragon boit tout le lait, et le hoquet s’arrête. Il souffle, et le volcan reste bien chaud !",
+    "Mais maintenant, c’est la vache qui a le hoquet : « Meu-HIC ! »",
+    "À chaque fois, son lait saute dans le ciel. Il tombe en bas, dans les bols de chocolat !",
+    "« C’est très bon, dit Gobi. On la laisse comme ça encore un peu ? »",
     {
      "si": "!vu:bain",
      "t": "Derrière la petite porte, quelqu’un chante toujours. Mais qui ?"
-    },
-    "« Meu-HIC !",
-    "— On la laisse comme ça encore un peu ? » dit Gobi."
+    }
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -1167,17 +1187,17 @@
   {
    "numero": 29,
    "code": "gobi",
-   "titre": "Chut, je travaille",
+   "titre": "Chut, je travaille !",
    "texte": [
-    "Gobi est derrière la forge, assis sur un petit caillou gris.",
+    "Gobi est derrière la maison de Braise. Il est assis sur un petit caillou gris.",
     {
      "si": "vu:coq",
-     "t": "Il a encore son gant rouge sur la tête."
+     "t": "Il a encore ton gant rouge sur la tête."
     },
-    "« Chut ! dit-il. Je travaille. »",
-    "« Mais c’est un caillou ! dit Braise.",
+    "« Chut ! dit-il. Je travaille.",
+    "— Mais c’est un caillou ! dit Braise.",
     "— Peut-être, dit Gobi. Mais il avait froid. »",
-    "« Crac », fait le caillou."
+    "Et tout à coup, le petit caillou fait : crac !"
    ],
    "image": {
     "decor": "decors/forge-coloriage-v3.png",
@@ -1197,13 +1217,14 @@
    "code": "grand",
    "titre": "Le bout du nez",
    "texte": [
-    "Un an après, le petit dragon est plus grand que la forge, et le chocolat est toujours chaud.",
+    "Un an est passé. Le petit dragon est devenu grand, bien plus grand que la poule !",
+    "Il souffle dans le volcan, et le chocolat est toujours chaud.",
     {
      "si": "lit",
-     "t": "Dans le gros gant rouge, il ne met plus qu’un doigt."
+     "t": "Dans le gros gant rouge, il ne peut plus mettre qu’un doigt."
     },
-    "Mais la nuit, il a un peu peur du noir.",
-    "Alors, il met le bout de son nez sous la poule. Le reste dépasse.",
+    "Mais la nuit, il a encore un peu peur du noir.",
+    "Alors, il met le bout de son nez sous la poule. Et tout le reste dépasse !",
     "« Cot », dit-il, et il dort."
    ],
    "image": {
@@ -1223,22 +1244,22 @@
    "code": "lumieres",
    "titre": "Deux petites lumières",
    "texte": [
-    "Tu caches la lumière, tu la montres, une fois, deux fois. Rien.",
-    "Puis, loin sur la mer, une autre lumière répond : une fois, deux fois !",
+    "Avec ta lampe, tu fais un signe vers la mer, puis deux.",
+    "Très loin, une autre lumière te répond : un signe, puis deux !",
     {
      "si": "vu:porte",
-     "t": "Tu penses au papier, dans le grand lit."
+     "t": "C’est le grand dragon du volcan. Il a écrit le papier, puis il est parti à la mer !"
     },
     {
      "si": "vu:plage&!vu:porte",
-     "t": "Tu penses à la grande patte qui faisait bonjour."
+     "t": "C’est un grand dragon ! Tu l’as vu nager, avec sa fumée dans le nez."
     },
     {
      "si": "vu:sable&!vu:plage&!vu:porte",
-     "t": "Tu penses aux grandes traces, dans le sable."
+     "t": "C’est un grand dragon ! Tu as vu ses traces, dans le sable."
     },
-    "« Qu’est-ce qu’elle dit, la lumière ? » demande Gobi, qui revient avec un caillou gris sous le bras.",
-    "La poule regarde son petit qui dort. « Elle dit merci, et à bientôt. »"
+    "Gobi revient, avec un petit caillou gris sous le bras. « Que dit la lumière ? » demande-t-il.",
+    "La poule regarde le petit dragon qui dort. « Elle dit merci pour le petit, et à bientôt ! »"
    ],
    "image": {
     "decor": "livre/sommet-volcan.svg",
@@ -1259,16 +1280,16 @@
    "code": "conduit",
    "titre": "En voiture !",
    "texte": [
-    "Le rat donne sa casquette à la poule, le petit dragon souffle, et le train part !",
+    "Le rat donne sa casquette à la poule. Le petit dragon souffle, et le train part !",
     {
      "si": "!vu:bain",
-     "t": "Il porte du chaud et du chocolat partout, à la forge et dans toutes les maisons."
+     "t": "Il porte du chaud et du chocolat dans toute la ville."
     },
     {
      "si": "vu:bain",
-     "t": "Il porte du chaud et du chocolat partout, même au bain. « Oh non ! » dit le cochon."
+     "t": "Il porte du chaud dans toute la ville, et même au bain. « Oh non ! » dit le cochon."
     },
-    "« Un peu moins vite ? » dit Gobi, les yeux fermés.",
+    "« Un peu moins vite ! » crie Gobi, les yeux fermés.",
     "« Cot ! » dit la poule. Et elle va encore plus vite."
    ],
    "image": {
@@ -1291,11 +1312,12 @@
    "code": "papier",
    "titre": "Quel chapeau ?",
    "texte": [
+    "Le petit dragon se couche dans le lit grand comme un bateau.",
+    "Il dort, il souffle, et tout le volcan devient chaud.",
     "« Le petit du papier, c’est lui ! » dit Gobi.",
-    "Dans le lit grand comme un bateau, le petit dragon dort. Il souffle, et tout le volcan a chaud.",
-    "Le matin, avec le chocolat, un autre papier arrive de la mer :",
-    "« Merci pour le petit ! À dimanche ! Mais où est mon chapeau ? »",
-    "« Quel chapeau ? » dit la poule, assise dedans."
+    "Le matin, un autre papier arrive de la mer :",
+    "« Merci de garder mon petit ! Je reviens dimanche. Mais où est mon chapeau ? Le grand dragon. »",
+    "« Quel chapeau ? » dit la poule. Elle est assise dedans !"
    ],
    "image": {
     "decor": "livre/chambre-dragon.svg",

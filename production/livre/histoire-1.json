@@ -1,7 +1,7 @@
 {
   "code": "marais-nuit",
   "titre": "Qui fait hou dans la nuit ?",
-  "accroche": "Chaque nuit, un drôle de bruit vient du marais. Prends le bateau, et va voir qui fait « Hou ! ».",
+  "accroche": "Chaque nuit, un bruit réveille Nénu la grenouille : « Hou ! Hou ! » Prends le bateau, et cherche qui fait ce bruit.",
   "lieu": "marais-jumeau",
   "ton": "Mystère tendre : un peu de frisson, puis un grand sourire.",
   "inspiration": [
@@ -85,8 +85,7 @@
     "grosse": "forme d’un mot de la liste",
     "sort": "forme d’un mot de la liste",
     "arrive": "forme d’un mot de la liste",
-    "regardent": "forme d’un mot de la liste",
-    "lèves": "forme d’un mot de la liste",
+    "lèves": "mot nouveau",
     "rit": "forme d’un mot de la liste",
     "était": "forme d’un mot de la liste",
     "répond": "forme d’un mot de la liste",
@@ -97,7 +96,6 @@
     "me": "petit mot",
     "moi": "petit mot",
     "comme": "petit mot",
-    "personne": "petit mot",
     "merci": "petit mot",
     "hou": "bruit ou cri",
     "plouf": "bruit ou cri",
@@ -107,11 +105,8 @@
     "marais": "mot nouveau",
     "eau": "mot nouveau",
     "saute": "mot nouveau",
-    "brume": "mot nouveau",
     "tête": "mot nouveau",
     "cache": "mot nouveau",
-    "recommence": "mot nouveau",
-    "gagnes": "forme d’un mot de la liste",
     "drôle": "mot nouveau",
     "bouge": "mot nouveau",
     "dors": "mot nouveau",
@@ -120,25 +115,105 @@
     "chanson": "mot nouveau",
     "ronfle": "mot nouveau",
     "gilet": "mot nouveau",
-    "vais": "forme d’un mot de la liste",
-    "revient": "forme d’un mot de la liste"
+    "revient": "forme d’un mot de la liste",
+    "promènes": "mot nouveau",
+    "fatiguée": "mot nouveau",
+    "réveille": "mot nouveau",
+    "monstre": "mot nouveau",
+    "bizarre": "mot nouveau",
+    "brillent": "mot nouveau",
+    "tape": "mot nouveau",
+    "demandes": "mot nouveau",
+    "caché": "mot nouveau",
+    "cacher": "mot nouveau",
+    "appelle": "mot nouveau",
+    "nage": "mot nouveau",
+    "vole": "forme d’un mot de la liste",
+    "voler": "mot nouveau",
+    "flaque": "mot nouveau",
+    "appeler": "mot nouveau",
+    "bouger": "mot nouveau",
+    "doucement": "mot nouveau",
+    "sourit": "mot nouveau",
+    "gêne": "mot nouveau",
+    "voyages": "mot nouveau",
+    "bientôt": "mot nouveau",
+    "difficile": "mot nouveau",
+    "promène": "mot nouveau",
+    "viens": "forme d’un mot de la liste",
+    "chercher": "forme d’un mot de la liste",
+    "cherchez": "forme d’un mot de la liste",
+    "allons": "forme d’un mot de la liste",
+    "parler": "forme d’un mot de la liste",
+    "crie": "forme d’un mot de la liste",
+    "cries": "forme d’un mot de la liste",
+    "gagné": "forme d’un mot de la liste",
+    "réponds": "forme d’un mot de la liste",
+    "aller": "forme d’un mot de la liste",
+    "rentre": "forme d’un mot de la liste",
+    "chante": "forme d’un mot de la liste",
+    "aider": "forme d’un mot de la liste",
+    "couche": "forme d’un mot de la liste",
+    "voit": "forme d’un mot de la liste",
+    "besoin": "forme d’un mot de la liste",
+    "près": "forme d’un mot de la liste",
+    "sait": "forme d’un mot de la liste",
+    "sais": "forme d’un mot de la liste",
+    "peux": "forme d’un mot de la liste",
+    "chose": "forme d’un mot de la liste",
+    "choses": "forme d’un mot de la liste",
+    "quelqu": "petit mot",
+    "quoi": "petit mot",
+    "jusque": "petit mot",
+    "jusqu": "petit mot",
+    "si": "petit mot",
+    "bonsoir": "petit mot",
+    "pourquoi": "petit mot",
+    "maintenant": "petit mot",
+    "oh": "bruit ou cri",
+    "prendre": "forme d’un mot de la liste",
+    "lui": "petit mot",
+    "joli": "forme d’un mot de la liste",
+    "leur": "petit mot",
+    "montrer": "forme d’un mot de la liste",
+    "veux": "forme d’un mot de la liste",
+    "trouver": "forme d’un mot de la liste",
+    "rien": "petit mot",
+    "toujours": "petit mot",
+    "faire": "forme d’un mot de la liste",
+    "dirait": "petit mot",
+    "vu": "forme d’un mot de la liste",
+    "mangé": "forme d’un mot de la liste",
+    "pris": "forme d’un mot de la liste",
+    "fort": "forme d’un mot de la liste",
+    "dis": "forme d’un mot de la liste",
+    "ris": "forme d’un mot de la liste",
+    "presque": "petit mot",
+    "mieux": "forme d’un mot de la liste",
+    "qu": "petit mot",
+    "demander": "mot nouveau",
+    "réveillé": "mot nouveau",
+    "promener": "mot nouveau",
+    "parti": "forme d’un mot de la liste"
   },
   "depart": "bruit",
   "pages": [
     {
       "numero": 1,
       "code": "bruit",
-      "titre": "Le bruit",
+      "titre": "Un bruit dans la nuit",
       "heure": "soir",
       "arrive": [
         "gobi",
         "nenu"
       ],
       "texte": [
-        "Ce soir, tu es au bord du marais avec Gobi et Nénu.",
-        "« Hou ! Hou ! » Un drôle de bruit vient de l’eau.",
-        "« Ça recommence, dit Nénu. Depuis trois nuits, je ne dors plus ! »",
-        "Nénu te donne un gilet, et Gobi saute dans le bateau : « On y va ! »"
+        "Ce soir, tu te promènes au bord du marais avec ton ami Gobi.",
+        "Nénu la grenouille arrive. Elle est très fatiguée.",
+        "Elle dit : « Je ne dors plus ! Chaque nuit, un bruit me réveille. Écoute ! »",
+        "« Hou ! Hou ! » Le bruit vient de loin, au milieu de l’eau.",
+        "« C’est peut-être un monstre... » dit Gobi tout bas.",
+        "Nénu montre son bateau : « Viens avec moi ! On va chercher qui fait ce bruit. »"
       ],
       "image": {
         "decor": "decors/regions/marais-jumeau.webp",
@@ -150,7 +225,7 @@
       },
       "choix": [
         {
-          "texte": "Tu montes avec Gobi et Nénu.",
+          "texte": "Tu mets un gilet, et tu montes dans le bateau.",
           "vers": "place"
         }
       ]
@@ -164,9 +239,10 @@
         "petit"
       ],
       "texte": [
-        "Le bateau est petit. Il reste une seule place : pour la lampe, ou pour ce gros caillou rond.",
-        "« La lampe montre le chemin, dit Nénu. Mais avec un caillou bien lourd, le bateau ne danse pas sur l’eau. »",
-        "Gobi touche le caillou : « Il est tout chaud ! »"
+        "Le bateau de Nénu est tout petit. Il reste juste une place pour une chose.",
+        "Tu peux prendre une lampe. Elle fait de la lumière dans le noir.",
+        "Ou tu peux prendre un gros caillou rond. Il est lourd : avec lui, le bateau va moins bouger.",
+        "Gobi touche le caillou. « C’est bizarre, dit-il. Il est tout chaud ! »"
       ],
       "image": {
         "decor": "decors/exercices/marais-ponton.png",
@@ -181,14 +257,14 @@
       ],
       "choix": [
         {
-          "texte": "Tu prends la lampe.",
+          "texte": "Tu prends la lampe, pour voir dans le noir.",
           "vers": "brume-lampe",
           "gagne": [
             "lampe"
           ]
         },
         {
-          "texte": "Tu prends le gros caillou rond.",
+          "texte": "Tu prends le gros caillou, pour que le bateau bouge moins.",
           "vers": "brume-caillou",
           "gagne": [
             "caillou"
@@ -205,8 +281,11 @@
         "petit"
       ],
       "texte": [
-        "Le bateau part dans la brume. La lampe fait un rond jaune sur l’eau noire.",
-        "À gauche, dans les herbes, deux petits yeux te regardent. À droite, plouf !"
+        "Le bateau avance sur l’eau noire. Ta lampe fait un joli rond de lumière.",
+        "Tout à coup, Gobi te montre deux choses.",
+        "À gauche, deux petits yeux brillent dans les herbes.",
+        "À droite, quelqu’un saute dans l’eau : plouf !",
+        "Nénu dit : « Allons leur demander qui fait hou ! »"
       ],
       "image": {
         "decor": "decors/exercices/marais-nenuphars.png",
@@ -217,7 +296,7 @@
       },
       "choix": [
         {
-          "texte": "Tu vas à gauche, vers les yeux.",
+          "texte": "Tu vas à gauche, vers les deux yeux.",
           "vers": "canard",
           "gagne": [
             "canard"
@@ -238,11 +317,12 @@
       "titre": "Toc ! Toc !",
       "heure": "nuit",
       "texte": [
-        "La nuit est bien noire, mais avec le gros caillou, le bateau ne danse pas.",
-        "Toc ! Toc !",
-        "« C’est toi, Gobi ? dit Nénu.",
-        "— Non, ce n’est pas moi ! »",
-        "À gauche, dans les herbes, deux petits yeux te regardent. À droite, plouf !"
+        "Le bateau avance sur l’eau noire. Avec le gros caillou, il ne bouge presque pas.",
+        "Toc ! Toc ! Quelqu’un tape dans le bateau.",
+        "« Ce n’est pas moi, dit Gobi. C’est le caillou !",
+        "— Un caillou ne tape pas ! » dit Nénu, et elle rit.",
+        "À gauche, deux petits yeux brillent dans les herbes. À droite, quelqu’un saute dans l’eau : plouf !",
+        "Nénu dit : « Allons leur demander qui fait hou ! »"
       ],
       "image": {
         "decor": "decors/exercices/marais-nenuphars.png",
@@ -253,7 +333,7 @@
       },
       "choix": [
         {
-          "texte": "Tu vas à gauche, vers les yeux.",
+          "texte": "Tu vas à gauche, vers les deux yeux.",
           "vers": "canard",
           "gagne": [
             "canard"
@@ -279,15 +359,17 @@
       "texte": [
         {
           "si": "lampe",
-          "t": "Tu lèves la lampe : ce n’est pas un loup, c’est un canard !"
+          "t": "Tu vas vers les deux yeux, et tu lèves ta lampe : c’est un canard !"
         },
         {
           "si": "caillou",
-          "t": "La lune sort de la brume : ce n’est pas un loup, c’est un canard !"
+          "t": "Tu vas vers les deux yeux, et la lune sort : c’est un canard !"
         },
-        "« Avec cette brume, je ne trouve plus mon nid, dit-il.",
-        "— Il est juste derrière toi ! » dit Nénu.",
-        "Le canard rit : « Je reste avec vous ! Moi, je vais très vite. »"
+        "« Il fait trop noir, dit-il. Je ne trouve plus mon nid ! »",
+        "Nénu regarde derrière lui : le nid est juste là !",
+        "Le canard rit : « Merci ! Vous cherchez quoi, dans la nuit ?",
+        "— On cherche qui fait hou », dit Gobi.",
+        "« Moi, je vole très vite, dit le canard. Je viens vous aider ! »"
       ],
       "image": {
         "decor": "decors/exercices/marais-grenouilles.png",
@@ -298,7 +380,7 @@
       },
       "choix": [
         {
-          "texte": "Tu vas vers le drôle de bruit.",
+          "texte": "Tu pars vers le bruit, avec le canard.",
           "vers": "ile"
         }
       ]
@@ -314,15 +396,17 @@
       "texte": [
         {
           "si": "lampe",
-          "t": "Tu tournes la lampe vers le bruit."
+          "t": "Tu vas vers le plouf, et tu lèves ta lampe."
         },
         {
           "si": "caillou",
-          "t": "La lune sort de la brume."
+          "t": "Tu vas vers le plouf. La lune sort, et tu vois mieux."
         },
-        "Dans un trou d’eau bien trop petit, un poisson orange saute, saute, saute !",
-        "Tu le prends dans tes deux mains et, plouf, il est dans le marais.",
-        "« Merci ! Je reste avec vous, dit-il. Sous l’eau, moi, je vois tout ! »"
+        "Un poisson orange saute dans une flaque bien trop petite pour lui !",
+        "Tu le prends dans tes mains, et tu le mets dans l’eau du marais.",
+        "Il est content : « Merci ! Vous cherchez quoi, dans la nuit ?",
+        "— On cherche qui fait hou », dit Gobi.",
+        "« Moi, je vois tout sous l’eau, dit le poisson orange. Je viens vous aider ! »"
       ],
       "image": {
         "decor": "decors/exercices/marais-grenouilles.png",
@@ -333,7 +417,7 @@
       },
       "choix": [
         {
-          "texte": "Tu vas vers le drôle de bruit.",
+          "texte": "Tu pars vers le bruit, avec le poisson orange.",
           "vers": "ile"
         }
       ]
@@ -341,20 +425,20 @@
     {
       "numero": 7,
       "code": "ile",
-      "titre": "L’île",
+      "titre": "Une drôle d’île",
       "heure": "nuit",
       "texte": [
         {
           "si": "canard",
-          "t": "Le canard part devant le bateau."
+          "t": "Le canard vole devant le bateau, pour montrer le chemin."
         },
         {
           "si": "poisson",
-          "t": "Le poisson orange part devant le bateau."
+          "t": "Le poisson orange nage devant le bateau, pour montrer le chemin."
         },
-        "« Hou ! Hou ! » Le bruit est là, dans la brume.",
-        "C’est une petite île, avec de l’herbe et un arbre.",
-        "« Drôle d’île ! dit Nénu. Hier, elle n’était pas là. »"
+        "« Hou ! Hou ! » Cette fois, le bruit est tout près !",
+        "Devant toi, il y a une petite île, avec de l’herbe et un arbre. Le bruit vient de là !",
+        "Nénu ouvre de grands yeux. « C’est bizarre, dit-elle. Hier, il n’y avait pas d’île ici ! »"
       ],
       "image": {
         "decor": "à peindre : ile-tortue-1",
@@ -362,14 +446,14 @@
       },
       "choix": [
         {
-          "texte": "Tu montes sur l’île.",
+          "texte": "Tu montes sur l’île, pour voir qui fait le bruit.",
           "vers": "dos",
           "gagne": [
             "dos"
           ]
         },
         {
-          "texte": "Tu fais « Hou ! », toi aussi.",
+          "texte": "Tu restes dans le bateau, et tu réponds : « Hou ! »",
           "vers": "reponse",
           "gagne": [
             "hou"
@@ -380,15 +464,17 @@
     {
       "numero": 8,
       "code": "dos",
-      "titre": "Sur l’île",
+      "titre": "L’île bouge !",
       "heure": "nuit",
       "arrive": [
         "tortue"
       ],
       "texte": [
-        "Tu marches dans l’herbe avec Gobi. Mais l’arbre bouge, l’herbe bouge, toute l’île bouge !",
-        "Une grosse tête sort de l’eau : « Qui marche sur mon dos ? »",
-        "Ce n’est pas une île, c’est une tortue, grande comme une maison !"
+        "Tu montes sur l’île avec Gobi, et tu marches dans l’herbe.",
+        "Mais l’herbe bouge. L’arbre bouge. Toute l’île bouge !",
+        "Une grosse tête sort de l’eau, et elle te sourit : « Bonsoir ! Tu marches sur mon dos ! »",
+        "Ce n’est pas une île. C’est une tortue, grande comme une maison !",
+        "« C’est elle qui fait hou ! » dit Gobi."
       ],
       "image": {
         "decor": "à peindre : ile-tortue-2",
@@ -397,12 +483,12 @@
       "choix": [
         {
           "si": "caillou",
-          "texte": "Tu écoutes la tortue.",
+          "texte": "Tu demandes à la tortue pourquoi elle fait « Hou ! ».",
           "vers": "perdu-caillou"
         },
         {
           "si": "lampe",
-          "texte": "Tu écoutes la tortue.",
+          "texte": "Tu demandes à la tortue pourquoi elle fait « Hou ! ».",
           "vers": "perdu-lampe"
         }
       ]
@@ -410,15 +496,17 @@
     {
       "numero": 9,
       "code": "reponse",
-      "titre": "Hou !",
+      "titre": "L’île répond !",
       "heure": "nuit",
       "arrive": [
         "tortue"
       ],
       "texte": [
-        "« Hou ! » L’île écoute. Puis elle tourne. Une île qui tourne ?",
-        "Une grosse tête sort de l’eau : « Qui répond, dans la nuit ? »",
-        "Ce n’est pas une île, c’est une tortue, grande comme une maison !"
+        "Tu cries très fort : « Hou ! Hou ! »",
+        "Alors, l’île tourne, tout doucement. Une île qui tourne ?",
+        "Une grosse tête sort de l’eau, et elle te sourit : « Bonsoir ! Qui me répond ? »",
+        "Ce n’est pas une île. C’est une tortue, grande comme une maison !",
+        "« C’est elle qui fait hou ! » dit Gobi."
       ],
       "image": {
         "decor": "à peindre : ile-tortue-2",
@@ -427,12 +515,12 @@
       "choix": [
         {
           "si": "caillou",
-          "texte": "Tu écoutes la tortue.",
+          "texte": "Tu demandes à la tortue pourquoi elle fait « Hou ! ».",
           "vers": "perdu-caillou"
         },
         {
           "si": "lampe",
-          "texte": "Tu écoutes la tortue.",
+          "texte": "Tu demandes à la tortue pourquoi elle fait « Hou ! ».",
           "vers": "perdu-lampe"
         }
       ]
@@ -445,14 +533,17 @@
       "texte": [
         {
           "si": "dos",
-          "t": "La tortue tourne la tête vers toi."
+          "t": "Tu es au milieu de son dos, alors la tortue tourne la tête pour te parler."
         },
         {
           "si": "hou",
-          "t": "La tortue pose la tête au bord du bateau."
+          "t": "La tortue pose sa tête au bord du bateau pour te parler."
         },
-        "« Je joue à cache-cache avec mon petit, dit-elle. Quand il ferme sa maison, il est rond comme un caillou. »",
-        "Rond comme un caillou ? Dans le bateau, ton gros caillou fait : toc ! toc !"
+        "« Je joue à cache-cache avec mon petit, dit-elle. Je l’appelle : hou ! hou !",
+        "Pour se cacher, il rentre sa tête et ses pattes. Il est rond comme un caillou ! »",
+        "Un caillou ? Tu regardes le gros caillou rond, dans le bateau.",
+        "Il est tout chaud, et il fait : toc ! toc !",
+        "Et si ce n’était pas un caillou ?"
       ],
       "image": {
         "decor": "à peindre : ile-tortue-2",
@@ -463,7 +554,7 @@
       },
       "choix": [
         {
-          "texte": "Tu donnes le caillou à la tortue.",
+          "texte": "Tu montres le caillou à la tortue.",
           "vers": "porte"
         }
       ]
@@ -479,14 +570,16 @@
       "texte": [
         {
           "si": "dos",
-          "t": "La tortue tourne la tête vers toi."
+          "t": "Tu es au milieu de son dos, alors la tortue tourne la tête pour te parler."
         },
         {
           "si": "hou",
-          "t": "La tortue pose la tête au bord du bateau."
+          "t": "La tortue pose sa tête au bord du bateau pour te parler."
         },
-        "« Je joue à cache-cache avec mon petit, dit-elle. Quand il ferme sa maison, il est rond comme un caillou.",
-        "— Le gros caillou tout chaud ! dit Nénu. Il est resté au bord de l’eau ! »"
+        "« Je joue à cache-cache avec mon petit, dit-elle. Je l’appelle : hou ! hou !",
+        "Pour se cacher, il rentre sa tête et ses pattes. Il est rond comme un caillou ! »",
+        "Nénu saute sur ses pieds : « Le gros caillou tout chaud ! C’était lui ! »",
+        "Mais le caillou est resté là-bas, au bord de l’eau. Tu veux aider la tortue à trouver son petit."
       ],
       "image": {
         "decor": "à peindre : ile-tortue-2",
@@ -494,17 +587,17 @@
       },
       "choix": [
         {
-          "texte": "Tu lèves la lampe, très haut.",
+          "texte": "Tu lèves ta lampe très haut, pour appeler le petit.",
           "vers": "lumiere"
         },
         {
           "si": "canard",
-          "texte": "Tu suis le canard.",
+          "texte": "Tu demandes au canard de voler jusqu’au caillou.",
           "vers": "traces"
         },
         {
           "si": "poisson",
-          "texte": "Tu suis le poisson orange.",
+          "texte": "Tu demandes au poisson orange de chercher sous l’eau.",
           "vers": "sous-eau"
         }
       ]
@@ -512,18 +605,19 @@
     {
       "numero": 12,
       "code": "porte",
-      "titre": "La petite porte",
+      "titre": "Ce n’est pas un caillou !",
       "heure": "nuit",
       "texte": [
-        "Une patte sort du caillou. Puis deux, puis quatre, puis une petite tête !",
-        "« Tu m’as trouvé ! » dit le caillou, et la grande tortue rit.",
+        "Une patte sort du caillou. Puis deux, puis trois, puis quatre, et une petite tête !",
+        "Ce n’est pas un caillou, c’est le petit de la tortue ! Il était caché dans ton bateau.",
+        "« Tu m’as trouvé ! » dit-il, et il rit.",
         {
           "si": "dos",
-          "t": "« Reste sur mon dos, dit-elle. Cette nuit, je te porte partout ! »"
+          "t": "Sa maman te dit : « Merci ! Reste sur mon dos. Cette nuit, je te porte où tu veux. »"
         },
         {
           "si": "hou",
-          "t": "« Monte sur mon dos, dit-elle. Cette nuit, je te porte partout ! »"
+          "t": "Sa maman te dit : « Merci ! Monte sur mon dos. Cette nuit, je te porte où tu veux. »"
         }
       ],
       "image": {
@@ -535,11 +629,11 @@
       },
       "choix": [
         {
-          "texte": "Tu pars voir la mer.",
+          "texte": "Tu veux aller voir la mer.",
           "vers": "fin-mer"
         },
         {
-          "texte": "Tu restes dormir sur son dos.",
+          "texte": "Tu veux dormir ici, sur son dos.",
           "vers": "fin-dormir"
         }
       ]
@@ -547,22 +641,24 @@
     {
       "numero": 13,
       "code": "lumiere",
-      "titre": "Une petite lune",
+      "titre": "Comme une petite lune",
       "heure": "nuit",
       "arrive": [
         "petit"
       ],
       "texte": [
-        "Tu montes sur la tête de la tortue, et tu lèves la lampe. C’est comme une petite lune !",
+        "Tu montes sur la tête de la tortue, et tu lèves ta lampe très haut.",
         {
           "si": "canard",
-          "t": "« Petit, suis la lumière ! » dit le canard dans le ciel."
+          "t": "Le canard vole partout, et il crie : « Petit, viens vers la lumière ! »"
         },
         {
           "si": "poisson",
-          "t": "« Petit, suis la lumière ! » dit le poisson orange sous l’eau."
+          "t": "Le poisson orange nage partout, et il crie : « Petit, viens vers la lumière ! »"
         },
-        "Un caillou arrive sur l’eau. Un caillou avec quatre pattes ! « Maman ! » dit-il."
+        "Bientôt, un caillou arrive sur l’eau. Un caillou qui nage, avec quatre pattes !",
+        "C’est le petit de la tortue ! « J’ai gagné, maman, dit-il. Tu ne m’as pas trouvé ! »",
+        "Sa maman rit : « La nuit, c’est trop difficile ! On ne voit rien ! »"
       ],
       "image": {
         "decor": "à peindre : ile-tortue-2",
@@ -574,7 +670,7 @@
       },
       "choix": [
         {
-          "texte": "Tu donnes la lampe à la tortue.",
+          "texte": "Tu donnes ta lampe à la tortue, pour l’aider à jouer la nuit.",
           "vers": "fin-phare"
         }
       ]
@@ -588,9 +684,11 @@
         "petit"
       ],
       "texte": [
-        "Le canard part vers le bord de l’eau, et il revient très vite.",
-        "« Le caillou n’est plus là ! dit-il. Mais des traces de pattes vont vers une maison verte.",
-        "— Verte ? dit Nénu. Mais c’est ma maison ! »"
+        "Le canard vole jusqu’au bord de l’eau, et il revient très vite.",
+        "Il dit : « Le caillou n’est plus là ! Mais j’ai vu des traces de petites pattes. »",
+        "Le petit s’est réveillé, et il est parti se promener !",
+        "« Les traces vont vers une maison verte, dit le canard.",
+        "— Une maison verte ? Mais c’est chez moi ! » dit Nénu."
       ],
       "image": {
         "decor": "decors/exercices/marais-nenuphars.png",
@@ -601,7 +699,7 @@
       },
       "choix": [
         {
-          "texte": "Tu suis les traces avec ta lampe.",
+          "texte": "Tu suis les traces avec ta lampe, jusque chez Nénu.",
           "vers": "fin-lit"
         }
       ]
@@ -615,10 +713,11 @@
         "petit"
       ],
       "texte": [
-        "La tortue te porte, et tu suis le poisson orange. Avec ta lampe, tu regardes sous l’eau.",
-        "Un caillou avec quatre pattes joue avec les poissons !",
-        "« Chut ! dit-il. Je joue à cache-cache avec maman !",
-        "— Et tu gagnes, dit Nénu : elle te cherche partout ! »"
+        "Le poisson orange nage loin, et il revient vite : « J’ai trouvé ! Viens voir ! »",
+        "Tu lèves ta lampe, et tu regardes sous l’eau.",
+        "Un caillou à quatre pattes joue avec les poissons. C’est le petit de la tortue !",
+        "Il te dit : « Chut ! Je joue à cache-cache. Maman ne sait pas où je suis ! »",
+        "Nénu rit : « Oui, elle te cherche, et elle fait beaucoup de bruit ! »"
       ],
       "image": {
         "decor": "decors/exercices/marais-poissons.png",
@@ -630,7 +729,7 @@
       },
       "choix": [
         {
-          "texte": "Tu montres le petit à sa maman.",
+          "texte": "Tu dis à la tortue où est son petit.",
           "vers": "fin-cache"
         }
       ]
@@ -642,17 +741,19 @@
       "heure": "nuit",
       "heureFin": "matin",
       "texte": [
-        "La tortue marche toute la nuit, avec son petit sur la tête.",
+        "La tortue part vers la mer. Tu voyages sur son dos toute la nuit, avec Gobi et Nénu.",
         {
           "si": "canard",
-          "t": "Dans le ciel, le canard montre le chemin."
+          "t": "Le canard vole devant, pour montrer le chemin."
         },
         {
           "si": "poisson",
-          "t": "Dans l’eau, le poisson orange montre le chemin."
+          "t": "Le poisson orange nage devant, pour montrer le chemin."
         },
-        "Au matin, plus de brume : devant toi, il y a la mer !",
-        "« Hou ! Hou ! » fait la tortue. Cette fois, c’est une chanson, et Nénu danse !"
+        "Au matin, tu vois la mer. Elle est grande et toute bleue !",
+        "Le petit monte sur la tête de sa maman pour mieux voir.",
+        "La tortue est si contente qu’elle chante : « Hou ! Hou ! Hou ! »",
+        "Et Nénu ? Le bruit ne la gêne plus du tout : elle danse !"
       ],
       "image": {
         "decor": "à peindre : mer-matin",
@@ -666,20 +767,22 @@
     {
       "numero": 17,
       "code": "fin-dormir",
-      "titre": "Une longue nuit",
+      "titre": "Bonne nuit !",
       "heure": "nuit",
       "texte": [
-        "Sur le dos de la tortue, l’herbe est douce comme un lit. Plus personne ne fait « Hou ! ».",
+        "Sur le dos de la tortue, l’herbe est douce comme un lit.",
         {
           "si": "canard",
-          "t": "Le canard dort dans l’herbe, à côté de toi."
+          "t": "Le canard se couche à côté de toi."
         },
         {
           "si": "poisson",
-          "t": "Le poisson orange dort sous une feuille."
+          "t": "Le poisson orange se couche sous une feuille, dans l’eau."
         },
-        "« Rrron ! Rrron ! » La tortue ronfle, et son petit aussi !",
-        "« Quatre nuits sans dormir ! » dit Nénu, et elle rit."
+        "Le petit est trouvé, alors sa maman ne fait plus « Hou ! ». Nénu va enfin dormir !",
+        "Mais un autre bruit commence : « Rrron ! Rrron ! »",
+        "C’est la tortue. Elle dort, et elle ronfle très, très fort !",
+        "« Oh non ! » dit Nénu, et elle rit."
       ],
       "image": {
         "decor": "à peindre : ile-tortue-1",
@@ -689,28 +792,28 @@
         ]
       },
       "fin": {
-        "nom": "Quatre nuits",
+        "nom": "La tortue qui ronfle",
         "genre": "drôle"
       }
     },
     {
       "numero": 18,
       "code": "fin-phare",
-      "titre": "Le phare",
+      "titre": "Une lumière dans l’arbre",
       "heure": "nuit",
       "texte": [
-        "Tu poses la lampe dans l’arbre, sur le dos de la tortue.",
-        "Depuis, chaque nuit, une lumière va et vient sur le marais.",
+        "Tu mets ta lampe dans l’arbre, sur le dos de la tortue.",
+        "Maintenant, le petit voit toujours où est sa maman. Elle n’a plus besoin de faire « Hou ! ».",
         {
           "si": "canard",
-          "t": "Elle montre le chemin au petit, aux bateaux et au canard."
+          "t": "Le canard aussi regarde la lumière, pour trouver son nid."
         },
         {
           "si": "poisson",
-          "t": "Elle montre le chemin au petit, aux bateaux et au poisson orange."
+          "t": "Le poisson orange aussi regarde la lumière, et il danse sous elle."
         },
-        "C’est le seul phare du monde qui marche !",
-        "Et Nénu ? Elle dort !"
+        "Chaque nuit, la lampe se promène sur l’eau. On dirait un phare avec des pattes !",
+        "Et Nénu ? Chut ! Elle dort enfin."
       ],
       "image": {
         "decor": "à peindre : ile-tortue-2",
@@ -722,7 +825,7 @@
         ]
       },
       "fin": {
-        "nom": "Le phare qui marche",
+        "nom": "Le phare à quatre pattes",
         "genre": "merveilleuse"
       }
     },
@@ -735,9 +838,11 @@
         "petit"
       ],
       "texte": [
-        "Chez Nénu, il n’y a plus de soupe, et la chaise est tombée. Dans le lit, il y a un caillou qui dort !",
-        "La tortue regarde par la fenêtre : « Chut ! Il rêve ! »",
-        "Nénu n’a plus de lit, mais plus personne ne fait « Hou ! ». Alors elle dort sur le tapis, avec le canard."
+        "Tu entres chez Nénu avec ta lampe. Quelqu’un a mangé toute la soupe !",
+        "Et dans le lit, il y a un gros caillou qui dort. C’est le petit de la tortue !",
+        "Sa maman regarde par la fenêtre, et elle dit tout bas : « Trouvé ! »",
+        "Elle ne fait plus « Hou ! », alors Nénu peut enfin dormir.",
+        "Mais son lit est pris ! Nénu dort sur le tapis, avec le canard."
       ],
       "image": {
         "decor": "decors/exercices/foret-buee.png",
@@ -759,9 +864,12 @@
       "heure": "nuit",
       "heureFin": "matin",
       "texte": [
-        "« Trouvé ! » La grande tortue rit : « À mon tour, je me cache ! »",
-        "Gobi compte : un, deux, trois... dix ! Tu cherches partout avec ta lampe, avec le petit et le poisson orange.",
-        "Au matin, Nénu regarde le marais : « Drôle d’île ! Hier, elle n’était pas là. »"
+        "« Trouvé ! » dit la grande tortue à son petit. « Maintenant, c’est moi qui me cache ! »",
+        "Gobi ferme les yeux, et il compte jusqu’à dix.",
+        "Tu la cherches toute la nuit avec ta lampe, le petit et le poisson orange. Rien !",
+        "Au matin, Nénu regarde l’eau : il y a une petite île, avec un arbre.",
+        "« C’est bizarre, dit-elle. Hier, il n’y avait pas d’île ici ! »",
+        "Toi, tu ris. Tu sais très bien qui c’est !"
       ],
       "image": {
         "decor": "à peindre : ile-tortue-1"

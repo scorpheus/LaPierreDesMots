@@ -51,7 +51,7 @@ export const imagePaysage = (chemin: CodeChemin): string => urlAsset(cheminDuPay
 const OBJETS = ['bille', 'carotte', 'cartable', 'citron', 'pain', 'pomme-panier', 'quille', 'raisin', 'salade', 'tomate'] as const;
 /** Les objets peints des scènes (31 déc. 2026). */
 const PEINTS = ['pierre-grise', 'pierre-claire', 'eau', 'berge', 'haie', 'porte-fermee', 'porte-ouverte', 'bourse', 'cadran', 'gare', 'pancarte', 'terre', 'sac-etiquette',
-  'caisse-etiquette', 'graine', 'sac-bleu', 'charrette', 'tarte', 'assiette', 'piece-centimes', 'piece-un', 'piece-deux', 'billet-5', 'billet-10', 'billet-20', 'billet-50', 'poids',
+  'caisse-etiquette', 'graine', 'sac', 'sac-bleu', 'charrette', 'tarte', 'assiette', 'piece-centimes', 'piece-un', 'piece-deux', 'billet-5', 'billet-10', 'billet-20', 'billet-50', 'poids',
   'balance-pied', 'balance-plateau', 'balance-fleau', 'planche-clous', 'mur', 'herbe', 'planche', 'maison-rouge', 'maison-bleue', 'maison-jaune', 'maison-verte', 'maison-orange',
   'maison-rose', 'maison-violette', 'maison-grise', 'arbre', 'ecole'] as const;
 export type ObjetPeint = (typeof PEINTS)[number];
