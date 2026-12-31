@@ -29,6 +29,9 @@ l'entrée du registre.
 ## Règles d'écriture
 
 - Phrases courtes, présent, mots du CE1 ; tout mot hors liste est déclaré dans la source avec sa raison.
+- **On comprend du premier coup** (parent, 31 déc. 2026 : « on comprend rien »). Chaque page dit où l'on est et la suite du choix, qui est là, ce qui se
+  passe et pourquoi, puis ce qu'on cherche. La blague vient après le sens. Neuf phrases courtes valent mieux que quatre denses. Avant de montrer une
+  histoire, la relire à froid, par parties entières, sans avoir ouvert sa vérité.
 - L'enfant n'est jamais accusé, ni fille ni garçon. Aucun ami n'a mal.
 - **Aucun parent en larmes, aucun enfant perdu ni laissé seul, aucune inquiétude qui dure d'une page à l'autre** (parent, 31 déc. 2026).
   Le mystère vient d'un drôle de bruit, d'une farce ou d'un jeu.

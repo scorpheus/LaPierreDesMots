@@ -19,7 +19,8 @@ import { LANCEMENT_PARENT } from '@pierre/partage/parent';
 import type { EntreeGalerie, OptionsLancement, RapportReinitialisation } from '@pierre/partage/parent';
 import { fermerZoneParent, jetonParentPose, lirePaquetNoeud, lireProfil, listerProfils, marquerOuvertureVue } from './api/client.js';
 import {
-  EcranCampement, EcranCarte, EcranCodeParent, EcranCoffre, EcranOuverture, EcranRecompense, EcranReglagesLecture, prechargerEcrans
+  EcranCampement, EcranCarte, EcranChevalet, EcranCodeParent, EcranCoffre, EcranCuisine, EcranDashboard, EcranGalerieParent, EcranJardin,
+  EcranLivre, EcranOuverture, EcranRecompense, EcranReglagesLecture, ParcoursChemins, prechargerEcrans, prechargerLieux, VisiteDesEcrans
 } from './ecrans/ecrans-differes.js';
 import { laisserVoirLaFin } from './etat/finale.js';
 import { EcranNoeud, prechargerEcranNoeud } from './ecrans/EcranNoeudDiffere.js';
@@ -27,18 +28,6 @@ import { EcranProfils } from './ecrans/EcranProfils.js';
 import { useEtatJeu, useMagasin } from './etat/services.js';
 import { memoriserProfil } from './etat/profil-memorise.js';
 import { suivreLesEclats } from './monde/carte/memoire-carte.js';
-
-const chargerEcranChevalet = async () => import('./ecrans/EcranChevalet.js');
-const EcranChevalet = lazy(async () => ({ default: (await chargerEcranChevalet()).EcranChevalet }));
-const EcranLivre = lazy(async () => ({ default: (await import('./livre/EcranLivre.js')).EcranLivre }));
-const EcranCuisine = lazy(async () => ({ default: (await import('./cuisine/EcranCuisine.js')).EcranCuisine }));
-const EcranJardin = lazy(async () => ({ default: (await import('./jardin/EcranJardin.js')).EcranJardin }));
-
-// Les outils parent se chargent à leur ouverture, après le premier écran de jeu.
-const EcranDashboard = lazy(async () => ({ default: (await import('./ecrans/EcranDashboard.js')).EcranDashboard }));
-const EcranGalerieParent = lazy(async () => ({ default: (await import('./ecrans/EcranGalerieParent.js')).EcranGalerieParent }));
-const ParcoursChemins = lazy(async () => ({ default: (await import('./mathematiques/chemins/ParcoursChemins.js')).ParcoursChemins }));
-const VisiteDesEcrans = lazy(async () => ({ default: (await import('./parent/VisiteDesEcrans.js')).VisiteDesEcrans }));
 
 // Le banc parent local ne fait pas partie du premier chargement du jeu.
 const EcranDebugRecompenses = lazy(async () => {
@@ -262,7 +251,7 @@ function RacineRouteur(): ReactElement {
   const departFini = chemin !== CHEMIN_PAR_ECRAN.profils || joueurs.data !== undefined || joueurs.isError;
   useEffect(() => {
     if (!departFini) return;
-    void prechargerEcrans().then(prechargerEcranNoeud).then(chargerEcranChevalet).catch(() => undefined);
+    void prechargerEcrans().then(prechargerEcranNoeud).then(prechargerLieux).catch(() => undefined);
   }, [departFini]);
   const bancLocal = estHoteLocal() && chemin === CHEMINS.debugRecompenses;
   const indisponible = useEtatJeu((etat) => (!bancLocal && etat.ecran === 'chargement')
@@ -875,7 +864,7 @@ function construireRouteur() {
     }),
     createRoute({ getParentRoute: () => routeRacine, path: '/', component: RacineOuProfils }),
     createRoute({ getParentRoute: () => routeRacine, path: '/carte', component: avecSonEcran(HoteCarte, EcranCarte) }),
-    createRoute({ getParentRoute: () => routeRacine, path: '/mathematiques', component: HoteMathematiques }),
+    createRoute({ getParentRoute: () => routeRacine, path: '/mathematiques', component: avecSonEcran(HoteMathematiques, ParcoursChemins) }),
     createRoute({ getParentRoute: () => routeRacine, path: '/noeud', component: EcranNoeud }),
     createRoute({
       getParentRoute: () => routeRacine,
@@ -891,22 +880,22 @@ function construireRouteur() {
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.chevalet,
-      component: HoteChevalet
+      component: avecSonEcran(HoteChevalet, EcranChevalet)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.cuisine,
-      component: HoteCuisine
+      component: avecSonEcran(HoteCuisine, EcranCuisine)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.livre,
-      component: HoteLivre
+      component: avecSonEcran(HoteLivre, EcranLivre)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.jardin,
-      component: HoteJardin
+      component: avecSonEcran(HoteJardin, EcranJardin)
     }),
     // ── la route de la campagne de finition v3 ─────────────────────────────────────────
     createRoute({
@@ -932,17 +921,17 @@ function construireRouteur() {
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.parentDashboard,
-      component: () => <RouteParent><HoteDashboard /></RouteParent>
+      component: avecSonEcran(() => <RouteParent><HoteDashboard /></RouteParent>, EcranDashboard)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.parentGalerie,
-      component: () => <RouteParent><HoteGalerieParent /></RouteParent>
+      component: avecSonEcran(() => <RouteParent><HoteGalerieParent /></RouteParent>, EcranGalerieParent)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.parentVisite,
-      component: () => <RouteParent><HoteVisiteDesEcrans /></RouteParent>
+      component: avecSonEcran(() => <RouteParent><HoteVisiteDesEcrans /></RouteParent>, VisiteDesEcrans)
     }),
     createRoute({
       getParentRoute: () => routeRacine,

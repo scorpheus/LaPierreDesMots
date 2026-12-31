@@ -1,19 +1,14 @@
 /** Quatrième onglet : tout le jeu ouvert, en mémoire. Rien ne s'écrit dans la partie de l'enfant. */
-import { lazy, useState } from 'react';
+import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import type { Profil } from '@pierre/partage';
 import { lireMonde, urlAsset } from '../../api/client.js';
+import { EcranCuisine, EcranJardin, EcranLivre, ParcoursChemins } from '../../ecrans/ecrans-differes.js';
 import { useServices } from '../../etat/services.js';
 import { IMAGE_LIVRE } from '../../monde/images-monde.js';
 import { cheminsDEssai, cuisineDEssai, jardinDEssai, livreDEssai } from '../essais.js';
 import { Carte, imageChemin, imageLieu } from './commun.js';
-
-const ParcoursChemins = lazy(async () => ({ default: (await import('../../mathematiques/chemins/ParcoursChemins.js')).ParcoursChemins }));
-const EcranJardin = lazy(async () => ({ default: (await import('../../jardin/EcranJardin.js')).EcranJardin }));
-const EcranCuisine = lazy(async () => ({ default: (await import('../../cuisine/EcranCuisine.js')).EcranCuisine }));
-
-const EcranLivre = lazy(async () => ({ default: (await import('../../livre/EcranLivre.js')).EcranLivre }));
 
 export type CodeEssai = 'maths' | 'jardin' | 'cuisine' | 'livre';
 

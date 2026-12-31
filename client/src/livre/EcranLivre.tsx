@@ -4,12 +4,13 @@
  * Chaque lieu fini ouvre son histoire. L'enfant est le héros : il lit, il choisit, et l'histoire s'en souvient.
  * Rien ne se rate : une fin trouvée se colle dans le livre, et on relit pour trouver les autres.
  */
-import { lazy, useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { EtatMonde, Profil } from '@pierre/partage';
 import type { HistoireLivre, PasLivre, PortApiLivre } from '@pierre/partage/livre';
 import { apiLivre, lireMonde } from '../api/client.js';
 import { Panneau } from '../composants/Panneau.js';
+import { ecranDiffere } from '../ecrans/ecrans-differes.js';
 import { useEtatJeu } from '../etat/services.js';
 import { TexteColore } from '../lecture/TexteColore.js';
 import { HISTOIRES, couvertureDe, estOuverte, finsDe, nomDuLieu } from './histoires.js';
@@ -19,7 +20,7 @@ import { NIVEAUX, TEXTES_LIVRE, compteFins } from './textes.js';
 import { useLivre } from './use-livre.js';
 import './livre.css';
 
-const ToutesLesPages = lazy(async () => ({ default: (await import('./ToutesLesPages.js')).ToutesLesPages }));
+const ToutesLesPages = ecranDiffere(async () => (await import('./ToutesLesPages.js')).ToutesLesPages);
 
 export interface ProprietesEcranLivre {
   readonly profil: Pick<Profil, 'id'>;
@@ -42,6 +43,7 @@ export function EcranLivre({ profil, api = apiLivre, monde: mondeInjecte = null,
   const requeteMonde = useQuery({ queryKey: ['monde', idProfil], queryFn: () => lireMonde(profil.id), enabled: mondeInjecte === null && !pourParent });
   const monde = mondeInjecte ?? requeteMonde.data ?? null;
   const [vue, fixerVue] = useState<Vue>(RAYON);
+  useEffect(() => { if (pourParent) void ToutesLesPages.preload(); }, [pourParent]);
   const ouverte = (h: HistoireLivre): boolean => pourParent || estOuverte(h, monde) || (etat?.fins[h.code] ?? []).length > 0;
   const lire = (histoire: HistoireLivre, depart: readonly PasLivre[], retour: Vue = RAYON): void => { fixerVue({ nom: 'lecture', histoire, depart, retour }); };
   const message = probleme === null ? null : (

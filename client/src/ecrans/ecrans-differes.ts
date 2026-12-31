@@ -53,9 +53,26 @@ export const EcranOuverture = ecranDiffere(async () => (await import('./EcranOuv
 export const EcranRecompense = ecranDiffere(async () => (await import('./partie.js')).EcranRecompense);
 export const EcranCodeParent = ecranDiffere(async () => (await import('./EcranCodeParent.js')).EcranCodeParent);
 export const EcranReglagesLecture = ecranDiffere(async () => (await import('./EcranReglagesLecture.js')).EcranReglagesLecture);
+export const EcranChevalet = ecranDiffere(async () => (await import('./EcranChevalet.js')).EcranChevalet);
+export const EcranLivre = ecranDiffere(async () => (await import('../livre/EcranLivre.js')).EcranLivre);
+export const EcranCuisine = ecranDiffere(async () => (await import('../cuisine/EcranCuisine.js')).EcranCuisine);
+export const EcranJardin = ecranDiffere(async () => (await import('../jardin/EcranJardin.js')).EcranJardin);
+export const ParcoursChemins = ecranDiffere(async () => (await import('../mathematiques/chemins/ParcoursChemins.js')).ParcoursChemins);
+// Les outils des parents : jamais pris d'avance, le routeur les attend à leur ouverture.
+export const EcranDashboard = ecranDiffere(async () => (await import('./EcranDashboard.js')).EcranDashboard);
+export const EcranGalerieParent = ecranDiffere(async () => (await import('./EcranGalerieParent.js')).EcranGalerieParent);
+export const VisiteDesEcrans = ecranDiffere(async () => (await import('../parent/VisiteDesEcrans.js')).VisiteDesEcrans);
 
 /** La carte, le campement et l'histoire d'abord : ce sont les suites possibles du choix d'un joueur. */
 export async function prechargerEcrans(): Promise<void> {
   await Promise.all([EcranCarte, EcranCampement, EcranOuverture].map((ecran) => ecran.preload()));
   await Promise.all([EcranRecompense, EcranCoffre, EcranCodeParent, EcranReglagesLecture].map((ecran) => ecran.preload()));
+}
+
+/**
+ * Les autres lieux du jeu, après l'exercice. Un lieu demandé au moment du toucher montrait « La Pierre s'allume… » à
+ * chaque fois, et React garde un écran d'attente au moins 300 ms, même quand la suite est prête en 10 (31 déc. 2026).
+ */
+export async function prechargerLieux(): Promise<void> {
+  await Promise.all([ParcoursChemins, EcranLivre, EcranJardin, EcranCuisine, EcranChevalet].map((ecran) => ecran.preload()));
 }

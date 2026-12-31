@@ -36,6 +36,10 @@ les premières mesures.
   Chromium garde l'échec d'un fichier tant que la page vit. La récompense voyage avec l'exercice (`partie.ts`), elle enregistre la réussite ;
 - [x] non retenu : couper la feuille de style par écran. Elle ne retient plus l'affichage, et l'ordre des règles changerait ;
 - [x] publié en direct le 31 décembre : version `f3e8e816fcdb1a8f` (optimisation), puis `f4e06cf1b5b22393`, source `1b5bd1b` (les 32 images, T102) ;
+- [x] « à chaque fois qu'on clique sur un truc […] la pierre s'allume » (T109) : le livre, le jardin, la cuisine, le chevalet, les maths et les
+  outils des parents se chargeaient au toucher, et React garde un écran d'attente au moins 300 ms. Ils sont pris d'avance (`prechargerLieux`),
+  et le routeur garde l'ancien écran jusqu'au suivant. Même promenade, site construit : 5 attentes de 0,3 s avant, aucune après, de 0 à 51 ms par
+  lieu (281 ms au plus, processeur 4 fois plus lent). Garde : `tests/e2e/parcours-sans-attente.spec.ts`. À essayer sur la vraie tablette ;
 - [~] envoi de `main` : vérification complète de `1b66dde` rouge, quatre cas. Deux délais dépassés sur machine surchargée, rejoués verts ;
   deux de l'explorateur, qui n'attendait pas les sept écrans chargés à part, corrigé (`tests/modele/explorateur.tsx`) ;
 - [ ] trois captures de référence de la carte à refaire avec l'accord du parent : elles montrent l'ancien paysage, l'envoi attend cela ;
