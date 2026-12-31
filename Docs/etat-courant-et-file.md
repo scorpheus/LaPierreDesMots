@@ -10,7 +10,7 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] soixante grilles françaises, neuf leçons d'anglais, sauvegarde, page « Essayer » ;
 - [x] trois lieux qui arrivent un par un sur la carte, avec leur petite fenêtre ;
 - [x] image de la montgolfière, peinte ;
-- [ ] les trois images de contrôle de la carte, à refaire avec l'accord du parent ;
+- [x] les trois images de contrôle de la carte, refaites avec l'accord du parent (« Oui vas y ») ;
 - [ ] vérification complète, puis envoi de `main` ;
 - [ ] le son des mots anglais : à décider par le parent.
 
