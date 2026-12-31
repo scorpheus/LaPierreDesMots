@@ -75,7 +75,7 @@ async function preparer(page: Page, progression: readonly { noeud: string; etoil
 }
 
 /** Joue le moteur puis attend l'ACK de sa tentative et son application dans la récompense. */
-async function jouerLeNoeudEntier(page: Page): Promise<ReponseTentative> {
+async function jouerLeNoeudEntier(page: Page, rejoue = false): Promise<ReponseTentative> {
   const accuseReception = page.waitForResponse((reponse) =>
     reponse.request().method() === 'POST' && new URL(reponse.url()).pathname === '/api/tentatives');
   await page.evaluate(async () => {
@@ -108,8 +108,8 @@ async function jouerLeNoeudEntier(page: Page): Promise<ReponseTentative> {
   // T40 (parent, 19 déc. 2026) : une seule jauge, celle qui promet un cadeau. « On ne sait pas ce
   // que c'est le grand palier » : il ne remettait rien, son compte à rebours a disparu.
   const intermediaire = resultat.gainCascade.jauges.find((une) => une.palier === 'intermediaire')!;
-  // En fin de région, on fête : aucune jauge (T33).
-  const finDeRegion = resultat.gainCascade.etat.etoilesTotal === CREDITS_POUR_IMAGE;
+  // En fin de région, on fête : aucune jauge (T33). Une seule fois : l'exercice rejoué ne la relance pas (T115).
+  const finDeRegion = !rejoue && resultat.gainCascade.etat.etoilesTotal === CREDITS_POUR_IMAGE;
   await expect(page.locator('[data-ecran="recompense"]')).toHaveAttribute('data-fin-region', finDeRegion ? 'oui' : 'non');
   await expect(page.locator('[data-ecran="recompense"] [data-palier]')).toHaveCount(finDeRegion ? 0 : 1);
   if (!finDeRegion) {
@@ -147,7 +147,7 @@ test.describe('la cascade de D25', () => {
       crochets.figerHorloge(instant);
       await crochets.allerAuNoeud(noeud);
     }, { noeud: NOEUD, instant: instantDuTour(1) });
-    const rejeu = await jouerLeNoeudEntier(page);
+    const rejeu = await jouerLeNoeudEntier(page, true);
     expect(rejeu.deja, 'une nouvelle tentative réelle, pas un renvoi idempotent').toBe(false);
     expect(rejeu.gainCascade.etat, 'rejouer le même exercice ne fait pas avancer la cascade').toEqual(premier.gainCascade.etat);
     expect(rejeu.gainCascade.paliersFranchis).toEqual([]);

@@ -31,7 +31,7 @@ import type { Base } from '../contrat.js';
 import { appliquerTentativeALaCascadeAvecGain, lireCascade } from './cascade.js';
 import { journaliserEtapes, listerEtapes } from './etapes.js';
 import type { EtapeAJournaliser } from './etapes.js';
-import { appliquerRevue, revueReussie } from './leitner.js';
+import { appliquerRevue, cleRevision, revueReussie } from './leitner.js';
 import { appliquerObservation, observationDeLEtape } from './maitrise.js';
 import { enregistrerFormeGobi, lireFormes } from './monde.js';
 import type { ReferentielMonde } from './monde.js';
@@ -443,7 +443,7 @@ async function alimenterPedagogie(
     await appliquerRevue(
       base,
       validee.profil,
-      etape.identifiant,
+      cleRevision(validee.noeud, etape.identifiant),
       revueReussie(etape),
       pedagogie.parametres,
       etape.journaliseLe

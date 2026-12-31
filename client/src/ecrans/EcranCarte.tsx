@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { CodeCompagnon, CodeRegion, Compagnon, EtatMonde, EtatRegion, IdNoeud } from '@pierre/partage';
 import type { PlanSortie } from '@pierre/partage/pedagogie';
 import { conclusionCentraleAccessible, regionsOuvertes } from '@pierre/partage/monde';
-import { lireMonde, lirePaquetNoeud, lireProgression, urlAsset } from '../api/client.js';
+import { lireMonde, lirePaquetNoeud, lireProgression, lireRevisions, urlAsset } from '../api/client.js';
 import { PortraitDeGobi } from '../composants/Gobi.js';
 import { SpriteCompagnon } from '../composants/SpriteCompagnon.js';
 import { usePouvoirs } from '../composants/pouvoirs/use-pouvoirs.js';
@@ -25,6 +25,8 @@ import { ChoixCompagnon } from '../monde/carte/ChoixCompagnon.js';
 import { FeteEclat, FeteFinale } from '../monde/carte/FeteEclat.js';
 import { FicheLieu } from '../monde/carte/FicheLieu.js';
 import { PanneauCarte } from '../monde/carte/PanneauCarte.js';
+import { PanneauPetitTour } from '../monde/carte/PanneauPetitTour.js';
+import { choisirLePetitTour } from '../monde/carte/petit-tour.js';
 import { eclatsDuMonde, eclatsNouveaux, marquerEclatsVus, memoireDeCarte } from '../monde/carte/memoire-carte.js';
 import { LIEUX_CARTE } from '../monde/carte/modele.js';
 import type { DestinationRegion, LieuCarte } from '../monde/carte/modele.js';
@@ -43,7 +45,8 @@ export interface ProprietesEcranCarte {
 
 type Depart =
   | { readonly type: 'revisite'; readonly region: CodeRegion; readonly noeud: IdNoeud }
-  | { readonly type: 'sortie'; readonly region: CodeRegion };
+  | { readonly type: 'sortie'; readonly region: CodeRegion }
+  | { readonly type: 'tour' };
 
 /** Le vol de `carte-eclat-vole` (carte.css), et un temps pour le voir posé. */
 const VOL_ECLAT_MS = 2300;
@@ -58,7 +61,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
   const idProfil = profil === null ? null : String(profil.id);
   const memoire = useMemo(() => memoireDeCarte(magasin, idProfil ?? ''), [idProfil, magasin]);
   const [lieuChoisi, fixerLieuChoisi] = useState<CodeRegion | null>(null);
-  const [panneau, fixerPanneau] = useState<'compagnon' | 'pierre' | 'fete' | null>(null);
+  const [panneau, fixerPanneau] = useState<'compagnon' | 'pierre' | 'fete' | 'tour' | null>(null);
   const [compagnonVoulu, fixerCompagnonVoulu] = useState<string | null>(() => (idProfil === null ? null : lireCompagnonMemorise(idProfil)));
   const [enDepart, fixerEnDepart] = useState<Depart | null>(null);
   const [departRefuse, fixerDepartRefuse] = useState<Depart | null>(null);
@@ -120,10 +123,26 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
   const entiere = monde !== null && conclusionCentraleAccessible(monde.carte);
   const eclatEnMain = nouveaux[0] ?? null;
 
-  // ── Le lieu montré : celui que l'enfant a choisi, tant qu'il y reste à faire ; sinon le lieu à finir.
+  // ── Le petit tour de Gobi, quand les six lieux sont finis. Sans les révisions, il se fait quand même.
+  const requeteRevisions = useQuery({
+    // Sous la clé de la progression : une réussite enregistrée relit les deux.
+    queryKey: ['progression', idProfil, 'revisions'],
+    queryFn: () => {
+      if (profil === null) throw new Error('Révisions demandées sans profil choisi.');
+      return lireRevisions(profil.id);
+    },
+    enabled: profil !== null && entiere,
+    retry: false
+  });
+  const tour = useMemo(
+    () => (entiere ? choisirLePetitTour(regions, requeteProgression.data ?? [], requeteRevisions.data ?? [], services.horloge.maintenant()) : []),
+    [entiere, regions, requeteProgression.data, requeteRevisions.data, services]
+  );
+
+  // ── Le lieu montré : celui que l'enfant a choisi, même fini ; sinon le lieu à finir. Un Éclat posé l'oublie.
   const conseillee = monde === null ? null : regionsOuvertes(monde.carte)[0] ?? null;
   const reste = (region: EtatRegion): number => region.noeuds.filter((noeud) => !noeudsAcquis.has(String(noeud))).length;
-  const memorisee = regions.find((region) => region.region === memoire.lieuChoisi && region.ouverte && region.pourcentageColorie < 1);
+  const memorisee = regions.find((region) => region.region === memoire.lieuChoisi && region.ouverte);
   const choisie = lieuChoisi ?? memorisee?.region ?? conseillee ?? regions[0]?.region ?? null;
 
   const destinationDe = (code: CodeRegion | null): DestinationRegion | null => {
@@ -142,11 +161,12 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
   }, [annulerDemande, memoire]);
 
   const partir = useCallback((depart: Depart): void => {
-    const region = regions.find((candidate) => candidate.region === depart.region);
-    if (profil === null || enDepart !== null || region === undefined || !region.ouverte) return;
+    if (profil === null || enDepart !== null) return;
+    const region = depart.type === 'tour' ? undefined : regions.find((candidate) => candidate.region === depart.region);
+    if (depart.type === 'tour' ? tour.length === 0 : region === undefined || !region.ouverte) return;
     const identifiant = demandeActive.current + 1;
     demandeActive.current = identifiant;
-    memoire.lieuChoisi = depart.region;
+    if (depart.type !== 'tour') memoire.lieuChoisi = depart.region;
     fixerDepartRefuse(null);
     fixerEnDepart(depart);
     const perimee = (): boolean => demandeActive.current !== identifiant;
@@ -154,7 +174,17 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
       const paquet = await lirePaquetNoeud(noeud);
       if (!perimee()) magasin.getState().demarrerNoeud(paquet);
     };
-    const lancerSortie = async (): Promise<void> => {
+    const lancerTour = async (): Promise<void> => {
+      const paquets = await Promise.all(tour.map(({ noeud }) => lirePaquetNoeud(noeud)));
+      const premier = paquets[0];
+      if (perimee() || premier === undefined) return;
+      magasin.getState().demarrerSortie({
+        profil: profil.id, region: tour[0]!.region, compagnon: codeCompagnon, composeeLe: services.horloge.maintenant(),
+        etapes: paquets.map((paquet, rang) => ({ rang: rang + 1, role: 'revision', noeud: paquet.noeud.id, habillage: paquet.habillage.id, competences: paquet.exercice.competences, revisions: [] }))
+      });
+      magasin.getState().demarrerNoeud(premier);
+    };
+    const lancerSortie = async (region: EtatRegion): Promise<void> => {
       try {
         // T45 : rester dans la région choisie tant qu'il y reste un exercice neuf.
         const aFaire = region.noeuds.filter((noeud) => !noeudsAcquis.has(String(noeud)));
@@ -182,10 +212,10 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
         magasin.getState().demarrerNoeud(paquet);
       }
     };
-    void (depart.type === 'revisite' ? rejouer(depart.noeud) : lancerSortie())
+    void (depart.type === 'revisite' ? rejouer(depart.noeud) : region === undefined ? lancerTour() : lancerSortie(region))
       .catch(() => { if (!perimee()) fixerDepartRefuse(depart); })
       .finally(() => { if (!perimee()) fixerEnDepart(null); });
-  }, [codeCompagnon, enDepart, magasin, memoire, noeudsAcquis, profil, regions, services]);
+  }, [codeCompagnon, enDepart, magasin, memoire, noeudsAcquis, profil, regions, services, tour]);
 
   const choisirCompagnon = (code: CodeCompagnon | null): void => {
     const voulu = code === null ? GOBI_SEUL : String(code);
@@ -206,7 +236,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
 
   // ── Le livre, les mots croisés et l'anglais arrivent un par un, et se présentent la première fois.
   const decouverts = lieuxDecouverts(monde);
-  const portes: Readonly<Record<CodeLieuADecouvrir, (() => void) | undefined>> = { cabane: surAllerCabane, livre: surOuvrirLivre, montgolfiere: surAllerMontgolfiere };
+  const portes: Readonly<Record<CodeLieuADecouvrir, (() => void) | undefined>> = { cabane: surAllerCabane, livre: surOuvrirLivre, montgolfiere: surAllerMontgolfiere, 'petit-tour': tour.length === 0 ? undefined : () => fixerPanneau('tour') };
   const porteDe = (code: CodeLieuADecouvrir): (() => void) | undefined => {
     const porte = portes[code];
     return porte === undefined || !decouverts.some((lieu) => lieu.code === code) ? undefined : () => quitter(porte);
@@ -233,7 +263,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
       <CarteMonde regions={regions} memoire={memoire} choisie={choisie} stadeGobi={monde?.gobi.stade ?? null} eclatEnMain={eclatEnMain} eclatPose={eclatPose}
         entiere={entiere} surChoisir={choisir} surPierre={() => fixerPanneau('pierre')}
         surAllerMaths={surAllerMaths === undefined ? undefined : () => quitter(surAllerMaths)}
-        surOuvrirLivre={porteDe('livre')} surAllerCabane={porteDe('cabane')} surAllerMontgolfiere={porteDe('montgolfiere')} />
+        surOuvrirLivre={porteDe('livre')} surAllerCabane={porteDe('cabane')} surAllerMontgolfiere={porteDe('montgolfiere')} surPetitTour={porteDe('petit-tour')} />
       <header className="entete-carte">
         <button type="button" className="cible carte-bt carte-bt--petit" data-vers="campement" aria-label="Revenir au campement" onClick={() => quitter(surAllerCampement)}>
           <span aria-hidden="true" className="carte-bt__image" style={{ backgroundImage: `url("${urlAsset(imageBouton('campement'))}")` }} />
@@ -271,6 +301,7 @@ export function EcranCarte({ surAllerCampement, surVoirOuverture, surAllerMaths,
         </div>
       </PanneauCarte>}
       {panneau !== 'compagnon' ? null : <ChoixCompagnon stadeGobi={monde?.gobi.stade ?? null} compagnons={compagnons} choisi={codeCompagnon} pouvoirs={pouvoirs} surChoisir={choisirCompagnon} surFermer={() => fixerPanneau(null)} />}
+      {panneau !== 'tour' ? null : <PanneauPetitTour tour={tour} occupe={enDepart !== null} surPartir={() => { fixerPanneau(null); partir({ type: 'tour' }); }} surFermer={() => fixerPanneau(null)} />}
       {panneau !== 'pierre' ? null : <PanneauCarte titre="La Pierre des Mots" surFermer={() => fixerPanneau(null)} repere={{ 'data-panneau-pierre': 'oui', ...(entiere ? { 'data-conclusion-pierre': 'oui' } : {}) }}>
         <p data-eclats-poses={String(nbEclats)}>{entiere ? 'Elle est entière\u00A0!' : `Elle a ${String(nbEclats)} Éclat${nbEclats > 1 ? 's' : ''} sur ${String(LIEUX_CARTE.length)}. Finis un lieu pour en gagner un.`}</p>
         <div className="carte-feuille__rang">

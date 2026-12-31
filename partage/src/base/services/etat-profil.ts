@@ -232,7 +232,10 @@ export async function etatDuProfil(
     nbFormesGobi: await compter(base, 'formes_gobi', profilId),
     nbCompagnons: await compter(base, 'compagnons', profilId),
     nbObjetsCampement: await compter(base, 'campement', profilId),
-    nbItemsLeitner: await compter(base, 'items_leitner', profilId),
+    // La premiere boite : les questions dont la derniere reponse etait fausse, ou trouvee avec de l'aide.
+    nbItemsLeitner: Number((await base.uneLigne<{ n: number }>(
+      'SELECT COUNT(*) AS n FROM items_leitner WHERE profil_id = ? AND boite = 1', [profilId]
+    ))?.n ?? 0),
 
     regionsIncoherentes: compterRegionsIncoherentes(regions)
   };

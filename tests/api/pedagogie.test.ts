@@ -10,6 +10,7 @@
  * L'application est montée ici plutôt que par `monterApplication()` : ce lot a besoin d'un dépôt
  * de contenu à lui (plusieurs nœuds), et `tests/configuration/preparation.ts` appartient à L-G.
  */
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, sep } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -146,7 +147,8 @@ function cleIdempotence(profil: string, noeud: string, demarreLe: string, graine
 async function envoyerTentative(
   profilId: string,
   etapes: readonly ReturnType<typeof etape>[],
-  jour = 1
+  jour = 1,
+  noeud = 'clairiere-01'
 ) {
   const demarreLe = `2026-09-0${String(jour)}T08:00:00.000Z`;
   const termineLe = `2026-09-0${String(jour)}T08:05:00.000Z`;
@@ -154,9 +156,9 @@ async function envoyerTentative(
     method: 'POST',
     url: '/api/tentatives',
     payload: {
-      cleIdempotence: cleIdempotence(profilId, 'clairiere-01', demarreLe, GRAINE_DE_TEST),
+      cleIdempotence: cleIdempotence(profilId, noeud, demarreLe, GRAINE_DE_TEST),
       profil: profilId,
-      noeud: 'clairiere-01',
+      noeud,
       exercice: 'clairiere-ecole-01',
       moteur: 'colorie',
       habillage: 'clairiere.ecole',
@@ -330,6 +332,28 @@ describe('le recalcul intégral rend exactement l’incrémental (annexe T § T2
 
     const leitnerApres = await recalculerLeitner(contexte.baseAsync, profil, parametres);
     expect(leitnerApres).toEqual(leitnerAvant);
+  });
+
+  it('« c1 » de deux exercices fait deux révisions, et la migration refait les mêmes depuis le journal', async () => {
+    const profil = await creerProfil();
+    const jouer = (jour: number, noeud: string, nbErreurs = 0, aideUtilisee: 'aucune' | 'indice' = 'aucune') =>
+      envoyerTentative(profil, [etape({ identifiant: 'c1', modeReponse: 'qcm-3', nbErreurs, aideUtilisee }), etape({ identifiant: 'c2', modeReponse: 'qcm-3' })], jour, noeud);
+    await jouer(1, 'clairiere-01', 1);
+    await jouer(2, 'clairiere-01');
+    for (const jour of [3, 4, 5, 6, 7, 8]) await jouer(jour, 'clairiere-02');
+    await jouer(9, 'clairiere-03', 0, 'indice');
+
+    const { lireItems } = await import('@pierre/partage/base');
+    const incremental = await lireItems(contexte.baseAsync, profil);
+    const boites = Object.fromEntries(incremental.map(({ item, boite }) => [item, boite]));
+    expect(boites).toEqual({
+      'clairiere-01/c1': 2, 'clairiere-01/c2': 3, 'clairiere-02/c1': 5, 'clairiere-02/c2': 5, 'clairiere-03/c1': 1, 'clairiere-03/c2': 2,
+    });
+
+    // Une sauvegarde d'avant : l'ancienne clé, que la migration remplace.
+    await contexte.baseAsync.lancer("UPDATE items_leitner SET item = 'c1' WHERE item = 'clairiere-01/c1'", []);
+    await contexte.baseAsync.executer(readFileSync('serveur/migrations/023_revisions-par-question.sql', 'utf8'));
+    expect(await lireItems(contexte.baseAsync, profil)).toEqual(incremental);
   });
 
   it('recalculer deux fois de suite ne change rien', async () => {

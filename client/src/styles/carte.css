@@ -118,6 +118,11 @@
 .carte-feuille > h2 { margin: 0; font-size: max(40 * var(--u), 1.4rem); line-height: 1.1; }
 .carte-feuille > p { margin: 0; font-family: var(--font-lecture); font-size: max(28 * var(--u), 1.1rem); line-height: 1.3; text-wrap: balance; }
 .carte-feuille > .pierres-lieu { justify-self: stretch; column-gap: 5px; }
+/* Les trois exercices du petit tour : le lieu, son nom, ses étoiles. */
+.petit-tour { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: max(16 * var(--u), .5rem); justify-self: stretch; margin: 0; padding: 0; list-style: none; }
+.petit-tour > li { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; gap: .3rem; font-family: var(--font-titre); font-size: max(26 * var(--u), 1.1rem); line-height: 1.1; }
+.petit-tour > li > img { inline-size: min(100%, max(150 * var(--u), 4rem), 20dvh); block-size: auto; border: max(5 * var(--u), 3px) solid var(--trait); border-radius: 50%; }
+.petit-tour .pas-lieu__etoiles { inline-size: 66px; block-size: 22px; }
 .carte-feuille__rang, .carte-feuille__images { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: max(18 * var(--u), .6rem); }
 .carte-feuille__images > img { block-size: min(150 * var(--u), 22dvh); inline-size: auto; }
 .carte-feuille__images > .carte-feuille__ami { block-size: min(210 * var(--u), 30dvh); }

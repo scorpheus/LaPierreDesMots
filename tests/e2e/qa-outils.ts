@@ -1064,6 +1064,11 @@ export async function jouerJusquALaRecompense(
   // Le contrôle rendait vert alors que la sentinelle n'avait rien vu : c'est le test trompeur
   // que ce lot combat, à l'intérieur du dispositif qui doit prouver que le harnais mord.
   await entrerDansLeNoeud(page, noeud, prenom);
+  await jouerLeColoriage(page);
+}
+
+/** Réussir du premier coup le coloriage à l'écran, jusqu'à sa récompense. */
+export async function jouerLeColoriage(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const crochets = (window as unknown as FenetreTest).__test;
     interface EtatColorieLu {

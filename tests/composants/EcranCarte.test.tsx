@@ -533,6 +533,36 @@ describe('la carte montre le VIDE restant (D25, point 3)', () => {
   });
 });
 
+describe('le jeu fini (parent, 1er janv. 2027)', () => {
+  it('garde le lieu choisi quand on y revient, même fini', async () => {
+    mondeServi = mondeFini();
+    await monterEtAttendre((magasin) => { memoireDeCarte(magasin, 'prf-1').lieuChoisi = 'volcan' as never; });
+    expect(document.querySelector('[data-vue-region]')?.getAttribute('data-vue-region')).toBe('volcan');
+  });
+
+  it('le petit tour se présente, montre ses exercices et les fait jouer', async () => {
+    mondeServi = mondeFini();
+    progressionServie = mondeServi.carte.regions.flatMap((region) => region.noeuds.map((noeud, rang) => ({ noeud: String(noeud), etoiles: rang === 0 ? 2 : 3, nbTentatives: 1, dernierLe: ECLAT })));
+    const { magasin } = await monterEtAttendre();
+    while (document.querySelector('[data-nouveau-lieu]:not([data-nouveau-lieu="petit-tour"])') !== null) fireEvent.click(document.querySelector('[data-nouveau-lieu] [data-fermer-panneau]')!);
+    fireEvent.click(document.querySelector('[data-nouveau-lieu="petit-tour"] [data-y-aller]')!);
+    const etapes = [...document.querySelectorAll('[data-etape-du-tour]')].map((etape) => etape.getAttribute('data-etape-du-tour'));
+    expect(etapes).toHaveLength(3);
+    fireEvent.click(document.querySelector('[data-partir-tour]')!);
+    await waitFor(() => expect(magasin.getState().ecran).toBe('noeud'));
+    expect(paquetsDemandes).toEqual(etapes);
+    expect(magasin.getState().sortie?.etapes.map((etape) => etape.role)).toEqual(['revision', 'revision', 'revision']);
+    expect(demandesDeSortie, 'le tour ne passe pas par le tirage d’un lieu').toEqual([]);
+  });
+
+  it('avant le sixième Éclat, le petit tour n’est pas sur la carte', async () => {
+    mondeServi = mondeAvec((region) => ({ ouverte: true, eclatObtenuLe: String(region.region) === 'volcan' ? null : ECLAT }));
+    progressionServie = [{ noeud: 'clairiere-01', etoiles: 2 }];
+    await monterEtAttendre();
+    expect(document.querySelector('[data-destination="petit-tour"]')).toBeNull();
+  });
+});
+
 describe('la Pierre porte les Éclats (T70)', () => {
   const poses = (): (string | null)[] => [...document.querySelectorAll('[data-pose="oui"]')].map((creux) => creux.getAttribute('data-creux'));
 

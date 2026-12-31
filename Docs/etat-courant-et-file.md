@@ -14,6 +14,17 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 - [x] vérification complète verte (15 étapes sur 15), `main` envoyé (`a7fccf3`) ;
 - [x] le son des mots anglais : refusé par le parent (« Non je ne veux pas de voix dans l app »).
 
+**1er janvier 2027 — le petit tour de Gobi (T115), pour un jeu fini.** Accord du parent : « Oui vas y ». Règle du choix :
+`client/src/monde/carte/petit-tour.ts`.
+
+- [x] sur la carte, après le sixième Éclat, un cartable : trois exercices réussis à rejouer. D'abord une ou deux étoiles, puis une
+  question à revoir, puis le plus ancien ; à égalité on change de lieu, et un exercice du jour laisse passer les autres ;
+- [x] la carte garde le lieu choisi, même fini (elle revenait à La Clairière) ;
+- [x] rejouer dans un lieu fini ne relance plus sa fête, et explique les étoiles ;
+- [x] une révision par question d'un exercice (`cleRevision`), refaite depuis le journal par la migration 023 ;
+- [ ] essai par l'enfant ;
+- [ ] encore ouverts, à décider : la commande écrite d'un ami, des explications en français, rejouer avec d'autres mots.
+
 **31 décembre — le site publié allégé (« une passe d'optimisation »).** Mesuré avant et après, tablette simulée
 (processeur ralenti quatre fois), sur le même poste :
 
@@ -60,7 +71,7 @@ les premières mesures.
 - [x] 28 images du livre peintes le 31 déc. dans Gemini, avec le compte du parent et à sa demande, puis posées (51 dessins) ;
 - [x] « Boum, boum » donne le bon exemple (parent, 31 déc. : « oui il vaut mieux donner le bon exemple ») : dans la grotte, l'enfant ne touche
   plus les dessins, n'écrit plus sur les murs et ne tape plus sur les pierres. Relue par la « maîtresse de CE1 ». Une règle pour les prochaines histoires ;
-- [ ] révisions espacées : elles sont rangées par étape (« c1 »), la même dans tous les exercices, et ne savent donc pas redonner le bon mot.
+- [x] révisions espacées : une boîte par question d'un exercice depuis le 1er janv. 2027 (migration 023), lues par le petit tour de Gobi.
 
 **30 décembre (soir) — la cuisine du campement et les panneaux « C'est quoi ? » (T97, T98).** Contrat et preuves :
 [la cuisine et les explications](cuisine-construction-2026-12-30.md). Publication directe demandée par le parent

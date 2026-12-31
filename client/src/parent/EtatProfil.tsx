@@ -133,7 +133,7 @@ export function EtatProfil({ etat }: ProprietesEtatProfil): ReactElement {
         <Chiffre libelle="exercices joués" valeur={etat.nbTentatives} />
         <Chiffre libelle="formes de Gobi" valeur={etat.nbFormesGobi} />
         <Chiffre libelle="compagnons" valeur={etat.nbCompagnons} />
-        <Chiffre libelle="mots à revoir" valeur={etat.nbItemsLeitner} />
+        <Chiffre libelle="questions à revoir" valeur={etat.nbItemsLeitner} />
       </div>
 
       {/* LE BLOC QUI COMPTE. Il est annoncé même quand tout va bien : un contrôle qui

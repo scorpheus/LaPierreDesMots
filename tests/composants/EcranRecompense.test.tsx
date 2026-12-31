@@ -595,6 +595,27 @@ describe('la récompense suit le plan pédagogique actif', () => {
     expect(document.body.textContent).not.toContain('Encore une fois');
   });
 
+  it('un exercice rejoué dans un lieu déjà fini ne relance pas la fête, et explique ses étoiles', async () => {
+    mondeRecompense.valeur = {
+      carte: { ouvertesEnParallele: 2, regions: [{
+        region: 'clairiere', ordre: 1, ouverte: true, pourcentageColorie: 1, eclatObtenuLe: '2026-09-03T00:00:00.000Z', compagnon: null,
+        noeuds: ['clairiere-01', 'clairiere-02']
+      }] },
+      gobi: { stade: 'crete', formes: [], formeActive: null }, compagnons: [], campement: []
+    } as EtatMonde;
+    progressionRecompense.valeur = ['clairiere-01', 'clairiere-02'].map((noeud) => ({ noeud, etoiles: 2, nbTentatives: 1 }));
+    monter({
+      profil: { id: 'prf-1', prenom: 'Alma' }, journalise: false,
+      sortie: { ...PLAN_DE_SORTIE, etapes: [{ ...PLAN_DE_SORTIE.etapes[0], role: 'revision', noeud: 'clairiere-02' }] },
+      paquet: { noeud: { id: 'clairiere-02', region: 'clairiere' }, exercice: { id: 'ex-02', jeu: { moteur: 'colorie' } }, habillage: { id: 'ecole', timings: {} } },
+      resume: resume(0, false)
+    });
+    await waitFor(() => expect(document.querySelector('[data-fin-region]')?.getAttribute('data-fin-region')).toBe('non'));
+    await waitFor(() => expect(document.body.textContent).toContain('Encore une fois'));
+    expect(document.querySelector('[data-victoire-region="oui"]')).toBeNull();
+    expect(document.querySelector('[data-progression-tour="1/1"]')?.textContent).toContain('Le petit tour est fini');
+  });
+
   // T02, décision du parent du 18 déc. 2026 : « Campement ou carte ». En fin de sortie, quand
   // la région visée est entièrement faite, « On y va ! » relançait une sortie de RÉVISION
   // (exercices déjà faits). Il ne reste que « Au campement » et « Voir la carte ».

@@ -7,9 +7,9 @@ import { urlAsset } from '../../api/client.js';
 import { PortraitDeGobi } from '../../composants/Gobi.js';
 import type { StadeAffiche } from '../../composants/Gobi.js';
 import { eclatDeRegion } from '../eclats.js';
-import { IMAGE_CABANE, IMAGE_LIVRE, IMAGE_MONDE_COULEURS, IMAGE_MONTGOLFIERE, IMAGE_PIERRE_BRISEE, imageBouton } from '../images-monde.js';
+import { IMAGE_CABANE, IMAGE_LIVRE, IMAGE_MONDE_COULEURS, IMAGE_MONTGOLFIERE, IMAGE_PETIT_TOUR, IMAGE_PIERRE_BRISEE, imageBouton } from '../images-monde.js';
 import type { MemoireCarte } from './memoire-carte.js';
-import { CABANE_CARTE, CREUX_PIERRE, LIEUX_CARTE, LIVRE_CARTE, MONTGOLFIERE_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
+import { CABANE_CARTE, CREUX_PIERRE, LIEUX_CARTE, LIVRE_CARTE, MONTGOLFIERE_CARTE, PETIT_TOUR_CARTE, PIERRE_CARTE, VALLEE_CARTE, etendueDeCouleur } from './modele.js';
 import type { LieuCarte } from './modele.js';
 import { PictoJouer } from './pictos.js';
 
@@ -64,6 +64,7 @@ export interface ProprietesCarteMonde {
   readonly surOuvrirLivre?: (() => void) | undefined;
   readonly surAllerCabane?: (() => void) | undefined;
   readonly surAllerMontgolfiere?: (() => void) | undefined;
+  readonly surPetitTour?: (() => void) | undefined;
 }
 
 /** Un objet posé sur la carte, sans rond : on y va quand on veut, il ne compte pas pour la Pierre. */
@@ -76,7 +77,7 @@ function Objet({ code, nom, dit, image, ou, surAller }: { readonly code: string;
   </div>;
 }
 
-export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, eclatPose, entiere, surChoisir, surPierre, surAllerMaths, surOuvrirLivre, surAllerCabane, surAllerMontgolfiere }: ProprietesCarteMonde): ReactElement {
+export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, eclatPose, entiere, surChoisir, surPierre, surAllerMaths, surOuvrirLivre, surAllerCabane, surAllerMontgolfiere, surPetitTour }: ProprietesCarteMonde): ReactElement {
   const parCode = new Map(regions.map((region) => [String(region.region), region]));
   const lieux = LIEUX_CARTE.flatMap((lieu) => {
     const region = parCode.get(String(lieu.code));
@@ -131,6 +132,7 @@ export function CarteMonde({ regions, memoire, choisie, stadeGobi, eclatEnMain, 
       <Objet code="livre" nom="Le livre" dit="Ouvrir le livre des histoires" image={IMAGE_LIVRE} ou={LIVRE_CARTE} surAller={surOuvrirLivre} />
       <Objet code="cabane" nom="La Cabane des mots" dit="Entrer dans la Cabane des mots" image={IMAGE_CABANE} ou={CABANE_CARTE} surAller={surAllerCabane} />
       <Objet code="montgolfiere" nom="La Montgolfière" dit="Monter dans la Montgolfière" image={IMAGE_MONTGOLFIERE} ou={MONTGOLFIERE_CARTE} surAller={surAllerMontgolfiere} />
+      <Objet code="petit-tour" nom="Le petit tour" dit="Faire le petit tour de Gobi" image={IMAGE_PETIT_TOUR} ou={PETIT_TOUR_CARTE} surAller={surPetitTour} />
       {marche === undefined ? null : <span className="carte-marcheur" data-cote={marche.rond[0] < 300 ? 'droite' : 'gauche'} style={ancre(marche.rond)} aria-hidden="true"><PortraitDeGobi stade={stadeGobi} /></span>}
     </div>
   </section>;

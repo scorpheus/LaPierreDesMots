@@ -34,6 +34,7 @@ import { usePouvoirs } from '../composants/pouvoirs/use-pouvoirs.js';
 import { DessinButin } from '../monde/Butin.js';
 import { IMAGE_MONDE_COULEURS } from '../monde/images-monde.js';
 import { useEtatJeu, useMagasin, useServices } from '../etat/services.js';
+import { estLePetitTour } from '../monde/carte/petit-tour.js';
 import { regionDansLaPhrase, regionRallumee } from '../monde/nom-region.js';
 import { noeudSuivant, repriseDeRegion } from '../monde/reprise.js';
 import { jouerEffet } from '../services/audio-tone.js';
@@ -410,11 +411,18 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
   const nomRegion =
     requeteRegions.data?.find((une) => String(une.region) === String(region))?.libelle ??
     String(region ?? 'la région');
+  const petitTour = estLePetitTour(sortie);
   const continuerRegion =
-    finDeSortie && progressionRegionale !== null && progressionRegionale.termines < progressionRegionale.total
+    finDeSortie && !petitTour && progressionRegionale !== null && progressionRegionale.termines < progressionRegionale.total
       ? repriseRegionale?.noeud ?? null
       : null;
-  const regionTerminee = regionEstTerminee(progressionRegionale);
+  // La fête du lieu ne vient qu'une fois : quand cet exercice, réussi pour la première fois, finit le lieu.
+  // Avant l'accusé, la progression ne compte pas encore cette partie ; après, elle la compte.
+  const partiesDeCetExercice = requeteProgression.data?.find((ligne) => ligne.noeud === paquet?.noeud.id && ligne.etoiles > 0)?.nbTentatives ?? 0;
+  const partiesAvant = useRef<number | null>(null);
+  if (partiesAvant.current === null && requeteProgression.data !== undefined && !dejaEnvoyee) partiesAvant.current = partiesDeCetExercice;
+  const dejaReussi = journalise && dejaEnvoyee ? partiesDeCetExercice > 1 : (partiesAvant.current ?? partiesDeCetExercice) > 0;
+  const regionTerminee = regionEstTerminee(progressionRegionale) && !dejaReussi;
   // T02, décision du parent du 18 déc. 2026 : « Campement ou carte ». Une sortie qui visait une
   // région ENTIÈREMENT faite ne se recompose plus : ce serait une sortie de révision. La région
   // visée peut être une autre que celle du nœud (sortie de préparation) : on regarde la sienne.
@@ -749,7 +757,10 @@ export function EcranRecompense({ surFinSortie }: ProprietesEcranRecompense = {}
         {resume === null || regionTerminee ? null : <DetailEtoiles resume={resume} />}
         <CascadeRecompense gain={dernierGain} avecJauges={!regionTerminee} />
       </div>
-      {progressionRegionale === null || regionTerminee ? null : (
+      {!petitTour ? null : <p className="zone-lecture recompense-progression" data-progression-tour={`${String(rangDansSortie + 1)}/${String(sortie?.etapes.length ?? 0)}`}>
+        {finDeSortie ? 'Le petit tour est fini. Gobi est content\u00A0!' : `Exercice ${String(rangDansSortie + 1)} sur ${String(sortie?.etapes.length ?? 0)}\u00A0: c’est fait\u00A0!`}
+      </p>}
+      {progressionRegionale === null || regionTerminee || petitTour ? null : (
         <p
           className="zone-lecture recompense-progression"
           data-progression-regionale="oui"

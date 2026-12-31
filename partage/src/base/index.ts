@@ -36,7 +36,7 @@ export { appliquerTentativeALaProgression, lireProgression, lireProgressionNoeud
 export type { EtapeAJournaliser, EtapeJournalisee } from './depots/etapes.js';
 export { compterConfusions, compterEtapes, journaliserEtapes, listerEtapes } from './depots/etapes.js';
 
-export { appliquerRevue, lireItem, lireItems, lireRevisionsDues, recalculerLeitner, revueReussie } from './depots/leitner.js';
+export { appliquerRevue, cleRevision, lireItem, lireItems, lireRevisionsDues, recalculerLeitner, revueReussie } from './depots/leitner.js';
 
 export { appliquerObservation, lireMaitrise, lireMaitrises, observationDeLEtape, recalculerMaitrise, recalculerToutesLesMaitrises } from './depots/maitrise.js';
 

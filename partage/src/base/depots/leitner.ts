@@ -6,8 +6,9 @@
  * installee. Le calcul lui-meme n'est pas ici — il est dans `partage/src/pedagogie/leitner.ts`,
  * pur et teste par propriete. Ce fichier ne fait que lire, ecrire et rejouer.
  *
- * Les items atomiques sont les graphemes, les mots outils et les mots du mur (v2 § 12.2) :
- * concretement, l'`identifiant` de l'etape jouee.
+ * Un item est UNE QUESTION D'UN EXERCICE : `cleRevision(noeud, identifiant)`. L'identifiant seul ne
+ * suffisait pas (1er janv. 2027) : « c1 » nomme la premiere question de presque tous les exercices,
+ * et vingt-cinq questions sans rapport se partageaient une seule boite.
  *
  * Porté sur le contrat `Base` — Docs/addendum-portage-android.md § 4.
  */
@@ -32,6 +33,11 @@ import type { EtapeJournalisee } from './etapes.js';
  */
 export function revueReussie(etape: EtapeJournalisee): boolean {
   return etape.reussi && etape.aideUtilisee === 'aucune';
+}
+
+/** La question `identifiant` de l'exercice `noeud`. Aucun code de nœud ne porte de barre oblique. */
+export function cleRevision(noeud: string, identifiant: string): string {
+  return `${noeud}/${identifiant}`;
 }
 
 interface LigneItem {
@@ -146,6 +152,9 @@ export async function recalculerLeitner(
   await base.lancer('DELETE FROM items_leitner WHERE profil_id = ?', [profilId]);
 
   const items = new Map<string, ItemLeitner>();
+  const noeudDe = new Map((await base.lignes<{ readonly id: string; readonly noeud_id: string }>(
+    'SELECT id, noeud_id FROM tentatives WHERE profil_id = ?', [profilId]
+  )).map((ligne) => [String(ligne.id), String(ligne.noeud_id)]));
   // Depuis l'arbitrage Q-INT-4, une etape produit une ligne PAR competence declaree. Le
   // Leitner, lui, est indexe par ITEM ATOMIQUE : deux lignes de la meme etape sont la meme
   // revision, pas deux. Sans ce dedoublonnage, un item sauterait autant de boites que
@@ -160,10 +169,10 @@ export async function recalculerLeitner(
       continue;
     }
     etapesVues.add(cleEtape);
-    const courant =
-      items.get(etape.identifiant) ?? itemLeitnerInitial(etape.identifiant, etape.journaliseLe);
+    const cle = cleRevision(noeudDe.get(etape.tentativeId) ?? '', etape.identifiant);
+    const courant = items.get(cle) ?? itemLeitnerInitial(cle, etape.journaliseLe);
     items.set(
-      etape.identifiant,
+      cle,
       revueReussie(etape)
         ? promouvoir(courant, parametres.leitner, etape.journaliseLe)
         : retrograder(courant, parametres.leitner, etape.journaliseLe)

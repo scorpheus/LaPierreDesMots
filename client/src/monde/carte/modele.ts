@@ -40,6 +40,8 @@ export const LIVRE_CARTE = [352, 436] as const;
 /** Les mots croisés, en haut à gauche, et l'anglais, qui flotte à droite de la Clairière. */
 export const CABANE_CARTE = [345, 150] as const;
 export const MONTGOLFIERE_CARTE = [803, 548] as const;
+/** Le petit tour de Gobi, entre la Pierre et le Marais. */
+export const PETIT_TOUR_CARTE = [800, 318] as const;
 
 /** Ce qu'il faut savoir d'un lieu pour en parler et y partir. */
 export interface DestinationRegion {
