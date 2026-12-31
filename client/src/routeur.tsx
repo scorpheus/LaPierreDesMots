@@ -1,6 +1,6 @@
 // Les écrans de jeu synchronisent le magasin et l’historique du navigateur.
 // Les pages complémentaires conservent leur URL ; les pages parent passent par la porte à code.
-import { lazy, Suspense, createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createElement, lazy, Suspense, createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { Dispatch, ReactElement, ReactNode, SetStateAction } from 'react';
 import {
   Outlet,
@@ -17,16 +17,12 @@ import type { CodeEcran, IdNoeud, Profil } from '@pierre/partage';
 import { LANCEMENT_PARENT } from '@pierre/partage/parent';
 import type { EntreeGalerie, OptionsLancement, RapportReinitialisation } from '@pierre/partage/parent';
 import { jetonParentPose, lirePaquetNoeud, lireProfil, listerProfils, marquerOuvertureVue } from './api/client.js';
-import { EcranCampement } from './ecrans/EcranCampement.js';
-import { EcranCarte } from './ecrans/EcranCarte.js';
-import { EcranCodeParent } from './ecrans/EcranCodeParent.js';
-import { EcranCoffre } from './ecrans/EcranCoffre.js';
+import {
+  EcranCampement, EcranCarte, EcranCodeParent, EcranCoffre, EcranOuverture, EcranRecompense, EcranReglagesLecture, prechargerEcrans
+} from './ecrans/ecrans-differes.js';
 import { laisserVoirLaFin } from './etat/finale.js';
 import { EcranNoeud, prechargerEcranNoeud } from './ecrans/EcranNoeudDiffere.js';
-import { EcranOuverture } from './ecrans/EcranOuverture.js';
 import { EcranProfils } from './ecrans/EcranProfils.js';
-import { EcranRecompense } from './ecrans/EcranRecompense.js';
-import { EcranReglagesLecture } from './ecrans/EcranReglagesLecture.js';
 import { useEtatJeu, useMagasin } from './etat/services.js';
 import { memoriserProfil } from './etat/profil-memorise.js';
 import { suivreLesEclats } from './monde/carte/memoire-carte.js';
@@ -107,13 +103,11 @@ export const CHEMINS = {
   ouverture: '/ouverture'
 } as const;
 
-/** Écran d'attente. L'enfant ne voit jamais une page vide. */
+/** Écran d'attente. L'enfant ne voit jamais une page vide. Le même dessin est déjà dans `index.html`, avant tout script. */
 function EcranChargement(): ReactElement {
   return (
-    <main data-ecran="chargement" style={{ padding: '2rem' }}>
-      <h1 className="titre" style={{ fontSize: '2rem' }}>
-        La Pierre s’allume…
-      </h1>
+    <main data-ecran="chargement" className="depart">
+      <h1 className="titre">La Pierre s’allume…</h1>
     </main>
   );
 }
@@ -178,6 +172,15 @@ function RacineOuProfils(): ReactElement {
 //
 // Les écrans ne connaissent AUCUN chemin : ils reçoivent des rappels. C'est ce qui les garde
 // montables isolément dans `tests/composants/`, sans routeur au-dessus.
+
+/**
+ * Le routeur attend l'écran avant de poser la route, comme pour l'exercice. Sans cela, un rechargement en pleine
+ * récompense laissait la page vide le temps de recevoir le morceau.
+ */
+function avecSonEcran(hote: () => ReactElement, ecran: { readonly preload: () => Promise<void> | undefined }): () => ReactElement {
+  const attendu = (): ReactElement => createElement(hote);
+  return Object.assign(attendu, { preload: ecran.preload });
+}
 
 function HoteCarte(): ReactElement {
   const naviguer = useNavigate();
@@ -248,12 +251,15 @@ function RacineRouteur(): ReactElement {
   const magasin = useMagasin();
   // Les Éclats déjà là au premier monde lu ne se fêteront pas : ils sont acquis, pas gagnés à l'instant.
   useEffect(() => suivreLesEclats(file, magasin), [file, magasin]);
-  // Préchargement des morceaux différés de l'exercice, une fois le premier écran rendu. Un échec
+  // Préchargement des morceaux différés, une fois les joueurs lus : avant, il disputait le réseau à la base. Un échec
   // (hors ligne sans cache) n'empêche rien : le module sera redemandé à l'entrée du nœud.
+  // `enabled: false` : on regarde la lecture de l'écran des joueurs, on n'en lance pas une seconde.
+  const joueurs = useQuery({ queryKey: ['profils'], queryFn: listerProfils, enabled: false });
+  const departFini = chemin !== CHEMIN_PAR_ECRAN.profils || joueurs.data !== undefined || joueurs.isError;
   useEffect(() => {
-    void prechargerEcranNoeud();
-    void chargerEcranChevalet().catch(() => undefined);
-  }, []);
+    if (!departFini) return;
+    void prechargerEcrans().then(prechargerEcranNoeud).then(chargerEcranChevalet).catch(() => undefined);
+  }, [departFini]);
   const bancLocal = estHoteLocal() && chemin === CHEMINS.debugRecompenses;
   const indisponible = useEtatJeu((etat) => (!bancLocal && etat.ecran === 'chargement')
     || (chemin === '/noeud' && (etat.profil === null || etat.paquet === null || etat.moteur === null))
@@ -818,19 +824,19 @@ function construireRouteur() {
       component: () => estHoteLocal() ? <HoteBancExercice /> : <RacineOuProfils />
     }),
     createRoute({ getParentRoute: () => routeRacine, path: '/', component: RacineOuProfils }),
-    createRoute({ getParentRoute: () => routeRacine, path: '/carte', component: HoteCarte }),
+    createRoute({ getParentRoute: () => routeRacine, path: '/carte', component: avecSonEcran(HoteCarte, EcranCarte) }),
     createRoute({ getParentRoute: () => routeRacine, path: '/mathematiques', component: HoteMathematiques }),
     createRoute({ getParentRoute: () => routeRacine, path: '/noeud', component: EcranNoeud }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: '/recompense',
-      component: HoteRecompense
+      component: avecSonEcran(HoteRecompense, EcranRecompense)
     }),
     // ── les cinq routes de la campagne v2 ───────────────────────────────────────────────
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.campement,
-      component: HoteCampement
+      component: avecSonEcran(HoteCampement, EcranCampement)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
@@ -851,22 +857,22 @@ function construireRouteur() {
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.ouverture,
-      component: HoteOuverture
+      component: avecSonEcran(HoteOuverture, EcranOuverture)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.coffre,
-      component: HoteCoffre
+      component: avecSonEcran(HoteCoffre, EcranCoffre)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.reglagesLecture,
-      component: HoteReglagesLecture
+      component: avecSonEcran(HoteReglagesLecture, EcranReglagesLecture)
     }),
     createRoute({
       getParentRoute: () => routeRacine,
       path: CHEMINS.parent,
-      component: HoteCodeParent
+      component: avecSonEcran(HoteCodeParent, EcranCodeParent)
     }),
     createRoute({
       getParentRoute: () => routeRacine,

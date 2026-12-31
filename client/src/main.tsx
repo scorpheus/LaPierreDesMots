@@ -45,6 +45,21 @@ if (import.meta.env.MODE === 'pwa') {
 
 // Le module racine doit finir son évaluation avant de charger les crochets :
 // les chunks partagés des écrans différés peuvent eux-mêmes référencer cette racine.
+/**
+ * L'écran d'attente de `index.html` s'en va dans l'image même où un écran se pose. React se monte avant, et un
+ * rechargement en plein exercice cherche d'abord où aller : la page clignoterait en blanc entre les deux.
+ */
+function retirerLAttente(racine: HTMLElement): void {
+  const attente = document.getElementById('depart');
+  if (attente === null) return;
+  const observateur = new MutationObserver(() => {
+    if (racine.querySelector('[data-ecran]') === null) return;
+    attente.remove();
+    observateur.disconnect();
+  });
+  observateur.observe(racine, { childList: true, subtree: true });
+}
+
 async function demarrer(): Promise<void> {
   if (import.meta.env.MODE === 'test') {
     const { monterCrochetsDeTest } = await import('./testabilite/crochets.js');
@@ -62,6 +77,7 @@ async function demarrer(): Promise<void> {
     <Application magasin={magasin} services={services} fileDAttente={fileDAttente} />
   );
 
+  retirerLAttente(racine);
   createRoot(racine).render(
     import.meta.env.MODE === 'development' ? <StrictMode>{arbre}</StrictMode> : arbre
   );

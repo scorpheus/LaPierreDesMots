@@ -13,23 +13,9 @@
  * embarqués sans eux reste largement dans le budget d'un APK.
  */
 
-import type { Competence, DepotContenu, Exercice, Habillage, Noeud } from '@pierre/partage';
+import type { Competence, DepotContenu } from '@pierre/partage';
 
-// ── contenu structuré : exercices, nœuds, habillages — indexés par `id`, pas par nom de fichier
-const EXERCICES_BRUTS = import.meta.glob('../../../contenu/exercices/**/*.json', {
-  import: 'default',
-  eager: true
-}) as Record<string, unknown>;
-
-const NOEUDS_BRUTS = import.meta.glob('../../../contenu/noeuds/**/*.json', {
-  import: 'default',
-  eager: true
-}) as Record<string, unknown>;
-
-const HABILLAGES_BRUTS = import.meta.glob('../../../contenu/habillages/**/*.habillage.json', {
-  import: 'default',
-  eager: true
-}) as Record<string, unknown>;
+import type * as ContenuEmbarque from './contenu-embarque.js';
 
 import competencesBrut from '../../../contenu/referentiel/competences.json' with { type: 'json' };
 
@@ -101,25 +87,6 @@ const ASSETS_URL = {
   }) as Record<string, string>)
 } satisfies Record<string, string>;
 
-function identifiantDe(objet: unknown): string | null {
-  if (typeof objet !== 'object' || objet === null) {
-    return null;
-  }
-  const brut = (objet as { id?: unknown }).id;
-  return typeof brut === 'string' && brut !== '' ? brut : null;
-}
-
-function indexerParId<T>(bruts: Record<string, unknown>): ReadonlyMap<string, T> {
-  const index = new Map<string, T>();
-  for (const objet of Object.values(bruts)) {
-    const id = identifiantDe(objet);
-    if (id !== null) {
-      index.set(id, objet as T);
-    }
-  }
-  return index;
-}
-
 /**
  * Chemin bundlé → chemin RELATIF À `contenu/`, la forme que `urlAsset()`/`lireAsset()` attendent
  * (celle que le serveur sert derrière `/api/contenu/assets/*`).
@@ -130,9 +97,6 @@ function versCheminRelatifAContenu(cheminBundle: string): string {
   return position === -1 ? cheminBundle : cheminBundle.slice(position + marqueur.length);
 }
 
-const INDEX_EXERCICES = indexerParId<Exercice>(EXERCICES_BRUTS);
-const INDEX_NOEUDS = indexerParId<Noeud>(NOEUDS_BRUTS);
-const INDEX_HABILLAGES = indexerParId<Habillage>(HABILLAGES_BRUTS);
 const INDEX_ASSETS = new Map<string, string>(
   Object.entries(ASSETS_URL).map(([chemin, url]) => [versCheminRelatifAContenu(chemin), url])
 );
@@ -143,44 +107,22 @@ export function urlAssetAutonome(cheminRelatif: string): string | null {
 }
 
 /**
- * Paires (chemin relatif au dépôt, contenu brut), pour la galerie parent
- * (`catalogue-galerie-autonome.ts`) — seul autre consommateur qui a besoin du CHEMIN de chaque
- * fichier, pas seulement de son `id`. Réutilise les mêmes `import.meta.glob` que le reste de ce
- * module plutôt que d'en ouvrir un second : un second glob sur les mêmes fichiers dupliquerait
- * leur JSON dans le bundle.
+ * Les exercices, les nœuds et les habillages arrivent dans leur propre morceau : le premier écran n'en lit rien,
+ * et ils faisaient la moitié du script de départ (31 déc. 2026). Un échec réseau se retente à la demande suivante.
  */
-/**
- * Chemin bundlé → chemin relatif à la RACINE DU DÉPÔT (donc préfixé `contenu/`) : c'est la
- * forme que `EntreeGalerie.chemin` attend, et celle que la file de relecture stocke déjà
- * (`contenu/brouillons/…`).
- */
-function versCheminRelatifAuDepot(cheminBundle: string): string {
-  const marqueur = '/contenu/';
-  const position = cheminBundle.indexOf(marqueur);
-  return position === -1 ? cheminBundle : cheminBundle.slice(position + 1);
-}
-
-export function exercicesAvecChemin(): ReadonlyArray<{ readonly chemin: string; readonly objet: unknown }> {
-  return Object.entries(EXERCICES_BRUTS).map(([chemin, objet]) => ({
-    chemin: versCheminRelatifAuDepot(chemin),
-    objet
-  }));
-}
-
-export function noeudsAvecChemin(): ReadonlyArray<{ readonly chemin: string; readonly objet: unknown }> {
-  return Object.entries(NOEUDS_BRUTS).map(([chemin, objet]) => ({
-    chemin: versCheminRelatifAuDepot(chemin),
-    objet
-  }));
+let contenu: Promise<typeof ContenuEmbarque> | null = null;
+export function chargerContenu(): Promise<typeof ContenuEmbarque> {
+  contenu ??= import('./contenu-embarque.js').catch((cause: unknown) => { contenu = null; throw cause; });
+  return contenu;
 }
 
 export function creerDepotContenuAutonome(): DepotContenu {
   return {
-    chargerExercice: (id) => Promise.resolve(INDEX_EXERCICES.get(id) ?? null),
-    chargerNoeud: (id) => Promise.resolve(INDEX_NOEUDS.get(id) ?? null),
-    chargerHabillage: (id) => Promise.resolve(INDEX_HABILLAGES.get(id) ?? null),
-    listerNoeuds: () => Promise.resolve([...INDEX_NOEUDS.values()]),
-    listerExercices: () => Promise.resolve([...INDEX_EXERCICES.values()]),
+    chargerExercice: async (id) => (await chargerContenu()).INDEX_EXERCICES.get(id) ?? null,
+    chargerNoeud: async (id) => (await chargerContenu()).INDEX_NOEUDS.get(id) ?? null,
+    chargerHabillage: async (id) => (await chargerContenu()).INDEX_HABILLAGES.get(id) ?? null,
+    listerNoeuds: async () => [...(await chargerContenu()).INDEX_NOEUDS.values()],
+    listerExercices: async () => [...(await chargerContenu()).INDEX_EXERCICES.values()],
     listerCompetences: () =>
       Promise.resolve(Array.isArray(competencesBrut) ? (competencesBrut as readonly Competence[]) : []),
     async lireAsset(chemin: string): Promise<Uint8Array | null> {

@@ -64,7 +64,6 @@ import {
   STATUT_HTTP_JARDIN,
   creerApiCuisine,
   creerApiJardin,
-  creerApiMathematiques,
   lireRepriseLecture,
   ecrireRepriseLecture,
   effacerRepriseLecture,
@@ -121,7 +120,7 @@ import type { AlimentationPedagogique, Base } from '@pierre/partage/base';
 import type { DashboardParent, PaquetNoeudAttendu, PortApi, PortApiCuisine, PortApiJardin } from './contrat.js';
 import { ErreurReseau, lireJetonParent, poserJetonParent } from './commun.js';
 import { migrerBaseAutonome } from '../base/migrations-autonome.js';
-import { creerDepotContenuAutonome, urlAssetAutonome } from '../base/depot-contenu-autonome.js';
+import { chargerContenu, creerDepotContenuAutonome, urlAssetAutonome } from '../base/depot-contenu-autonome.js';
 import { construireCatalogueExercicesAutonome } from '../base/catalogue-galerie-autonome.js';
 import {
   chargerParametresPedagogieAutonome,
@@ -149,6 +148,8 @@ async function creerBase(): Promise<Base> {
   await base.transaction((transaction) => recalculerToutesLesCascades(
     transaction, chargerSeuilsCascadeAutonome()
   ));
+  // Les joueurs s'affichent ; le contenu arrive derrière, avant le premier exercice. Un échec se retente à l'entrée.
+  void chargerContenu().catch(() => undefined);
   return base;
 }
 
@@ -251,6 +252,9 @@ function construireCandidats(
 
 const jardin = creerApiJardin(garantirBase, horloge);
 const cuisine = creerApiCuisine(garantirBase, horloge);
+/** La Vallée ne pèse pas sur le premier écran : ses règles arrivent avec sa première question. */
+const maths = async (): Promise<PortApi['mathematiques']> =>
+  (await import('@pierre/partage/base/maths')).creerApiMathematiques(garantirBase, horloge);
 
 /** Les mêmes statuts que la route du serveur. */
 async function auJardin<T>(action: () => Promise<T>): Promise<T> {
@@ -273,7 +277,11 @@ const portCuisine: PortApiCuisine = {
 // ══════════════════════════════════════════════════════════════════════════════════════════
 
 export const portLocal: PortApi = {
-  mathematiques: creerApiMathematiques(garantirBase, horloge),
+  mathematiques: {
+    lireEtat: async (profil) => (await maths()).lireEtat(profil),
+    lireChemins: async (profil) => (await maths()).lireChemins(profil),
+    finirPierre: async (commande) => (await maths()).finirPierre(commande),
+  },
   jardin: portJardin,
   cuisine: portCuisine,
   repriseLecture: {

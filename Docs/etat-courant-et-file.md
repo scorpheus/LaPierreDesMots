@@ -10,21 +10,31 @@ Le contrat de la reconstruction est [le plan de réhabilitation](plan-rehabilita
 
 | | Avant | Après |
 |---|---|---|
-| Poids du site | 229 Mo | 45 Mo |
-| Script de départ (`port-local`, compressé) | 704 Ko | 151 Ko |
-| Premier affichage, 5 Mbit/s | 2,35 s | 1,43 s |
-| Premier affichage, 20 Mbit/s | 1,14 s | 0,90 s |
+| Poids du site | 229 Mo | 41,5 Mo |
+| Script de départ (`port-local`, compressé) | 704 Ko | 71 Ko |
+| Premier affichage, 20 Mbit/s | 1,05 s | 0,15 s |
+| Joueurs prêts à toucher, 20 Mbit/s | 1,95 s | 1,06 s |
+| Premier affichage, 5 Mbit/s | 2,75 s | 0,15 s |
+| Joueurs prêts à toucher, 5 Mbit/s | 5,88 s | 2,32 s |
 
-- [x] 206 PNG de `contenu/assets` deviennent des WebP (qualité 86, sans perte sous 100 Ko) dans `client/dist-pwa` seulement :
-  194 → 19 Mo, écart minimal 34,9 dB. Les originaux du dépôt, le mode PC et l'APK gardent leurs PNG ; `contenu/habillages`
+Le débit est réglé côté serveur (médiane de cinq essais) : celui du navigateur ne ralentit pas le Worker de la base, et faussait
+les premières mesures.
+
+- [x] 206 PNG de `contenu/assets` allégés dans `client/dist-pwa` seulement : AVIF (qualité 70) pour les images pleines, WebP pour
+  les détourées, sans perte sous 100 Ko. 194 → 16 Mo ; écart minimal des 148 AVIF 35,2 dB, la pire regardée, invisible. Les originaux du dépôt, le mode PC et l'APK gardent leurs PNG ; `contenu/habillages`
   aussi, son masque est lu pixel par pixel (`scripts/images/alleger-pour-le-site.py`) ;
 - [x] 298 clips de voix sortis du script de départ, et les `$commentaire` retirés des données (`client/allegement-site.ts`) ;
 - [x] les images se prennent d'avance en fond, quatre par quatre, sauf en économie de données ou en réseau mobile
   (`client/src/pwa/images-d-avance.ts`) : les 474 se lisent ensuite hors connexion ;
 - [x] une mise à jour recopie les fichiers inchangés de `assets/` au lieu de les redemander. Effet à partir de la deuxième
   publication : la première n'a pas encore d'empreintes à comparer ;
-- [~] vérification complète ;
-- [ ] publication : accord du parent à demander.
+- [x] première passe (`76d14d4`) vérifiée : verte, après un premier passage où le serveur de test n'avait pas répondu ;
+- [x] un écran d'attente dans la page elle-même (`client/index.html`), qui reste tant qu'aucun écran n'est posé (`main.tsx`) ;
+- [x] sept écrans, les exercices et les règles de la Vallée arrivent après les joueurs (`ecrans-differes.ts`, `contenu-embarque.ts`,
+  `@pierre/partage/base/maths`) ; le HTML annonce dès le début les scripts et la base ; l'installation hors connexion attend la base ;
+- [x] non retenu : couper la feuille de style par écran. Elle ne retient plus l'affichage, et l'ordre des règles changerait ;
+- [~] vérification complète, puis publication et envoi, accord du 31 déc. (« Fais toutes les améliorations possibles et puis après tu envoies ») ;
+- [ ] ensuite, design seulement : mots croisés en français (T105), espace d'anglais (T106).
 
 **30 décembre (soir) — la cuisine du campement et les panneaux « C'est quoi ? » (T97, T98).** Contrat et preuves :
 [la cuisine et les explications](cuisine-construction-2026-12-30.md). Publication directe demandée par le parent

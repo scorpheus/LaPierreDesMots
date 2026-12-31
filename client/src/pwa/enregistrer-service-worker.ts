@@ -9,10 +9,19 @@ declare global {
   }
 }
 
+const PATIENCE_MS = 8_000;
+
+/** L'installation demande 400 fichiers : à la première visite, elle passe après la base, donc après les joueurs. */
+async function laisserPasserLeDepart(): Promise<void> {
+  const base = import('../base/adaptateur-sqlite-wasm.js').then(({ ouvrirBaseNavigateur }) => ouvrirBaseNavigateur());
+  await Promise.race([base.catch(() => undefined), new Promise((resoudre) => { setTimeout(resoudre, PATIENCE_MS); })]);
+}
+
 async function enregistrer(): Promise<void> {
   if (import.meta.env.MODE !== 'pwa' || !('serviceWorker' in navigator)) return;
 
   try {
+    if (navigator.serviceWorker.controller === null) await laisserPasserLeDepart();
     const inscription = await navigator.serviceWorker.register(
       `${import.meta.env.BASE_URL}service-worker.js`,
       {

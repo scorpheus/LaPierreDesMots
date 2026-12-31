@@ -20,7 +20,7 @@ import { construireCatalogue } from '@pierre/partage/parent';
 import { listerRelecture } from '@pierre/partage/base';
 import type { Base } from '@pierre/partage/base';
 
-import { exercicesAvecChemin, noeudsAvecChemin } from './depot-contenu-autonome.js';
+import { chargerContenu } from './depot-contenu-autonome.js';
 
 interface ExerciceLu {
   readonly id?: unknown;
@@ -91,6 +91,7 @@ function versEntree(
 }
 
 export async function construireCatalogueExercicesAutonome(base: Base): Promise<CatalogueGalerie> {
+  const { exercicesAvecChemin, noeudsAvecChemin } = await chargerContenu();
   const noeudsParId = indexerNoeuds(noeudsAvecChemin());
   const statutParExercice = await indexerStatuts(base);
 

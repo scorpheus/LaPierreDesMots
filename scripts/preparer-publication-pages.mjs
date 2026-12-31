@@ -154,20 +154,20 @@ function reecrireImagesImbriquees() {
 }
 
 /**
- * Les PNG du site publié deviennent des WebP : 204 des 229 Mo du site (mesuré le 31 déc. 2026). Le dépôt garde ses
+ * Les PNG du site publié deviennent des AVIF ou des WebP : 204 des 229 Mo du site (mesuré le 31 déc. 2026). Le dépôt garde ses
  * originaux. `contenu/habillages` reste en PNG : le jeu y lit un masque pixel par pixel, une perte le fausserait.
  */
-export function tableDesImagesAllegees(manifeste) {
-  const table = new Map();
+export function imagesAAlleger(manifeste) {
+  const noms = new Set();
   const gardes = new Set();
   for (const [source, entree] of Object.entries(manifeste)) {
     if (typeof entree?.file !== 'string' || !entree.file.endsWith('.png')) continue;
     const nom = entree.file.split('/').pop();
-    if (source.replaceAll('\\', '/').includes('/contenu/assets/')) table.set(nom, nom.replace(/\.png$/u, '.webp'));
+    if (source.replaceAll('\\', '/').includes('/contenu/assets/')) noms.add(nom);
     else gardes.add(nom);
   }
-  for (const nom of gardes) table.delete(nom);
-  return table;
+  for (const nom of gardes) noms.delete(nom);
+  return [...noms];
 }
 
 export function remplacerNoms(texte, table) {
@@ -176,23 +176,23 @@ export function remplacerNoms(texte, table) {
 
 function allegerImages() {
   const fichierManifeste = path.join(DIST_PWA, '.vite', 'manifest.json');
-  const table = tableDesImagesAllegees(JSON.parse(readFileSync(fichierManifeste, 'utf8')));
   const dossier = path.join(DIST_PWA, 'assets');
-  const paires = [...table].map(([avant, apres]) => [path.join(dossier, avant), path.join(dossier, apres)]);
-  for (const [, cible] of paires) exiger(!existsSync(cible), `${path.basename(cible)} existe deja dans le livrable.`);
+  const sources = imagesAAlleger(JSON.parse(readFileSync(fichierManifeste, 'utf8'))).map((nom) => path.join(dossier, nom));
   const python = path.join(RACINE, '.venv', ...(process.platform === 'win32' ? ['Scripts', 'python.exe'] : ['bin', 'python']));
   exiger(existsSync(python), '.venv est absent : lancer npm run preparer avant de construire le site.');
   const conversion = spawnSync(python, ['-I', path.join(RACINE, 'scripts', 'images', 'alleger-pour-le-site.py')],
-    { input: JSON.stringify(paires), encoding: 'utf8', windowsHide: true });
+    { input: JSON.stringify(sources), encoding: 'utf8', windowsHide: true });
   exiger(conversion.status === 0, `La conversion des images a echoue.\n${conversion.stderr ?? ''}`);
+  const bilan = JSON.parse(conversion.stdout);
+  exiger(bilan.noms.length === sources.length, 'La conversion n a pas rendu toutes les images.');
+  const table = new Map(bilan.noms);
   for (const fichier of listerFichiers(DIST_PWA).filter((item) => /\.(?:css|html|js|json|mjs|svg)$/iu.test(item))) {
     const source = readFileSync(fichier, 'utf8');
     const reecrit = remplacerNoms(source, table);
     if (reecrit !== source) writeFileSync(fichier, reecrit, 'utf8');
   }
-  for (const [source] of paires) unlinkSync(source);
-  const bilan = JSON.parse(conversion.stdout);
-  console.log(`[pwa] ${String(bilan.images)} images allegees : ${(bilan.avant / 1048576).toFixed(1)} -> ${(bilan.apres / 1048576).toFixed(1)} Mio`);
+  for (const source of sources) unlinkSync(source);
+  console.log(`[pwa] ${String(sources.length)} images allegees : ${(bilan.avant / 1048576).toFixed(1)} -> ${(bilan.apres / 1048576).toFixed(1)} Mio`);
 }
 
 function urlDeFichier(relatif) {

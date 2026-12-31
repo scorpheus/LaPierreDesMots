@@ -16,7 +16,7 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwind from '@tailwindcss/vite';
 
-import { incorporerLAsset, retirerCommentaires } from './allegement-site.js';
+import { departSansAttente, incorporerLAsset, retirerCommentaires } from './allegement-site.js';
 
 /** Ports gelés par le contrat § 0. Écrits en clair : aucune lecture d'environnement ici. */
 const PORT_SERVEUR = 8080;
@@ -63,6 +63,7 @@ const ALIAS_PARTAGE = {
   // `client/src/base/adaptateur-capacitor-sqlite.ts` et `migrations-autonome.ts` (mode
   // autonome uniquement, Lot 3) compilent ; le mode LAN n'importe jamais ce sous-chemin, donc
   // sa présence ici n'entraîne rien dans le bundle du contrat § 3.1 tant que rien ne l'importe.
+  '@pierre/partage/base/maths': source('base/services/api-mathematiques.ts'),
   '@pierre/partage/base': source('base/index.ts'),
   '@pierre/partage/mathematiques': source('mathematiques/index.ts'),
   '@pierre/partage/jardin': source('jardin/index.ts'),
@@ -78,6 +79,12 @@ const PROXY_API = {
     ws: false
   }
 };
+
+/** Les règles de la Vallée et leur service : ils n'arrivent qu'avec la première question sur les maths. */
+function estDeLaVallee(chemin: string): boolean {
+  return chemin.includes('/partage/src/mathematiques/')
+    || /\/partage\/src\/base\/services\/(?:api-mathematiques|chemins-maths)\.ts$/u.test(chemin);
+}
 
 function joindreBase(base: string, chemin: string): string {
   return `${base}${chemin.replace(/^\/+/, '')}`;
@@ -219,7 +226,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwind(),
-      ...(estPwa ? [retirerCommentaires(), adapterCheminsPwa(base)] : [])
+      ...(estPwa ? [retirerCommentaires(), departSansAttente(base), adapterCheminsPwa(base)] : [])
     ],
 
     // Les cinq WOFF2 vivent dans `client/public/polices/` et sont copiés tels quels à la
@@ -259,11 +266,13 @@ export default defineConfig(({ mode }) => {
       // Les ports chargés dynamiquement partagent ces contrats avec les écrans.
       // Les garder hors de l'entrée évite un cycle d'évaluation avec son await.
       rollupOptions: {
+        // Ces modules ne font que déclarer. Sans le dire, Rollup garde un `import` nu qui les ramène au départ.
+        treeshake: { moduleSideEffects: (id) => !estDeLaVallee(id.replaceAll('\\', '/')) },
         output: {
           manualChunks(id) {
             const chemin = id.replaceAll('\\', '/');
             // La Vallée n'arrive qu'avec son premier écran : 20 Ko au démarrage sans servir (parent, 30 déc. 2026 : « trouve comment alléger aussi le départ »).
-            if (chemin.includes('/partage/src/mathematiques/')) return 'partage-vallee';
+            if (estDeLaVallee(chemin)) return 'partage-vallee';
             if (chemin.includes('/partage/src/')) return 'partage';
             // La PWA partage aussi ces documents entre le port local et les écrans.
             if (chemin.includes('/contenu/monde/') || chemin.includes('/contenu/referentiel/')) {

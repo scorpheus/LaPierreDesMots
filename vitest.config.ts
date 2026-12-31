@@ -65,6 +65,7 @@ const alias = {
   // `exports` du package — sans cette ligne, tout import de `@pierre/partage/base` échoue au
   // chargement des tests avec « Cannot find module », quel que soit le contenu du fichier.
   '@pierre/partage/base': racine('./partage/src/base/index.ts'),
+  '@pierre/partage/base/maths': racine('./partage/src/base/services/api-mathematiques.ts'),
   '@pierre/partage/mathematiques': racine('./partage/src/mathematiques/index.ts'),
   '@pierre/partage/jardin': racine('./partage/src/jardin/index.ts'),
   '@pierre/partage/cuisine': racine('./partage/src/cuisine/index.ts'),

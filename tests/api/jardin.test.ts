@@ -17,7 +17,7 @@ vi.mock('@client/base/adaptateur-capacitor-sqlite', () => ({
   creerBaseCapacitorSqlite: () => tablette.base,
 }));
 // Le contenu embarqué du jeu met dix secondes à charger, et le jardin n'en lit rien.
-vi.mock('@client/base/depot-contenu-autonome', () => ({ creerDepotContenuAutonome: () => ({}), urlAssetAutonome: () => null }));
+vi.mock('@client/base/depot-contenu-autonome', () => ({ chargerContenu: async () => ({}), creerDepotContenuAutonome: () => ({}), urlAssetAutonome: () => null }));
 vi.mock('@client/base/catalogue-galerie-autonome', () => ({ construireCatalogueExercicesAutonome: () => null }));
 
 const COLONNES_TENTATIVE = `(id, cle_idempotence, profil_id, noeud_id, exercice_id, moteur, habillage, graine,
