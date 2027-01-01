@@ -225,7 +225,11 @@ async function prisesDe(page: Page): Promise<readonly Prise[]> {
       if (propre === null) continue;
       trouvees.push({ selecteur: propre, famille, nom });
     }
-    return trouvees;
+    // L'onglet déjà ouvert se touche en DERNIER, quand un autre a pris sa place : le toucher d'abord ne
+    // change rien, et c'est normal. Il ne passait que si des données arrivaient au même instant.
+    const dejaOuvert = (prise: { selecteur: string }): number =>
+      document.querySelector(prise.selecteur)?.getAttribute("aria-selected") === "true" ? 1 : 0;
+    return trouvees.sort((a, b) => dejaOuvert(a) - dejaOuvert(b));
   }, SELECTEUR_INTERACTIF);
 }
 
