@@ -1,0 +1,1 @@
+const a=(s,e)=>`assets/jardin/${s}-${String(e)}.webp`,t="assets/jardin/semis.webp",n="assets/jardin/goutte.webp",i=s=>`assets/jardin/objet-${s}.webp`,c=s=>`assets/jardin/outil-${s}.webp`,o=["herbe","bechee","seche","arrosee"],r=s=>`assets/jardin/bac-${s}.webp`,b="assets/jardin/jardin-campement.webp";export{b as D,t as I,o as T,a,r as b,c,n as d,i};
