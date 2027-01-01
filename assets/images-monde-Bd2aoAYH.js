@@ -1,1 +1,0 @@
-const e="assets/decors/monde-couleurs.webp",o="assets/decors/pierre-brisee.webp",t="assets/ouverture/trois-mots.webp",a="assets/livre/livre.webp",E="assets/decoupes/cabane.webp",c="assets/decoupes/montgolfiere.webp",r=s=>`assets/boutons/${s}.webp`;export{E as I,a,c as b,o as c,e as d,t as e,r as i};

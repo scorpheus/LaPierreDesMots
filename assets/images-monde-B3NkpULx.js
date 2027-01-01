@@ -1,0 +1,1 @@
+const e="assets/decors/monde-couleurs.webp",o="assets/decors/pierre-brisee.webp",t="assets/ouverture/trois-mots.webp",a="assets/livre/livre.webp",E="assets/decoupes/cabane.webp",c="assets/decoupes/montgolfiere.webp",r="assets/decoupes/cartable.webp",I=s=>`assets/boutons/${s}.webp`;export{E as I,a,c as b,r as c,o as d,e,t as f,I as i};
