@@ -1,1 +1,0 @@
-import{j as e}from"./index-yNooECzD.js";import{T as s}from"./TexteColore-DfohBlLc.js";import{C as a}from"./EnteteActivite-Cxl3mMUm.js";function u({moteur:o,cle:r,texte:t,animationsDesactivees:m}){return e.jsx(a,{cle:r,animationsDesactivees:m,className:"regle-du-moment","data-regle-du-moment":o,role:"status","aria-live":"polite",children:e.jsx(s,{texte:t})})}export{u as R};
