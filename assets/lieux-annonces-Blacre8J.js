@@ -1,0 +1,1 @@
+const t=(e,n)=>`pierre.${n}-annonces.${e}`;function l(e,n="lieux"){try{return(globalThis.localStorage?.getItem(t(e,n))??"").split(" ").filter(Boolean)}catch{return[]}}function r(e,n,o="lieux"){try{globalThis.localStorage?.setItem(t(e,o),n.join(" "))}catch{}}export{l,r as m};
